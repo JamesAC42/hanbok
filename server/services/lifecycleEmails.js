@@ -185,6 +185,24 @@ const COPY = {
         button: { label: 'Keep Plus', path: '/pricing' },
         footer: "You're getting this because you started a free Plus trial on Hanbok.",
     }),
+    // Sent by services/cardTrialReminder.js when Stripe says a card trial ends in 3 days.
+    // data: { endsAt: Date, charge: '$10 a month' | null }
+    cardTrialEnding: (name, { endsAt, charge = null } = {}) => {
+        const { formatDate } = require('./cardTrialReminder');
+        const day = formatDate(endsAt);
+        return {
+            subject: `Your Plus trial ends ${day}`,
+            intro: `Hi ${name},`,
+            paragraphs: [
+                `Your free Plus trial ends on ${day}. That day your card will be charged ${charge || 'for your Plus plan'}, and Plus keeps going without a break.`,
+                "If you want to keep it, you don't need to do anything.",
+                "If you'd rather not pay, cancel before then: open your profile on Hanbok and click the Manage Subscription link. You won't be charged.",
+                'Questions about any of this? Just reply.',
+            ],
+            button: { label: 'Open my profile', path: '/profile' },
+            footer: "You're getting this because you started a Plus trial on Hanbok and it ends soon.",
+        };
+    },
     // monthly = the cheap-first-month offer (TRIAL_END_MONTHLY_COUPON_ID) or null
     trialEnded: (name, { sentences = 0, words = 0, offer = null, monthly = null } = {}) => ({
         subject: offer ? `Your Plus trial ended. Here's ${offerLabel(offer)} until ${offerDeadline(offer)}` : 'Your Plus trial has ended',

@@ -96,7 +96,7 @@ export default function CardTrialOffer() {
                     </button>
                     <button type="button" className={styles.secondary} onClick={close}>Not now</button>
                 </div>
-                <p className={styles.cardTrialFine}>Cancel anytime from your profile.</p>
+                <p className={styles.cardTrialFine}>{"We'll email you 3 days before your trial ends. Cancel anytime from your profile."}</p>
             </div>
         </InterstitialFrame>
     );
