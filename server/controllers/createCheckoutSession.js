@@ -7,6 +7,12 @@ const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEnd
 
 const PLUS_MONTHLY_PRICE_ID = 'price_1QtBf2Dv6kE7Gatasq6pq1Tc';
 const { carryOverTrialEnd } = require('../utils/autoTrial');
+const { REMINDER_DAYS } = require('../services/cardTrialReminder');
+
+// Shown above the Checkout button on trial sessions
+const trialCheckoutMessage = (days) => (days > REMINDER_DAYS
+    ? `You won't be charged today. We'll email you ${REMINDER_DAYS} days before your ${days}-day trial ends, and you can cancel anytime from your Hanbok profile.`
+    : `You won't be charged today. You can cancel anytime from your Hanbok profile before your ${days}-day trial ends.`);
 
 const createCheckoutSession = async (req, res) => {
     const { priceId } = req.body;
@@ -67,6 +73,7 @@ const createCheckoutSession = async (req, res) => {
                 },
             };
             sessionConfig.metadata.trial = 'true';
+            sessionConfig.custom_text = { submit: { message: trialCheckoutMessage(plusTrialDays()) } };
         }
 
         // Students get their coupon applied automatically. Stripe allows either a
@@ -111,3 +118,4 @@ const createCheckoutSession = async (req, res) => {
 };
 
 module.exports = createCheckoutSession;
+module.exports.trialCheckoutMessage = trialCheckoutMessage;

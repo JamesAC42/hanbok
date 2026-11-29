@@ -1,6 +1,7 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { getDb } = require('../database');
 const handleCheckoutComplete = require('./auth/handleCheckoutComplete');
+const { sendCardTrialReminder } = require('../services/cardTrialReminder');
 
 // Events we care about and want to log
 const IMPORTANT_EVENTS = [
@@ -173,7 +174,12 @@ const handleWebhook = async (req, res) => {
                 console.log('Subscription ID:', trialSub.id);
                 console.log('Trial end date:', new Date(trialSub.trial_end * 1000));
                 console.log('====================================\n');
-                // Could send reminder email here if needed
+                try {
+                    const result = await sendCardTrialReminder({ db, subscription: trialSub });
+                    console.log('Card trial reminder:', result);
+                } catch (err) {
+                    console.error('Card trial reminder failed:', err.message);
+                }
                 break;
 
             case 'invoice.payment_failed':
