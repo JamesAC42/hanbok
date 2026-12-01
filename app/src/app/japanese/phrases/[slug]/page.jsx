@@ -55,7 +55,7 @@ export default async function JapanesePhrasePage({ params }) {
     const category = CATEGORIES.find((c) => c.key === p.category);
     const related = (p.related || []).map(getJaPhrase).filter(Boolean);
     const presets = demoFromExamples(p.examples, { lang: 'ja' });
-    const { stats, stars } = await getProof();
+    const { stats } = await getProof();
 
     const structuredData = [
         {
@@ -193,7 +193,7 @@ export default async function JapanesePhrasePage({ params }) {
                     </article>
                 </div>
 
-                <Reviews stats={stats} stars={stars} />
+                <Reviews stats={stats} />
 
                 <FinalCta source="ja_phrase_page" title={`Heard ${p.ja} in an anime or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word in it, with furigana.</p>

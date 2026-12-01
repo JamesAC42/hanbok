@@ -69,7 +69,7 @@ const faq = [
 
 export default async function JapaneseSentenceAnalyzer() {
     const url = `${SITE_URL}/japanese-sentence-analyzer`;
-    const { stats, stars } = await getProof(revalidate);
+    const { stats } = await getProof(revalidate);
 
     const structuredData = [
         {
@@ -110,7 +110,7 @@ export default async function JapaneseSentenceAnalyzer() {
                     </ul>
                 </Hero>
 
-                <Reviews stats={stats} stars={stars} />
+                <Reviews stats={stats} />
 
                 <AfterBreakdown lang="ja" word="決める" wordEn="to decide" sentence="もう逃げないって決めたんだ" />
 

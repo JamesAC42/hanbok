@@ -1240,13 +1240,15 @@ $wide: 900px;
     list-style: none;
     padding: 0;
     margin: 0 auto 1.5rem;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    justify-content: center;
     gap: .6rem;
     max-width: 62rem;
 
     li {
         @include bp-card;
+        flex: 1 1 0;
+        max-width: 20rem;
         display: grid;
         justify-items: center;
         text-align: center;
@@ -1296,17 +1298,6 @@ $wide: 900px;
     border-color: var(--bp-read-line);
     box-shadow: 0 5px 0 var(--bp-read-line);
 
-    &::before {
-        content: '“';
-        position: absolute;
-        top: -.6rem;
-        left: 1rem;
-        font-family: var(--font-lilita);
-        font-size: 4.5rem;
-        line-height: 1;
-        color: var(--bp-read);
-    }
-
     blockquote {
         margin: .6rem 0 .9rem;
         font-size: 1.12rem;
@@ -1314,6 +1305,9 @@ $wide: 900px;
         line-height: 1.5;
 
         @media (min-width: $wide) { font-size: 1.35rem; }
+
+        &::before { content: '“'; }
+        &::after { content: '”'; }
     }
 }
 
@@ -1416,4 +1410,146 @@ a.whoSource:hover { text-decoration: underline; }
     }
 
     @media (min-width: $wide) { padding-right: 0; justify-content: center; }
+}
+
+// ===== Review wall =====
+// Columns of reviews that drift up (and the middle one down) forever. Each
+// column holds its list twice and moves by exactly one copy, so it loops
+// without a seam. Hover or focus pauses it; reduced motion shows it still.
+.wall {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: .8rem;
+    max-width: 62rem;
+    height: 30rem;
+    margin: 1.4rem auto 0;
+    overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+
+    @media (min-width: 700px) { grid-template-columns: repeat(3, 1fr); height: 34rem; }
+
+    &:hover .wallCol, &:focus-within .wallCol { animation-play-state: paused; }
+}
+
+.wallCol {
+    display: flex;
+    flex-direction: column;
+    animation: wallUp 60s linear infinite;
+
+    // Phones show the one long column; 700px and up show the three short ones.
+    &.wallWide { display: none; }
+
+    @media (min-width: 700px) {
+        &.wallPhone { display: none; }
+        &.wallWide { display: flex; }
+    }
+}
+
+// The phone column is three times as long, so it moves at the same speed.
+.wallPhone { animation-duration: 160s; }
+
+.wallDown { animation-name: wallDown; animation-duration: 70s; }
+
+.wallList {
+    list-style: none;
+    margin: 0;
+    padding: 0 0 .8rem;
+    display: flex;
+    flex-direction: column;
+    gap: .8rem;
+
+    .review { flex: none; }
+}
+
+@keyframes wallUp { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+@keyframes wallDown { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .wallCol { animation: none; }
+    .wall { overflow-y: auto; }
+}
+
+// ===== About page =====
+.aboutGrid {
+    list-style: none;
+    margin: 0 auto;
+    padding: 0;
+    max-width: 62rem;
+    display: grid;
+    gap: .8rem;
+
+    @media (min-width: 640px) { grid-template-columns: 1fr 1fr; }
+    @media (min-width: $wide) { grid-template-columns: repeat(4, 1fr); }
+}
+
+.aboutCard {
+    @include bp-card;
+    padding: 1rem 1.1rem 1.1rem;
+    border-top: 5px solid var(--tone);
+
+    h3 {
+        @include heading;
+        font-size: 1.12rem;
+        margin: 0 0 .35rem;
+
+        a { color: inherit; text-decoration: none; }
+        a:hover { color: var(--tone); }
+    }
+
+    p { margin: 0; font-size: .92rem; font-weight: 600; line-height: 1.45; color: var(--bp-ink2); }
+}
+
+.aboutLangs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .45rem;
+    max-width: 62rem;
+    margin: 1.4rem auto 0;
+
+    b { font-weight: 800; margin-right: .3rem; }
+
+    span {
+        padding: .3rem .7rem;
+        border-radius: 99px;
+        background: var(--bp-read-soft);
+        color: var(--bp-read);
+        font-size: .82rem;
+        font-weight: 800;
+    }
+}
+
+.aboutStory {
+    max-width: 40rem;
+    margin: 0 auto;
+    text-align: center;
+
+    p { margin: 0 0 .8rem; font-size: 1.02rem; font-weight: 600; line-height: 1.55; }
+    a { color: var(--bp-read); }
+}
+
+.aboutContact {
+    list-style: none;
+    margin: 1.2rem auto 0;
+    padding: 0;
+    max-width: 52rem;
+    display: grid;
+    gap: .6rem;
+
+    @media (min-width: 640px) { grid-template-columns: 1fr 1fr; }
+
+    a {
+        @include bp-press-card(var(--bp-line));
+        display: grid;
+        gap: .1rem;
+        padding: .8rem 1rem;
+        color: var(--foreground);
+        text-decoration: none;
+    }
+
+    b { font-weight: 800; }
+    span { font-size: .88rem; font-weight: 600; color: var(--bp-ink2); }
 }

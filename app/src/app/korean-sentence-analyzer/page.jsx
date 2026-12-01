@@ -60,7 +60,7 @@ const faq = [
 
 export default async function KoreanSentenceAnalyzer() {
     const url = `${SITE_URL}/korean-sentence-analyzer`;
-    const { stats, stars } = await getProof(revalidate);
+    const { stats } = await getProof(revalidate);
 
     const structuredData = [
         {
@@ -99,7 +99,7 @@ export default async function KoreanSentenceAnalyzer() {
                     </ul>
                 </Hero>
 
-                <Reviews stats={stats} stars={stars} />
+                <Reviews stats={stats} />
 
                 <AfterBreakdown />
 

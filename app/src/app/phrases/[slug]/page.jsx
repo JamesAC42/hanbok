@@ -63,7 +63,7 @@ export default async function PhrasePage({ params }) {
     const url = `${SITE_URL}${phraseHref(p)}`;
     const category = CATEGORIES.find((c) => c.key === p.category);
     const related = (p.related || []).map(getPhrase).filter(Boolean);
-    const [songs, { stats, stars }] = await Promise.all([
+    const [songs, { stats }] = await Promise.all([
         apiGet(`/api/lyrics/lines?q=${encodeURIComponent(p.ko)}&limit=4`, { revalidate }),
         getProof(revalidate),
     ]);
@@ -204,7 +204,7 @@ export default async function PhrasePage({ params }) {
                     </section>
                 )}
 
-                <Reviews stats={stats} stars={stars} />
+                <Reviews stats={stats} />
 
                 <FinalCta source="phrase_page" title={`Heard ${p.ko} in a drama or a song?`}>
                     <p className={styles.finalSub}>Paste the whole line. Hanbok explains every word in it.</p>

@@ -46,7 +46,7 @@ export default async function JapaneseGrammarPage({ params }) {
     const category = CATEGORIES.find((c) => c.key === g.category);
     const related = (g.related || []).map(getJaPattern).filter(Boolean);
     const presets = demoFromExamples(g.examples, { lang: 'ja' });
-    const { stats, stars } = await getProof();
+    const { stats } = await getProof();
 
     const structuredData = [
         {
@@ -184,7 +184,7 @@ export default async function JapaneseGrammarPage({ params }) {
                     </article>
                 </div>
 
-                <Reviews stats={stats} stars={stars} />
+                <Reviews stats={stats} />
 
                 <FinalCta source="ja_grammar_page" title={`Found ${g.form} in an anime or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word, particle and ending in it.</p>

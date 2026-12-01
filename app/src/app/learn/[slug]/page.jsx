@@ -54,7 +54,7 @@ export default async function LearnArticle({ params }) {
     const more = [1, 2, 3].map((i) => articles[(at + i) % articles.length]).filter((a) => a.meta.slug !== meta.slug);
     const topic = TOPICS.find((t) => t.key === meta.topic);
     const ja = meta.language === 'ja';
-    const { stats, stars } = await getProof();
+    const { stats } = await getProof();
 
     const structuredData = [
         {
@@ -199,7 +199,7 @@ export default async function LearnArticle({ params }) {
             </article>
                 </div>
 
-                <Reviews stats={stats} stars={stars} />
+                <Reviews stats={stats} />
 
                 <FinalCta source="learn_article" title="Now try it on a real sentence">
                     <p className={al.finalSub}>Paste a line from a show, a song or a text. Hanbok explains every word in it.</p>

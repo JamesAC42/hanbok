@@ -150,13 +150,24 @@ function Who({ r, i }) {
     );
 }
 
-// Social proof: live counts from the database, then real, credited reviews.
-export function Reviews({ stats, stars }) {
+// Counts below this read as an empty site (staging's small database, or a
+// failed fetch), so the tile is left out instead.
+const MIN_COUNT = 100;
+const count = (n) => (typeof n === 'number' && n >= MIN_COUNT ? n.toLocaleString('en-US') : null);
+
+// Splits the reviews into columns for the scrolling wall.
+const columnsOf = (items, n) => Array.from({ length: n }, (_, c) => items.filter((_, i) => i % n === c));
+
+// Social proof: live counts from the database, then every real review on an
+// endlessly scrolling wall (CSS only; it stops for reduced motion).
+export function Reviews({ stats }) {
     const numbers = [
-        { value: fmt(stats?.totalSentences), label: 'sentences broken down', icon: '文' },
-        { value: fmt(stats?.totalWords), label: 'words saved to flashcards', icon: '★' },
-        { value: fmt(stats?.totalUsers), label: 'learner accounts', icon: '☺' },
+        { value: count(stats?.totalSentences), label: 'sentences broken down', icon: '文' },
+        { value: count(stats?.totalWords), label: 'words saved to flashcards', icon: '★' },
+        { value: count(stats?.totalUsers), label: 'learner accounts', icon: '☺' },
     ].filter((n) => n.value);
+    // Phones get one column with every review; wider screens get three.
+    const cols = [{ items: MORE_REVIEWS, phone: true }, ...columnsOf(MORE_REVIEWS, 3).map((items) => ({ items }))];
     return (
         <section className={`${styles.section} ${styles.sectionSoft}`} aria-labelledby="reviews-title">
             <h2 className={styles.sectionTitle} id="reviews-title">Real learners use it every day</h2>
@@ -175,20 +186,23 @@ export function Reviews({ stats, stars }) {
                 <blockquote>{FEATURED_REVIEW.quote}</blockquote>
                 <figcaption><Who r={FEATURED_REVIEW} i={0} /></figcaption>
             </figure>
-            <ul className={styles.reviews}>
-                {MORE_REVIEWS.map((r, i) => (
-                    <li key={r.name} className={styles.review}>
-                        <blockquote>{r.quote}</blockquote>
-                        <Who r={r} i={i + 1} />
-                    </li>
+            <div className={styles.wall}>
+                {cols.map((col, c) => (
+                    <div key={c} className={`${styles.wallCol} ${col.phone ? styles.wallPhone : styles.wallWide} ${c === 2 ? styles.wallDown : ''}`}>
+                        {/* Two copies so the loop has no seam; the second is hidden from screen readers. */}
+                        {[0, 1].map((copy) => (
+                            <ul key={copy} className={styles.wallList} aria-hidden={copy === 1 || undefined}>
+                                {col.items.map((r, i) => (
+                                    <li key={r.name} className={styles.review}>
+                                        <blockquote>{r.quote}</blockquote>
+                                        <Who r={r} i={c + i * 3 + 1} />
+                                    </li>
+                                ))}
+                            </ul>
+                        ))}
+                    </div>
                 ))}
-            </ul>
-            <p className={styles.reviewsMore}>
-                {typeof stars === 'number' && stars > 0 && (
-                    <><a href="https://github.com/JamesAC42/hanbok" target="_blank" rel="noopener noreferrer">Open source on GitHub</a>, {stars} stars · </>
-                )}
-                <Link href="/about">More reviews</Link>
-            </p>
+            </div>
         </section>
     );
 }

@@ -54,7 +54,7 @@ export default async function SayingPage({ params }) {
     const category = CATEGORIES.find((c) => c.key === s.category);
     const related = (s.related || []).map(getSaying).filter(Boolean);
     const presets = demoFromExamples(s.examples, { lang: 'ko' });
-    const { stats, stars } = await getProof();
+    const { stats } = await getProof();
     const phraseLinks = s.ways.filter((w) => w.phrase);
 
     const structuredData = [
@@ -178,7 +178,7 @@ export default async function SayingPage({ params }) {
                     </article>
                 </div>
 
-                <Reviews stats={stats} stars={stars} />
+                <Reviews stats={stats} />
 
                 <FinalCta source="how_to_say" title={`Want to say more than ${s.answer.ko}?`}>
                     <p className={al.finalSub}>Paste any Korean line you saw. Hanbok explains every word in it.</p>

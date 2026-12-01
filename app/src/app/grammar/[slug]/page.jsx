@@ -44,7 +44,7 @@ export default async function GrammarPatternPage({ params }) {
     const category = CATEGORIES.find((c) => c.key === g.category);
     const related = (g.related || []).map(getPattern).filter(Boolean);
     const presets = demoFromExamples(g.examples);
-    const { stats, stars } = await getProof();
+    const { stats } = await getProof();
 
     const structuredData = [
         {
@@ -182,7 +182,7 @@ export default async function GrammarPatternPage({ params }) {
                     </article>
                 </div>
 
-                <Reviews stats={stats} stars={stars} />
+                <Reviews stats={stats} />
 
                 <FinalCta source="grammar_page" title={`Found ${g.form} in a drama or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word and ending in it.</p>
