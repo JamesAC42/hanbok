@@ -135,7 +135,7 @@ export default function ComposeSummary({ items, language, onAgain, onSetup, titl
     );
 }
 
-export function SetHistory({ sets, onResume }) {
+export function SetHistory({ sets, onResume, summary }) {
     const [all, setAll] = useState(false);
     if (!sets?.length) return null;
     const shown = all ? sets : sets.slice(0, 4);
@@ -146,6 +146,7 @@ export function SetHistory({ sets, onResume }) {
                 <h2 className={styles.sectionTitle}>Your practice</h2>
                 <span className={styles.label}>{sets.length} {sets.length === 1 ? 'set' : 'sets'}</span>
             </div>
+            {summary && <p className={styles.historySub}>{summary}</p>}
             <ul className={styles.historyList}>
                 {shown.map((s) => {
                     const when = new Date(s.startedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
@@ -153,8 +154,8 @@ export function SetHistory({ sets, onResume }) {
                         <>
                             <span className={styles.historyScore} data-tone={s.avgScore == null ? 'skip' : scoreTone(s.avgScore)}>{s.avgScore ?? '–'}</span>
                             <span className={styles.historyText}>
-                                <b>{when} · {SOURCE[s.source] || 'Set'}{s.source !== 'mine' ? ` · ${s.level}` : ''}</b>
-                                <small>{s.answered} of {s.size} answered{s.mistakes ? ` · ${s.mistakes} ${s.mistakes === 1 ? 'mistake' : 'mistakes'} to review` : ''}</small>
+                                <b>{SOURCE[s.source] || 'Set'}</b>
+                                <small>{s.source !== 'mine' && s.level ? `${s.level[0].toUpperCase()}${s.level.slice(1)} · ` : ''}{when} · {s.answered}/{s.size} done{s.mistakes ? ` · ${s.mistakes} to review` : ''}</small>
                             </span>
                             <span className={styles.historyGo}>{s.status === 'active' ? 'Resume' : 'Review'} →</span>
                         </>
