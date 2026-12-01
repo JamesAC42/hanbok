@@ -114,7 +114,7 @@ const generateTutorResponseStream = async (
                         onComplete(response);
                     }
                 },
-                onError
+                null // errors land in the catch below, so onError runs once
             );
         } else {
             // Fallback to non-streaming for other models
@@ -167,10 +167,11 @@ const generateTutorResponseStream = async (
         }
         
     } catch (error) {
-        // console.error('Error in generateTutorResponseStream:', error);
-        
+        // The caller ends the stream with an error; don't also send it a
+        // canned reply after that.
         if (onError) {
             onError(error);
+            return null;
         }
         
         // Return a helpful fallback response
