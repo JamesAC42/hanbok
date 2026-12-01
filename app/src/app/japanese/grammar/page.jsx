@@ -32,7 +32,7 @@ export default function JapaneseGrammarIndex() {
                 url: `${SITE_URL}/japanese/grammar`,
                 hasPart: jaPatterns.map((p) => ({ '@type': 'WebPage', name: `${p.form} (${p.meaning})`, url: `${SITE_URL}${jaPatternHref(p)}` })),
             }} />
-            <header className={styles.hubHeader}>
+            <header className={`${styles.hubHeader} ${styles.hubJa}`}>
                 <Tiger pose="think" size={110} motion="bob" />
                 <div>
                     <p className={styles.label}>Japanese grammar</p>

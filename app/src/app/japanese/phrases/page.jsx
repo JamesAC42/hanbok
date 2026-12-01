@@ -27,7 +27,7 @@ export default function JapanesePhrasesIndex() {
                 url: `${SITE_URL}/japanese/phrases`,
                 hasDefinedTerm: jaPhrases.map((p) => ({ '@type': 'DefinedTerm', name: p.ja, alternateName: p.roman, description: p.meaning, url: `${SITE_URL}${jaPhraseHref(p)}` })),
             }} />
-            <header className={styles.hubHeader}>
+            <header className={`${styles.hubHeader} ${styles.hubJa}`}>
                 <Tiger pose="wave" size={110} motion="bob" />
                 <div>
                     <p className={styles.label}>Japanese words</p>

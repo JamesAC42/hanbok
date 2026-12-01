@@ -103,11 +103,28 @@
     gap: 1.5rem;
     max-width: 60rem;
     margin: 0 auto 2rem;
+    padding: 1.75rem 2rem;
+    border-radius: 24px;
+    color: #fff;
+    // Same painted Seoul scene as the landing heroes, dimmed for the text.
+    background:
+        linear-gradient(100deg, rgba(25, 45, 150, .82) 0%, rgba(25, 45, 150, .55) 60%, rgba(25, 45, 150, .25) 100%),
+        url('/images/hero/ko-desk.webp') center 70% / cover,
+        #2B4FD0;
+    text-shadow: 0 2px 12px rgba(12, 22, 80, .45);
+
+    .label, .title, .dek { color: #fff; }
+    .dek a { color: #FFD36E; }
 
     @media screen and (max-width: 725px) {
         flex-direction: column;
         align-items: flex-start;
         gap: .75rem;
+        padding: 1.4rem 1.2rem;
+        background:
+            linear-gradient(rgba(25, 45, 150, .78), rgba(25, 45, 150, .6)),
+            url('/images/hero/ko-phone.webp') center 75% / cover,
+            #2B4FD0;
     }
 }
 
@@ -820,6 +837,26 @@
     .cards { margin-bottom: 0; }
 }
 
+.topicHead {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    max-width: 60rem;
+    margin: 0 auto 1rem;
+
+    .topicBlurb { margin: 0; }
+}
+
+// Spot illustration per topic (public/images/topics/<key>.webp).
+.topicArt {
+    flex: 0 0 auto;
+    width: 5.5rem;
+    height: 5.5rem;
+    object-fit: contain;
+
+    @media (min-width: 900px) { width: 6.5rem; height: 6.5rem; }
+}
+
 .topicTitle {
     @include learn-heading;
     font-size: 1.6rem;
@@ -1216,4 +1253,19 @@
 
     a { color: var(--bp-read); font-weight: 800; text-decoration: none; }
     a:hover { text-decoration: underline; }
+}
+
+// Japanese hubs get the Japan scene behind the header.
+.hubHeader.hubJa {
+    background:
+        linear-gradient(100deg, rgba(25, 45, 150, .82) 0%, rgba(25, 45, 150, .55) 60%, rgba(25, 45, 150, .25) 100%),
+        url('/images/hero/ja-desk.webp') center 70% / cover,
+        #2B4FD0;
+
+    @media screen and (max-width: 725px) {
+        background:
+            linear-gradient(rgba(25, 45, 150, .78), rgba(25, 45, 150, .6)),
+            url('/images/hero/ja-phone.webp') center 75% / cover,
+            #2B4FD0;
+    }
 }

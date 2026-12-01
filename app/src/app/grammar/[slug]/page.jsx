@@ -2,12 +2,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
-import TryIt from '@/components/learn/TryIt';
-import SignUpCta from '@/components/learn/SignUpCta';
+import LiveDemo from '@/components/adlanding/LiveDemo';
+import PasteBox from '@/components/adlanding/PasteBox';
+import StickyTry from '@/components/adlanding/StickyTry';
+import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
+import { getProof } from '@/lib/proof';
+import { demoFromExamples } from '@/lib/demo';
 import { patterns, getPattern, patternHref, CATEGORIES } from '@/content/grammar';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
+import al from '@/styles/pages/adlanding.module.scss';
 
 export const dynamicParams = false;
 
@@ -38,7 +43,8 @@ export default async function GrammarPatternPage({ params }) {
     const url = `${SITE_URL}${patternHref(g)}`;
     const category = CATEGORIES.find((c) => c.key === g.category);
     const related = (g.related || []).map(getPattern).filter(Boolean);
-    const firstLine = g.examples[0]?.chips.map((word) => word.map((part) => part.t).join('')).join(' ') || '';
+    const presets = demoFromExamples(g.examples);
+    const { stats } = await getProof();
 
     const structuredData = [
         {
@@ -67,120 +73,123 @@ export default async function GrammarPatternPage({ params }) {
     ].filter(Boolean);
 
     return (
-        <LearnShell>
+        <LearnShell bleed>
             <JsonLd data={structuredData} />
-            <article className={styles.article}>
-                <nav className={styles.crumbs} aria-label="Breadcrumb">
-                    <Link href="/grammar">Korean grammar</Link> <span aria-hidden="true">›</span>{' '}
-                    {category && <><Link href={`/grammar#${category.key}`}>{category.title}</Link> <span aria-hidden="true">›</span> </>}
-                    <span lang="ko">{g.form}</span>
-                </nav>
-                <h1 className={styles.title}>
-                    <span lang="ko">{g.form}</span> in Korean: &ldquo;{g.meaning}&rdquo;
-                </h1>
+            <div className={al.page}>
+                <Hero
+                    title={(
+                        <>
+                            <nav className={al.crumbs} aria-label="Breadcrumb">
+                                <Link href="/grammar">Korean grammar</Link> <span aria-hidden="true">›</span>{' '}
+                                {category && <><Link href={`/grammar#${category.key}`}>{category.title}</Link> <span aria-hidden="true">›</span> </>}
+                                <span lang="ko">{g.form}</span>
+                            </nav>
+                            <h1 className={al.phraseQ}><span lang="ko">{g.form}</span> in Korean: &ldquo;{g.meaning}&rdquo;</h1>
+                            <p className={al.phraseWord}><b lang="ko">{g.form}</b><span>{g.roman}</span></p>
+                            <p className={al.phraseMeaning}>{g.meaning}</p>
+                            <div className={al.phraseMeta}>
+                                <span className={al.register}>{g.level}{category ? ` · ${category.title}` : ''}</span>
+                            </div>
+                        </>
+                    )}
+                >
+                    {presets.length > 0
+                        ? <LiveDemo presets={presets} lang="ko" source="grammar_page_top" />
+                        : <PasteBox lang="ko" source="grammar_page_top" id="live-demo" placeholder={`Paste a line with ${g.form}`} />}
+                </Hero>
 
-                <div className={own.formCard}>
-                    <p className={own.formKo} lang="ko">{g.form}</p>
-                    <p className={own.formRom}>{g.roman}</p>
-                    <p className={own.formMeaning}>{g.meaning}</p>
-                    <p className={own.formMeta}>{g.level}{category ? ` · ${category.title}` : ''}</p>
-                </div>
+                <div className={al.answer}><p>{g.intro}</p></div>
 
-                <div className={styles.prose}>
-                    <p className={own.answer}>{g.intro}</p>
-                </div>
+                <div className={al.articleBody}>
+                    <article className={styles.article}>
+                        <div className={styles.prose}>
+                            <h2 id="how-to-form">How to form it</h2>
+                            <div className={styles.tableWrap}>
+                                <table className={styles.table}>
+                                    <thead><tr><th>When</th><th>Add</th><th>Example</th></tr></thead>
+                                    <tbody>
+                                        {g.formation.map((r) => (
+                                            <tr key={`${r.when}${r.example}`}>
+                                                <td>{r.when}</td>
+                                                <td lang="ko">{r.rule}</td>
+                                                <td lang="ko">{r.example}</td>
+                                            </tr>
+                                        ))}
+                                    </tbody>
+                                </table>
+                            </div>
 
-                <TryIt
-                    lang="ko"
-                    run
-                    source="grammar_page_top"
-                    id="grammar-try-top"
-                    initial={firstLine}
-                    title="See the full breakdown"
-                    blurb={`Tap Break it down and Hanbok explains every word and ending in this sentence, with audio and a translation. Or paste your own line with ${g.form} from a drama, a song or a text.`}
-                />
+                            <h2 id="how-to-use">How to use it</h2>
+                            {g.usage.map((para) => <p key={para}>{para}</p>)}
 
-                <div className={styles.prose}>
-
-                    <h2 id="how-to-form">How to form it</h2>
-                    <div className={styles.tableWrap}>
-                        <table className={styles.table}>
-                            <thead><tr><th>When</th><th>Add</th><th>Example</th></tr></thead>
-                            <tbody>
-                                {g.formation.map((r) => (
-                                    <tr key={`${r.when}${r.example}`}>
-                                        <td>{r.when}</td>
-                                        <td lang="ko">{r.rule}</td>
-                                        <td lang="ko">{r.example}</td>
-                                    </tr>
-                                ))}
-                            </tbody>
-                        </table>
-                    </div>
-
-                    <h2 id="how-to-use">How to use it</h2>
-                    {g.usage.map((para) => <p key={para}>{para}</p>)}
-
-                    <h2 id="examples">Examples</h2>
-                    <p>Tap a word to see what it means and save it to your flashcards.</p>
-                    {g.examples.map((ex) => (
-                        <div key={ex.en} className={own.example}>
-                            {ex.context && <p className={own.context}>{ex.context}</p>}
-                            <Example words={ex.words} translation={ex.en} />
+                            <h2 id="examples">Examples</h2>
+                            <p>Tap a word to see what it means and save it to your flashcards.</p>
+                            {g.examples.map((ex) => (
+                                <div key={ex.en} className={own.example}>
+                                    {ex.context && <p className={own.context}>{ex.context}</p>}
+                                    <Example words={ex.words} translation={ex.en} />
+                                </div>
+                            ))}
+                            {g.compare?.length > 0 && (
+                                <>
+                                    <h2 id="compare">Don&rsquo;t mix it up with</h2>
+                                    {g.compare.map((c) => (
+                                        <p key={c.form}><strong lang="ko">{c.form}</strong>: {c.note}</p>
+                                    ))}
+                                </>
+                            )}
+                            {g.mistakes?.length > 0 && (
+                                <>
+                                    <h2 id="mistakes">Common mistakes</h2>
+                                    {g.mistakes.map((m) => <p key={m}>{m}</p>)}
+                                </>
+                            )}
+                            {g.guide && (
+                                <p>
+                                    Want the basics first? Read{' '}
+                                    <Link href={`/learn/${g.guide.meta.slug}`}>{g.guide.meta.shortTitle || g.guide.meta.title}</Link>.
+                                </p>
+                            )}
                         </div>
-                    ))}
-                    {g.compare?.length > 0 && (
-                        <>
-                            <h2 id="compare">Don&rsquo;t mix it up with</h2>
-                            {g.compare.map((c) => (
-                                <p key={c.form}><strong lang="ko">{c.form}</strong>: {c.note}</p>
-                            ))}
-                        </>
-                    )}
-                    {g.mistakes?.length > 0 && (
-                        <>
-                            <h2 id="mistakes">Common mistakes</h2>
-                            {g.mistakes.map((m) => <p key={m}>{m}</p>)}
-                        </>
-                    )}
-                    {g.guide && (
-                        <p>
-                            Want the basics first? Read{' '}
-                            <Link href={`/learn/${g.guide.meta.slug}`}>{g.guide.meta.shortTitle || g.guide.meta.title}</Link>.
-                        </p>
-                    )}
+
+                        {g.faq?.length > 0 && (
+                            <section className={styles.faq}>
+                                <h2 className={styles.sectionTitle} id="faq">Questions learners ask</h2>
+                                {g.faq.map(({ q, a }) => (
+                                    <details key={q} className={styles.faqItem}>
+                                        <summary>{q}</summary>
+                                        <p>{a}</p>
+                                    </details>
+                                ))}
+                            </section>
+                        )}
+
+                        {related.length > 0 && (
+                            <section>
+                                <h2 className={styles.sectionTitle}>Related grammar</h2>
+                                <ul className={styles.cards}>
+                                    {related.map((r) => (
+                                        <li key={r.slug}>
+                                            <Link href={patternHref(r)} className={styles.card}>
+                                                <span className={styles.cardTitle} lang="ko">{r.form}</span>
+                                                <span className={styles.cardDek}>{r.meaning}</span>
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+                    </article>
                 </div>
 
-                {g.faq?.length > 0 && (
-                    <section className={styles.faq}>
-                        <h2 className={styles.sectionTitle} id="faq">Questions learners ask</h2>
-                        {g.faq.map(({ q, a }) => (
-                            <details key={q} className={styles.faqItem}>
-                                <summary>{q}</summary>
-                                <p>{a}</p>
-                            </details>
-                        ))}
-                    </section>
-                )}
+                <Reviews stats={stats} />
 
-                <SignUpCta source="grammar_page" title={`Save ${g.form} and review it later`} />
-
-                {related.length > 0 && (
-                    <section>
-                        <h2 className={styles.sectionTitle}>Related grammar</h2>
-                        <ul className={styles.cards}>
-                            {related.map((r) => (
-                                <li key={r.slug}>
-                                    <Link href={patternHref(r)} className={styles.card}>
-                                        <span className={styles.cardTitle} lang="ko">{r.form}</span>
-                                        <span className={styles.cardDek}>{r.meaning}</span>
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                )}
-            </article>
+                <FinalCta source="grammar_page" title={`Found ${g.form} in a drama or a song?`}>
+                    <p className={al.finalSub}>Paste the whole line. Hanbok explains every word and ending in it.</p>
+                    <PasteBox lang="ko" source="grammar_page" id="grammar-try-bottom" tone="dark" placeholder="Paste the line here" />
+                </FinalCta>
+            </div>
+            <StickyTry source="grammar_page" title={`See ${g.form} in your own line`} />
         </LearnShell>
     );
 }
