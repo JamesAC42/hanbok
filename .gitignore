@@ -59,3 +59,4 @@ package-lock.json
 .deploy-log
 .deploy-prev-sha
 .deploy.lock
+dump.rdb
