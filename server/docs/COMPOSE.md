@@ -7,10 +7,14 @@ language they study, and gets it graded. Page: `/compose`. Server:
 ## Pipeline
 
 1. **Sentence sets** (`compose/prompts.js`, `POST /api/compose/set`), 8 at a time:
-   - `level`: written by `COMPOSE_PROMPT_MODEL` (default `gemini-3.8-flash`, falls back to the grader model) for the chosen level, using the learner's saved words and grammar and their most common recent mistake types (`weakSpots`, from `compose_attempts`).
+   - `level`: written by `COMPOSE_PROMPT_MODEL` (default `gemini-3.5-flash`, which starts streaming in about 1.5 s where 3.8 took about 9 s; falls back to the grader model) for the chosen level, using the learner's saved words and grammar and their most common recent mistake types (`weakSpots`, from `compose_attempts`).
    - `grammar`: one sentence per saved grammar point (`saved_grammar`).
    - `mine`: sentences the learner analyzed (`sentences`), shown as the translation; the original is the reference. No model call.
    Each prompt keeps 2-3 reference answers server side (`compose_prompts`, TTL 30 days); the page never sees them before answering.
+   - **Streaming:** `POST /api/compose/set` answers with NDJSON (`{type:"start"}`, one `{type:"prompt"}` per sentence as Gemini writes it, then `done` or `error`). The page shows sentence 1 as soon as it arrives (about 2 s cold) and the rest fill in while the learner answers.
+   - **Prefetch:** after a set starts (and when the setup page settles on a level/source, `POST /api/compose/prefetch`), the next set is built in the background with status `ready` (max 4 per user, not for `mine`). Start claims the oldest matching ready set, so it opens instantly.
+   - **Resume:** a set stays `active` until finished (`POST /api/compose/sets/:setId/finish`) or a new one starts. `GET /api/compose/active` feeds the "Set in progress" card; closing a set no longer loses it.
+   - **Review:** `GET /api/compose/sets` lists past sets with average, answered and mistakes; `GET /api/compose/sets/:setId` returns every sentence with its attempts, and `/compose/set/:setId` shows them with a "Break it down" link into the analyzer.
 2. **Grading** (`compose/grade.js`, `POST /api/compose/grade`):
    - An answer that matches a reference after stripping spaces and punctuation is "perfect" with no model call.
    - Otherwise `COMPOSE_GRADE_MODEL` (default `gpt-5.5`, reasoning `COMPOSE_GRADE_EFFORT=low`) returns a strict-JSON verdict: score, meaning check, naturalness 1-5, every mistake copied verbatim from the answer with type, severity (error / style) and an explanation, a minimally corrected version, a native version (+ romanization), up to 2 alternatives, and what the learner got right. If it fails or times out, the same schema goes to `COMPOSE_FALLBACK_MODEL` (default `gemini-3.8-flash`).

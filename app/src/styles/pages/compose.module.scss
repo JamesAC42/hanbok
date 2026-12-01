@@ -323,3 +323,105 @@
 // Text in the language being learned: always the sans face so marks,
 // badges and the Montserrat UI line up (the site's .korean class is serif).
 .tl { font-family: var(--font-kr-sans), 'Noto Sans JP', 'Noto Sans SC', var(--font-display), sans-serif; }
+
+// ---------- Painted hero ----------
+.heroArt {
+    position: relative; border-radius: 24px; overflow: hidden; margin-bottom: 1.25rem; min-height: 340px;
+    display: flex; align-items: flex-start; background: #2b3f9e;
+    @media screen and (max-width: 725px) { flex-direction: column; min-height: 0; background: #1d2a72; }
+    // Darken the sky side so the headline reads, fading out toward the art.
+    &::before {
+        content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+        background: linear-gradient(95deg, rgba(16, 24, 80, .62) 0%, rgba(16, 24, 80, .35) 40%, rgba(16, 24, 80, 0) 68%);
+        @media screen and (max-width: 725px) { display: none; }
+    }
+    border: 2px solid color-mix(in srgb, #1d2a6b 40%, var(--bp-line));
+    @media screen and (max-width: 725px) { min-height: 0; border-radius: 20px; flex-direction: column; }
+}
+.heroImg {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 68%;
+    @media screen and (max-width: 725px) { position: static; display: block; height: auto; aspect-ratio: 16 / 10; object-position: center 60%; }
+}
+.heroCopy {
+    position: relative; z-index: 2; max-width: 600px; padding: 2.1rem 2.2rem 2.4rem; color: #fff;
+    @media screen and (max-width: 725px) {
+        max-width: none; padding: 1rem 1.1rem 1.2rem;
+    }
+}
+.heroKicker { @include bp-label; color: #ffd27a; letter-spacing: .1em; }
+.heroTitle {
+    @include bp-title; color: #fff; font-size: 2.6rem; margin: .3rem 0 .55rem; text-shadow: 0 2px 0 rgba(10, 16, 60, .35);
+    @media screen and (max-width: 725px) { font-size: 1.75rem; margin-bottom: .3rem; }
+}
+.heroDek {
+    margin: 0; font-size: 1.04rem; line-height: 1.55; font-weight: 600; color: rgba(255, 255, 255, .92); max-width: 44ch;
+    @media screen and (max-width: 725px) { font-size: .9rem; line-height: 1.45; }
+}
+
+// ---------- Resume ----------
+.resumeCard {
+    @include bp-card; display: flex; align-items: center; gap: 1.25rem; padding: 1.1rem 1.25rem; margin-bottom: 1rem;
+    border-color: color-mix(in srgb, var(--bp-pink) 45%, var(--background)); background: var(--bp-pink-soft);
+    @media screen and (max-width: 725px) { flex-direction: column; align-items: stretch; gap: .8rem; }
+}
+.resumeBody {
+    flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .3rem;
+    strong { font-size: 1.15rem; }
+    p { margin: 0; color: var(--bp-ink2); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}
+.resumeBar { @include bp-bar(var(--bp-pink), 10px); margin-top: .3rem; }
+.resumeActions { display: flex; flex-direction: column; align-items: center; gap: .5rem; flex-shrink: 0; }
+.linkBtn {
+    border: 0; background: none; color: var(--bp-ink2); font: 800 .78rem var(--font-display); text-transform: uppercase; letter-spacing: .05em; cursor: pointer;
+    &:hover { color: var(--foreground); text-decoration: underline; }
+}
+
+// ---------- History ----------
+.history { margin-top: 2.25rem; }
+.historyHead { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: .7rem; }
+.sectionTitle { @include bp-title; font-size: 1.6rem; margin: 0; }
+.historyList { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .55rem; }
+.historyRow {
+    @include bp-press-card; width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: .9rem; padding: .75rem 1rem;
+    text-decoration: none; color: var(--foreground); font-family: var(--font-display); text-align: left;
+}
+.historyScore {
+    width: 3rem; height: 3rem; border-radius: 14px; flex-shrink: 0; display: grid; place-items: center; font: 400 1.35rem var(--font-lilita);
+    background: var(--bp-soft);
+    &[data-tone="und"] { background: var(--bp-und-soft); color: var(--bp-und-d); }
+    &[data-tone="keep"] { background: var(--bp-keep-soft); color: var(--bp-keep-d); }
+    &[data-tone="rev"] { background: var(--bp-rev-soft); color: var(--bp-rev-d); }
+    &[data-tone="skip"] { color: var(--bp-ink2); }
+}
+.historyText { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .15rem; b { font-weight: 800; text-transform: capitalize; } small { color: var(--bp-ink2); font-weight: 600; } }
+.historyGo { font: 800 .78rem var(--font-display); text-transform: uppercase; letter-spacing: .05em; color: var(--bp-read); white-space: nowrap; }
+
+// ---------- Summary / review list ----------
+.summaryCard { text-align: left; align-items: stretch; }
+.summaryHead {
+    display: flex; align-items: center; gap: 1rem; margin-bottom: .5rem;
+    .summaryBird { width: 96px; flex-shrink: 0; }
+    .title { margin: .15rem 0 .2rem; font-size: 2rem; }
+    @media screen and (max-width: 725px) { .summaryBird { width: 72px; } .title { font-size: 1.5rem; } }
+}
+.summaryScore { text-align: left; margin: 0; }
+.summaryWeak { text-align: left; }
+.reviewHint { margin: 0 0 .6rem; color: var(--bp-ink2); font-weight: 600; font-size: .92rem; }
+.reviewList { list-style: none; margin: 0 0 1.25rem; padding: 0; display: flex; flex-direction: column; gap: .5rem; }
+.reviewItem {
+    border: 2px solid var(--bp-line); border-radius: 16px; overflow: hidden; background: var(--bp-card);
+    &[data-open="y"] { border-color: var(--bp-read-line); }
+}
+.reviewRow {
+    width: 100%; display: flex; align-items: center; gap: .8rem; padding: .7rem .95rem; border: 0; background: none; cursor: pointer;
+    text-align: left; font-family: var(--font-display); color: var(--foreground);
+    &:hover { background: var(--bp-soft); }
+}
+.reviewYours { color: var(--bp-ink2); font-weight: 600 !important; text-decoration: none; }
+.reviewNative { color: var(--bp-read) !important; }
+.chev { font: 800 1.2rem var(--font-display); color: var(--bp-ink2); width: 1rem; text-align: center; }
+.reviewBody { padding: 0 .95rem 1rem; display: flex; flex-direction: column; gap: .75rem; }
+.reviewActions { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+.reviewTries { color: var(--bp-ink2); font-weight: 700; font-size: .88rem; }
+.result[data-compact="y"] { border-width: 0; padding: 0; background: none; animation: none; }
+.backLink { display: inline-block; margin-bottom: 1rem; color: var(--bp-read); font-weight: 800; text-decoration: none; &:hover { text-decoration: underline; } }

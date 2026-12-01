@@ -126,6 +126,9 @@ async function connectToDatabase() {
     await safeCreateIndex('compose_prompts', { promptId: 1 });
     await safeCreateIndex('compose_prompts', { createdAt: 1 }, { expireAfterSeconds: 60 * 60 * 24 * 30 });
     await safeCreateIndex('compose_sets', { userId: 1, createdAt: -1 });
+    await safeCreateIndex('compose_sets', { setId: 1 });
+    await safeCreateIndex('compose_sets', { userId: 1, status: 1, language: 1 });
+    await safeCreateIndex('compose_attempts', { setId: 1 });
     await safeCreateIndex('speak_sessions', { startedAt: -1 });
     await safeCreateIndex('speak_sessions', { userId: 1, startedAt: -1 });
     await safeCreateIndex('speak_sessions', { sessionId: 1 });

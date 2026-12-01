@@ -54,7 +54,7 @@ function PlayButton({ attemptId, which, label = 'Play' }) {
     );
 }
 
-export default function ComposeResult({ attempt, language, prompt }) {
+export default function ComposeResult({ attempt, language, prompt, compact = false }) {
     const { result, answer, attemptId } = attempt;
     const fc = styles.tl;
     const tone = TONE[result.verdict] || 'keep';
@@ -65,7 +65,7 @@ export default function ComposeResult({ attempt, language, prompt }) {
     const showNative = result.natural && !sameSentence(result.natural, result.corrected);
 
     return (
-        <div className={`${styles.result} bp-motion`} data-tone={tone}>
+        <div className={`${styles.result} bp-motion`} data-tone={tone} data-compact={compact ? 'y' : 'n'}>
             <div className={styles.resultHead}>
                 <ScoreRing score={result.score} tone={tone} />
                 <div className={styles.resultHeadText}>
@@ -74,7 +74,7 @@ export default function ComposeResult({ attempt, language, prompt }) {
                 </div>
             </div>
 
-            <div className={styles.meters}>
+            {!compact && <div className={styles.meters}>
                 <div className={styles.meterTile} data-ok={result.meaning?.ok ? 'yes' : 'no'}>
                     <span className={styles.label}>Meaning</span>
                     <b>{result.meaning?.ok ? 'Comes through' : 'Got lost'}</b>
@@ -92,7 +92,7 @@ export default function ComposeResult({ attempt, language, prompt }) {
                     </span>
                     {result.naturalness?.note && <small>{result.naturalness.note}</small>}
                 </div>
-            </div>
+            </div>}
 
             <section className={styles.paper} aria-label="Your answer, marked">
                 <span className={styles.label}>Your answer{attempt.input === 'voice' ? ' (spoken)' : ''}</span>
@@ -144,6 +144,9 @@ export default function ComposeResult({ attempt, language, prompt }) {
                             {result.naturalRomanization && <small className={styles.roman}>{result.naturalRomanization}</small>}
                         </span>
                         <PlayButton attemptId={attemptId} which="natural" />
+                        <a className={styles.playBtn} href={`/analyze?text=${encodeURIComponent(result.natural)}`} target="_blank" rel="noopener" aria-label="Break it down in the analyzer" title="Break it down">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.5 3a6.5 6.5 0 0 1 5.25 10.33l5.46 5.46a1 1 0 0 1-1.42 1.42l-5.46-5.46A6.5 6.5 0 1 1 9.5 3Zm0 2a4.5 4.5 0 1 0 0 9a4.5 4.5 0 0 0 0-9Z" /></svg>
+                        </a>
                     </div>
                 )}
                 {result.alternatives?.map((alt, i) => (

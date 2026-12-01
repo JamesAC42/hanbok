@@ -5,7 +5,8 @@
 // - mine:    sentences they analyzed themselves, shown as the translation, so
 //            they rebuild sentences they've already studied.
 const crypto = require('crypto');
-const { promptCall } = require('./llm');
+const { promptCall, streamGemini, PROMPT_MODEL } = require('./llm');
+const { parsePartialJson } = require('../lib/partialJson');
 const { nameOf } = require('./languages');
 
 const LEVELS = ['beginner', 'intermediate', 'advanced'];
@@ -108,7 +109,12 @@ const cleanItem = (it) => ({
     hints: (it.hints || []).filter((h) => h && h.word).map((h) => ({ word: String(h.word).slice(0, 40), meaning: String(h.meaning || '').slice(0, 80) })).slice(0, 3),
 });
 
-const fromLLM = async (db, { userId, language, nativeLanguage, level, source }) => {
+const validItem = (i) => i.native && i.references.length;
+
+// Writes the set with Gemini, streamed: onItem fires for each exercise as soon
+// as the model has finished it, so the page can show the first sentence while
+// the rest are still being written. Falls back to a plain call.
+const fromLLM = async (db, { userId, language, nativeLanguage, level, source }, { onItem } = {}) => {
     const [{ words, grammar: allGrammar }, weak] = await Promise.all([
         learnerItems(db, userId, language),
         weakSpots(db, userId, language),
@@ -122,13 +128,50 @@ const fromLLM = async (db, { userId, language, nativeLanguage, level, source }) 
     }
     const shuffledWords = [...words].sort(() => Math.random() - 0.5).slice(0, 15);
     const count = source === 'grammar' ? grammar.length : SET_SIZE;
-    const { data, model } = await promptCall({
+    const args = {
         name: 'exercises',
         schema: SET_SCHEMA,
         system: setSystem({ language, nativeLanguage, level, source }),
         user: setUser({ count, words: shuffledWords, grammar, weak, source }),
-    });
-    const items = (data.items || []).map(cleanItem).filter((i) => i.native && i.references.length).slice(0, count);
+    };
+
+    const items = [];
+    const emit = async (raw) => {
+        const it = cleanItem(raw || {});
+        if (!validItem(it) || items.length >= count) return;
+        items.push(it);
+        if (onItem) await onItem(it, items.length - 1);
+    };
+    let model = PROMPT_MODEL;
+    try {
+        let seen = 0;
+        let queue = Promise.resolve();
+        const data = await streamGemini({
+            ...args,
+            model: PROMPT_MODEL,
+            onText: (raw) => {
+                // An item is finished once the next one has started.
+                const partial = parsePartialJson(raw);
+                const list = Array.isArray(partial?.items) ? partial.items : [];
+                while (seen < list.length - 1) {
+                    const it = list[seen++];
+                    queue = queue.then(() => emit(it));
+                }
+            },
+        });
+        await queue;
+        const list = data.items || [];
+        for (; seen < list.length; seen++) await emit(list[seen]);
+    } catch (e) {
+        if (items.length) {
+            console.error('compose: prompt stream broke after', items.length, 'items', e.message);
+        } else {
+            console.error('compose: prompt stream failed, falling back', e.message);
+            const out = await promptCall(args);
+            model = out.model;
+            for (const it of out.data.items || []) await emit(it);
+        }
+    }
     return { items, model, weak };
 };
 
@@ -155,17 +198,87 @@ const fromMine = async (db, { userId, language, nativeLanguage }) => {
     return { items, model: 'library', empty: items.length ? null : 'mine' };
 };
 
-const buildSet = async (db, { userId, language, nativeLanguage, level, source }) => {
-    const out = source === 'mine'
-        ? await fromMine(db, { userId, language, nativeLanguage })
-        : await fromLLM(db, { userId, language, nativeLanguage, level, source });
-    const setId = newId();
-    const now = new Date();
-    const docs = out.items.map((it, i) => ({
-        promptId: newId(), setId, index: i, userId, language, nativeLanguage, level, source, ...it, model: out.model, createdAt: now,
-    }));
-    if (docs.length) await db.collection('compose_prompts').insertMany(docs);
-    return { setId, empty: out.empty || null, weak: out.weak || [], prompts: docs.map(publicPrompt) };
+// A set row plus its prompts. status: ready (made ahead, unclaimed),
+// active (being answered), done.
+const createSet = async (db, { userId, language, nativeLanguage, level, source }, status) => {
+    const set = { setId: newId(), userId, language, nativeLanguage, level, source, status, size: 0, createdAt: new Date() };
+    if (status === 'active') set.startedAt = set.createdAt;
+    await db.collection('compose_sets').insertOne(set);
+    return set;
+};
+
+const savePrompt = async (db, set, item, index, model) => {
+    const doc = {
+        promptId: newId(), setId: set.setId, index, userId: set.userId, language: set.language, nativeLanguage: set.nativeLanguage,
+        level: set.level, source: set.source, ...item, model, createdAt: new Date(),
+    };
+    await db.collection('compose_prompts').insertOne(doc);
+    return doc;
+};
+
+// Build a whole set. onPrompt (optional) gets each saved prompt as it is ready.
+const buildSet = async (db, params, { status = 'active', onPrompt } = {}) => {
+    const set = await createSet(db, params, status);
+    const docs = [];
+    let chain = Promise.resolve();
+    const store = (item, index, model) => {
+        chain = chain.then(async () => {
+            const doc = await savePrompt(db, set, item, index, model);
+            docs.push(doc);
+            if (onPrompt) await onPrompt(publicPrompt(doc), set.setId);
+        });
+        return chain;
+    };
+    let out;
+    if (params.source === 'mine') {
+        out = await fromMine(db, params);
+        for (let i = 0; i < out.items.length; i++) await store(out.items[i], i, out.model);
+    } else {
+        out = await fromLLM(db, params, { onItem: (item, i) => store(item, i, PROMPT_MODEL) });
+    }
+    await chain;
+    await db.collection('compose_sets').updateOne({ setId: set.setId }, { $set: { size: docs.length, model: out.model } });
+    if (!docs.length) await db.collection('compose_sets').deleteOne({ setId: set.setId });
+    return { setId: set.setId, empty: out.empty || null, weak: out.weak || [], prompts: docs.map(publicPrompt) };
+};
+
+const READY_MAX_AGE_MS = 3 * 24 * 60 * 60 * 1000;
+const readyQuery = ({ userId, language, nativeLanguage, level, source }) => ({
+    userId, language, nativeLanguage, source, ...(source === 'mine' ? {} : { level }),
+    status: 'ready', size: { $gt: 0 }, createdAt: { $gte: new Date(Date.now() - READY_MAX_AGE_MS) },
+});
+
+// Take a set that was written ahead of time, if one is waiting.
+const claimReadySet = async (db, params) => {
+    const set = await db.collection('compose_sets').findOneAndUpdate(
+        readyQuery(params),
+        { $set: { status: 'active', startedAt: new Date() } },
+        { sort: { createdAt: 1 }, returnDocument: 'after' },
+    );
+    if (!set) return null;
+    const prompts = await db.collection('compose_prompts').find({ setId: set.setId }).sort({ index: 1 }).toArray();
+    if (!prompts.length) return null;
+    return { setId: set.setId, prompts: prompts.map(publicPrompt) };
+};
+
+// Write a set ahead of time so the next Start is instant. One waiting set per
+// combination, a few per learner, never two at once for the same combination.
+const inFlight = new Set();
+const prefetchSet = async (db, params) => {
+    if (params.source === 'mine') return false;
+    const key = [params.userId, params.language, params.nativeLanguage, params.level, params.source].join('|');
+    if (inFlight.has(key)) return true;
+    const [have, total] = await Promise.all([
+        db.collection('compose_sets').countDocuments(readyQuery(params)),
+        db.collection('compose_sets').countDocuments({ userId: params.userId, status: 'ready' }),
+    ]);
+    if (have > 0) return true;
+    if (total >= 4) return false;
+    inFlight.add(key);
+    buildSet(db, params, { status: 'ready' })
+        .catch((e) => console.error('compose: prefetch failed', e.message))
+        .finally(() => inFlight.delete(key));
+    return true;
 };
 
 // What the page sees before answering: no reference answers.
@@ -173,4 +286,4 @@ const publicPrompt = (p) => ({
     promptId: p.promptId, native: p.native, context: p.context, focus: p.focus, hints: p.hints, source: p.source, level: p.level,
 });
 
-module.exports = { buildSet, publicPrompt, weakSpots, LEVELS, SOURCES, SET_SIZE, SET_SCHEMA, setSystem, setUser, cleanItem };
+module.exports = { buildSet, claimReadySet, prefetchSet, publicPrompt, weakSpots, LEVELS, SOURCES, SET_SIZE, SET_SCHEMA, setSystem, setUser, cleanItem };
