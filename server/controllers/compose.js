@@ -151,7 +151,9 @@ const loadSetDetail = async (db, set) => {
     attempts.forEach((a) => { (byPrompt[a.promptId] = byPrompt[a.promptId] || []).push(a); });
     const items = prompts.map((p) => {
         const tries = (byPrompt[p.promptId] || []).map((a) => ({ ...a, references: p.references }));
-        return { prompt: publicPrompt(p), attempts: tries, revealed: p.revealedAt ? p.references : null, references: tries.length || p.revealedAt ? p.references : null };
+        // Answers stay hidden while the set can still be played; once it is done, every sentence shows them.
+        const open = tries.length || p.revealedAt || set.status === 'done';
+        return { prompt: publicPrompt(p), attempts: tries, revealed: p.revealedAt ? p.references : null, references: open ? p.references : null };
     });
     const done = items.filter((it) => it.attempts.length || it.revealed).length;
     return {
@@ -304,6 +306,16 @@ const audio = async (req, res) => {
     const which = Object.keys(AUDIO_FIELDS).includes(req.body?.which) ? req.body.which : 'natural';
     try {
         const db = getDb();
+        // A reference answer of a sentence the learner revealed, or of a finished set (skipped sentences).
+        if (req.body?.promptId) {
+            const prompt = await db.collection('compose_prompts').findOne({ promptId: str(req.body.promptId, 40), userId: req.session.user.userId });
+            if (!prompt) return res.status(404).json({ success: false, error: 'Not found' });
+            const set = prompt.revealedAt ? null : await db.collection('compose_sets').findOne({ setId: prompt.setId }, { projection: { status: 1 } });
+            if (!prompt.revealedAt && set?.status !== 'done') return res.status(403).json({ success: false, error: 'Answer it first' });
+            const text = (prompt.references || [])[Math.max(0, Math.min(5, Number(req.body.ref) || 0))];
+            if (!text) return res.status(400).json({ success: false, error: 'Nothing to play' });
+            return res.json({ success: true, url: await speakText(text, prompt.language) });
+        }
         const attempt = await db.collection('compose_attempts').findOne({ attemptId: str(req.body?.attemptId, 40), userId: req.session.user.userId });
         if (!attempt) return res.status(404).json({ success: false, error: 'Not found' });
         const text = AUDIO_FIELDS[which](attempt);

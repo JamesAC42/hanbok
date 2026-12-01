@@ -74,11 +74,11 @@ function Hero({ lang, langName, nativeName }) {
                 <img src={`/images/compose/${art}-desk.webp`} alt="" className={styles.heroImg} />
             </picture>
             <div className={styles.heroCopy}>
-                <span className={styles.heroKicker}>Composition practice</span>
-                <h1 className={styles.heroTitle}>Write it in {langName}</h1>
+                <span className={styles.heroKicker}>Compose · composition practice</span>
+                <h1 className={styles.heroTitle}>Build your own {langName} sentences</h1>
                 <p className={styles.heroDek}>
-                    Reading teaches you to recognize {langName}. Building sentences yourself is how you learn to speak it.
-                    Write each {nativeName} sentence in {langName} and get every mistake marked, plus how a native would say it.
+                    You get a sentence in {nativeName} and write it or say it in {langName}. Every mistake comes back marked and explained,
+                    with how a native speaker would say it.
                 </p>
             </div>
         </header>
@@ -86,38 +86,82 @@ function Hero({ lang, langName, nativeName }) {
 }
 
 // Real, citable findings only. Keep the numbers exactly as published.
-const RESEARCH = [
-    {
-        big: '61% vs 40%',
-        body: 'A week after studying a passage, students who practiced recalling it remembered 61%. Students who reread it remembered 40%.',
-        cite: 'Roediger & Karpicke, Psychological Science, 2006',
-    },
-    {
-        big: 'Output hypothesis',
-        body: 'Merrill Swain found French immersion students in Canada who heard French for years still kept the same grammar errors when they spoke. Her output hypothesis: producing the language is what shows you the gaps.',
-        cite: 'Swain, 1985 and 1993',
-    },
-    {
-        big: '21 studies',
-        body: 'A review of 21 studies on correcting learners\' writing found that the corrections made their later writing more accurate.',
-        cite: 'Kang & Han, Modern Language Journal, 2015',
-    },
-];
+const CITES = {
+    recall: 'Roediger & Karpicke, Psychological Science, 2006',
+    output: 'Swain, 1985 and 1993',
+    feedback: 'Kang & Han, Modern Language Journal, 2015',
+};
 
-function WhyItWorks({ langName }) {
+function scrollToStart() {
+    document.getElementById('compose-start')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// The research, drawn. Open on the first visit, a one-line bar after that.
+function WhyItWorks({ langName, nativeName }) {
+    const [open, setOpen] = useState(null);
+    useEffect(() => {
+        let seen = false;
+        try { seen = localStorage.getItem('composeWhySeen') === '1'; } catch { /* private mode */ }
+        setOpen(!seen);
+        store('composeWhySeen', '1');
+    }, []);
+    if (open === null) return null;
+    if (!open) {
+        return (
+            <button type="button" className={styles.whyBar} onClick={() => setOpen(true)} aria-expanded="false">
+                <span className={styles.whyBarDots} aria-hidden="true"><i /><i /><i /></span>
+                <span><b>Why building sentences works</b> · 3 research findings</span>
+                <span className={styles.whyBarGo}>Show</span>
+            </button>
+        );
+    }
     return (
-        <section className={styles.why}>
-            <h2 className={styles.sectionTitle}>Why writing sentences works</h2>
-            <p className={styles.whyDek}>Having to come up with the {langName} yourself is harder than recognizing it, and the research says that effort is what makes it stick.</p>
-            <ul className={styles.whyGrid}>
-                {RESEARCH.map((r) => (
-                    <li key={r.cite} className={styles.whyItem}>
-                        <b>{r.big}</b>
-                        <p>{r.body}</p>
-                        <small>{r.cite}</small>
-                    </li>
-                ))}
-            </ul>
+        <section className={`${styles.why} bp-motion`} aria-labelledby="compose-why">
+            <div className={styles.whyHead}>
+                <div>
+                    <span className={styles.label}>The research</span>
+                    <h2 className={styles.sectionTitle} id="compose-why">Why building sentences works</h2>
+                </div>
+                <button type="button" className={styles.linkBtn} onClick={() => setOpen(false)} aria-expanded="true">Hide</button>
+            </div>
+
+            <div className={styles.whyGrid}>
+                <figure className={styles.whyItem}>
+                    <span className={styles.whyKicker}>Remembered a week later</span>
+                    <div className={styles.bars}>
+                        <div className={styles.barRow}><span>Reread it</span><div className={styles.barTrack}><i style={{ width: '40%' }} /></div><b>40%</b></div>
+                        <div className={styles.barRow} data-hi="y"><span>Recalled it</span><div className={styles.barTrack}><i style={{ width: '61%' }} /></div><b>61%</b></div>
+                    </div>
+                    <p>Students who practiced pulling a passage out of memory kept half again as much as students who studied it again.</p>
+                    <figcaption>{CITES.recall}</figcaption>
+                </figure>
+
+                <figure className={styles.whyItem}>
+                    <span className={styles.whyKicker}>The output hypothesis</span>
+                    <div className={styles.flowPair}>
+                        <div><span>Listening, reading</span><b>You understand</b></div>
+                        <div data-hi="y"><span>Speaking, writing</span><b>You find the gaps</b></div>
+                    </div>
+                    <p>Canadian students in French immersion heard French for years and still kept the same grammar errors. Merrill Swain argued that producing the language is what exposes them.</p>
+                    <figcaption>{CITES.output}</figcaption>
+                </figure>
+
+                <figure className={styles.whyItem}>
+                    <span className={styles.whyKicker}>Corrections that stick</span>
+                    <div className={styles.dots} aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <i key={i} />)}</div>
+                    <p>A review of 21 studies found that correcting learners&apos; writing made what they wrote afterwards more accurate.</p>
+                    <figcaption>{CITES.feedback}</figcaption>
+                </figure>
+            </div>
+
+            <div className={styles.whyFoot}>
+                <ol className={styles.whySteps}>
+                    <li><b>1</b> Read it in {nativeName}</li>
+                    <li><b>2</b> Write or say it in {langName}</li>
+                    <li><b>3</b> See every fix</li>
+                </ol>
+                <button type="button" className={styles.checkBtn} onClick={scrollToStart}>Start a set</button>
+            </div>
         </section>
     );
 }
@@ -215,9 +259,8 @@ export default function ComposePage() {
     useEffect(() => {
         if (stage === 'waiting' && index < items.length) setStage('answer');
         if (stage === 'waiting' && !streaming && index >= items.length) {
-            if (setId) post(`/api/compose/sets/${setId}/finish`, {}).catch(() => {});
             setIndex(Math.max(0, items.length - 1));
-            setStage('summary');
+            showSummary(setId);
         }
     }, [stage, index, items.length, streaming, setId]);
 
@@ -264,12 +307,22 @@ export default function ComposePage() {
         setStage(at < 0 ? 'summary' : 'answer');
     };
 
-    const finishSet = (id) => { if (id) post(`/api/compose/sets/${id}/finish`, {}).catch(() => {}); };
+    const finishSet = (id) => (id ? post(`/api/compose/sets/${id}/finish`, {}).catch(() => {}) : Promise.resolve());
 
-    const dropActive = () => {
+    // Finish first, so the review page loads with every answer shown.
+    const dropActive = async () => {
         if (!activeSet) return;
-        finishSet(activeSet.setId);
+        await finishSet(activeSet.setId);
         window.location.href = `/compose/set/${activeSet.setId}`;
+    };
+
+    // After a set ends, reload it from the server so skipped sentences come with their answers.
+    const showSummary = async (id) => {
+        setStage('summary');
+        await finishSet(id);
+        const d = await getJson(`/api/compose/sets/${encodeURIComponent(id)}`);
+        if (d.success && d.set) setItems(d.set.items);
+        load();
     };
 
     const submit = async (answer, input) => {
@@ -294,9 +347,7 @@ export default function ComposePage() {
         setError(null);
         if (index + 1 < items.length) { setIndex(index + 1); setStage('answer'); return; }
         if (streaming) { setIndex(index + 1); setStage('waiting'); return; }
-        finishSet(setId);
-        setStage('summary');
-        load();
+        showSummary(setId);
     };
 
     const close = () => { setStage('setup'); load(); };
@@ -313,12 +364,13 @@ export default function ComposePage() {
                 {stage === 'setup' || stage === 'loading' ? (
                     <>
                         <Hero lang={lang} langName={langName} nativeName={languageName(native)} />
+                        <WhyItWorks langName={langName} nativeName={languageName(native)} />
 
                         {error && <p className={styles.error} role="alert">{error}</p>}
 
                         {isAuthenticated && activeSet && <ResumeCard set={activeSet} onResume={resume} onDrop={dropActive} />}
 
-                        <section className={styles.panel}>
+                        <section className={styles.panel} id="compose-start">
                             <div className={styles.panelHead}>
                                 <h2 className={styles.sectionTitle}>{activeSet ? 'Start a new set' : 'Start a set'}</h2>
                                 <span className={styles.panelSub}>8 sentences, about 10 minutes. Type or speak your answers.</span>
@@ -385,8 +437,6 @@ export default function ComposePage() {
                                 {data.weak?.length > 0 && <>. Most of your mistakes were {data.weak.slice(0, 2).map((w) => (TYPE_LABELS[w.type] || w.type).toLowerCase()).join(' and ')}</>}.
                             </p>
                         )}
-
-                        <WhyItWorks langName={langName} />
 
                         {isAuthenticated && <SetHistory sets={history} onResume={resume} />}
                     </>

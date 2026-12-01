@@ -23,7 +23,7 @@ function Diffed({ from, to, kind }) {
     return insertedRuns(from, to).map((r, i) => (r.added ? <mark key={i} className={styles[`diff_${kind}`]}>{r.text}</mark> : <span key={i}>{r.text}</span>));
 }
 
-function PlayButton({ attemptId, which, label = 'Play' }) {
+export function PlayButton({ attemptId, which, promptId, refIndex = 0, label = 'Play' }) {
     const [state, setState] = useState('idle');
     const cache = useRef(null);
     const audio = useRef(null);
@@ -32,7 +32,7 @@ function PlayButton({ attemptId, which, label = 'Play' }) {
             setState('loading');
             if (!cache.current) {
                 const r = await fetch('/api/compose/audio', {
-                    method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ attemptId, which }),
+                    method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(promptId ? { promptId, ref: refIndex } : { attemptId, which }),
                 });
                 const d = await r.json();
                 if (!d.success) throw new Error();
@@ -48,7 +48,7 @@ function PlayButton({ attemptId, which, label = 'Play' }) {
         }
     };
     return (
-        <button type="button" className={styles.playBtn} onClick={play} disabled={!attemptId || state === 'loading'} aria-label={`${label} audio`} data-state={state}>
+        <button type="button" className={styles.playBtn} onClick={play} disabled={(!attemptId && !promptId) || state === 'loading'} aria-label={`${label} audio`} data-state={state}>
             {state === 'loading' ? <span className={styles.spinner} aria-hidden="true" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" fill="currentColor" /></svg>}
         </button>
     );

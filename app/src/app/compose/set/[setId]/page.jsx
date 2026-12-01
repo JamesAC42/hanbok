@@ -6,7 +6,7 @@ import Dashboard from '@/components/Dashboard';
 import ComposeSummary from '@/components/compose/ComposeSummary';
 import styles from '@/styles/pages/compose.module.scss';
 
-// One past Write it set, sentence by sentence, to study what went wrong.
+// One past Compose set, sentence by sentence, to study what went wrong.
 export default function ComposeSetReview() {
     const { setId } = useParams();
     const [set, setSet] = useState(undefined);
@@ -20,7 +20,7 @@ export default function ComposeSetReview() {
     return (
         <Dashboard>
             <div className={styles.page}>
-                <Link href="/compose" className={styles.backLink}>← Write it</Link>
+                <Link href="/compose" className={styles.backLink}>← Compose</Link>
                 {set === undefined && <p className={styles.weekLine}>Loading…</p>}
                 {set === null && <p className={styles.error}>That set could not be found. It may belong to another account.</p>}
                 {set && (

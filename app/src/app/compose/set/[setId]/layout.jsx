@@ -1,5 +1,5 @@
 export const metadata = {
-    title: 'Your Write it set',
+    title: 'Your Compose set',
     robots: { index: false },
 };
 
