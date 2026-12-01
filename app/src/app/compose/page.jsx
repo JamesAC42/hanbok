@@ -81,6 +81,11 @@ function Hero({ lang, langName, nativeName }) {
                     with how a native speaker would say it.
                 </p>
             </div>
+            <ol className={styles.heroSteps}>
+                <li><b>1</b><span>Read it in {nativeName}</span></li>
+                <li><b>2</b><span>Type or say it in {langName}</span></li>
+                <li><b>3</b><span>See every fix, and how a native says it</span></li>
+            </ol>
         </header>
     );
 }
@@ -92,12 +97,8 @@ const CITES = {
     feedback: 'Kang & Han, Modern Language Journal, 2015',
 };
 
-function scrollToStart() {
-    document.getElementById('compose-start')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 // The research, drawn. Open on the first visit, a one-line bar after that.
-function WhyItWorks({ langName, nativeName }) {
+function WhyItWorks() {
     const [open, setOpen] = useState(null);
     useEffect(() => {
         let seen = false;
@@ -110,58 +111,46 @@ function WhyItWorks({ langName, nativeName }) {
         return (
             <button type="button" className={styles.whyBar} onClick={() => setOpen(true)} aria-expanded="false">
                 <span className={styles.whyBarDots} aria-hidden="true"><i /><i /><i /></span>
-                <span><b>Why building sentences works</b> · 3 research findings</span>
+                <span><b>Why making sentences works</b> · what the research says</span>
                 <span className={styles.whyBarGo}>Show</span>
             </button>
         );
     }
     return (
         <section className={`${styles.why} bp-motion`} aria-labelledby="compose-why">
-            <div className={styles.whyHead}>
-                <div>
-                    <span className={styles.label}>The research</span>
-                    <h2 className={styles.sectionTitle} id="compose-why">Why building sentences works</h2>
+            <div className={styles.whyIntro}>
+                <span className={styles.whyKicker}>Why it works</span>
+                <h2 className={styles.whyTitle} id="compose-why">Why making sentences works</h2>
+                <p>Making a sentence yourself is harder than reading one. Studies keep finding that this effort is what makes a language stick.</p>
+                <button type="button" className={styles.whyHide} onClick={() => setOpen(false)} aria-expanded="true">Hide this</button>
+            </div>
+
+            <figure className={styles.whyItem}>
+                <span className={styles.whyKicker}>Testing beats rereading</span>
+                <div className={styles.bars}>
+                    <div className={styles.barRow}><span>Reread it</span><b>40%</b><div className={styles.barTrack}><i style={{ width: '40%' }} /></div></div>
+                    <div className={styles.barRow} data-hi="y"><span>Quizzed themselves</span><b>61%</b><div className={styles.barTrack}><i style={{ width: '61%' }} /></div></div>
                 </div>
-                <button type="button" className={styles.linkBtn} onClick={() => setOpen(false)} aria-expanded="true">Hide</button>
-            </div>
+                <p>A week later, students who quizzed themselves remembered 61% of a passage. Students who reread it remembered 40%.</p>
+                <figcaption>{CITES.recall}</figcaption>
+            </figure>
 
-            <div className={styles.whyGrid}>
-                <figure className={styles.whyItem}>
-                    <span className={styles.whyKicker}>Remembered a week later</span>
-                    <div className={styles.bars}>
-                        <div className={styles.barRow}><span>Reread it</span><div className={styles.barTrack}><i style={{ width: '40%' }} /></div><b>40%</b></div>
-                        <div className={styles.barRow} data-hi="y"><span>Recalled it</span><div className={styles.barTrack}><i style={{ width: '61%' }} /></div><b>61%</b></div>
-                    </div>
-                    <p>Students who practiced pulling a passage out of memory kept half again as much as students who studied it again.</p>
-                    <figcaption>{CITES.recall}</figcaption>
-                </figure>
+            <figure className={styles.whyItem}>
+                <span className={styles.whyKicker}>Hearing isn&apos;t enough</span>
+                <div className={styles.flowPair}>
+                    <div><span>Hearing it</span><b>You understand</b></div>
+                    <div data-hi="y"><span>Saying it</span><b>You find your mistakes</b></div>
+                </div>
+                <p>Kids in Canadian French immersion heard French all day but rarely spoke it, and many kept the same grammar mistakes for years. Merrill Swain&apos;s conclusion: you find your mistakes by speaking and writing.</p>
+                <figcaption>{CITES.output}</figcaption>
+            </figure>
 
-                <figure className={styles.whyItem}>
-                    <span className={styles.whyKicker}>The output hypothesis</span>
-                    <div className={styles.flowPair}>
-                        <div><span>Listening, reading</span><b>You understand</b></div>
-                        <div data-hi="y"><span>Speaking, writing</span><b>You find the gaps</b></div>
-                    </div>
-                    <p>Canadian students in French immersion heard French for years and still kept the same grammar errors. Merrill Swain argued that producing the language is what exposes them.</p>
-                    <figcaption>{CITES.output}</figcaption>
-                </figure>
-
-                <figure className={styles.whyItem}>
-                    <span className={styles.whyKicker}>Corrections that stick</span>
-                    <div className={styles.dots} aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <i key={i} />)}</div>
-                    <p>A review of 21 studies found that correcting learners&apos; writing made what they wrote afterwards more accurate.</p>
-                    <figcaption>{CITES.feedback}</figcaption>
-                </figure>
-            </div>
-
-            <div className={styles.whyFoot}>
-                <ol className={styles.whySteps}>
-                    <li><b>1</b> Read it in {nativeName}</li>
-                    <li><b>2</b> Write or say it in {langName}</li>
-                    <li><b>3</b> See every fix</li>
-                </ol>
-                <button type="button" className={styles.checkBtn} onClick={scrollToStart}>Start a set</button>
-            </div>
+            <figure className={styles.whyItem}>
+                <span className={styles.whyKicker}>Corrections work</span>
+                <div className={styles.dots} aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <i key={i} />)}</div>
+                <p>Across 21 studies, learners whose writing was corrected made fewer mistakes the next time they wrote.</p>
+                <figcaption>{CITES.feedback}</figcaption>
+            </figure>
         </section>
     );
 }
@@ -360,12 +349,12 @@ export default function ComposePage() {
 
     return (
         <Dashboard>
-            <div className={styles.page}>
+            <div className={styles.page} data-wide={stage === 'setup' || stage === 'loading' ? 'y' : 'n'}>
                 {stage === 'setup' || stage === 'loading' ? (
                     <>
+                        <div className={styles.top}>
                         <Hero lang={lang} langName={langName} nativeName={languageName(native)} />
-                        <WhyItWorks langName={langName} nativeName={languageName(native)} />
-
+                        <div className={styles.side}>
                         {error && <p className={styles.error} role="alert">{error}</p>}
 
                         {isAuthenticated && activeSet && <ResumeCard set={activeSet} onResume={resume} onDrop={dropActive} />}
@@ -373,7 +362,7 @@ export default function ComposePage() {
                         <section className={styles.panel} id="compose-start">
                             <div className={styles.panelHead}>
                                 <h2 className={styles.sectionTitle}>{activeSet ? 'Start a new set' : 'Start a set'}</h2>
-                                <span className={styles.panelSub}>8 sentences, about 10 minutes. Type or speak your answers.</span>
+                                <span className={styles.panelSub}>8 sentences · about 10 minutes</span>
                             </div>
 
                             <div className={styles.step}>
@@ -430,15 +419,17 @@ export default function ComposePage() {
                                 )}
                             </div>
                         </section>
+                        </div>
+                        </div>
 
-                        {isAuthenticated && data?.week?.answered > 0 && (
-                            <p className={styles.weekLine}>
-                                This week you answered <b>{data.week.answered}</b> with an average of <b>{data.week.avgScore}</b>
-                                {data.weak?.length > 0 && <>. Most of your mistakes were {data.weak.slice(0, 2).map((w) => (TYPE_LABELS[w.type] || w.type).toLowerCase()).join(' and ')}</>}.
-                            </p>
+                        <WhyItWorks />
+
+                        {isAuthenticated && (
+                            <SetHistory sets={history} onResume={resume} summary={data?.week?.answered > 0 && (
+                                <>This week you answered <b>{data.week.answered}</b> with an average of <b>{data.week.avgScore}</b>
+                                {data.weak?.length > 0 && <>. Most of your mistakes were {data.weak.slice(0, 2).map((w) => (TYPE_LABELS[w.type] || w.type).toLowerCase()).join(' and ')}</>}.</>
+                            )} />
                         )}
-
-                        {isAuthenticated && <SetHistory sets={history} onResume={resume} />}
                     </>
                 ) : null}
 
