@@ -8,6 +8,7 @@ const { createTtlCache } = require('../../lib/ttlCache');
 const { buildOverview, buildEngagement } = require('./stats');
 const { buildRevenue } = require('./revenue');
 const { buildPayers } = require('./payers');
+const { buildCompose, snapshotFrom: composeFrom, planTable: composePlans } = require('./composeStats');
 const { PAYING_EXPR } = require('../../utils/autoTrial');
 const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = require('./traffic');
 
@@ -204,7 +205,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         ? section(`traffic${days}d`, buildTraffic({ days, tz, now, pageLimit: 100, eventLimit: 100, referrerLimit: 100, withBots: true }))
         : Promise.resolve(null));
 
-    const [week, month, engagement, revenueWeek, revenueMonth, trafficWeek, trafficMonth, channels, autoTrials, usageDepth, payers] = await Promise.all([
+    const [week, month, engagement, revenueWeek, revenueMonth, trafficWeek, trafficMonth, channels, autoTrials, usageDepth, payers, composeWeek, composeMonth] = await Promise.all([
         section('overview7d', buildOverview(db, { days: 7, tz })),
         section('overview30d', buildOverview(db, { days: 30, tz })),
         section('engagement', buildEngagement(db, { days: 30, tz })),
@@ -216,6 +217,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         section('autoTrials', buildAutoTrials(db, now)),
         section('usageDepth', buildUsageDepth(db, now)),
         section('payers', buildPayers(db, { now: now.getTime() })),
+        section('compose7d', buildCompose(db, { days: 7, tz })),
+        section('compose30d', buildCompose(db, { days: 30, tz })),
     ]);
 
     return {
@@ -246,6 +249,12 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         autoTrials,
         usageDepth,
         payers,
+        // Compose (writing practice): use, the plan limits in force, and what happens at the limit.
+        compose: {
+            limits: composePlans(),
+            '7d': composeWeek ? composeFrom(composeWeek) : null,
+            '30d': composeMonth ? composeFrom(composeMonth) : null,
+        },
         errors,
     };
 };

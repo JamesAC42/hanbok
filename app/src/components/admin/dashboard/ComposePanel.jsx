@@ -329,6 +329,8 @@ export default function ComposePanel({ days, tz, refreshKey, onForbidden, onLoad
                         <tbody>
                             <tr><td>People practicing on a paid plan now</td><td><strong>{fmt(d.money.paidWriters)}</strong> of {fmt(t.writers.value)}</td></tr>
                             <tr><td>Started free, paying now</td><td><strong>{fmt(d.money.upgradedAfterPracticing)}</strong></td></tr>
+                            <tr><td>Free accounts practicing</td><td><strong>{fmt(d.money.free.people)}</strong> · typically {fmt(d.money.free.medianAnswers)} answers each</td></tr>
+                            <tr><td>Free accounts that used all {d.money.free.limit} (or more) in this period</td><td><strong>{fmt(d.money.free.usedFullAllowance)}</strong></td></tr>
                             <tr><td>Ran out of graded answers (people)</td><td><strong>{fmt(d.money.limitPeople)}</strong></td></tr>
                             <tr><td>Answers refused at the limit</td><td><strong>{fmt(d.money.limitHits)}</strong></td></tr>
                             <tr><td>Saw the out-of-answers card</td><td><strong>{fmt(d.money.limitViews)}</strong></td></tr>

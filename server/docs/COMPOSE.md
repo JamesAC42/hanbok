@@ -36,7 +36,7 @@ Graded answers (exact matches included; "I don't know" is free): Free 5 per 7 da
 
 ## Admin
 
-The Compose tab on `/admin` reads `GET /api/admin/stats/compose` (`controllers/admin/composeStats.js`, cached five minutes). It shows who practices, the funnel from opening the page to coming back, how far sets get sentence by sentence, scores and the kinds of mistakes, splits by level, source, plan, language and typing or dictating, use of the research card and every button, the limit and upgrade asks, grading and start times, failures, and the answers themselves to read. Compose answers also count toward "active" and feature use on the Learners tab.
+The Compose tab on `/admin` reads `GET /api/admin/stats/compose` (`controllers/admin/composeStats.js`, cached five minutes). It shows who practices, the funnel from opening the page to coming back, how far sets get sentence by sentence, scores and the kinds of mistakes, splits by level, source, plan, language and typing or dictating, use of the research card and every button, the limit and upgrade asks, grading and start times, failures, and the answers themselves to read. Compose answers also count toward "active" and feature use on the Learners tab. The daily metrics snapshot (`controllers/admin/snapshot.js`) carries a `compose` section for 7 and 30 days: people, sets, answers, use by plan, how much of the free allowance free accounts use, limit hits, upgrade clicks, and the plan limits in force.
 
 ## Repeats
 

@@ -4,7 +4,7 @@ const assert = require('node:assert');
 // database.js reads these when it is first required.
 process.env.MONGODB_DB = process.env.MONGODB_DB || 'test';
 
-const { summarizeCompose } = require('../controllers/admin/composeStats');
+const { summarizeCompose, snapshotFrom } = require('../controllers/admin/composeStats');
 const { cleanEvent } = require('../lib/composeEvents');
 
 const from = new Date('2026-12-01T00:00:00Z');
@@ -93,6 +93,14 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
     assert.deepStrictEqual(out.health.setFailed, [{ key: 'empty_grammar', count: 1 }]);
     assert.deepStrictEqual(out.why.tries.map((t) => t.key).sort(), ['right', 'wrong']);
     assert.strictEqual(out.why.firstVisits, 1);
+
+    // Ana's 10 answers were graded while she was free, which is past the weekly free allowance of 5.
+    assert.deepStrictEqual(out.money.free, { limit: 5, people: 1, answers: 10, medianAnswers: 10, usedFullAllowance: 1 });
+    const snap = snapshotFrom(out);
+    assert.strictEqual(snap.limitPeople, 1);
+    assert.strictEqual(snap.upgradeClicks, 1);
+    assert.deepStrictEqual(snap.byPlan.find((r) => r.plan === 'Free'), { plan: 'Free', people: 1, answers: 10 });
+    assert.strictEqual(JSON.stringify(snap).includes('Ana'), false);
 
     assert.strictEqual(out.topWriters[0].name, 'Ana');
     assert.strictEqual(out.topWriters[0].finished, 1);

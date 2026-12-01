@@ -5,6 +5,7 @@
 const { getDb } = require('../../database');
 const { createTtlCache } = require('../../lib/ttlCache');
 const { EVENT_TYPES } = require('../../lib/composeEvents');
+const { planFor, planTable } = require('../../compose/limits');
 
 const DAY = 24 * 60 * 60 * 1000;
 const RANGE_DAYS = [7, 30, 90, 365];
@@ -204,6 +205,11 @@ const summarizeCompose = ({ answers, prevAnswers = [], sets: rawSets, prevSets =
     const paidWriters = [...writers].filter((id) => (tierOf.get(id) || 0) > 0).length;
     const upgraded = [...writers].filter((id) => firstTier.get(id) === 0 && (tierOf.get(id) || 0) > 0).length;
     const limitPeople = new Set(events.filter((e) => e.type === 'limit_hit' && e.userId).map((e) => e.userId));
+    // Free accounts: how much of their allowance they use. An answer counts as free if the plan was free when it was graded.
+    const freeCounts = new Map();
+    for (const a of answers) if (!(a.tier > 0)) bump(freeCounts, a.userId);
+    const freeSorted = [...freeCounts.values()].sort((x, y) => x - y);
+    const freeLimit = planFor(0).checks;
 
     // Speed and failures.
     const graded = answers.filter((a) => a.model && a.model !== 'exact' && Number.isFinite(a.ms));
@@ -326,6 +332,13 @@ const summarizeCompose = ({ answers, prevAnswers = [], sets: rawSets, prevSets =
             limitViews: events.filter((e) => e.type === 'limit_view').length,
             upgradeClicks: events.filter((e) => e.type === 'upgrade_click').length,
             upgradeWhere: countByMeta(events, 'upgrade_click', 'where'),
+            free: {
+                limit: freeLimit,
+                people: freeSorted.length,
+                answers: freeSorted.reduce((n, x) => n + x, 0),
+                medianAnswers: percentile(freeSorted, 0.5),
+                usedFullAllowance: freeSorted.filter((n) => n >= freeLimit).length,
+            },
         },
         health: {
             gradeMedianMs: percentile(gradeMs, 0.5),
@@ -397,4 +410,25 @@ const getComposeStats = async (req, res) => {
     }
 };
 
-module.exports = { getComposeStats, summarizeCompose, buildCompose };
+// The few Compose numbers the daily growth snapshot keeps: enough to tell
+// whether people use it, whether free accounts run into the limit, and
+// whether that leads to upgrades. No names or emails.
+const snapshotFrom = (c) => ({
+    writers: c.tiles.writers.value,
+    sets: c.tiles.sets.value,
+    answers: c.tiles.answers.value,
+    finishRate: c.tiles.finishRate,
+    avgScore: c.tiles.avgScore.value,
+    returning: c.tiles.returning,
+    funnel: c.funnel.map((f) => ({ key: f.key, people: f.people })),
+    byPlan: c.splits.plan.map((r) => ({ plan: r.key, people: r.people, answers: r.answers })),
+    free: c.money.free,
+    limitHits: c.money.limitHits,
+    limitPeople: c.money.limitPeople,
+    limitViews: c.money.limitViews,
+    upgradeClicks: c.money.upgradeClicks,
+    paidWriters: c.money.paidWriters,
+    upgradedAfterPracticing: c.money.upgradedAfterPracticing,
+});
+
+module.exports = { getComposeStats, summarizeCompose, buildCompose, snapshotFrom, planTable };
