@@ -112,6 +112,8 @@ const generateTimedSpeech = async (text, { voiceId = DEFAULT_VOICE_IDS[0], langu
 
 module.exports = {
   CHINESE_MODEL_ID,
+  DEFAULT_VOICE_IDS,
+  getTtsModel,
   generateSpeech,
   generateTimedSpeech,
   getPresignedUrl

@@ -1,0 +1,30 @@
+# Write it (composition practice)
+
+The learner sees a sentence in their own language, types it or says it in the
+language they study, and gets it graded. Page: `/compose`. Server:
+`controllers/compose.js` and `compose/`.
+
+## Pipeline
+
+1. **Sentence sets** (`compose/prompts.js`, `POST /api/compose/set`), 8 at a time:
+   - `level`: written by `COMPOSE_PROMPT_MODEL` (default `gemini-3.8-flash`, falls back to the grader model) for the chosen level, using the learner's saved words and grammar and their most common recent mistake types (`weakSpots`, from `compose_attempts`).
+   - `grammar`: one sentence per saved grammar point (`saved_grammar`).
+   - `mine`: sentences the learner analyzed (`sentences`), shown as the translation; the original is the reference. No model call.
+   Each prompt keeps 2-3 reference answers server side (`compose_prompts`, TTL 30 days); the page never sees them before answering.
+2. **Grading** (`compose/grade.js`, `POST /api/compose/grade`):
+   - An answer that matches a reference after stripping spaces and punctuation is "perfect" with no model call.
+   - Otherwise `COMPOSE_GRADE_MODEL` (default `gpt-5.5`, reasoning `COMPOSE_GRADE_EFFORT=low`) returns a strict-JSON verdict: score, meaning check, naturalness 1-5, every mistake copied verbatim from the answer with type, severity (error / style) and an explanation, a minimally corrected version, a native version (+ romanization), up to 2 alternatives, and what the learner got right. If it fails or times out, the same schema goes to `COMPOSE_FALLBACK_MODEL` (default `gemini-3.8-flash`).
+   - The server pins each mistake to character offsets in the answer and numbers them in reading order, so the page can mark them in place.
+   - In a test, gpt-4.1 missed 도서관을 갔어요 (particle); gpt-5.5 caught it plus the 돌려주다 / 반납하다 word choice. Typical grade: 5-9 s.
+3. **Dictation** (`POST /api/compose/transcribe`): browser MediaRecorder clip (max 20 s) → `COMPOSE_TRANSCRIBE_MODEL` (default `gpt-4o-transcribe`) in the study language, told not to fix mistakes. The text lands in the answer box, editable, and the grader is told it was dictated (spacing and punctuation are ignored).
+4. **Audio** (`POST /api/compose/audio`): ElevenLabs speech for the corrected, native or alternative version of an attempt the learner owns, cached in the audio bucket by a hash of the text (`audio/compose/<sha1>.mp3`).
+
+## Limits (`compose/limits.js`)
+
+Graded answers (exact matches included; "I don't know" is free): Free 5 per 7 days, Basic 100 per 30 days, Plus 1,000 per 30 days. Override with `COMPOSE_FREE_CHECKS`, `COMPOSE_BASIC_CHECKS`, `COMPOSE_PLUS_CHECKS`. At most `COMPOSE_SETS_PER_DAY` (40) sets a day per learner.
+
+## Data
+
+- `compose_sets`: one row per set started.
+- `compose_prompts`: the sentences, references, focus and hints.
+- `compose_attempts`: every graded answer with the full result, model, latency, input method and try number. Use it for admin stats and to tune the grader.
