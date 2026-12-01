@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { speakEvent } from "@/lib/speakEvents";
+import { composeEvent } from "@/lib/composeEvents";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAdmin } from "@/contexts/AdminContext";
@@ -26,6 +27,7 @@ import { IcBaselinePerson } from "./icons/Profile";
 import { MaterialSymbolsHistory } from "./icons/History";
 import { MaterialSymbolsKeyboard } from "./icons/Keyboard";
 import { MaterialSymbolsMicRounded } from "./icons/Mic";
+import { MaterialSymbolsEditNoteRounded } from "./icons/EditNote";
 import { TablerAlphabetKorean } from "./icons/Korean";
 import { MaterialSymbolsSettingsRounded } from "./icons/Settings";
 import { MaterialSymbolsMenuBook } from "./icons/MenuBook";
@@ -164,6 +166,11 @@ function Sidebar() {
         } catch { /* private mode */ }
     }, [pathname]);
 
+    // "New" on Compose for its launch week; it drops off by itself.
+    const COMPOSE_NEW_UNTIL = Date.parse('2026-12-09T00:00:00Z');
+    const [composeNew, setComposeNew] = useState(false);
+    useEffect(() => { setComposeNew(Date.now() < COMPOSE_NEW_UNTIL); }, [COMPOSE_NEW_UNTIL]);
+
     const sections = [
         {
             key: 'main',
@@ -181,6 +188,7 @@ function Sidebar() {
             header: label('sidebar.practice', 'Practice'),
             items: [
                 { path: "/learn", match: ["/learn"], label: label('sidebar.learn', 'Learn'), color: 'var(--bp-read)', icon: <MaterialSymbolsMenuBook /> },
+                { path: "/compose", match: ["/compose"], label: label('sidebar.compose', 'Compose'), color: 'var(--bp-pink)', icon: <MaterialSymbolsEditNoteRounded />, tag: composeNew ? 'New' : null },
                 { path: "/speak", match: ["/speak"], label: label('sidebar.speak', 'Speak'), color: 'var(--bp-purple)', icon: <MaterialSymbolsMicRounded />, tag: speakNew ? 'New' : null },
                 { path: "/tutor", match: ["/tutor"], label: t('sidebar.tutor'), color: 'var(--bp-flame)', icon: <IcSharpSchool /> },
                 { path: "/typing", match: ["/typing"], label: t('sidebar.koreanTyping'), color: 'var(--bp-purple)', icon: <MaterialSymbolsKeyboard /> },
@@ -252,7 +260,8 @@ function Sidebar() {
                                             key={item.path}
                                             href={item.path}
                                             onClick={() => {
-                                                if (item.tag) speakEvent('promo_click', { where: 'sidebar' });
+                                                if (item.tag && item.path === '/speak') speakEvent('promo_click', { where: 'sidebar' });
+                                                if (item.path === '/compose') composeEvent('promo_click', { where: item.tag ? 'sidebar_new' : 'sidebar' });
                                                 if (isMobile && !collapsed) toggleCollapse();
                                             }}
                                             className={`${styles.sidebarSectionItem} ${active}`}

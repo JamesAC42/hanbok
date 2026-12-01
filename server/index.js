@@ -107,6 +107,7 @@ const { updateUser } = require('./controllers/admin/updateUser');
 const requireAdmin = require('./lib/requireAdmin');
 const adminStats = require('./controllers/admin/stats');
 const adminSpeak = require('./controllers/admin/speakStats');
+const adminCompose = require('./controllers/admin/composeStats');
 const adminTutor = require('./controllers/admin/tutorStats');
 const adminAppSurvey = require('./controllers/admin/appSurveyStats');
 const { saveAppSurvey } = require('./controllers/appSurvey');
@@ -406,6 +407,22 @@ app.get('/api/health', async (req, res) => {
 
 // Speak: live voice role-play with Horang (controllers/speak.js)
 const speak = require('./controllers/speak');
+// Composition practice ("Write it")
+const compose = require('./controllers/compose');
+app.get('/api/compose', compose.overview);
+app.post('/api/compose/set', isAuthenticated, compose.startSet);
+app.post('/api/compose/prefetch', isAuthenticated, compose.prefetch);
+app.get('/api/compose/active', isAuthenticated, compose.active);
+app.get('/api/compose/sets', isAuthenticated, compose.sets);
+app.get('/api/compose/sets/:setId', isAuthenticated, compose.setDetail);
+app.post('/api/compose/sets/:setId/finish', isAuthenticated, compose.finish);
+app.post('/api/compose/grade', isAuthenticated, compose.grade);
+app.post('/api/compose/reveal', isAuthenticated, compose.reveal);
+app.post('/api/compose/transcribe', isAuthenticated, compose.transcribe);
+app.post('/api/compose/audio', isAuthenticated, compose.audio);
+app.get('/api/compose/history', isAuthenticated, compose.history);
+app.post('/api/compose/event', compose.event);
+
 app.get('/api/speak', speak.overview);
 app.post('/api/speak/session', isAuthenticated, speak.startSession);
 app.post('/api/speak/session/:id/end', isAuthenticated, speak.endSession);
@@ -549,6 +566,7 @@ app.get('/api/admin/stats/traffic', isAuthenticated, requireAdmin, getTraffic);
 app.get('/api/admin/stats/extension', isAuthenticated, requireAdmin, adminStats.getExtension);
 app.get('/api/admin/stats/users/:userId', isAuthenticated, requireAdmin, adminStats.getUserDetail);
 app.get('/api/admin/stats/speak', isAuthenticated, requireAdmin, adminSpeak.getSpeakStats);
+app.get('/api/admin/stats/compose', isAuthenticated, requireAdmin, adminCompose.getComposeStats);
 app.get('/api/admin/speak/calls/:id', isAuthenticated, requireAdmin, adminSpeak.getSpeakCall);
 app.get('/api/admin/stats/tutor', isAuthenticated, requireAdmin, adminTutor.getTutorStats);
 app.get('/api/admin/tutor/conversations/:id', isAuthenticated, requireAdmin, adminTutor.getTutorConversation);
