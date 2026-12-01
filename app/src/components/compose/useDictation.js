@@ -1,5 +1,6 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { composeEvent } from '@/lib/composeEvents';
 
 const MAX_MS = 20000;
 
@@ -44,6 +45,7 @@ export default function useDictation({ language, onText }) {
         setError(null);
         try {
             const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+            composeEvent('mic_start');
             const mime = pickMime();
             const r = new MediaRecorder(stream, mime ? { mimeType: mime } : undefined);
             chunks.current = [];
@@ -78,6 +80,7 @@ export default function useDictation({ language, onText }) {
             }, 200);
         } catch {
             setError('Allow microphone access to answer out loud.');
+            composeEvent('mic_denied');
             setState('idle');
         }
     }, [language, onText, stop]);

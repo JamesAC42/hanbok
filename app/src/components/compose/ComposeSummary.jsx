@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import ComposeResult, { PlayButton, TYPE_LABELS } from './ComposeResult';
 import styles from '@/styles/pages/compose.module.scss';
+import { composeEvent } from '@/lib/composeEvents';
 
 export const analyzeHref = (text) => `/analyze?text=${encodeURIComponent(text || '')}`;
 
@@ -22,7 +23,7 @@ export function setStats(items) {
 
 // Every sentence in a set, each one opening to its full graded result, so a
 // finished (or old) set is something to study, not just a score.
-export function SentenceList({ items, language, openFirst = false }) {
+export function SentenceList({ items, language, openFirst = false, setId = null }) {
     const firstWithMistakes = items.findIndex((it) => it.attempts.length && lastOf(it).result.score < 95);
     const [open, setOpen] = useState(openFirst && firstWithMistakes >= 0 ? items[firstWithMistakes].prompt.promptId : null);
     return (
@@ -37,7 +38,7 @@ export function SentenceList({ items, language, openFirst = false }) {
                 const status = answered ? last.result.score : it.revealed ? 'Shown' : 'Skipped';
                 return (
                     <li key={it.prompt.promptId} className={styles.reviewItem} data-open={isOpen ? 'y' : 'n'} data-tone={tone}>
-                        <button type="button" className={styles.reviewRow} onClick={() => setOpen(isOpen ? null : it.prompt.promptId)} aria-expanded={isOpen}>
+                        <button type="button" className={styles.reviewRow} onClick={() => { if (!isOpen) composeEvent('sentence_open', { n: i + 1 }, setId); setOpen(isOpen ? null : it.prompt.promptId); }} aria-expanded={isOpen}>
                             <span className={styles.summaryNum}>{i + 1}</span>
                             <span className={styles.summaryText}>
                                 <span>{it.prompt.native}</span>
@@ -67,7 +68,7 @@ export function SentenceList({ items, language, openFirst = false }) {
                                 {!answered && refs.length > 0 && <p className={styles.reviewHint}>{it.revealed ? 'You asked to see this one.' : 'You skipped this one.'} Say it out loud a couple of times, then break it down to see how it is built.</p>}
                                 {target && (
                                     <div className={styles.reviewActions}>
-                                        <a className={styles.ghostBtn} href={analyzeHref(target)} target="_blank" rel="noopener">Break it down</a>
+                                        <a className={styles.ghostBtn} href={analyzeHref(target)} target="_blank" rel="noopener" onClick={() => composeEvent('breakdown_click', { where: 'summary' }, setId)}>Break it down</a>
                                         {answered && it.attempts.length > 1 && <span className={styles.reviewTries}>{it.attempts.length} tries · best {Math.max(...it.attempts.map((a) => a.result.score))}</span>}
                                     </div>
                                 )}
@@ -86,7 +87,7 @@ const headline = (avg, graded, size) => {
     return avg >= 90 ? 'Outstanding set' : avg >= 75 ? 'Strong set' : avg >= 55 ? 'Good work' : 'Every rep counts';
 };
 
-export default function ComposeSummary({ items, language, onAgain, onSetup, title }) {
+export default function ComposeSummary({ items, language, onAgain, onSetup, title, setId = null }) {
     const { graded, avg, top } = setStats(items);
     const size = items.length;
     const mistakes = graded.reduce((n, it) => n + (lastOf(it).result.errors || []).filter((e) => e.severity === 'error').length, 0);
@@ -124,7 +125,7 @@ export default function ComposeSummary({ items, language, onAgain, onSetup, titl
             )}
 
             <h3 className={styles.reviewTitle}>Sentence by sentence</h3>
-            <SentenceList items={items} language={language} openFirst />
+            <SentenceList items={items} language={language} openFirst setId={setId} />
             {(onAgain || onSetup) && (
                 <div className={styles.limitActions}>
                     {onAgain && <button type="button" className={styles.checkBtn} onClick={onAgain}>Start another set</button>}
@@ -170,7 +171,7 @@ export function SetHistory({ sets, onResume, summary }) {
                 })}
             </ul>
             {!all && sets.length > shown.length && (
-                <button type="button" className={styles.linkBtn} onClick={() => setAll(true)}>Show all {sets.length} sets</button>
+                <button type="button" className={styles.linkBtn} onClick={() => { composeEvent('history_show_all'); setAll(true); }}>Show all {sets.length} sets</button>
             )}
         </section>
     );

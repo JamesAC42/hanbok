@@ -1,6 +1,7 @@
 'use client';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import useDictation from './useDictation';
+import { composeEvent } from '@/lib/composeEvents';
 import styles from '@/styles/pages/compose.module.scss';
 
 const GRADING_STEPS = [
@@ -72,7 +73,7 @@ export default function ComposeAnswer({ prompt, language, languageName, initial 
                                 {prompt.hints.map((h) => <li key={h.word}><b className={fc}>{h.word}</b> {h.meaning}</li>)}
                             </ul>
                         ) : (
-                            <button type="button" className={styles.hintBtn} onClick={() => setShowHints(true)}>
+                            <button type="button" className={styles.hintBtn} onClick={() => { composeEvent('hint_open'); setShowHints(true); }}>
                                 💡 Show {prompt.hints.length === 1 ? 'a word hint' : `${prompt.hints.length} word hints`}
                             </button>
                         )

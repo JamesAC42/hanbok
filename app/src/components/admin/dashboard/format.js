@@ -102,6 +102,7 @@ export const FEATURES = {
     words: { label: 'Saved words', unit: 'saved' },
     flashcards: { label: 'Flashcards made', unit: 'cards' },
     reviews: { label: 'Flashcard reviews', unit: 'reviews' },
+    compose: { label: 'Compose answers', unit: 'answers' },
 };
 
 let languageNames;

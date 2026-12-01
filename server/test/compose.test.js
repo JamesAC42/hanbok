@@ -48,3 +48,13 @@ test('cleanItem trims and caps generated exercises', () => {
     const it = cleanItem({ native: ' Hi ', context: 'friend', references: ['a', '', 'b', 'c', 'd'], focus: ['x', 'y', 'z'], hints: [{ word: 'w', meaning: 'm' }, { meaning: 'no word' }] });
     assert.deepStrictEqual(it, { native: 'Hi', context: 'friend', references: ['a', 'b', 'c'], focus: ['x', 'y'], hints: [{ word: 'w', meaning: 'm' }] });
 });
+
+test('new sets are told what the learner already had, and repeats are spotted', () => {
+    const { setUser, sameSentence } = require('../compose/prompts');
+    const text = setUser({ count: 8, words: [], grammar: [], weak: [], source: 'level', recent: ['I have to return this library book today.'] });
+    assert.match(text, /already had/);
+    assert.match(text, /return this library book/);
+    assert.doesNotMatch(setUser({ count: 8, words: [], grammar: [], weak: [], source: 'level' }), /already had/);
+    assert.strictEqual(sameSentence('I have to return this library book today.'), sameSentence('  i have to return this library book today'));
+    assert.notStrictEqual(sameSentence('I have to return this book today.'), sameSentence('I have to return this library book today.'));
+});
