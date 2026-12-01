@@ -175,7 +175,9 @@ $wide: 900px;
     align-items: stretch;
     border: 2.5px solid var(--foreground);
     border-radius: 18px;
-    padding: .35rem;
+    // The button's 4px pressed-edge shadow sits inside the box, so the bottom
+    // gets that much extra to look even with the other sides.
+    padding: .45rem .45rem calc(.45rem + 4px);
     box-shadow: 0 4px 0 var(--foreground);
     background: var(--bp-card);
 
