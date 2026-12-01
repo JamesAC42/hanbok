@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useParams } from 'next/navigation';
 import styles from '../../../styles/pages/lyrics.module.scss';
+import al from '@/styles/pages/adlanding.module.scss';
 import Analysis from '@/components/analysis/Analysis';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -33,7 +34,15 @@ const BlankShell = ({ children }) => <div style={{ minHeight: '100dvh', backgrou
 
 // initialLyric is the English-translation lyric the server page fetched, so the
 // first render already has the song instead of a loading card.
-const LyricPageClient = ({ initialLyric = null, studyNotes = null }) => {
+// 'korean' -> 'Korean' ('chineseTraditional' reads as Chinese).
+const langLabel = (code) => {
+    const name = supportedLanguages[code] || code || '';
+    if (name === 'chineseTraditional') return 'Chinese';
+    return name.charAt(0).toUpperCase() + name.slice(1);
+};
+
+// publicExtras: server-rendered reviews + closing call to action, shown to signed-out visitors.
+const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras = null }) => {
     const { t } = useLanguage();
     const { user, loading: authLoading } = useAuth();
     const isPublic = !authLoading && !user;
@@ -488,8 +497,29 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null }) => {
     // Render the lyric information and analysis
     return (
         <Shell>
+            {isPublic && (
+                // Visitors (mostly from Google) get the painted landing-page header.
+                <header className={`${al.heroBand} ${al.heroBandFlat} ${lyric.language === 'ja' ? al.sceneJa : al.sceneKo}`}>
+                    <div className={al.heroInner}>
+                        <nav className={al.crumbs} aria-label="Breadcrumb">
+                            <Link href="/lyrics">Song lyrics</Link> <span aria-hidden="true">›</span> <span>{lyric.title}</span>
+                        </nav>
+                        <span className={al.eyebrow}>{langLabel(lyric.language)} lyrics + English translation</span>
+                        <h1 className={`${al.heroTitle} ${al.heroTitleSm}`}>{lyric.title}</h1>
+                        <p className={al.heroSub}>
+                            {lyric.artist ? `${lyric.artist}. ` : ''}Tap any line to see every word and ending explained.
+                        </p>
+                        <ul className={al.heroFacts}>
+                            {lyric.genre && <li>{lyric.genre}</li>}
+                            {lyric.anime && <li>{lyric.anime}</li>}
+                            {lyric.viewCount ? <li>{Number(lyric.viewCount).toLocaleString('en-US')} views</li> : null}
+                        </ul>
+                    </div>
+                </header>
+            )}
             <div className={`${styles.lyricsContainer} ${isPublic ? styles.publicPage : ''}`}>
                 <div className={styles.lyricsHeader}>
+                    {!isPublic && (<>
                     <div className={styles.backButton}>
                         <Link href="/lyrics">
                             <MaterialSymbolsArrowBackRounded />
@@ -536,6 +566,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null }) => {
                             {favoritesLoading ? '...' : (isFavorited ? t('lyrics.detail.favorited', 'Favorited') : t('lyrics.detail.favorite', 'Favorite'))}
                         </button>
                     </div>
+                    </>)}
 
                     {lyric.youtubeUrl && (
                         <div className={styles.youtubeContainer}>
@@ -655,6 +686,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null }) => {
                 {/* Comments Section */}
                 <LyricComments lyricId={lyricId} />
             </div>
+            {isPublic && publicExtras}
             {isPublic && <Footer />}
         </Shell>
     );
