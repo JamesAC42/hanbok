@@ -203,6 +203,20 @@ const COPY = {
             footer: "You're getting this because you started a Plus trial on Hanbok and it ends soon.",
         };
     },
+    // Sent by services/checkoutRecovery.js when a trial checkout expires unfinished.
+    // data: { days }
+    checkoutRecovery: (name, { days = 7 } = {}) => ({
+        subject: `Your ${days} free days of Plus are still here`,
+        intro: `Hi ${name},`,
+        paragraphs: [
+            "You started a free Plus trial on Hanbok but didn't finish checking out. That's fine, nothing was charged.",
+            `Your ${days} free days are still waiting: unlimited sentence breakdowns, audio for every sentence, and unlimited flashcards and grammar practice.`,
+            "It's $0 today. We email you 3 days before the trial ends, and you can cancel anytime from your profile.",
+            'If something got in the way at checkout, just reply and tell me. I read every reply.',
+        ],
+        button: { label: 'Start my free days', path: '/pricing' },
+        footer: "You're getting this because you started a Plus trial checkout on Hanbok.",
+    }),
     // monthly = the cheap-first-month offer (TRIAL_END_MONTHLY_COUPON_ID) or null
     trialEnded: (name, { sentences = 0, words = 0, offer = null, monthly = null } = {}) => ({
         subject: offer ? `Your Plus trial ended. Here's ${offerLabel(offer)} until ${offerDeadline(offer)}` : 'Your Plus trial has ended',

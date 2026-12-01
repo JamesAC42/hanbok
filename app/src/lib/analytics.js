@@ -39,7 +39,20 @@ const send = (method, args) => {
     }
 };
 
-export const track = (event, data) => send('track', data ? [event, data] : [event]);
+// Our events that Reddit Ads should count as conversions (see RedditPixel.jsx),
+// so the ads dashboard can show cost per sign-up and per checkout by ad.
+const REDDIT_EVENTS = { signup: 'SignUp', checkout_start: 'AddToCart', purchase: 'Purchase' };
+
+const sendReddit = (event) => {
+    const name = REDDIT_EVENTS[event];
+    if (!name || typeof window === 'undefined' || typeof window.rdt !== 'function') return;
+    try { window.rdt('track', name); } catch (e) { /* never break the app */ }
+};
+
+export const track = (event, data) => {
+    sendReddit(event);
+    send('track', data ? [event, data] : [event]);
+};
 
 // Tags the visitor's Umami session with their plan, so traffic can be split by
 // signed-in and paying learners. Never sends names or emails.

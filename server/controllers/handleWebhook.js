@@ -2,6 +2,7 @@ const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { getDb } = require('../database');
 const handleCheckoutComplete = require('./auth/handleCheckoutComplete');
 const { sendCardTrialReminder } = require('../services/cardTrialReminder');
+const { sendCheckoutRecovery } = require('../services/checkoutRecovery');
 
 // Events we care about and want to log
 const IMPORTANT_EVENTS = [
@@ -10,6 +11,7 @@ const IMPORTANT_EVENTS = [
     'customer.subscription.deleted',
     'payment_intent.payment_failed',
     'customer.subscription.trial_will_end',
+    'checkout.session.expired',
     'invoice.payment_failed'
 ];
 
@@ -165,6 +167,15 @@ const handleWebhook = async (req, res) => {
                 // Downgrade if subscription is in a failed/cancelled state
                 if (['canceled', 'unpaid', 'incomplete_expired'].includes(subscription.status) || isDeleted) {
                     await downgradeUser(subscription.id);
+                }
+                break;
+
+            case 'checkout.session.expired':
+                try {
+                    const result = await sendCheckoutRecovery({ db, session: event.data.object });
+                    console.log('Checkout recovery email:', result);
+                } catch (err) {
+                    console.error('Checkout recovery email failed:', err.message);
                 }
                 break;
 
