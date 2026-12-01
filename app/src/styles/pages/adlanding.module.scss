@@ -37,54 +37,46 @@ $wide: 900px;
 .heroBand {
     position: relative;
     overflow: hidden;
-    background: var(--bp-read);
     color: #fff;
-    padding: 1.6rem 1.1rem 7.5rem;
+    padding: 1.6rem 1.1rem 9rem;
+    background-color: #2B4FD0;
+    background-image:
+        linear-gradient(180deg, rgba(24, 40, 120, .35) 0%, rgba(24, 40, 120, 0) 55%),
+        var(--hero-phone);
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
 
-    &::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background:
-            radial-gradient(circle at 92% 8%, rgba(255, 255, 255, .16) 0 9rem, transparent 9rem),
-            radial-gradient(circle at 4% 100%, rgba(255, 255, 255, .09) 0 7rem, transparent 7rem);
-        pointer-events: none;
+    @media (min-width: 700px) {
+        background-image:
+            linear-gradient(180deg, rgba(24, 40, 120, .3) 0%, rgba(24, 40, 120, 0) 50%),
+            var(--hero-desk);
     }
 
     @media (min-width: $wide) {
-        padding: 3.5rem 2rem 9.5rem;
+        padding: 3.5rem 2rem 15rem;
     }
+}
+
+.sceneKo {
+    --hero-phone: url('/images/hero/ko-phone.webp');
+    --hero-desk: url('/images/hero/ko-desk.webp');
+}
+
+.sceneJa {
+    --hero-phone: url('/images/hero/ja-phone.webp');
+    --hero-desk: url('/images/hero/ja-desk.webp');
 }
 
 .heroInner {
     position: relative;
     z-index: 1;
+    text-shadow: 0 2px 14px rgba(12, 22, 80, .55);
     max-width: 44rem;
     margin: 0 auto;
 
     @media (min-width: $wide) {
         text-align: center;
-    }
-}
-
-.heroArt {
-    position: absolute;
-    right: -1.5rem;
-    top: .5rem;
-    z-index: 0;
-    font-family: var(--font-kr-sans);
-    font-weight: 900;
-    font-size: 9rem;
-    line-height: 1;
-    letter-spacing: -.04em;
-    color: rgba(255, 255, 255, .08);
-    white-space: nowrap;
-    pointer-events: none;
-
-    @media (min-width: $wide) {
-        font-size: 15rem;
-        right: 2%;
-        top: 1rem;
     }
 }
 
@@ -145,17 +137,21 @@ $wide: 900px;
     @media (min-width: 50rem) {
         margin: -7.5rem auto 0;
     }
+
+    @media (min-width: $wide) {
+        margin-top: -11rem;
+    }
 }
 
 .heroMascot {
     position: absolute;
-    right: .4rem;
+    right: .6rem;
     top: -4.4rem;
     z-index: 3;
 
     @media (min-width: $wide) {
-        right: -3.5rem;
-        top: -4.8rem;
+        right: 1.5rem;
+        top: -4.9rem;
     }
 }
 
@@ -469,12 +465,12 @@ $wide: 900px;
 .sectionTitle {
     @include heading;
     font-size: 1.95rem;
-    margin: 0 0 1.1rem;
+    margin: 0 auto 1.1rem;
 
     @media (min-width: $wide) {
         font-size: 2.6rem;
         text-align: center;
-        margin-bottom: 1.75rem;
+        margin: 0 auto 1.75rem;
     }
 }
 
@@ -684,9 +680,12 @@ $wide: 900px;
     @media (min-width: $wide) {
         margin: 0 auto;
         padding: 0;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        display: block;
+        columns: 3;
+        column-gap: .8rem;
         overflow: visible;
+
+        > li { break-inside: avoid; margin-bottom: .8rem; }
     }
 }
 
@@ -710,11 +709,6 @@ $wide: 900px;
         &::after { content: '”'; }
     }
 
-    span {
-        font-size: .78rem;
-        font-weight: 800;
-        color: var(--bp-ink2);
-    }
 }
 
 // ===== Plans =====
@@ -1236,4 +1230,188 @@ $wide: 900px;
 .phraseContext {
     @include bp-label;
     margin: 0;
+}
+
+// ===== Social proof =====
+
+.bigNumbers {
+    list-style: none;
+    padding: 0;
+    margin: 0 auto 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .6rem;
+    max-width: 62rem;
+
+    li {
+        @include bp-card;
+        display: grid;
+        justify-items: center;
+        text-align: center;
+        gap: .1rem;
+        padding: .9rem .4rem;
+    }
+
+    span {
+        width: 2rem;
+        height: 2rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: var(--bp-read-soft);
+        color: var(--bp-read);
+        font-weight: 900;
+        font-size: .95rem;
+        margin-bottom: .25rem;
+    }
+
+    strong {
+        font-family: var(--font-lilita);
+        font-weight: 400;
+        font-size: 1.45rem;
+        line-height: 1.1;
+        color: var(--foreground);
+
+        @media (min-width: $wide) { font-size: 2.3rem; }
+    }
+
+    small {
+        font-size: .7rem;
+        font-weight: 700;
+        color: var(--bp-ink2);
+        line-height: 1.25;
+
+        @media (min-width: $wide) { font-size: .85rem; }
+    }
+}
+
+.featured {
+    @include bp-card;
+    position: relative;
+    margin: 0 auto 1rem !important;
+    max-width: 62rem;
+    padding: 1.3rem 1.2rem 1.1rem;
+    border-color: var(--bp-read-line);
+    box-shadow: 0 5px 0 var(--bp-read-line);
+
+    &::before {
+        content: '“';
+        position: absolute;
+        top: -.6rem;
+        left: 1rem;
+        font-family: var(--font-lilita);
+        font-size: 4.5rem;
+        line-height: 1;
+        color: var(--bp-read);
+    }
+
+    blockquote {
+        margin: .6rem 0 .9rem;
+        font-size: 1.12rem;
+        font-weight: 700;
+        line-height: 1.5;
+
+        @media (min-width: $wide) { font-size: 1.35rem; }
+    }
+}
+
+.who {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+
+    > i {
+        flex: 0 0 auto;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-style: normal;
+        font-weight: 900;
+        color: #fff;
+        background: var(--bp-read);
+    }
+
+    > span { display: grid; min-width: 0; }
+
+    b {
+        font-size: .85rem;
+        font-weight: 800;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+}
+
+.av_read { background: var(--bp-read) !important; }
+.av_und { background: var(--bp-und) !important; }
+.av_keep { background: var(--bp-keep-d) !important; }
+.av_rev { background: var(--bp-rev) !important; }
+.av_purple { background: var(--bp-purple) !important; }
+.av_flame { background: var(--bp-flame) !important; }
+
+.whoSource {
+    display: inline-flex;
+    align-items: center;
+    gap: .3rem;
+    font-size: .74rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+    text-decoration: none;
+}
+
+a.whoSource:hover { text-decoration: underline; }
+
+.reviewsMore {
+    text-align: center;
+    margin: 1.2rem auto 0;
+    max-width: none;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+
+    a { color: var(--bp-read); }
+}
+
+// ===== Search article pages (grammar, how-to-say, Learn, Japanese) =====
+// The long-form content keeps its learn.module styles; this only spaces it
+// under the hero.
+.articleBody {
+    padding: 1.5rem 1.1rem 0;
+
+    @media (min-width: $wide) { padding: 2.25rem 2rem 0; }
+}
+
+.heroRuby rt {
+    font-size: .4em;
+    font-weight: 700;
+    color: rgba(255, 255, 255, .8);
+}
+
+.heroTitleSm {
+    font-size: 2rem;
+
+    @media (min-width: $wide) { font-size: 2.7rem; }
+}
+
+.heroFacts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 1rem 0 0;
+    padding: 0 4.5rem 0 0;
+
+    li {
+        padding: .3rem .75rem;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, .16);
+        color: #fff;
+        font-size: .78rem;
+        font-weight: 800;
+        text-shadow: none;
+    }
+
+    @media (min-width: $wide) { padding-right: 0; justify-content: center; }
 }

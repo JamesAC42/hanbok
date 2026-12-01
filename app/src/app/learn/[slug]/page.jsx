@@ -3,12 +3,18 @@ import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Quiz from '@/components/learn/Quiz';
 import MarkRead from '@/components/learn/MarkRead';
-import SignUpCta from '@/components/learn/SignUpCta';
+import LiveDemo from '@/components/adlanding/LiveDemo';
+import PasteBox from '@/components/adlanding/PasteBox';
+import StickyTry from '@/components/adlanding/StickyTry';
+import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
+import { KO_PRESETS, JA_PRESETS } from '@/content/adlanding/presets';
+import { getProof } from '@/lib/proof';
 import ArticleToc from '@/components/learn/ArticleToc';
 import Mascot from '@/components/Mascot';
 import { articles, getArticle, TOPICS } from '@/content/learn';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import styles from '@/styles/pages/learn.module.scss';
+import al from '@/styles/pages/adlanding.module.scss';
 
 export const dynamicParams = false;
 
@@ -47,6 +53,8 @@ export default async function LearnArticle({ params }) {
     const at = articles.findIndex((a) => a.meta.slug === meta.slug);
     const more = [1, 2, 3].map((i) => articles[(at + i) % articles.length]).filter((a) => a.meta.slug !== meta.slug);
     const topic = TOPICS.find((t) => t.key === meta.topic);
+    const ja = meta.language === 'ja';
+    const { stats, stars } = await getProof();
 
     const structuredData = [
         {
@@ -77,25 +85,34 @@ export default async function LearnArticle({ params }) {
     ].filter(Boolean);
 
     return (
-        <LearnShell>
+        <LearnShell bleed>
             <JsonLd data={structuredData} />
-            <article className={styles.guide}>
-                <header className={styles.guideHead}>
-                    <nav className={styles.crumbs} aria-label="Breadcrumb">
-                        <Link href="/learn">Learn</Link> <span aria-hidden="true">›</span>{' '}
-                        {topic && <><Link href={`/learn#${topic.key}`}>{topic.title}</Link> <span aria-hidden="true">›</span> </>}
-                        <span lang={meta.language}>{meta.shortTitle}</span>
-                    </nav>
-                    <h1 className={styles.title} lang={meta.language}>{meta.title}</h1>
-                    <p className={styles.dek}>{meta.description}</p>
-                    <dl className={styles.facts}>
-                        <div><dt>Level</dt><dd><span className={styles.levelTag} data-level={meta.level}>{meta.level}</span></dd></div>
-                        {topic && <div><dt>Topic</dt><dd><Link href={`/learn#${topic.key}`} className={styles.topicLink}>{topic.title}</Link></dd></div>}
-                        <div><dt>Read time</dt><dd>{meta.minutes} min{quiz?.length ? ` + ${quiz.length}-question quiz` : ''}</dd></div>
-                        <div><dt>Updated</dt><dd><time dateTime={meta.updated || meta.published}>{formatDate(meta.updated || meta.published)}</time></dd></div>
-                    </dl>
-                </header>
+            <div className={al.page}>
+                <Hero
+                    scene={ja ? 'ja' : 'ko'}
+                    mascot={ja ? 'wave' : 'teach'}
+                    title={(
+                        <>
+                            <nav className={al.crumbs} aria-label="Breadcrumb">
+                                <Link href="/learn">Learn</Link> <span aria-hidden="true">›</span>{' '}
+                                {topic && <><Link href={`/learn#${topic.key}`}>{topic.title}</Link> <span aria-hidden="true">›</span> </>}
+                                <span lang={meta.language}>{meta.shortTitle}</span>
+                            </nav>
+                            <h1 className={`${al.heroTitle} ${al.heroTitleSm}`} lang={meta.language}>{meta.title}</h1>
+                            <p className={al.heroSub}>{meta.description}</p>
+                            <ul className={al.heroFacts}>
+                                <li>{meta.level}</li>
+                                <li>{meta.minutes} min read{quiz?.length ? ` + ${quiz.length}-question quiz` : ''}</li>
+                                <li>Updated <time dateTime={meta.updated || meta.published}>{formatDate(meta.updated || meta.published)}</time></li>
+                            </ul>
+                        </>
+                    )}
+                >
+                    <LiveDemo presets={ja ? JA_PRESETS : KO_PRESETS} lang={meta.language} source="learn_article_top" />
+                </Hero>
 
+                <div className={al.articleBody}>
+            <article className={styles.guide}>
                 <div className={styles.guideCols}>
                     <div className={styles.guideMain}>
                         <ArticleToc rootId="guide-body" inline extra={TOC_EXTRA} />
@@ -125,7 +142,6 @@ export default async function LearnArticle({ params }) {
                             </section>
                         )}
 
-                        <SignUpCta source="learn_article" title="Keep what you just learned" />
 
                         {more.length > 0 && (
                             <section className={styles.guideSection}>
@@ -181,6 +197,16 @@ export default async function LearnArticle({ params }) {
                     </aside>
                 </div>
             </article>
+                </div>
+
+                <Reviews stats={stats} stars={stars} />
+
+                <FinalCta source="learn_article" title="Now try it on a real sentence">
+                    <p className={al.finalSub}>Paste a line from a show, a song or a text. Hanbok explains every word in it.</p>
+                    <PasteBox lang={meta.language} source="learn_article" id="learn-try-bottom" tone="dark" placeholder="Paste the line here" />
+                </FinalCta>
+            </div>
+            <StickyTry source="learn_article" />
         </LearnShell>
     );
 }
