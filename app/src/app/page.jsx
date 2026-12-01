@@ -11,6 +11,7 @@ import PromoVideo from '@/components/landing/PromoVideo';
 import SignedInRedirect from '@/components/landing/SignedInRedirect';
 import { Cast, SpeakSpotlight, NewFeatures } from '@/components/landing/Showcase';
 import { apiGet, JsonLd, SITE_NAME, SITE_URL } from '@/lib/seo';
+import { REVIEWS } from '@/lib/reviews';
 
 export const metadata = {
     // absolute: the landing title shouldn't get the "| Hanbok" suffix
@@ -50,20 +51,12 @@ const FEATURES = [
     { key: 'typing', color: 'purple', icon: '⌨', title: 'Typing practice', text: 'Learn the Korean keyboard with drills, from single letters up to whole paragraphs.', href: '/typing', cta: 'Start typing' },
 ];
 
-// Real reviews, as credited on the About page (Reddit handles where they came from Reddit).
-const QUOTES = [
-    { quote: "Wow, this is incredible. I don't know how something like this even gets made. This will be my new go-to over AI LLMs for sure!", name: '/u/Kiolvor' },
-    { quote: "Oh my god! It's exactly what I need!! I'm a highly visual person and the interface is so pretty.", name: '/u/FuriaDC' },
-    { quote: 'I was amazed when I discovered this site. I have no words, really great site', name: 'Luigi Cozzolino' },
-    { quote: "I use your tool nearly everyday and honestly I can't thank you enough!!!", name: '/u/Alternative-Part-436' },
-    { quote: 'I use this tool for Chinese, it is very helpful to understand how sentences are built.', name: 'Sergio Hernández González' },
-    { quote: 'This is such an insanely useful tool. Especially that you can see the vocabulary listed at the end.', name: '/u/tatamigalaxy_' },
-];
+const QUOTES = REVIEWS;
 
 const FAQ = [
     {
         q: 'Is Hanbok free?',
-        a: 'Yes. A free account breaks down 5 sentences a week and includes flashcards, song lyrics and 5 minutes of Speak a week. New accounts also get 7 days of Plus free, no card needed. Paid plans start at $4 a month for unlimited sentences.',
+        a: 'Yes. A free account breaks down 5 sentences a week and includes flashcards, song lyrics and 5 minutes of Speak a week. New accounts can also try Plus free for 7 days. Paid plans start at $4 a month for unlimited sentences.',
     },
     {
         q: 'Which languages can I learn?',
@@ -301,7 +294,7 @@ export default async function Home() {
                     <header className={styles.sectionHead}>
                         <span className={styles.kicker}>Pricing</span>
                         <h2>Start free. Upgrade when you&apos;re hooked.</h2>
-                        <p>The free plan is a real plan, not a trial. And every new account gets 7 days of Plus on us, no card needed.</p>
+                        <p>The free plan is a real plan, not a trial. New accounts can try Plus free for 7 days.</p>
                     </header>
                     <div className={styles.planCards}>
                         <div className={styles.planCard}>

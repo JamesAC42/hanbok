@@ -2,13 +2,14 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
-import TryIt from '@/components/learn/TryIt';
-import WordList from '@/components/learn/WordList';
-import SignUpCta from '@/components/learn/SignUpCta';
+import LiveDemo from '@/components/adlanding/LiveDemo';
+import PasteBox from '@/components/adlanding/PasteBox';
+import SaveWord from '@/components/adlanding/SaveWord';
+import StickyTry from '@/components/adlanding/StickyTry';
+import { Hero, AfterBreakdown, Reviews, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { phrases, getPhrase, phraseHref, CATEGORIES } from '@/content/phrases';
 import { apiGet, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
-import styles from '@/styles/pages/learn.module.scss';
-import own from '@/styles/pages/phrases.module.scss';
+import styles from '@/styles/pages/adlanding.module.scss';
 
 export const dynamicParams = false;
 // Song lines come from the API; refresh them daily as new songs are added.
@@ -25,6 +26,17 @@ const REGISTER = {
     formal: 'Formal: strangers, work, customers',
     any: 'Fine in most situations',
 };
+
+// The page's own example lines become the demo at the top.
+const sentenceOf = (words) => words.map((w) => w.parts.map((part) => part.t).join('')).join(' ');
+const demoPresets = (p) => p.examples.slice(0, 1).map((ex, i) => ({
+    key: `ex${i + 1}`,
+    label: `Example ${i + 1}`,
+    sentence: sentenceOf(ex.words),
+    en: ex.en,
+    context: ex.context,
+    words: ex.words,
+}));
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
@@ -52,9 +64,6 @@ export default async function PhrasePage({ params }) {
     const related = (p.related || []).map(getPhrase).filter(Boolean);
     const songs = await apiGet(`/api/lyrics/lines?q=${encodeURIComponent(p.ko)}&limit=4`, { revalidate });
     const lines = songs?.lines || [];
-    // The first example as plain text, ready to send to the analyzer in one press.
-    const firstLine = p.examples[0]?.chips.map((word) => word.map((part) => part.t).join('')).join(' ') || '';
-
     const structuredData = [
         {
             '@context': 'https://schema.org',
@@ -81,117 +90,85 @@ export default async function PhrasePage({ params }) {
         },
     ].filter(Boolean);
 
+    const presets = demoPresets(p);
+
     return (
-        <LearnShell>
+        <LearnShell bleed>
             <JsonLd data={structuredData} />
-            <article className={styles.article}>
-                <nav className={styles.crumbs} aria-label="Breadcrumb">
-                    <Link href="/phrases">Korean phrases</Link> <span aria-hidden="true">›</span>{' '}
-                    {category && <><Link href={`/phrases#${category.key}`}>{category.title}</Link> <span aria-hidden="true">›</span> </>}
-                    <span lang="ko">{p.ko}</span>
-                </nav>
-                <h1 className={styles.title}>What does <span lang="ko">{p.ko}</span> ({p.roman}) mean?</h1>
-
-                <div className={own.card}>
-                    <WordList items={[{ ko: p.ko, rom: p.roman, en: p.meaning, note: REGISTER[p.register] }]} saveLabel="Save to flashcards" />
-                </div>
-
-                <div className={styles.prose}>
-                    <p className={own.answer}>{p.intro}</p>
-                </div>
-
-                <TryIt
-                    lang="ko"
-                    run
-                    source="phrase_page_top"
-                    id="phrase-try-top"
-                    initial={firstLine}
-                    title="See the full breakdown"
-                    blurb="Tap Break it down and Hanbok explains every word and ending in this sentence, with audio and a translation. Or paste your own line from a drama, a song or a text."
-                />
-
-                <div className={styles.prose}>
-                    {p.literal && (
+            <div className={styles.page}>
+                <Hero
+                    art={<span lang="ko">{p.ko}</span>}
+                    title={(
                         <>
-                            <h2 id="origin">Where it comes from</h2>
-                            <p>{p.literal}</p>
-                        </>
-                    )}
-
-                    <h2 id="how-to-use">How to use <span lang="ko">{p.ko}</span></h2>
-                    {p.usage.map((para) => <p key={para}>{para}</p>)}
-
-                    <h2 id="examples">Examples</h2>
-                    <p>Tap a word to see what it means and save it to your flashcards.</p>
-                    {p.examples.map((ex) => (
-                        <div key={ex.en} className={own.example}>
-                            {ex.context && <p className={own.context}>{ex.context}</p>}
-                            <Example words={ex.words} translation={ex.en} />
-                        </div>
-                    ))}
-
-                    {p.forms?.length > 0 && (
-                        <>
-                            <h2 id="forms">Other ways to say it</h2>
-                            <div className={styles.tableWrap}>
-                                <table className={styles.table}>
-                                    <thead><tr><th>Korean</th><th>Meaning</th><th>When</th></tr></thead>
-                                    <tbody>
-                                        {p.forms.map((f) => (
-                                            <tr key={f.ko}>
-                                                <td lang="ko">{f.ko}</td>
-                                                <td>{f.en}</td>
-                                                <td>{f.note}</td>
-                                            </tr>
-                                        ))}
-                                    </tbody>
-                                </table>
+                            <nav className={styles.crumbs} aria-label="Breadcrumb">
+                                <Link href="/phrases">Korean phrases</Link> <span aria-hidden="true">›</span>{' '}
+                                {category && <><Link href={`/phrases#${category.key}`}>{category.title}</Link> <span aria-hidden="true">›</span> </>}
+                                <span lang="ko">{p.ko}</span>
+                            </nav>
+                            <h1 className={styles.phraseQ}>What does <span lang="ko">{p.ko}</span> ({p.roman}) mean?</h1>
+                            <p className={styles.phraseWord}><b lang="ko">{p.ko}</b><span>{p.roman}</span></p>
+                            <p className={styles.phraseMeaning}>{p.meaning}</p>
+                            <div className={styles.phraseMeta}>
+                                <span className={styles.register}>{REGISTER[p.register]}</span>
+                                <SaveWord ko={p.ko} en={p.meaning} />
                             </div>
                         </>
                     )}
+                >
+                    {presets.length > 0 && <LiveDemo presets={presets} lang="ko" source="phrase_page_top" />}
+                </Hero>
 
-                    {lines.length > 0 && (
-                        <>
-                            <h2 id="songs">Hear it in songs</h2>
-                            <p>Real lines from songs broken down on Hanbok. Open a song to see every line explained.</p>
-                            <ul className={own.lines}>
-                                {lines.map((line) => (
-                                    <li key={`${line.lyricId}-${line.text}`}>
-                                        <Link href={`/lyrics/${line.lyricId}`} className={own.line}>
-                                            <span className={own.lineKo} lang="ko">{line.text}</span>
-                                            <span className={own.lineEn}>{line.translation}</span>
-                                            <span className={own.lineSong}>{line.title}{line.artist ? ` · ${line.artist}` : ''}</span>
-                                        </Link>
-                                    </li>
-                                ))}
-                            </ul>
-                        </>
+                <div className={styles.answer}><p>{p.intro}</p></div>
+
+                <section className={styles.section}>
+                    <h2 className={styles.sectionTitle} id="how-to-use">How to use <span lang="ko">{p.ko}</span></h2>
+                    <ol className={styles.usage}>
+                        {p.usage.map((para) => <li key={para}>{para}</li>)}
+                    </ol>
+                    {p.literal && (
+                        <p className={styles.origin} id="origin"><b>Where it comes from</b>{p.literal}</p>
                     )}
-                </div>
+                </section>
 
-                {p.faq?.length > 0 && (
-                    <section className={styles.faq}>
-                        <h2 className={styles.sectionTitle} id="faq">Questions learners ask</h2>
-                        {p.faq.map(({ q, a }) => (
-                            <details key={q} className={styles.faqItem}>
-                                <summary>{q}</summary>
-                                <p>{a}</p>
-                            </details>
+                <section className={styles.section}>
+                    <h2 className={styles.sectionTitle} id="examples">Examples</h2>
+                    <p className={styles.sectionDek}>Tap a word to see what it means and save it.</p>
+                    <div className={styles.narrow}>
+                        {p.examples.map((ex) => (
+                            <div key={ex.en} className={styles.phraseExample}>
+                                {ex.context && <p className={styles.phraseContext}>{ex.context}</p>}
+                                <Example words={ex.words} translation={ex.en} />
+                            </div>
                         ))}
+                    </div>
+                </section>
+
+                {p.forms?.length > 0 && (
+                    <section className={styles.section}>
+                        <h2 className={styles.sectionTitle} id="forms">Other ways to say it</h2>
+                        <ul className={styles.forms}>
+                            {p.forms.map((f) => (
+                                <li key={f.ko}>
+                                    <b lang="ko">{f.ko}</b>
+                                    <span>{f.en}</span>
+                                    {f.note && <small>{f.note}</small>}
+                                </li>
+                            ))}
+                        </ul>
                     </section>
                 )}
 
-                <SignUpCta source="phrase_page" title={`Remember ${p.ko} next time you hear it`} />
-
-                {related.length > 0 && (
-                    <section>
-                        <h2 className={styles.sectionTitle}>Related words</h2>
-                        <ul className={styles.cards}>
-                            {related.map((r) => (
-                                <li key={r.slug}>
-                                    <Link href={phraseHref(r)} className={styles.card}>
-                                        <span className={styles.cardTitle} lang="ko">{r.ko} <small>{r.roman}</small></span>
-                                        <span className={styles.cardDek}>{r.meaning}</span>
+                {lines.length > 0 && (
+                    <section className={styles.section}>
+                        <h2 className={styles.sectionTitle} id="songs">Hear it in songs</h2>
+                        <p className={styles.sectionDek}>Real lines from songs broken down on Hanbok.</p>
+                        <ul className={styles.lines}>
+                            {lines.map((line) => (
+                                <li key={`${line.lyricId}-${line.text}`}>
+                                    <Link href={`/lyrics/${line.lyricId}`} className={styles.line}>
+                                        <span className={styles.lineKo} lang="ko">{line.text}</span>
+                                        <span className={styles.lineEn}>{line.translation}</span>
+                                        <span className={styles.lineSong}>{line.title}{line.artist ? ` · ${line.artist}` : ''}</span>
                                     </Link>
                                 </li>
                             ))}
@@ -199,8 +176,39 @@ export default async function PhrasePage({ params }) {
                     </section>
                 )}
 
-                <TryIt lang="ko" run source="phrase_page" title={`Heard ${p.ko} in a drama or a song?`} placeholder="Paste the whole line to break it down" />
-            </article>
+                <AfterBreakdown
+                    word={p.ko}
+                    wordEn={p.meaning}
+                    sentence={presets[0]?.sentence || p.ko}
+                />
+
+                {p.faq?.length > 0 && <Faq items={p.faq} title="Questions learners ask" />}
+
+                {related.length > 0 && (
+                    <section className={styles.section}>
+                        <h2 className={styles.sectionTitle}>Related words</h2>
+                        <ul className={styles.related}>
+                            {related.map((r) => (
+                                <li key={r.slug}>
+                                    <Link href={phraseHref(r)}>
+                                        <b lang="ko">{r.ko}</b>
+                                        <small>{r.roman}</small>
+                                        <span>{r.meaning}</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </section>
+                )}
+
+                <Reviews />
+
+                <FinalCta source="phrase_page" title={`Heard ${p.ko} in a drama or a song?`}>
+                    <p className={styles.finalSub}>Paste the whole line. Hanbok explains every word in it.</p>
+                    <PasteBox lang="ko" source="phrase_page" id="phrase-try-bottom" tone="dark" placeholder="Paste the line here" />
+                </FinalCta>
+            </div>
+            <StickyTry source="phrase_page" title={`See ${p.ko} in your own line`} />
         </LearnShell>
     );
 }

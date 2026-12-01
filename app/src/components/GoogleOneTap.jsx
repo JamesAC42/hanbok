@@ -12,6 +12,20 @@ import { useAuth } from '@/contexts/AuthContext';
 const CLIENT_ID = '404846185478-rg9vrit25ke3kbkfbntcadb69c79mv2q.apps.googleusercontent.com';
 const SKIP = /^\/(login|register|forgot|reset|verify|admin|pricing|success|cancel|unsubscribe)(\/|$)/;
 const DELAY_MS = 6000;
+// Paid visitors (Reddit ads) land on these pages cold. A Google sheet sliding
+// over the demo before they've tried it reads as spam, so on an ad visit the
+// landing pages stay clear; the prompt can still show on later pages.
+const AD_LANDINGS = /^\/(korean-sentence-analyzer|japanese-sentence-analyzer|phrases\/)/;
+const fromAd = () => {
+    try {
+        const q = new URLSearchParams(window.location.search);
+        const medium = (q.get('utm_medium') || '').toLowerCase();
+        if (['paid', 'cpc', 'ads', 'paid_social'].includes(medium) || q.get('rdt_cid')) sessionStorage.setItem('hanbok_ad_visit', '1');
+        return sessionStorage.getItem('hanbok_ad_visit') === '1';
+    } catch {
+        return false;
+    }
+};
 
 export default function GoogleOneTap() {
     const { isAuthenticated, loading, login } = useAuth();
@@ -19,6 +33,7 @@ export default function GoogleOneTap() {
 
     useEffect(() => {
         if (loading || isAuthenticated || SKIP.test(pathname || '')) return;
+        if (AD_LANDINGS.test(pathname || '') && fromAd()) return;
         let cancelled = false;
         const timer = setTimeout(() => {
             if (cancelled || !window.google?.accounts?.id) return;
