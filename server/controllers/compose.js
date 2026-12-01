@@ -4,7 +4,7 @@
 const crypto = require('crypto');
 const { getDb } = require('../database');
 const { langOr } = require('../compose/languages');
-const { buildSet, weakSpots, LEVELS, SOURCES } = require('../compose/prompts');
+const { buildSet, claimReadySet, prefetchSet, publicPrompt, weakSpots, LEVELS, SOURCES } = require('../compose/prompts');
 const { gradeAnswer } = require('../compose/grade');
 const { allowanceFor, planTable, SETS_PER_DAY } = require('../compose/limits');
 const { speakText } = require('../compose/audio');
@@ -57,32 +57,170 @@ const overview = async (req, res) => {
     } catch (e) { fail(res, e, 'overview'); }
 };
 
+const setParams = (body, userId) => ({
+    userId,
+    language: langOr(body?.language, 'ko'),
+    nativeLanguage: langOr(body?.nativeLanguage, 'en'),
+    level: LEVELS.includes(body?.level) ? body.level : 'beginner',
+    source: SOURCES.includes(body?.source) ? body.source : 'level',
+});
+
 // POST /api/compose/set { language, nativeLanguage, level, source }
+// Streams newline-delimited JSON so the first sentence shows as soon as it
+// exists: {type:'start'}, {type:'prompt', prompt} per sentence, then
+// {type:'done'} (or {type:'error'}). A set written ahead of time comes back
+// whole in one 'prompt' burst. Either way the next set starts writing.
 const startSet = async (req, res) => {
-    const language = langOr(req.body?.language, 'ko');
-    const nativeLanguage = langOr(req.body?.nativeLanguage, 'en');
-    const level = LEVELS.includes(req.body?.level) ? req.body.level : 'beginner';
-    const source = SOURCES.includes(req.body?.source) ? req.body.source : 'level';
-    if (language === nativeLanguage) return res.status(400).json({ success: false, error: 'Pick a language to study that is different from your own.' });
+    const params = setParams(req.body, req.session.user.userId);
+    if (params.language === params.nativeLanguage) return res.status(400).json({ success: false, error: 'Pick a language to study that is different from your own.' });
+    let db;
+    let user;
     try {
-        const db = getDb();
-        const user = await loadUser(db, req);
+        db = getDb();
+        user = await loadUser(db, req);
         if (!user) return res.status(401).json({ success: false, error: 'Please sign in.' });
         const today = await db.collection('compose_sets').countDocuments({ userId: user.userId, createdAt: { $gte: new Date(Date.now() - DAY_MS) } });
         if (today >= SETS_PER_DAY) return res.status(429).json({ success: false, error: 'That is a lot of practice for one day! Come back tomorrow for more sentences.' });
-        const set = await buildSet(db, { userId: user.userId, language, nativeLanguage, level, source });
-        if (!set.prompts.length) {
-            const msg = set.empty === 'grammar'
-                ? 'Save some grammar from a breakdown first, then practice it here.'
-                : set.empty === 'mine'
-                    ? 'Break down a few sentences first, then come back to rebuild them.'
-                    : 'Could not write sentences right now. Please try again.';
-            return res.status(set.empty ? 400 : 502).json({ success: false, error: msg, empty: set.empty });
+    } catch (e) { return fail(res, e, 'set'); }
+
+    // Close any set left open in this language: starting fresh replaces it.
+    await db.collection('compose_sets').updateMany(
+        { userId: user.userId, language: params.language, status: 'active' },
+        { $set: { status: 'done', finishedAt: new Date(), endedBy: 'new_set' } },
+    ).catch(() => {});
+
+    res.setHeader('Content-Type', 'application/x-ndjson; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-transform');
+    res.setHeader('X-Accel-Buffering', 'no');
+    const send = (obj) => { if (!res.writableEnded) res.write(`${JSON.stringify(obj)}\n`); };
+    const allowance = await allowanceFor(db, user).catch(() => null);
+
+    try {
+        const ready = await claimReadySet(db, params);
+        if (ready) {
+            send({ type: 'start', setId: ready.setId, allowance, ready: true });
+            ready.prompts.forEach((prompt) => send({ type: 'prompt', prompt }));
+            send({ type: 'done', count: ready.prompts.length });
+        } else {
+            let started = false;
+            const set = await buildSet(db, params, {
+                onPrompt: async (prompt, setId) => {
+                    if (!started) { started = true; send({ type: 'start', setId, allowance }); }
+                    send({ type: 'prompt', prompt });
+                },
+            });
+            if (!set.prompts.length) {
+                const msg = set.empty === 'grammar'
+                    ? 'Save some grammar from a breakdown first, then practice it here.'
+                    : set.empty === 'mine'
+                        ? 'Break down a few sentences first, then come back to rebuild them.'
+                        : 'Could not write sentences right now. Please try again.';
+                send({ type: 'error', error: msg, empty: set.empty });
+            } else {
+                send({ type: 'done', setId: set.setId, count: set.prompts.length });
+            }
         }
-        await db.collection('compose_sets').insertOne({ setId: set.setId, userId: user.userId, language, nativeLanguage, level, source, size: set.prompts.length, createdAt: new Date() });
-        const allowance = await allowanceFor(db, user);
-        res.json({ success: true, setId: set.setId, prompts: set.prompts, weak: set.weak, allowance });
-    } catch (e) { fail(res, e, 'set', 'Could not write sentences right now. Please try again.'); }
+    } catch (e) {
+        console.error('compose set', e);
+        send({ type: 'error', error: 'Could not write sentences right now. Please try again.' });
+    }
+    res.end();
+    prefetchSet(db, params).catch(() => {});
+};
+
+// POST /api/compose/prefetch { language, nativeLanguage, level, source }:
+// write the next set in the background so Start is instant.
+const prefetch = async (req, res) => {
+    try {
+        const params = setParams(req.body, req.session.user.userId);
+        const ok = params.language !== params.nativeLanguage && await prefetchSet(getDb(), params);
+        res.json({ success: true, queued: !!ok });
+    } catch (e) { fail(res, e, 'prefetch'); }
+};
+
+// Everything the page needs to show (or resume) a set: prompts in order, each
+// with its attempts and, once answered or revealed, its reference answers.
+const loadSetDetail = async (db, set) => {
+    const [prompts, attempts] = await Promise.all([
+        db.collection('compose_prompts').find({ setId: set.setId }).sort({ index: 1 }).toArray(),
+        db.collection('compose_attempts').find({ setId: set.setId, userId: set.userId }, {
+            projection: { _id: 0, attemptId: 1, promptId: 1, answer: 1, input: 1, result: 1, createdAt: 1 },
+        }).sort({ createdAt: 1 }).toArray(),
+    ]);
+    const byPrompt = {};
+    attempts.forEach((a) => { (byPrompt[a.promptId] = byPrompt[a.promptId] || []).push(a); });
+    const items = prompts.map((p) => {
+        const tries = (byPrompt[p.promptId] || []).map((a) => ({ ...a, references: p.references }));
+        return { prompt: publicPrompt(p), attempts: tries, revealed: p.revealedAt ? p.references : null, references: tries.length || p.revealedAt ? p.references : null };
+    });
+    const done = items.filter((it) => it.attempts.length || it.revealed).length;
+    return {
+        setId: set.setId, level: set.level, source: set.source, language: set.language, status: set.status,
+        startedAt: set.startedAt || set.createdAt, finishedAt: set.finishedAt || null, items, done, size: items.length,
+    };
+};
+
+// GET /api/compose/active?language=ko: the set left open, to resume.
+const active = async (req, res) => {
+    try {
+        const db = getDb();
+        const set = await db.collection('compose_sets').findOne(
+            { userId: req.session.user.userId, language: langOr(req.query.language, 'ko'), status: 'active', startedAt: { $gte: new Date(Date.now() - 7 * DAY_MS) } },
+            { sort: { startedAt: -1 } },
+        );
+        if (!set) return res.json({ success: true, set: null });
+        const detail = await loadSetDetail(db, set);
+        if (!detail.size || detail.done >= detail.size) {
+            await db.collection('compose_sets').updateOne({ setId: set.setId }, { $set: { status: 'done', finishedAt: new Date() } });
+            return res.json({ success: true, set: null });
+        }
+        res.json({ success: true, set: detail });
+    } catch (e) { fail(res, e, 'active'); }
+};
+
+// POST /api/compose/sets/:setId/finish
+const finish = async (req, res) => {
+    try {
+        await getDb().collection('compose_sets').updateOne(
+            { setId: str(req.params.setId, 40), userId: req.session.user.userId, status: 'active' },
+            { $set: { status: 'done', finishedAt: new Date() } },
+        );
+        res.json({ success: true });
+    } catch (e) { fail(res, e, 'finish'); }
+};
+
+// GET /api/compose/sets?language=ko: past sets with scores, newest first.
+const sets = async (req, res) => {
+    try {
+        const db = getDb();
+        const userId = req.session.user.userId;
+        const rows = await db.collection('compose_sets').find(
+            { userId, language: langOr(req.query.language, 'ko'), status: { $in: ['active', 'done'] }, size: { $gt: 0 } },
+            { projection: { _id: 0, setId: 1, level: 1, source: 1, status: 1, size: 1, startedAt: 1, createdAt: 1 } },
+        ).sort({ startedAt: -1 }).limit(30).toArray();
+        const ids = rows.map((r) => r.setId);
+        const stats = ids.length ? await db.collection('compose_attempts').aggregate([
+            { $match: { userId, setId: { $in: ids } } },
+            { $sort: { createdAt: 1 } },
+            { $group: { _id: { setId: '$setId', promptId: '$promptId' }, score: { $last: '$result.score' }, errors: { $last: '$result.errors' } } },
+            { $group: { _id: '$_id.setId', answered: { $sum: 1 }, avg: { $avg: '$score' }, mistakes: { $sum: { $size: { $filter: { input: { $ifNull: ['$errors', []] }, cond: { $eq: ['$$this.severity', 'error'] } } } } } } },
+        ]).toArray() : [];
+        const byId = Object.fromEntries(stats.map((s) => [s._id, s]));
+        const out = rows
+            .map((r) => ({ ...r, startedAt: r.startedAt || r.createdAt, answered: byId[r.setId]?.answered || 0, avgScore: byId[r.setId] ? Math.round(byId[r.setId].avg) : null, mistakes: byId[r.setId]?.mistakes || 0 }))
+            .filter((r) => r.answered > 0 || r.status === 'active');
+        res.json({ success: true, sets: out });
+    } catch (e) { fail(res, e, 'sets'); }
+};
+
+// GET /api/compose/sets/:setId: one set in full, for review.
+const setDetail = async (req, res) => {
+    try {
+        const db = getDb();
+        const set = await db.collection('compose_sets').findOne({ setId: str(req.params.setId, 40), userId: req.session.user.userId });
+        if (!set) return res.status(404).json({ success: false, error: 'Set not found' });
+        res.json({ success: true, set: await loadSetDetail(db, set) });
+    } catch (e) { fail(res, e, 'setDetail'); }
 };
 
 // POST /api/compose/grade { promptId, answer, input: 'typed' | 'voice' }
@@ -188,4 +326,4 @@ const history = async (req, res) => {
     } catch (e) { fail(res, e, 'history'); }
 };
 
-module.exports = { overview, startSet, grade, reveal, transcribe, audio, history };
+module.exports = { overview, startSet, prefetch, active, finish, sets, setDetail, grade, reveal, transcribe, audio, history };

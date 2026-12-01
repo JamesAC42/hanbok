@@ -1,11 +1,13 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Dashboard from '@/components/Dashboard';
 import ComposeAnswer, { GradingCard } from '@/components/compose/ComposeAnswer';
 import ComposeResult, { TYPE_LABELS } from '@/components/compose/ComposeResult';
+import ComposeSummary, { SetHistory } from '@/components/compose/ComposeSummary';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { readSetStream } from '@/lib/composeStream';
 import styles from '@/styles/pages/compose.module.scss';
 
 const LEVELS = [
@@ -19,6 +21,7 @@ const SOURCES = [
     { id: 'mine', icon: '🔁', title: 'Rebuild my sentences', body: 'Sentences you broke down before, shown as the translation. Can you put them back together?', needs: 'mine' },
 ];
 const PLAN_NAMES = ['Free', 'Basic', 'Plus'];
+const ART = { ja: 'ja' };
 
 const languageName = (code) => {
     try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code) || code; } catch { return code; }
@@ -27,6 +30,7 @@ const shortDate = (d) => new Date(d).toLocaleDateString(undefined, { month: 'sho
 const store = (k, v) => { try { localStorage.setItem(k, v); } catch { /* private mode */ } };
 const post = (url, body) => fetch(url, { method: 'POST', credentials: 'include', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
     .then(async (r) => ({ status: r.status, ...(await r.json().catch(() => ({ success: false }))) }));
+const getJson = (url) => fetch(url, { credentials: 'include' }).then((r) => r.json()).catch(() => ({}));
 
 function Allowance({ allowance }) {
     if (!allowance) return null;
@@ -61,48 +65,40 @@ function LimitCard({ allowance, onBack }) {
     );
 }
 
-function Summary({ items, language, onAgain, onSetup }) {
-    const graded = items.filter((it) => it.attempts.length);
-    const best = graded.map((it) => Math.max(...it.attempts.map((a) => a.result.score)));
-    const avg = best.length ? Math.round(best.reduce((s, x) => s + x, 0) / best.length) : null;
-    const types = {};
-    graded.forEach((it) => it.attempts[it.attempts.length - 1].result.errors.forEach((e) => {
-        if (e.severity === 'error') types[e.type] = (types[e.type] || 0) + 1;
-    }));
-    const top = Object.entries(types).sort((a, b) => b[1] - a[1]).slice(0, 3);
-    const fc = styles.tl;
+function Hero({ lang, langName, nativeName }) {
+    const art = ART[lang] || 'ko';
     return (
-        <section className={`${styles.summaryCard} bp-motion`}>
-            <img src={avg != null && avg >= 80 ? '/images/mascot/magpie-celebrate.webp' : '/images/mascot/magpie-study.webp'} alt="" className={styles.summaryBird} />
-            <span className={styles.label}>Set complete</span>
-            <h2 className={styles.title}>{avg == null ? 'Set done' : avg >= 90 ? 'Outstanding set!' : avg >= 75 ? 'Strong set!' : avg >= 55 ? 'Good work' : 'Every rep counts'}</h2>
-            {avg != null && <p className={styles.summaryScore}>Average score <b>{avg}</b> across {graded.length} {graded.length === 1 ? 'sentence' : 'sentences'}</p>}
-            {top.length > 0 && (
-                <p className={styles.summaryWeak}>
-                    Watch out for: {top.map(([t, n]) => <span key={t} className={styles.typePill} data-sev="error">{TYPE_LABELS[t] || t} ×{n}</span>)}
-                    <br /><small>Your next fresh set will bring these back so they stick.</small>
+        <header className={styles.heroArt}>
+            <picture>
+                <source media="(max-width: 725px)" srcSet={`/images/compose/${art}-phone.webp`} />
+                <img src={`/images/compose/${art}-desk.webp`} alt="" className={styles.heroImg} />
+            </picture>
+            <div className={styles.heroCopy}>
+                <span className={styles.heroKicker}>Write it</span>
+                <h1 className={styles.heroTitle}>Say it in {langName}, your way</h1>
+                <p className={styles.heroDek}>
+                    Get a sentence in {nativeName}. Type it or say it in {langName}. Every particle and ending gets checked,
+                    and you see how a native speaker would say it.
                 </p>
-            )}
-            <ol className={styles.summaryList}>
-                {items.map((it, i) => {
-                    const last = it.attempts[it.attempts.length - 1];
-                    return (
-                        <li key={it.prompt.promptId}>
-                            <span className={styles.summaryNum}>{i + 1}</span>
-                            <span className={styles.summaryText}>
-                                <span>{it.prompt.native}</span>
-                                <small className={fc}>{last ? last.result.natural || last.answer : it.revealed?.[0] || ''}</small>
-                            </span>
-                            <span className={styles.summaryPts} data-tone={!last ? 'skip' : last.result.score >= 85 ? 'und' : last.result.score >= 65 ? 'keep' : 'rev'}>
-                                {last ? last.result.score : 'skip'}
-                            </span>
-                        </li>
-                    );
-                })}
-            </ol>
-            <div className={styles.limitActions}>
-                <button type="button" className={styles.checkBtn} onClick={onAgain}>Next set</button>
-                <button type="button" className={styles.ghostBtn} onClick={onSetup}>Change settings</button>
+            </div>
+        </header>
+    );
+}
+
+function ResumeCard({ set, onResume, onDrop }) {
+    const answered = set.items.filter((it) => it.attempts.length).length;
+    const next = set.items.find((it) => !it.attempts.length && !it.revealed);
+    return (
+        <section className={`${styles.resumeCard} bp-motion`}>
+            <div className={styles.resumeBody}>
+                <span className={styles.label}>Set in progress</span>
+                <strong>{set.done} of {set.size} done{answered ? ` · ${answered} graded` : ''}</strong>
+                {next && <p>Next up: “{next.prompt.native}”</p>}
+                <div className={styles.resumeBar}><i style={{ width: `${(set.done / Math.max(1, set.size)) * 100}%` }} /></div>
+            </div>
+            <div className={styles.resumeActions}>
+                <button type="button" className={styles.checkBtn} onClick={onResume}>Resume</button>
+                <button type="button" className={styles.linkBtn} onClick={onDrop}>End it, see results</button>
             </div>
         </section>
     );
@@ -112,18 +108,23 @@ export default function ComposePage() {
     const { isAuthenticated } = useAuth();
     const { language, nativeLanguage } = useLanguage();
     const lang = language || 'ko';
+    const native = nativeLanguage || 'en';
     const langName = languageName(lang);
-    const fc = styles.tl;
 
     const [data, setData] = useState(null);
     const [level, setLevel] = useState('beginner');
     const [source, setSource] = useState('level');
-    const [stage, setStage] = useState('setup'); // setup | loading | answer | grading | result | revealed | summary | limit
+    const [stage, setStage] = useState('setup'); // setup | loading | answer | grading | result | revealed | waiting | summary | limit
     const [items, setItems] = useState([]);
     const [index, setIndex] = useState(0);
+    const [setId, setSetId] = useState(null);
+    const [streaming, setStreaming] = useState(false);
     const [retry, setRetry] = useState('');
     const [error, setError] = useState(null);
     const [allowance, setAllowance] = useState(null);
+    const [activeSet, setActiveSet] = useState(null);
+    const [history, setHistory] = useState([]);
+    const prefetchTimer = useRef(null);
 
     useEffect(() => {
         try {
@@ -135,24 +136,85 @@ export default function ComposePage() {
     }, []);
 
     const load = useCallback(() => {
-        fetch(`/api/compose?language=${encodeURIComponent(lang)}`, { credentials: 'include' })
-            .then((r) => r.json()).then((d) => { setData(d); setAllowance(d.allowance); }).catch(() => setData({}));
-    }, [lang]);
-    useEffect(() => { load(); }, [load, isAuthenticated]);
+        getJson(`/api/compose?language=${encodeURIComponent(lang)}`).then((d) => { setData(d); setAllowance(d.allowance || null); });
+        if (!isAuthenticated) return;
+        getJson(`/api/compose/active?language=${encodeURIComponent(lang)}`).then((d) => setActiveSet(d.set || null));
+        getJson(`/api/compose/sets?language=${encodeURIComponent(lang)}`).then((d) => setHistory(d.sets || []));
+    }, [lang, isAuthenticated]);
+    useEffect(() => { load(); }, [load]);
+
+    // Write the next set while they look at the setup screen, so Start is instant.
+    useEffect(() => {
+        if (!isAuthenticated || stage !== 'setup' || source === 'mine') return undefined;
+        clearTimeout(prefetchTimer.current);
+        prefetchTimer.current = setTimeout(() => {
+            post('/api/compose/prefetch', { language: lang, nativeLanguage: native, level, source }).catch(() => {});
+        }, 700);
+        return () => clearTimeout(prefetchTimer.current);
+    }, [isAuthenticated, stage, lang, native, level, source]);
 
     const item = items[index];
     const current = item?.attempts[item.attempts.length - 1];
 
+    // A sentence they were waiting on arrived.
+    useEffect(() => {
+        if (stage === 'waiting' && index < items.length) setStage('answer');
+        if (stage === 'waiting' && !streaming && index >= items.length) {
+            if (setId) post(`/api/compose/sets/${setId}/finish`, {}).catch(() => {});
+            setIndex(Math.max(0, items.length - 1));
+            setStage('summary');
+        }
+    }, [stage, index, items.length, streaming, setId]);
+
     const start = async () => {
         setError(null);
         setStage('loading');
-        const d = await post('/api/compose/set', { language: lang, nativeLanguage: nativeLanguage || 'en', level, source });
-        if (!d.success) { setError(d.error || 'Could not start. Please try again.'); setStage('setup'); return; }
-        setItems(d.prompts.map((p) => ({ prompt: p, attempts: [], revealed: null })));
+        setItems([]);
         setIndex(0);
         setRetry('');
-        if (d.allowance) setAllowance(d.allowance);
-        setStage(d.allowance?.left === 0 ? 'limit' : 'answer');
+        setActiveSet(null);
+        setStreaming(true);
+        let got = 0;
+        let failed = null;
+        await readSetStream({ language: lang, nativeLanguage: native, level, source }, (ev) => {
+            if (ev.type === 'start') {
+                if (ev.setId) setSetId(ev.setId);
+                if (ev.allowance) setAllowance(ev.allowance);
+            } else if (ev.type === 'prompt') {
+                got += 1;
+                setItems((list) => [...list, { prompt: ev.prompt, attempts: [], revealed: null }]);
+                if (got === 1) setStage((s) => (s === 'loading' ? 'answer' : s));
+            } else if (ev.type === 'done') {
+                if (ev.setId) setSetId(ev.setId);
+            } else if (ev.type === 'error') {
+                failed = ev.error;
+            }
+        });
+        setStreaming(false);
+        if (!got) {
+            setError(failed || 'Could not start. Please try again.');
+            setStage('setup');
+        }
+    };
+
+    const resume = () => {
+        if (!activeSet) return;
+        const list = activeSet.items.map((it) => ({ prompt: it.prompt, attempts: it.attempts, revealed: it.revealed }));
+        const at = list.findIndex((it) => !it.attempts.length && !it.revealed);
+        setItems(list);
+        setSetId(activeSet.setId);
+        setIndex(at < 0 ? list.length - 1 : at);
+        setRetry('');
+        setError(null);
+        setStage(at < 0 ? 'summary' : 'answer');
+    };
+
+    const finishSet = (id) => { if (id) post(`/api/compose/sets/${id}/finish`, {}).catch(() => {}); };
+
+    const dropActive = () => {
+        if (!activeSet) return;
+        finishSet(activeSet.setId);
+        window.location.href = `/compose/set/${activeSet.setId}`;
     };
 
     const submit = async (answer, input) => {
@@ -175,36 +237,31 @@ export default function ComposePage() {
     const next = () => {
         setRetry('');
         setError(null);
-        if (index + 1 >= items.length) { setStage('summary'); load(); return; }
-        setIndex(index + 1);
-        setStage('answer');
+        if (index + 1 < items.length) { setIndex(index + 1); setStage('answer'); return; }
+        if (streaming) { setIndex(index + 1); setStage('waiting'); return; }
+        finishSet(setId);
+        setStage('summary');
+        load();
     };
 
+    const close = () => { setStage('setup'); load(); };
     const tryAgain = () => { setRetry(current?.answer || ''); setStage('answer'); };
-
     const pickLevel = (l) => { setLevel(l); store('composeLevel', l); };
     const pickSource = (s) => { setSource(s); store('composeSource', s); };
 
-    const inSet = ['answer', 'grading', 'result', 'revealed'].includes(stage) && item;
+    const inSet = ['answer', 'grading', 'result', 'revealed', 'waiting'].includes(stage) && (item || stage === 'waiting');
+    const total = Math.max(items.length, streaming ? (source === 'grammar' ? items.length + 1 : 8) : items.length);
 
     return (
         <Dashboard>
             <div className={styles.page}>
                 {stage === 'setup' || stage === 'loading' ? (
                     <>
-                        <header className={styles.hero}>
-                            <img src="/images/mascot/magpie-teach.webp" alt="" className={styles.heroBird} />
-                            <div>
-                                <span className={styles.label} data-tone="purple">Write it</span>
-                                <h1 className={styles.title}>Say it in {langName}, your way</h1>
-                                <p className={styles.dek}>
-                                    You get a sentence in {languageName(nativeLanguage || 'en')}. Type it or say it in {langName}. We grade the meaning, mark every particle and ending
-                                    that slipped, and show you how a native speaker would say it.
-                                </p>
-                            </div>
-                        </header>
+                        <Hero lang={lang} langName={langName} nativeName={languageName(native)} />
 
                         {error && <p className={styles.error} role="alert">{error}</p>}
+
+                        {isAuthenticated && activeSet && <ResumeCard set={activeSet} onResume={resume} onDrop={dropActive} />}
 
                         {!isAuthenticated ? (
                             <section className={styles.signup}>
@@ -260,23 +317,32 @@ export default function ComposePage() {
 
                         {isAuthenticated && (
                             <button type="button" className={`${styles.checkBtn} ${styles.startBtn}`} onClick={start} disabled={stage === 'loading'}>
-                                {stage === 'loading' ? <><span className={styles.spinner} aria-hidden="true" /> Writing your sentences…</> : 'Start 8 sentences'}
+                                {stage === 'loading' ? <><span className={styles.spinner} aria-hidden="true" /> Writing your first sentence…</> : activeSet ? 'Start a new set' : 'Start 8 sentences'}
                             </button>
                         )}
+
+                        {isAuthenticated && <SetHistory sets={history} onResume={resume} />}
                     </>
                 ) : null}
 
                 {inSet && (
                     <div className={styles.flow}>
                         <div className={styles.progressRow}>
-                            <button type="button" className={styles.closeBtn} onClick={() => { setStage('setup'); load(); }} aria-label="End this set">×</button>
-                            <div className={styles.bar}><i style={{ width: `${((index + (stage === 'answer' || stage === 'grading' ? 0 : 1)) / items.length) * 100}%` }} /></div>
-                            <span className={styles.progressNum}>{index + 1} / {items.length}</span>
+                            <button type="button" className={styles.closeBtn} onClick={close} aria-label="Close. You can resume this set later.">×</button>
+                            <div className={styles.bar}><i style={{ width: `${((index + (['answer', 'grading', 'waiting'].includes(stage) ? 0 : 1)) / Math.max(1, total)) * 100}%` }} /></div>
+                            <span className={styles.progressNum}>{Math.min(index + 1, total)} / {total}</span>
                         </div>
 
                         {error && <p className={styles.error} role="alert">{error}</p>}
 
-                        {(stage === 'answer' || stage === 'grading') && (
+                        {stage === 'waiting' && (
+                            <div className={styles.grading} role="status">
+                                <img src="/images/mascot/magpie-think.webp" alt="" className={styles.gradingBird} />
+                                <p className={styles.gradingStep}>Writing your next sentence…</p>
+                            </div>
+                        )}
+
+                        {(stage === 'answer' || stage === 'grading') && item && (
                             <ComposeAnswer
                                 prompt={item.prompt}
                                 language={lang}
@@ -300,13 +366,13 @@ export default function ComposePage() {
                                     <button type="button" className={styles.ghostBtn} onClick={tryAgain}>Try again</button>
                                     <span className={styles.footerNote}>{allowance ? `${allowance.left} graded answers left` : ''}</span>
                                     <button type="button" className={styles.checkBtn} data-tone="und" onClick={next} autoFocus>
-                                        {index + 1 >= items.length ? 'Finish set' : 'Continue'}
+                                        {index + 1 >= items.length && !streaming ? 'See results' : 'Continue'}
                                     </button>
                                 </div>
                             </>
                         )}
 
-                        {stage === 'revealed' && (
+                        {stage === 'revealed' && item && (
                             <>
                                 <section className={styles.promptMini}>
                                     <span className={styles.label}>You were asked to say</span>
@@ -314,20 +380,24 @@ export default function ComposePage() {
                                 </section>
                                 <section className={styles.revealCard}>
                                     <span className={styles.label}>Here&apos;s how to say it</span>
-                                    {(item.revealed || []).map((r, i) => <p key={r} className={`${fc} ${i === 0 ? styles.revealMain : styles.revealAlt}`}>{r}</p>)}
+                                    {(item.revealed || []).map((r, i) => <p key={r} className={`${styles.tl} ${i === 0 ? styles.revealMain : styles.revealAlt}`}>{r}</p>)}
                                     <small>No grade used. It will come back in a later set.</small>
                                 </section>
                                 <div className={styles.footer}>
                                     <button type="button" className={styles.ghostBtn} onClick={() => setStage('answer')}>Try it now</button>
                                     <span />
-                                    <button type="button" className={styles.checkBtn} data-tone="und" onClick={next}>Continue</button>
+                                    <button type="button" className={styles.checkBtn} data-tone="und" onClick={next}>
+                                        {index + 1 >= items.length && !streaming ? 'See results' : 'Continue'}
+                                    </button>
                                 </div>
                             </>
                         )}
                     </div>
                 )}
 
-                {stage === 'summary' && <Summary items={items} language={lang} onAgain={start} onSetup={() => setStage('setup')} />}
+                {stage === 'summary' && (
+                    <ComposeSummary items={items} language={lang} onAgain={start} onSetup={close} />
+                )}
                 {stage === 'limit' && <LimitCard allowance={allowance} onBack={() => { setStage(items.some((it) => it.attempts.length) ? 'summary' : 'setup'); }} />}
             </div>
         </Dashboard>

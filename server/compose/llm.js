@@ -4,7 +4,8 @@
 const GRADE_MODEL = process.env.COMPOSE_GRADE_MODEL || 'gpt-5.5';
 const GRADE_EFFORT = process.env.COMPOSE_GRADE_EFFORT || 'low';
 const FALLBACK_MODEL = process.env.COMPOSE_FALLBACK_MODEL || 'gemini-3.8-flash';
-const PROMPT_MODEL = process.env.COMPOSE_PROMPT_MODEL || 'gemini-3.8-flash';
+// 3.5 Flash streams the first sentence in ~1.5 s; 3.8 Flash took ~9 s to start.
+const PROMPT_MODEL = process.env.COMPOSE_PROMPT_MODEL || 'gemini-3.5-flash';
 
 const withTimeout = (ms) => {
     const ctrl = new AbortController();
@@ -79,6 +80,55 @@ const callGemini = async ({ model, system, user, schema, thinking = 'low', timeo
     }
 };
 
+
+// Same as callGemini, streamed: onText gets the raw JSON written so far after
+// each chunk, so callers can hand out finished pieces before the end.
+const streamGemini = async ({ model, system, user, schema, thinking = 'low', timeoutMs = 45000, onText }) => {
+    const t = withTimeout(timeoutMs);
+    try {
+        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
+            method: 'POST',
+            signal: t.signal,
+            headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                systemInstruction: { parts: [{ text: system }] },
+                contents: [{ role: 'user', parts: [{ text: user }] }],
+                generationConfig: {
+                    responseMimeType: 'application/json',
+                    responseJsonSchema: toGeminiSchema(schema),
+                    ...(thinking ? { thinkingConfig: { thinkingLevel: thinking } } : {}),
+                },
+            }),
+        });
+        if (!r.ok || !r.body) {
+            const out = await r.json().catch(() => ({}));
+            throw new Error(out?.error?.message || `Gemini HTTP ${r.status}`);
+        }
+        const decoder = new TextDecoder();
+        let buffer = '';
+        let raw = '';
+        for await (const chunk of r.body) {
+            buffer += decoder.decode(chunk, { stream: true });
+            let nl;
+            while ((nl = buffer.indexOf('\n')) >= 0) {
+                const line = buffer.slice(0, nl).trim();
+                buffer = buffer.slice(nl + 1);
+                if (!line.startsWith('data:')) continue;
+                let ev;
+                try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+                const piece = (ev.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
+                if (!piece) continue;
+                raw += piece;
+                if (onText) onText(raw);
+            }
+        }
+        if (!raw) throw new Error('Gemini returned no text');
+        return JSON.parse(raw);
+    } finally {
+        t.done();
+    }
+};
+
 // Grade with the reasoning model, fall back to Gemini. Returns { data, model }.
 const gradeCall = async (args) => {
     try {
@@ -103,4 +153,4 @@ const promptCall = async (args) => {
     }
 };
 
-module.exports = { gradeCall, promptCall, callOpenAI, callGemini, toGeminiSchema, GRADE_MODEL, FALLBACK_MODEL, PROMPT_MODEL };
+module.exports = { gradeCall, promptCall, streamGemini, callOpenAI, callGemini, toGeminiSchema, GRADE_MODEL, FALLBACK_MODEL, PROMPT_MODEL };
