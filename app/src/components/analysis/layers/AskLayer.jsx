@@ -6,6 +6,7 @@ import { track } from '@/lib/analytics';
 import { loginHref } from '@/lib/anonSentences';
 import Tiger from '@/components/Tiger';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
+import { streamTutorReply } from '@/lib/tutorStream';
 import styles from '@/styles/components/sentenceanalyzer/layers.module.scss';
 
 const FALLBACK_QUESTIONS = [
@@ -43,15 +44,10 @@ const AskLayer = ({ analysis, language, sentenceId }) => {
         try {
             // The first question starts a Tutor conversation about this
             // sentence; later ones continue it (free accounts get one
-            // conversation per sentence).
-            const res = conversationId
-                ? await fetch(`/api/conversations/${conversationId}/messages`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    credentials: 'include',
-                    body: JSON.stringify({ role: 'user', content: q, targetLanguage: language, responseLanguage: 'en' }),
-                })
-                : await fetch('/api/conversations', {
+            // conversation per sentence). The reply streams in as it is written.
+            let id = conversationId;
+            if (!id) {
+                const res = await fetch('/api/conversations', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     credentials: 'include',
@@ -60,15 +56,21 @@ const AskLayer = ({ analysis, language, sentenceId }) => {
                         sentenceId: parseInt(sentenceId, 10),
                         targetLanguage: language,
                         responseLanguage: 'en',
+                        skipAiResponse: true,
                     }),
                 });
-            const data = await res.json().catch(() => ({}));
-            if (!res.ok || !data.success) throw new Error(data.message || data.error?.message || failed);
-            const reply = conversationId
-                ? data.aiResponse
-                : (data.initialMessages || []).find(m => m.role === 'assistant');
-            if (!conversationId) setConversationId(data.conversation?.conversationId || null);
-            if (!reply) throw new Error(failed);
+                const data = await res.json().catch(() => ({}));
+                id = data.conversation?.conversationId;
+                if (!res.ok || !data.success || !id) throw new Error(data.message || data.error?.message || failed);
+                setConversationId(id);
+            }
+            const reply = await streamTutorReply(id, {
+                role: 'user',
+                content: q,
+                targetLanguage: language,
+                responseLanguage: 'en',
+                isFirstMessage: !conversationId,
+            }, { onText: setAnswer });
             setAnswer(reply.content);
             setQuestion('');
         } catch (e) {
@@ -120,7 +122,7 @@ const AskLayer = ({ analysis, language, sentenceId }) => {
             {asked && (
                 <div className={styles.askAnswer} aria-live="polite">
                     <p className={styles.askQ}>{asked}</p>
-                    {loading && <p className={styles.muted}>Horangi is thinking…</p>}
+                    {loading && !answer && <p className={styles.muted}>Horangi is thinking…</p>}
                     {answer && <MarkdownRenderer content={answer} />}
                     {error && (
                         <p className={styles.wrong}>
@@ -128,7 +130,7 @@ const AskLayer = ({ analysis, language, sentenceId }) => {
                             {user.tier < 2 && /limit|quota|upgrade/i.test(error) && <Link href="/pricing">See plans</Link>}
                         </p>
                     )}
-                    {answer && conversationId && (
+                    {answer && !loading && conversationId && (
                         <Link href={`/tutor?conversation=${conversationId}`} className={styles.askMore}>Keep asking in Tutor</Link>
                     )}
                 </div>

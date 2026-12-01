@@ -252,14 +252,17 @@ export default function TutorPage() {
       let aiMessageId = null;
       let currentAiMessage = null;
       let accumulatedContent = '';
+      let sseBuffer = '';
 
       try {
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
 
-          const chunk = decoder.decode(value, { stream: true });
-          const lines = chunk.split('\n');
+          // An event can be split across reads; keep the unfinished line.
+          sseBuffer += decoder.decode(value, { stream: true });
+          const lines = sseBuffer.split('\n');
+          sseBuffer = lines.pop();
 
           for (const line of lines) {
             if (line.trim() && line.startsWith('data: ')) {
@@ -301,7 +304,7 @@ export default function TutorPage() {
                     
                   case 'aiChunk':
                     if (data.messageId === aiMessageId) {
-                      accumulatedContent = data.content;
+                      accumulatedContent += data.chunk || '';
                       setMessages(prev => prev.map(msg => 
                         msg.messageId === aiMessageId 
                           ? { ...msg, content: accumulatedContent }
@@ -437,14 +440,17 @@ export default function TutorPage() {
       let aiMessageId = null;
       let currentAiMessage = null;
       let accumulatedContent = '';
+      let sseBuffer = '';
 
       try {
         while (true) {
           const { done, value } = await reader.read();
           if (done) break;
 
-          const chunk = decoder.decode(value, { stream: true });
-          const lines = chunk.split('\n');
+          // An event can be split across reads; keep the unfinished line.
+          sseBuffer += decoder.decode(value, { stream: true });
+          const lines = sseBuffer.split('\n');
+          sseBuffer = lines.pop();
 
           for (const line of lines) {
             if (line.trim() && line.startsWith('data: ')) {
@@ -484,7 +490,7 @@ export default function TutorPage() {
                   case 'aiChunk':
                     // Update the AI message with new content
                     if (data.messageId === aiMessageId) {
-                      accumulatedContent = data.content;
+                      accumulatedContent += data.chunk || '';
                       setMessages(prev => prev.map(msg => 
                         msg.messageId === aiMessageId 
                           ? { ...msg, content: accumulatedContent }

@@ -1043,8 +1043,9 @@ async function addMessageStream(req, res) {
             res.write(`data: ${JSON.stringify({
               type: 'aiChunk',
               messageId: aiMessageId,
-              chunk: chunk,
-              content: aiContent
+              // Only the new text; clients add it up. Resending the whole
+              // reply each time made a long answer cost hundreds of KB.
+              chunk: chunk
             })}\n\n`);
             res.write(':keep-alive\n\n'); // Send keep-alive comment
             //console.log('Chunk sent to client');
@@ -1091,6 +1092,7 @@ async function addMessageStream(req, res) {
           // onError callback
           (error) => {
             console.error('Error generating AI response:', error);
+            if (res.writableEnded) return;
             logTutorEvent(db, { type: 'reply_failed', conversationId: conversation.conversationId, userId, meta: { reason: String(error?.message || 'stream error').slice(0, 60) } });
             res.write(`data: ${JSON.stringify({
               type: 'error',
