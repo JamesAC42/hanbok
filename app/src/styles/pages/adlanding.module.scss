@@ -1553,3 +1553,11 @@ a.whoSource:hover { text-decoration: underline; }
     b { font-weight: 800; }
     span { font-size: .88rem; font-weight: 600; color: var(--bp-ink2); }
 }
+
+// A hero band with no card hanging off it (lyrics pages).
+.heroBand.heroBandFlat {
+    font-family: var(--font-display);
+    padding: 1.8rem 1.1rem 2.2rem;
+
+    @media (min-width: $wide) { padding: 3rem 2rem 3.4rem; }
+}

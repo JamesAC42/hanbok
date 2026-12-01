@@ -1,5 +1,9 @@
 import LyricPageClient from './LyricPageClient';
 import StudyNotes from '@/components/lyrics/StudyNotes';
+import PasteBox from '@/components/adlanding/PasteBox';
+import { Reviews, FinalCta } from '@/components/adlanding/LandingParts';
+import { getProof } from '@/lib/proof';
+import al from '@/styles/pages/adlanding.module.scss';
 import { getPublicLyric, languageName, songLabel, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 
 export async function generateMetadata({ params }) {
@@ -25,7 +29,18 @@ export async function generateMetadata({ params }) {
 
 export default async function LyricPage({ params }) {
     const { lyricId } = await params;
-    const lyric = await getPublicLyric(lyricId);
+    const [lyric, { stats }] = await Promise.all([getPublicLyric(lyricId), getProof()]);
+
+    // Shown under the comments to signed-out visitors (most arrive from Google).
+    const publicExtras = lyric && (
+        <div className={al.page}>
+            <Reviews stats={stats} />
+            <FinalCta source="lyrics_page" title="Stuck on a line from another song?">
+                <p className={al.finalSub}>Paste it here. Hanbok explains every word in it.</p>
+                <PasteBox lang={lyric.language} source="lyrics_page" id="lyrics-try-bottom" tone="dark" placeholder="Paste the line here" />
+            </FinalCta>
+        </div>
+    );
 
     const structuredData = lyric && [
         {
@@ -57,7 +72,7 @@ export default async function LyricPage({ params }) {
     return (
         <>
             {structuredData && <JsonLd data={structuredData} />}
-            <LyricPageClient initialLyric={lyric} studyNotes={lyric && <StudyNotes lyric={lyric} />} />
+            <LyricPageClient initialLyric={lyric} studyNotes={lyric && <StudyNotes lyric={lyric} />} publicExtras={publicExtras} />
         </>
     );
 }
