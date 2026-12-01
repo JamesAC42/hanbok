@@ -14,6 +14,11 @@ import styles from '@/styles/pages/learn.module.scss';
 // opens its meaning with a Save button that adds the word to the reader's deck.
 // Everything is in the server HTML, so search engines read the breakdown too.
 // `r` is a kana reading shown above the part (furigana) for Japanese kanji.
+// Punctuation (",", "?", "…") rides along in a chip's parts but is not a word:
+// it stays plain in the sentence and never gets its own row in the detail panel.
+const PUNCT = /^[\s\p{P}\p{S}]+$/u;
+export const isPunct = (part) => PUNCT.test(part.t || '');
+
 const Example = ({ words, translation, note, lang = 'ko' }) => {
     const router = useRouter();
     const { user } = useAuth();
@@ -68,7 +73,7 @@ const Example = ({ words, translation, note, lang = 'ko' }) => {
                         aria-expanded={open === i}
                     >
                         {w.parts.map((p, j) => (
-                            <span key={j} className={p.particle ? styles.particle : undefined}>{text(p)}</span>
+                            <span key={j} className={isPunct(p) ? styles.punct : p.particle ? styles.particle : undefined}>{text(p)}</span>
                         ))}
                     </button>
                 ))}
@@ -77,7 +82,7 @@ const Example = ({ words, translation, note, lang = 'ko' }) => {
 
             {active && (
                 <div className={styles.exampleDetail}>
-                    {active.parts.map((p, j) => {
+                    {active.parts.filter((p) => !isPunct(p)).map((p, j) => {
                         const word = p.base || p.t;
                         const state = saved[word];
                         return (

@@ -1,11 +1,15 @@
 import Link from 'next/link';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
-import Tutor from '@/components/learn/Tutor';
-import TryIt from '@/components/learn/TryIt';
-import Tiger from '@/components/Tiger';
-import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
-import styles from '@/styles/pages/learn.module.scss';
+import LiveDemo from '@/components/adlanding/LiveDemo';
+import PasteBox from '@/components/adlanding/PasteBox';
+import StickyTry from '@/components/adlanding/StickyTry';
+import { Hero, Proof, AfterBreakdown, Reviews, Plans, Faq, FinalCta } from '@/components/adlanding/LandingParts';
+import { JA_PRESETS } from '@/content/adlanding/presets';
+import { apiGet, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import styles from '@/styles/pages/adlanding.module.scss';
+
+export const revalidate = 900;
 
 const TITLE = 'Free Japanese Sentence Analyzer: Word-by-Word Breakdown with Furigana';
 const DESCRIPTION = 'Paste any Japanese sentence and see how it is built: every word with its reading and dictionary form, particles and verb endings explained, grammar points named, plus a translation and audio. Free to try, no account needed.';
@@ -62,8 +66,14 @@ const faq = [
     },
 ];
 
-export default function JapaneseSentenceAnalyzer() {
+export default async function JapaneseSentenceAnalyzer() {
     const url = `${SITE_URL}/japanese-sentence-analyzer`;
+    const [statsRes, lyricsRes] = await Promise.all([
+        apiGet('/api/stats', { revalidate }),
+        apiGet('/api/lyrics', { revalidate }),
+    ]);
+    const stats = statsRes?.success ? statsRes.stats : null;
+    const songCount = lyricsRes?.lyrics?.length || null;
 
     const structuredData = [
         {
@@ -86,95 +96,68 @@ export default function JapaneseSentenceAnalyzer() {
     ];
 
     return (
-        <LearnShell>
+        <LearnShell bleed>
             <JsonLd data={structuredData} />
-            <article className={styles.article}>
-                <header className={styles.hubHeader}>
-                    <Tiger pose="wave" size={110} motion="bob" />
-                    <div>
-                        <p className={styles.label}>Free tool</p>
-                        <h1 className={styles.title}>Free Japanese Sentence Analyzer</h1>
-                        <p className={styles.dek}>
-                            Paste a Japanese sentence and see exactly how it&rsquo;s built: where each word starts and ends,
-                            how every kanji is read, and what each particle and verb ending is doing.
-                        </p>
-                    </div>
-                </header>
-
-                <TryIt
-                    lang="ja"
-                    run
-                    source="japanese_analyzer"
-                    title="Paste a Japanese sentence"
-                    placeholder="例: 毎日アニメを見ながら日本語を勉強しています"
-                    blurb="Paste a line from an anime, a song, a manga or a text message. Hanbok splits it into words, adds the readings and explains each part."
-                />
-
-                <div className={styles.prose}>
-                    <p>
-                        Hanbok is a language learning site built around this analyzer. Instead of only translating a
-                        sentence like Google Translate or DeepL, it shows how the Japanese is put together, so the next
-                        sentence with the same words and grammar is easier to read on your own.
-                    </p>
-
-                    <h2 id="example">What a breakdown looks like</h2>
-                    <p>
-                        Tap any word to see what it means and what is attached to it. The small readings above the kanji are
-                        furigana. The colored parts are particles and verb endings, the pieces that do most of the grammar
-                        work in Japanese.
-                    </p>
-                    <Example
-                        lang="ja"
-                        words={EXAMPLE}
-                        translation="I study Japanese every day while watching anime."
-                        note="Watashi wa mainichi anime o minagara nihongo o benkyou shite imasu."
-                    />
-                    <p>
-                        On the full analyzer you also get the dictionary form of every word, the grammar points in the
-                        sentence with their own examples, a natural translation, and audio.
-                    </p>
-
-                    <h2 id="what-you-get">What you get for every sentence</h2>
-                    <ul className={styles.list}>
-                        <li><strong>Split into words.</strong> Japanese has no spaces, so Hanbok shows where each word starts and ends.</li>
-                        <li><strong>Readings for every kanji.</strong> Furigana and romaji, so you can say the sentence out loud.</li>
-                        <li><strong>Particles and endings marked.</strong> See what <span lang="ja">は</span>, <span lang="ja">が</span>, <span lang="ja">を</span> and <span lang="ja">に</span> are doing, and how each verb is conjugated.</li>
-                        <li><strong>Grammar explained.</strong> Points like <Link href="/japanese/grammar/te-shimau" lang="ja">てしまう</Link> or <Link href="/japanese/grammar/nagara" lang="ja">ながら</Link> are named and explained.</li>
-                        <li><strong>Translation and audio.</strong> A natural English translation, and the sentence read aloud.</li>
-                        <li><strong>Save and review.</strong> Keep the words and grammar you looked up as flashcards and short reviews.</li>
+            <div className={styles.page}>
+                <Hero
+                    eyebrow="Free Japanese sentence analyzer"
+                    title={<h1 className={styles.heroTitle}>Stuck on a line of Japanese? See what <em>every piece</em> does.</h1>}
+                    sub="Anime, songs, manga, texts. Hanbok splits the sentence into words, adds readings for the kanji and explains each particle."
+                    art={<span lang="ja">日本語</span>}
+                    mascot="wave"
+                >
+                    <LiveDemo presets={JA_PRESETS} lang="ja" source="japanese_analyzer" />
+                    <ul className={styles.heroFine}>
+                        <li>3 free tries</li>
+                        <li>No account</li>
+                        <li>Furigana included</li>
                     </ul>
+                </Hero>
 
-                    <h2 id="how-to-read">How to read a Japanese sentence</h2>
-                    <p>
-                        Japanese puts the verb at the end and marks each word&rsquo;s job with a particle right after it. So
-                        {' '}<span lang="ja">アニメを</span> is &ldquo;anime&rdquo; plus <span lang="ja">を</span>, which says it&rsquo;s the
-                        thing being watched. The verb at the end carries the tense, the politeness and often the mood, like
-                        {' '}<span lang="ja">しています</span> (&ldquo;am doing&rdquo;, polite).
-                    </p>
-                    <p>
-                        The particles that confuse learners most are <Link href="/japanese/grammar/wa-vs-ga" lang="ja">は and が</Link>, and
-                        {' '}<Link href="/japanese/grammar/ni-vs-de" lang="ja">に and で</Link>. The{' '}
-                        <Link href="/japanese/grammar">Japanese grammar list</Link> covers these and 100 more points from JLPT N5 to N3,
-                        and <Link href="/japanese/phrases">Japanese words explained</Link> covers words like senpai and daijoubu.
-                    </p>
-                    <Tutor>
-                        My tip: start with lines you actually care about. A lyric you love or a line from your favorite anime
-                        sticks much better than a textbook sentence.
-                    </Tutor>
-                </div>
+                <Proof stats={stats} songCount={songCount} />
 
-                <section className={styles.faq}>
-                    <h2 className={styles.sectionTitle} id="faq">Questions learners ask</h2>
-                    {faq.map(({ q, a }) => (
-                        <details key={q} className={styles.faqItem}>
-                            <summary>{q}</summary>
-                            <p>{a}</p>
-                        </details>
-                    ))}
+                <AfterBreakdown lang="ja" word="決める" wordEn="to decide" sentence="もう逃げないって決めたんだ" />
+
+                <Reviews />
+
+                <Plans />
+
+                <section className={styles.section}>
+                    <h2 className={styles.sectionTitle} id="example">With furigana</h2>
+                    <div className={styles.narrow}>
+                        <Example
+                            lang="ja"
+                            words={EXAMPLE}
+                            translation="I study Japanese every day while watching anime."
+                            note="Watashi wa mainichi anime o minagara nihongo o benkyou shite imasu."
+                        />
+                    </div>
                 </section>
 
-                <TryIt lang="ja" run source="japanese_analyzer_bottom" id="ja-analyzer-try-bottom" title="Ready? Break down your own sentence" placeholder="Paste a Japanese sentence" />
-            </article>
+                <section className={styles.section}>
+                    <h2 className={styles.sectionTitle} id="how-to-read">How to read a Japanese sentence</h2>
+                    <div className={styles.prose}>
+                        <p>
+                            The verb comes last, and a particle after each word says what job it does.
+                            {' '}<span lang="ja">アニメを</span> is &ldquo;anime&rdquo; plus <span lang="ja">を</span>, the thing being watched.
+                            The verb ending carries the tense and the politeness, like <span lang="ja">しています</span> (&ldquo;am doing&rdquo;, polite).
+                        </p>
+                        <p>
+                            The particles people mix up most are <Link href="/japanese/grammar/wa-vs-ga" lang="ja">は and が</Link>, and
+                            {' '}<Link href="/japanese/grammar/ni-vs-de" lang="ja">に and で</Link>. The{' '}
+                            <Link href="/japanese/grammar">Japanese grammar list</Link> covers these and 100 more points from JLPT N5 to N3,
+                            and <Link href="/japanese/phrases">Japanese words explained</Link> covers words like senpai and daijoubu.
+                        </p>
+                    </div>
+                </section>
+
+                <Faq items={faq} title="Questions" />
+
+                <FinalCta source="japanese_analyzer" title="Got a line you can't read?">
+                    <PasteBox lang="ja" source="japanese_analyzer_bottom" id="ja-analyzer-try-bottom" tone="dark" placeholder="Paste a Japanese sentence" />
+                </FinalCta>
+            </div>
+            <StickyTry source="japanese_analyzer" />
         </LearnShell>
     );
 }

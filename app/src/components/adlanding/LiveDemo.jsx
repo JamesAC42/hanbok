@@ -1,0 +1,147 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useLanguage } from '@/contexts/LanguageContext';
+import { track } from '@/lib/analytics';
+import { rememberContextSentence } from '@/lib/firstBreakdown';
+import { isPunct } from '@/components/learn/Example';
+import styles from '@/styles/pages/adlanding.module.scss';
+
+// The first thing an ad visitor sees: a real sentence already broken down,
+// sitting in the same box they will paste their own into. It steps through
+// the words by itself until someone touches it.
+//
+// presets: [{ key, label?, sentence, en, context?, note?: { ko, text },
+//   words: [{ r?, gloss?, tag?, parts: [{ t, g, particle?, base? }] }] }]
+// The preset shown first is picked from ?ex=<key>, then utm_content, then the first one.
+const STEP_MS = 2300;
+
+const glossOf = (word) => word.gloss || word.parts.find((p) => !p.particle && !isPunct(p))?.g || '';
+
+export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo', cta = 'Break it down' }) {
+    const router = useRouter();
+    const { setLanguage } = useLanguage();
+    const [index, setIndex] = useState(0);
+    const [active, setActive] = useState(0);
+    const [auto, setAuto] = useState(true);
+    const [text, setText] = useState(presets[0].sentence);
+    const inputRef = useRef(null);
+
+    const preset = presets[index];
+    const own = text.trim() !== preset.sentence;
+    const word = preset.words[active];
+
+    // Match the ad that was clicked: ?ex=slang, or utm_content=...slang...
+    useEffect(() => {
+        let pick = 0;
+        try {
+            const q = new URLSearchParams(window.location.search);
+            const want = (q.get('ex') || q.get('utm_content') || '').toLowerCase();
+            const found = want && presets.findIndex((p) => want.includes(p.key));
+            if (found > 0) pick = found;
+        } catch { /* no URL: keep the first */ }
+        if (pick) { setIndex(pick); setText(presets[pick].sentence); }
+        if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setAuto(false);
+    }, [presets]);
+
+    useEffect(() => { rememberContextSentence(preset.sentence, lang, source); }, [preset.sentence, lang, source]);
+
+    useEffect(() => {
+        if (!auto) return undefined;
+        const last = active === preset.words.length - 1;
+        const timer = setTimeout(() => setActive(last ? 0 : active + 1), last ? STEP_MS * 1.5 : STEP_MS);
+        return () => clearTimeout(timer);
+    }, [auto, active, preset.words.length]);
+
+    const pickPreset = (i) => {
+        setAuto(false);
+        setIndex(i);
+        setActive(0);
+        setText(presets[i].sentence);
+    };
+
+    const submit = (e) => {
+        e.preventDefault();
+        const value = text.trim();
+        if (!value) return;
+        setLanguage(lang);
+        try {
+            localStorage.setItem('pendingAnalysis', value);
+            localStorage.setItem('pendingAnalysisRun', '1');
+        } catch { /* private mode: the analyzer opens empty */ }
+        track('seo_try', { source, own: own ? 1 : 0 });
+        router.push('/analyze');
+    };
+
+    return (
+        <div className={styles.demo}>
+            <form className={styles.demoForm} onSubmit={submit}>
+                <label htmlFor={id} className={styles.srOnly}>Korean sentence to break down</label>
+                <input
+                    ref={inputRef}
+                    id={id}
+                    lang={lang}
+                    className={styles.demoInput}
+                    value={text}
+                    onChange={(e) => { setAuto(false); setText(e.target.value); }}
+                    onFocus={(e) => { setAuto(false); e.target.select(); }}
+                    placeholder="Paste a Korean sentence"
+                    autoComplete="off"
+                    enterKeyHint="go"
+                />
+                <button type="submit" className={styles.demoButton} disabled={!text.trim()}>
+                    {own ? 'Break down mine' : cta}
+                </button>
+            </form>
+
+            <div className={`${styles.demoBody} ${own ? styles.demoDim : ''}`} aria-live="polite">
+                {presets.length > 1 && (
+                    <div className={styles.demoTabs} role="tablist" aria-label="Example sentences">
+                        {presets.map((p, i) => (
+                            <button key={p.key} type="button" role="tab" aria-selected={i === index}
+                                className={i === index ? styles.demoTabOn : undefined} onClick={() => pickPreset(i)}>
+                                {p.label}
+                            </button>
+                        ))}
+                    </div>
+                )}
+                {preset.context && <p className={styles.demoContext}>{preset.context}</p>}
+                <p className={styles.demoEn}>&ldquo;{preset.en}&rdquo;</p>
+
+                <div className={styles.demoChips} lang={lang}>
+                    {preset.words.map((w, i) => (
+                        <button key={`${preset.key}-${i}`} type="button" aria-pressed={i === active}
+                            className={`${styles.demoChip} ${i === active ? styles.demoChipOn : ''}`}
+                            onClick={() => { setAuto(false); setActive(i); }}>
+                            {w.r && <small>{w.r}</small>}
+                            <b>
+                                {w.parts.map((p, j) => (
+                                    <span key={j} className={isPunct(p) ? styles.punct : p.particle ? styles.ending : undefined}>{p.t}</span>
+                                ))}
+                            </b>
+                            <i>{glossOf(w)}</i>
+                            {w.tag && <em>{w.tag}</em>}
+                        </button>
+                    ))}
+                </div>
+
+                <div key={`${preset.key}-${active}`} className={styles.demoDetail}>
+                    {word.parts.filter((p) => !isPunct(p)).map((p, j) => (
+                        <div key={j} className={styles.demoRow}>
+                            <span className={p.particle ? styles.ending : undefined} lang={lang}>
+                                {p.particle ? `-${p.t}` : p.base || p.t}
+                            </span>
+                            <span>{p.g}</span>
+                        </div>
+                    ))}
+                </div>
+
+                {preset.note && (
+                    <p className={styles.demoNote}>
+                        <b lang={lang}>{preset.note.ko}</b> {preset.note.text}
+                    </p>
+                )}
+            </div>
+        </div>
+    );
+}

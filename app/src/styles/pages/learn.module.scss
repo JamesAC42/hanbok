@@ -33,6 +33,15 @@
 }
 
 // Visitors get the public header and footer around the page.
+.bleedPage {
+    position: relative;
+    min-height: 100%;
+    font-family: var(--font-display);
+    color: var(--foreground);
+    background: var(--background);
+    overflow-x: hidden;
+}
+
 .publicPage {
     padding-top: 2.5rem;
     padding-bottom: 4rem;
@@ -320,6 +329,11 @@
     text-decoration-thickness: 3px;
     text-underline-offset: 5px;
     text-decoration-color: var(--bp-und);
+}
+
+.punct {
+    color: var(--bp-ink2);
+    font-weight: 500;
 }
 
 .exampleTranslation {
