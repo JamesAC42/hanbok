@@ -406,6 +406,16 @@ app.get('/api/health', async (req, res) => {
 
 // Speak: live voice role-play with Horang (controllers/speak.js)
 const speak = require('./controllers/speak');
+// Composition practice ("Write it")
+const compose = require('./controllers/compose');
+app.get('/api/compose', compose.overview);
+app.post('/api/compose/set', isAuthenticated, compose.startSet);
+app.post('/api/compose/grade', isAuthenticated, compose.grade);
+app.post('/api/compose/reveal', isAuthenticated, compose.reveal);
+app.post('/api/compose/transcribe', isAuthenticated, compose.transcribe);
+app.post('/api/compose/audio', isAuthenticated, compose.audio);
+app.get('/api/compose/history', isAuthenticated, compose.history);
+
 app.get('/api/speak', speak.overview);
 app.post('/api/speak/session', isAuthenticated, speak.startSession);
 app.post('/api/speak/session/:id/end', isAuthenticated, speak.endSession);
