@@ -16,9 +16,9 @@ const LEVELS = [
     { id: 'advanced', label: 'Advanced' },
 ];
 const SOURCES = [
-    { id: 'level', icon: '✨', title: 'Fresh sentences', body: 'Written for your level, with the words you saved and the mistakes you keep making.' },
-    { id: 'grammar', icon: '🧠', title: 'Grammar I saved', body: 'One sentence for each grammar point in My grammar, so you use it yourself.', needs: 'grammar' },
-    { id: 'mine', icon: '🔁', title: 'Rebuild my sentences', body: 'Sentences you broke down before, shown as the translation. Can you put them back together?', needs: 'mine' },
+    { id: 'level', title: 'New sentences', body: 'Written for your level. They use words you saved and the mistakes you made last time.' },
+    { id: 'grammar', title: 'My saved grammar', body: 'One sentence per grammar point you saved, so you have to use it yourself.', needs: 'grammar' },
+    { id: 'mine', title: 'My analyzed sentences', body: 'Sentences you broke down before, given back in English. Write the original again.', needs: 'mine' },
 ];
 const PLAN_NAMES = ['Free', 'Basic', 'Plus'];
 const ART = { ja: 'ja' };
@@ -74,14 +74,69 @@ function Hero({ lang, langName, nativeName }) {
                 <img src={`/images/compose/${art}-desk.webp`} alt="" className={styles.heroImg} />
             </picture>
             <div className={styles.heroCopy}>
-                <span className={styles.heroKicker}>Write it</span>
-                <h1 className={styles.heroTitle}>Say it in {langName}, your way</h1>
+                <span className={styles.heroKicker}>Composition practice</span>
+                <h1 className={styles.heroTitle}>Write it in {langName}</h1>
                 <p className={styles.heroDek}>
-                    Get a sentence in {nativeName}. Type it or say it in {langName}. Every particle and ending gets checked,
-                    and you see how a native speaker would say it.
+                    Reading teaches you to recognize {langName}. Building sentences yourself is how you learn to speak it.
+                    Write each {nativeName} sentence in {langName} and get every mistake marked, plus how a native would say it.
                 </p>
             </div>
         </header>
+    );
+}
+
+// Real, citable findings only. Keep the numbers exactly as published.
+const RESEARCH = [
+    {
+        big: '61% vs 40%',
+        body: 'A week after studying a passage, students who practiced recalling it remembered 61%. Students who reread it remembered 40%.',
+        cite: 'Roediger & Karpicke, Psychological Science, 2006',
+    },
+    {
+        big: 'Output hypothesis',
+        body: 'Merrill Swain found French immersion students in Canada who heard French for years still kept the same grammar errors when they spoke. Her output hypothesis: producing the language is what shows you the gaps.',
+        cite: 'Swain, 1985 and 1993',
+    },
+    {
+        big: '21 studies',
+        body: 'A review of 21 studies on correcting learners\' writing found that the corrections made their later writing more accurate.',
+        cite: 'Kang & Han, Modern Language Journal, 2015',
+    },
+];
+
+function WhyItWorks({ langName }) {
+    return (
+        <section className={styles.why}>
+            <h2 className={styles.sectionTitle}>Why writing sentences works</h2>
+            <p className={styles.whyDek}>Having to come up with the {langName} yourself is harder than recognizing it, and the research says that effort is what makes it stick.</p>
+            <ul className={styles.whyGrid}>
+                {RESEARCH.map((r) => (
+                    <li key={r.cite} className={styles.whyItem}>
+                        <b>{r.big}</b>
+                        <p>{r.body}</p>
+                        <small>{r.cite}</small>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
+
+// The typing drills are Korean-only and desktop-only, so only offer them there.
+function TypingTip({ lang }) {
+    const [show, setShow] = useState(false);
+    useEffect(() => {
+        let hidden = false;
+        try { hidden = localStorage.getItem('composeTypingTip') === 'hide'; } catch { /* private mode */ }
+        const desktop = window.innerWidth > 768 && window.matchMedia('(pointer: fine)').matches;
+        setShow(lang === 'ko' && desktop && !hidden);
+    }, [lang]);
+    if (!show) return null;
+    return (
+        <p className={styles.typingTip}>
+            Slow at typing Hangul? <Link href="/typing" target="_blank">Practice the keyboard</Link> for a few minutes and these sets go faster.
+            <button type="button" onClick={() => { setShow(false); store('composeTypingTip', 'hide'); }} aria-label="Hide this tip">×</button>
+        </p>
     );
 }
 
@@ -263,63 +318,75 @@ export default function ComposePage() {
 
                         {isAuthenticated && activeSet && <ResumeCard set={activeSet} onResume={resume} onDrop={dropActive} />}
 
-                        {!isAuthenticated ? (
-                            <section className={styles.signup}>
-                                <div>
-                                    <strong>Free to try</strong>
-                                    <p>Make a free account and get {data?.plans?.[0]?.checks || 5} graded answers every week. Plus is practically unlimited.</p>
+                        <section className={styles.panel}>
+                            <div className={styles.panelHead}>
+                                <h2 className={styles.sectionTitle}>{activeSet ? 'Start a new set' : 'Start a set'}</h2>
+                                <span className={styles.panelSub}>8 sentences, about 10 minutes. Type or speak your answers.</span>
+                            </div>
+
+                            <div className={styles.step}>
+                                <span className={styles.stepNum}>1</span>
+                                <div className={styles.stepBody}>
+                                    <span className={styles.settingLabel} id="compose-source">What to write</span>
+                                    <div className={styles.sourceGrid} role="radiogroup" aria-labelledby="compose-source">
+                                        {SOURCES.map((s) => {
+                                            const locked = isAuthenticated && s.needs && data?.has && !data.has[s.needs];
+                                            return (
+                                                <button key={s.id} type="button" role="radio" aria-checked={source === s.id}
+                                                    className={styles.sourceCard} data-on={source === s.id ? 'y' : 'n'} data-locked={locked ? 'y' : 'n'}
+                                                    onClick={() => pickSource(s.id)}>
+                                                    <span className={styles.radioDot} aria-hidden="true" />
+                                                    <b>{s.title}</b>
+                                                    <span>{locked ? (s.needs === 'grammar' ? 'Save grammar from a breakdown to use this.' : 'Break down a few sentences to use this.') : s.body}</span>
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
                                 </div>
-                                <Link className={styles.checkBtn} href="/login?next=/compose">Sign up free</Link>
-                            </section>
-                        ) : (
-                            <>
-                                <Allowance allowance={allowance} />
-                                {data?.week?.answered > 0 && (
-                                    <p className={styles.weekLine}>
-                                        This week: <b>{data.week.answered}</b> answered · average <b>{data.week.avgScore}</b>
-                                        {data.weak?.length > 0 && <> · working on {data.weak.slice(0, 2).map((w) => (TYPE_LABELS[w.type] || w.type).toLowerCase()).join(' and ')}</>}
-                                    </p>
+                            </div>
+
+                            {source !== 'mine' && (
+                                <div className={styles.step}>
+                                    <span className={styles.stepNum}>2</span>
+                                    <div className={styles.stepBody}>
+                                        <span className={styles.settingLabel} id="compose-level">Your level</span>
+                                        <div className={styles.levelRow} role="radiogroup" aria-labelledby="compose-level">
+                                            {LEVELS.map((l) => (
+                                                <button key={l.id} type="button" role="radio" aria-checked={level === l.id}
+                                                    className={styles.levelBtn} data-on={level === l.id ? 'y' : 'n'} onClick={() => pickLevel(l.id)}>
+                                                    {l.label}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                </div>
+                            )}
+
+                            <div className={styles.panelFoot}>
+                                {isAuthenticated ? (
+                                    <>
+                                        <button type="button" className={`${styles.checkBtn} ${styles.startBtn}`} onClick={start} disabled={stage === 'loading'}>
+                                            {stage === 'loading' ? <><span className={styles.spinner} aria-hidden="true" /> Writing your first sentence…</> : 'Start'}
+                                        </button>
+                                        <Allowance allowance={allowance} />
+                                    </>
+                                ) : (
+                                    <>
+                                        <Link className={`${styles.checkBtn} ${styles.startBtn}`} href="/login?next=/compose">Sign up free to start</Link>
+                                        <p className={styles.panelNote}>Free accounts get {data?.plans?.[0]?.checks || 5} graded answers a week. Plus is practically unlimited.</p>
+                                    </>
                                 )}
-                            </>
-                        )}
-
-                        <div className={styles.setting}>
-                            <span className={styles.settingLabel} id="compose-source">What to practice</span>
-                            <div className={styles.sourceGrid} role="radiogroup" aria-labelledby="compose-source">
-                                {SOURCES.map((s) => {
-                                    const locked = isAuthenticated && s.needs && data?.has && !data.has[s.needs];
-                                    return (
-                                        <button key={s.id} type="button" role="radio" aria-checked={source === s.id}
-                                            className={styles.sourceCard} data-on={source === s.id ? 'y' : 'n'} data-locked={locked ? 'y' : 'n'}
-                                            onClick={() => pickSource(s.id)}>
-                                            <span className={styles.sourceIcon} aria-hidden="true">{s.icon}</span>
-                                            <b>{s.title}</b>
-                                            <span>{locked ? (s.needs === 'grammar' ? 'Save grammar from a breakdown to unlock this.' : 'Break down a few sentences to unlock this.') : s.body}</span>
-                                        </button>
-                                    );
-                                })}
                             </div>
-                        </div>
+                        </section>
 
-                        {source !== 'mine' && (
-                            <div className={styles.setting}>
-                                <span className={styles.settingLabel} id="compose-level">Your level</span>
-                                <div className={styles.levelRow} role="radiogroup" aria-labelledby="compose-level">
-                                    {LEVELS.map((l) => (
-                                        <button key={l.id} type="button" role="radio" aria-checked={level === l.id}
-                                            className={styles.levelBtn} data-on={level === l.id ? 'y' : 'n'} onClick={() => pickLevel(l.id)}>
-                                            {l.label}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
+                        {isAuthenticated && data?.week?.answered > 0 && (
+                            <p className={styles.weekLine}>
+                                This week you answered <b>{data.week.answered}</b> with an average of <b>{data.week.avgScore}</b>
+                                {data.weak?.length > 0 && <>. Most of your mistakes were {data.weak.slice(0, 2).map((w) => (TYPE_LABELS[w.type] || w.type).toLowerCase()).join(' and ')}</>}.
+                            </p>
                         )}
 
-                        {isAuthenticated && (
-                            <button type="button" className={`${styles.checkBtn} ${styles.startBtn}`} onClick={start} disabled={stage === 'loading'}>
-                                {stage === 'loading' ? <><span className={styles.spinner} aria-hidden="true" /> Writing your first sentence…</> : activeSet ? 'Start a new set' : 'Start 8 sentences'}
-                            </button>
-                        )}
+                        <WhyItWorks langName={langName} />
 
                         {isAuthenticated && <SetHistory sets={history} onResume={resume} />}
                     </>
@@ -353,6 +420,7 @@ export default function ComposePage() {
                                 onReveal={reveal}
                             />
                         )}
+                        {stage === 'answer' && <TypingTip lang={lang} />}
                         {stage === 'grading' && <GradingCard />}
 
                         {stage === 'result' && current && (

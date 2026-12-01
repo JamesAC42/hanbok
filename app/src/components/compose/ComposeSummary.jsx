@@ -102,7 +102,9 @@ export default function ComposeSummary({ items, language, onAgain, onSetup, titl
 }
 
 export function SetHistory({ sets, onResume }) {
+    const [all, setAll] = useState(false);
     if (!sets?.length) return null;
+    const shown = all ? sets : sets.slice(0, 4);
     const SOURCE = { level: 'Fresh', grammar: 'Grammar', mine: 'Rebuild' };
     return (
         <section className={styles.history}>
@@ -111,7 +113,7 @@ export function SetHistory({ sets, onResume }) {
                 <span className={styles.label}>{sets.length} {sets.length === 1 ? 'set' : 'sets'}</span>
             </div>
             <ul className={styles.historyList}>
-                {sets.map((s) => {
+                {shown.map((s) => {
                     const when = new Date(s.startedAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
                     const inner = (
                         <>
@@ -132,6 +134,9 @@ export function SetHistory({ sets, onResume }) {
                     );
                 })}
             </ul>
+            {!all && sets.length > shown.length && (
+                <button type="button" className={styles.linkBtn} onClick={() => setAll(true)}>Show all {sets.length} sets</button>
+            )}
         </section>
     );
 }
