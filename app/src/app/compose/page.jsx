@@ -5,6 +5,7 @@ import Dashboard from '@/components/Dashboard';
 import ComposeAnswer, { GradingCard } from '@/components/compose/ComposeAnswer';
 import ComposeResult, { TYPE_LABELS } from '@/components/compose/ComposeResult';
 import ComposeSummary, { SetHistory } from '@/components/compose/ComposeSummary';
+import ComposeWhy, { WhyBar } from '@/components/compose/ComposeWhy';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { readSetStream } from '@/lib/composeStream';
@@ -65,10 +66,10 @@ function LimitCard({ allowance, onBack }) {
     );
 }
 
-function Hero({ lang, langName, nativeName }) {
+function Hero({ lang, langName, nativeName, compact }) {
     const art = ART[lang] || 'ko';
     return (
-        <header className={styles.heroArt}>
+        <header className={styles.heroArt} data-compact={compact ? 'y' : 'n'}>
             <picture>
                 <source media="(max-width: 725px)" srcSet={`/images/compose/${art}-phone.webp`} />
                 <img src={`/images/compose/${art}-desk.webp`} alt="" className={styles.heroImg} />
@@ -81,77 +82,14 @@ function Hero({ lang, langName, nativeName }) {
                     with how a native speaker would say it.
                 </p>
             </div>
-            <ol className={styles.heroSteps}>
-                <li><b>1</b><span>Read it in {nativeName}</span></li>
-                <li><b>2</b><span>Type or say it in {langName}</span></li>
-                <li><b>3</b><span>See every fix, and how a native says it</span></li>
-            </ol>
+            {!compact && (
+                <ol className={styles.heroSteps}>
+                    <li><b>1</b><span>Read it in {nativeName}</span></li>
+                    <li><b>2</b><span>Write or say it in {langName}</span></li>
+                    <li><b>3</b><span>See every fix</span></li>
+                </ol>
+            )}
         </header>
-    );
-}
-
-// Real, citable findings only. Keep the numbers exactly as published.
-const CITES = {
-    recall: 'Roediger & Karpicke, Psychological Science, 2006',
-    output: 'Swain, 1985 and 1993',
-    feedback: 'Kang & Han, Modern Language Journal, 2015',
-};
-
-// The research, drawn. Open on the first visit, a one-line bar after that.
-function WhyItWorks() {
-    const [open, setOpen] = useState(null);
-    useEffect(() => {
-        let seen = false;
-        try { seen = localStorage.getItem('composeWhySeen') === '1'; } catch { /* private mode */ }
-        setOpen(!seen);
-        store('composeWhySeen', '1');
-    }, []);
-    if (open === null) return null;
-    if (!open) {
-        return (
-            <button type="button" className={styles.whyBar} onClick={() => setOpen(true)} aria-expanded="false">
-                <span className={styles.whyBarDots} aria-hidden="true"><i /><i /><i /></span>
-                <span><b>Why making sentences works</b> · what the research says</span>
-                <span className={styles.whyBarGo}>Show</span>
-            </button>
-        );
-    }
-    return (
-        <section className={`${styles.why} bp-motion`} aria-labelledby="compose-why">
-            <div className={styles.whyIntro}>
-                <span className={styles.whyKicker}>Why it works</span>
-                <h2 className={styles.whyTitle} id="compose-why">Why making sentences works</h2>
-                <p>Making a sentence yourself is harder than reading one. Studies keep finding that this effort is what makes a language stick.</p>
-                <button type="button" className={styles.whyHide} onClick={() => setOpen(false)} aria-expanded="true">Hide this</button>
-            </div>
-
-            <figure className={styles.whyItem}>
-                <span className={styles.whyKicker}>Testing beats rereading</span>
-                <div className={styles.bars}>
-                    <div className={styles.barRow}><span>Reread it</span><b>40%</b><div className={styles.barTrack}><i style={{ width: '40%' }} /></div></div>
-                    <div className={styles.barRow} data-hi="y"><span>Quizzed themselves</span><b>61%</b><div className={styles.barTrack}><i style={{ width: '61%' }} /></div></div>
-                </div>
-                <p>A week later, students who quizzed themselves remembered 61% of a passage. Students who reread it remembered 40%.</p>
-                <figcaption>{CITES.recall}</figcaption>
-            </figure>
-
-            <figure className={styles.whyItem}>
-                <span className={styles.whyKicker}>Hearing isn&apos;t enough</span>
-                <div className={styles.flowPair}>
-                    <div><span>Hearing it</span><b>You understand</b></div>
-                    <div data-hi="y"><span>Saying it</span><b>You find your mistakes</b></div>
-                </div>
-                <p>Kids in Canadian French immersion heard French all day but rarely spoke it, and many kept the same grammar mistakes for years. Merrill Swain&apos;s conclusion: you find your mistakes by speaking and writing.</p>
-                <figcaption>{CITES.output}</figcaption>
-            </figure>
-
-            <figure className={styles.whyItem}>
-                <span className={styles.whyKicker}>Corrections work</span>
-                <div className={styles.dots} aria-hidden="true">{Array.from({ length: 21 }, (_, i) => <i key={i} />)}</div>
-                <p>Across 21 studies, learners whose writing was corrected made fewer mistakes the next time they wrote.</p>
-                <figcaption>{CITES.feedback}</figcaption>
-            </figure>
-        </section>
     );
 }
 
@@ -213,6 +151,21 @@ export default function ComposePage() {
     const [activeSet, setActiveSet] = useState(null);
     const [history, setHistory] = useState([]);
     const prefetchTimer = useRef(null);
+    // The research infographic: open on the first visit, a one-line bar after that.
+    const [whyOpen, setWhyOpen] = useState(null);
+    useEffect(() => {
+        let seen = false;
+        try { seen = localStorage.getItem('composeWhySeen') === '1'; } catch { /* private mode */ }
+        setWhyOpen(!seen);
+        store('composeWhySeen', '1');
+    }, []);
+    const goToStart = () => {
+        const el = document.getElementById('compose-start');
+        if (!el) return;
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        el.setAttribute('data-flash', 'y');
+        setTimeout(() => el.removeAttribute('data-flash'), 1600);
+    };
 
     useEffect(() => {
         try {
@@ -352,12 +305,17 @@ export default function ComposePage() {
             <div className={styles.page} data-wide={stage === 'setup' || stage === 'loading' ? 'y' : 'n'}>
                 {stage === 'setup' || stage === 'loading' ? (
                     <>
-                        <div className={styles.top}>
-                        <Hero lang={lang} langName={langName} nativeName={languageName(native)} />
-                        <div className={styles.side}>
                         {error && <p className={styles.error} role="alert">{error}</p>}
 
                         {isAuthenticated && activeSet && <ResumeCard set={activeSet} onResume={resume} onDrop={dropActive} />}
+
+                        <div className={styles.top}>
+                        <div className={styles.lead}>
+                            <Hero lang={lang} langName={langName} nativeName={languageName(native)} compact={!!whyOpen} />
+                            {whyOpen === true && <ComposeWhy language={lang} langName={langName} onHide={() => setWhyOpen(false)} onStart={goToStart} />}
+                            {whyOpen === false && <WhyBar onOpen={() => setWhyOpen(true)} />}
+                        </div>
+                        <div className={styles.side}>
 
                         <section className={styles.panel} id="compose-start">
                             <div className={styles.panelHead}>
@@ -421,8 +379,6 @@ export default function ComposePage() {
                         </section>
                         </div>
                         </div>
-
-                        <WhyItWorks />
 
                         {isAuthenticated && (
                             <SetHistory sets={history} onResume={resume} summary={data?.week?.answered > 0 && (
