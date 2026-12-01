@@ -9,6 +9,7 @@ import StickyTry from '@/components/adlanding/StickyTry';
 import { Hero, AfterBreakdown, Reviews, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { phrases, getPhrase, phraseHref, CATEGORIES } from '@/content/phrases';
 import { apiGet, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import { getProof } from '@/lib/proof';
 import styles from '@/styles/pages/adlanding.module.scss';
 
 export const dynamicParams = false;
@@ -62,7 +63,10 @@ export default async function PhrasePage({ params }) {
     const url = `${SITE_URL}${phraseHref(p)}`;
     const category = CATEGORIES.find((c) => c.key === p.category);
     const related = (p.related || []).map(getPhrase).filter(Boolean);
-    const songs = await apiGet(`/api/lyrics/lines?q=${encodeURIComponent(p.ko)}&limit=4`, { revalidate });
+    const [songs, { stats }] = await Promise.all([
+        apiGet(`/api/lyrics/lines?q=${encodeURIComponent(p.ko)}&limit=4`, { revalidate }),
+        getProof(revalidate),
+    ]);
     const lines = songs?.lines || [];
     const structuredData = [
         {
@@ -97,7 +101,6 @@ export default async function PhrasePage({ params }) {
             <JsonLd data={structuredData} />
             <div className={styles.page}>
                 <Hero
-                    art={<span lang="ko">{p.ko}</span>}
                     title={(
                         <>
                             <nav className={styles.crumbs} aria-label="Breadcrumb">
@@ -201,7 +204,7 @@ export default async function PhrasePage({ params }) {
                     </section>
                 )}
 
-                <Reviews />
+                <Reviews stats={stats} />
 
                 <FinalCta source="phrase_page" title={`Heard ${p.ko} in a drama or a song?`}>
                     <p className={styles.finalSub}>Paste the whole line. Hanbok explains every word in it.</p>

@@ -139,8 +139,13 @@ export default function LearnHub({ items, topics, levels }) {
                 )}
                 {groups.map((g) => (
                     <section key={g.key} className={styles.topicGroup} id={g.key} aria-labelledby={`topic-${g.key}`}>
-                        <h3 className={styles.topicTitle} id={`topic-${g.key}`}>{g.title}</h3>
-                        <p className={styles.topicBlurb}>{g.blurb}</p>
+                        <div className={styles.topicHead}>
+                            <img src={`/images/topics/${g.key}.webp`} alt="" width="96" height="96" loading="lazy" className={styles.topicArt} />
+                            <div>
+                                <h3 className={styles.topicTitle} id={`topic-${g.key}`}>{g.title}</h3>
+                                <p className={styles.topicBlurb}>{g.blurb}</p>
+                            </div>
+                        </div>
                         <ul className={styles.cards}>
                             {g.items.map((i) => (
                                 <li key={i.slug}><Card item={i} done={readSet.has(i.slug)} step={filtered ? null : stepOf.get(i.slug)} /></li>

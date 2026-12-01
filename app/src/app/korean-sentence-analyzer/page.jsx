@@ -3,9 +3,10 @@ import LearnShell from '@/components/learn/LearnShell';
 import LiveDemo from '@/components/adlanding/LiveDemo';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
-import { Hero, Proof, AfterBreakdown, Reviews, Plans, Faq, FinalCta } from '@/components/adlanding/LandingParts';
+import { Hero, AfterBreakdown, Reviews, Plans, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { KO_PRESETS } from '@/content/adlanding/presets';
-import { apiGet, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import { getProof } from '@/lib/proof';
 import styles from '@/styles/pages/adlanding.module.scss';
 
 // Numbers refresh every so often; the rest of the page is static.
@@ -59,12 +60,7 @@ const faq = [
 
 export default async function KoreanSentenceAnalyzer() {
     const url = `${SITE_URL}/korean-sentence-analyzer`;
-    const [statsRes, lyricsRes] = await Promise.all([
-        apiGet('/api/stats', { revalidate }),
-        apiGet('/api/lyrics', { revalidate }),
-    ]);
-    const stats = statsRes?.success ? statsRes.stats : null;
-    const songCount = lyricsRes?.lyrics?.filter((l) => l.language === 'ko' || !l.language).length || null;
+    const { stats } = await getProof(revalidate);
 
     const structuredData = [
         {
@@ -94,7 +90,6 @@ export default async function KoreanSentenceAnalyzer() {
                     eyebrow="Free Korean sentence analyzer"
                     title={<h1 className={styles.heroTitle}>Paste any Korean sentence. See what <em>every piece</em> does.</h1>}
                     sub="Slang, drama lines, texts from friends. Hanbok explains every word, particle and ending."
-                    art={<span lang="ko">문장</span>}
                 >
                     <LiveDemo presets={KO_PRESETS} lang="ko" source="korean_analyzer" />
                     <ul className={styles.heroFine}>
@@ -104,11 +99,9 @@ export default async function KoreanSentenceAnalyzer() {
                     </ul>
                 </Hero>
 
-                <Proof stats={stats} songCount={songCount} />
+                <Reviews stats={stats} />
 
                 <AfterBreakdown />
-
-                <Reviews />
 
                 <Plans />
 

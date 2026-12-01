@@ -1,161 +1,96 @@
-'use client';
-import aboutStyles from '@/styles/components/about.module.scss';
-import Image from 'next/image';
 import Link from 'next/link';
-import { LineMdTwitterX } from '@/components/icons/Twitter';
-import { LineMdGithub } from '@/components/icons/Github';
-import { LineMdEmail } from '@/components/icons/Email';
-import { IcTwotoneDiscord } from '@/components/icons/DiscordIcon';
-import { useLanguage } from '@/contexts/LanguageContext';
-import FlashcardsFeature from '@/components/FlashcardsFeature';
-import { useEffect } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
-import ContentPage from '@/components/ContentPage';
-import Dashboard from '@/components/Dashboard';
-import Mascot from '@/components/Mascot';
-import Footer from '@/components/Footer';
+import LearnShell from '@/components/learn/LearnShell';
+import LiveDemo from '@/components/adlanding/LiveDemo';
+import PasteBox from '@/components/adlanding/PasteBox';
+import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
+import { KO_PRESETS } from '@/content/adlanding/presets';
+import { getProof } from '@/lib/proof';
+import styles from '@/styles/pages/adlanding.module.scss';
 
-// Signed-in readers get the app shell; visitors keep the public site header.
-// While auth is still loading, render a plain surface so neither shell flashes.
-const BlankShell = () => <div style={{ minHeight: '100dvh', background: 'var(--background)' }} />;
+// Server-rendered so the reviews and counts are in the HTML. Metadata lives in layout.jsx.
+export const revalidate = 900;
 
-const About = () => {
-    const { t } = useLanguage();
-    const { user, loading: authLoading } = useAuth();
-    const isPublic = !authLoading && !user;
-    const Shell = authLoading ? BlankShell : (user ? Dashboard : ContentPage);
+const FEATURES = [
+    { title: 'Break down any sentence', text: 'Paste a line and see every word, particle and ending explained, with a natural translation.', href: '/korean-sentence-analyzer', tone: 'toneRead' },
+    { title: 'Hear it said', text: 'Natural audio for every sentence, slowed down when you need it.', tone: 'toneUnd' },
+    { title: 'Flashcards that remember where', text: 'Save a word in one tap. It comes back with the sentence you found it in. Export to Anki if you like.', tone: 'toneKeep' },
+    { title: 'Ask the tutor', text: 'Horangi answers follow-up questions about any sentence you break down.', tone: 'toneFlame' },
+    { title: 'Grammar lessons and practice', text: 'Every pattern you meet is named, explained and turned into practice.', href: '/grammar', tone: 'toneUnd' },
+    { title: 'Songs line by line', text: 'K-pop and J-pop lyrics broken down one line at a time.', href: '/lyrics', tone: 'toneRead' },
+    { title: 'Speak', text: 'Practice short conversations out loud with an AI partner. In beta.', href: '/speak', tone: 'toneKeep' },
+    { title: 'Read from photos and the web', text: 'Pull text out of a screenshot, or break down sentences on any page with the Chrome extension.', href: '/extension', tone: 'toneFlame' },
+];
 
-    useEffect(() => {
-        document.title = t('about.pageTitle');
-    }, [t]);
+const LANGUAGES = ['Korean', 'Japanese', 'Chinese', 'Spanish', 'French', 'Italian', 'German', 'Dutch', 'Russian', 'Turkish'];
 
-    const contactLinks = [
-        {
-            icon: <IcTwotoneDiscord />,
-            label: t('about.discord.label'),
-            url: 'https://discord.gg/EQVvphzctc',
-            text: t('about.discord.text')
-        },
-        {
-            icon: <LineMdTwitterX />,
-            label: t('about.twitter.label'),
-            url: 'https://x.com/fifltriggi',
-            text: t('about.twitter.text')
-        },
-        {
-            icon: <LineMdGithub />,
-            label: t('about.github.label'),
-            url: 'https://github.com/JamesAC42/hanbok',
-            text: t('about.github.text')
-        },
-        {
-            icon: <LineMdEmail />,
-            label: t('about.email.label'),
-            url: 'mailto:admin@hanbokstudy.com',
-            text: t('about.email.text')
-        }
-    ];
-    
+const CONTACT = [
+    { label: 'Discord', text: 'Chat with other learners and with us', href: 'https://discord.gg/EQVvphzctc' },
+    { label: 'Feedback forum', text: 'Report a bug or ask for a feature', href: '/feedback' },
+    { label: 'X (Twitter)', text: 'Development updates', href: 'https://x.com/fifltriggi' },
+    { label: 'Email', text: 'admin@hanbokstudy.com', href: 'mailto:admin@hanbokstudy.com' },
+];
+
+export default async function AboutPage() {
+    const { stats } = await getProof(revalidate);
     return (
-        <Shell>
-            <div className={`${aboutStyles.aboutPage} ${isPublic ? aboutStyles.publicPage : ''}`}>
-                <div className={aboutStyles.aboutContent}>
-                    <div className={aboutStyles.hero}>
-                        <Mascot pose="teach" size={120} motion="bob" className={aboutStyles.heroMascot} />
-                        <div className={aboutStyles.heroHeading}>
-                            <h1 className={aboutStyles.pageTitle}>{t('about.title')}</h1>
-                            <h2 className={aboutStyles.heroSubtitle}>{t('about.whatIsHanbok')}</h2>
-                        </div>
-                        <p className={aboutStyles.heroText}>{t('about.description')}</p>
+        <LearnShell bleed>
+            <div className={styles.page}>
+                <Hero
+                    eyebrow="About Hanbok"
+                    title={<h1 className={`${styles.heroTitle} ${styles.heroTitleSm}`}>Learn from the sentences <em>you actually care about</em></h1>}
+                    sub="Shows, songs, texts from friends. Hanbok explains every piece of a sentence, then helps you keep what you learned."
+                >
+                    <LiveDemo presets={KO_PRESETS} lang="ko" source="about_top" />
+                </Hero>
+
+                <section className={styles.section}>
+                    <h2 className={styles.sectionTitle}>What&apos;s in it</h2>
+                    <ul className={styles.aboutGrid}>
+                        {FEATURES.map((f) => (
+                            <li key={f.title} className={`${styles.aboutCard} ${styles[f.tone]}`}>
+                                <h3>{f.href ? <Link href={f.href}>{f.title}</Link> : f.title}</h3>
+                                <p>{f.text}</p>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className={styles.aboutLangs}>
+                        <b>Works for</b>
+                        {LANGUAGES.map((l) => <span key={l}>{l}</span>)}
+                    </p>
+                </section>
+
+                <Reviews stats={stats} />
+
+                <section className={styles.section}>
+                    <h2 className={styles.sectionTitle}>Who makes it</h2>
+                    <div className={styles.aboutStory}>
+                        <p>
+                            Hanbok opened its first beta in February 2025. It is independent, and it is paid for by the
+                            learners who subscribe to Plus.
+                        </p>
+                        <p>
+                            Most of what gets built next comes from learners. Tell us what&apos;s missing on the{' '}
+                            <Link href="/feedback">feedback forum</Link> or on Discord, and see what changed lately on{' '}
+                            <Link href="/updates">What&apos;s new</Link>.
+                        </p>
                     </div>
+                    <ul className={styles.aboutContact}>
+                        {CONTACT.map((c) => (
+                            <li key={c.label}>
+                                <a href={c.href} {...(c.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                                    <b>{c.label}</b>
+                                    <span>{c.text}</span>
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </section>
 
-                    <section className={aboutStyles.section}>
-                        <div className={aboutStyles.languageSupport}>
-                            <h3>{t('about.supportedLanguages')}</h3>
-                            <p>{t('about.languageSupportDescription')}</p>
-                            <ul className={aboutStyles.languageList}>
-                                <li>Korean (한국어)</li>
-                                <li>Chinese (中文)</li>
-                                <li>Japanese (日本語)</li>
-                                <li>Spanish (Español)</li>
-                                <li>Italian (Italiano)</li>
-                                <li>French (Français)</li>
-                                <li>German (Deutsch)</li>
-                                <li>Dutch (Nederlands)</li>
-                                <li>Russian (Русский)</li>
-                                <li>Turkish (Türkçe)</li>
-                            </ul>
-                        </div>
-                        <figure className={aboutStyles.screenshot}>
-                            <Image src="/images/screenshots/example_sentence.png" alt={t('about.screenshotAlt')} width={1243} height={869} />
-                            <figcaption>{t('about.exampleAnalysis')}</figcaption>
-                        </figure>
-                        <p>{t('about.registeredFeatures')}</p>
-                        <figure className={aboutStyles.screenshot}>
-                            <Image src="/images/screenshots/sentencenotes.png" alt={t('about.screenshotAlt')} width={1193} height={785} />
-                            <figcaption>{t('about.culturalNotes')}</figcaption>
-                        </figure>
-                        <p>{t('about.benefitsDescription')}</p>
-                        <p>{t('about.saveFeature')}</p>
-                    </section>
-                    <section className={`${aboutStyles.section} ${aboutStyles.flashWrap}`}>
-                        <FlashcardsFeature />
-                    </section>
-                    <section className={aboutStyles.section}>
-                        <h2>{t('about.upcomingFeatures')}</h2>
-                        <ul className={aboutStyles.featuresList}>
-                            {t('about.upcomingFeaturesList').map((feature, index) => (
-                                <li key={index}>{feature}</li>
-                            ))}
-                        </ul>
-                    </section>
-                    <section className={aboutStyles.section}>
-                        <h2>{t('about.updateHistory')}</h2>
-                        <div className={aboutStyles.updates}>
-                            {t('about.updates').map((update, index) => (
-                                <div key={index} className={aboutStyles.updateItem}>
-                                    <div className={aboutStyles.updateDate}>
-                                        {update.date}
-                                    </div>
-                                    <div className={aboutStyles.updateContent}>
-                                        {update.content}
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-                    <section className={aboutStyles.section}>
-                        <h2>{t('about.contactLinks')}</h2>
-                        <div className={aboutStyles.contactLinks}>
-                            {contactLinks.map((link, index) => (
-                                <Link
-                                    href={link.url}
-                                    key={index}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={aboutStyles.contactLink}
-                                >
-                                    <div className={aboutStyles.contactIcon}>
-                                        {link.icon}
-                                    </div>
-                                    <span className={aboutStyles.contactLabel}>
-                                        {link.label}
-                                    </span>
-                                    <span className={aboutStyles.contactText}>
-                                        {link.text}
-                                    </span>
-                                </Link>
-                            ))}
-                        </div>
-                        <div className={aboutStyles.kofi}>
-                            <a href='https://ko-fi.com/U7U21B323R' target='_blank'><img height='36' style={{border:"0px", height: "40px"}} src='https://storage.ko-fi.com/cdn/kofi5.png?v=6' border='0' alt='Buy Me a Coffee at ko-fi.com' /></a>
-                        </div>
-                    </section>
-                </div>
+                <FinalCta source="about" title="Try it on a sentence of your own">
+                    <p className={styles.finalSub}>Paste a line from a show, a song or a text.</p>
+                    <PasteBox lang="ko" source="about" id="about-try-bottom" tone="dark" placeholder="Paste the line here" />
+                </FinalCta>
             </div>
-            {isPublic && <Footer />}
-        </Shell>
+        </LearnShell>
     );
-};
-
-export default About;
+}

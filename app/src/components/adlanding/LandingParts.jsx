@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Mascot from '@/components/Mascot';
 import Tiger from '@/components/Tiger';
-import { REVIEWS } from '@/lib/reviews';
+import { FEATURED_REVIEW, MORE_REVIEWS, redditProfile } from '@/lib/reviews';
 import SignUpLine from '@/components/adlanding/SignUpLine';
 import styles from '@/styles/pages/adlanding.module.scss';
 
@@ -10,16 +10,15 @@ import styles from '@/styles/pages/adlanding.module.scss';
 
 const fmt = (n) => (typeof n === 'number' && n > 0 ? n.toLocaleString('en-US') : null);
 
-export function Hero({ eyebrow, title, sub, children, art, mascot = 'teach' }) {
+export function Hero({ eyebrow, title, sub, children, scene = 'ko', mascot = 'teach' }) {
     return (
         <section className={styles.hero}>
-            <div className={styles.heroBand}>
+            <div className={`${styles.heroBand} ${scene === 'ja' ? styles.sceneJa : styles.sceneKo}`}>
                 <div className={styles.heroInner}>
                     {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
                     {title}
                     {sub && <p className={styles.heroSub}>{sub}</p>}
                 </div>
-                {art && <div className={styles.heroArt} aria-hidden="true">{art}</div>}
             </div>
             <div className={styles.heroCard}>
                 {/* The teach pose holds a 한글 board, so other languages get the wave. */}
@@ -127,18 +126,83 @@ export function AfterBreakdown({ word = '존맛', wordEn = 'insanely tasty', sen
     );
 }
 
-export function Reviews() {
+const RedditIcon = () => (
+    <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+        <circle cx="10" cy="10" r="10" fill="#FF4500" />
+        <path fill="#fff" d="M16.7 10a1.46 1.46 0 0 0-2.47-1 7.1 7.1 0 0 0-3.85-1.23l.65-3.08 2.14.45a1 1 0 1 0 .13-.61l-2.39-.5a.31.31 0 0 0-.37.24l-.73 3.44a7.14 7.14 0 0 0-3.9 1.23 1.46 1.46 0 1 0-1.61 2.39 2.87 2.87 0 0 0 0 .44c0 2.24 2.61 4.06 5.83 4.06s5.83-1.82 5.83-4.06a2.87 2.87 0 0 0 0-.44 1.46 1.46 0 0 0 .74-1.33zM7.27 11a1 1 0 1 1 1 1 1 1 0 0 1-1-1zm5.81 2.75a3.84 3.84 0 0 1-2.47.77 3.84 3.84 0 0 1-2.47-.77.27.27 0 0 1 .38-.38 3.27 3.27 0 0 0 2.08.63 3.28 3.28 0 0 0 2.09-.61.28.28 0 1 1 .39.4v-.04zm-.18-1.71a1 1 0 1 1 1-1 1 1 0 0 1-1.01 1.04l.01-.04z" />
+    </svg>
+);
+
+const TONES = ['read', 'und', 'keep', 'rev', 'purple', 'flame'];
+
+function Who({ r, i }) {
+    const letter = r.name.replace('/u/', '').charAt(0).toUpperCase();
     return (
-        <section className={`${styles.section} ${styles.sectionSoft}`}>
-            <h2 className={styles.sectionTitle}>What learners say</h2>
-            <ul className={styles.reviews}>
-                {REVIEWS.map((r) => (
-                    <li key={r.name} className={styles.review}>
-                        <blockquote>{r.quote}</blockquote>
-                        <span>{r.name}</span>
-                    </li>
+        <span className={styles.who}>
+            <i className={styles[`av_${TONES[i % TONES.length]}`]} aria-hidden="true">{letter}</i>
+            <span>
+                <b>{r.name}</b>
+                {r.source === 'reddit'
+                    ? <a href={redditProfile(r.name)} target="_blank" rel="noopener noreferrer nofollow" className={styles.whoSource}><RedditIcon /> on Reddit</a>
+                    : <small className={styles.whoSource}>Hanbok learner</small>}
+            </span>
+        </span>
+    );
+}
+
+// Counts below this read as an empty site (staging's small database, or a
+// failed fetch), so the tile is left out instead.
+const MIN_COUNT = 100;
+const count = (n) => (typeof n === 'number' && n >= MIN_COUNT ? n.toLocaleString('en-US') : null);
+
+// Splits the reviews into columns for the scrolling wall.
+const columnsOf = (items, n) => Array.from({ length: n }, (_, c) => items.filter((_, i) => i % n === c));
+
+// Social proof: live counts from the database, then every real review on an
+// endlessly scrolling wall (CSS only; it stops for reduced motion).
+export function Reviews({ stats }) {
+    const numbers = [
+        { value: count(stats?.totalSentences), label: 'sentences broken down', icon: '文' },
+        { value: count(stats?.totalWords), label: 'words saved to flashcards', icon: '★' },
+        { value: count(stats?.totalUsers), label: 'learner accounts', icon: '☺' },
+    ].filter((n) => n.value);
+    // Phones get one column with every review; wider screens get three.
+    const cols = [{ items: MORE_REVIEWS, phone: true }, ...columnsOf(MORE_REVIEWS, 3).map((items) => ({ items }))];
+    return (
+        <section className={`${styles.section} ${styles.sectionSoft}`} aria-labelledby="reviews-title">
+            <h2 className={styles.sectionTitle} id="reviews-title">Real learners use it every day</h2>
+            {numbers.length > 0 && (
+                <ul className={styles.bigNumbers}>
+                    {numbers.map((n) => (
+                        <li key={n.label}>
+                            <span aria-hidden="true">{n.icon}</span>
+                            <strong>{n.value}</strong>
+                            <small>{n.label}</small>
+                        </li>
+                    ))}
+                </ul>
+            )}
+            <figure className={styles.featured}>
+                <blockquote>{FEATURED_REVIEW.quote}</blockquote>
+                <figcaption><Who r={FEATURED_REVIEW} i={0} /></figcaption>
+            </figure>
+            <div className={styles.wall}>
+                {cols.map((col, c) => (
+                    <div key={c} className={`${styles.wallCol} ${col.phone ? styles.wallPhone : styles.wallWide} ${c === 2 ? styles.wallDown : ''}`}>
+                        {/* Two copies so the loop has no seam; the second is hidden from screen readers. */}
+                        {[0, 1].map((copy) => (
+                            <ul key={copy} className={styles.wallList} aria-hidden={copy === 1 || undefined}>
+                                {col.items.map((r, i) => (
+                                    <li key={r.name} className={styles.review}>
+                                        <blockquote>{r.quote}</blockquote>
+                                        <Who r={r} i={c + i * 3 + 1} />
+                                    </li>
+                                ))}
+                            </ul>
+                        ))}
+                    </div>
                 ))}
-            </ul>
+            </div>
         </section>
     );
 }
