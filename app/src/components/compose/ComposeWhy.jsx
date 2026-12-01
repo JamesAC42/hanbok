@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { composeEvent } from '@/lib/composeEvents';
 import styles from '@/styles/pages/compose.module.scss';
 
 // The research behind composition practice, drawn. Real findings only, and
@@ -96,7 +97,7 @@ function TryIt({ ex }) {
                 {ex.options.map((o) => (
                     <button key={o.p} type="button" className={`${styles.tryChip} ${styles.tl}`}
                         data-state={pick === o.p ? (o.right ? 'right' : 'wrong') : 'idle'}
-                        aria-pressed={pick === o.p} onClick={() => setPick(o.p)}>
+                        aria-pressed={pick === o.p} onClick={() => { if (pick !== o.p) composeEvent('why_try', { pick: o.right ? 'right' : 'wrong' }); setPick(o.p); }}>
                         {o.p}
                     </button>
                 ))}

@@ -623,7 +623,8 @@
 .tryAsk { font-weight: 700; font-size: .86rem; color: var(--bp-ink2); }
 .trySentence { margin: 0; font-size: 1.5rem !important; font-weight: 700 !important; line-height: 1.7 !important; word-break: keep-all; }
 .tryBlank {
-    display: inline-grid; place-items: center; min-width: 1.7em; height: 1.45em; margin: 0 .15em; vertical-align: middle; box-sizing: border-box;
+    display: inline-flex; align-items: center; justify-content: center; min-width: 1.7em; height: 1.45em; margin: 0 .15em; vertical-align: middle; box-sizing: border-box;
+    line-height: 1; padding: 0 .2em .08em;
     border-radius: 10px; border: 2px dashed var(--bp-pink); background: var(--bp-pink-soft); color: var(--bp-pink-d);
     &[data-state="right"] { border: 2px solid var(--bp-und); background: var(--bp-und-soft); color: var(--bp-und-d); animation: bp-pop-in .25s ease both; }
     &[data-state="wrong"] { border: 2px solid var(--bp-rev); background: var(--bp-rev-soft); color: var(--bp-rev-d); }

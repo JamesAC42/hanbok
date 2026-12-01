@@ -8,6 +8,7 @@ const { buildSet, claimReadySet, prefetchSet, publicPrompt, weakSpots, LEVELS, S
 const { gradeAnswer } = require('../compose/grade');
 const { allowanceFor, planTable, SETS_PER_DAY } = require('../compose/limits');
 const { speakText } = require('../compose/audio');
+const { logComposeEvent } = require('../lib/composeEvents');
 
 const TRANSCRIBE_MODEL = process.env.COMPOSE_TRANSCRIBE_MODEL || 'gpt-4o-transcribe';
 const MAX_AUDIO_BYTES = 3 * 1024 * 1024;
@@ -20,6 +21,12 @@ const loadUser = (db, req) => db.collection('users').findOne(
     { userId: req.session.user.userId },
     { projection: { userId: 1, tier: 1, name: 1 } },
 );
+
+// Server-side events for the admin Compose tab. Never blocks or fails a request.
+const note = (db, req, type, meta, setId) => {
+    const user = req.session?.user;
+    logComposeEvent(db, { type, meta, setId, userId: user?.userId, tier: user ? user.tier || 0 : undefined }).catch(() => {});
+};
 
 const fail = (res, e, label, msg = 'Something went wrong. Please try again.') => {
     console.error(`compose ${label}`, e);
@@ -80,6 +87,7 @@ const startSet = async (req, res) => {
         user = await loadUser(db, req);
         if (!user) return res.status(401).json({ success: false, error: 'Please sign in.' });
         const today = await db.collection('compose_sets').countDocuments({ userId: user.userId, createdAt: { $gte: new Date(Date.now() - DAY_MS) } });
+        if (today >= SETS_PER_DAY) note(db, req, 'set_failed', { reason: 'daily_cap', source: params.source, level: params.level });
         if (today >= SETS_PER_DAY) return res.status(429).json({ success: false, error: 'That is a lot of practice for one day! Come back tomorrow for more sentences.' });
     } catch (e) { return fail(res, e, 'set'); }
 
@@ -116,6 +124,7 @@ const startSet = async (req, res) => {
                         ? 'Break down a few sentences first, then come back to rebuild them.'
                         : 'Could not write sentences right now. Please try again.';
                 send({ type: 'error', error: msg, empty: set.empty });
+                note(db, req, 'set_failed', { reason: set.empty ? `empty_${set.empty}` : 'no_sentences', source: params.source, level: params.level });
             } else {
                 send({ type: 'done', setId: set.setId, count: set.prompts.length });
             }
@@ -123,6 +132,7 @@ const startSet = async (req, res) => {
     } catch (e) {
         console.error('compose set', e);
         send({ type: 'error', error: 'Could not write sentences right now. Please try again.' });
+        note(db, req, 'set_failed', { reason: 'error', source: params.source, level: params.level });
     }
     res.end();
     prefetchSet(db, params).catch(() => {});
@@ -237,6 +247,7 @@ const grade = async (req, res) => {
         const prompt = await db.collection('compose_prompts').findOne({ promptId: str(req.body?.promptId, 40), userId: user.userId });
         if (!prompt) return res.status(404).json({ success: false, error: 'That sentence has expired. Start a new set.' });
         const allowance = await allowanceFor(db, user);
+        if (allowance.left <= 0) note(db, req, 'limit_hit', { level: prompt.level, source: prompt.source }, prompt.setId);
         if (allowance.left <= 0) return res.status(402).json({ success: false, limit: true, allowance, error: 'You have used all your graded answers for now.' });
 
         const started = Date.now();
@@ -257,7 +268,10 @@ const grade = async (req, res) => {
             success: true, attemptId, result, references: prompt.references,
             allowance: { ...allowance, used: allowance.used + 1, left: Math.max(0, allowance.left - 1) },
         });
-    } catch (e) { fail(res, e, 'grade', 'Grading hit a snag. Your answer was not counted; please try again.'); }
+    } catch (e) {
+        try { note(getDb(), req, 'grade_failed', { reason: String(e?.message || 'error').slice(0, 40) }); } catch { /* no db */ }
+        fail(res, e, 'grade', 'Grading hit a snag. Your answer was not counted; please try again.');
+    }
 };
 
 // POST /api/compose/reveal { promptId }: "I don't know", show the answers.
@@ -266,10 +280,11 @@ const reveal = async (req, res) => {
         const db = getDb();
         const prompt = await db.collection('compose_prompts').findOne(
             { promptId: str(req.body?.promptId, 40), userId: req.session.user.userId },
-            { projection: { references: 1, promptId: 1 } },
+            { projection: { references: 1, promptId: 1, setId: 1, level: 1, source: 1 } },
         );
         if (!prompt) return res.status(404).json({ success: false, error: 'That sentence has expired.' });
         await db.collection('compose_prompts').updateOne({ promptId: prompt.promptId }, { $set: { revealedAt: new Date() } });
+        note(db, req, 'reveal', { level: prompt.level, source: prompt.source }, prompt.setId);
         res.json({ success: true, references: prompt.references });
     } catch (e) { fail(res, e, 'reveal'); }
 };
@@ -295,8 +310,12 @@ const transcribe = async (req, res) => {
         });
         const out = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(out?.error?.message || `HTTP ${r.status}`);
+        note(getDb(), req, 'dictation', { language });
         res.json({ success: true, text: String(out.text || '').trim() });
-    } catch (e) { fail(res, e, 'transcribe', 'Could not hear that. Please try again or type it.'); }
+    } catch (e) {
+        try { note(getDb(), req, 'dictation_failed', { language }); } catch { /* no db */ }
+        fail(res, e, 'transcribe', 'Could not hear that. Please try again or type it.');
+    }
 };
 
 const AUDIO_FIELDS = { natural: (a) => a.result?.natural, corrected: (a) => a.result?.corrected, alt0: (a) => a.result?.alternatives?.[0], alt1: (a) => a.result?.alternatives?.[1] };
@@ -314,12 +333,14 @@ const audio = async (req, res) => {
             if (!prompt.revealedAt && set?.status !== 'done') return res.status(403).json({ success: false, error: 'Answer it first' });
             const text = (prompt.references || [])[Math.max(0, Math.min(5, Number(req.body.ref) || 0))];
             if (!text) return res.status(400).json({ success: false, error: 'Nothing to play' });
+            note(db, req, 'audio_play', { which: 'reference' }, prompt.setId);
             return res.json({ success: true, url: await speakText(text, prompt.language) });
         }
         const attempt = await db.collection('compose_attempts').findOne({ attemptId: str(req.body?.attemptId, 40), userId: req.session.user.userId });
         if (!attempt) return res.status(404).json({ success: false, error: 'Not found' });
         const text = AUDIO_FIELDS[which](attempt);
         if (!text) return res.status(400).json({ success: false, error: 'Nothing to play' });
+        note(db, req, 'audio_play', { which }, attempt.setId);
         const url = await speakText(text, attempt.language);
         res.json({ success: true, url });
     } catch (e) { fail(res, e, 'audio', 'Audio is not available right now.'); }
@@ -338,4 +359,23 @@ const history = async (req, res) => {
     } catch (e) { fail(res, e, 'history'); }
 };
 
-module.exports = { overview, startSet, prefetch, active, finish, sets, setDetail, grade, reveal, transcribe, audio, history };
+// POST /api/compose/event { type, meta, setId, visitorId }: what people tap
+// around Compose, for the admin Compose tab. Open to signed-out visitors.
+const eventCounts = new Map();
+const event = async (req, res) => {
+    const user = req.session?.user;
+    const who = user?.userId || req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon';
+    const minute = Math.floor(Date.now() / 60000);
+    const key = `${who}:${minute}`;
+    const n = (eventCounts.get(key) || 0) + 1;
+    eventCounts.set(key, n);
+    if (eventCounts.size > 5000) for (const k of eventCounts.keys()) if (!k.endsWith(`:${minute}`)) eventCounts.delete(k);
+    if (n > 60) return res.status(429).json({ success: false });
+    const ok = await logComposeEvent(getDb(), {
+        type: req.body?.type, setId: req.body?.setId, meta: req.body?.meta, visitorId: req.body?.visitorId,
+        userId: user?.userId, tier: user ? user.tier || 0 : undefined,
+    });
+    res.status(ok ? 200 : 400).json({ success: ok });
+};
+
+module.exports = { overview, startSet, prefetch, active, finish, sets, setDetail, grade, reveal, transcribe, audio, history, event };

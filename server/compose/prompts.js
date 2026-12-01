@@ -94,12 +94,30 @@ const setSystem = ({ language, nativeLanguage, level, source }) => {
     ].join('\n');
 };
 
-const setUser = ({ count, words, grammar, weak, source }) => [
+const setUser = ({ count, words, grammar, weak, source, recent = [] }) => [
     `Write ${count} exercises.`,
     grammar.length ? `${source === 'grammar' ? 'Grammar points (one exercise each)' : 'Grammar the learner saved'}:\n${grammar.map((g) => `- ${g.pattern}${g.explanation ? ` (${String(g.explanation).slice(0, 90)})` : ''}`).join('\n')}` : '',
     source !== 'grammar' && words.length ? `Words the learner saved: ${words.map((w) => `${w.originalWord} (${w.translatedWord})`).join(', ')}` : '',
     weak.length ? `Recent mistakes:\n${weak.map((w) => `- ${w.type} x${w.count}${w.examples.length ? `: ${w.examples.join('; ')}` : ''}`).join('\n')}` : '',
+    recent.length ? `Sentences this learner already had. Do not repeat or lightly reword any of them; pick different situations and different main verbs:\n${recent.map((r) => `- ${r}`).join('\n')}` : '',
 ].filter(Boolean).join('\n\n');
+
+// What the learner was asked lately, newest first, so new sets don't repeat it.
+const sameSentence = (text) => String(text || '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const recentNatives = async (db, userId, language, limit = 40) => {
+    const rows = await db.collection('compose_prompts').find({ userId, language }, { projection: { _id: 0, native: 1 } })
+        .sort({ createdAt: -1 }).limit(limit * 2).toArray();
+    const seen = new Set();
+    const out = [];
+    for (const r of rows) {
+        const key = sameSentence(r.native);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        out.push(r.native);
+        if (out.length >= limit) break;
+    }
+    return out;
+};
 
 const cleanItem = (it) => ({
     native: String(it.native || '').trim().slice(0, 300),
@@ -115,10 +133,12 @@ const validItem = (i) => i.native && i.references.length;
 // as the model has finished it, so the page can show the first sentence while
 // the rest are still being written. Falls back to a plain call.
 const fromLLM = async (db, { userId, language, nativeLanguage, level, source }, { onItem } = {}) => {
-    const [{ words, grammar: allGrammar }, weak] = await Promise.all([
+    const [{ words, grammar: allGrammar }, weak, recent] = await Promise.all([
         learnerItems(db, userId, language),
         weakSpots(db, userId, language),
+        recentNatives(db, userId, language).catch(() => []),
     ]);
+    const used = new Set(recent.map(sameSentence));
     let grammar = allGrammar;
     if (source === 'grammar') {
         if (!allGrammar.length) return { items: [], empty: 'grammar' };
@@ -132,13 +152,17 @@ const fromLLM = async (db, { userId, language, nativeLanguage, level, source }, 
         name: 'exercises',
         schema: SET_SCHEMA,
         system: setSystem({ language, nativeLanguage, level, source }),
-        user: setUser({ count, words: shuffledWords, grammar, weak, source }),
+        user: setUser({ count, words: shuffledWords, grammar, weak, source, recent }),
     };
 
     const items = [];
     const emit = async (raw) => {
         const it = cleanItem(raw || {});
         if (!validItem(it) || items.length >= count) return;
+        // A sentence they already had (or the same one twice in this set) is dropped; the set is just shorter.
+        const key = sameSentence(it.native);
+        if (used.has(key)) return;
+        used.add(key);
         items.push(it);
         if (onItem) await onItem(it, items.length - 1);
     };
@@ -286,4 +310,4 @@ const publicPrompt = (p) => ({
     promptId: p.promptId, native: p.native, context: p.context, focus: p.focus, hints: p.hints, source: p.source, level: p.level,
 });
 
-module.exports = { buildSet, claimReadySet, prefetchSet, publicPrompt, weakSpots, LEVELS, SOURCES, SET_SIZE, SET_SCHEMA, setSystem, setUser, cleanItem };
+module.exports = { buildSet, claimReadySet, prefetchSet, publicPrompt, weakSpots, LEVELS, SOURCES, SET_SIZE, SET_SCHEMA, setSystem, setUser, cleanItem, sameSentence };

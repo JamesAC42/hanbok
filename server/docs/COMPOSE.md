@@ -32,3 +32,12 @@ Graded answers (exact matches included; "I don't know" is free): Free 5 per 7 da
 - `compose_sets`: one row per set started.
 - `compose_prompts`: the sentences, references, focus and hints.
 - `compose_attempts`: every graded answer with the full result, model, latency, input method and try number. Use it for admin stats and to tune the grader.
+- `compose_events`: everything else people do around Compose (`lib/composeEvents.js` lists the types): page views, the research card and its mini quiz, setup choices, the buttons during a set, what they open afterwards, the limit card and upgrade clicks. The page sends them to `POST /api/compose/event` (`app/src/lib/composeEvents.js`, which also sends each one to Umami as `compose_<type>`); the server adds its own for reveals, dictation, audio, limit hits and failures.
+
+## Admin
+
+The Compose tab on `/admin` reads `GET /api/admin/stats/compose` (`controllers/admin/composeStats.js`, cached five minutes). It shows who practices, the funnel from opening the page to coming back, how far sets get sentence by sentence, scores and the kinds of mistakes, splits by level, source, plan, language and typing or dictating, use of the research card and every button, the limit and upgrade asks, grading and start times, failures, and the answers themselves to read. Compose answers also count toward "active" and feature use on the Learners tab.
+
+## Repeats
+
+New sets are told the last 40 sentences the learner was given and drop any exact repeat (`recentNatives` in `compose/prompts.js`), so a learner with a few saved grammar points does not get the same sentence set after set.

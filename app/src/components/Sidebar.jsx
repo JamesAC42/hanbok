@@ -6,6 +6,7 @@ import Link from "next/link";
 import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { speakEvent } from "@/lib/speakEvents";
+import { composeEvent } from "@/lib/composeEvents";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAdmin } from "@/contexts/AdminContext";
@@ -260,6 +261,7 @@ function Sidebar() {
                                             href={item.path}
                                             onClick={() => {
                                                 if (item.tag && item.path === '/speak') speakEvent('promo_click', { where: 'sidebar' });
+                                                if (item.path === '/compose') composeEvent('promo_click', { where: item.tag ? 'sidebar_new' : 'sidebar' });
                                                 if (isMobile && !collapsed) toggleCollapse();
                                             }}
                                             className={`${styles.sidebarSectionItem} ${active}`}

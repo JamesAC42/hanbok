@@ -9,6 +9,7 @@ import ComposeWhy, { WhyBar } from '@/components/compose/ComposeWhy';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { readSetStream } from '@/lib/composeStream';
+import { composeEvent } from '@/lib/composeEvents';
 import styles from '@/styles/pages/compose.module.scss';
 
 const LEVELS = [
@@ -49,6 +50,12 @@ function Allowance({ allowance }) {
 
 function LimitCard({ allowance, onBack }) {
     const free = (allowance?.tier || 0) === 0;
+    const logged = useRef(false);
+    useEffect(() => {
+        if (logged.current) return;
+        logged.current = true;
+        composeEvent('limit_view');
+    }, []);
     return (
         <section className={`${styles.limitCard} bp-motion`}>
             <img src="/images/mascot/magpie-think.webp" alt="" />
@@ -59,7 +66,7 @@ function LimitCard({ allowance, onBack }) {
                     : `Free accounts get ${allowance?.checks || 5} a week${allowance?.resetsAt ? `; more come back ${shortDate(allowance.resetsAt)}` : ''}. Plus gets practically unlimited grading, plus every other Plus tool.`}
             </p>
             <div className={styles.limitActions}>
-                {allowance?.tier !== 2 && <Link className={styles.checkBtn} href="/pricing?from=compose">See Plus</Link>}
+                {allowance?.tier !== 2 && <Link className={styles.checkBtn} href="/pricing?from=compose" onClick={() => composeEvent('upgrade_click', { where: 'limit' })}>See Plus</Link>}
                 <button type="button" className={styles.ghostBtn} onClick={onBack}>Back</button>
             </div>
         </section>
@@ -105,8 +112,8 @@ function TypingTip({ lang }) {
     if (!show) return null;
     return (
         <p className={styles.typingTip}>
-            Slow at typing Hangul? <Link href="/typing" target="_blank">Practice the keyboard</Link> for a few minutes and these sets go faster.
-            <button type="button" onClick={() => { setShow(false); store('composeTypingTip', 'hide'); }} aria-label="Hide this tip">×</button>
+            Slow at typing Hangul? <Link href="/typing" target="_blank" onClick={() => composeEvent('typing_tip_click')}>Practice the keyboard</Link> for a few minutes and these sets go faster.
+            <button type="button" onClick={() => { setShow(false); store('composeTypingTip', 'hide'); composeEvent('typing_tip_hide'); }} aria-label="Hide this tip">×</button>
         </p>
     );
 }
@@ -158,8 +165,12 @@ export default function ComposePage() {
         try { seen = localStorage.getItem('composeWhySeen') === '1'; } catch { /* private mode */ }
         setWhyOpen(!seen);
         store('composeWhySeen', '1');
+        const from = new URLSearchParams(window.location.search).get('from');
+        composeEvent('page_view', { first: !seen, ...(from ? { from } : {}) });
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     const goToStart = () => {
+        composeEvent('why_start');
         const el = document.getElementById('compose-start');
         if (!el) return;
         el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -206,7 +217,11 @@ export default function ComposePage() {
         }
     }, [stage, index, items.length, streaming, setId]);
 
-    const start = async () => {
+    const start = async (where = 'panel') => {
+        composeEvent(where === 'summary' ? 'again_click' : 'start_click', { source, level, language: lang });
+        const clicked = Date.now();
+        let newSetId = null;
+        let ready = false;
         setError(null);
         setStage('loading');
         setItems([]);
@@ -218,12 +233,17 @@ export default function ComposePage() {
         let failed = null;
         await readSetStream({ language: lang, nativeLanguage: native, level, source }, (ev) => {
             if (ev.type === 'start') {
+                newSetId = ev.setId || null;
+                ready = !!ev.ready;
                 if (ev.setId) setSetId(ev.setId);
                 if (ev.allowance) setAllowance(ev.allowance);
             } else if (ev.type === 'prompt') {
                 got += 1;
                 setItems((list) => [...list, { prompt: ev.prompt, attempts: [], revealed: null }]);
-                if (got === 1) setStage((s) => (s === 'loading' ? 'answer' : s));
+                if (got === 1) {
+                    setStage((s) => (s === 'loading' ? 'answer' : s));
+                    composeEvent('first_sentence', { ms: Date.now() - clicked, ready, source, level }, newSetId);
+                }
             } else if (ev.type === 'done') {
                 if (ev.setId) setSetId(ev.setId);
             } else if (ev.type === 'error') {
@@ -239,6 +259,7 @@ export default function ComposePage() {
 
     const resume = () => {
         if (!activeSet) return;
+        composeEvent('resume_click', {}, activeSet.setId);
         const list = activeSet.items.map((it) => ({ prompt: it.prompt, attempts: it.attempts, revealed: it.revealed }));
         const at = list.findIndex((it) => !it.attempts.length && !it.revealed);
         setItems(list);
@@ -254,6 +275,7 @@ export default function ComposePage() {
     // Finish first, so the review page loads with every answer shown.
     const dropActive = async () => {
         if (!activeSet) return;
+        composeEvent('end_early_click', { n: activeSet.done }, activeSet.setId);
         await finishSet(activeSet.setId);
         window.location.href = `/compose/set/${activeSet.setId}`;
     };
@@ -261,6 +283,7 @@ export default function ComposePage() {
     // After a set ends, reload it from the server so skipped sentences come with their answers.
     const showSummary = async (id) => {
         setStage('summary');
+        composeEvent('summary_view', { n: items.filter((it) => it.attempts.length).length }, id);
         await finishSet(id);
         const d = await getJson(`/api/compose/sets/${encodeURIComponent(id)}`);
         if (d.success && d.set) setItems(d.set.items);
@@ -292,10 +315,14 @@ export default function ComposePage() {
         showSummary(setId);
     };
 
-    const close = () => { setStage('setup'); load(); };
-    const tryAgain = () => { setRetry(current?.answer || ''); setStage('answer'); };
-    const pickLevel = (l) => { setLevel(l); store('composeLevel', l); };
-    const pickSource = (s) => { setSource(s); store('composeSource', s); };
+    const close = () => {
+        if (stage !== 'summary') composeEvent('close_set', { n: items.filter((it) => it.attempts.length || it.revealed).length }, setId);
+        setStage('setup');
+        load();
+    };
+    const tryAgain = () => { composeEvent('try_again', {}, setId); setRetry(current?.answer || ''); setStage('answer'); };
+    const pickLevel = (l) => { if (l !== level) composeEvent('level_pick', { level: l }); setLevel(l); store('composeLevel', l); };
+    const pickSource = (s) => { if (s !== source) composeEvent('source_pick', { source: s }); setSource(s); store('composeSource', s); };
 
     const inSet = ['answer', 'grading', 'result', 'revealed', 'waiting'].includes(stage) && (item || stage === 'waiting');
     const total = Math.max(items.length, streaming ? (source === 'grammar' ? items.length + 1 : 8) : items.length);
@@ -312,8 +339,8 @@ export default function ComposePage() {
                         <div className={styles.top}>
                         <div className={styles.lead}>
                             <Hero lang={lang} langName={langName} nativeName={languageName(native)} compact={!!whyOpen} />
-                            {whyOpen === true && <ComposeWhy language={lang} langName={langName} onHide={() => setWhyOpen(false)} onStart={goToStart} />}
-                            {whyOpen === false && <WhyBar onOpen={() => setWhyOpen(true)} />}
+                            {whyOpen === true && <ComposeWhy language={lang} langName={langName} onHide={() => { composeEvent('why_hide'); setWhyOpen(false); }} onStart={goToStart} />}
+                            {whyOpen === false && <WhyBar onOpen={() => { composeEvent('why_open'); setWhyOpen(true); }} />}
                         </div>
                         <div className={styles.side}>
 
@@ -364,14 +391,14 @@ export default function ComposePage() {
                             <div className={styles.panelFoot}>
                                 {isAuthenticated ? (
                                     <>
-                                        <button type="button" className={`${styles.checkBtn} ${styles.startBtn}`} onClick={start} disabled={stage === 'loading'}>
+                                        <button type="button" className={`${styles.checkBtn} ${styles.startBtn}`} onClick={() => start('panel')} disabled={stage === 'loading'}>
                                             {stage === 'loading' ? <><span className={styles.spinner} aria-hidden="true" /> Writing your first sentence…</> : 'Start'}
                                         </button>
                                         <Allowance allowance={allowance} />
                                     </>
                                 ) : (
                                     <>
-                                        <Link className={`${styles.checkBtn} ${styles.startBtn}`} href="/login?next=/compose">Sign up free to start</Link>
+                                        <Link className={`${styles.checkBtn} ${styles.startBtn}`} href="/login?next=/compose" onClick={() => composeEvent('signup_click')}>Sign up free to start</Link>
                                         <p className={styles.panelNote}>Free accounts get {data?.plans?.[0]?.checks || 5} graded answers a week. Plus is practically unlimited.</p>
                                     </>
                                 )}
@@ -449,7 +476,7 @@ export default function ComposePage() {
                                     <small>No grade used. It will come back in a later set.</small>
                                 </section>
                                 <div className={styles.footer}>
-                                    <button type="button" className={styles.ghostBtn} onClick={() => setStage('answer')}>Try it now</button>
+                                    <button type="button" className={styles.ghostBtn} onClick={() => { composeEvent('try_after_reveal', {}, setId); setStage('answer'); }}>Try it now</button>
                                     <span />
                                     <button type="button" className={styles.checkBtn} data-tone="und" onClick={next}>
                                         {index + 1 >= items.length && !streaming ? 'See results' : 'Continue'}
@@ -461,7 +488,7 @@ export default function ComposePage() {
                 )}
 
                 {stage === 'summary' && (
-                    <ComposeSummary items={items} language={lang} onAgain={start} onSetup={close} />
+                    <ComposeSummary items={items} language={lang} setId={setId} onAgain={() => start('summary')} onSetup={close} />
                 )}
                 {stage === 'limit' && <LimitCard allowance={allowance} onBack={() => { setStage(items.some((it) => it.attempts.length) ? 'summary' : 'setup'); }} />}
             </div>
