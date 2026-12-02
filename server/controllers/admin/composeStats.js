@@ -457,6 +457,13 @@ const snapshotFrom = (c) => ({
     // Where people meet Compose: seen and pressed, per entry point.
     entry: c.found.entry,
     arrivedFrom: c.found.from,
+    // Start presses against sets that failed to write, so a broken Start shows up here.
+    problems: {
+        startClicks: (c.setup.find((r) => r.key === 'start_click') || {}).uses || 0,
+        setFailed: c.health.setFailed,
+        gradeFailed: c.health.gradeFailed,
+        firstSentenceMedianMs: c.health.firstSentenceMedianMs,
+    },
     limitHits: c.money.limitHits,
     limitPeople: c.money.limitPeople,
     limitViews: c.money.limitViews,

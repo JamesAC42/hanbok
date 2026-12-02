@@ -112,6 +112,8 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
     ]);
     const snap = snapshotFrom(out);
     assert.strictEqual(snap.entry.length, 3);
+    assert.deepStrictEqual(snap.problems.setFailed, [{ key: 'empty_grammar', count: 1 }]);
+    assert.strictEqual(snap.problems.startClicks, 0);
     assert.strictEqual(snap.limitPeople, 1);
     assert.strictEqual(snap.upgradeClicks, 1);
     assert.deepStrictEqual(snap.byPlan.find((r) => r.plan === 'Free'), { plan: 'Free', people: 1, answers: 10 });

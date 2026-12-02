@@ -48,7 +48,7 @@ On its first day the only link was the sidebar item, and one person opened the p
 - `home_card`: the small Home card with this week's numbers once they have tried it.
 - `announcement`: a one-time popup (`components/interstitials/ComposeInterstitial.jsx`) for signed-in people who have not opened Compose. It shares the popup budget in `lib/interstitials.js` and logs `announcement_view` and `announcement_dismiss`.
 
-Links carry `?from=analysis|home|announcement`, which `page_view` records. The admin tab's "Where people find Compose" card and `compose.<period>.entry` / `arrivedFrom` in the daily snapshot show seen and pressed per place.
+Links carry `?from=analysis|home|announcement`, which `page_view` records. The admin tab's "Where people find Compose" card and `compose.<period>.entry` / `arrivedFrom` in the daily snapshot show seen and pressed per place. The snapshot also carries `problems` (Start presses, sets that failed to write by reason, failed gradings), so a broken Start is visible without opening the admin tab.
 
 ## Repeats
 
