@@ -89,6 +89,7 @@ const dueFilter = (now) => ({
     'autoTrial.endsAt': { $lte: now },
     'autoTrial.expiredAt': { $exists: false },
     'subscription.stripeSubscriptionId': { $exists: false },
+    'lifetime.purchasedAt': { $exists: false },
 });
 const expireUpdate = (now) => ({ $set: { tier: 0, 'autoTrial.expiredAt': now } });
 
@@ -101,7 +102,7 @@ const expireAutoTrials = async (db, now = new Date()) => {
 // accurate without waiting for the sweep. Returns the user as it now is.
 const expireIfDue = async (db, user, now = new Date()) => {
     const trial = user?.autoTrial;
-    if (!trial || trial.expiredAt || user.subscription?.stripeSubscriptionId) return user;
+    if (!trial || trial.expiredAt || user.subscription?.stripeSubscriptionId || user.lifetime?.purchasedAt) return user;
     if (new Date(trial.endsAt) > now) return user;
     await db.collection('users').updateOne({ userId: user.userId, ...dueFilter(now) }, expireUpdate(now));
     return { ...user, tier: 0, autoTrial: { ...trial, expiredAt: now } };
@@ -110,7 +111,7 @@ const expireIfDue = async (db, user, now = new Date()) => {
 // When the running trial ends, for the client; null when there is none.
 const trialEndsAt = (user) => {
     const trial = user?.autoTrial;
-    if (!trial || trial.expiredAt || user.subscription?.stripeSubscriptionId) return null;
+    if (!trial || trial.expiredAt || user.subscription?.stripeSubscriptionId || user.lifetime?.purchasedAt) return null;
     return trial.endsAt;
 };
 
@@ -141,10 +142,11 @@ const ON_TRIAL_EXPR = { $and: [
     { $not: [missing('$autoTrial.endsAt')] },
     missing('$autoTrial.expiredAt'),
     missing('$subscription.stripeSubscriptionId'),
+    missing('$lifetime.purchasedAt'),
 ] };
 const PAYING_EXPR = { $and: [{ $gt: ['$tier', 0] }, { $not: [ON_TRIAL_EXPR] }] };
 // Fields isPaying needs in a projection.
-const PAYING_PROJECTION = { tier: 1, autoTrial: 1, 'subscription.stripeSubscriptionId': 1 };
+const PAYING_PROJECTION = { tier: 1, autoTrial: 1, 'subscription.stripeSubscriptionId': 1, 'lifetime.purchasedAt': 1 };
 
 const startAutoTrialExpiry = (getDb) => {
     const tick = () => expireAutoTrials(getDb())

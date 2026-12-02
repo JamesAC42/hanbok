@@ -25,8 +25,9 @@ export const PLAN_BY_PRICE_ID = Object.fromEntries(
 const PENDING_KEY = 'hanbok_pending_checkout';
 const PENDING_MAX_AGE_MS = 30 * 60 * 1000;
 
-export const rememberCheckout = (priceId) => {
-    try { localStorage.setItem(PENDING_KEY, JSON.stringify({ priceId, at: Date.now() })); } catch {}
+// lifetime: the lifetime price comes from the server (LIFETIME_PRICE_ID), so it isn't in PRICE_IDS.
+export const rememberCheckout = (priceId, { lifetime = false } = {}) => {
+    try { localStorage.setItem(PENDING_KEY, JSON.stringify({ priceId, at: Date.now(), ...(lifetime && { lifetime: true }) })); } catch {}
 };
 
 // The remembered plan if it's recent, and forgets it either way.
@@ -35,7 +36,8 @@ export const takePendingCheckout = () => {
         const raw = localStorage.getItem(PENDING_KEY);
         localStorage.removeItem(PENDING_KEY);
         const pending = raw ? JSON.parse(raw) : null;
-        if (!pending?.priceId || !PLAN_BY_PRICE_ID[pending.priceId]) return null;
+        const known = PLAN_BY_PRICE_ID[pending?.priceId] || (pending?.lifetime && /^price_\w+$/.test(pending.priceId));
+        if (!pending?.priceId || !known) return null;
         return Date.now() - pending.at <= PENDING_MAX_AGE_MS ? pending.priceId : null;
     } catch {
         return null;

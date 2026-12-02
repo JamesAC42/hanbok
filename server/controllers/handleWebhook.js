@@ -40,6 +40,16 @@ const handleWebhook = async (req, res) => {
                 'subscription.stripeSubscriptionId': subscriptionId 
             });
             
+            if (user?.lifetime?.purchasedAt) {
+                // Lifetime Plus outlives the subscription it replaced.
+                console.log(`Subscription ${subscriptionId} ended for lifetime user ${user.userId}; keeping Plus`);
+                await db.collection('users').updateOne(
+                    { userId: user.userId },
+                    { $set: { 'subscription.status': 'cancelled', 'subscription.endDate': new Date() } }
+                );
+                return user;
+            }
+
             if (user) {
                 console.log(`Downgrading user ${user.userId} for subscription ${subscriptionId}`);
                 await db.collection('users').updateOne(
@@ -80,8 +90,8 @@ const handleWebhook = async (req, res) => {
                     'price_1RjhBODv6kE7GatajkAfu5cB': 2, // PLUS_SUBSCRIPTION_YEARLY
                 };
 
-                const newTier = TIER_MAPPING[priceId];
-                if (newTier === undefined) {
+                const mappedTier = TIER_MAPPING[priceId];
+                if (mappedTier === undefined) {
                     console.log('Unknown price ID for subscription update:', priceId);
                     return;
                 }
@@ -95,6 +105,9 @@ const handleWebhook = async (req, res) => {
                     console.log('No user found for subscription ID:', subscription.id);
                     return;
                 }
+
+                // Lifetime Plus never drops below Plus.
+                const newTier = user.lifetime?.purchasedAt ? Math.max(mappedTier, 2) : mappedTier;
 
                 console.log(`Updating user ${user.userId} to tier ${newTier}`);
 

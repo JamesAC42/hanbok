@@ -4,6 +4,7 @@ const { isStudentEligible, studentCouponId } = require('../utils/studentDiscount
 const { plusTrialDays, isTrialEligible, isPlusPrice } = require('../utils/plusTrial');
 const { getYearlyDeal, isDealEligible, isYearlyPrice } = require('../utils/yearlyDeal');
 const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEndOffer');
+const { isLifetimePrice, hasLifetime, getLifetimeOffer } = require('../utils/lifetime');
 
 const PLUS_MONTHLY_PRICE_ID = 'price_1QtBf2Dv6kE7Gatasq6pq1Tc';
 const { carryOverTrialEnd } = require('../utils/autoTrial');
@@ -29,6 +30,12 @@ const createCheckoutSession = async (req, res) => {
         const db = getDb();
         const user = await db.collection('users').findOne({ userId });
 
+        // Lifetime Plus is a one-time payment, with the sale coupon applied while it runs.
+        const lifetime = isLifetimePrice(priceId);
+        if (lifetime && hasLifetime(user)) {
+            return res.status(400).json({ error: 'You already have lifetime Plus' });
+        }
+
         // New subscribers get a free trial of Plus (monthly or yearly)
         const withTrial = isSubscription && isPlusPrice(priceId) && isTrialEligible(user);
 
@@ -48,6 +55,23 @@ const createCheckoutSession = async (req, res) => {
             cancel_url: 'https://hanbokstudy.com/pricing',
             client_reference_id: userId.toString(),
         };
+
+        if (lifetime) {
+            sessionConfig.metadata.lifetime = 'true';
+            sessionConfig.customer_creation = 'always';
+            const offer = await getLifetimeOffer({
+                retrievePrice: (id) => stripe.prices.retrieve(id),
+                retrieveCoupon: (id) => stripe.coupons.retrieve(id),
+            });
+            if (offer?.sale) {
+                sessionConfig.discounts = [{ coupon: offer.sale.couponId }];
+                delete sessionConfig.allow_promotion_codes;
+                sessionConfig.metadata.deal = offer.sale.couponId;
+            }
+            if (user?.subscription?.stripeSubscriptionId && ['active', 'trialing'].includes(user.subscription.status)) {
+                sessionConfig.custom_text = { submit: { message: 'This replaces your subscription. A trial ends now; a paid plan stops renewing and you keep Plus for good.' } };
+            }
+        }
 
         // On the no-card trial: keep the free days they have left.
         const carryOver = isSubscription && !withTrial ? carryOverTrialEnd(user) : null;

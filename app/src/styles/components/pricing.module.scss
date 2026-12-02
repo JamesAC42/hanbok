@@ -711,3 +711,110 @@
         text-transform: uppercase;
     }
 }
+
+// Lifetime Plus (LIFETIME_PRICE_ID): one wide card under the plans.
+.lifetimeSection {
+    margin: -1rem 0 3.5rem;
+    scroll-margin-top: 6rem;
+}
+
+.lifetimeCard {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1.5rem 2.5rem;
+    align-items: center;
+    padding: 1.75rem 2rem;
+    border-radius: 22px;
+    border: 3px solid var(--plan-plus-line);
+    box-shadow: 0 6px 0 var(--plan-plus-line);
+    background: linear-gradient(135deg, var(--plan-plus-soft), var(--background) 70%);
+
+    @media screen and (max-width: 800px) {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1.5rem 1.25rem;
+    }
+}
+
+.lifetimeSale {
+    display: inline-block;
+    margin: 0 0 .6rem;
+    padding: .3rem .75rem;
+    border-radius: 999px;
+    background: var(--bp-rev);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: .9rem;
+}
+
+.lifetimeClock { font-variant-numeric: tabular-nums; }
+
+.lifetimeTitle {
+    margin: 0;
+    font-family: var(--font-lilita);
+    font-weight: 400;
+    font-size: 2.2rem;
+    color: var(--t-plus);
+}
+
+.lifetimeDek {
+    margin: .35rem 0 .9rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
+
+.lifetimePrice {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .4rem .7rem;
+    font-family: var(--font-display);
+
+    s { font-size: 1.3rem; font-weight: 700; color: var(--bp-ink2); }
+    b { font-size: 3rem; font-weight: 900; line-height: 1; color: var(--foreground); }
+    span { font-weight: 700; color: var(--bp-ink2); }
+}
+
+.lifetimeList {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.1rem;
+    display: grid;
+    gap: .55rem;
+
+    li {
+        position: relative;
+        padding-left: 1.6rem;
+        font-weight: 600;
+        line-height: 1.4;
+    }
+
+    li::before {
+        content: '✓';
+        position: absolute;
+        left: 0;
+        top: .05rem;
+        width: 1.15rem;
+        height: 1.15rem;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: .7rem;
+        font-weight: 900;
+        color: #fff;
+        background: var(--plan-plus);
+    }
+}
+
+.lifetimeButton {
+    @include bp-press(var(--plan-plus), var(--plan-plus-d), #fff, 5px);
+    width: 100%;
+    font-size: 1.05rem;
+}
+
+.lifetimeOwned {
+    margin: 0;
+    font-weight: 800;
+    color: var(--t-plus);
+}
