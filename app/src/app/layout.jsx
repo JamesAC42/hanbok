@@ -12,6 +12,7 @@ import ClientLayoutWrapper from '@/components/ClientLayoutWrapper';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import RedditPixel from '@/components/RedditPixel';
 import { LoadingScreen } from '@/components/StatusScreen';
+import PwaSetup from '@/components/pwa/PwaSetup';
 
 export const metadata = {
   metadataBase: new URL('https://hanbokstudy.com'),
@@ -27,11 +28,18 @@ export const metadata = {
       { url: '/hanbokicon.png', type: 'image/png' },
     ],
     apple: [
-      { url: '/apple-touch-icon.png' }
+      { url: '/icons/apple-touch-icon.png', sizes: '180x180' }
     ],
     shortcut: ['/favicon.ico'],
   },
-  manifest: '/manifest.json',
+  // Installable app: see app/manifest.js and components/pwa/.
+  applicationName: 'Hanbok',
+  appleWebApp: {
+    capable: true,
+    title: 'Hanbok',
+    statusBarStyle: 'default',
+  },
+  formatDetection: { telephone: false },
   // Pinterest site claim for @hanbokstudy.
   other: { 'p:domain_verify': '8b4f1aa35aeb1711d14be903f2dea85c' },
   openGraph: {
@@ -58,12 +66,24 @@ export const metadata = {
   }
 };
 
+export const viewport = {
+  themeColor: '#3D64E8',
+  width: 'device-width',
+  initialScale: 1,
+};
+
+// Chrome can offer to install before React has loaded; keep the event for
+// lib/pwa.js.
+const INSTALL_PROMPT_STASH = "window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__hanbokInstallPrompt=e;});";
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <head>
         <link rel="icon" href="/favicon.ico" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+        <meta name="mobile-web-app-capable" content="yes" />
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_PROMPT_STASH }} />
         <link rel="icon" type="image/png" sizes="512x512" href="/hanbokicon-512x512.png" />
       </head>
       <body>
@@ -79,7 +99,8 @@ export default function RootLayout({ children }) {
                     />
                     {/* data-domains keeps staging and local dev out of the real numbers. */}
                     <script defer src="https://umami.fukuin.dev/script.js" data-website-id="ef4f8c80-9b1d-4d10-87f3-8b3f5c3963e8" data-domains="hanbokstudy.com,www.hanbokstudy.com"></script>
-                    <RedditPixel />                    
+                    <RedditPixel />
+                    <PwaSetup />
                     <Suspense fallback={<LoadingScreen />}>
                       {children}
                     </Suspense>

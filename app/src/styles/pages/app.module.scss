@@ -1,0 +1,51 @@
+@import "../variables.module.scss";
+
+// /app (app/app/page.jsx). Most of the page reuses extension.module.scss;
+// these are the bits only this page has.
+.heroIcon {
+    position: relative;
+    flex: 0 0 auto;
+    width: 150px;
+    height: 150px;
+
+    img {
+        display: block;
+        width: 132px;
+        height: 132px;
+        border-radius: 30px;
+        box-shadow: 0 6px 0 var(--bp-read-d);
+    }
+
+    @media screen and (max-width: 640px) {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto;
+
+        img { width: 104px; height: 104px; border-radius: 24px; }
+    }
+}
+
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin: 0 0 1.25rem;
+
+    button {
+        @include bp-press-card;
+        min-height: 2.6rem;
+        padding: .4rem 1rem;
+        border-radius: 999px;
+        color: var(--foreground);
+        font-family: var(--font-display);
+        font-size: .95rem;
+        font-weight: 800;
+        cursor: pointer;
+    }
+}
+
+.tabOn {
+    border-color: var(--bp-read) !important;
+    background: var(--bp-read-soft) !important;
+    color: var(--bp-read) !important;
+}

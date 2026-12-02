@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3D64E8">
+<title>You're offline · Hanbok</title>
+<style>
+@font-face { font-family: 'Lilita One'; src: url('/fonts/Lilita_One/LilitaOne-Regular.ttf') format('truetype'); font-display: swap; }
+:root { --bg: #ffffff; --fg: #1f2233; --ink2: #5c6178; --line: #e1e3ec; --read: #3D64E8; --read-d: #2645B8; }
+@media (prefers-color-scheme: dark) { :root { --bg: #14161f; --fg: #eef0f7; --ink2: #a7abbf; --line: #2b2f40; } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { display: grid; place-items: center; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); background: var(--bg); color: var(--fg); font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+main { width: min(26rem, 100%); text-align: center; }
+img { width: 88px; height: 88px; border-radius: 22px; box-shadow: 0 5px 0 var(--read-d); }
+h1 { margin: 28px 0 8px; font-family: 'Lilita One', system-ui, sans-serif; font-weight: 400; font-size: 2rem; letter-spacing: .01em; }
+p { margin: 0 0 28px; color: var(--ink2); font-size: 1.05rem; line-height: 1.5; font-weight: 600; }
+button { min-height: 52px; padding: 0 28px; border: 0; border-radius: 16px; background: var(--read); color: #fff; font: inherit; font-size: 1.05rem; font-weight: 800; box-shadow: 0 5px 0 var(--read-d); cursor: pointer; }
+button:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--read-d); }
+</style>
+</head>
+<body>
+<main>
+  <img src="/icons/icon-192.png" alt="">
+  <h1>You're offline</h1>
+  <p>Hanbok needs an internet connection to break down sentences. Check your connection and try again.</p>
+  <button type="button" onclick="location.reload()">Try again</button>
+</main>
+<script>window.addEventListener('online', function () { location.reload(); });</script>
+</body>
+</html>
