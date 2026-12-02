@@ -148,6 +148,7 @@ const loginEmail = async (req, res, redisClient) => {
                 email: user.email,
                 dateCreated: user.dateCreated,
                 tier: user.tier,
+                lifetime: !!user.lifetime?.purchasedAt,
                 verified: user.verified,
                 remainingAudioGenerations: user.remainingAudioGenerations,
                 maxSavedSentences: user.maxSavedSentences,

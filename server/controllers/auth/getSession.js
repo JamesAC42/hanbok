@@ -105,6 +105,7 @@ const getSession = async (req, res) => {
             email: user.email,
             dateCreated: user.dateCreated,
             tier: user.tier,
+            lifetime: !!user.lifetime?.purchasedAt,
             verified: user.verified !== undefined ? user.verified : true, // Default to true for existing users
             remainingAudioGenerations: user.remainingAudioGenerations ? user.remainingAudioGenerations : 0,
             maxSavedSentences: user.maxSavedSentences ? user.maxSavedSentences : 0,

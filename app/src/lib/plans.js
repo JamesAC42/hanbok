@@ -52,3 +52,17 @@ export const dealEndsLabel = (deal) => {
     if (Number.isNaN(date.getTime())) return '';
     return `Ends ${date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}`;
 };
+
+// Lifetime Plus from /api/pricing/offer (offer.lifetime): what it costs right now.
+export const lifetimeNowPrice = (lifetime) => lifetime?.sale?.price ?? lifetime?.amount ?? null;
+
+// "2d 04:13:22" until endsAt, or '' once it has passed.
+export const countdownLabel = (endsAt, now = Date.now()) => {
+    const ms = new Date(endsAt).getTime() - now;
+    if (!Number.isFinite(ms) || ms <= 0) return '';
+    const s = Math.floor(ms / 1000);
+    const days = Math.floor(s / 86400);
+    const pad = (n) => String(n).padStart(2, '0');
+    const clock = `${pad(Math.floor((s % 86400) / 3600))}:${pad(Math.floor((s % 3600) / 60))}:${pad(s % 60)}`;
+    return days > 0 ? `${days}d ${clock}` : clock;
+};

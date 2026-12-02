@@ -1,0 +1,86 @@
+const test = require('node:test');
+const assert = require('node:assert');
+const {
+    isLifetimePrice, hasLifetime, amountFromPrice, salePrice, getLifetimeOffer,
+    resetLifetimeCache, lifetimeUpdate, subscriptionAfterLifetime,
+} = require('../utils/lifetime');
+const { resetDealCache } = require('../utils/yearlyDeal');
+const { trialEndsAt, isPaying } = require('../utils/autoTrial');
+
+const NOW = Date.parse('2027-01-20T00:00:00Z');
+const env = (extra = {}) => ({ LIFETIME_PRICE_ID: 'price_life', ...extra });
+const price = { id: 'price_life', active: true, type: 'one_time', unit_amount: 19900, currency: 'usd' };
+const fresh = () => { resetLifetimeCache(); resetDealCache(); };
+
+test('off without LIFETIME_PRICE_ID, and no Stripe call', async () => {
+    fresh();
+    let called = false;
+    const offer = await getLifetimeOffer({ retrievePrice: async () => { called = true; }, retrieveCoupon: async () => null }, {}, NOW);
+    assert.strictEqual(offer, null);
+    assert.strictEqual(called, false);
+    assert.strictEqual(isLifetimePrice('price_life', {}), false);
+});
+
+test('reads the amount from the Stripe price', async () => {
+    fresh();
+    const offer = await getLifetimeOffer({ retrievePrice: async () => price, retrieveCoupon: async () => null }, env(), NOW);
+    assert.deepStrictEqual(offer, { amount: 199, currency: 'usd', sale: null });
+});
+
+test('an archived or recurring price turns lifetime off', () => {
+    assert.strictEqual(amountFromPrice({ ...price, active: false }), null);
+    assert.strictEqual(amountFromPrice({ ...price, type: 'recurring' }), null);
+    assert.strictEqual(amountFromPrice(null), null);
+});
+
+test('a live sale coupon gives the sale price and its end date', async () => {
+    fresh();
+    const redeemBy = Date.parse('2027-02-01T00:00:00Z') / 1000;
+    const offer = await getLifetimeOffer({
+        retrievePrice: async () => price,
+        retrieveCoupon: async () => ({ id: 'lny', valid: true, percent_off: 25, duration: 'once', redeem_by: redeemBy }),
+    }, env({ LIFETIME_SALE_COUPON_ID: 'lny', SALE_NAME: 'Lunar New Year sale' }), NOW);
+    assert.deepStrictEqual(offer.sale, {
+        couponId: 'lny', percentOff: 25, amountOff: null, endsAt: '2027-02-01T00:00:00.000Z', price: 149.25, name: 'Lunar New Year sale',
+    });
+});
+
+test('an expired sale coupon shows the full price', async () => {
+    fresh();
+    const offer = await getLifetimeOffer({
+        retrievePrice: async () => price,
+        retrieveCoupon: async () => ({ id: 'old', valid: true, amount_off: 5000, duration: 'once', redeem_by: NOW / 1000 - 60 }),
+    }, env({ LIFETIME_SALE_COUPON_ID: 'old' }), NOW);
+    assert.strictEqual(offer.sale, null);
+});
+
+test('salePrice handles percent and amount coupons', () => {
+    assert.strictEqual(salePrice(199, { percentOff: 30 }), 139.3);
+    assert.strictEqual(salePrice(199, { amountOff: 50 }), 149);
+    assert.strictEqual(salePrice(199, null), null);
+});
+
+test('the lifetime update sets Plus and records the purchase', () => {
+    const now = new Date(NOW);
+    const update = lifetimeUpdate({ id: 'cs_1', amount_total: 14900, currency: 'usd', customer: 'cus_1', metadata: { deal: 'lny' } }, now);
+    assert.deepStrictEqual(update, {
+        tier: 2,
+        lifetime: { purchasedAt: now, sessionId: 'cs_1', amount: 14900, currency: 'usd', customerId: 'cus_1', coupon: 'lny' },
+    });
+    assert.strictEqual(hasLifetime({ lifetime: update.lifetime }), true);
+    assert.strictEqual(hasLifetime({ tier: 2 }), false);
+});
+
+test('a running subscription is stopped after a lifetime purchase', () => {
+    assert.strictEqual(subscriptionAfterLifetime({ status: 'trialing' }), 'cancel');
+    assert.strictEqual(subscriptionAfterLifetime({ status: 'active' }), 'cancelAtPeriodEnd');
+    assert.strictEqual(subscriptionAfterLifetime({ status: 'active', cancel_at_period_end: true }), null);
+    assert.strictEqual(subscriptionAfterLifetime({ status: 'canceled' }), null);
+    assert.strictEqual(subscriptionAfterLifetime(null), null);
+});
+
+test('a leftover no-card trial does not end lifetime Plus', () => {
+    const user = { tier: 2, autoTrial: { endsAt: new Date(NOW + 86400000) }, lifetime: { purchasedAt: new Date(NOW) } };
+    assert.strictEqual(trialEndsAt(user), null);
+    assert.strictEqual(isPaying(user), true);
+});

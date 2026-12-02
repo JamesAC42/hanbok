@@ -36,7 +36,7 @@ const Profile = () => {
     const tierName =
         user.tier === 0 ? t('profile.tierTypes.free') :
         user.tier === 1 ? t('profile.tierTypes.basic') :
-        user.tier === 2 ? t('profile.tierTypes.plus') :
+        user.tier === 2 ? (user.lifetime ? `${t('profile.tierTypes.plus')} (lifetime)` : t('profile.tierTypes.plus')) :
         t('profile.tierTypes.unknown');
     const tierKey = user.tier === 1 ? 'basic' : user.tier === 2 ? 'plus' : 'free';
 
@@ -113,6 +113,9 @@ const Profile = () => {
                     <p className={profileStyles.planText}>
                         <strong>{t(`profile.tierInfo.${tierKey}.title`)}:</strong> {t(`profile.tierInfo.${tierKey}.description`)}
                     </p>
+                    {user.lifetime && (
+                        <p className={profileStyles.planText}>You have lifetime Plus. There is no subscription to renew or cancel.</p>
+                    )}
                     {onTrial && (
                         <p className={profileStyles.planText}>
                             Your free Plus trial ends {new Date(user.plusTrialEndsAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}. Choose a plan on the pricing page to keep Plus after that.
@@ -120,7 +123,7 @@ const Profile = () => {
                     )}
                     <div className={profileStyles.planLinks}>
                         <Link href="/pricing">{t('profile.tierInfo.moreDetails')} Pricing page</Link>
-                        {userNotFree && !onTrial && (
+                        {userNotFree && !onTrial && !user.lifetime && (
                             <a href="https://billing.stripe.com/p/login/fZe9EtgcAgFe6UU5kk" target="_blank" rel="noreferrer">
                                 {t('profile.manageSubscriptionLink')}
                             </a>

@@ -7,7 +7,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { track } from '@/lib/analytics';
 import { PRICE_IDS, PLAN_BY_PRICE_ID, rememberCheckout } from '@/lib/checkout';
 import { loginHref } from '@/lib/anonSentences';
-import { PLAN_PRICES, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmountLabel, dealDurationLabel, dealEndsLabel } from '@/lib/plans';
+import { PLAN_PRICES, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmountLabel, dealDurationLabel, dealEndsLabel, countdownLabel } from '@/lib/plans';
 import ContentPage from '@/components/ContentPage';
 import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
@@ -80,6 +80,9 @@ const Pricing = () => {
     const [monthlyOffer, setMonthlyOffer] = useState(null);
     // On the no-card trial: when billing would start if they pick a plan now.
     const [carryOverEnd, setCarryOverEnd] = useState(null);
+    // Lifetime Plus while the server has LIFETIME_PRICE_ID: { priceId, amount, sale, owned }
+    const [lifetimeOffer, setLifetimeOffer] = useState(null);
+    const [now, setNow] = useState(() => Date.now());
     const [openFaqIndex, setOpenFaqIndex] = useState(null);
     const { t } = useLanguage();
     // Newer lines fall back to English until they're translated.
@@ -102,6 +105,7 @@ const Pricing = () => {
                 setTrialOffer(data?.trial?.eligible && data.trial.days > 0 ? data.trial : null);
                 setDealOffer(data?.deal?.eligible ? data.deal : null);
                 setCarryOverEnd(data?.trialCarryOver?.endsAt || null);
+                setLifetimeOffer(data?.lifetime?.priceId ? data.lifetime : null);
                 const monthly = data?.monthly?.eligible ? data.monthly : null;
                 setMonthlyOffer(monthly);
                 // Lead with the small first step when there is one.
@@ -110,16 +114,30 @@ const Pricing = () => {
             .catch(() => { setStudentOffer(null); setTrialOffer(null); setDealOffer(null); setCarryOverEnd(null); });
     }, [authLoading, user]);
 
+    // Ticks the lifetime sale countdown.
+    useEffect(() => {
+        if (!lifetimeOffer?.sale?.endsAt) return undefined;
+        const timer = setInterval(() => setNow(Date.now()), 1000);
+        return () => clearInterval(timer);
+    }, [lifetimeOffer?.sale?.endsAt]);
+
+    // Scroll to #lifetime once the section exists (it renders after the offer loads).
+    useEffect(() => {
+        if (lifetimeOffer && window.location.hash === '#lifetime') {
+            document.getElementById('lifetime')?.scrollIntoView({ block: 'start' });
+        }
+    }, [lifetimeOffer]);
+
     const faqItems = FAQ_ITEMS.map((item) => item.id === 'student' && studentOffer
         ? { ...item, answer: `Yes. Sign in with your school email (one ending in .edu, .ac.uk, .ac.kr, .edu.au and so on) and ${studentOffer.percent}% off is applied automatically at checkout, on monthly and yearly plans.` }
         : item);
 
-    const handlePurchase = async (priceId) => {
-        const plan = PLAN_BY_PRICE_ID[priceId] || 'unknown';
+    const handlePurchase = async (priceId, planName) => {
+        const plan = planName || PLAN_BY_PRICE_ID[priceId] || 'unknown';
         track('checkout_start', { plan, loggedIn: !!user, trial: !!trialOffer && plan.startsWith('PLUS_SUBSCRIPTION'), carryOver: !!carryOverEnd });
         if (!user) {
             // Sign up first, then checkout continues on its own (components/ResumeCheckout).
-            rememberCheckout(priceId);
+            rememberCheckout(priceId, { lifetime: plan === 'LIFETIME' });
             router.push(loginHref(true));
             return;
         }
@@ -136,7 +154,7 @@ const Pricing = () => {
             });
 
             const { url } = await response.json();
-            window.location.href = url;
+            if (url) window.location.href = url;
         } catch (error) {
             console.error('Error creating checkout session:', error);
         } finally {
@@ -405,6 +423,54 @@ const Pricing = () => {
                         </div>
                     </div>
                 </section>
+
+                {lifetimeOffer && (() => {
+                    const sale = lifetimeOffer.sale;
+                    const left = sale?.endsAt ? countdownLabel(sale.endsAt, now) : '';
+                    const saleOn = sale && (!sale.endsAt || left);
+                    const price = saleOn ? sale.price : lifetimeOffer.amount;
+                    return (
+                        <section id="lifetime" className={pricingStyles.lifetimeSection}>
+                            <div className={pricingStyles.lifetimeCard}>
+                                <div className={pricingStyles.lifetimeMain}>
+                                    {saleOn && (
+                                        <p className={pricingStyles.lifetimeSale}>
+                                            {sale.name || 'Sale'}{left ? <> ends in <span className={pricingStyles.lifetimeClock}>{left}</span></> : null}
+                                        </p>
+                                    )}
+                                    <h2 className={pricingStyles.lifetimeTitle}>Lifetime Plus</h2>
+                                    <p className={pricingStyles.lifetimeDek}>Pay once and keep Plus. No subscription, nothing to cancel.</p>
+                                    <div className={pricingStyles.lifetimePrice}>
+                                        {saleOn && <s>{formatPrice(lifetimeOffer.amount)}</s>}
+                                        <b>{formatPrice(price)}</b>
+                                        <span>one time</span>
+                                    </div>
+                                </div>
+                                <div className={pricingStyles.lifetimeSide}>
+                                    <ul className={pricingStyles.lifetimeList}>
+                                        <li>Everything in Plus, including features we add later</li>
+                                        <li>About {Math.round(price / PRICING.plus.yearly * 10) / 10} years of Plus at the yearly price, then free from there</li>
+                                        <li>{t('pricing.badges.guarantee')}</li>
+                                    </ul>
+                                    {lifetimeOffer.owned || user?.lifetime ? (
+                                        <p className={pricingStyles.lifetimeOwned}>You have lifetime Plus. Thank you.</p>
+                                    ) : (
+                                        <button
+                                            className={`${pricingStyles.planButton} ${pricingStyles.lifetimeButton}`}
+                                            onClick={() => handlePurchase(lifetimeOffer.priceId, 'LIFETIME')}
+                                            disabled={loading}
+                                        >
+                                            {loading ? 'Processing...' : `Get lifetime Plus for ${formatPrice(price)}`}
+                                        </button>
+                                    )}
+                                    {!lifetimeOffer.owned && !user?.lifetime && user?.tier > 0 && !user?.plusTrialEndsAt && (
+                                        <p className={pricingStyles.trialNote}>Already subscribed? Your plan stops renewing when you buy, so you're never charged twice.</p>
+                                    )}
+                                </div>
+                            </div>
+                        </section>
+                    );
+                })()}
 
                 {/* Why Upgrade Section */}
                 <section className={pricingStyles.whyUpgradeSection}>

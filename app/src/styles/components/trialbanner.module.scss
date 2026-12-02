@@ -78,3 +78,15 @@
     padding: .25rem .4rem;
     cursor: pointer;
 }
+
+// Sale countdown (components/SaleBanner): fixed-width digits so it doesn't jiggle.
+.clock {
+    font-variant-numeric: tabular-nums;
+    font-weight: 800;
+    color: var(--tone);
+}
+
+// Extra words dropped on phones to keep the strip to two lines.
+.wide {
+    @media (max-width: 640px) { display: none; }
+}
