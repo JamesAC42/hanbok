@@ -146,6 +146,7 @@ async function connectToDatabase() {
     // "Would you use a phone app?" card: one row per person.
     await safeCreateIndex('app_survey', { userId: 1 });
     await safeCreateIndex('app_survey', { visitorId: 1 });
+    await safeCreateIndex('app_install_events', { at: -1 });
 
     // Hot lookups that had no index. On the managed database every one of these
     // was a full collection scan: the analysis cache check (submitSentence,

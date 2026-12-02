@@ -1,0 +1,5 @@
+# Everything Bubblewrap generates. Only twa-manifest.json and README.md are kept.
+*
+!.gitignore
+!twa-manifest.json
+!README.md

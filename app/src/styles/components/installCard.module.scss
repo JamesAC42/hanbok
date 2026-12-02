@@ -1,0 +1,75 @@
+@import "../variables.module.scss";
+
+// Extra bits for the install corner card (components/interstitials/InstallCard.jsx).
+// The card itself shares appSurvey.module.scss.
+.appIcon {
+    flex: 0 0 auto;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 var(--bp-read-d);
+}
+
+.inlineIcon {
+    vertical-align: -3px;
+    color: var(--bp-read);
+}
+
+.iosSteps {
+    display: grid;
+    gap: .55rem;
+    margin: .9rem 0 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: .6rem;
+        padding: .55rem .7rem;
+        border: 2px solid var(--bp-line);
+        border-radius: 14px;
+        background: var(--bp-soft);
+        font-size: .98rem;
+        font-weight: 700;
+        line-height: 1.35;
+    }
+}
+
+.num {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    background: var(--bp-read);
+    color: #fff;
+    font-size: .9rem;
+    font-weight: 800;
+}
+
+.iosFoot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: .8rem;
+
+    a {
+        color: var(--bp-read);
+        font-weight: 800;
+        font-size: .95rem;
+    }
+
+    button {
+        @include bp-press-card(var(--bp-read-d));
+        min-height: 2.6rem;
+        padding: .4rem 1.2rem;
+        border-radius: 14px;
+        background: var(--bp-read);
+        color: #fff;
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+    }
+}

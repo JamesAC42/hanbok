@@ -1,0 +1,73 @@
+{
+  "packageId": "com.hanbokstudy.app",
+  "host": "hanbokstudy.com",
+  "name": "Hanbok",
+  "launcherName": "Hanbok",
+  "display": "standalone",
+  "themeColor": "#3D64E8",
+  "themeColorDark": "#3D64E8",
+  "navigationColor": "#FFFFFF",
+  "navigationColorDark": "#14161F",
+  "navigationDividerColor": "#E1E3EC",
+  "navigationDividerColorDark": "#2B2F40",
+  "backgroundColor": "#FFFFFF",
+  "enableNotifications": false,
+  "startUrl": "/home?source=twa",
+  "iconUrl": "https://hanbokstudy.com/icons/icon-512.png",
+  "maskableIconUrl": "https://hanbokstudy.com/icons/maskable-512.png",
+  "monochromeIconUrl": "https://hanbokstudy.com/icons/monochrome-512.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "hanbok"
+  },
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [
+    {
+      "name": "Break down a sentence",
+      "shortName": "Analyze",
+      "url": "https://hanbokstudy.com/analyze?source=twa-shortcut",
+      "chosenIconUrl": "https://hanbokstudy.com/icons/icon-96.png"
+    },
+    {
+      "name": "Review flashcards",
+      "shortName": "Review",
+      "url": "https://hanbokstudy.com/cards?source=twa-shortcut",
+      "chosenIconUrl": "https://hanbokstudy.com/icons/icon-96.png"
+    },
+    {
+      "name": "Library",
+      "shortName": "Library",
+      "url": "https://hanbokstudy.com/library?source=twa-shortcut",
+      "chosenIconUrl": "https://hanbokstudy.com/icons/icon-96.png"
+    },
+    {
+      "name": "Speak",
+      "shortName": "Speak",
+      "url": "https://hanbokstudy.com/speak?source=twa-shortcut",
+      "chosenIconUrl": "https://hanbokstudy.com/icons/icon-96.png"
+    }
+  ],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://hanbokstudy.com/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://hanbokstudy.com/",
+  "minSdkVersion": 24,
+  "orientation": "default",
+  "fingerprints": [],
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "protocolHandlers": [],
+  "fileHandlers": [],
+  "launchHandlerClientMode": "",
+  "displayOverride": [],
+  "appVersion": "1.0.0"
+}
