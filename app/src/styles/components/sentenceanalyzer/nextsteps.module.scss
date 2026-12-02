@@ -189,6 +189,29 @@ li:last-child .check {
     svg { width: 20px; height: 20px; }
 }
 
+.altCompose {
+    border-color: color-mix(in srgb, var(--bp-pink) 45%, var(--background));
+    background: color-mix(in srgb, var(--bp-pink) 9%, var(--background));
+}
+.altIconCompose {
+    background: var(--bp-pink);
+    svg { width: 26px; height: 26px; }
+}
+.altNew {
+    display: inline-block;
+    margin-left: .3rem;
+    padding: .08rem .42rem;
+    border-radius: 99px;
+    background: var(--bp-pink-d);
+    color: #fff;
+    font-size: .62rem;
+    font-style: normal;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    vertical-align: .12em;
+}
+
 .toast {
     position: fixed;
     left: 50%;

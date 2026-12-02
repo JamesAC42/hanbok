@@ -12,6 +12,9 @@ import Tiger from '@/components/Tiger';
 import { Fa6SolidParagraph } from '@/components/icons/Paragraph';
 import { markStage } from '@/lib/todayLoop';
 import { speakEvent } from '@/lib/speakEvents';
+import { composeEvent } from '@/lib/composeEvents';
+import { useComposeNew } from '@/lib/composeNew';
+import { MaterialSymbolsEditNoteRounded } from '@/components/icons/EditNote';
 import styles from '@/styles/components/sentenceanalyzer/nextsteps.module.scss';
 
 const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
@@ -139,6 +142,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
     // Refetch after saving words, since new cards change today's count.
     const cardsToday = useCardsToday(!!user && !addingAll, savedCount);
     const [toast, setToast] = useState(null);
+    const composeNew = useComposeNew();
 
     useEffect(() => {
         if (!toast) return;
@@ -177,6 +181,13 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                     </span>
                 </Link>
             )}
+            <Link href="/compose?from=analysis" className={`${styles.alt} ${styles.altCompose}`} onClick={() => composeEvent('promo_click', { where: 'analysis' })}>
+                <span className={`${styles.altIcon} ${styles.altIconCompose}`}><MaterialSymbolsEditNoteRounded /></span>
+                <span>
+                    <b>Now write one yourself{composeNew && <i className={styles.altNew}>New</i>}</b>
+                    <small>Compose gives you a sentence to translate, grades what you write and shows each fix.</small>
+                </span>
+            </Link>
             <Link href="/speak?from=analysis" className={`${styles.alt} ${styles.altSpeak}`} onClick={() => speakEvent('promo_click', { where: 'analysis' })}>
                 <span className={styles.altFace} aria-hidden="true"><img src="/images/speak/sora/happy.webp" alt="" /></span>
                 <span>

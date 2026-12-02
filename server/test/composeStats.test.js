@@ -49,6 +49,15 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
         { type: 'first_sentence', userId: 1, at: from, meta: { ms: 2100, ready: false } },
         { type: 'first_sentence', userId: 1, at: from, meta: { ms: 90, ready: true } },
         { type: 'set_failed', userId: 3, at: from, meta: { reason: 'empty_grammar' } },
+        // The home card is seen by two people and pressed by one; the link after a
+        // breakdown is pressed twice by the same person; the popup is seen once.
+        { type: 'promo_view', userId: 4, at: from, meta: { where: 'home_promo' } },
+        { type: 'promo_view', userId: 5, at: from, meta: { where: 'home_promo' } },
+        { type: 'promo_view', userId: 5, at: from, meta: { where: 'home_promo' } },
+        { type: 'promo_click', userId: 4, at: from, meta: { where: 'home_promo' } },
+        { type: 'promo_click', userId: 1, at: from, meta: { where: 'analysis' } },
+        { type: 'promo_click', userId: 1, at: from, meta: { where: 'analysis' } },
+        { type: 'announcement_view', userId: 5, at: from },
     ];
     const users = [{ userId: 1, name: 'Ana', tier: 2 }, { userId: 2, name: 'Bo', tier: 2 }, { userId: 3, name: 'Cy', tier: 0 }];
     const out = summarizeCompose({ answers, sets, events, users, firstTier: new Map([[1, 0], [2, 2]]), from, to });
@@ -96,7 +105,15 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
 
     // Ana's 10 answers were graded while she was free, which is past the weekly free allowance of 5.
     assert.deepStrictEqual(out.money.free, { limit: 5, people: 1, answers: 10, medianAnswers: 10, usedFullAllowance: 1 });
+    assert.deepStrictEqual(out.found.entry, [
+        { key: 'home_promo', views: 3, viewers: 2, clicks: 1, clickers: 1 },
+        { key: 'analysis', views: null, viewers: null, clicks: 2, clickers: 1 },
+        { key: 'announcement', views: 1, viewers: 1, clicks: 0, clickers: 0 },
+    ]);
     const snap = snapshotFrom(out);
+    assert.strictEqual(snap.entry.length, 3);
+    assert.deepStrictEqual(snap.problems.setFailed, [{ key: 'empty_grammar', count: 1 }]);
+    assert.strictEqual(snap.problems.startClicks, 0);
     assert.strictEqual(snap.limitPeople, 1);
     assert.strictEqual(snap.upgradeClicks, 1);
     assert.deepStrictEqual(snap.byPlan.find((r) => r.plan === 'Free'), { plan: 'Free', people: 1, answers: 10 });

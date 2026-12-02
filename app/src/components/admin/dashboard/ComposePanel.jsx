@@ -55,7 +55,11 @@ const ENDINGS = { finished: 'Finished every sentence', 'ended early': 'Ended ear
 const ENDING_COLORS = { finished: 'var(--bp-und)', 'ended early': 'var(--bp-keep)', 'left open': 'var(--bp-gray)', 'started a new set instead': 'var(--bp-flame)' };
 const BAND_COLORS = { '95-100': 'var(--bp-und)', '80-94': 'var(--bp-und-line)', '60-79': 'var(--bp-keep)', '40-59': 'var(--bp-flame)', '0-39': 'var(--bp-rev)' };
 const FAILS = { daily_cap: 'Hit the daily cap on sets', empty_grammar: 'Picked saved grammar with none saved', empty_mine: 'Picked their sentences with too few', no_sentences: 'The model wrote no sentences', error: 'Writing the set failed' };
-const WHERE = { sidebar: 'Sidebar', sidebar_new: 'Sidebar with the New badge', limit: 'Out-of-answers card', other: 'Not tagged' };
+const WHERE = {
+    sidebar: 'Sidebar', sidebar_new: 'Sidebar with the New badge', analysis: 'Link after a breakdown', home_promo: 'Home: big "new" card',
+    home_card: 'Home: small card', announcement: 'One-time popup', limit: 'Out-of-answers card', other: 'Not tagged',
+};
+const FROM = { analysis: 'A breakdown', home: 'Home', announcement: 'The popup', other: 'Sidebar or a direct link' };
 
 const eventRows = (rows, color) => rows.map((r) => ({ key: r.key, label: LABELS[r.key] || r.key, value: r.uses, note: `${fmt(r.people)} people`, color }));
 const countRows = (rows, labels, color) => rows.map((r) => ({ key: r.key, label: labels[r.key] || r.key, value: r.count, color: typeof color === 'function' ? color(r.key) : color }));
@@ -337,8 +341,32 @@ export default function ComposePanel({ days, tz, refreshKey, onForbidden, onLoad
                             <tr><td>Upgrade clicks from Compose</td><td><strong>{fmt(d.money.upgradeClicks)}</strong></td></tr>
                         </tbody>
                     </table>
-                    <h3 className={styles.subHead}>Sidebar clicks</h3>
-                    <BarList rows={countRows(d.found.promoWhere, WHERE, 'var(--bp-purple)')} empty="No sidebar clicks tracked yet" />
+                </section>
+
+                <section className={styles.card}>
+                    <header className={styles.cardHead}>
+                        <div>
+                            <h2>Where people find Compose</h2>
+                            <p>Each place Compose is offered: who saw it and who pressed it. The sidebar and the link after a breakdown are always on screen, so they only count presses.</p>
+                        </div>
+                    </header>
+                    {d.found.entry?.length ? (
+                        <table className={styles.miniTable}>
+                            <thead><tr><th>Place</th><th>Saw it</th><th>Pressed it</th><th>Rate</th></tr></thead>
+                            <tbody>
+                                {d.found.entry.map((r) => (
+                                    <tr key={r.key}>
+                                        <td>{WHERE[r.key] || r.key}</td>
+                                        <td>{r.viewers === null ? '–' : fmt(r.viewers)}</td>
+                                        <td><strong>{fmt(r.clickers)}</strong></td>
+                                        <td>{r.viewers ? pctOf(r.clickers / r.viewers) : '–'}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    ) : <p className={styles.muted}>Nobody has pressed a link to Compose in this period.</p>}
+                    <h3 className={styles.subHead}>Visits to the Compose page came from</h3>
+                    <BarList rows={countRows(d.found.from, FROM, 'var(--bp-purple)')} empty="No visits tracked yet" />
                 </section>
 
                 <section className={styles.card}>

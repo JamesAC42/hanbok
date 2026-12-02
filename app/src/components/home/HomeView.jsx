@@ -1,6 +1,8 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import { speakEvent } from '@/lib/speakEvents';
+import { composeEvent } from '@/lib/composeEvents';
+import { useComposeNew } from '@/lib/composeNew';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -13,6 +15,7 @@ import QuotaDisplay from '@/components/QuotaDisplay';
 import DailySentenceCard from '@/components/home/DailySentenceCard';
 import { WeekStrip, ActivityHeatmap, TrendChart } from '@/components/home/ActivityCharts';
 import { Fa6SolidParagraph } from '@/components/icons/Paragraph';
+import { MaterialSymbolsEditNoteRounded } from '@/components/icons/EditNote';
 import { stagesToday } from '@/lib/todayLoop';
 import { CHROME_EXTENSION_URL, isDesktopChrome, useExtensionInstalled } from '@/lib/extension';
 import styles from '@/styles/home/dashboardhome.module.scss';
@@ -74,6 +77,21 @@ const useSpeakStats = (enabled) => {
             .catch(() => {});
         return () => { cancelled = true; };
     }, [enabled]);
+    return stats;
+};
+
+// This week's Compose practice, what is left to grade, and whether they ever tried it.
+const useComposeStats = (enabled, language) => {
+    const [stats, setStats] = useState(null);
+    useEffect(() => {
+        if (!enabled) return;
+        let cancelled = false;
+        fetch(`/api/compose?language=${encodeURIComponent(language || 'ko')}`, { credentials: 'include' })
+            .then(res => (res.ok ? res.json() : null))
+            .then(data => { if (!cancelled && data?.success && data.allowance) setStats(data); })
+            .catch(() => {});
+        return () => { cancelled = true; };
+    }, [enabled, language]);
     return stats;
 };
 
@@ -506,6 +524,62 @@ const SpeakPromo = ({ stats }) => {
     );
 };
 
+const languageLabel = (code) => {
+    try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code) || 'Korean'; } catch { return 'Korean'; }
+};
+const perWindow = (days) => (days === 7 ? 'this week' : 'this month');
+
+// For people who haven't written a sentence in Compose yet: the painting from
+// the Compose page with what it does and one button.
+const ComposePromo = ({ stats, language }) => {
+    const name = languageLabel(language);
+    const art = language === 'ja' ? 'ja' : 'ko';
+    const a = stats.allowance;
+    const isNew = useComposeNew();
+    useEffect(() => { composeEvent('promo_view', { where: 'home_promo' }); }, []);
+    return (
+        <section className={`${styles.card} ${styles.composePromo}`} aria-labelledby="compose-promo-heading">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={styles.composePromoArt} src={`/images/compose/${art}-phone.webp`} alt="" />
+            <div className={styles.composePromoText}>
+                {isNew && <span className={styles.composePromoTag}>New</span>}
+                <h2 id="compose-promo-heading" className={styles.cardTitle}>Write {name} and get it graded</h2>
+                <p>
+                    You get a sentence in your own language and write it in {name}. A few seconds later you see what was right, what to fix and why.
+                    {a?.tier === 0 ? ` ${a.checks} graded answers a week are free.` : ''}
+                </p>
+                <Link href="/compose?from=home" className={styles.composeButton} onClick={() => composeEvent('promo_click', { where: 'home_promo' })}>
+                    Write your first sentence
+                </Link>
+            </div>
+        </section>
+    );
+};
+
+// Once they have tried it: this week's numbers and a way back in.
+const ComposeCard = ({ stats }) => {
+    const a = stats.allowance;
+    const week = stats.week || {};
+    let line = 'Nothing written this week yet. A set is 8 sentences, and you can stop whenever you like.';
+    if (week.answered) {
+        line = `${plural(week.answered, 'sentence')} written this week`;
+        line += Number.isFinite(week.avgScore) ? `, average score ${week.avgScore}.` : '.';
+    }
+    if (a && a.tier === 0) line += ` ${plural(a.left, 'graded answer')} left ${perWindow(a.windowDays)}.`;
+    return (
+        <section className={`${styles.card} ${styles.composeCard}`} aria-labelledby="compose-heading">
+            <span className={styles.composeIcon} aria-hidden="true"><MaterialSymbolsEditNoteRounded /></span>
+            <div>
+                <h2 id="compose-heading" className={styles.cardTitle}>Compose</h2>
+                <p>{line}</p>
+                <Link href="/compose?from=home" className={styles.composeButton} onClick={() => composeEvent('promo_click', { where: 'home_card' })}>
+                    {week.answered ? 'Write more sentences' : 'Write a set'}
+                </Link>
+            </div>
+        </section>
+    );
+};
+
 const TutorCard = () => (
     <section className={`${styles.card} ${styles.tutorCard}`} aria-labelledby="tutor-heading">
         <Tiger pose="teach" size={72} />
@@ -614,6 +688,10 @@ const HomeView = () => {
     const inputRef = useRef(null);
     const grammar = useGrammarSummary(!!user);
     const speak = useSpeakStats(!!user);
+    const { language } = useLanguage();
+    const compose = useComposeStats(!!user, language);
+    // One big "new" card at a time: Compose first, then Speak once they've written something.
+    const composeIsNew = !!compose && !compose.tried;
     const path = useTodayPath({ progress, cardsToday: cardsToday || 0, recent, grammarDue: grammar?.due || 0 });
 
     const firstName = user?.name ? user.name.split(' ')[0] : '';
@@ -659,11 +737,13 @@ const HomeView = () => {
                     <RecentWork items={recent} />
                 </div>
                 <div className={styles.column}>
-                    {speak && !speak.calls && <SpeakPromo stats={speak} />}
+                    {composeIsNew && <ComposePromo stats={compose} language={language} />}
+                    {speak && !speak.calls && !composeIsNew && <SpeakPromo stats={speak} />}
+                    {compose?.tried && <ComposeCard stats={compose} />}
                     {progress && <WordsCard totals={progress.totals} />}
                     {progress && <StreakCard progress={progress} />}
                     <GrammarCard summary={grammar} />
-                    {speak?.calls > 0 && <SpeakCard stats={speak} />}
+                    {speak && (speak.calls > 0 || composeIsNew) && <SpeakCard stats={speak} />}
                     <TutorCard />
                     <ExtensionCard />
                 </div>

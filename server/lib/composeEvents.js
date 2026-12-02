@@ -6,7 +6,10 @@
 // type -> where it happens. Anything else sent to /api/compose/event is dropped.
 const EVENT_TYPES = {
     // Finding Compose
-    promo_click: 'page', // meta.where: sidebar, ...
+    promo_view: 'page', // meta.where: home_promo
+    promo_click: 'page', // meta.where: sidebar, analysis, home_promo, home_card, announcement
+    announcement_view: 'page', // the one-time popup
+    announcement_dismiss: 'page',
     page_view: 'page', // meta.first: first visit on this device, meta.from
     signup_click: 'page',
     // The research card

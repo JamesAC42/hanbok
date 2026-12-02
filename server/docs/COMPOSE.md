@@ -38,6 +38,18 @@ Graded answers (exact matches included; "I don't know" is free): Free 5 per 7 da
 
 The Compose tab on `/admin` reads `GET /api/admin/stats/compose` (`controllers/admin/composeStats.js`, cached five minutes). It shows who practices, the funnel from opening the page to coming back, how far sets get sentence by sentence, scores and the kinds of mistakes, splits by level, source, plan, language and typing or dictating, use of the research card and every button, the limit and upgrade asks, grading and start times, failures, and the answers themselves to read. Compose answers also count toward "active" and feature use on the Learners tab. The daily metrics snapshot (`controllers/admin/snapshot.js`) carries a `compose` section for 7 and 30 days: people, sets, answers, use by plan, how much of the free allowance free accounts use, limit hits, upgrade clicks, and the plan limits in force.
 
+## Where people find it
+
+On its first day the only link was the sidebar item, and one person opened the page. The entry points now, each logging `promo_click` with `meta.where` (and `promo_view` where it is not always on screen):
+
+- `sidebar` / `sidebar_new`: the sidebar item. The "New" tag there, on the link after a breakdown and on the home card ends on the date in `app/src/lib/composeNew.js`.
+- `analysis`: a link in the next steps after every breakdown (`components/analysis/NextSteps.jsx`).
+- `home_promo`: a card with the Compose painting on Home for signed-in people who have never answered a sentence (`tried` in `GET /api/compose`). While it shows, Speak drops to its small card. On phones it sits under the analyze box.
+- `home_card`: the small Home card with this week's numbers once they have tried it.
+- `announcement`: a one-time popup (`components/interstitials/ComposeInterstitial.jsx`) for signed-in people who have not opened Compose. It shares the popup budget in `lib/interstitials.js` and logs `announcement_view` and `announcement_dismiss`.
+
+Links carry `?from=analysis|home|announcement`, which `page_view` records. The admin tab's "Where people find Compose" card and `compose.<period>.entry` / `arrivedFrom` in the daily snapshot show seen and pressed per place. The snapshot also carries `problems` (Start presses, sets that failed to write by reason, failed gradings), so a broken Start is visible without opening the admin tab.
+
 ## Repeats
 
 New sets are told the last 40 sentences the learner was given and drop any exact repeat (`recentNatives` in `compose/prompts.js`), so a learner with a few saved grammar points does not get the same sentence set after set.
