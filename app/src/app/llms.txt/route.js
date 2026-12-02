@@ -2,6 +2,7 @@ import { SITE_URL } from '@/lib/seo';
 import { articles } from '@/content/learn';
 import { phrases, phraseHref } from '@/content/phrases';
 import { sayings, sayingHref } from '@/content/how-to-say';
+import { wordLists, wordListHref } from '@/content/korean-words';
 import { patterns, patternHref } from '@/content/grammar';
 import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
@@ -36,6 +37,11 @@ export function GET() {
         'Each page gives the answer first, then the casual, polite and formal ways to say it, when to use each, and example sentences.',
         link('All "How to say it in Korean" pages', '/how-to-say'),
         ...sayings.map((s) => link(`How to say "${s.english}" in Korean: ${s.answer.ko} (${s.answer.roman})`, sayingHref(s))),
+        '',
+        `## Korean word lists (${wordLists.length} pages)`,
+        'Topic lists with romanization, notes and examples: numbers, days, months, colors, family, animals, weather, texting slang and swear words.',
+        link('All Korean word lists', '/korean-words'),
+        ...wordLists.map((l) => link(`${l.topic}: ${l.answer.ko}`, wordListHref(l))),
         '',
         `## Korean grammar patterns (${patterns.length} pages)`,
         'Each page explains one ending or particle: what it means, how to attach it, when to use it, look-alikes and common mistakes.',

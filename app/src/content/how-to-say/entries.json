@@ -457,6 +457,10 @@
  {
   "slug": "good-night",
   "english": "Good night",
+  "seo": {
+   "title": "Good Night in Korean: Jal Ja (잘 자), Casual to Formal",
+   "description": "Good night in Korean is 잘 자 (jal ja) with friends and 안녕히 주무세요 for elders. How to say sweet dreams and good night to your parents, with examples."
+  },
   "category": "greetings",
   "answer": {
    "ko": "잘 자요",
@@ -2371,6 +2375,10 @@
  {
   "slug": "please",
   "english": "Please",
+  "seo": {
+   "title": "Please in Korean: Juseyo (주세요), Jom (좀) and Jebal",
+   "description": "There's no single word for please in Korean. Use 주세요 (juseyo) to ask for something, 좀 to soften a request, and 제발 only when begging."
+  },
   "category": "polite",
   "answer": {
    "ko": "주세요",
@@ -2728,6 +2736,10 @@
  {
   "slug": "yes",
   "english": "Yes",
+  "seo": {
+   "title": "Yes in Korean: Ne (네), Ye (예) or Eung (응)?",
+   "description": "Yes in Korean is 네 (ne). Why it can sound like \"deh\", when to say 예 or the casual 응, and the trap with negative questions, with examples."
+  },
   "category": "polite",
   "answer": {
    "ko": "네",
@@ -3654,6 +3666,10 @@
  {
   "slug": "wait",
   "english": "Wait",
+  "seo": {
+   "title": "Wait in Korean: Jamkkanman (잠깐만) and Gidaryeo",
+   "description": "Wait in Korean is 잠깐만요 (jamkkanmanyo), \"just a moment\". The casual 잠깐만, the polite 잠시만요, and how to say wait for me, with examples."
+  },
   "category": "polite",
   "answer": {
    "ko": "잠깐만요",
@@ -8430,6 +8446,10 @@
  {
   "slug": "girlfriend",
   "english": "Girlfriend",
+  "seo": {
+   "title": "Girlfriend in Korean: Yeoja Chingu (여자 친구) and Yeochin",
+   "description": "Girlfriend in Korean is 여자 친구 (yeoja chingu), shortened to 여친 (yeochin). How to say female friend without meaning girlfriend, with examples."
+  },
   "category": "love",
   "answer": {
    "ko": "여자 친구",
@@ -9198,6 +9218,10 @@
  {
   "slug": "happy-birthday",
   "english": "Happy birthday",
+  "seo": {
+   "title": "Happy Birthday in Korean (Hangul): 생일 축하해 + the Song",
+   "description": "Happy birthday in hangul is 생일 축하해 (saengil chukhahae). Casual, polite and formal versions, the Korean birthday song, and what to say to elders."
+  },
   "category": "celebrate",
   "answer": {
    "ko": "생일 축하해요",
@@ -10103,6 +10127,10 @@
  {
   "slug": "good-job",
   "english": "Good job",
+  "seo": {
+   "title": "Good Job in Korean: Jalhaesseo (잘했어) and Sugohaesseo",
+   "description": "Good job in Korean is 잘했어 (jalhaesseo) to a friend or 잘했어요 politely. When to say 수고했어요 instead, and praising your boss, with examples."
+  },
   "category": "celebrate",
   "answer": {
    "ko": "잘했어요",
@@ -11035,6 +11063,10 @@
  {
   "slug": "mom",
   "english": "Mom",
+  "seo": {
+   "title": "Mom in Korean: Eomma (엄마) vs Eomeoni, When to Use Each",
+   "description": "Mom in Korean is 엄마 (eomma). When to say 어머니 or 어머님 instead, why Koreans say \"uri eomma\", and how to say I love you, Mom, with examples."
+  },
   "category": "people",
   "answer": {
    "ko": "엄마",
@@ -11522,6 +11554,10 @@
  {
   "slug": "older-sister",
   "english": "older sister",
+  "seo": {
+   "title": "Older Sister in Korean: Unnie (언니) or Noona (누나)?",
+   "description": "Older sister in Korean is 언니 (unnie) if you're a girl and 누나 (noona) if you're a guy. How to write it in hangul, and calling an older friend unnie, with examples."
+  },
   "category": "people",
   "answer": {
    "ko": "언니",
@@ -12458,6 +12494,10 @@
  {
   "slug": "teacher",
   "english": "teacher",
+  "seo": {
+   "title": "Teacher in Korean: Seonsaengnim (선생님) and Ssaem (쌤)",
+   "description": "Teacher in Korean is 선생님 (seonsaengnim). The short 쌤 students use, 교수님 for professors, and why you never call a teacher by name, with examples."
+  },
   "category": "people",
   "answer": {
    "ko": "선생님",
@@ -22250,6 +22290,10 @@
  {
   "slug": "darling",
   "english": "darling",
+  "seo": {
+   "title": "Darling in Korean: Jagiya (자기야) vs Yeobo (여보)",
+   "description": "Darling in Korean is 자기야 (jagiya) for couples and 여보 (yeobo) for married couples. Other pet names like 내 사랑, and who not to call jagiya."
+  },
   "category": "love",
   "answer": {
    "ko": "자기야",
@@ -25642,6 +25686,10 @@
  {
   "slug": "aunt",
   "english": "aunt",
+  "seo": {
+   "title": "Aunt in Korean: Imo (이모) vs Gomo (고모) Explained",
+   "description": "Aunt in Korean is 이모 (imo) for your mom's sister and 고모 (gomo) for your dad's sister. Aunts by marriage, and why Koreans call restaurant ladies imo."
+  },
   "category": "people",
   "answer": {
    "ko": "이모",

@@ -2,6 +2,7 @@ import { apiGet, SITE_URL } from '@/lib/seo';
 import { articles } from '@/content/learn';
 import { phrases, phraseHref } from '@/content/phrases';
 import { sayings, sayingHref } from '@/content/how-to-say';
+import { wordLists, wordListHref } from '@/content/korean-words';
 import { patterns, patternHref } from '@/content/grammar';
 import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
@@ -19,6 +20,7 @@ const STATIC_PAGES = [
     { path: '/learn', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/phrases', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/how-to-say', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/korean-words', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/grammar', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/japanese/grammar', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/japanese/phrases', changeFrequency: 'weekly', priority: 0.8 },
@@ -61,6 +63,12 @@ export default async function sitemap() {
         priority: 0.7,
     }));
 
+    const wordListPages = wordLists.map((l) => ({
+        url: `${SITE_URL}${wordListHref(l)}`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+    }));
+
     const grammarPages = patterns.map((g) => ({
         url: `${SITE_URL}${patternHref(g)}`,
         changeFrequency: 'monthly',
@@ -86,5 +94,5 @@ export default async function sitemap() {
         priority: 0.4,
     }));
 
-    return [...pages, ...guides, ...phrasePages, ...sayingPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...posts, ...songs];
+    return [...pages, ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...posts, ...songs];
 }

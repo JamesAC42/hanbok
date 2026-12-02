@@ -1,0 +1,3005 @@
+[
+ {
+  "slug": "numbers",
+  "topic": "Korean numbers",
+  "h1": "Korean numbers: native and Sino-Korean",
+  "seo": {
+   "title": "Korean Numbers: Native and Sino-Korean, 1 to 10,000",
+   "description": "Korean has two sets of numbers: native (하나, 둘, 셋) and Sino-Korean (일, 이, 삼). Both sets from 1 to 10,000, which one to use for age, time, money and dates, with examples."
+  },
+  "answer": {
+   "ko": "하나, 둘, 셋 / 일, 이, 삼",
+   "roman": "hana, dul, set / il, i, sam",
+   "en": "one, two, three (two ways)"
+  },
+  "intro": "Korean has two sets of numbers. Native Korean numbers (하나, 둘, 셋) count things, people, hours and your age. Sino-Korean numbers (일, 이, 삼) come from Chinese and are used for dates, money, minutes, phone numbers and anything big. You need both, often in the same sentence.",
+  "sections": [
+   {
+    "title": "Native Korean, 1 to 10",
+    "note": "For counting things and people, age, and hours.",
+    "words": [
+     {
+      "ko": "하나",
+      "roman": "hana",
+      "en": "1",
+      "note": "Becomes 한 before a counter: 한 개 (one thing)."
+     },
+     {
+      "ko": "둘",
+      "roman": "dul",
+      "en": "2",
+      "note": "Becomes 두 before a counter."
+     },
+     {
+      "ko": "셋",
+      "roman": "set",
+      "en": "3",
+      "note": "Becomes 세."
+     },
+     {
+      "ko": "넷",
+      "roman": "net",
+      "en": "4",
+      "note": "Becomes 네."
+     },
+     {
+      "ko": "다섯",
+      "roman": "daseot",
+      "en": "5"
+     },
+     {
+      "ko": "여섯",
+      "roman": "yeoseot",
+      "en": "6"
+     },
+     {
+      "ko": "일곱",
+      "roman": "ilgop",
+      "en": "7"
+     },
+     {
+      "ko": "여덟",
+      "roman": "yeodeol",
+      "en": "8"
+     },
+     {
+      "ko": "아홉",
+      "roman": "ahop",
+      "en": "9"
+     },
+     {
+      "ko": "열",
+      "roman": "yeol",
+      "en": "10"
+     }
+    ]
+   },
+   {
+    "title": "Native Korean tens",
+    "note": "Native numbers stop at 99. Above that everyone switches to Sino-Korean.",
+    "words": [
+     {
+      "ko": "스물",
+      "roman": "seumul",
+      "en": "20",
+      "note": "Becomes 스무 before a counter: 스무 살 (20 years old)."
+     },
+     {
+      "ko": "서른",
+      "roman": "seoreun",
+      "en": "30"
+     },
+     {
+      "ko": "마흔",
+      "roman": "maheun",
+      "en": "40"
+     },
+     {
+      "ko": "쉰",
+      "roman": "swin",
+      "en": "50"
+     },
+     {
+      "ko": "예순",
+      "roman": "yesun",
+      "en": "60"
+     },
+     {
+      "ko": "일흔",
+      "roman": "ilheun",
+      "en": "70"
+     },
+     {
+      "ko": "여든",
+      "roman": "yeodeun",
+      "en": "80"
+     },
+     {
+      "ko": "아흔",
+      "roman": "aheun",
+      "en": "90"
+     }
+    ]
+   },
+   {
+    "title": "Sino-Korean, 0 to 10",
+    "note": "For dates, money, minutes, phone numbers, floors and math.",
+    "words": [
+     {
+      "ko": "영 / 공",
+      "roman": "yeong / gong",
+      "en": "0",
+      "note": "공 is used when reading phone numbers."
+     },
+     {
+      "ko": "일",
+      "roman": "il",
+      "en": "1"
+     },
+     {
+      "ko": "이",
+      "roman": "i",
+      "en": "2"
+     },
+     {
+      "ko": "삼",
+      "roman": "sam",
+      "en": "3"
+     },
+     {
+      "ko": "사",
+      "roman": "sa",
+      "en": "4",
+      "note": "Sounds like the word for death, so some buildings skip the 4th floor."
+     },
+     {
+      "ko": "오",
+      "roman": "o",
+      "en": "5"
+     },
+     {
+      "ko": "육",
+      "roman": "yuk",
+      "en": "6"
+     },
+     {
+      "ko": "칠",
+      "roman": "chil",
+      "en": "7"
+     },
+     {
+      "ko": "팔",
+      "roman": "pal",
+      "en": "8"
+     },
+     {
+      "ko": "구",
+      "roman": "gu",
+      "en": "9"
+     },
+     {
+      "ko": "십",
+      "roman": "sip",
+      "en": "10"
+     }
+    ]
+   },
+   {
+    "title": "Big numbers",
+    "note": "Korean groups big numbers by ten thousand, not by thousand.",
+    "words": [
+     {
+      "ko": "백",
+      "roman": "baek",
+      "en": "100"
+     },
+     {
+      "ko": "천",
+      "roman": "cheon",
+      "en": "1,000"
+     },
+     {
+      "ko": "만",
+      "roman": "man",
+      "en": "10,000",
+      "note": "100,000 is 십만, ten 만."
+     },
+     {
+      "ko": "십만",
+      "roman": "simman",
+      "en": "100,000"
+     },
+     {
+      "ko": "백만",
+      "roman": "baengman",
+      "en": "1,000,000",
+      "note": "A million is a hundred 만."
+     },
+     {
+      "ko": "억",
+      "roman": "eok",
+      "en": "100,000,000",
+      "note": "A hundred million. Prices of apartments are said in 억."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "At a market",
+    "en": "Two apples, please.",
+    "chips": [
+     [
+      {
+       "t": "사과",
+       "g": "apple"
+      }
+     ],
+     [
+      {
+       "t": "두",
+       "g": "two (native)"
+      }
+     ],
+     [
+      {
+       "t": "개",
+       "g": "counter for things"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please give",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Telling the time",
+    "en": "It's 3:30 now.",
+    "chips": [
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "세",
+       "g": "three (native)"
+      }
+     ],
+     [
+      {
+       "t": "시",
+       "g": "o'clock"
+      }
+     ],
+     [
+      {
+       "t": "삼십",
+       "g": "thirty (Sino-Korean)"
+      }
+     ],
+     [
+      {
+       "t": "분",
+       "g": "minutes"
+      },
+      {
+       "t": "이에요",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Paying at a cafe",
+    "en": "That's 10,000 won.",
+    "chips": [
+     [
+      {
+       "t": "만",
+       "g": "ten thousand"
+      }
+     ],
+     [
+      {
+       "t": "원",
+       "g": "won"
+      },
+      {
+       "t": "이에요",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Time uses both sets at once: native numbers for the hour, Sino-Korean for the minutes. 3:30 is 세 시 삼십 분.",
+   "Age uses native numbers with 살: 스물두 살 is 22 years old. In formal writing you may see 22세, read with Sino-Korean numbers.",
+   "Read big numbers in chunks of four digits. 50,000 won is 오만 원 (five 만), and 1,500,000 is 백오십만."
+  ],
+  "faq": [
+   {
+    "q": "Why does Korean have two number systems?",
+    "a": "Native Korean numbers are the original ones. Sino-Korean numbers came in with Chinese words centuries ago. Both stayed, and each one took over different jobs."
+   },
+   {
+    "q": "Which numbers do I use for age?",
+    "a": "Native numbers with 살: 열 살 (10 years old), 스무 살 (20), 서른 살 (30)."
+   },
+   {
+    "q": "How do you say 100 in Korean?",
+    "a": "백 (baek). There is no native word in common use for 100, so everyone says 백."
+   },
+   {
+    "q": "How do you count to 10 in Korean?",
+    "a": "Native: 하나, 둘, 셋, 넷, 다섯, 여섯, 일곱, 여덟, 아홉, 열. Sino-Korean: 일, 이, 삼, 사, 오, 육, 칠, 팔, 구, 십."
+   }
+  ],
+  "related": [
+   "months",
+   "days-of-the-week",
+   "family"
+  ],
+  "sayings": [
+   "numbers-1-to-10",
+   "how-old-are-you",
+   "what-time-is-it",
+   "how-much",
+   "money"
+  ]
+ },
+ {
+  "slug": "days-of-the-week",
+  "topic": "Days of the week in Korean",
+  "h1": "Days of the week in Korean",
+  "seo": {
+   "title": "Days of the Week in Korean: Monday to Sunday (월요일)",
+   "description": "Monday to Sunday in Korean: 월요일, 화요일, 수요일, 목요일, 금요일, 토요일, 일요일. Romanization, what each name means, and words like weekend and next week, with examples."
+  },
+  "answer": {
+   "ko": "월요일, 화요일, 수요일…",
+   "roman": "woryoil, hwayoil, suyoil…",
+   "en": "Monday, Tuesday, Wednesday…"
+  },
+  "intro": "Every day of the week in Korean ends in 요일 (yoil), \"day of the week\". The first syllable comes from an old set of seven: moon, fire, water, wood, metal, earth and sun. So Monday is 월요일 (woryoil), the moon day, and Sunday is 일요일 (iryoil), the sun day.",
+  "sections": [
+   {
+    "title": "Monday to Sunday",
+    "words": [
+     {
+      "ko": "월요일",
+      "roman": "woryoil",
+      "en": "Monday",
+      "note": "월 = moon. Sounds like \"wo-ryo-il\"."
+     },
+     {
+      "ko": "화요일",
+      "roman": "hwayoil",
+      "en": "Tuesday",
+      "note": "화 = fire."
+     },
+     {
+      "ko": "수요일",
+      "roman": "suyoil",
+      "en": "Wednesday",
+      "note": "수 = water."
+     },
+     {
+      "ko": "목요일",
+      "roman": "mogyoil",
+      "en": "Thursday",
+      "note": "목 = wood. Sounds like \"mo-gyo-il\"."
+     },
+     {
+      "ko": "금요일",
+      "roman": "geumyoil",
+      "en": "Friday",
+      "note": "금 = metal, gold."
+     },
+     {
+      "ko": "토요일",
+      "roman": "toyoil",
+      "en": "Saturday",
+      "note": "토 = earth, soil."
+     },
+     {
+      "ko": "일요일",
+      "roman": "iryoil",
+      "en": "Sunday",
+      "note": "일 = sun. Sounds like \"i-ryo-il\"."
+     }
+    ]
+   },
+   {
+    "title": "Week words",
+    "words": [
+     {
+      "ko": "요일",
+      "roman": "yoil",
+      "en": "day of the week",
+      "note": "무슨 요일? = which day?"
+     },
+     {
+      "ko": "주",
+      "roman": "ju",
+      "en": "week",
+      "note": "이번 주 = this week."
+     },
+     {
+      "ko": "일주일",
+      "roman": "iljuil",
+      "en": "one week, a whole week"
+     },
+     {
+      "ko": "주말",
+      "roman": "jumal",
+      "en": "weekend",
+      "saying": "have-a-good-weekend"
+     },
+     {
+      "ko": "평일",
+      "roman": "pyeongil",
+      "en": "weekday"
+     },
+     {
+      "ko": "이번 주",
+      "roman": "ibeon ju",
+      "en": "this week"
+     },
+     {
+      "ko": "다음 주",
+      "roman": "daeum ju",
+      "en": "next week"
+     },
+     {
+      "ko": "지난주",
+      "roman": "jinanju",
+      "en": "last week"
+     },
+     {
+      "ko": "매주",
+      "roman": "maeju",
+      "en": "every week"
+     }
+    ]
+   },
+   {
+    "title": "Days around today",
+    "words": [
+     {
+      "ko": "오늘",
+      "roman": "oneul",
+      "en": "today",
+      "saying": "today"
+     },
+     {
+      "ko": "내일",
+      "roman": "naeil",
+      "en": "tomorrow",
+      "saying": "tomorrow"
+     },
+     {
+      "ko": "어제",
+      "roman": "eoje",
+      "en": "yesterday",
+      "saying": "yesterday"
+     },
+     {
+      "ko": "모레",
+      "roman": "more",
+      "en": "the day after tomorrow"
+     },
+     {
+      "ko": "그저께",
+      "roman": "geujeokke",
+      "en": "the day before yesterday"
+     },
+     {
+      "ko": "불금",
+      "roman": "bulgeum",
+      "en": "Friday night out",
+      "note": "Short for 불타는 금요일, \"burning Friday\". Slang for TGIF."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Asking a friend",
+    "en": "What day is it today?",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "무슨",
+       "g": "what"
+      }
+     ],
+     [
+      {
+       "t": "요일",
+       "g": "day of the week"
+      },
+      {
+       "t": "이야",
+       "g": "is it (casual)",
+       "p": true
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Making plans",
+    "en": "See you on Monday.",
+    "chips": [
+     [
+      {
+       "t": "월요일",
+       "g": "Monday"
+      },
+      {
+       "t": "에",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만나요",
+       "g": "meet",
+       "base": "만나다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Small talk at work",
+    "en": "What are you doing this weekend?",
+    "chips": [
+     [
+      {
+       "t": "주말",
+       "g": "weekend"
+      },
+      {
+       "t": "에",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뭐",
+       "g": "what"
+      }
+     ],
+     [
+      {
+       "t": "해요",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "On calendars, schedules and shop signs you often see just the first syllable: 월 화 수 목 금 토 일.",
+   "K-dramas are sold by the days they air: a 월화드라마 airs Monday and Tuesday, a 수목드라마 Wednesday and Thursday, and a 주말드라마 on the weekend.",
+   "The last consonant slides into 요: 월요일 is said \"wo-ryo-il\" and 목요일 \"mo-gyo-il\". Saying each syllable separately sounds stiff."
+  ],
+  "faq": [
+   {
+    "q": "How do you ask what day it is in Korean?",
+    "a": "Say 오늘 무슨 요일이에요? (oneul museun yoirieyo?), \"What day is it today?\" With friends: 오늘 무슨 요일이야?"
+   },
+   {
+    "q": "How do you write Monday in Korean?",
+    "a": "Monday is 월요일 (woryoil). On a calendar it is often shortened to 월."
+   },
+   {
+    "q": "What does 불금 mean?",
+    "a": "불금 (bulgeum) is short for 불타는 금요일, \"burning Friday\". It means a Friday night out, like TGIF."
+   }
+  ],
+  "related": [
+   "months",
+   "numbers",
+   "weather"
+  ],
+  "sayings": [
+   "today",
+   "tomorrow",
+   "yesterday",
+   "weekend",
+   "have-a-good-weekend"
+  ]
+ },
+ {
+  "slug": "months",
+  "topic": "Months in Korean",
+  "h1": "Months in Korean",
+  "seo": {
+   "title": "Months in Korean: January to December (1월 to 12월)",
+   "description": "The months in Korean are just a number plus 월: 1월 irwol (January) to 12월 sibiwol (December). The two that change sound, how to say dates, and the seasons, with examples."
+  },
+  "answer": {
+   "ko": "1월, 2월, 3월…",
+   "roman": "irwol, iwol, samwol…",
+   "en": "January, February, March…"
+  },
+  "intro": "Korean months have no names. You say the number plus 월 (wol, \"month\"): 1월 (irwol) is January and 12월 (sibiwol) is December. The numbers are the Sino-Korean ones (일, 이, 삼), and two months change their sound, 6월 and 10월.",
+  "sections": [
+   {
+    "title": "January to December",
+    "words": [
+     {
+      "ko": "1월",
+      "roman": "irwol",
+      "en": "January"
+     },
+     {
+      "ko": "2월",
+      "roman": "iwol",
+      "en": "February"
+     },
+     {
+      "ko": "3월",
+      "roman": "samwol",
+      "en": "March"
+     },
+     {
+      "ko": "4월",
+      "roman": "sawol",
+      "en": "April"
+     },
+     {
+      "ko": "5월",
+      "roman": "owol",
+      "en": "May"
+     },
+     {
+      "ko": "6월",
+      "roman": "yuwol",
+      "en": "June",
+      "note": "Not yukwol. The ㄱ of 육 drops."
+     },
+     {
+      "ko": "7월",
+      "roman": "chirwol",
+      "en": "July"
+     },
+     {
+      "ko": "8월",
+      "roman": "parwol",
+      "en": "August"
+     },
+     {
+      "ko": "9월",
+      "roman": "guwol",
+      "en": "September"
+     },
+     {
+      "ko": "10월",
+      "roman": "siwol",
+      "en": "October",
+      "note": "Not sibwol. The ㅂ of 십 drops."
+     },
+     {
+      "ko": "11월",
+      "roman": "sibirwol",
+      "en": "November"
+     },
+     {
+      "ko": "12월",
+      "roman": "sibiwol",
+      "en": "December"
+     }
+    ]
+   },
+   {
+    "title": "Month and date words",
+    "words": [
+     {
+      "ko": "월",
+      "roman": "wol",
+      "en": "month (in dates)",
+      "note": "몇 월? = which month? Sounds like \"myeo-dwol\"."
+     },
+     {
+      "ko": "달",
+      "roman": "dal",
+      "en": "month",
+      "note": "Also means moon. 이번 달 = this month."
+     },
+     {
+      "ko": "개월",
+      "roman": "gaewol",
+      "en": "months (counting)",
+      "note": "3개월 = three months long."
+     },
+     {
+      "ko": "이번 달",
+      "roman": "ibeon dal",
+      "en": "this month"
+     },
+     {
+      "ko": "다음 달",
+      "roman": "daeum dal",
+      "en": "next month"
+     },
+     {
+      "ko": "지난달",
+      "roman": "jinandal",
+      "en": "last month"
+     },
+     {
+      "ko": "일",
+      "roman": "il",
+      "en": "day of the month",
+      "note": "12월 25일 = December 25."
+     },
+     {
+      "ko": "연말",
+      "roman": "yeonmal",
+      "en": "end of the year",
+      "note": "The December party season."
+     }
+    ]
+   },
+   {
+    "title": "Seasons",
+    "words": [
+     {
+      "ko": "봄",
+      "roman": "bom",
+      "en": "spring"
+     },
+     {
+      "ko": "여름",
+      "roman": "yeoreum",
+      "en": "summer"
+     },
+     {
+      "ko": "가을",
+      "roman": "gaeul",
+      "en": "autumn, fall"
+     },
+     {
+      "ko": "겨울",
+      "roman": "gyeoul",
+      "en": "winter"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Talking about birthdays",
+    "en": "My birthday is in March.",
+    "chips": [
+     [
+      {
+       "t": "제",
+       "g": "my (polite)"
+      }
+     ],
+     [
+      {
+       "t": "생일",
+       "g": "birthday"
+      },
+      {
+       "t": "은",
+       "g": "topic",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "3월",
+       "g": "March"
+      },
+      {
+       "t": "이에요",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Planning a trip",
+    "en": "Which month are you going to Korea?",
+    "chips": [
+     [
+      {
+       "t": "몇",
+       "g": "which, how many"
+      }
+     ],
+     [
+      {
+       "t": "월",
+       "g": "month"
+      },
+      {
+       "t": "에",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한국",
+       "g": "Korea"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가요",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Saying a date",
+    "en": "Christmas is December 25.",
+    "chips": [
+     [
+      {
+       "t": "크리스마스",
+       "g": "Christmas"
+      },
+      {
+       "t": "는",
+       "g": "topic",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "12월",
+       "g": "December"
+      }
+     ],
+     [
+      {
+       "t": "25일",
+       "g": "the 25th"
+      },
+      {
+       "t": "이에요",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Dates go from big to small: year, month, day. 2026년 12월 25일 is December 25, 2026.",
+   "Say 6월 as yuwol and 10월 as siwol. Getting these two right is the easiest way to sound like you know the language.",
+   "Use 월 for the name of a month and 개월 to count how long something lasts: 3월 is March, 3개월 is three months."
+  ],
+  "faq": [
+   {
+    "q": "How do you say January in Korean?",
+    "a": "January is 1월 (irwol), literally \"month one\". Every month works the same way."
+   },
+   {
+    "q": "Why is June yuwol and not yukwol?",
+    "a": "육 (six) loses its ㄱ before 월, and 십 (ten) loses its ㅂ, so June is 유월 and October is 시월. It is a fixed exception."
+   },
+   {
+    "q": "How do you ask what month it is?",
+    "a": "몇 월이에요? (myeot worieyo?) asks which month. 오늘 몇 월 며칠이에요? asks for today's full date."
+   }
+  ],
+  "related": [
+   "days-of-the-week",
+   "numbers",
+   "weather"
+  ],
+  "sayings": [
+   "happy-new-year",
+   "merry-christmas",
+   "happy-birthday"
+  ]
+ },
+ {
+  "slug": "colors",
+  "topic": "Colors in Korean",
+  "h1": "Colors in Korean",
+  "seo": {
+   "title": "Colors in Korean: Red, Blue, Pink and 15 More (색깔)",
+   "description": "Colors in Korean with romanization: 빨간색 red, 파란색 blue, 노란색 yellow, 분홍색 pink and more. The noun and adjective forms, and why 파란 can mean green, with examples."
+  },
+  "answer": {
+   "ko": "빨간색, 파란색, 노란색",
+   "roman": "ppalgansaek, paransaek, noransaek",
+   "en": "red, blue, yellow"
+  },
+  "intro": "Most Korean color words end in 색 (saek, \"color\"): 빨간색 (ppalgansaek) is red and 파란색 (paransaek) is blue. The basic colors also work as describing words, like 빨갛다 (to be red). In shops and fashion you will hear English loanwords too, like 핑크 and 블랙.",
+  "sections": [
+   {
+    "title": "Basic colors",
+    "words": [
+     {
+      "ko": "빨간색",
+      "roman": "ppalgansaek",
+      "en": "red"
+     },
+     {
+      "ko": "주황색",
+      "roman": "juhwangsaek",
+      "en": "orange"
+     },
+     {
+      "ko": "노란색",
+      "roman": "noransaek",
+      "en": "yellow"
+     },
+     {
+      "ko": "초록색",
+      "roman": "choroksaek",
+      "en": "green"
+     },
+     {
+      "ko": "파란색",
+      "roman": "paransaek",
+      "en": "blue"
+     },
+     {
+      "ko": "남색",
+      "roman": "namsaek",
+      "en": "navy, dark blue"
+     },
+     {
+      "ko": "보라색",
+      "roman": "borasaek",
+      "en": "purple"
+     },
+     {
+      "ko": "분홍색",
+      "roman": "bunhongsaek",
+      "en": "pink",
+      "note": "핑크 (pingkeu) is just as common."
+     },
+     {
+      "ko": "갈색",
+      "roman": "galsaek",
+      "en": "brown"
+     },
+     {
+      "ko": "검은색",
+      "roman": "geomeunsaek",
+      "en": "black",
+      "note": "Also 검정색 or 까만색."
+     },
+     {
+      "ko": "흰색",
+      "roman": "huinsaek",
+      "en": "white",
+      "note": "Also 하얀색."
+     },
+     {
+      "ko": "회색",
+      "roman": "hoesaek",
+      "en": "gray"
+     }
+    ]
+   },
+   {
+    "title": "More shades",
+    "words": [
+     {
+      "ko": "하늘색",
+      "roman": "haneulsaek",
+      "en": "sky blue",
+      "note": "Literally \"sky color\"."
+     },
+     {
+      "ko": "연두색",
+      "roman": "yeondusaek",
+      "en": "light green, lime"
+     },
+     {
+      "ko": "민트색",
+      "roman": "minteusaek",
+      "en": "mint"
+     },
+     {
+      "ko": "베이지색",
+      "roman": "beijisaek",
+      "en": "beige"
+     },
+     {
+      "ko": "금색",
+      "roman": "geumsaek",
+      "en": "gold"
+     },
+     {
+      "ko": "은색",
+      "roman": "eunsaek",
+      "en": "silver"
+     }
+    ]
+   },
+   {
+    "title": "Describing words",
+    "note": "Used at the end of a sentence: the sky is blue.",
+    "words": [
+     {
+      "ko": "빨갛다",
+      "roman": "ppalgata",
+      "en": "to be red"
+     },
+     {
+      "ko": "노랗다",
+      "roman": "norata",
+      "en": "to be yellow"
+     },
+     {
+      "ko": "파랗다",
+      "roman": "parata",
+      "en": "to be blue"
+     },
+     {
+      "ko": "하얗다",
+      "roman": "hayata",
+      "en": "to be white"
+     },
+     {
+      "ko": "까맣다",
+      "roman": "kkamata",
+      "en": "to be black"
+     },
+     {
+      "ko": "색깔",
+      "roman": "saekkkal",
+      "en": "color",
+      "note": "무슨 색깔? = what color?"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Shopping for clothes",
+    "en": "What color do you like?",
+    "chips": [
+     [
+      {
+       "t": "무슨",
+       "g": "what"
+      }
+     ],
+     [
+      {
+       "t": "색",
+       "g": "color"
+      }
+     ],
+     [
+      {
+       "t": "좋아해요",
+       "g": "like",
+       "base": "좋아하다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Answering",
+    "en": "I like blue the most.",
+    "chips": [
+     [
+      {
+       "t": "파란색",
+       "g": "blue"
+      },
+      {
+       "t": "이",
+       "g": "subject",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "제일",
+       "g": "most"
+      }
+     ],
+     [
+      {
+       "t": "좋아요",
+       "g": "good, like",
+       "base": "좋다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Looking up on a clear day",
+    "en": "The sky is really blue.",
+    "chips": [
+     [
+      {
+       "t": "하늘",
+       "g": "sky"
+      },
+      {
+       "t": "이",
+       "g": "subject",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "파랗다",
+       "g": "is blue",
+       "base": "파랗다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "파란 can stretch to green. A green traffic light is a 파란불 (blue light), and old texts call green leaves 파랗다.",
+   "Before a noun, drop 색: 빨간 차 (a red car), 노란 우산 (a yellow umbrella).",
+   "Fashion and makeup lean on English: 블랙, 화이트, 핑크, 베이지. Both are fine, the Korean words just sound plainer."
+  ],
+  "faq": [
+   {
+    "q": "How do you say red in Korean?",
+    "a": "빨간색 (ppalgansaek). Before a noun it is 빨간: 빨간 장미, a red rose."
+   },
+   {
+    "q": "What is the Korean word for color?",
+    "a": "색 (saek) or 색깔 (saekkkal). 무슨 색이에요? asks \"What color is it?\""
+   },
+   {
+    "q": "Why does 파란색 sometimes mean green?",
+    "a": "Older Korean used one word for blue and green. It still shows up in fixed phrases like 파란불, a green traffic light."
+   }
+  ],
+  "related": [
+   "animals",
+   "weather",
+   "numbers"
+  ],
+  "sayings": [
+   "beautiful",
+   "sky",
+   "flower",
+   "rain"
+  ]
+ },
+ {
+  "slug": "family",
+  "topic": "Korean family words",
+  "h1": "Korean family words: sister, brother, mom and more",
+  "seo": {
+   "title": "Korean Family Words: Sister, Brother, Mom, Aunt (가족)",
+   "description": "Korean family words with romanization: 언니 and 누나 (older sister), 오빠 and 형 (older brother), 엄마, 이모, 고모 and more. Why the word changes with your gender and which side of the family."
+  },
+  "answer": {
+   "ko": "엄마, 아빠, 언니, 오빠",
+   "roman": "eomma, appa, unnie, oppa",
+   "en": "mom, dad, older sister, older brother"
+  },
+  "intro": "Korean family words depend on two things English ignores: whether the person is older than you, and whether you are male or female. An older sister is 언니 (unnie) if you are a woman and 누나 (noona) if you are a man. Aunts and uncles also change with the side of the family.",
+  "sections": [
+   {
+    "title": "Parents",
+    "words": [
+     {
+      "ko": "엄마",
+      "roman": "eomma",
+      "en": "mom",
+      "phrase": "eomma",
+      "saying": "mom"
+     },
+     {
+      "ko": "아빠",
+      "roman": "appa",
+      "en": "dad",
+      "phrase": "appa",
+      "saying": "dad"
+     },
+     {
+      "ko": "어머니",
+      "roman": "eomeoni",
+      "en": "mother",
+      "note": "More formal.",
+      "phrase": "eomeoni"
+     },
+     {
+      "ko": "아버지",
+      "roman": "abeoji",
+      "en": "father",
+      "note": "More formal.",
+      "phrase": "abeoji"
+     },
+     {
+      "ko": "부모님",
+      "roman": "bumonim",
+      "en": "parents"
+     }
+    ]
+   },
+   {
+    "title": "Brothers and sisters",
+    "note": "The word for an older sibling depends on your own gender.",
+    "words": [
+     {
+      "ko": "언니",
+      "roman": "unnie",
+      "en": "older sister (said by a woman)",
+      "phrase": "unnie",
+      "saying": "older-sister"
+     },
+     {
+      "ko": "누나",
+      "roman": "noona",
+      "en": "older sister (said by a man)",
+      "phrase": "noona"
+     },
+     {
+      "ko": "오빠",
+      "roman": "oppa",
+      "en": "older brother (said by a woman)",
+      "phrase": "oppa",
+      "saying": "older-brother"
+     },
+     {
+      "ko": "형",
+      "roman": "hyung",
+      "en": "older brother (said by a man)",
+      "phrase": "hyung"
+     },
+     {
+      "ko": "동생",
+      "roman": "dongsaeng",
+      "en": "younger sibling",
+      "note": "Anyone younger, brother or sister.",
+      "phrase": "dongsaeng",
+      "saying": "younger-sibling"
+     },
+     {
+      "ko": "남동생",
+      "roman": "namdongsaeng",
+      "en": "younger brother"
+     },
+     {
+      "ko": "여동생",
+      "roman": "yeodongsaeng",
+      "en": "younger sister"
+     },
+     {
+      "ko": "형제",
+      "roman": "hyeongje",
+      "en": "brothers, siblings",
+      "note": "형제 있어요? = do you have siblings?"
+     }
+    ]
+   },
+   {
+    "title": "Grandparents and children",
+    "words": [
+     {
+      "ko": "할머니",
+      "roman": "halmeoni",
+      "en": "grandma",
+      "phrase": "halmeoni",
+      "saying": "grandma"
+     },
+     {
+      "ko": "할아버지",
+      "roman": "harabeoji",
+      "en": "grandpa",
+      "phrase": "harabeoji",
+      "saying": "grandpa"
+     },
+     {
+      "ko": "외할머니",
+      "roman": "oehalmeoni",
+      "en": "grandma on mom's side",
+      "note": "외 marks mom's side."
+     },
+     {
+      "ko": "아들",
+      "roman": "adeul",
+      "en": "son",
+      "saying": "son"
+     },
+     {
+      "ko": "딸",
+      "roman": "ttal",
+      "en": "daughter",
+      "saying": "daughter"
+     },
+     {
+      "ko": "손자 / 손녀",
+      "roman": "sonja / sonnyeo",
+      "en": "grandson / granddaughter"
+     }
+    ]
+   },
+   {
+    "title": "Aunts, uncles and cousins",
+    "words": [
+     {
+      "ko": "이모",
+      "roman": "imo",
+      "en": "aunt (mom's sister)",
+      "note": "Also what people call a friendly older woman at a restaurant.",
+      "phrase": "imo",
+      "saying": "aunt"
+     },
+     {
+      "ko": "고모",
+      "roman": "gomo",
+      "en": "aunt (dad's sister)"
+     },
+     {
+      "ko": "외삼촌",
+      "roman": "oesamchon",
+      "en": "uncle (mom's brother)"
+     },
+     {
+      "ko": "삼촌",
+      "roman": "samchon",
+      "en": "uncle (dad's brother)",
+      "note": "Also a general word for a youngish uncle.",
+      "phrase": "samchon",
+      "saying": "uncle"
+     },
+     {
+      "ko": "큰아버지",
+      "roman": "keunabeoji",
+      "en": "dad's older brother"
+     },
+     {
+      "ko": "사촌",
+      "roman": "sachon",
+      "en": "cousin",
+      "saying": "cousin"
+     }
+    ]
+   },
+   {
+    "title": "Married family",
+    "words": [
+     {
+      "ko": "남편",
+      "roman": "nampyeon",
+      "en": "husband",
+      "saying": "husband"
+     },
+     {
+      "ko": "아내",
+      "roman": "anae",
+      "en": "wife",
+      "saying": "wife"
+     },
+     {
+      "ko": "시어머니",
+      "roman": "sieomeoni",
+      "en": "mother-in-law (husband's mom)"
+     },
+     {
+      "ko": "장모님",
+      "roman": "jangmonim",
+      "en": "mother-in-law (wife's mom)"
+     },
+     {
+      "ko": "가족",
+      "roman": "gajok",
+      "en": "family",
+      "saying": "family"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "A woman talking about her family",
+    "en": "I have one older sister.",
+    "chips": [
+     [
+      {
+       "t": "저",
+       "g": "I"
+      },
+      {
+       "t": "는",
+       "g": "topic",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "언니",
+       "g": "older sister"
+      },
+      {
+       "t": "가",
+       "g": "subject",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "명",
+       "g": "people (counter)"
+      }
+     ],
+     [
+      {
+       "t": "있어요",
+       "g": "have",
+       "base": "있다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Introducing yourself",
+    "en": "There are four people in my family.",
+    "chips": [
+     [
+      {
+       "t": "우리",
+       "g": "our, my"
+      }
+     ],
+     [
+      {
+       "t": "가족",
+       "g": "family"
+      },
+      {
+       "t": "은",
+       "g": "topic",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "네",
+       "g": "four"
+      }
+     ],
+     [
+      {
+       "t": "명",
+       "g": "people (counter)"
+      },
+      {
+       "t": "이에요",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "A guy texting his older brother",
+    "en": "Bro, did you eat?",
+    "chips": [
+     [
+      {
+       "t": "형",
+       "g": "older brother (said by a man)"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "밥",
+       "g": "a meal"
+      }
+     ],
+     [
+      {
+       "t": "먹었어",
+       "g": "ate",
+       "base": "먹다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Koreans say 우리 엄마 (our mom) even when they are an only child. 우리 shows closeness, not that the mom is shared.",
+   "Family words spill over to people who are not family. 언니 and 오빠 are used for close older friends, and 이모 for the woman who runs your favorite restaurant.",
+   "Mom's side of the family gets 외 in front: 외할머니, 외삼촌. Dad's side usually has no prefix."
+  ],
+  "faq": [
+   {
+    "q": "How do you say older sister in Korean?",
+    "a": "언니 (unnie) if you are female, 누나 (noona) if you are male. Both mean older sister."
+   },
+   {
+    "q": "How do you say brother in Korean?",
+    "a": "An older brother is 오빠 (oppa) for women and 형 (hyung) for men. A younger brother is 남동생 (namdongsaeng) for everyone."
+   },
+   {
+    "q": "What is the difference between 이모 and 고모?",
+    "a": "이모 is your mom's sister and 고모 is your dad's sister. English uses \"aunt\" for both."
+   }
+  ],
+  "related": [
+   "numbers",
+   "animals",
+   "swear-words"
+  ],
+  "sayings": [
+   "mom",
+   "dad",
+   "older-sister",
+   "older-brother",
+   "family",
+   "aunt"
+  ]
+ },
+ {
+  "slug": "animals",
+  "topic": "Animals in Korean",
+  "h1": "Animals in Korean",
+  "seo": {
+   "title": "Animals in Korean: Pets, Zodiac and Animal Sounds",
+   "description": "Animal names in Korean with romanization: 고양이 cat, 강아지 puppy, 호랑이 tiger, 토끼 rabbit and more. The 12 zodiac animals, Korea's own animals, and what a dog says in Korean."
+  },
+  "answer": {
+   "ko": "강아지, 고양이, 호랑이",
+   "roman": "gangaji, goyangi, horangi",
+   "en": "puppy, cat, tiger"
+  },
+  "intro": "The animals you will hear most in Korean are 강아지 (gangaji, puppy or dog) and 고양이 (goyangi, cat). The tiger, 호랑이 (horangi), is the animal of Korean folk tales and the national mascot. Below are pets, wild animals, the 12 zodiac animals and the sounds animals make in Korean.",
+  "sections": [
+   {
+    "title": "Pets",
+    "words": [
+     {
+      "ko": "강아지",
+      "roman": "gangaji",
+      "en": "puppy, dog",
+      "note": "Koreans call most pet dogs 강아지, whatever their age."
+     },
+     {
+      "ko": "개",
+      "roman": "gae",
+      "en": "dog",
+      "note": "The plain word. Also a slang prefix meaning \"super\"."
+     },
+     {
+      "ko": "고양이",
+      "roman": "goyangi",
+      "en": "cat"
+     },
+     {
+      "ko": "햄스터",
+      "roman": "haemseuteo",
+      "en": "hamster"
+     },
+     {
+      "ko": "토끼",
+      "roman": "tokki",
+      "en": "rabbit"
+     },
+     {
+      "ko": "물고기",
+      "roman": "mulgogi",
+      "en": "fish (alive)",
+      "note": "고기 alone means meat."
+     },
+     {
+      "ko": "새",
+      "roman": "sae",
+      "en": "bird"
+     },
+     {
+      "ko": "거북이",
+      "roman": "geobugi",
+      "en": "turtle"
+     }
+    ]
+   },
+   {
+    "title": "The 12 zodiac animals (띠)",
+    "note": "Koreans ask your 띠 (zodiac animal) to work out your age.",
+    "words": [
+     {
+      "ko": "쥐",
+      "roman": "jwi",
+      "en": "rat"
+     },
+     {
+      "ko": "소",
+      "roman": "so",
+      "en": "ox, cow"
+     },
+     {
+      "ko": "호랑이",
+      "roman": "horangi",
+      "en": "tiger",
+      "saying": "tiger"
+     },
+     {
+      "ko": "토끼",
+      "roman": "tokki",
+      "en": "rabbit",
+      "saying": "bunny"
+     },
+     {
+      "ko": "용",
+      "roman": "yong",
+      "en": "dragon",
+      "saying": "dragon"
+     },
+     {
+      "ko": "뱀",
+      "roman": "baem",
+      "en": "snake"
+     },
+     {
+      "ko": "말",
+      "roman": "mal",
+      "en": "horse",
+      "note": "Same spelling as 말, words."
+     },
+     {
+      "ko": "양",
+      "roman": "yang",
+      "en": "sheep, goat"
+     },
+     {
+      "ko": "원숭이",
+      "roman": "wonsungi",
+      "en": "monkey"
+     },
+     {
+      "ko": "닭",
+      "roman": "dak",
+      "en": "rooster, chicken"
+     },
+     {
+      "ko": "개",
+      "roman": "gae",
+      "en": "dog"
+     },
+     {
+      "ko": "돼지",
+      "roman": "dwaeji",
+      "en": "pig"
+     }
+    ]
+   },
+   {
+    "title": "Wild and zoo animals",
+    "words": [
+     {
+      "ko": "곰",
+      "roman": "gom",
+      "en": "bear",
+      "saying": "bear"
+     },
+     {
+      "ko": "여우",
+      "roman": "yeou",
+      "en": "fox",
+      "note": "Also slang for a sly, charming person."
+     },
+     {
+      "ko": "사자",
+      "roman": "saja",
+      "en": "lion"
+     },
+     {
+      "ko": "코끼리",
+      "roman": "kokkiri",
+      "en": "elephant"
+     },
+     {
+      "ko": "기린",
+      "roman": "girin",
+      "en": "giraffe"
+     },
+     {
+      "ko": "판다",
+      "roman": "panda",
+      "en": "panda"
+     },
+     {
+      "ko": "펭귄",
+      "roman": "pengwin",
+      "en": "penguin"
+     },
+     {
+      "ko": "오리",
+      "roman": "ori",
+      "en": "duck"
+     },
+     {
+      "ko": "다람쥐",
+      "roman": "daramjwi",
+      "en": "squirrel"
+     },
+     {
+      "ko": "까치",
+      "roman": "kkachi",
+      "en": "magpie",
+      "note": "A lucky bird in Korea. Its call is said to bring good news."
+     }
+    ]
+   },
+   {
+    "title": "Animal sounds",
+    "words": [
+     {
+      "ko": "멍멍",
+      "roman": "meongmeong",
+      "en": "woof"
+     },
+     {
+      "ko": "야옹",
+      "roman": "yaong",
+      "en": "meow"
+     },
+     {
+      "ko": "꿀꿀",
+      "roman": "kkulkkul",
+      "en": "oink"
+     },
+     {
+      "ko": "음매",
+      "roman": "eummae",
+      "en": "moo"
+     },
+     {
+      "ko": "짹짹",
+      "roman": "jjaekjjaek",
+      "en": "tweet"
+     },
+     {
+      "ko": "어흥",
+      "roman": "eoheung",
+      "en": "roar",
+      "note": "What a tiger says in children's books."
+     },
+     {
+      "ko": "꽥꽥",
+      "roman": "kkwaekkkwaek",
+      "en": "quack"
+     },
+     {
+      "ko": "개굴개굴",
+      "roman": "gaegulgaegul",
+      "en": "ribbit"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Meeting someone's pet",
+    "en": "The puppy is so cute.",
+    "chips": [
+     [
+      {
+       "t": "강아지",
+       "g": "puppy"
+      },
+      {
+       "t": "가",
+       "g": "subject",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "너무",
+       "g": "so"
+      }
+     ],
+     [
+      {
+       "t": "귀여워요",
+       "g": "cute",
+       "base": "귀엽다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Asking a friend",
+    "en": "Do you have a cat?",
+    "chips": [
+     [
+      {
+       "t": "고양이",
+       "g": "cat"
+      }
+     ],
+     [
+      {
+       "t": "키워요",
+       "g": "raise, keep",
+       "base": "키우다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Talking about age",
+    "en": "I was born in the year of the tiger.",
+    "chips": [
+     [
+      {
+       "t": "저",
+       "g": "I"
+      },
+      {
+       "t": "는",
+       "g": "topic",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "호랑이",
+       "g": "tiger"
+      },
+      {
+       "t": "띠",
+       "g": "zodiac sign"
+      },
+      {
+       "t": "예요",
+       "g": "am",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Hanbok's own mascots are a tiger and a magpie, the pair from Korean folk paintings called 까치호랑이. The magpie brings good news and the tiger guards against bad luck.",
+   "Asking someone's 띠 is a polite way to work out their age without asking it straight. If you know the animal, you know the birth year within a 12-year cycle.",
+   "Animal words show up in slang: 여우 (fox) for a charming flirt, 곰 (bear) for someone slow and steady, and 강아지 for someone sweet and clingy."
+  ],
+  "faq": [
+   {
+    "q": "How do you say cat in Korean?",
+    "a": "고양이 (goyangi). A kitten is 아기 고양이 or 새끼 고양이."
+   },
+   {
+    "q": "How do you say dog in Korean?",
+    "a": "개 (gae) is the plain word, but people usually say 강아지 (gangaji) for a pet dog."
+   },
+   {
+    "q": "What does a dog say in Korean?",
+    "a": "멍멍 (meongmeong). A cat says 야옹 (yaong)."
+   },
+   {
+    "q": "What is Korea's national animal?",
+    "a": "The tiger, 호랑이. It shows up in folk tales, paintings and as the mascot of the 1988 and 2018 Olympics."
+   }
+  ],
+  "related": [
+   "colors",
+   "family",
+   "numbers"
+  ],
+  "sayings": [
+   "cat",
+   "dog",
+   "tiger",
+   "bunny",
+   "bear",
+   "dragon"
+  ]
+ },
+ {
+  "slug": "weather",
+  "topic": "Weather in Korean",
+  "h1": "Weather words in Korean",
+  "seo": {
+   "title": "Weather in Korean: Rain, Snow, Hot, Cold and Temperature",
+   "description": "Weather words in Korean with romanization: 날씨 weather, 비 rain, 눈 snow, 덥다 hot, 춥다 cold, and how to say the temperature. Plus 장마 and 미세먼지, the weather Koreans talk about most."
+  },
+  "answer": {
+   "ko": "날씨",
+   "roman": "nalssi",
+   "en": "weather"
+  },
+  "intro": "Weather in Korean is 날씨 (nalssi), and 날씨 어때요? (How's the weather?) is one of the first small-talk lines you will use. Koreans say rain and snow \"come\": 비가 와요 (it's raining). Summer brings 장마, the rainy season, and spring brings 미세먼지, fine dust from the air.",
+  "sections": [
+   {
+    "title": "Rain, snow and sky",
+    "words": [
+     {
+      "ko": "날씨",
+      "roman": "nalssi",
+      "en": "weather"
+     },
+     {
+      "ko": "비",
+      "roman": "bi",
+      "en": "rain",
+      "note": "비가 와요 = it's raining.",
+      "saying": "rain"
+     },
+     {
+      "ko": "눈",
+      "roman": "nun",
+      "en": "snow",
+      "note": "Same word as eye.",
+      "saying": "snow"
+     },
+     {
+      "ko": "바람",
+      "roman": "baram",
+      "en": "wind",
+      "phrase": "baram"
+     },
+     {
+      "ko": "구름",
+      "roman": "gureum",
+      "en": "cloud"
+     },
+     {
+      "ko": "하늘",
+      "roman": "haneul",
+      "en": "sky",
+      "saying": "sky"
+     },
+     {
+      "ko": "천둥",
+      "roman": "cheondung",
+      "en": "thunder"
+     },
+     {
+      "ko": "번개",
+      "roman": "beongae",
+      "en": "lightning",
+      "note": "Also slang for a last-minute meetup."
+     },
+     {
+      "ko": "우산",
+      "roman": "usan",
+      "en": "umbrella"
+     }
+    ]
+   },
+   {
+    "title": "Hot, cold and in between",
+    "words": [
+     {
+      "ko": "덥다",
+      "roman": "deopda",
+      "en": "to be hot",
+      "note": "더워요 = it's hot.",
+      "saying": "its-hot"
+     },
+     {
+      "ko": "춥다",
+      "roman": "chupda",
+      "en": "to be cold",
+      "note": "추워요 = it's cold.",
+      "saying": "its-cold"
+     },
+     {
+      "ko": "따뜻하다",
+      "roman": "ttatteuthada",
+      "en": "to be warm"
+     },
+     {
+      "ko": "시원하다",
+      "roman": "siwonhada",
+      "en": "to be cool, refreshing",
+      "note": "Also said of a good cold drink or a hot soup."
+     },
+     {
+      "ko": "맑다",
+      "roman": "makda",
+      "en": "to be clear, sunny"
+     },
+     {
+      "ko": "흐리다",
+      "roman": "heurida",
+      "en": "to be cloudy, gray"
+     },
+     {
+      "ko": "습하다",
+      "roman": "seupada",
+      "en": "to be humid"
+     }
+    ]
+   },
+   {
+    "title": "Temperature",
+    "words": [
+     {
+      "ko": "기온",
+      "roman": "gion",
+      "en": "air temperature",
+      "note": "Used in forecasts."
+     },
+     {
+      "ko": "온도",
+      "roman": "ondo",
+      "en": "temperature",
+      "note": "Of anything: a room, water, the air."
+     },
+     {
+      "ko": "도",
+      "roman": "do",
+      "en": "degrees",
+      "note": "Read with Sino-Korean numbers: 25도 = isibo-do."
+     },
+     {
+      "ko": "영하",
+      "roman": "yeongha",
+      "en": "below zero",
+      "note": "영하 5도 = minus 5 degrees."
+     },
+     {
+      "ko": "영상",
+      "roman": "yeongsang",
+      "en": "above zero"
+     },
+     {
+      "ko": "일기예보",
+      "roman": "ilgiyebo",
+      "en": "weather forecast"
+     }
+    ]
+   },
+   {
+    "title": "Korean seasons and weather",
+    "words": [
+     {
+      "ko": "장마",
+      "roman": "jangma",
+      "en": "monsoon, rainy season",
+      "note": "Late June to July."
+     },
+     {
+      "ko": "태풍",
+      "roman": "taepung",
+      "en": "typhoon"
+     },
+     {
+      "ko": "미세먼지",
+      "roman": "misemeonji",
+      "en": "fine dust",
+      "note": "Air pollution warnings in spring. People check it like the weather."
+     },
+     {
+      "ko": "황사",
+      "roman": "hwangsa",
+      "en": "yellow dust",
+      "note": "Sand blown in from the west in spring."
+     },
+     {
+      "ko": "폭염",
+      "roman": "pogyeom",
+      "en": "heat wave"
+     },
+     {
+      "ko": "한파",
+      "roman": "hanpa",
+      "en": "cold wave"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Small talk",
+    "en": "How's the weather today?",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "날씨",
+       "g": "weather"
+      }
+     ],
+     [
+      {
+       "t": "어때요",
+       "g": "how is it",
+       "base": "어떻다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Looking out the window",
+    "en": "It's raining outside.",
+    "chips": [
+     [
+      {
+       "t": "밖",
+       "g": "outside"
+      },
+      {
+       "t": "에",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "비",
+       "g": "rain"
+      }
+     ],
+     [
+      {
+       "t": "와요",
+       "g": "comes",
+       "base": "오다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Reading the forecast",
+    "en": "They say it's minus 5 today.",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "영하",
+       "g": "below zero"
+      }
+     ],
+     [
+      {
+       "t": "5",
+       "g": "five (read 오)"
+      },
+      {
+       "t": "도",
+       "g": "degrees"
+      },
+      {
+       "t": "래요",
+       "g": "they say",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Rain and snow \"come\" in Korean: 비가 와요, 눈이 와요. Saying 비가 내려요 (rain falls) is also right but sounds more written.",
+   "Temperatures use Sino-Korean numbers with 도: 30도 is 삼십 도. Korea uses Celsius.",
+   "시원하다 means cool and refreshing, but Koreans also say it after a hot bowl of soup, meaning it hits the spot."
+  ],
+  "faq": [
+   {
+    "q": "How do you say hot in Korean?",
+    "a": "For weather, 더워요 (deowoyo), from 덥다. For hot food or water, 뜨거워요 (tteugeowoyo)."
+   },
+   {
+    "q": "How do you say the temperature in Korean?",
+    "a": "Use Sino-Korean numbers plus 도: 20도 (isip-do). Below zero, add 영하: 영하 10도."
+   },
+   {
+    "q": "What is 미세먼지?",
+    "a": "Fine dust, the air pollution that rises in spring. Koreans check the 미세먼지 level and wear masks on bad days."
+   }
+  ],
+  "related": [
+   "months",
+   "days-of-the-week",
+   "colors"
+  ],
+  "sayings": [
+   "its-hot",
+   "its-cold",
+   "rain",
+   "snow",
+   "sun"
+  ]
+ },
+ {
+  "slug": "texting-slang",
+  "topic": "Korean texting slang",
+  "h1": "Korean texting slang and abbreviations",
+  "seo": {
+   "title": "Korean Texting Slang: What ㅋㅋ, ㅇㅇ and ㅠㅠ Mean",
+   "description": "What ㅋㅋㅋ, ㅇㅇ, ㅠㅠ, ㄱㅅ and ㄹㅇ mean in Korean texts. The consonant abbreviations and short words Koreans use in KakaoTalk and comments, with example chats."
+  },
+  "answer": {
+   "ko": "ㅋㅋㅋ, ㅇㅇ, ㅠㅠ",
+   "roman": "kekeke, eung-eung, yuyu",
+   "en": "lol, yeah, crying"
+  },
+  "intro": "Korean texts are full of single consonants. ㅋㅋㅋ is laughing (lol), ㅇㅇ means yeah, and ㅠㅠ is a crying face. Most of these are the first letters of a word: ㄱㅅ is 감사 (thanks) and ㅊㅋ is 축하 (congrats). Use them with friends, not with your boss.",
+  "sections": [
+   {
+    "title": "Laughing and feelings",
+    "words": [
+     {
+      "ko": "ㅋㅋㅋ",
+      "roman": "kekeke",
+      "en": "lol",
+      "note": "More ㅋ means funnier.",
+      "phrase": "kekeke"
+     },
+     {
+      "ko": "ㅎㅎ",
+      "roman": "hehe",
+      "en": "hehe, a soft smile",
+      "note": "Warmer and calmer than ㅋㅋ.",
+      "phrase": "hehe"
+     },
+     {
+      "ko": "ㅠㅠ / ㅜㅜ",
+      "roman": "yuyu",
+      "en": "crying face",
+      "note": "Sad, touched, or begging.",
+      "phrase": "yuyu"
+     },
+     {
+      "ko": "ㄷㄷ",
+      "roman": "deol-deol",
+      "en": "shaking, wow",
+      "note": "From 덜덜, trembling.",
+      "phrase": "deol-deol"
+     },
+     {
+      "ko": "헐",
+      "roman": "heol",
+      "en": "OMG, no way",
+      "phrase": "heol"
+     }
+    ]
+   },
+   {
+    "title": "Yes, no and okay",
+    "words": [
+     {
+      "ko": "ㅇㅇ",
+      "roman": "eung-eung",
+      "en": "yeah",
+      "note": "From 응응.",
+      "phrase": "eung-eung"
+     },
+     {
+      "ko": "ㄴㄴ",
+      "roman": "no-no",
+      "en": "no no",
+      "phrase": "no-no"
+     },
+     {
+      "ko": "ㅇㅋ",
+      "roman": "okay",
+      "en": "okay",
+      "phrase": "okay"
+     },
+     {
+      "ko": "ㄱㄱ",
+      "roman": "go-go",
+      "en": "let's go",
+      "phrase": "go-go"
+     },
+     {
+      "ko": "ㅇㅈ",
+      "roman": "injeong",
+      "en": "agreed, true",
+      "note": "From 인정, \"I admit it\".",
+      "phrase": "injeong"
+     },
+     {
+      "ko": "ㄹㅇ",
+      "roman": "real",
+      "en": "for real",
+      "note": "From 리얼.",
+      "phrase": "real"
+     }
+    ]
+   },
+   {
+    "title": "Thanks, sorry, hi and bye",
+    "words": [
+     {
+      "ko": "ㄱㅅ",
+      "roman": "gamsa",
+      "en": "thanks",
+      "note": "From 감사.",
+      "phrase": "gamsa"
+     },
+     {
+      "ko": "ㅈㅅ",
+      "roman": "joesong",
+      "en": "sorry",
+      "note": "From 죄송.",
+      "phrase": "joesong"
+     },
+     {
+      "ko": "ㅊㅋ",
+      "roman": "chukka",
+      "en": "congrats",
+      "note": "From 축하.",
+      "phrase": "chukka"
+     },
+     {
+      "ko": "ㅎㅇ",
+      "roman": "hai",
+      "en": "hi",
+      "note": "From 하이."
+     },
+     {
+      "ko": "ㅂㅂ",
+      "roman": "bai-bai",
+      "en": "bye bye",
+      "phrase": "bai-bai"
+     },
+     {
+      "ko": "ㅅㄱ",
+      "roman": "sugo",
+      "en": "good work",
+      "note": "From 수고, said at the end of a game or shift."
+     }
+    ]
+   },
+   {
+    "title": "Shortened words",
+    "words": [
+     {
+      "ko": "넘",
+      "roman": "neom",
+      "en": "so, too",
+      "note": "Short for 너무."
+     },
+     {
+      "ko": "걍",
+      "roman": "gyang",
+      "en": "just",
+      "note": "Short for 그냥."
+     },
+     {
+      "ko": "낼",
+      "roman": "nael",
+      "en": "tomorrow",
+      "note": "Short for 내일."
+     },
+     {
+      "ko": "젤",
+      "roman": "jel",
+      "en": "the most",
+      "note": "Short for 제일."
+     },
+     {
+      "ko": "생축",
+      "roman": "saengchuk",
+      "en": "happy birthday",
+      "note": "Short for 생일 축하."
+     },
+     {
+      "ko": "갑분싸",
+      "roman": "gapbunssa",
+      "en": "the mood suddenly died",
+      "phrase": "gapbunssa"
+     },
+     {
+      "ko": "ㅁㅊ",
+      "roman": "m-ch",
+      "en": "crazy, insane",
+      "note": "From 미친. Often means amazing."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Confirming plans",
+    "en": "OK, see you tomorrow.",
+    "chips": [
+     [
+      {
+       "t": "ㅇㅋ",
+       "g": "OK"
+      }
+     ],
+     [
+      {
+       "t": "낼",
+       "g": "tomorrow (short)"
+      }
+     ],
+     [
+      {
+       "t": "봐",
+       "g": "see (you)",
+       "base": "보다"
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Reacting to news",
+    "en": "No way, for real? lol",
+    "chips": [
+     [
+      {
+       "t": "헐",
+       "g": "no way"
+      }
+     ],
+     [
+      {
+       "t": "ㄹㅇ",
+       "g": "for real"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "ㅋㅋㅋ",
+       "g": "lol"
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Running late",
+    "en": "Sorry I'm late.",
+    "chips": [
+     [
+      {
+       "t": "늦어서",
+       "g": "because I'm late",
+       "base": "늦다"
+      }
+     ],
+     [
+      {
+       "t": "ㅈㅅ",
+       "g": "sorry"
+      }
+     ],
+     [
+      {
+       "t": "ㅠㅠ",
+       "g": "crying face"
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "A single ㅇ or a flat ㅇㅇ can read as cold or annoyed. Add ㅋㅋ or a softer word if you want to sound friendly.",
+   "ㅋ and ㅎ are not the same laugh. ㅋㅋㅋ is laughing at something funny. ㅎㅎ is a polite smile and can feel a little distant.",
+   "Abbreviations are for friends and group chats. With teachers, bosses or anyone older, type the full words."
+  ],
+  "faq": [
+   {
+    "q": "What does ㅋㅋㅋ mean?",
+    "a": "It is laughing, like lol or haha. ㅋ is the sound k, so it reads like \"kekeke\"."
+   },
+   {
+    "q": "What does ㅠㅠ mean?",
+    "a": "It is a crying face: the vertical lines are tears. People use it for sad, moved, or \"please\"."
+   },
+   {
+    "q": "What does ㅇㅇ mean?",
+    "a": "It means yeah or okay, short for 응응. On its own it can sound a bit flat."
+   }
+  ],
+  "related": [
+   "swear-words",
+   "days-of-the-week",
+   "family"
+  ],
+  "sayings": [
+   "okay",
+   "funny",
+   "thank-you",
+   "sorry"
+  ]
+ },
+ {
+  "slug": "swear-words",
+  "topic": "Korean swear words",
+  "h1": "Korean swear words, curses and insults",
+  "seo": {
+   "title": "Korean Swear Words: Curses and Insults Explained (씨발)",
+   "description": "씨발, 개새끼, 존나, 병신: the Korean curse words you hear in K-dramas, games and comments. What each one means, how strong it is, and the mild words you can say instead."
+  },
+  "answer": {
+   "ko": "씨발",
+   "roman": "ssibal",
+   "en": "close to \"f***\""
+  },
+  "intro": "The Korean swear word you will hear most is 씨발 (ssibal), which works a lot like \"f***\" in English. 개새끼 (gaesaekki) and 병신 (byeongsin) are insults aimed at a person and hit harder. Below they are sorted from strongest to mildest, so you know what you are hearing in dramas and games and what never to say to a friend's parents.",
+  "sections": [
+   {
+    "title": "The strongest ones",
+    "note": "Say these to a stranger and you are starting a fight.",
+    "words": [
+     {
+      "ko": "씨발",
+      "roman": "ssibal",
+      "en": "f***",
+      "note": "The all-purpose curse. Said alone when something goes wrong, or in front of a word for emphasis. Also spelled shibal or sibal."
+     },
+     {
+      "ko": "개새끼",
+      "roman": "gaesaekki",
+      "en": "son of a b****",
+      "note": "Literally \"a dog's pup\". Always aimed at a person, and one of the worst things you can call someone."
+     },
+     {
+      "ko": "병신",
+      "roman": "byeongsin",
+      "en": "f***ing idiot",
+      "note": "Originally a slur for a disabled person, which is why it stings. Very strong."
+     },
+     {
+      "ko": "좆까",
+      "roman": "jotkka",
+      "en": "f*** off",
+      "note": "Built on 좆, a crude word for penis. Very vulgar."
+     },
+     {
+      "ko": "좆같다",
+      "roman": "jotgatda",
+      "en": "it f***ing sucks",
+      "note": "Used about a situation, not a person. Just as crude as 좆까."
+     },
+     {
+      "ko": "미친년",
+      "roman": "michinnyeon",
+      "en": "crazy b****",
+      "note": "미친 (crazy) plus 년, a nasty word for a woman. Strong and sexist."
+     }
+    ]
+   },
+   {
+    "title": "Rude, but you hear them everywhere",
+    "note": "Common among friends, in games and in comments. Still not for family dinner.",
+    "words": [
+     {
+      "ko": "존나",
+      "roman": "jonna",
+      "en": "f***ing (very)",
+      "note": "An intensifier: 존나 맛있어 means \"f***ing delicious\". Young people use it constantly, but it is crude."
+     },
+     {
+      "ko": "미친놈",
+      "roman": "michinnom",
+      "en": "crazy bastard",
+      "note": "놈 means \"guy\" in a rude way. Friends say it when someone does something wild."
+     },
+     {
+      "ko": "새끼",
+      "roman": "saekki",
+      "en": "bastard",
+      "note": "Means a baby animal. Rude about a person, though close guy friends use it as a rough \"dude\"."
+     },
+     {
+      "ko": "지랄",
+      "roman": "jiral",
+      "en": "bulls***, throwing a fit",
+      "note": "지랄하지 마 means \"cut the crap\" or \"stop freaking out\"."
+     },
+     {
+      "ko": "또라이",
+      "roman": "ttorai",
+      "en": "psycho, nutjob",
+      "note": "For someone who acts crazy. Rude, but sometimes half a joke."
+     },
+     {
+      "ko": "엿 먹어",
+      "roman": "yeot meogeo",
+      "en": "screw you",
+      "note": "Literally \"eat taffy\". The Korean version of the middle finger."
+     },
+     {
+      "ko": "꺼져",
+      "roman": "kkeojyeo",
+      "en": "get lost",
+      "note": "Harsh, said to make someone leave.",
+      "phrase": "kkeojyeo"
+     },
+     {
+      "ko": "닥쳐",
+      "roman": "dakchyeo",
+      "en": "shut up",
+      "note": "Much harsher than English \"shut up\" between friends.",
+      "phrase": "dakchyeo"
+     }
+    ]
+   },
+   {
+    "title": "Mild ones you can say on TV",
+    "note": "Frustrated, not cruel. These are fine in most company.",
+    "words": [
+     {
+      "ko": "아 씨",
+      "roman": "a ssi",
+      "en": "ugh, dammit",
+      "note": "씨발 cut off halfway. You hear it in dramas all the time."
+     },
+     {
+      "ko": "아이씨",
+      "roman": "aissi",
+      "en": "argh",
+      "note": "The same cut-off curse, stretched out.",
+      "phrase": "aish"
+     },
+     {
+      "ko": "젠장",
+      "roman": "jenjang",
+      "en": "damn it",
+      "note": "Old-fashioned and safe for TV."
+     },
+     {
+      "ko": "제기랄",
+      "roman": "jegiral",
+      "en": "damn it",
+      "note": "Like 젠장, a bit stronger and a bit dated."
+     },
+     {
+      "ko": "바보",
+      "roman": "babo",
+      "en": "idiot, dummy",
+      "note": "Mild. Couples and friends say it playfully."
+     },
+     {
+      "ko": "멍청이",
+      "roman": "meongcheongi",
+      "en": "stupid, airhead",
+      "note": "Rude but childish, not a real curse."
+     },
+     {
+      "ko": "짜증나",
+      "roman": "jjajeungna",
+      "en": "so annoying",
+      "note": "Not a curse at all, but it is what people say instead of one.",
+      "phrase": "jjajeungna"
+     }
+    ]
+   },
+   {
+    "title": "Texting and censored versions",
+    "note": "How people swear in chats and get past filters.",
+    "words": [
+     {
+      "ko": "ㅅㅂ",
+      "roman": "s-b",
+      "en": "f***",
+      "note": "The first letters of 씨발."
+     },
+     {
+      "ko": "ㅈㄴ",
+      "roman": "j-n",
+      "en": "f***ing (very)",
+      "note": "The first letters of 존나."
+     },
+     {
+      "ko": "ㅁㅊ",
+      "roman": "m-ch",
+      "en": "crazy",
+      "note": "The first letters of 미친, often for something amazing: ㅁㅊ 너무 예뻐."
+     },
+     {
+      "ko": "ㅂㅅ",
+      "roman": "b-s",
+      "en": "idiot",
+      "note": "The first letters of 병신. Still offensive."
+     },
+     {
+      "ko": "18",
+      "roman": "sip-pal",
+      "en": "f***",
+      "note": "Read in Korean as 십팔 (sip-pal), which sounds like 씨발."
+     },
+     {
+      "ko": "개-",
+      "roman": "gae-",
+      "en": "super, f***ing",
+      "note": "개 (dog) in front of a word makes it extreme: 개웃겨 (so funny), 개좋아 (so good). Slangy, not very rude now."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Dropping your phone in a K-drama",
+    "en": "Ugh, dammit. This is so annoying.",
+    "chips": [
+     [
+      {
+       "t": "아",
+       "g": "ugh"
+      }
+     ],
+     [
+      {
+       "t": "씨",
+       "g": "dammit (cut-off curse)"
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "짜증나",
+       "g": "annoying",
+       "base": "짜증나다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Friends in a game chat",
+    "en": "That's so f***ing funny lol",
+    "chips": [
+     [
+      {
+       "t": "개",
+       "g": "super (slang)"
+      },
+      {
+       "t": "웃겨",
+       "g": "funny",
+       "base": "웃기다"
+      }
+     ],
+     [
+      {
+       "t": "ㅋㅋㅋ",
+       "g": "lol"
+      }
+     ]
+    ]
+   },
+   {
+    "context": "The villain in a revenge drama",
+    "en": "Get lost, you crazy bastard.",
+    "chips": [
+     [
+      {
+       "t": "꺼져",
+       "g": "get lost",
+       "base": "꺼지다"
+      }
+     ],
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "미친놈",
+       "g": "crazy bastard"
+      },
+      {
+       "t": "아",
+       "g": "calling someone",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "How strong a word lands depends on who says it to whom. Friends throw 새끼 and 존나 around all day. The same words to a stranger or an older person can end in a real fight.",
+   "Korean TV bleeps or blurs these and subtitles soften them. When a character mutters 아 씨, they are cutting off 씨발 halfway.",
+   "Insults almost always come in casual speech (반말). Saying something rude with a polite 요 ending does not soften it. It sounds cold and sarcastic."
+  ],
+  "faq": [
+   {
+    "q": "What does ssibal mean?",
+    "a": "씨발 (ssibal, also spelled shibal or sibal) is the most common Korean swear word. It works like \"f***\": shouted when something goes wrong, or put in front of a word for emphasis. It is very rude."
+   },
+   {
+    "q": "How do you say \"f*** you\" in Korean?",
+    "a": "There is no word-for-word match. People say 엿 먹어 (yeot meogeo, literally \"eat taffy\"), 좆까 (jotkka), or just 씨발. All of them are very rude."
+   },
+   {
+    "q": "What does 18 mean in a Korean text?",
+    "a": "Read with Korean numbers, 18 is 십팔 (sip-pal), which sounds like 씨발. People type it as a censored curse."
+   },
+   {
+    "q": "Is 바보 a bad word?",
+    "a": "No. 바보 (babo) means dummy or silly. Couples and friends say it playfully, and it is fine on TV."
+   }
+  ],
+  "related": [
+   "texting-slang",
+   "family",
+   "numbers"
+  ],
+  "sayings": [
+   "shut-up",
+   "stupid",
+   "crazy",
+   "i-hate-you",
+   "go-away"
+  ]
+ }
+]
