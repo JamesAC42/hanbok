@@ -513,6 +513,10 @@
     flex-direction: column;
     gap: .25rem;
 
+    li {
+        min-width: 0;
+    }
+
     li:nth-child(odd) .recentItem {
         background: var(--bp-soft);
     }
@@ -522,6 +526,7 @@
     display: flex;
     flex-direction: column;
     gap: .15rem;
+    min-width: 0;
     padding: .7rem .9rem;
     border-radius: 14px;
     border: 2px solid transparent;
@@ -533,22 +538,40 @@
     }
 }
 
+// Long sentences and translations wrap (up to two lines each) instead of
+// stretching the card sideways. Korean, Japanese and Chinese
+// text, and long unbroken strings like URLs, can break anywhere.
+.recentText,
+.recentMeta {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
 .recentText {
     font-family: var(--font-kr-sans), var(--font-display);
     font-weight: 500;
     font-size: 1.05rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    line-height: 1.4;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+}
+
+// Korean only: break at spaces, not mid-word. Japanese and Chinese have no
+// spaces, so they keep the normal line breaking.
+.keepWords {
+    word-break: keep-all;
 }
 
 .recentMeta {
     font-size: .84rem;
     font-weight: 600;
     color: var(--bp-ink2);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
 }
 
 // Words
@@ -896,6 +919,10 @@ a.statTile {
     @include bp-press(var(--bp-und), var(--bp-und-d));
     font-size: .82rem;
     padding: .6rem 1rem;
+    // Fit narrow phones: wrap instead of sticking out of the card.
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
 }
 
 .speakCard {
@@ -982,6 +1009,10 @@ a.statTile {
     @include bp-press(var(--bp-purple), var(--bp-purple-d));
     font-size: .82rem;
     padding: .6rem 1rem;
+    // Fit narrow phones: wrap instead of sticking out of the card.
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
 }
 
 .speakLink {
@@ -1062,6 +1093,10 @@ a.statTile {
     @include bp-press(var(--bp-pink-d), color-mix(in srgb, var(--bp-pink-d) 72%, #000));
     font-size: .82rem;
     padding: .6rem 1rem;
+    // Fit narrow phones: wrap instead of sticking out of the card.
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
 }
 
 .tutorButton {

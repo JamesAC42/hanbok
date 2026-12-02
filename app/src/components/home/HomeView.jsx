@@ -24,6 +24,9 @@ import { track } from '@/lib/analytics';
 
 const SECONDS_PER_CARD = 8;
 
+// Korean wraps at spaces (not mid-word) in the recent list.
+const HANGUL = /[\uAC00-\uD7A3]/;
+
 const greetingFor = (date) => {
     const hour = date.getHours();
     if (hour < 5) return 'Up late';
@@ -395,10 +398,11 @@ const RecentWork = ({ items }) => (
                 {items.map(item => {
                     const isSentence = item.type === 'sentence';
                     const href = isSentence ? sentenceHref(item) : `/extended-text/${item.textId}`;
+                    const label = isSentence ? item.text : (item.title || item.text);
                     return (
                         <li key={`${item.type}-${item.sentenceId || item.textId}`}>
                             <Link href={href} className={styles.recentItem}>
-                                <span className={styles.recentText}>{isSentence ? item.text : (item.title || item.text)}</span>
+                                <span className={`${styles.recentText} ${HANGUL.test(label) ? styles.keepWords : ''}`}>{label}</span>
                                 <span className={styles.recentMeta}>
                                     {isSentence ? (item.translation || 'Sentence') : `Paragraph · ${plural(item.sentenceCount || 0, 'sentence')}`}
                                 </span>
