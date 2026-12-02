@@ -16,6 +16,23 @@
     @media (max-width: 1000px) {
         padding: 0 .9rem 0 4.25rem;
     }
+
+    // Narrow phones (360-400px): logo, two pills and the settings button
+    // didn't fit, so the settings button was pushed off the right edge.
+    @media (max-width: 420px) {
+        gap: .4rem;
+        padding: 0 .6rem 0 3.9rem;
+
+        .brand {
+            font-size: 1.35rem;
+            gap: .3rem;
+        }
+
+        .pill {
+            padding: .25rem .5rem;
+            gap: .25rem;
+        }
+    }
 }
 
 .brand {
@@ -71,6 +88,7 @@
 }
 
 .settingsButton {
+    flex: none;
     display: grid;
     place-items: center;
     width: 2.6rem;
