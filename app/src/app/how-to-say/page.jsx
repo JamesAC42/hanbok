@@ -34,7 +34,8 @@ export default function HowToSayIndex() {
                     <p className={styles.dek}>
                         {sayings.length} everyday things to say, each with the casual, polite and formal version and
                         examples you can tap. Wondering what a word you heard means instead? Try{' '}
-                        <Link href="/phrases">Korean phrases</Link>.
+                        <Link href="/phrases">Korean phrases</Link>. Need a whole set of words, like numbers or colors? See{' '}
+                        <Link href="/korean-words">Korean word lists</Link>.
                     </p>
                 </div>
             </header>

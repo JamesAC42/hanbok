@@ -1,0 +1,73 @@
+@import '../variables.module.scss';
+
+// Korean word list pages (/korean-words): word cards instead of a table, so
+// long notes stay readable on a phone.
+
+$two-up: 760px;
+
+// The hero's headline words are a short list, not one word: keep them smaller than a phrase page.
+p.heroWords b {
+    font-size: 2.4rem;
+
+    @media (min-width: $two-up) { font-size: 3.4rem; }
+}
+
+.sectionNote {
+    color: var(--bp-ink2);
+    margin-top: -.25rem;
+}
+
+.words {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+
+    @media (min-width: $two-up) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.word {
+    @include bp-card;
+    border-radius: 16px;
+    padding: .85rem 1.1rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .1rem 1rem;
+    align-items: baseline;
+}
+
+.ko {
+    font-family: var(--font-kr-sans);
+    font-size: 1.45rem;
+    font-weight: 800;
+    line-height: 1.2;
+    word-break: keep-all;
+    color: var(--foreground);
+}
+
+.en {
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--foreground);
+    text-align: right;
+}
+
+.roman {
+    grid-column: 1 / -1;
+    @include bp-label;
+    text-transform: none;
+    letter-spacing: .02em;
+    font-size: .85rem;
+}
+
+.word .note {
+    grid-column: 1 / -1;
+    margin: .3rem 0 0 !important;
+    font-size: .95rem;
+    line-height: 1.5;
+    color: var(--bp-ink2);
+
+    a { font-weight: 700; white-space: nowrap; }
+}

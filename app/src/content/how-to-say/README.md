@@ -8,6 +8,7 @@ Review every Korean sentence by hand before shipping.
 {
   "slug": "i-love-you",              // URL: the English phrase, lowercase, hyphens
   "english": "I love you",           // the phrase as people type it into Google
+  "seo": { "title": "...", "description": "..." }, // optional; hand-written for top pages by Search Console impressions
   "category": "love",                // greetings | polite | feelings | love | celebrate | people | reactions | travel
   "answer": { "ko": "사랑해요", "roman": "saranghaeyo", "en": "I love you" },  // the one to use if you learn one
   "intro": "...",                    // 2-3 sentences; the first gives the answer

@@ -34,8 +34,9 @@ export async function generateMetadata({ params }) {
     const s = getSaying(slug);
     if (!s) return {};
     const english = s.english.charAt(0).toUpperCase() + s.english.slice(1);
-    const title = `How to Say "${english}" in Korean (${s.answer.ko})`;
-    const description = `"${s.english}" in Korean is ${s.answer.ko} (${s.answer.roman}). Casual, polite and formal ways to say it, when to use each, and example sentences you can tap to break down.`;
+    // Hand-written seo.title / seo.description (top pages by Search Console impressions) win over the template.
+    const title = s.seo?.title || `How to Say "${english}" in Korean (${s.answer.ko})`;
+    const description = s.seo?.description || `"${s.english}" in Korean is ${s.answer.ko} (${s.answer.roman}). Casual, polite and formal ways to say it, when to use each, and example sentences you can tap to break down.`;
     const url = sayingHref(s);
     return {
         title,
