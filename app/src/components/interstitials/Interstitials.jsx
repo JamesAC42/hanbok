@@ -12,7 +12,7 @@ import ExtensionInterstitial from './ExtensionInterstitial';
 import SpeakInterstitial from './SpeakInterstitial';
 import ComposeInterstitial from './ComposeInterstitial';
 import InstallCard from './InstallCard';
-import { installMode, isIOSSafari, isMobile } from '@/lib/pwa';
+import { installMode, isIOSSafari, isMobile, isPlayStoreApp } from '@/lib/pwa';
 
 const DAY = 24 * 60 * 60 * 1000;
 const DELAY_MS = 6000;
@@ -110,6 +110,12 @@ const loadOffer = async () => {
 // 4. the plans pitch, every PLANS_EVERY_DAYS (free and signed-out only)
 // lib/interstitials.js keeps the shared budget across all of them.
 const pickInterstitial = async (user) => {
+    // Nothing is sold inside the Play Store app, so no plans or deal popups there.
+    if (isPlayStoreApp()) {
+        if (wantsComposeAnnouncement(user)) return { id: COMPOSE_ID, kind: 'compose' };
+        if (wantsSpeakAnnouncement(user)) return { id: SPEAK_ID, kind: 'speak' };
+        return null;
+    }
     const paying = isPayingUser(user);
     const offer = paying ? null : await loadOffer();
     const deal = offer?.deal?.eligible ? offer.deal : null;
@@ -154,7 +160,7 @@ const Interstitials = () => {
     useEffect(() => {
         if (loading || current) return;
         if (!INTERSTITIAL_PAGES.test(pathname || '')) return;
-        const allowed = () => wantsTrialEnded(user) || canShowInterstitial();
+        const allowed = () => (wantsTrialEnded(user) && !isPlayStoreApp()) || canShowInterstitial();
         if (!allowed()) return;
 
         let cancelled = false;

@@ -12,6 +12,37 @@ import ContentPage from '@/components/ContentPage';
 import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
 import Footer from '@/components/Footer';
+import { isPlayStoreApp } from '@/lib/pwa';
+import appBase from '@/styles/pages/extension.module.scss';
+
+const PLAN_NAMES = ['Free', 'Basic', 'Plus'];
+
+// Inside the Play Store app nothing is sold (Google Play requires its own
+// billing for in-app purchases). People who subscribed on the website keep
+// their plan here.
+const PlayAppPlans = ({ user }) => (
+    <div className={appBase.page}>
+        <div className={appBase.content}>
+            <section className={appBase.hero}>
+                <Mascot pose="wave" size={130} className={appBase.heroMascot} />
+                <div className={appBase.heroText}>
+                    <span className={appBase.eyebrow}>Your plan</span>
+                    <h1>Plans aren&apos;t sold in the app</h1>
+                    <p>
+                        {user
+                            ? `You're on ${PLAN_NAMES[user.tier] || 'Free'}. Everything in your plan works here, the same as on the website.`
+                            : 'Sign in with your Hanbok account and everything in your plan works here, the same as on the website.'}
+                    </p>
+                    {!user && (
+                        <div className={appBase.heroActions}>
+                            <a href="/login" className={`${appBase.installButton} ${appBase.installBig}`}>Sign in</a>
+                        </div>
+                    )}
+                </div>
+            </section>
+        </div>
+    </div>
+);
 
 // "Monday, November 2"
 const carryOverLabel = (iso) => new Date(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
@@ -81,6 +112,8 @@ const Pricing = () => {
     // On the no-card trial: when billing would start if they pick a plan now.
     const [carryOverEnd, setCarryOverEnd] = useState(null);
     const [openFaqIndex, setOpenFaqIndex] = useState(null);
+    const [playApp, setPlayApp] = useState(false);
+    useEffect(() => { setPlayApp(isPlayStoreApp()); }, []);
     const { t } = useLanguage();
     // Newer lines fall back to English until they're translated.
     const tl = (key, fallback) => { const value = t(key); return !value || value === key ? fallback : value; };
@@ -239,6 +272,8 @@ const Pricing = () => {
             </>
         );
     };
+
+    if (playApp) return <Shell><PlayAppPlans user={user} /></Shell>;
 
     return (
         <Shell>
