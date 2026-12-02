@@ -194,11 +194,15 @@ const SentenceForm = ({
 
     useEffect(() => {
         if (typeof window === 'undefined') return;
-        if (window.matchMedia?.('(pointer: coarse)').matches) {
-            setCameraMode('phone');
+        const coarse = window.matchMedia?.('(pointer: coarse)').matches;
+        const canStream = !!navigator.mediaDevices?.getUserMedia;
+        // Phones use our in-page viewfinder too: handing off to the camera
+        // app lets Android reload the tab and lose the photo.
+        if (coarse) {
+            setCameraMode(canStream ? 'webcam' : 'phone');
             return;
         }
-        if (!navigator.mediaDevices?.getUserMedia || !navigator.mediaDevices.enumerateDevices) return;
+        if (!canStream || !navigator.mediaDevices.enumerateDevices) return;
         navigator.mediaDevices.enumerateDevices()
             .then((devices) => {
                 if (devices.some((d) => d.kind === 'videoinput')) setCameraMode('webcam');
@@ -208,7 +212,9 @@ const SentenceForm = ({
 
     const addImage = async (file, via) => {
         if (!file) return;
-        if (!file.type.startsWith('image/')) {
+        // Camera apps sometimes report no type or application/octet-stream,
+        // so only refuse files that are clearly something else.
+        if (/^(video|audio|text)\//.test(file.type) || file.type === 'application/pdf') {
             setError({
                 type: 'invalid_file',
                 message: t('sentenceForm.errors.invalid_file')
@@ -216,7 +222,7 @@ const SentenceForm = ({
             return;
         }
         // Big photos are shrunk to fit; only unreadable ones are refused.
-        const dataUrl = await fileToSizedDataUrl(file, MAX_IMAGE_SIZE);
+        const dataUrl = await fileToSizedDataUrl(file, MAX_IMAGE_SIZE).catch(() => null);
         if (!dataUrl) {
             setError({
                 type: 'file_too_large',
@@ -261,7 +267,7 @@ const SentenceForm = ({
         track('image_added', { via: 'webcam' });
     };
 
-    // Permission denied or the camera is busy: fall back to picking a file.
+    // Permission denied or the camera is busy: say so and suggest uploading.
     const handleWebcamUnavailable = () => {
         setWebcamOpen(false);
         setError({ type: 'camera_unavailable', message: t('sentenceForm.camera.unavailable') });

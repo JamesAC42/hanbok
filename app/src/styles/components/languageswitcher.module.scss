@@ -3,7 +3,9 @@
 // Language picker: a white pressable button that opens a menu card.
 .languageSwitcherOuter {
     position: relative;
-    z-index: 1001;
+    // High enough for the menu to cover the page below it, but under the
+    // mobile sidebar's backdrop (999).
+    z-index: 30;
     font-family: var(--font-display);
 }
 

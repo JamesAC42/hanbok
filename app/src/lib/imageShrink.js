@@ -53,7 +53,9 @@ export function drawToJpeg(source, width, height, maxBytes) {
 // Small images pass through untouched. Returns null if it can't be read.
 export async function fileToSizedDataUrl(file, maxBytes) {
     const original = await readAsDataUrl(file);
-    if (file.size <= maxBytes) return original;
+    // Some Android camera apps hand back a file with no type; redraw those
+    // so the server always gets a real image/jpeg data URL.
+    if (file.size <= maxBytes && file.type.startsWith('image/')) return original;
     try {
         const img = await loadImage(original);
         return drawToJpeg(img, img.naturalWidth, img.naturalHeight, maxBytes);
