@@ -3,6 +3,7 @@ const assert = require('node:assert');
 const {
     isLifetimePrice, hasLifetime, amountFromPrice, salePrice, getLifetimeOffer,
     resetLifetimeCache, lifetimeUpdate, subscriptionAfterLifetime,
+    scheduledSale, saleCouponId, saleName,
 } = require('../utils/lifetime');
 const { resetDealCache } = require('../utils/yearlyDeal');
 const { trialEndsAt, isPaying } = require('../utils/autoTrial');
@@ -83,4 +84,28 @@ test('a leftover no-card trial does not end lifetime Plus', () => {
     const user = { tier: 2, autoTrial: { endsAt: new Date(NOW + 86400000) }, lifetime: { purchasedAt: new Date(NOW) } };
     assert.strictEqual(trialEndsAt(user), null);
     assert.strictEqual(isPaying(user), true);
+});
+
+test('LIFETIME_SALES picks the sale that started most recently', () => {
+    const e = { LIFETIME_SALES: '2026-12-26T05:00:00Z|ny|New Year sale, 2027-02-01T05:00:00Z|lny|Lunar New Year sale, junk', LIFETIME_SALE_COUPON_ID: 'fallback' };
+    assert.strictEqual(scheduledSale(e, Date.parse('2026-12-20T00:00:00Z')), null);
+    assert.strictEqual(saleCouponId(e, Date.parse('2026-12-20T00:00:00Z')), 'fallback');
+    assert.strictEqual(saleCouponId(e, Date.parse('2026-12-27T00:00:00Z')), 'ny');
+    assert.strictEqual(saleName(e, Date.parse('2026-12-27T00:00:00Z')), 'New Year sale');
+    assert.strictEqual(saleCouponId(e, Date.parse('2027-02-02T00:00:00Z')), 'lny');
+    assert.strictEqual(saleName(e, Date.parse('2027-02-02T00:00:00Z')), 'Lunar New Year sale');
+});
+
+test('a scheduled sale shows only from its start until its coupon ends', async () => {
+    const e = env({ LIFETIME_SALES: '2026-12-26T05:00:00Z|ny|New Year sale' });
+    const coupon = { id: 'ny', valid: true, amount_off: 5000, duration: 'once', redeem_by: Date.parse('2027-01-03T04:59:00Z') / 1000 };
+    const deps = { retrievePrice: async () => price, retrieveCoupon: async () => coupon };
+    fresh();
+    assert.strictEqual((await getLifetimeOffer(deps, e, Date.parse('2026-12-25T00:00:00Z'))).sale, null);
+    fresh();
+    const during = await getLifetimeOffer(deps, e, Date.parse('2026-12-28T00:00:00Z'));
+    assert.strictEqual(during.sale.price, 149);
+    assert.strictEqual(during.sale.name, 'New Year sale');
+    fresh();
+    assert.strictEqual((await getLifetimeOffer(deps, e, Date.parse('2027-01-04T00:00:00Z'))).sale, null);
 });

@@ -3,14 +3,34 @@
 // and a sale is read from LIFETIME_SALE_COUPON_ID (its "Redeem by" date is the
 // countdown), so the site can't show a price Stripe won't charge.
 // SALE_NAME ("Lunar New Year sale") labels the banner; optional.
+// LIFETIME_SALES schedules sales ahead of time, so nobody has to merge on a
+// holiday: "start|couponId|name" entries, comma-separated, e.g.
+// "2026-12-26T05:00:00Z|abc|New Year sale,2027-02-01T05:00:00Z|def|Lunar New Year sale".
+// The entry that started most recently runs until its coupon's "Redeem by".
 const { getCouponDeal } = require('./yearlyDeal');
 
 const CACHE_MS = 10 * 60 * 1000;
 const priceCache = new Map(); // priceId -> { at, raw }
 
 const lifetimePriceId = (env = process.env) => env.LIFETIME_PRICE_ID || null;
-const saleCouponId = (env = process.env) => env.LIFETIME_SALE_COUPON_ID || null;
-const saleName = (env = process.env) => (env.SALE_NAME || '').trim() || null;
+const parseSales = (raw) => String(raw || '').split(',').map((entry) => {
+    const [start, couponId, name] = entry.split('|').map((part) => (part || '').trim());
+    const startsAt = Date.parse(start);
+    return couponId && Number.isFinite(startsAt) ? { startsAt, couponId, name: name || null } : null;
+}).filter(Boolean);
+
+// The scheduled sale that has started most recently, or null.
+const scheduledSale = (env = process.env, now = Date.now()) => parseSales(env.LIFETIME_SALES)
+    .filter((sale) => sale.startsAt <= now)
+    .sort((a, b) => b.startsAt - a.startsAt)[0] || null;
+
+const saleCouponId = (env = process.env, now = Date.now()) =>
+    scheduledSale(env, now)?.couponId || env.LIFETIME_SALE_COUPON_ID || null;
+const saleName = (env = process.env, now = Date.now()) => {
+    const scheduled = scheduledSale(env, now);
+    if (scheduled) return scheduled.name;
+    return (env.SALE_NAME || '').trim() || null;
+};
 
 const isLifetimePrice = (priceId, env = process.env) => !!priceId && priceId === lifetimePriceId(env);
 
@@ -51,10 +71,10 @@ const getLifetimeOffer = async ({ retrievePrice, retrieveCoupon }, env = process
     if (!priceId) return null;
     const price = await getPriceAmount(priceId, retrievePrice, now);
     if (!price) return null;
-    const deal = await getCouponDeal(saleCouponId(env), retrieveCoupon, now);
+    const deal = await getCouponDeal(saleCouponId(env, now), retrieveCoupon, now);
     const discounted = deal ? salePrice(price.amount, deal) : null;
     const sale = deal && discounted !== null && discounted < price.amount
-        ? { couponId: deal.couponId, percentOff: deal.percentOff, amountOff: deal.amountOff, endsAt: deal.endsAt, price: discounted, name: saleName(env) }
+        ? { couponId: deal.couponId, percentOff: deal.percentOff, amountOff: deal.amountOff, endsAt: deal.endsAt, price: discounted, name: saleName(env, now) }
         : null;
     return { ...price, sale };
 };
@@ -85,7 +105,7 @@ const subscriptionAfterLifetime = (subscription) => {
 };
 
 module.exports = {
-    lifetimePriceId, saleCouponId, saleName, isLifetimePrice, hasLifetime,
+    lifetimePriceId, parseSales, scheduledSale, saleCouponId, saleName, isLifetimePrice, hasLifetime,
     amountFromPrice, salePrice, getLifetimeOffer, resetLifetimeCache,
     lifetimeUpdate, subscriptionAfterLifetime,
 };
