@@ -7,7 +7,8 @@ const Button = ({
   type = 'button',
   disabled = false,
   className = '',
-  variant = 'primary'
+  variant = 'primary',
+  ...rest
 }) => {
   return (
     <button
@@ -15,7 +16,7 @@ const Button = ({
       onClick={onClick}
       disabled={disabled}
       className={`${styles.button} ${styles[variant]} ${className}`}
-
+      {...rest}
     >
       {children}
     </button>
