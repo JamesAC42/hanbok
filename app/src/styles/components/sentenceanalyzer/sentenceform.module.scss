@@ -85,11 +85,16 @@
 
 .modeToggle {
     display: inline-flex;
+    align-items: stretch;
     gap: .3rem;
     padding: .25rem;
     border-radius: 14px;
     border: 2px solid var(--bp-line);
     background: var(--background);
+    // Same height and bottom edge as the language picker beside it.
+    box-sizing: border-box;
+    min-height: 2.9rem;
+    box-shadow: 0 3px 0 var(--bp-line);
 
     button {
         cursor: pointer;
