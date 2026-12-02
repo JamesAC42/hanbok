@@ -4,6 +4,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import Mascot from '@/components/Mascot';
 import InterstitialFrame from '@/components/interstitials/InterstitialFrame';
 import { startCheckout, PRICE_IDS } from '@/lib/checkout';
+import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/components/interstitials.module.scss';
 
@@ -38,7 +39,7 @@ export default function CardTrialOffer() {
     const [busy, setBusy] = useState(false);
 
     useEffect(() => {
-        if (!days) return;
+        if (!days || isPlayStoreApp()) return;
         let timer = null;
         const onDone = () => {
             const state = readState();
