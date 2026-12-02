@@ -43,7 +43,7 @@ const overview = async (req, res) => {
         const user = await loadUser(db, req);
         if (!user) return res.json({ ...base, allowance: null });
         const since = new Date(Date.now() - 7 * DAY_MS);
-        const [allowance, weak, week, savedGrammar, mineCount] = await Promise.all([
+        const [allowance, weak, week, savedGrammar, mineCount, everCount] = await Promise.all([
             allowanceFor(db, user),
             weakSpots(db, user.userId, language),
             db.collection('compose_attempts').find(
@@ -52,6 +52,7 @@ const overview = async (req, res) => {
             ).toArray(),
             db.collection('saved_grammar').countDocuments({ userId: user.userId, language }),
             db.collection('sentences').countDocuments({ userId: user.userId, originalLanguage: language }, { limit: 3 }),
+            db.collection('compose_attempts').countDocuments({ userId: user.userId }, { limit: 1 }),
         ]);
         const scores = week.map((a) => a.result?.score).filter(Number.isFinite);
         res.json({
@@ -60,6 +61,9 @@ const overview = async (req, res) => {
             weak,
             week: { answered: scores.length, avgScore: scores.length ? Math.round(scores.reduce((s, x) => s + x, 0) / scores.length) : null },
             has: { grammar: savedGrammar > 0, mine: mineCount >= 3 },
+            // Has this person ever answered a sentence, in any language? The home page shows
+            // the big "new" card until they have.
+            tried: everCount > 0,
         });
     } catch (e) { fail(res, e, 'overview'); }
 };

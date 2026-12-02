@@ -22,6 +22,13 @@ export const updates = [
 // One plain sentence each; `href` is optional.
 export const changelog = [
     {
+        date: '2026-12-01',
+        items: [
+            { text: 'Compose: you get a sentence in your own language, write it in the language you are learning, and get it graded with every fix explained.', href: '/compose' },
+            { text: 'Ask Horangi answers appear as they are written, so you no longer wait for the whole reply.' },
+        ],
+    },
+    {
         date: '2026-10-09',
         items: [
             { text: 'Speak: talk out loud with Horang and Sora in role-play scenes.', href: '/speak' },

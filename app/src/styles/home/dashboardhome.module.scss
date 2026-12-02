@@ -424,6 +424,16 @@
     min-width: 0;
 }
 
+// One column: the cards of both columns become one list, so the "new" Compose
+// card can sit right under the sentence of the day and the analyze box
+// instead of below everything in the first column.
+@media screen and (max-width: 900px) {
+    .columns { display: flex; flex-direction: column; }
+    .column { display: contents; }
+    .column:first-child > :nth-child(-n + 2) { order: -2; }
+    .composePromo { order: -1; }
+}
+
 // Quick input
 
 .quickInput {
@@ -978,6 +988,80 @@ a.statTile {
     font-weight: 800;
     font-size: .88rem;
     color: var(--bp-purple-d);
+}
+
+// Compose: the painting on top for people who haven't tried it, a small card after.
+.composePromo {
+    padding: 0;
+    overflow: hidden;
+    border-color: var(--bp-pink);
+
+    p {
+        margin: .3rem 0 .9rem;
+        font-size: .95rem;
+        font-weight: 600;
+        color: var(--bp-ink2);
+    }
+}
+.composePromoArt {
+    display: block;
+    width: 100%;
+    height: 168px;
+    object-fit: cover;
+    // Keep the open notebook and the magpie in the frame.
+    object-position: 50% 78%;
+    border-bottom: 2px solid var(--bp-line);
+    @media screen and (max-width: 900px) { height: 132px; }
+}
+.composePromoText {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1rem 1.35rem 1.25rem;
+}
+.composePromoTag {
+    padding: .15rem .55rem;
+    border-radius: 99px;
+    background: var(--bp-pink-d);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: .35rem;
+}
+
+.composeCard {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+    background: color-mix(in srgb, var(--bp-pink) 9%, var(--background));
+    border-color: color-mix(in srgb, var(--bp-pink) 45%, var(--background));
+
+    p {
+        margin: .3rem 0 .85rem;
+        font-size: .92rem;
+        font-weight: 600;
+        color: var(--bp-ink2);
+    }
+}
+.composeIcon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    display: grid;
+    place-items: center;
+    background: var(--bp-pink);
+    color: #fff;
+    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, .14);
+    svg { width: 30px; height: 30px; }
+}
+
+.composeButton {
+    @include bp-press(var(--bp-pink-d), color-mix(in srgb, var(--bp-pink-d) 72%, #000));
+    font-size: .82rem;
+    padding: .6rem 1rem;
 }
 
 .tutorButton {

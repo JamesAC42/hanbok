@@ -71,6 +71,36 @@ const countByMeta = (events, type, field) => {
     return countList(map);
 };
 
+// Each place Compose is offered (the sidebar, the link after a breakdown, the home
+// card, the one-time popup): how many people saw it and how many pressed it. Places
+// that are always on screen log no views, so theirs stay null.
+const entryPoints = (events) => {
+    const rows = new Map();
+    const row = (key) => {
+        if (!rows.has(key)) rows.set(key, { key, views: 0, viewers: new Set(), clicks: 0, clickers: new Set() });
+        return rows.get(key);
+    };
+    const who = (e) => e.userId ?? `v:${e.visitorId || 'anon'}`;
+    for (const e of events) {
+        if (e.type === 'promo_view' || e.type === 'announcement_view') {
+            const r = row(e.type === 'announcement_view' ? 'announcement' : String(e.meta?.where ?? 'other'));
+            r.views += 1;
+            r.viewers.add(who(e));
+        } else if (e.type === 'promo_click') {
+            const r = row(String(e.meta?.where ?? 'other'));
+            r.clicks += 1;
+            r.clickers.add(who(e));
+        }
+    }
+    return [...rows.values()].map((r) => ({
+        key: r.key,
+        views: r.views || null,
+        viewers: r.views ? r.viewers.size : null,
+        clicks: r.clicks,
+        clickers: r.clickers.size,
+    })).sort((a, b) => b.clickers - a.clickers || (b.viewers || 0) - (a.viewers || 0));
+};
+
 // Answers grouped by one field: how many, by how many people, and how well.
 const groupAnswers = (answers, keyOf) => {
     const groups = new Map();
@@ -323,6 +353,7 @@ const summarizeCompose = ({ answers, prevAnswers = [], sets: rawSets, prevSets =
             events: eventTable(events, 'page'),
             from: countByMeta(events, 'page_view', 'from'),
             promoWhere: countByMeta(events, 'promo_click', 'where'),
+            entry: entryPoints(events),
         },
         money: {
             paidWriters,
@@ -423,6 +454,9 @@ const snapshotFrom = (c) => ({
     funnel: c.funnel.map((f) => ({ key: f.key, people: f.people })),
     byPlan: c.splits.plan.map((r) => ({ plan: r.key, people: r.people, answers: r.answers })),
     free: c.money.free,
+    // Where people meet Compose: seen and pressed, per entry point.
+    entry: c.found.entry,
+    arrivedFrom: c.found.from,
     limitHits: c.money.limitHits,
     limitPeople: c.money.limitPeople,
     limitViews: c.money.limitViews,

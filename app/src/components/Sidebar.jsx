@@ -7,6 +7,7 @@ import { useState, useEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { speakEvent } from "@/lib/speakEvents";
 import { composeEvent } from "@/lib/composeEvents";
+import { useComposeNew } from "@/lib/composeNew";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAdmin } from "@/contexts/AdminContext";
@@ -166,10 +167,8 @@ function Sidebar() {
         } catch { /* private mode */ }
     }, [pathname]);
 
-    // "New" on Compose for its launch week; it drops off by itself.
-    const COMPOSE_NEW_UNTIL = Date.parse('2026-12-09T00:00:00Z');
-    const [composeNew, setComposeNew] = useState(false);
-    useEffect(() => { setComposeNew(Date.now() < COMPOSE_NEW_UNTIL); }, [COMPOSE_NEW_UNTIL]);
+    // "New" on Compose while it is new; it drops off by itself (lib/composeNew).
+    const composeNew = useComposeNew();
 
     const sections = [
         {

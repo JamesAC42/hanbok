@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { composeEvent } from '@/lib/composeEvents';
+import { composeExample } from '@/lib/composeExamples';
 import styles from '@/styles/pages/compose.module.scss';
 
 // The research behind composition practice, drawn. Real findings only, and
@@ -11,33 +12,6 @@ import styles from '@/styles/pages/compose.module.scss';
 // - Swain (1985, 1993), the output hypothesis, from French immersion in Canada.
 // - Kang & Han (2015), Modern Language Journal: meta-analysis of 21 studies.
 const RECALL = { reread: [83, 40], quizzed: [71, 61] };
-
-// One small sentence per language, reused by the try-it tile and the
-// correction tile. Each wrong option says what it would actually mean.
-const EXAMPLES = {
-    ko: {
-        native: 'I drink coffee.',
-        lead: '저는 ', noun: '커피', after: ' 마셔요.',
-        options: [
-            { p: '가', note: '커피가 마셔요 means the coffee is doing the drinking.' },
-            { p: '를', right: true, note: '를 marks the thing you drink.' },
-            { p: '에', note: '에 marks a place or a time, so it doesn’t fit here.' },
-        ],
-        wrong: '가',
-        why: '를 marks what you drink. 가 would make the coffee the drinker.',
-    },
-    ja: {
-        native: 'I drink coffee.',
-        lead: '私は', noun: 'コーヒー', after: '飲みます。',
-        options: [
-            { p: 'が', note: 'コーヒーが飲みます means the coffee is doing the drinking.' },
-            { p: 'を', right: true, note: 'を marks the thing you drink.' },
-            { p: 'に', note: 'に marks a place, a time or a direction, so it doesn’t fit here.' },
-        ],
-        wrong: 'が',
-        why: 'を marks what you drink. が would make the coffee the drinker.',
-    },
-};
 
 // Slope chart: recall right after studying and a week later.
 // The compact size is drawn on a narrower canvas, so its labels stay readable on a phone.
@@ -146,7 +120,7 @@ export function WhyBar({ onOpen }) {
 }
 
 export default function ComposeWhy({ language, langName, onHide, onStart }) {
-    const ex = EXAMPLES[language];
+    const ex = composeExample(language);
     return (
         <section className={`${styles.why} bp-motion`} aria-labelledby="compose-why">
             <header className={styles.whyHead}>
