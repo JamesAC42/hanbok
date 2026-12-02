@@ -174,7 +174,8 @@ function Sidebar() {
 
     // "Get the app" is pointless inside the installed app.
     const [inApp, setInApp] = useState(false);
-    useEffect(() => { setInApp(isStandalone() || isPlayStoreApp()); }, []);
+    const [playApp, setPlayApp] = useState(false);
+    useEffect(() => { setInApp(isStandalone() || isPlayStoreApp()); setPlayApp(isPlayStoreApp()); }, []);
 
     const sections = [
         {
@@ -299,7 +300,7 @@ function Sidebar() {
                                 <QuotaDisplay compact />
                             </div>
                         )}
-                        {!collapsed && !isAuthenticated && (
+                        {!collapsed && !isAuthenticated && !playApp && (
                             <Link href="/pricing" className={styles.sidebarPlansLink}>
                                 <MynauiSparklesSolid /> {t('sidebar.viewPlans')}
                             </Link>

@@ -2,6 +2,7 @@
 // the weekly limit popup. The server's copies are in createCheckoutSession
 // (plusTrial / yearlyDeal) and handleCheckoutComplete.
 import { track } from '@/lib/analytics';
+import { isPlayStoreApp } from '@/lib/pwa';
 
 export const PRICE_IDS = {
     BASIC_UPGRADE: 'price_1QtCSlDv6kE7GataHOJpDPKT',
@@ -44,6 +45,9 @@ export const takePendingCheckout = () => {
 // Sends a signed-in user straight to Stripe Checkout. Returns false if the
 // session couldn't be created, so the caller can fall back to /pricing.
 export const startCheckout = async (priceId, extra = {}) => {
+    // Nothing is sold inside the Play Store app (Google Play payments policy);
+    // callers fall back to /pricing, which says so.
+    if (isPlayStoreApp()) return false;
     track('checkout_start', { plan: PLAN_BY_PRICE_ID[priceId] || 'unknown', loggedIn: true, ...extra });
     try {
         const response = await fetch('/api/create-checkout-session', {
