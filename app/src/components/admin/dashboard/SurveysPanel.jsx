@@ -57,14 +57,54 @@ const TrialFeedbackCard = ({ data, onOpenUser }) => (
     </section>
 );
 
+// Installing Hanbok as an app (server/controllers/admin/appInstallStats.js).
+const PLATFORM = { android: 'Android', ios: 'iPhone and iPad', desktop: 'Computer' };
+const PLATFORM_COLOR = { android: 'var(--bp-und)', ios: 'var(--bp-read)', desktop: 'var(--bp-gray)' };
+
+const AppInstallCard = ({ data }) => (
+    <section className={styles.card}>
+        <header className={styles.cardHead}>
+            <div>
+                <h2>Hanbok as an app</h2>
+                <p>Last {data.days} days. Installs from the phone card, the /app page and the browser&apos;s own install button. People, not taps.</p>
+            </div>
+        </header>
+        <div className={styles.tiles}>
+            <StatTile label="Installed" accent="var(--bp-und)" value={fmt(data.installs.people)}>
+                <span>{fmt(data.allTime.installs)} all time · {fmt(data.installs.iosStepsShown)} iPhone visitors shown the steps</span>
+            </StatTile>
+            <StatTile label="Opened the app" accent="var(--bp-read)" value={fmt(data.appUse.people)}>
+                <span>{fmt(data.appUse.sessions)} sessions · {fmt(data.allTime.appUsers)} people all time</span>
+            </StatTile>
+            <StatTile label="Install card" accent="var(--bp-keep)" value={pct(data.card.clicked, data.card.seen)}>
+                <span>{fmt(data.card.clicked)} of {fmt(data.card.seen)} tapped Install · {fmt(data.card.dismissed)} closed it</span>
+            </StatTile>
+            <StatTile label="From the Play Store app" accent="var(--bp-purple)" value={fmt(data.appUse.byShell.twa)}>
+                <span>{fmt(data.appUse.byShell.pwa)} from the home screen app</span>
+            </StatTile>
+        </div>
+        <div className={styles.twoCol}>
+            <div>
+                <h3 className={styles.subHead}>Installs by device</h3>
+                <BarList rows={Object.keys(PLATFORM).map((k) => ({ key: k, label: PLATFORM[k], value: data.installs.byPlatform[k] || 0, color: PLATFORM_COLOR[k] }))} empty="No installs yet" />
+            </div>
+            <div>
+                <h3 className={styles.subHead}>Who opens the app</h3>
+                <BarList rows={Object.keys(GROUP).map((k) => ({ key: k, label: GROUP[k], value: data.appUse.byGroup[k] || 0, color: 'var(--bp-read)' }))} empty="Nobody yet" />
+            </div>
+        </div>
+    </section>
+);
+
 const phoneRows = (counts) => Object.keys(PHONE).map((k) => ({ key: k, label: PHONE[k], value: counts[k], color: PHONE_COLOR[k] }));
 
 export default function SurveysPanel({ refreshKey, onForbidden, onLoaded, onOpenUser }) {
     const survey = useAdminData('/api/admin/stats/app-survey', { onForbidden });
     const trialWhy = useAdminData('/api/admin/stats/trial-feedback', { onForbidden });
+    const installs = useAdminData('/api/admin/stats/app-install', { onForbidden });
 
     useEffect(() => {
-        if (refreshKey) { survey.reload(true); trialWhy.reload(true); }
+        if (refreshKey) { survey.reload(true); trialWhy.reload(true); installs.reload(true); }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [refreshKey]);
 
@@ -81,6 +121,7 @@ export default function SurveysPanel({ refreshKey, onForbidden, onLoaded, onOpen
 
     return (
         <div className={`${styles.panel} ${survey.loading ? styles.stale : ''}`}>
+            {installs.data && <AppInstallCard data={installs.data} />}
             {trialWhy.data && <TrialFeedbackCard data={trialWhy.data} onOpenUser={onOpenUser} />}
             <div className={styles.tiles}>
                 <StatTile label="Saw the question" accent="var(--bp-gray)" value={fmt(t.seen)}>
@@ -102,7 +143,7 @@ export default function SurveysPanel({ refreshKey, onForbidden, onLoaded, onOpen
                     <header className={styles.cardHead}>
                         <div>
                             <h2>If Hanbok were an app, would you use it?</h2>
-                            <p>A corner card, shown once per person on a return visit, sharing the popup budget.</p>
+                            <p>The October to December survey card. Retired when the app shipped; these are the final answers.</p>
                         </div>
                     </header>
                     <BarList rows={Object.keys(ANSWER).map((k) => ({ key: k, label: ANSWER[k].label, value: t[k], note: pct(t[k], t.answered), color: ANSWER[k].color }))} empty="No answers yet" />

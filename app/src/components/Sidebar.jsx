@@ -34,6 +34,8 @@ import { MaterialSymbolsSettingsRounded } from "./icons/Settings";
 import { MaterialSymbolsMenuBook } from "./icons/MenuBook";
 import { RiBrain2Fill } from "./icons/Brain";
 import { MaterialSymbolsExtension } from "./icons/Extension";
+import { MaterialSymbolsSmartphoneRounded } from "./icons/Phone";
+import { isPlayStoreApp, isStandalone } from "@/lib/pwa";
 import QuotaDisplay from "./QuotaDisplay";
 import useCardsToday from "@/hooks/useCardsToday";
 
@@ -170,6 +172,10 @@ function Sidebar() {
     // "New" on Compose while it is new; it drops off by itself (lib/composeNew).
     const composeNew = useComposeNew();
 
+    // "Get the app" is pointless inside the installed app.
+    const [inApp, setInApp] = useState(false);
+    useEffect(() => { setInApp(isStandalone() || isPlayStoreApp()); }, []);
+
     const sections = [
         {
             key: 'main',
@@ -199,6 +205,7 @@ function Sidebar() {
             header: label('sidebar.discover', 'Discover'),
             items: [
                 { path: "/lyrics", match: ["/lyrics"], label: t('sidebar.lyrics'), color: 'var(--bp-pink)', icon: <IcSharpQueueMusic /> },
+                ...(inApp ? [] : [{ path: "/app", match: ["/app"], label: label('sidebar.getApp', 'Get the app'), color: 'var(--bp-und)', icon: <MaterialSymbolsSmartphoneRounded /> }]),
                 { path: "/extension", match: ["/extension"], label: label('sidebar.extension', 'Chrome extension'), color: 'var(--bp-read)', icon: <MaterialSymbolsExtension /> },
                 { path: "/feedback", label: t('sidebar.feedback'), color: 'var(--bp-freeze)', icon: <MingcuteCommentFill /> },
                 ...(user && isAdmin(user.email) ? [{ path: "/admin", match: ["/admin"], label: "Admin", color: 'var(--bp-gray)', icon: <MaterialSymbolsSettingsRounded /> }] : []),

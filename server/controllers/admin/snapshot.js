@@ -9,6 +9,7 @@ const { buildOverview, buildEngagement } = require('./stats');
 const { buildRevenue } = require('./revenue');
 const { buildPayers } = require('./payers');
 const { buildCompose, snapshotFrom: composeFrom, planTable: composePlans } = require('./composeStats');
+const { summarizeAppInstalls } = require('./appInstallStats');
 const { PAYING_EXPR } = require('../../utils/autoTrial');
 const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = require('./traffic');
 
@@ -205,7 +206,13 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         ? section(`traffic${days}d`, buildTraffic({ days, tz, now, pageLimit: 100, eventLimit: 100, referrerLimit: 100, withBots: true }))
         : Promise.resolve(null));
 
-    const [week, month, engagement, revenueWeek, revenueMonth, trafficWeek, trafficMonth, channels, autoTrials, usageDepth, payers, composeWeek, composeMonth] = await Promise.all([
+    // Installed app (PWA and Play Store): the last 30 days of install events.
+    const appRows = () => db.collection('app_install_events').find(
+        { at: { $gte: new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000) } },
+        { projection: { event: 1, platform: 1, shell: 1, group: 1, userId: 1, visitorId: 1, at: 1 } },
+    ).toArray();
+
+    const [week, month, engagement, revenueWeek, revenueMonth, trafficWeek, trafficMonth, channels, autoTrials, usageDepth, payers, composeWeek, composeMonth, appInstallRows] = await Promise.all([
         section('overview7d', buildOverview(db, { days: 7, tz })),
         section('overview30d', buildOverview(db, { days: 30, tz })),
         section('engagement', buildEngagement(db, { days: 30, tz })),
@@ -219,7 +226,12 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         section('payers', buildPayers(db, { now: now.getTime() })),
         section('compose7d', buildCompose(db, { days: 7, tz })),
         section('compose30d', buildCompose(db, { days: 30, tz })),
+        section('app', appRows()),
     ]);
+    const appFrom = (days) => {
+        const a = summarizeAppInstalls(appInstallRows, { now, days });
+        return { installs: a.installs, card: a.card, appUse: a.appUse };
+    };
 
     return {
         schema: SCHEMA_VERSION,
@@ -255,6 +267,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
             '7d': composeWeek ? composeFrom(composeWeek) : null,
             '30d': composeMonth ? composeFrom(composeMonth) : null,
         },
+        // Hanbok as an installed app: installs, the install card, and sessions opened from the app.
+        app: appInstallRows ? { '7d': appFrom(7), '30d': appFrom(30) } : null,
         errors,
     };
 };

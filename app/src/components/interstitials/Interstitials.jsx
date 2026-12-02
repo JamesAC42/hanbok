@@ -11,7 +11,8 @@ import PlansInterstitial from './PlansInterstitial';
 import ExtensionInterstitial from './ExtensionInterstitial';
 import SpeakInterstitial from './SpeakInterstitial';
 import ComposeInterstitial from './ComposeInterstitial';
-import AppSurveyCard from './AppSurveyCard';
+import InstallCard from './InstallCard';
+import { installMode, isIOSSafari, isMobile } from '@/lib/pwa';
 
 const DAY = 24 * 60 * 60 * 1000;
 const DELAY_MS = 6000;
@@ -24,8 +25,20 @@ const EXTENSION_ID = 'extension-2026-10';
 const SPEAK_ID = '2026-10-speak';
 // The Compose announcement, once per browser.
 const COMPOSE_ID = '2026-12-compose';
-// "Would you use a phone app?" card, once per browser. A new id asks again.
-const APP_SURVEY_ID = 'app-survey-2026-10';
+// "Get the Hanbok app" install card, once per browser, on phones that can
+// install it. It replaced the October "would you use a phone app?" survey
+// (AppSurveyCard.jsx, results still on the admin Surveys tab).
+const APP_INSTALL_ID = 'app-install-2026-12';
+
+// 'prompt' (Android Chrome install dialog) or 'ios' (Safari Add to Home
+// Screen steps), or null when the card shouldn't show.
+const installCardMode = () => {
+    if (!isMobile() || lastShown(APP_INSTALL_ID)) return null;
+    const mode = installMode();
+    if (mode === 'prompt') return mode;
+    if (mode === 'ios' && isIOSSafari()) return mode;
+    return null;
+};
 
 // Signed-in learners who haven't seen the Speak announcement or opened Speak.
 const wantsSpeakAnnouncement = (user) => {
@@ -93,7 +106,7 @@ const loadOffer = async () => {
 // 1. a running yearly deal, once per deal (free and signed-out only)
 // 2. one-time announcements: Compose, then Speak (signed-in learners who
 //    haven't opened them), then the Chrome extension (desktop Chrome without it)
-// 3. the "would you use a phone app?" corner card, once (everyone)
+// 3. the "get the app" install corner card, once (phones that can install)
 // 4. the plans pitch, every PLANS_EVERY_DAYS (free and signed-out only)
 // lib/interstitials.js keeps the shared budget across all of them.
 const pickInterstitial = async (user) => {
@@ -118,8 +131,9 @@ const pickInterstitial = async (user) => {
     if (CHROME_EXTENSION_URL && isDesktopChrome() && !hasExtension && !lastShown(EXTENSION_ID)) {
         return { id: EXTENSION_ID, kind: 'extension' };
     }
-    if (!lastShown(APP_SURVEY_ID)) {
-        return { id: APP_SURVEY_ID, kind: 'appSurvey' };
+    const install = installCardMode();
+    if (install) {
+        return { id: APP_INSTALL_ID, kind: 'install', mode: install };
     }
     if (!paying && offer && Date.now() - lastShown('plans') > PLANS_EVERY_DAYS * DAY) {
         const trial = offer.trial?.eligible && offer.trial.days > 0 ? offer.trial : null;
@@ -175,8 +189,8 @@ const Interstitials = () => {
     if (current.kind === 'speak') {
         return <SpeakInterstitial onClose={close} onAction={onAction} free={!isPayingUser(user)} />;
     }
-    if (current.kind === 'appSurvey') {
-        return <AppSurveyCard onClose={close} />;
+    if (current.kind === 'install') {
+        return <InstallCard mode={current.mode} onClose={close} />;
     }
     if (current.kind === 'extension') {
         return <ExtensionInterstitial onClose={close} onAction={onAction} />;
