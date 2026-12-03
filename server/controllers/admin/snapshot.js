@@ -8,6 +8,7 @@ const { createTtlCache } = require('../../lib/ttlCache');
 const { buildOverview, buildEngagement } = require('./stats');
 const { buildRevenue } = require('./revenue');
 const { buildPayers } = require('./payers');
+const { lifetimeNeedsAttention } = require('../../utils/lifetimeCheckout');
 const { buildCompose, snapshotFrom: composeFrom, planTable: composePlans } = require('./composeStats');
 const { summarizeAppInstalls } = require('./appInstallStats');
 const { PAYING_EXPR } = require('../../utils/autoTrial');
@@ -212,7 +213,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         { projection: { event: 1, platform: 1, shell: 1, group: 1, userId: 1, visitorId: 1, at: 1 } },
     ).toArray();
 
-    const [week, month, engagement, revenueWeek, revenueMonth, trafficWeek, trafficMonth, channels, autoTrials, usageDepth, payers, composeWeek, composeMonth, appInstallRows] = await Promise.all([
+    const [week, month, engagement, revenueWeek, revenueMonth, trafficWeek, trafficMonth, channels, autoTrials, usageDepth, payers, composeWeek, composeMonth, appInstallRows, lifetime] = await Promise.all([
         section('overview7d', buildOverview(db, { days: 7, tz })),
         section('overview30d', buildOverview(db, { days: 30, tz })),
         section('engagement', buildEngagement(db, { days: 30, tz })),
@@ -227,6 +228,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         section('compose7d', buildCompose(db, { days: 7, tz })),
         section('compose30d', buildCompose(db, { days: 30, tz })),
         section('app', appRows()),
+        section('lifetime', buildLifetime(db)),
     ]);
     const appFrom = (days) => {
         const a = summarizeAppInstalls(appInstallRows, { now, days });
@@ -261,6 +263,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         autoTrials,
         usageDepth,
         payers,
+        // Lifetime Plus buyers, and any whose old subscription still needs stopping by hand.
+        lifetime,
         // Compose (writing practice): use, the plan limits in force, and what happens at the limit.
         compose: {
             limits: composePlans(),
@@ -309,5 +313,13 @@ const getSnapshot = async (req, res) => {
         res.status(500).json({ success: false, error: 'Snapshot failed' });
     }
 };
+
+async function buildLifetime(db) {
+    const [buyers, needsAttention] = await Promise.all([
+        db.collection('users').countDocuments({ 'lifetime.purchasedAt': { $exists: true } }),
+        lifetimeNeedsAttention(db),
+    ]);
+    return { buyers, needsAttention };
+}
 
 module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, seoFrom, revenueFrom, usageDepthFrom, trafficFrom };

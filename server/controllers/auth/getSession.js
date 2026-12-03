@@ -106,6 +106,8 @@ const getSession = async (req, res) => {
             dateCreated: user.dateCreated,
             tier: user.tier,
             lifetime: !!user.lifetime?.purchasedAt,
+            // A lifetime buyer's old plan that hasn't ended yet: keep the billing link so they can check it.
+            lifetimeOldPlanOpen: !!user.lifetime?.purchasedAt && !!user.subscription?.stripeSubscriptionId && user.subscription?.status !== 'cancelled',
             verified: user.verified !== undefined ? user.verified : true, // Default to true for existing users
             remainingAudioGenerations: user.remainingAudioGenerations ? user.remainingAudioGenerations : 0,
             maxSavedSentences: user.maxSavedSentences ? user.maxSavedSentences : 0,

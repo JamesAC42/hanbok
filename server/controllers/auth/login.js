@@ -240,6 +240,8 @@ const login = async (req, res, redisClient) => {
                 dateCreated: user.dateCreated,
                 tier: user.tier,
                 lifetime: !!user.lifetime?.purchasedAt,
+                // A lifetime buyer's old plan that hasn't ended yet: keep the billing link so they can check it.
+                lifetimeOldPlanOpen: !!user.lifetime?.purchasedAt && !!user.subscription?.stripeSubscriptionId && user.subscription?.status !== 'cancelled',
                 remainingAudioGenerations: user.remainingAudioGenerations,
                 maxSavedSentences: user.maxSavedSentences,
                 maxSavedWords: user.maxSavedWords,
