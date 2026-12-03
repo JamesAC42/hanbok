@@ -39,7 +39,9 @@
     font-family: var(--font-display);
     color: var(--foreground);
     background: var(--background);
+    // clip, not hidden: hidden makes a scroll box and breaks position: sticky inside.
     overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .publicPage {
@@ -423,6 +425,14 @@
     @include bp-press-ghost(var(--bp-read), 3px);
     font-size: .72rem;
     padding: .45rem .8rem;
+    margin-left: auto;
+}
+
+// Phrase pages: the example's breakdown is the main next step, so it reads as a button.
+.breakDownStrong {
+    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 3px);
+    font-size: .8rem;
+    padding: .6rem 1rem;
     margin-left: auto;
 }
 

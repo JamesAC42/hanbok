@@ -238,10 +238,11 @@ export function Plans() {
     );
 }
 
-export function Faq({ items, title = 'Questions' }) {
+// `inColumn`: sits in a page's main column (phrase pages) instead of spanning the page.
+export function Faq({ items, title = 'Questions', inColumn = false }) {
     return (
-        <section className={styles.section}>
-            <h2 className={styles.sectionTitle} id="faq">{title}</h2>
+        <section className={inColumn ? styles.phraseSection : styles.section}>
+            <h2 className={inColumn ? styles.phraseH2 : styles.sectionTitle} id="faq">{title}</h2>
             <div className={styles.faq}>
                 {items.map(({ q, a }) => (
                     <details key={q} className={styles.faqItem}>

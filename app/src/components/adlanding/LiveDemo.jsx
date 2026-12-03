@@ -18,13 +18,13 @@ const STEP_MS = 2300;
 
 const glossOf = (word) => word.gloss || word.parts.find((p) => !p.particle && !isPunct(p))?.g || '';
 
-export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo', cta = 'Break it down' }) {
+export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo', cta = 'Break it down', start = 0, trackProps, tabsLabel = 'Example sentences' }) {
     const router = useRouter();
     const { setLanguage } = useLanguage();
-    const [index, setIndex] = useState(0);
+    const [index, setIndex] = useState(start);
     const [active, setActive] = useState(0);
     const [auto, setAuto] = useState(true);
-    const [text, setText] = useState(presets[0].sentence);
+    const [text, setText] = useState(presets[start].sentence);
     const inputRef = useRef(null);
 
     const preset = presets[index];
@@ -33,16 +33,16 @@ export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo
 
     // Match the ad that was clicked: ?ex=slang, or utm_content=...slang...
     useEffect(() => {
-        let pick = 0;
+        let pick = start;
         try {
             const q = new URLSearchParams(window.location.search);
             const want = (q.get('ex') || q.get('utm_content') || '').toLowerCase();
             const found = want && presets.findIndex((p) => want.includes(p.key));
-            if (found > 0) pick = found;
+            if (typeof found === 'number' && found >= 0) pick = found;
         } catch { /* no URL: keep the first */ }
-        if (pick) { setIndex(pick); setText(presets[pick].sentence); }
+        if (pick !== start) { setIndex(pick); setText(presets[pick].sentence); }
         if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setAuto(false);
-    }, [presets]);
+    }, [presets, start]);
 
     useEffect(() => { rememberContextSentence(preset.sentence, lang, source); }, [preset.sentence, lang, source]);
 
@@ -58,6 +58,7 @@ export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo
         setIndex(i);
         setActive(0);
         setText(presets[i].sentence);
+        track('demo_tab_pick', { source, tab: presets[i].key });
     };
 
     const submit = (e) => {
@@ -69,7 +70,7 @@ export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo
             localStorage.setItem('pendingAnalysis', value);
             localStorage.setItem('pendingAnalysisRun', '1');
         } catch { /* private mode: the analyzer opens empty */ }
-        track('seo_try', { source, own: own ? 1 : 0 });
+        track('seo_try', { source, own: own ? 1 : 0, ...trackProps });
         router.push('/analyze');
     };
 
@@ -96,7 +97,7 @@ export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo
 
             <div className={`${styles.demoBody} ${own ? styles.demoDim : ''}`} aria-live="polite">
                 {presets.length > 1 && (
-                    <div className={styles.demoTabs} role="tablist" aria-label="Example sentences">
+                    <div className={styles.demoTabs} role="tablist" aria-label={tabsLabel}>
                         {presets.map((p, i) => (
                             <button key={p.key} type="button" role="tab" aria-selected={i === index}
                                 className={i === index ? styles.demoTabOn : undefined} onClick={() => pickPreset(i)}>
