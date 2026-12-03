@@ -251,6 +251,35 @@ const COPY = {
         ],
         button: { label: 'Start my free week', path: '/home' },
     }),
+    // Sent by services/founderEmail.js, once, from James to every account.
+    // founderFree: data { trialEligible } (can still start the 7-day card trial)
+    founderFree: (name, { trialEligible = false } = {}) => ({
+        subject: 'You can put Hanbok on your phone now',
+        intro: `Hi ${name},`,
+        paragraphs: [
+            "I'm James. I make Hanbok, and I don't send many emails, so I'll keep this short.",
+            "Hanbok now installs on your phone like an app. It opens full screen from your home screen, with the same account and everything you saved. There's no app store involved. It takes about 20 seconds on iPhone or Android, and the button below shows you how.",
+            "You can also take a photo of Korean or Japanese text, like a menu or a page of your textbook, and get it broken down. It's the camera button on the Analyze page.",
+            trialEligible
+                ? "If 5 breakdowns a week isn't enough for you, you can try Plus free for 7 days. You add a card, we email you 3 days before the trial ends, and you can cancel from your profile."
+                : "If 5 breakdowns a week isn't enough for you, Basic is $40 a year for unlimited breakdowns.",
+            "And one question, if you have a minute: what would make Hanbok worth paying for? Just reply. One line is plenty, and I read every reply myself.",
+        ],
+        button: { label: 'Install the app', path: '/app' },
+    }),
+    // founderPaid: data { plan: 'Plus' | 'Basic' }
+    founderPaid: (name, { plan = 'Plus' } = {}) => ({
+        subject: 'You can put Hanbok on your phone now',
+        intro: `Hi ${name},`,
+        paragraphs: [
+            `I'm James. I make Hanbok, and I wanted to say thank you for being on ${plan}. It's what keeps Hanbok going.`,
+            "Two new things you might like. Hanbok now installs on your phone like an app. It opens full screen from your home screen, with the same account and everything you saved. There's no app store involved, and it takes about 20 seconds.",
+            "You can also take a photo of Korean or Japanese text, like a menu or a page of your textbook, and get it broken down. It's the camera button on the Analyze page.",
+            "One question, if you have a minute: what's one thing you wish Hanbok did better? Just reply. I read every reply myself.",
+        ],
+        button: { label: 'Install the app', path: '/app' },
+        footer: "You're getting this because you have a Hanbok account.",
+    }),
     winback: (name) => ({
         subject: "Here's what's new in Hanbok",
         intro: `Hi ${name},`,
@@ -497,6 +526,16 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
     for (const type of ['trialEnding', 'trialEnded', 'freeWeek']) {
         const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data: sample });
         result.emails[type] = { subject, html };
+    }
+    // The one-time founder email (services/founderEmail.js), in each version
+    const founder = {
+        founderFree: ['founderFree', { trialEligible: true }],
+        founderFreeAfterTrial: ['founderFree', { trialEligible: false }],
+        founderPaid: ['founderPaid', { plan: 'Plus' }],
+    };
+    for (const [key, [type, data]] of Object.entries(founder)) {
+        const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data });
+        result.emails[key] = { subject, html };
     }
     return result;
 };

@@ -122,6 +122,7 @@ const lifecycleEmails = require('./services/lifecycleEmails');
 const streakEmails = require('./services/streakEmails');
 const trialEmails = require('./services/trialEmails');
 const freeWeekEmail = require('./services/freeWeekEmail');
+const founderEmail = require('./services/founderEmail');
 const { startAutoTrialExpiry } = require('./utils/autoTrial');
 
 // Import admin lyrics controllers
@@ -603,6 +604,26 @@ app.get('/api/admin/lifecycle-emails/preview/:type', isAuthenticated, requireAdm
         res.status(500).type('text').send('Preview failed');
     }
 });
+// One-time founder email (services/founderEmail.js): progress, and a test send of
+// every version to the signed-in admin's own address (marks nothing as sent).
+app.get('/api/admin/founder-email/status', isAuthenticated, requireAdmin, async (req, res) => {
+    try {
+        res.json({ success: true, ...(await founderEmail.founderStatus()) });
+    } catch (error) {
+        console.error('Founder email status failed:', error);
+        res.status(500).json({ success: false, error: 'Status failed' });
+    }
+});
+app.get('/api/admin/founder-email/send-test', isAuthenticated, requireAdmin, async (req, res) => {
+    try {
+        const me = await getDb().collection('users').findOne({ userId: req.session.user.userId }, { projection: { email: 1, userId: 1 } });
+        const result = await founderEmail.sendFounderTest({ to: me.email, userId: me.userId });
+        res.type('text').send(`Sent ${result.sent} test emails to ${me.email}.`);
+    } catch (error) {
+        console.error('Founder email test failed:', error);
+        res.status(500).type('text').send(`Test send failed: ${error.message}`);
+    }
+});
 // Unsubscribe link in lifecycle emails (GET) and one-click List-Unsubscribe (POST)
 app.get('/api/email/unsubscribe', lifecycleEmails.handleUnsubscribe);
 app.post('/api/email/unsubscribe', lifecycleEmails.handleUnsubscribe);
@@ -997,6 +1018,8 @@ async function startServer() {
     trialEmails.startTrialEmailScheduler();
     // One-time 'free week of Plus' email; does nothing unless FREE_WEEK_EMAIL_ENABLED=true
     freeWeekEmail.startFreeWeekEmailScheduler();
+    // One-time founder email to every account; does nothing unless FOUNDER_EMAIL_ENABLED=true
+    founderEmail.startFounderEmailScheduler();
     // Ends no-card Plus trials that have run out (AUTO_TRIAL_ENABLED grants them)
     startAutoTrialExpiry(getDb);
     
