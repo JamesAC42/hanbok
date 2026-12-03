@@ -1561,3 +1561,377 @@ a.whoSource:hover { text-decoration: underline; }
 
     @media (min-width: $wide) { padding: 3rem 2rem 3.4rem; }
 }
+
+// ===== Phrase page layout (2026-12): answer and try card side by side, body
+// with a sticky "paste your line" rail. Phones keep one column. =====
+
+$split: 1080px;
+
+.phraseHero {
+    position: relative;
+    padding: 1.6rem 1.1rem 0;
+    color: #fff;
+
+    // The painted scene stops short of the bottom so the card overhangs it.
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0 0 6.5rem 0;
+        background-color: #2B4FD0;
+        background-image:
+            linear-gradient(180deg, rgba(24, 40, 120, .4) 0%, rgba(24, 40, 120, .05) 60%),
+            var(--hero-phone);
+        background-size: cover;
+        background-position: center bottom;
+    }
+
+    @media (min-width: 700px) {
+        &::before {
+            background-image:
+                linear-gradient(180deg, rgba(24, 40, 120, .35) 0%, rgba(24, 40, 120, 0) 55%),
+                var(--hero-desk);
+        }
+    }
+
+    @media (min-width: $wide) {
+        padding: 3rem 2rem 0;
+    }
+
+    @media (min-width: $split) {
+        padding: 5rem 2.5rem 0;
+
+        &::before {
+            bottom: 3.5rem;
+            background-image:
+                linear-gradient(90deg, rgba(20, 34, 110, .55) 0%, rgba(20, 34, 110, .15) 55%, rgba(20, 34, 110, 0) 100%),
+                var(--hero-desk);
+        }
+    }
+}
+
+.phraseHeroInner {
+    position: relative;
+    z-index: 1;
+    max-width: 76rem;
+    margin: 0 auto;
+
+    @media (min-width: $split) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 33rem);
+        gap: 3rem;
+        align-items: end;
+    }
+}
+
+.phraseAnswer {
+    text-shadow: 0 2px 14px rgba(12, 22, 80, .55);
+    max-width: 44rem;
+    margin: 0 auto;
+
+    @media (min-width: $wide) and (max-width: $split - 1) { text-align: center; }
+
+    @media (min-width: $split) {
+        margin: 0;
+        padding-bottom: 6.5rem;
+
+        .phraseWord, .phraseMeta { justify-content: flex-start; }
+        .phraseWord b { font-size: 6.4rem; }
+    }
+
+    .phraseMeta { padding-right: 0; }
+
+    // Phones: Listen, Slow and Save share one row; the word is already above.
+    @media (max-width: 479px) {
+        .phraseMeta .saveWord span { display: none; }
+    }
+}
+
+.phraseCard {
+    position: relative;
+    max-width: 48rem;
+    margin: 2.2rem auto 0;
+
+    @media (min-width: $split) {
+        margin: 0;
+    }
+
+    .heroMascot { top: -4.2rem; }
+
+    .demoTabs {
+        flex-wrap: wrap;
+
+        button {
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: .78rem;
+            padding: .3rem .65rem;
+        }
+    }
+}
+
+.phraseCardLabel {
+    margin: 0 0 .6rem;
+    padding-right: 5.5rem;
+    font-size: .74rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(12, 22, 80, .6);
+}
+
+// Listen / Slow
+.sayIt {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    text-shadow: none;
+}
+
+.sayButton {
+    @include bp-press(#fff, rgba(10, 20, 80, .35), var(--bp-read), 3px);
+    font-size: .76rem;
+    padding: .5rem .85rem .5rem .7rem;
+    gap: .35rem;
+
+    svg { width: 1.05rem; height: 1.05rem; }
+    &[data-on] { background: var(--bp-read-soft); }
+}
+
+.sayButtonSlow {
+    @include bp-press(rgba(255, 255, 255, .18), rgba(10, 20, 80, .3), #fff, 3px);
+    font-size: .72rem;
+    padding: .5rem .75rem;
+
+    &[data-on] { background: rgba(255, 255, 255, .34); }
+}
+
+.sayError {
+    font-size: .75rem;
+    font-weight: 700;
+    color: #FFD36E;
+}
+
+// Direction B: quick check
+.check {
+    @include bp-card;
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--bp-line);
+    padding: 1.1rem;
+    color: var(--foreground);
+
+    @media (min-width: $wide) { padding: 1.5rem; }
+}
+
+.checkQ {
+    @include heading;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    margin: 0 0 .9rem;
+
+    b { font-family: var(--font-kr-sans); }
+}
+
+.checkOptions {
+    display: grid;
+    gap: .5rem;
+
+    button {
+        @include bp-press-card(var(--bp-line), 3px);
+        text-align: left;
+        padding: .8rem 1rem;
+        font-family: var(--font-display);
+        font-size: .98rem;
+        font-weight: 700;
+        color: var(--foreground);
+
+        &:disabled { cursor: default; }
+    }
+}
+
+.checkRight { border-color: var(--bp-und) !important; background: var(--bp-und-soft) !important; }
+.checkWrong { border-color: var(--bp-rev-line) !important; background: var(--bp-rev-soft) !important; }
+.checkOff { opacity: .5; }
+
+.checkResult {
+    margin-top: 1rem;
+    display: grid;
+    gap: .8rem;
+
+    p { margin: 0; font-weight: 600; line-height: 1.5; }
+}
+
+.checkNext {
+    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 4px);
+    justify-self: start;
+}
+
+// Direction C: paste first
+.pasteFirst {
+    @include bp-card;
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--bp-line);
+    padding: 1.1rem;
+    color: var(--foreground);
+
+    @media (min-width: $wide) { padding: 1.5rem; }
+}
+
+.pasteFirstQ {
+    @include heading;
+    font-size: 1.35rem;
+    line-height: 1.25;
+    margin: 0 0 .9rem;
+
+    b { font-family: var(--font-kr-sans); }
+}
+
+.pastePicksLabel {
+    @include bp-label;
+    margin: 1.1rem 0 .5rem;
+}
+
+.pastePicks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .5rem;
+
+    button {
+        @include bp-press-card(var(--bp-line), 3px);
+        width: 100%;
+        display: grid;
+        gap: .1rem;
+        text-align: left;
+        padding: .7rem .9rem;
+        font-family: var(--font-display);
+        color: var(--foreground);
+    }
+
+    b { font-family: var(--font-kr-sans); font-size: 1.08rem; font-weight: 800; }
+    span { font-size: .88rem; font-weight: 600; color: var(--bp-ink2); }
+    small { font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--bp-pink-d); }
+}
+
+// Body: main column + rail
+.phraseBody {
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 0 1.1rem;
+
+    @media (min-width: $wide) { padding: 0 2rem; }
+
+    @media (min-width: $split) {
+        padding: 0 2.5rem;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 21rem;
+        gap: 3.5rem;
+        align-items: start;
+    }
+}
+
+.phraseMain {
+    min-width: 0;
+
+    .answer { max-width: none; padding: 0; margin-top: 1.75rem; }
+    .usage, .origin, .forms, .lines, .related, .faq { max-width: none; }
+}
+
+.phraseSection {
+    padding-top: 2.75rem;
+
+    @media (min-width: $wide) { padding-top: 3.5rem; }
+}
+
+.phraseH2 {
+    @include heading;
+    font-size: 1.95rem;
+    margin: 0 0 1rem;
+
+    @media (min-width: $wide) { font-size: 2.3rem; }
+}
+
+.phraseDek {
+    margin: -.4rem 0 1.2rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+    line-height: 1.5;
+}
+
+.phraseRail {
+    display: none;
+
+    @media (min-width: $split) { display: block; align-self: stretch; }
+}
+
+.railSticky {
+    position: sticky;
+    top: 5.5rem;
+    padding-top: 1.75rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.railInline {
+    margin-top: 2.5rem;
+
+    @media (min-width: $split) { display: none; }
+}
+
+.railCard {
+    @include bp-card;
+    border-color: var(--bp-read-line);
+    background: var(--bp-read-soft);
+    padding: 1.2rem;
+    box-shadow: 0 5px 0 var(--bp-read-line);
+
+    .paste {
+        max-width: none;
+        flex-direction: column;
+        gap: .55rem;
+    }
+}
+
+.railTitle {
+    @include heading;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    margin: 0 0 .4rem;
+
+    span { font-family: var(--font-kr-sans); }
+}
+
+.railText {
+    margin: 0 0 .9rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bp-ink2);
+}
+
+.railFine {
+    margin: .7rem 0 0;
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+}
+
+.facts {
+    @include bp-card;
+    margin: 0;
+    padding: .4rem 1.1rem;
+
+    div {
+        display: grid;
+        grid-template-columns: 6.5rem 1fr;
+        gap: .5rem;
+        padding: .6rem 0;
+        border-bottom: 2px solid var(--bp-line);
+
+        &:last-child { border-bottom: 0; }
+    }
+
+    dt { @include bp-label; align-self: center; }
+    dd { margin: 0; font-weight: 700; font-size: .92rem; line-height: 1.4; }
+    dd[lang='ko'] { font-family: var(--font-kr-sans); font-size: 1.1rem; font-weight: 900; }
+}

@@ -19,7 +19,7 @@ import styles from '@/styles/pages/learn.module.scss';
 const PUNCT = /^[\s\p{P}\p{S}]+$/u;
 export const isPunct = (part) => PUNCT.test(part.t || '');
 
-const Example = ({ words, translation, note, lang = 'ko' }) => {
+const Example = ({ words, translation, note, lang = 'ko', source, cta = 'Full breakdown' }) => {
     const router = useRouter();
     const { user } = useAuth();
     const { setLanguage } = useLanguage();
@@ -55,7 +55,12 @@ const Example = ({ words, translation, note, lang = 'ko' }) => {
     const breakDown = () => {
         setLanguage(lang);
         // The analyze page picks this up and fills its input.
-        localStorage.setItem('pendingAnalysis', sentence);
+        try {
+            localStorage.setItem('pendingAnalysis', sentence);
+            // Pages that pass a source start the breakdown right away and count the try.
+            if (source) localStorage.setItem('pendingAnalysisRun', '1');
+        } catch { /* private mode: the analyzer opens empty */ }
+        if (source) track('seo_try', { source, own: 0 });
         router.push('/analyze');
     };
 
@@ -110,8 +115,8 @@ const Example = ({ words, translation, note, lang = 'ko' }) => {
 
             <div className={styles.exampleFoot}>
                 {note && <p className={styles.exampleNote}>{note}</p>}
-                <button type="button" className={styles.breakDownButton} onClick={breakDown}>
-                    Full breakdown
+                <button type="button" className={`${styles.breakDownButton} ${source ? styles.breakDownStrong : ''}`} onClick={breakDown}>
+                    {cta}
                 </button>
             </div>
         </figure>

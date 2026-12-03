@@ -2,11 +2,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
-import LiveDemo from '@/components/adlanding/LiveDemo';
+import Mascot from '@/components/Mascot';
+import TryCard from '@/components/phrases/TryCard';
+import SayIt from '@/components/phrases/SayIt';
 import PasteBox from '@/components/adlanding/PasteBox';
 import SaveWord from '@/components/adlanding/SaveWord';
 import StickyTry from '@/components/adlanding/StickyTry';
-import { Hero, AfterBreakdown, Reviews, Faq, FinalCta } from '@/components/adlanding/LandingParts';
+import { AfterBreakdown, Reviews, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { phrases, getPhrase, phraseHref, CATEGORIES } from '@/content/phrases';
 import { apiGet, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import { getProof } from '@/lib/proof';
@@ -28,16 +30,31 @@ const REGISTER = {
     any: 'Fine in most situations',
 };
 
-// The page's own example lines become the demo at the top.
+// The page's own example lines become the demo at the top, one tab each.
 const sentenceOf = (words) => words.map((w) => w.parts.map((part) => part.t).join('')).join(' ');
-const demoPresets = (p) => p.examples.slice(0, 1).map((ex, i) => ({
+const tabLabel = (en) => {
+    const clean = en.replace(/[.!?]+$/, '');
+    if (clean.length <= 26) return clean;
+    const space = clean.lastIndexOf(' ', 24);
+    return `${clean.slice(0, space > 10 ? space : 24)}…`;
+};
+const demoPresets = (p) => p.examples.map((ex, i) => ({
     key: `ex${i + 1}`,
-    label: `Example ${i + 1}`,
+    label: tabLabel(ex.en),
     sentence: sentenceOf(ex.words),
     en: ex.en,
     context: ex.context,
     words: ex.words,
 }));
+// Open on the richest example: the one with the most words to tap through.
+const richest = (presets) => presets.reduce((best, pr, i) => (pr.words.length > presets[best].words.length ? i : best), 0);
+
+const WHY = {
+    casual: (ko) => `${ko} is casual. Use it with close friends and people younger than you.`,
+    polite: (ko) => `${ko} is polite, so it is safe with most people.`,
+    formal: (ko) => `${ko} is formal. It fits strangers, work and customers, and it is never rude.`,
+    any: (ko) => `${ko} works in most situations.`,
+};
 
 export async function generateMetadata({ params }) {
     const { slug } = await params;
@@ -95,14 +112,24 @@ export default async function PhrasePage({ params }) {
     ].filter(Boolean);
 
     const presets = demoPresets(p);
+    const start = richest(presets);
+    const why = (WHY[p.register] || WHY.any)(p.ko);
+    const tryOwn = (id) => (
+        <div className={styles.railCard}>
+            <h2 className={styles.railTitle}>Heard <span lang="ko">{p.ko}</span> somewhere?</h2>
+            <p className={styles.railText}>Paste the whole line from the show, song or chat. Hanbok explains every word and the grammar in it.</p>
+            <PasteBox lang="ko" source="phrase_page_rail" id={id} placeholder="Paste a Korean line" />
+            <p className={styles.railFine}>Free, no sign-up for your first breakdowns.</p>
+        </div>
+    );
 
     return (
         <LearnShell bleed>
             <JsonLd data={structuredData} />
             <div className={styles.page}>
-                <Hero
-                    title={(
-                        <>
+                <section className={`${styles.phraseHero} ${styles.sceneKo}`}>
+                    <div className={styles.phraseHeroInner}>
+                        <div className={styles.phraseAnswer}>
                             <nav className={styles.crumbs} aria-label="Breadcrumb">
                                 <Link href="/phrases">Korean phrases</Link> <span aria-hidden="true">›</span>{' '}
                                 {category && <><Link href={`/phrases#${category.key}`}>{category.title}</Link> <span aria-hidden="true">›</span> </>}
@@ -112,97 +139,119 @@ export default async function PhrasePage({ params }) {
                             <p className={styles.phraseWord}><b lang="ko">{p.ko}</b><span>{p.roman}</span></p>
                             <p className={styles.phraseMeaning}>{p.meaning}</p>
                             <div className={styles.phraseMeta}>
-                                <span className={styles.register}>{REGISTER[p.register]}</span>
+                                <SayIt text={p.ko} />
                                 <SaveWord ko={p.ko} en={p.meaning} />
+                                <span className={styles.register}>{REGISTER[p.register]}</span>
                             </div>
-                        </>
-                    )}
-                >
-                    {presets.length > 0 && <LiveDemo presets={presets} lang="ko" source="phrase_page_top" />}
-                </Hero>
-
-                <div className={styles.answer}><p>{p.intro}</p></div>
-
-                <section className={styles.section}>
-                    <h2 className={styles.sectionTitle} id="how-to-use">How to use <span lang="ko">{p.ko}</span></h2>
-                    <ol className={styles.usage}>
-                        {p.usage.map((para) => <li key={para}>{para}</li>)}
-                    </ol>
-                    {p.literal && (
-                        <p className={styles.origin} id="origin"><b>Where it comes from</b>{p.literal}</p>
-                    )}
-                </section>
-
-                <section className={styles.section}>
-                    <h2 className={styles.sectionTitle} id="examples">Examples</h2>
-                    <p className={styles.sectionDek}>Tap a word to see what it means and save it.</p>
-                    <div className={styles.narrow}>
-                        {p.examples.map((ex) => (
-                            <div key={ex.en} className={styles.phraseExample}>
-                                {ex.context && <p className={styles.phraseContext}>{ex.context}</p>}
-                                <Example words={ex.words} translation={ex.en} />
+                        </div>
+                        {presets.length > 0 && (
+                            <div className={styles.phraseCard}>
+                                <Mascot pose="teach" size={86} label="" className={styles.heroMascot} />
+                                <p className={styles.phraseCardLabel}>See it in a real sentence</p>
+                                <TryCard word={p.ko} register={p.register} why={why} presets={presets} start={start} lines={lines} />
                             </div>
-                        ))}
+                        )}
                     </div>
                 </section>
 
-                {p.forms?.length > 0 && (
-                    <section className={styles.section}>
-                        <h2 className={styles.sectionTitle} id="forms">Other ways to say it</h2>
-                        <ul className={styles.forms}>
-                            {p.forms.map((f) => (
-                                <li key={f.ko}>
-                                    <b lang="ko">{f.ko}</b>
-                                    <span>{f.en}</span>
-                                    {f.note && <small>{f.note}</small>}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                )}
+                <div className={styles.phraseBody}>
+                    <div className={styles.phraseMain}>
+                        <div className={styles.answer}><p>{p.intro}</p></div>
 
-                {lines.length > 0 && (
-                    <section className={styles.section}>
-                        <h2 className={styles.sectionTitle} id="songs">Hear it in songs</h2>
-                        <p className={styles.sectionDek}>Real lines from songs broken down on Hanbok.</p>
-                        <ul className={styles.lines}>
-                            {lines.map((line) => (
-                                <li key={`${line.lyricId}-${line.text}`}>
-                                    <Link href={`/lyrics/${line.lyricId}`} className={styles.line}>
-                                        <span className={styles.lineKo} lang="ko">{line.text}</span>
-                                        <span className={styles.lineEn}>{line.translation}</span>
-                                        <span className={styles.lineSong}>{line.title}{line.artist ? ` · ${line.artist}` : ''}</span>
-                                    </Link>
-                                </li>
+                        <section className={styles.phraseSection}>
+                            <h2 className={styles.phraseH2} id="how-to-use">How to use <span lang="ko">{p.ko}</span></h2>
+                            <ol className={styles.usage}>
+                                {p.usage.map((para) => <li key={para}>{para}</li>)}
+                            </ol>
+                            {p.literal && (
+                                <p className={styles.origin} id="origin"><b>Where it comes from</b>{p.literal}</p>
+                            )}
+                        </section>
+
+                        <section className={styles.phraseSection}>
+                            <h2 className={styles.phraseH2} id="examples">Examples</h2>
+                            <p className={styles.phraseDek}>Tap a word to see what it means. Break down a line to get the grammar too.</p>
+                            {p.examples.map((ex) => (
+                                <div key={ex.en} className={styles.phraseExample}>
+                                    {ex.context && <p className={styles.phraseContext}>{ex.context}</p>}
+                                    <Example words={ex.words} translation={ex.en} source="phrase_page_example" cta="Break this down" />
+                                </div>
                             ))}
-                        </ul>
-                    </section>
-                )}
+                        </section>
+
+                        <div className={styles.railInline}>{tryOwn('phrase-try-mid')}</div>
+
+                        {p.forms?.length > 0 && (
+                            <section className={styles.phraseSection}>
+                                <h2 className={styles.phraseH2} id="forms">Other ways to say it</h2>
+                                <ul className={styles.forms}>
+                                    {p.forms.map((f) => (
+                                        <li key={f.ko}>
+                                            <b lang="ko">{f.ko}</b>
+                                            <span>{f.en}</span>
+                                            {f.note && <small>{f.note}</small>}
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+
+                        {lines.length > 0 && (
+                            <section className={styles.phraseSection}>
+                                <h2 className={styles.phraseH2} id="songs">Hear it in songs</h2>
+                                <p className={styles.phraseDek}>Real lines from songs broken down on Hanbok.</p>
+                                <ul className={styles.lines}>
+                                    {lines.map((line) => (
+                                        <li key={`${line.lyricId}-${line.text}`}>
+                                            <Link href={`/lyrics/${line.lyricId}`} className={styles.line}>
+                                                <span className={styles.lineKo} lang="ko">{line.text}</span>
+                                                <span className={styles.lineEn}>{line.translation}</span>
+                                                <span className={styles.lineSong}>{line.title}{line.artist ? ` · ${line.artist}` : ''}</span>
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+
+                        {p.faq?.length > 0 && <Faq items={p.faq} title="Questions learners ask" inColumn />}
+
+                        {related.length > 0 && (
+                            <section className={styles.phraseSection}>
+                                <h2 className={styles.phraseH2}>Related words</h2>
+                                <ul className={styles.related}>
+                                    {related.map((r) => (
+                                        <li key={r.slug}>
+                                            <Link href={phraseHref(r)}>
+                                                <b lang="ko">{r.ko}</b>
+                                                <small>{r.roman}</small>
+                                                <span>{r.meaning}</span>
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            </section>
+                        )}
+                    </div>
+
+                    <aside className={styles.phraseRail}>
+                        <div className={styles.railSticky}>
+                            {tryOwn('phrase-try-rail')}
+                            <dl className={styles.facts}>
+                                <div><dt>Korean</dt><dd lang="ko">{p.ko}</dd></div>
+                                <div><dt>Say it</dt><dd>{p.roman}</dd></div>
+                                {p.aka?.length > 0 && <div><dt>Also spelled</dt><dd>{p.aka.slice(0, 4).join(', ')}</dd></div>}
+                                <div><dt>Who to</dt><dd>{REGISTER[p.register]}</dd></div>
+                            </dl>
+                        </div>
+                    </aside>
+                </div>
 
                 <AfterBreakdown
                     word={p.ko}
                     wordEn={p.meaning}
-                    sentence={presets[0]?.sentence || p.ko}
+                    sentence={presets[start]?.sentence || p.ko}
                 />
-
-                {p.faq?.length > 0 && <Faq items={p.faq} title="Questions learners ask" />}
-
-                {related.length > 0 && (
-                    <section className={styles.section}>
-                        <h2 className={styles.sectionTitle}>Related words</h2>
-                        <ul className={styles.related}>
-                            {related.map((r) => (
-                                <li key={r.slug}>
-                                    <Link href={phraseHref(r)}>
-                                        <b lang="ko">{r.ko}</b>
-                                        <small>{r.roman}</small>
-                                        <span>{r.meaning}</span>
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                )}
 
                 <Reviews stats={stats} />
 
