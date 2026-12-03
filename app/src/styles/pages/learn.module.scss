@@ -39,7 +39,9 @@
     font-family: var(--font-display);
     color: var(--foreground);
     background: var(--background);
+    // clip, not hidden: hidden makes a scroll box and breaks position: sticky inside.
     overflow-x: hidden;
+    overflow-x: clip;
 }
 
 .publicPage {
