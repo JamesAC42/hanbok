@@ -85,11 +85,16 @@
 
 .modeToggle {
     display: inline-flex;
+    align-items: stretch;
     gap: .3rem;
     padding: .25rem;
     border-radius: 14px;
     border: 2px solid var(--bp-line);
     background: var(--background);
+    // Same height and bottom edge as the language picker beside it.
+    box-sizing: border-box;
+    min-height: 2.9rem;
+    box-shadow: 0 3px 0 var(--bp-line);
 
     button {
         cursor: pointer;
@@ -209,11 +214,11 @@
 
 .buttonsContainer {
     display: flex;
-    gap: 1rem;
+    gap: 0.75rem;
     width: 100%;
     margin-top:1rem;
 
-    justify-content:space-between;
+    justify-content:flex-start;
     
     @media screen and (max-width:725px) {
 
@@ -243,10 +248,13 @@
 
 .analyzeButton {
     min-width: 7rem;
+    margin-left: auto;
 }
 
 .imagePreviewContainer {
     position: relative;
+    flex-shrink: 0;
+    box-sizing: border-box;
     width: 100%;
     max-width: 300px;
     margin: 0 0 1rem;

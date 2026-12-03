@@ -301,18 +301,27 @@
     font-family: var(--font-display);
     font-weight: 700;
     font-size: 0.82rem;
-    white-space: nowrap;
+    line-height: 1.35;
+    // Wraps on phones so the whole tip stays on screen.
+    white-space: normal;
+    width: max-content;
+    max-width: min(24rem, calc(100vw - 10rem));
     left: calc(100% + 1.5rem);
-    top: 0%;
-    transform: translateY(-160%);
+    // Anchored by its bottom edge so a two-line tip grows upward and the
+    // arrow still lands on the button.
+    bottom: calc(100% + 1.25rem);
     z-index: 10;
     box-shadow: none;
     animation: fadeIn 0.3s ease-in-out;
 
     .addWordTooltipInner {
         position: relative;
-        svg {
-            color:#ffffff !important;
+        display: flex;
+        align-items: center;
+
+        > svg {
+            flex-shrink: 0;
+            color: var(--background) !important;
             margin-left:0.5rem;
         }
 
@@ -326,6 +335,28 @@
                 font-size:1.8rem;
             }
             
+        }
+    }
+
+    // Phones: the button sits under the word, so put the tip beside the
+    // button (centered on it) with the arrow pointing left, instead of
+    // above it where it would cover the word.
+    @media (max-width: 600px) {
+        left: calc(100% + 1.1rem);
+        bottom: auto;
+        top: 50%;
+        transform: translateY(-50%);
+        max-width: calc(100vw - 9.5rem);
+
+        .addWordTooltipInner .addWordTooltipIcon {
+            left: -0.9rem;
+            top: 50%;
+            bottom: auto;
+            transform: translate(-100%, -50%) rotate(45deg);
+
+            svg {
+                font-size: 1.5rem;
+            }
         }
     }
 

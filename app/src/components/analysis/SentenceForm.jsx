@@ -18,6 +18,9 @@ import styles from '@/styles/components/sentenceanalyzer/sentenceform.module.scs
 import { SvgSpinnersRingResize } from '@/components/icons/RingSpin';
 import { MaterialSymbolsCancel } from '@/components/icons/Close';
 import { Upload } from '@/components/icons/Upload';
+import { Camera } from '@/components/icons/Camera';
+import CameraCapture from '@/components/analysis/CameraCapture';
+import { fileToSizedDataUrl } from '@/lib/imageShrink';
 
 import { useTheme } from '@/contexts/ThemeContext';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
@@ -57,6 +60,11 @@ const SentenceForm = ({
     const [imagePreview, setImagePreview] = useState(null);
     const [isProcessingImage, setIsProcessingImage] = useState(false);
     const fileInputRef = useRef(null);
+    const cameraInputRef = useRef(null);
+    // 'phone' uses the native camera via <input capture>; 'webcam' opens our
+    // viewfinder; null hides the button (no camera found).
+    const [cameraMode, setCameraMode] = useState(null);
+    const [webcamOpen, setWebcamOpen] = useState(false);
     const textInputRef = useRef(null);
     const router = useRouter();
     const { theme } = useTheme();
@@ -159,24 +167,19 @@ const SentenceForm = ({
                 if (items[i].type.indexOf('image') !== -1) {
                     e.preventDefault();
                     const blob = items[i].getAsFile();
-                    
-                    // Check file size
-                    if (blob.size > MAX_IMAGE_SIZE) {
-                        setError({
-                            type: 'file_too_large',
-                            message: t('sentenceForm.errors.file_too_large')
-                        });
-                        return;
-                    }
-                    
-                    const reader = new FileReader();
-                    reader.onloadend = () => {
-                        setImagePreview(reader.result);
+                    // Large screenshots are shrunk to fit the upload limit.
+                    fileToSizedDataUrl(blob, MAX_IMAGE_SIZE).then((dataUrl) => {
+                        if (!dataUrl) {
+                            setError({
+                                type: 'file_too_large',
+                                message: t('sentenceForm.errors.file_too_large')
+                            });
+                            return;
+                        }
+                        setImagePreview(dataUrl);
                         setText('');
-                        // Play sound when image is pasted
                         playPasteSound();
-                    };
-                    reader.readAsDataURL(blob);
+                    });
                     return;
                 }
             }
@@ -189,35 +192,85 @@ const SentenceForm = ({
         };
     }, []);
 
-    const handleFileUpload = (event) => {
-        const file = event.target.files[0];
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const coarse = window.matchMedia?.('(pointer: coarse)').matches;
+        const canStream = !!navigator.mediaDevices?.getUserMedia;
+        // Phones use our in-page viewfinder too: handing off to the camera
+        // app lets Android reload the tab and lose the photo.
+        if (coarse) {
+            setCameraMode(canStream ? 'webcam' : 'phone');
+            return;
+        }
+        if (!canStream || !navigator.mediaDevices.enumerateDevices) return;
+        navigator.mediaDevices.enumerateDevices()
+            .then((devices) => {
+                if (devices.some((d) => d.kind === 'videoinput')) setCameraMode('webcam');
+            })
+            .catch(() => {});
+    }, []);
+
+    const addImage = async (file, via) => {
         if (!file) return;
-        
-        if (!file.type.startsWith('image/')) {
+        // Camera apps sometimes report no type or application/octet-stream,
+        // so only refuse files that are clearly something else.
+        if (/^(video|audio|text)\//.test(file.type) || file.type === 'application/pdf') {
             setError({
                 type: 'invalid_file',
                 message: t('sentenceForm.errors.invalid_file')
             });
             return;
         }
-        
-        // Check file size
-        if (file.size > MAX_IMAGE_SIZE) {
+        // Big photos are shrunk to fit; only unreadable ones are refused.
+        const dataUrl = await fileToSizedDataUrl(file, MAX_IMAGE_SIZE).catch(() => null);
+        if (!dataUrl) {
             setError({
                 type: 'file_too_large',
                 message: t('sentenceForm.errors.file_too_large')
             });
             return;
         }
-        
-        const reader = new FileReader();
-        reader.onloadend = () => {
-            setImagePreview(reader.result);
-            setText('');
-            // Play sound when image is uploaded
-            playPasteSound();
-        };
-        reader.readAsDataURL(file);
+        setError(null);
+        setImagePreview(dataUrl);
+        setText('');
+        playPasteSound();
+        if (via) track('image_added', { via });
+    };
+
+    const handleFileUpload = (event) => {
+        const file = event.target.files[0];
+        // Clear so picking the same file again still fires onChange.
+        event.target.value = '';
+        addImage(file, 'file');
+    };
+
+    const handleCameraFile = (event) => {
+        const file = event.target.files[0];
+        event.target.value = '';
+        addImage(file, 'camera');
+    };
+
+    const openCamera = () => {
+        if (cameraMode === 'phone') {
+            cameraInputRef.current?.click();
+        } else if (cameraMode === 'webcam') {
+            setWebcamOpen(true);
+        }
+    };
+
+    const handleWebcamCapture = (dataUrl) => {
+        setWebcamOpen(false);
+        setError(null);
+        setImagePreview(dataUrl);
+        setText('');
+        playPasteSound();
+        track('image_added', { via: 'webcam' });
+    };
+
+    // Permission denied or the camera is busy: say so and suggest uploading.
+    const handleWebcamUnavailable = () => {
+        setWebcamOpen(false);
+        setError({ type: 'camera_unavailable', message: t('sentenceForm.camera.unavailable') });
     };
 
     const handlePaste = (e) => {
@@ -227,25 +280,7 @@ const SentenceForm = ({
         for (let i = 0; i < items.length; i++) {
             if (items[i].type.indexOf('image') !== -1) {
                 e.preventDefault();
-                const blob = items[i].getAsFile();
-                
-                // Check file size
-                if (blob.size > MAX_IMAGE_SIZE) {
-                    setError({
-                        type: 'file_too_large',
-                        message: t('sentenceForm.errors.file_too_large')
-                    });
-                    return;
-                }
-                
-                const reader = new FileReader();
-                reader.onloadend = () => {
-                    setImagePreview(reader.result);
-                    setText('');
-                    // Play sound when image is pasted
-                    playPasteSound();
-                };
-                reader.readAsDataURL(blob);
+                addImage(items[i].getAsFile(), 'paste');
                 return;
             }
         }
@@ -565,25 +600,6 @@ const SentenceForm = ({
 
     return (
         <>
-            {imagePreview && (
-                <div className={styles.imagePreviewContainer}>
-                    <img src={imagePreview} alt="Uploaded" className={styles.imagePreview} />
-                    <button 
-                        className={styles.clearImageButton}
-                        onClick={clearImage}
-                        aria-label="Clear image"
-                    >
-                        <MaterialSymbolsCancel />
-                    </button>
-                    {isProcessingImage && (
-                        <div className={styles.processingOverlay}>
-                            <SvgSpinnersRingResize />
-                            <p>{t('sentenceForm.processing_image')}</p>
-                        </div>
-                    )}
-                </div>
-            )}
-
             <div className={styles.analyzeHeader}>
                 <div className={styles.analyzeHello}>
                     <Mascot pose="point" size={84} motion="bob" />
@@ -617,6 +633,25 @@ const SentenceForm = ({
                 </div>
             </div>
 
+            {imagePreview && (
+                <div className={styles.imagePreviewContainer}>
+                    <img src={imagePreview} alt="Uploaded" className={styles.imagePreview} />
+                    <button 
+                        className={styles.clearImageButton}
+                        onClick={clearImage}
+                        aria-label="Clear image"
+                    >
+                        <MaterialSymbolsCancel />
+                    </button>
+                    {isProcessingImage && (
+                        <div className={styles.processingOverlay}>
+                            <SvgSpinnersRingResize />
+                            <p>{t('sentenceForm.processing_image')}</p>
+                        </div>
+                    )}
+                </div>
+            )}
+
             <div className={`${styles.formContainer} ${analysis ? styles.formContainerWithAnalysis : ''}`}>
                 
                 <form onSubmit={handleSubmit} className={styles.form}>
@@ -625,7 +660,7 @@ const SentenceForm = ({
                             language={translationMode ? nativeLanguage : language}
                             value={text}
                             onChange={(e) => setText(e.target.value)}
-                            placeholder={translationMode ? getNativePlaceholder() : getLocalizedPlaceholder()}
+                            placeholder={imagePreview ? '' : (translationMode ? getNativePlaceholder() : getLocalizedPlaceholder())}
                             variant="large"
                             maxLength={200}
                             onPaste={handlePaste}
@@ -661,16 +696,38 @@ const SentenceForm = ({
                             onChange={handleFileUpload}
                             className={styles.fileInput}
                         />
+                        <input
+                            type="file"
+                            ref={cameraInputRef}
+                            accept="image/*"
+                            capture="environment"
+                            onChange={handleCameraFile}
+                            className={styles.fileInput}
+                        />
                         <Button 
                             type="button" 
                             onClick={triggerFileInput}
                             disabled={loading || isProcessingImage}
                             variant="secondary"
                             className={styles.uploadButton}
-                            aria-label="Upload image"
+                            aria-label={t('sentenceForm.camera.upload')}
+                            title={t('sentenceForm.camera.upload')}
                         >
                             <Upload />
                         </Button>
+                        {cameraMode && (
+                            <Button
+                                type="button"
+                                onClick={openCamera}
+                                disabled={loading || isProcessingImage}
+                                variant="secondary"
+                                className={styles.uploadButton}
+                                aria-label={t('sentenceForm.camera.open')}
+                                title={t('sentenceForm.camera.open')}
+                            >
+                                <Camera />
+                            </Button>
+                        )}
                         <Button 
                             type="submit" 
                             disabled={loading || isProcessingImage}
@@ -682,6 +739,13 @@ const SentenceForm = ({
                     </div>
                 </form>
             </div>
+            <CameraCapture
+                open={webcamOpen}
+                onClose={() => setWebcamOpen(false)}
+                onCapture={handleWebcamCapture}
+                onUnavailable={handleWebcamUnavailable}
+                maxBytes={MAX_IMAGE_SIZE}
+                t={t} />
             {
                 !error && loading && streamPreview && (
                     <StreamingPreview analysis={streamPreview} language={language} original={text}
