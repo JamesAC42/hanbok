@@ -1,6 +1,7 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { getDb } = require('../../database');
-const { isLifetimePrice, lifetimeUpdate, subscriptionAfterLifetime } = require('../../utils/lifetime');
+const { isLifetimePrice } = require('../../utils/lifetime');
+const { grantLifetime } = require('../../utils/lifetimeCheckout');
 
 //real
 const PRICE_IDS = {
@@ -30,25 +31,6 @@ const TIER_MAPPING = {
 // };
 
 
-// Lifetime Plus: tier 2 for good, and any running subscription stops so they
-// aren't billed twice. The webhook guards in handleWebhook keep tier 2 when
-// that subscription later ends.
-const grantLifetime = async (db, user, session) => {
-    await db.collection('users').updateOne({ userId: user.userId }, { $set: lifetimeUpdate(session) });
-    const subscriptionId = user.subscription?.stripeSubscriptionId;
-    if (!subscriptionId) return;
-    try {
-        const subscription = await stripe.subscriptions.retrieve(subscriptionId);
-        const action = subscriptionAfterLifetime(subscription);
-        if (action === 'cancel') await stripe.subscriptions.cancel(subscriptionId);
-        if (action === 'cancelAtPeriodEnd') await stripe.subscriptions.update(subscriptionId, { cancel_at_period_end: true });
-        console.log(`Lifetime for user ${user.userId}: subscription ${subscriptionId} ${action || 'left as is'}`);
-    } catch (error) {
-        // Lifetime is granted either way; the subscription can be cancelled by hand.
-        console.error(`Lifetime for user ${user.userId}: could not stop subscription ${subscriptionId}:`, error.message);
-    }
-};
-
 const handleCheckoutComplete = async (session) => {
     const userId = parseInt(session.client_reference_id);
     
@@ -70,8 +52,13 @@ const handleCheckoutComplete = async (session) => {
         let subscriptionUpdate;
 
         if (isLifetimePrice(priceId)) {
-            await grantLifetime(db, user, session);
-        } else switch (priceId) {
+            // Grants, records the purchase and stops any old plan; throws (so
+            // Stripe retries) if that plan couldn't be stopped. See utils/lifetimeCheckout.
+            await grantLifetime({ db, stripe, user, session });
+            return;
+        }
+
+        switch (priceId) {
             case PRICE_IDS.BASIC_UPGRADE: // Basic Upgrade
                 await db.collection('users').updateOne(
                     { userId },

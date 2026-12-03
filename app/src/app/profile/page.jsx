@@ -114,7 +114,11 @@ const Profile = () => {
                         <strong>{t(`profile.tierInfo.${tierKey}.title`)}:</strong> {t(`profile.tierInfo.${tierKey}.description`)}
                     </p>
                     {user.lifetime && (
-                        <p className={profileStyles.planText}>You have lifetime Plus. There is no subscription to renew or cancel.</p>
+                        <p className={profileStyles.planText}>
+                            {user.lifetimeOldPlanOpen
+                                ? 'You have lifetime Plus. Your old subscription is still open until its paid period ends. Use Manage subscription to check that it won\'t renew.'
+                                : 'You have lifetime Plus. There is no subscription to renew or cancel.'}
+                        </p>
                     )}
                     {onTrial && (
                         <p className={profileStyles.planText}>
@@ -123,7 +127,7 @@ const Profile = () => {
                     )}
                     <div className={profileStyles.planLinks}>
                         <Link href="/pricing">{t('profile.tierInfo.moreDetails')} Pricing page</Link>
-                        {userNotFree && !onTrial && !user.lifetime && (
+                        {userNotFree && !onTrial && (!user.lifetime || user.lifetimeOldPlanOpen) && (
                             <a href="https://billing.stripe.com/p/login/fZe9EtgcAgFe6UU5kk" target="_blank" rel="noreferrer">
                                 {t('profile.manageSubscriptionLink')}
                             </a>
