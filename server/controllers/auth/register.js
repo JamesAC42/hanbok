@@ -125,7 +125,7 @@ const register = async (req, res, redisClient) => {
 
         res.status(201).json({
             success: true,
-            message: 'Account created successfully! Please check your email to verify your account.',
+            message: 'Account created.',
             user: {
                 userId: user.userId,
                 name: user.name,
