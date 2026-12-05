@@ -10,6 +10,8 @@ const EVENT_TYPES = {
     promo_click: 'page', // meta.where: sidebar, analysis, home_promo, home_card, announcement
     announcement_view: 'page', // the one-time popup
     announcement_dismiss: 'page',
+    try_focus: 'page', // first tap into the answer box on the Home card
+    try_hint: 'page', // "show me the words" on the Home card
     page_view: 'page', // meta.first: first visit on this device, meta.from
     signup_click: 'page',
     // The research card

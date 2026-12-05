@@ -84,17 +84,17 @@ const useSpeakStats = (enabled) => {
 };
 
 // This week's Compose practice, what is left to grade, and whether they ever tried it.
-const useComposeStats = (enabled, language) => {
+const useComposeStats = (enabled, language, nativeLanguage) => {
     const [stats, setStats] = useState(null);
     useEffect(() => {
         if (!enabled) return;
         let cancelled = false;
-        fetch(`/api/compose?language=${encodeURIComponent(language || 'ko')}`, { credentials: 'include' })
+        fetch(`/api/compose?language=${encodeURIComponent(language || 'ko')}&nativeLanguage=${encodeURIComponent(nativeLanguage || 'en')}`, { credentials: 'include' })
             .then(res => (res.ok ? res.json() : null))
             .then(data => { if (!cancelled && data?.success && data.allowance) setStats(data); })
             .catch(() => {});
         return () => { cancelled = true; };
-    }, [enabled, language]);
+    }, [enabled, language, nativeLanguage]);
     return stats;
 };
 
@@ -533,8 +533,94 @@ const languageLabel = (code) => {
 };
 const perWindow = (days) => (days === 7 ? 'this week' : 'this month');
 
-// For people who haven't written a sentence in Compose yet: the painting from
-// the Compose page with what it does and one button.
+// Letters of the language being studied, to catch an answer typed in English letters.
+const SCRIPT = { ko: /[\u3131-\u318E\uAC00-\uD7A3]/, ja: /[\u3040-\u30FF\u4E00-\u9FFF]/ };
+
+// For people who haven't written a sentence in Compose yet: one sentence to
+// write right here. Checking it opens Compose on the graded answer, as the
+// first sentence of a normal set (the Compose page picks it up from
+// sessionStorage "composeTry"). The plain card with a button got no presses.
+const ComposeTry = ({ stats, language }) => {
+    const router = useRouter();
+    const name = languageLabel(language);
+    const art = language === 'ja' ? 'ja' : 'ko';
+    const starter = stats.starter;
+    const a = stats.allowance;
+    const isNew = useComposeNew();
+    const [text, setText] = useState('');
+    const [showWords, setShowWords] = useState(false);
+    const [wrongLetters, setWrongLetters] = useState(false);
+    const touched = useRef(false);
+    useEffect(() => { composeEvent('promo_view', { where: 'home_try' }); }, []);
+
+    const check = (e) => {
+        e.preventDefault();
+        const answer = text.trim();
+        if (!answer) return;
+        if (SCRIPT[language] && !SCRIPT[language].test(answer)) { setWrongLetters(true); return; }
+        try {
+            sessionStorage.setItem('composeTry', JSON.stringify({ starter: starter.key, native: starter.native, language, answer, at: Date.now() }));
+        } catch { /* storage blocked: Compose opens without the answer */ }
+        composeEvent('promo_click', { where: 'home_try' });
+        router.push('/compose?from=home_try');
+    };
+    // Enter that only commits a Korean or Japanese syllable must not send the answer.
+    const onKeyDown = (e) => { if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault(); };
+    const onFocus = () => { if (!touched.current) { touched.current = true; composeEvent('try_focus'); } };
+
+    return (
+        <section className={`${styles.card} ${styles.composePromo} ${styles.composeTry}`} aria-labelledby="compose-try-heading">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={styles.composePromoArt} src={`/images/compose/${art}-phone.webp`} alt="" />
+            <form className={styles.composePromoText} onSubmit={check}>
+                {isNew && <span className={styles.composePromoTag}>New</span>}
+                <h2 id="compose-try-heading" className={styles.cardTitle}>Can you write this in {name}?</h2>
+                <p className={styles.trySentence}>{starter.native}</p>
+                <div className={styles.tryRow}>
+                    <input
+                        type="text"
+                        value={text}
+                        onChange={(e) => { setText(e.target.value); setWrongLetters(false); }}
+                        onKeyDown={onKeyDown}
+                        onFocus={onFocus}
+                        placeholder={`Type it in ${name}`}
+                        aria-label={`Your answer in ${name}`}
+                        lang={language}
+                        maxLength={200}
+                        autoComplete="off"
+                        autoCorrect="off"
+                        autoCapitalize="off"
+                        spellCheck={false}
+                        enterKeyHint="go"
+                    />
+                    <button type="submit" className={styles.composeButton} disabled={!text.trim()}>Check it</button>
+                </div>
+                {wrongLetters && (
+                    <p className={styles.tryNote} role="alert">
+                        Write it in {name} letters. No {name} keyboard here?{' '}
+                        <Link href="/compose?from=home" onClick={() => composeEvent('promo_click', { where: 'home_promo' })}>Say your answer out loud in Compose</Link>.
+                    </p>
+                )}
+                {showWords ? (
+                    <ul className={styles.tryWords}>
+                        {starter.hints.map((h) => <li key={h.word}><b lang={language}>{h.word}</b> {h.meaning}</li>)}
+                    </ul>
+                ) : (
+                    <button type="button" className={styles.tryHint} onClick={() => { composeEvent('try_hint'); setShowWords(true); }}>
+                        Show me the words
+                    </button>
+                )}
+                <p className={styles.tryFine}>
+                    You get it marked in a few seconds: what was right, what to fix and why.
+                    {a?.tier === 0 ? ` ${a.checks} answers a week are free.` : ''}
+                </p>
+            </form>
+        </section>
+    );
+};
+
+// The same card without a sentence to try (languages that have no starter yet):
+// the painting from the Compose page with what it does and one button.
 const ComposePromo = ({ stats, language }) => {
     const name = languageLabel(language);
     const art = language === 'ja' ? 'ja' : 'ko';
@@ -692,8 +778,8 @@ const HomeView = () => {
     const inputRef = useRef(null);
     const grammar = useGrammarSummary(!!user);
     const speak = useSpeakStats(!!user);
-    const { language } = useLanguage();
-    const compose = useComposeStats(!!user, language);
+    const { language, nativeLanguage } = useLanguage();
+    const compose = useComposeStats(!!user, language, nativeLanguage);
     // One big "new" card at a time: Compose first, then Speak once they've written something.
     const composeIsNew = !!compose && !compose.tried;
     const path = useTodayPath({ progress, cardsToday: cardsToday || 0, recent, grammarDue: grammar?.due || 0 });
@@ -741,7 +827,9 @@ const HomeView = () => {
                     <RecentWork items={recent} />
                 </div>
                 <div className={styles.column}>
-                    {composeIsNew && <ComposePromo stats={compose} language={language} />}
+                    {composeIsNew && (compose.starter
+                        ? <ComposeTry stats={compose} language={language} />
+                        : <ComposePromo stats={compose} language={language} />)}
                     {speak && !speak.calls && !composeIsNew && <SpeakPromo stats={speak} />}
                     {compose?.tried && <ComposeCard stats={compose} />}
                     {progress && <WordsCard totals={progress.totals} />}

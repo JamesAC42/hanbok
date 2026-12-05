@@ -45,10 +45,21 @@ On its first day the only link was the sidebar item, and one person opened the p
 - `sidebar` / `sidebar_new`: the sidebar item. The "New" tag there, on the link after a breakdown and on the home card ends on the date in `app/src/lib/composeNew.js`.
 - `analysis`: a link in the next steps after every breakdown (`components/analysis/NextSteps.jsx`).
 - `home_promo`: a card with the Compose painting on Home for signed-in people who have never answered a sentence (`tried` in `GET /api/compose`). While it shows, Speak drops to its small card. On phones it sits under the analyze box.
+- `home_try`: the same Home card with a sentence to write on it, shown instead of `home_promo` when there is a starter sentence for the language (see below). `promo_click` here means an answer was sent. It also logs `try_focus` (first tap into the box) and `try_hint` ("Show me the words").
 - `home_card`: the small Home card with this week's numbers once they have tried it.
 - `announcement`: a one-time popup (`components/interstitials/ComposeInterstitial.jsx`) for signed-in people who have not opened Compose. It shares the popup budget in `lib/interstitials.js` and logs `announcement_view` and `announcement_dismiss`.
 
 Links carry `?from=analysis|home|announcement`, which `page_view` records. The admin tab's "Where people find Compose" card and `compose.<period>.entry` / `arrivedFrom` in the daily snapshot show seen and pressed per place. The snapshot also carries `problems` (Start presses, sets that failed to write by reason, failed gradings), so a broken Start is visible without opening the admin tab.
+
+## The sentence on the Home card
+
+In its first week 25 people saw the `home_promo` card and nobody pressed it, so the card now asks for an answer instead of a visit.
+
+- `compose/seeds.js` holds five hand-written beginner sentences each for Korean and Japanese (English source only), with their reference answers and word hints. `starterOfDay` picks one per day. Other languages keep the plain card until someone writes starters for them.
+- `GET /api/compose` returns `starter` (`key`, `native`, `hints`, never the answers) for people who have not answered anything and still have graded answers left.
+- The card keeps the answer in `sessionStorage.composeTry` and opens `/compose?from=home_try`. The page starts a set with `starter: <key>` and grades the answer as soon as the first sentence arrives, so the person lands on their result. The answer is dropped after 10 minutes or if the language changed.
+- `POST /api/compose/set` with `starter` makes a normal beginner set whose first sentence is the starter (`compose_prompts.model` is `starter`, `compose_sets.starter` holds the key); the model writes the other seven. It counts against the allowance like any graded answer.
+- An answer with no Korean or Japanese letters in it is not sent. The card says so and links to Compose, where the mic works without a keyboard.
 
 ## Repeats
 

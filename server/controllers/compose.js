@@ -8,6 +8,7 @@ const { buildSet, claimReadySet, prefetchSet, publicPrompt, weakSpots, LEVELS, S
 const { gradeAnswer } = require('../compose/grade');
 const { allowanceFor, planTable, SETS_PER_DAY } = require('../compose/limits');
 const { speakText } = require('../compose/audio');
+const { starterItem, starterOfDay } = require('../compose/seeds');
 const { logComposeEvent } = require('../lib/composeEvents');
 
 const TRANSCRIBE_MODEL = process.env.COMPOSE_TRANSCRIBE_MODEL || 'gpt-4o-transcribe';
@@ -62,8 +63,9 @@ const overview = async (req, res) => {
             week: { answered: scores.length, avgScore: scores.length ? Math.round(scores.reduce((s, x) => s + x, 0) / scores.length) : null },
             has: { grammar: savedGrammar > 0, mine: mineCount >= 3 },
             // Has this person ever answered a sentence, in any language? The home page shows
-            // the big "new" card until they have.
+            // the big "new" card until they have, with a starter sentence to answer right there.
             tried: everCount > 0,
+            starter: everCount > 0 || allowance.left <= 0 ? null : starterOfDay(language, langOr(req.query.nativeLanguage, 'en')),
         });
     } catch (e) { fail(res, e, 'overview'); }
 };
@@ -76,13 +78,17 @@ const setParams = (body, userId) => ({
     source: SOURCES.includes(body?.source) ? body.source : 'level',
 });
 
-// POST /api/compose/set { language, nativeLanguage, level, source }
+// POST /api/compose/set { language, nativeLanguage, level, source, starter? }
+// `starter` is the key of the sentence someone answered on Home: the set opens
+// with it (beginner, new sentences) and the model writes the rest.
 // Streams newline-delimited JSON so the first sentence shows as soon as it
 // exists: {type:'start'}, {type:'prompt', prompt} per sentence, then
 // {type:'done'} (or {type:'error'}). A set written ahead of time comes back
 // whole in one 'prompt' burst. Either way the next set starts writing.
 const startSet = async (req, res) => {
-    const params = setParams(req.body, req.session.user.userId);
+    let params = setParams(req.body, req.session.user.userId);
+    const first = typeof req.body?.starter === 'string' ? starterItem(params.language, params.nativeLanguage, req.body.starter) : null;
+    if (first) params = { ...params, level: 'beginner', source: 'level', starter: str(req.body.starter, 20) };
     if (params.language === params.nativeLanguage) return res.status(400).json({ success: false, error: 'Pick a language to study that is different from your own.' });
     let db;
     let user;
@@ -108,7 +114,7 @@ const startSet = async (req, res) => {
     const allowance = await allowanceFor(db, user).catch(() => null);
 
     try {
-        const ready = await claimReadySet(db, params);
+        const ready = first ? null : await claimReadySet(db, params);
         if (ready) {
             send({ type: 'start', setId: ready.setId, allowance, ready: true });
             ready.prompts.forEach((prompt) => send({ type: 'prompt', prompt }));
@@ -116,6 +122,7 @@ const startSet = async (req, res) => {
         } else {
             let started = false;
             const set = await buildSet(db, params, {
+                first,
                 onPrompt: async (prompt, setId) => {
                     if (!started) { started = true; send({ type: 'start', setId, allowance }); }
                     send({ type: 'prompt', prompt });
@@ -139,7 +146,8 @@ const startSet = async (req, res) => {
         note(db, req, 'set_failed', { reason: 'error', source: params.source, level: params.level });
     }
     res.end();
-    prefetchSet(db, params).catch(() => {});
+    // The set written ahead for next time is an ordinary one, without the starter.
+    prefetchSet(db, { ...params, starter: undefined }).catch(() => {});
 };
 
 // POST /api/compose/prefetch { language, nativeLanguage, level, source }:
@@ -186,6 +194,9 @@ const active = async (req, res) => {
         );
         if (!set) return res.json({ success: true, set: null });
         const detail = await loadSetDetail(db, set);
+        // A set whose first sentence is still being written is not empty, just new:
+        // leave it alone (the page asks for the active set while a set from Home is starting).
+        if (!detail.size && Date.now() - new Date(set.startedAt).getTime() < 2 * 60 * 1000) return res.json({ success: true, set: null });
         if (!detail.size || detail.done >= detail.size) {
             await db.collection('compose_sets').updateOne({ setId: set.setId }, { $set: { status: 'done', finishedAt: new Date() } });
             return res.json({ success: true, set: null });
