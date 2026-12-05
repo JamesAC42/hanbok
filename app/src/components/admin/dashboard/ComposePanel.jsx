@@ -35,6 +35,8 @@ const LABELS = {
     first_sentence: 'Got the first sentence',
     hint_open: 'Opened the hints',
     mic_start: 'Started the microphone',
+    mic_text: 'Said an answer and got it as text',
+    mic_failed: 'Said an answer and got nothing back',
     mic_denied: 'Blocked the microphone',
     try_again: 'Tried a graded sentence again',
     try_after_reveal: 'Tried after seeing the answer',

@@ -35,16 +35,28 @@ export default function ComposeAnswer({ prompt, language, languageName, initial 
     const [input, setInput] = useState('typed');
     const [showHints, setShowHints] = useState(false);
     const area = useRef(null);
+    // What the last dictation left in the box, and what was typed before it.
+    const spoken = useRef({ text: null, before: '' });
     const fc = styles.tl;
 
-    useEffect(() => { setText(initial); setInput('typed'); setShowHints(false); area.current?.focus(); }, [prompt.promptId, initial]);
+    useEffect(() => { setText(initial); setInput('typed'); setShowHints(false); spoken.current = { text: null, before: '' }; area.current?.focus(); }, [prompt.promptId, initial]);
 
+    // Saying it again replaces the last try instead of piling up behind it.
+    // Anything typed since then is kept, and the new words go after it.
+    const latest = useRef(text);
+    latest.current = text;
     const onText = useCallback((said) => {
-        setText((t) => (t.trim() ? `${t.trim()} ${said}` : said));
+        const t = latest.current;
+        const before = t === spoken.current.text ? spoken.current.before : t.trim();
+        const next = before ? `${before} ${said}` : said;
+        spoken.current = { text: next, before };
+        setText(next);
         setInput('voice');
         area.current?.focus();
     }, []);
     const mic = useDictation({ language, onText });
+
+    const heard = !!text && text === spoken.current.text;
 
     const submit = () => { if (text.trim() && !busy) onSubmit(text.trim(), input); };
     const onKey = (e) => {
@@ -119,7 +131,7 @@ export default function ComposeAnswer({ prompt, language, languageName, initial 
                         </button>
                     )}
                     <span className={styles.micNote}>
-                        {mic.state === 'recording' ? `Listening… ${Math.ceil((mic.maxMs - mic.ms) / 1000)}s` : mic.state === 'working' ? 'Writing down what you said…' : mic.error || (mic.supported ? 'Type it, or tap the mic and say it' : 'Type your answer')}
+                        {mic.state === 'recording' ? `Listening… ${Math.ceil((mic.maxMs - mic.ms) / 1000)}s` : mic.state === 'working' ? 'Writing down what you said…' : mic.error || (heard ? 'Is that right? Press Check, or tap the mic to say it again.' : mic.supported ? 'Type it, or tap the mic and say it' : 'Type your answer')}
                     </span>
                     <button type="button" className={styles.skipBtn} onClick={onReveal} disabled={busy}>I don&apos;t know</button>
                     <button type="button" className={styles.checkBtn} onClick={submit} disabled={busy || !text.trim()}>Check</button>

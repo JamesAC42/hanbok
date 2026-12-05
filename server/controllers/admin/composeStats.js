@@ -379,6 +379,8 @@ const summarizeCompose = ({ answers, prevAnswers = [], sets: rawSets, prevSets =
             setFailed: countByMeta(events, 'set_failed', 'reason'),
             dictationFailed: events.filter((e) => e.type === 'dictation_failed').length,
             micDenied: events.filter((e) => e.type === 'mic_denied').length,
+            micStarts: events.filter((e) => e.type === 'mic_start').length,
+            micEmpty: events.filter((e) => e.type === 'mic_failed' && e.meta?.reason === 'empty').length,
             firstSentenceMedianMs: percentile(written, 0.5),
             firstSentenceP90Ms: percentile(written, 0.9),
             startsWritten: written.length,
@@ -463,6 +465,8 @@ const snapshotFrom = (c) => ({
         setFailed: c.health.setFailed,
         gradeFailed: c.health.gradeFailed,
         firstSentenceMedianMs: c.health.firstSentenceMedianMs,
+        // Saying an answer out loud: presses of the mic against what came back.
+        mic: { starts: c.health.micStarts, heard: c.habits.dictations, empty: c.health.micEmpty, failed: c.health.dictationFailed, blocked: c.health.micDenied },
     },
     limitHits: c.money.limitHits,
     limitPeople: c.money.limitPeople,

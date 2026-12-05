@@ -49,6 +49,11 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
         { type: 'first_sentence', userId: 1, at: from, meta: { ms: 2100, ready: false } },
         { type: 'first_sentence', userId: 1, at: from, meta: { ms: 90, ready: true } },
         { type: 'set_failed', userId: 3, at: from, meta: { reason: 'empty_grammar' } },
+        // Someone pressed the mic three times: once it worked, once nothing was heard, once it broke.
+        { type: 'mic_start', userId: 3, at: from }, { type: 'mic_start', userId: 3, at: from }, { type: 'mic_start', userId: 3, at: from },
+        { type: 'dictation', userId: 3, at: from },
+        { type: 'mic_failed', userId: 3, at: from, meta: { reason: 'empty' } },
+        { type: 'dictation_failed', userId: 3, at: from },
         // The home card is seen by two people and pressed by one; the link after a
         // breakdown is pressed twice by the same person; the popup is seen once.
         { type: 'promo_view', userId: 4, at: from, meta: { where: 'home_promo' } },
@@ -114,6 +119,7 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
     assert.strictEqual(snap.entry.length, 3);
     assert.deepStrictEqual(snap.problems.setFailed, [{ key: 'empty_grammar', count: 1 }]);
     assert.strictEqual(snap.problems.startClicks, 0);
+    assert.deepStrictEqual(snap.problems.mic, { starts: 3, heard: 1, empty: 1, failed: 1, blocked: 0 });
     assert.strictEqual(snap.limitPeople, 1);
     assert.strictEqual(snap.upgradeClicks, 1);
     assert.deepStrictEqual(snap.byPlan.find((r) => r.plan === 'Free'), { plan: 'Free', people: 1, answers: 10 });

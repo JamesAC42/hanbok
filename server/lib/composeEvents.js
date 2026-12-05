@@ -30,6 +30,8 @@ const EVENT_TYPES = {
     hint_open: 'practice',
     mic_start: 'practice',
     mic_denied: 'practice',
+    mic_text: 'practice', // what they said came back as text, meta.n: characters
+    mic_failed: 'practice', // meta.reason: empty (no words heard) | error
     try_again: 'practice',
     try_after_reveal: 'practice',
     close_set: 'practice', // meta.n: sentences done when they pressed X
@@ -55,7 +57,7 @@ const EVENT_TYPES = {
     audio_play: 'server', // meta.which
 };
 
-const META_KEYS = ['where', 'from', 'level', 'source', 'pick', 'reason', 'which', 'language', 'first', 'ready', 'ms', 'n'];
+const META_KEYS = ['where', 'from', 'level', 'source', 'pick', 'reason', 'which', 'language', 'first', 'ready', 'ms', 'n', 'device'];
 
 const cleanMeta = (meta) => {
     if (!meta || typeof meta !== 'object') return undefined;

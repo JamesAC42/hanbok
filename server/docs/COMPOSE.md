@@ -61,6 +61,18 @@ In its first week 25 people saw the `home_promo` card and nobody pressed it, so 
 - `POST /api/compose/set` with `starter` makes a normal beginner set whose first sentence is the starter (`compose_prompts.model` is `starter`, `compose_sets.starter` holds the key); the model writes the other seven. It counts against the allowance like any graded answer.
 - An answer with no Korean or Japanese letters in it is not sent. The card says so and links to Compose, where the mic works without a keyboard.
 
+## Saying an answer out loud
+
+On Dec 3 and 4 the mic was started 16 times by at most three people and none of them sent an answer. Dictation itself works in Chrome (tested end to end with a fake microphone), so two things changed and three are now counted:
+
+- Saying it again replaces the last dictation. It used to be added behind it, so a second try left the sentence in the box twice. Words typed before the mic was pressed are kept.
+- Once the words are in the box the line by the mic says to press Check or say it again.
+- `mic_text` (words came back, `meta.n` characters) and `mic_failed` (`meta.reason`: `empty` when nothing was heard, `error` when the request failed) are logged by the page, so they reach Umami as well. The server still logs `dictation` and `dictation_failed`.
+- Every event the page sends carries `meta.device`: `touch` or `desktop`.
+- The daily snapshot has `compose.<period>.problems.mic` (`starts`, `heard`, `empty`, `failed`, `blocked`).
+
+Not tested: Safari on iPhone, which records `audio/mp4` instead of `audio/webm`. If `failed` is high against `starts`, look there first.
+
 ## Repeats
 
 New sets are told the last 40 sentences the learner was given and drop any exact repeat (`recentNatives` in `compose/prompts.js`), so a learner with a few saved grammar points does not get the same sentence set after set.
