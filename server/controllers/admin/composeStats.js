@@ -464,7 +464,10 @@ const snapshotFrom = (c) => ({
         startClicks: (c.setup.find((r) => r.key === 'start_click') || {}).uses || 0,
         setFailed: c.health.setFailed,
         gradeFailed: c.health.gradeFailed,
+        // The median covers sets written on the spot. A set written ahead opens at once and is counted in startsInstant.
         firstSentenceMedianMs: c.health.firstSentenceMedianMs,
+        startsWritten: c.health.startsWritten,
+        startsInstant: c.health.startsInstant,
         // Saying an answer out loud: presses of the mic against what came back.
         mic: { starts: c.health.micStarts, heard: c.habits.dictations, empty: c.health.micEmpty, failed: c.health.dictationFailed, blocked: c.health.micDenied },
     },

@@ -119,6 +119,7 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
     assert.strictEqual(snap.entry.length, 3);
     assert.deepStrictEqual(snap.problems.setFailed, [{ key: 'empty_grammar', count: 1 }]);
     assert.strictEqual(snap.problems.startClicks, 0);
+    assert.strictEqual(snap.problems.startsInstant, 1);
     assert.deepStrictEqual(snap.problems.mic, { starts: 3, heard: 1, empty: 1, failed: 1, blocked: 0 });
     assert.strictEqual(snap.limitPeople, 1);
     assert.strictEqual(snap.upgradeClicks, 1);
