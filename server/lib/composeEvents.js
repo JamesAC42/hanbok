@@ -10,6 +10,8 @@ const EVENT_TYPES = {
     promo_click: 'page', // meta.where: sidebar, analysis, home_promo, home_card, announcement
     announcement_view: 'page', // the one-time popup
     announcement_dismiss: 'page',
+    try_focus: 'page', // first tap into the answer box on the Home card
+    try_hint: 'page', // "show me the words" on the Home card
     page_view: 'page', // meta.first: first visit on this device, meta.from
     signup_click: 'page',
     // The research card
@@ -28,6 +30,8 @@ const EVENT_TYPES = {
     hint_open: 'practice',
     mic_start: 'practice',
     mic_denied: 'practice',
+    mic_text: 'practice', // what they said came back as text, meta.n: characters
+    mic_failed: 'practice', // meta.reason: empty (no words heard) | error
     try_again: 'practice',
     try_after_reveal: 'practice',
     close_set: 'practice', // meta.n: sentences done when they pressed X
@@ -53,7 +57,7 @@ const EVENT_TYPES = {
     audio_play: 'server', // meta.which
 };
 
-const META_KEYS = ['where', 'from', 'level', 'source', 'pick', 'reason', 'which', 'language', 'first', 'ready', 'ms', 'n'];
+const META_KEYS = ['where', 'from', 'level', 'source', 'pick', 'reason', 'which', 'language', 'first', 'ready', 'ms', 'n', 'device'];
 
 const cleanMeta = (meta) => {
     if (!meta || typeof meta !== 'object') return undefined;

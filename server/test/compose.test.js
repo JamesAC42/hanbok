@@ -58,3 +58,27 @@ test('new sets are told what the learner already had, and repeats are spotted', 
     assert.strictEqual(sameSentence('I have to return this library book today.'), sameSentence('  i have to return this library book today'));
     assert.notStrictEqual(sameSentence('I have to return this book today.'), sameSentence('I have to return this library book today.'));
 });
+
+test('starters: one a day per language, answers kept off the Home card', () => {
+    const { STARTERS, starterItem, starterOfDay } = require('../compose/seeds');
+    const DAY = 24 * 60 * 60 * 1000;
+    for (const [lang, list] of Object.entries(STARTERS)) {
+        assert.strictEqual(new Set(list.map((s) => s.key)).size, list.length);
+        for (const s of list) {
+            const item = cleanItem(starterItem(lang, 'en', s.key));
+            // Nothing is cut by the caps that generated sentences go through.
+            assert.strictEqual(item.native, s.native);
+            assert.deepStrictEqual(item.references, s.references);
+            assert.deepStrictEqual(item.hints, s.hints);
+            assert.ok(item.references.length >= 2);
+        }
+        const seen = new Set(list.map((_, i) => starterOfDay(lang, 'en', i * DAY).key));
+        assert.strictEqual(seen.size, list.length);
+    }
+    const card = starterOfDay('ko', 'en', 0);
+    assert.deepStrictEqual(Object.keys(card).sort(), ['hints', 'key', 'native']);
+    assert.strictEqual(starterOfDay('ko', 'es'), null);
+    assert.strictEqual(starterOfDay('fr', 'en'), null);
+    assert.strictEqual(starterItem('ko', 'en', 'nope'), null);
+    assert.strictEqual(starterItem('ko', 'en', 'toString'), null);
+});
