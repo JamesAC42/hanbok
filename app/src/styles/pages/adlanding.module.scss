@@ -1933,5 +1933,5 @@ $split: 1080px;
 
     dt { @include bp-label; align-self: center; }
     dd { margin: 0; font-weight: 700; font-size: .92rem; line-height: 1.4; }
-    dd[lang='ko'] { font-family: var(--font-kr-sans); font-size: 1.1rem; font-weight: 900; }
+    dd[lang='ko'], dd[lang='ja'] { font-family: var(--font-kr-sans); font-size: 1.1rem; font-weight: 900; }
 }
