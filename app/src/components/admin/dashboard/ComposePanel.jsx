@@ -12,7 +12,12 @@ const secs = (ms) => (ms === null || ms === undefined ? '–' : `${(ms / 1000).t
 
 const LABELS = {
     // finding it
-    promo_click: 'Clicked Compose in the sidebar',
+    promo_click: 'Pressed a link to Compose (any place)',
+    promo_view: 'Saw the Home card',
+    announcement_view: 'Saw the one-time popup',
+    announcement_dismiss: 'Closed the popup',
+    try_focus: 'Tapped the answer box on the Home card',
+    try_hint: 'Asked for the words on the Home card',
     page_view: 'Opened the Compose page',
     signup_click: 'Clicked sign up (signed out)',
     // research card
@@ -30,6 +35,8 @@ const LABELS = {
     first_sentence: 'Got the first sentence',
     hint_open: 'Opened the hints',
     mic_start: 'Started the microphone',
+    mic_text: 'Said an answer and got it as text',
+    mic_failed: 'Said an answer and got nothing back',
     mic_denied: 'Blocked the microphone',
     try_again: 'Tried a graded sentence again',
     try_after_reveal: 'Tried after seeing the answer',
@@ -56,10 +63,10 @@ const ENDING_COLORS = { finished: 'var(--bp-und)', 'ended early': 'var(--bp-keep
 const BAND_COLORS = { '95-100': 'var(--bp-und)', '80-94': 'var(--bp-und-line)', '60-79': 'var(--bp-keep)', '40-59': 'var(--bp-flame)', '0-39': 'var(--bp-rev)' };
 const FAILS = { daily_cap: 'Hit the daily cap on sets', empty_grammar: 'Picked saved grammar with none saved', empty_mine: 'Picked their sentences with too few', no_sentences: 'The model wrote no sentences', error: 'Writing the set failed' };
 const WHERE = {
-    sidebar: 'Sidebar', sidebar_new: 'Sidebar with the New badge', analysis: 'Link after a breakdown', home_promo: 'Home: big "new" card',
+    sidebar: 'Sidebar', sidebar_new: 'Sidebar with the New badge', analysis: 'Link after a breakdown', home_promo: 'Home: big "new" card', home_try: 'Home: card with a sentence to write',
     home_card: 'Home: small card', announcement: 'One-time popup', limit: 'Out-of-answers card', other: 'Not tagged',
 };
-const FROM = { analysis: 'A breakdown', home: 'Home', announcement: 'The popup', other: 'Sidebar or a direct link' };
+const FROM = { analysis: 'A breakdown', home: 'Home', home_try: 'Home, with an answer written', announcement: 'The popup', other: 'Sidebar or a direct link' };
 
 const eventRows = (rows, color) => rows.map((r) => ({ key: r.key, label: LABELS[r.key] || r.key, value: r.uses, note: `${fmt(r.people)} people`, color }));
 const countRows = (rows, labels, color) => rows.map((r) => ({ key: r.key, label: labels[r.key] || r.key, value: r.count, color: typeof color === 'function' ? color(r.key) : color }));

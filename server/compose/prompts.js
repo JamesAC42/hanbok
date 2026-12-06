@@ -132,13 +132,13 @@ const validItem = (i) => i.native && i.references.length;
 // Writes the set with Gemini, streamed: onItem fires for each exercise as soon
 // as the model has finished it, so the page can show the first sentence while
 // the rest are still being written. Falls back to a plain call.
-const fromLLM = async (db, { userId, language, nativeLanguage, level, source }, { onItem } = {}) => {
+const fromLLM = async (db, { userId, language, nativeLanguage, level, source }, { onItem, size = SET_SIZE, avoid = [] } = {}) => {
     const [{ words, grammar: allGrammar }, weak, recent] = await Promise.all([
         learnerItems(db, userId, language),
         weakSpots(db, userId, language),
         recentNatives(db, userId, language).catch(() => []),
     ]);
-    const used = new Set(recent.map(sameSentence));
+    const used = new Set([...recent, ...avoid].map(sameSentence));
     let grammar = allGrammar;
     if (source === 'grammar') {
         if (!allGrammar.length) return { items: [], empty: 'grammar' };
@@ -147,12 +147,12 @@ const fromLLM = async (db, { userId, language, nativeLanguage, level, source }, 
         grammar = allGrammar.slice(0, 8);
     }
     const shuffledWords = [...words].sort(() => Math.random() - 0.5).slice(0, 15);
-    const count = source === 'grammar' ? grammar.length : SET_SIZE;
+    const count = source === 'grammar' ? grammar.length : size;
     const args = {
         name: 'exercises',
         schema: SET_SCHEMA,
         system: setSystem({ language, nativeLanguage, level, source }),
-        user: setUser({ count, words: shuffledWords, grammar, weak, source, recent }),
+        user: setUser({ count, words: shuffledWords, grammar, weak, source, recent: [...avoid, ...recent] }),
     };
 
     const items = [];
@@ -224,8 +224,9 @@ const fromMine = async (db, { userId, language, nativeLanguage }) => {
 
 // A set row plus its prompts. status: ready (made ahead, unclaimed),
 // active (being answered), done.
-const createSet = async (db, { userId, language, nativeLanguage, level, source }, status) => {
+const createSet = async (db, { userId, language, nativeLanguage, level, source, starter }, status) => {
     const set = { setId: newId(), userId, language, nativeLanguage, level, source, status, size: 0, createdAt: new Date() };
+    if (starter) set.starter = starter;
     if (status === 'active') set.startedAt = set.createdAt;
     await db.collection('compose_sets').insertOne(set);
     return set;
@@ -241,7 +242,9 @@ const savePrompt = async (db, set, item, index, model) => {
 };
 
 // Build a whole set. onPrompt (optional) gets each saved prompt as it is ready.
-const buildSet = async (db, params, { status = 'active', onPrompt } = {}) => {
+// `first` (optional) is a ready-made sentence that opens the set, such as the
+// starter someone answered on Home; the model writes the rest.
+const buildSet = async (db, params, { status = 'active', onPrompt, first } = {}) => {
     const set = await createSet(db, params, status);
     const docs = [];
     let chain = Promise.resolve();
@@ -257,6 +260,11 @@ const buildSet = async (db, params, { status = 'active', onPrompt } = {}) => {
     if (params.source === 'mine') {
         out = await fromMine(db, params);
         for (let i = 0; i < out.items.length; i++) await store(out.items[i], i, out.model);
+    } else if (first) {
+        await store(cleanItem(first), 0, 'starter');
+        // If the model fails here the set is just the starter, which is still a set.
+        out = await fromLLM(db, params, { onItem: (item, i) => store(item, i + 1, PROMPT_MODEL), size: SET_SIZE - 1, avoid: [first.native] })
+            .catch((e) => { console.error('compose: starter set, rest failed', e.message); return { items: [], model: 'starter' }; });
     } else {
         out = await fromLLM(db, params, { onItem: (item, i) => store(item, i, PROMPT_MODEL) });
     }

@@ -187,10 +187,13 @@ export default function ComposePage() {
         } catch { /* private mode */ }
     }, []);
 
+    const starts = useRef(0);
     const load = useCallback(() => {
         getJson(`/api/compose?language=${encodeURIComponent(lang)}`).then((d) => { setData(d); setAllowance(d.allowance || null); });
         if (!isAuthenticated) return;
-        getJson(`/api/compose/active?language=${encodeURIComponent(lang)}`).then((d) => setActiveSet(d.set || null));
+        // A set that started while this was in flight (an answer brought from Home) replaced whatever was open.
+        const before = starts.current;
+        getJson(`/api/compose/active?language=${encodeURIComponent(lang)}`).then((d) => { if (starts.current === before) setActiveSet(d.set || null); });
         getJson(`/api/compose/sets?language=${encodeURIComponent(lang)}`).then((d) => setHistory(d.sets || []));
     }, [lang, isAuthenticated]);
     useEffect(() => { load(); }, [load]);
@@ -217,8 +220,24 @@ export default function ComposePage() {
         }
     }, [stage, index, items.length, streaming, setId]);
 
-    const start = async (where = 'panel') => {
-        composeEvent(where === 'summary' ? 'again_click' : 'start_click', { source, level, language: lang });
+    // One graded answer, for the sentence at `at`. The page's own Check button
+    // and an answer brought over from the Home card both end up here.
+    const gradeAt = async (at, promptId, answer, input) => {
+        setError(null);
+        setStage('grading');
+        const d = await post('/api/compose/grade', { promptId, answer, input });
+        if (d.limit) { setAllowance(d.allowance); setStage('limit'); return; }
+        if (!d.success) { setError(d.error || 'Grading failed. Please try again.'); setRetry(answer); setStage('answer'); return; }
+        setAllowance(d.allowance);
+        setItems((list) => list.map((it, i) => (i === at ? { ...it, attempts: [...it.attempts, { attemptId: d.attemptId, answer, input, result: d.result, references: d.references }] } : it)));
+        setStage('result');
+    };
+
+    // `tried` is an answer written on the Home card: { starter, native, answer }.
+    // The set then opens with that sentence and goes straight to grading it.
+    const start = async (where = 'panel', tried = null) => {
+        const setup = tried ? { level: 'beginner', source: 'level' } : { level, source };
+        composeEvent(where === 'summary' ? 'again_click' : 'start_click', { ...setup, language: lang, ...(tried ? { where } : {}) });
         const clicked = Date.now();
         let newSetId = null;
         let ready = false;
@@ -228,10 +247,12 @@ export default function ComposePage() {
         setIndex(0);
         setRetry('');
         setActiveSet(null);
+        starts.current += 1;
         setStreaming(true);
         let got = 0;
         let failed = null;
-        await readSetStream({ language: lang, nativeLanguage: native, level, source }, (ev) => {
+        if (tried) setSource('level');
+        await readSetStream({ language: lang, nativeLanguage: native, ...setup, ...(tried ? { starter: tried.starter } : {}) }, (ev) => {
             if (ev.type === 'start') {
                 newSetId = ev.setId || null;
                 ready = !!ev.ready;
@@ -241,8 +262,14 @@ export default function ComposePage() {
                 got += 1;
                 setItems((list) => [...list, { prompt: ev.prompt, attempts: [], revealed: null }]);
                 if (got === 1) {
-                    setStage((s) => (s === 'loading' ? 'answer' : s));
-                    composeEvent('first_sentence', { ms: Date.now() - clicked, ready, source, level }, newSetId);
+                    composeEvent('first_sentence', { ms: Date.now() - clicked, ready, ...setup }, newSetId);
+                    // Only grade the Home answer against the sentence it was written for.
+                    if (tried && ev.prompt.native === tried.native) {
+                        setRetry(tried.answer);
+                        gradeAt(0, ev.prompt.promptId, tried.answer, 'typed');
+                    } else {
+                        setStage((s) => (s === 'loading' ? 'answer' : s));
+                    }
                 }
             } else if (ev.type === 'done') {
                 if (ev.setId) setSetId(ev.setId);
@@ -290,16 +317,23 @@ export default function ComposePage() {
         load();
     };
 
-    const submit = async (answer, input) => {
-        setError(null);
-        setStage('grading');
-        const d = await post('/api/compose/grade', { promptId: item.prompt.promptId, answer, input });
-        if (d.limit) { setAllowance(d.allowance); setStage('limit'); return; }
-        if (!d.success) { setError(d.error || 'Grading failed. Please try again.'); setRetry(answer); setStage('answer'); return; }
-        setAllowance(d.allowance);
-        setItems((list) => list.map((it, i) => (i === index ? { ...it, attempts: [...it.attempts, { attemptId: d.attemptId, answer, input, result: d.result, references: d.references }] } : it)));
-        setStage('result');
-    };
+    const submit = (answer, input) => gradeAt(index, item.prompt.promptId, answer, input);
+
+    // An answer written on the Home card (components/home/HomeView, ComposeTry):
+    // open its set and grade it right away. Once per visit, and only while fresh.
+    const triedRan = useRef(false);
+    useEffect(() => {
+        if (!isAuthenticated || triedRan.current) return;
+        triedRan.current = true;
+        let tried = null;
+        try {
+            tried = JSON.parse(sessionStorage.getItem('composeTry') || 'null');
+            sessionStorage.removeItem('composeTry');
+        } catch { /* storage blocked */ }
+        if (!tried?.starter || !tried.answer || tried.language !== lang || Date.now() - tried.at > 10 * 60 * 1000) return;
+        start('home_try', tried);
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isAuthenticated]);
 
     const reveal = async () => {
         const d = await post('/api/compose/reveal', { promptId: item.prompt.promptId });

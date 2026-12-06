@@ -61,8 +61,15 @@ export default function useDictation({ language, onText }) {
                     });
                     const d = await res.json();
                     if (!d.success) throw new Error(d.error || 'Could not hear that.');
-                    if (d.text) onText(d.text); else setError('We did not catch any words. Try again a little closer to the mic.');
+                    if (d.text) {
+                        composeEvent('mic_text', { n: d.text.length });
+                        onText(d.text);
+                    } else {
+                        composeEvent('mic_failed', { reason: 'empty' });
+                        setError('We did not catch any words. Try again a little closer to the mic.');
+                    }
                 } catch (e) {
+                    composeEvent('mic_failed', { reason: 'error' });
                     setError(e.message || 'Could not hear that.');
                 } finally {
                     setState('idle');

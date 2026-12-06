@@ -17,8 +17,14 @@ const visitorId = () => {
     }
 };
 
-export const composeEvent = (type, meta = {}, setId = null) => {
+// Touch screen or not, so phone and desktop can be told apart in the event counts.
+const device = () => {
+    try { return window.matchMedia('(pointer: coarse)').matches ? 'touch' : 'desktop'; } catch { return undefined; }
+};
+
+export const composeEvent = (type, extra = {}, setId = null) => {
     if (typeof window === 'undefined') return;
+    const meta = { ...extra, device: device() };
     track(`compose_${type}`, meta);
     try {
         fetch('/api/compose/event', {
