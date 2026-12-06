@@ -54,11 +54,16 @@ const login = async (req, res, redisClient) => {
                 const updates = {};
                 if (!existingGoogleId) updates.googleId = googleId;
                 if (user.name !== name) updates.name = name;
+                // Google proves this person owns the address. If the account was an
+                // unverified email signup, someone else may have made it with their
+                // address, so drop that password: only Google signs in from now on.
+                const takeOver = !existingGoogleId && user.verified === false;
+                if (takeOver) updates.verified = true;
 
                 if (Object.keys(updates).length > 0) {
                     const updatedUser = await usersCollection.findOneAndUpdate(
                         { _id: user._id },
-                        { $set: updates },
+                        takeOver ? { $set: updates, $unset: { password: '' } } : { $set: updates },
                         { returnDocument: 'after' }
                     );
                     user = updatedUser.value || user;

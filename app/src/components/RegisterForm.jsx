@@ -3,6 +3,8 @@ import { useState } from 'react';
 import styles from '@/styles/components/emailauth.module.scss';
 import { track, getAttribution } from '@/lib/analytics';
 import HeardFromSelect from '@/components/HeardFromSelect';
+import { useAuth } from '@/contexts/AuthContext';
+import { markNewSignup } from '@/lib/firstBreakdown';
 
 // The login page shows the "how did you hear" question above both sign-up
 // options, so it can turn the form's own copy off.
@@ -16,6 +18,7 @@ const RegisterForm = ({ showHeardFrom = true }) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
     const [success, setSuccess] = useState('');
+    const { login } = useAuth();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -87,7 +90,20 @@ const RegisterForm = ({ showHeardFrom = true }) => {
 
             if (data.success) {
                 track('signup', { method: 'email' });
-                setSuccess(data.message);
+                markNewSignup();
+                // Sign straight in. Verifying the email is no longer required to
+                // use the account, so a slow or missing email can't lock anyone out.
+                const signIn = await fetch('/api/login-email', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'include',
+                    body: JSON.stringify({ email: formData.email.toLowerCase(), password: formData.password })
+                }).then((r) => r.json()).catch(() => null);
+                if (signIn?.success) {
+                    await login(signIn.user); // the login page redirects once signed in
+                    return;
+                }
+                setSuccess('Your account is ready. Sign in with your email and password.');
                 // Reset form
                 setFormData({
                     name: '',
