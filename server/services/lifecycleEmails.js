@@ -258,7 +258,7 @@ const COPY = {
         intro: `Hi ${name},`,
         paragraphs: [
             "I'm James. I make Hanbok, and I don't send many emails, so I'll keep this short.",
-            "Hanbok now installs on your phone like an app. It opens full screen from your home screen, with the same account and everything you saved. There's no app store involved. It takes about 20 seconds on iPhone or Android, and the button below shows you how.",
+            "Hanbok now installs on your phone like an app. It opens full screen from your home screen, with the same account and everything you saved. There's no app store involved. It takes about 20 seconds on iPhone or Android, and the link below shows you how.",
             "You can also take a photo of Korean or Japanese text, like a menu or a page of your textbook, and get it broken down. It's the camera button on the Analyze page.",
             trialEligible
                 ? "If 5 breakdowns a week isn't enough for you, you can try Plus free for 7 days. You add a card, we email you 3 days before the trial ends, and you can cancel from your profile."
@@ -266,6 +266,7 @@ const COPY = {
             "And one question, if you have a minute: what would make Hanbok worth paying for? Just reply. One line is plenty, and I read every reply myself.",
         ],
         button: { label: 'Install the app', path: '/app' },
+        plain: true,
     }),
     // founderPaid: data { plan: 'Plus' | 'Basic' }
     founderPaid: (name, { plan = 'Plus' } = {}) => ({
@@ -279,6 +280,7 @@ const COPY = {
         ],
         button: { label: 'Install the app', path: '/app' },
         footer: "You're getting this because you have a Hanbok account.",
+        plain: true,
     }),
     winback: (name) => ({
         subject: "Here's what's new in Hanbok",
@@ -314,6 +316,31 @@ const renderEmail = (type, { name, userId, secret, data }) => {
         <p style="${p}"><strong>${i + 1}. ${escapeHtml(item.title)}</strong> ${escapeHtml(item.body)}${item.link
             ? `<br><a href="${escapeHtml(withUtm(item.link.path, type))}" style="${link}">${escapeHtml(item.link.label)}</a>`
             : ''}</p>`).join('\n');
+
+    // plain: looks like a personal email (no logo, no button, no colors), which
+    // Gmail is more likely to put in Primary than in Promotions.
+    if (copy.plain) {
+        const pp = 'margin:0 0 16px;';
+        const html = `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>${escapeHtml(copy.subject)}</title></head>
+<body style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222;">
+<div style="max-width:600px;">
+<p style="${pp}">${escapeHtml(copy.intro)}</p>
+${copy.paragraphs.map((t) => `<p style="${pp}">${escapeHtml(t)}</p>`).join('\n')}
+<p style="${pp}">${escapeHtml(copy.button.label)}: <a href="${escapeHtml(buttonUrl)}">${escapeHtml(buttonUrl.split('?')[0])}</a></p>
+<p style="${pp}">James</p>
+<p style="margin:24px 0 0;font-size:12px;color:#888;">${escapeHtml(footer)} <a href="${escapeHtml(unsub)}" style="color:#888;">Unsubscribe</a></p>
+</div></body></html>`;
+        const text = [
+            copy.intro, ...copy.paragraphs,
+            `${copy.button.label}: ${buttonUrl}`,
+            'James', '--', `${footer} Unsubscribe: ${unsub}`,
+        ].join('\n\n');
+        return {
+            subject: copy.subject, html, text,
+            headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
+        };
+    }
 
     const html = `<!DOCTYPE html>
 <html>
