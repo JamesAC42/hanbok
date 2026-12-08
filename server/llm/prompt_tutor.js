@@ -2,8 +2,9 @@ const SupportedLanguages = require('../supported_languages');
 const { chineseScriptRule } = require('./chineseScript');
 
 const TUTOR_PROMPT = (targetLanguage = 'ko', responseLanguage = 'en', context = null) => {
-    const targetLangName = SupportedLanguages[targetLanguage];
-    const responseLangName = SupportedLanguages[responseLanguage];
+    const titleCase = (name) => (name || '').replace(/\b\w/g, (c) => c.toUpperCase());
+    const targetLangName = titleCase(SupportedLanguages[targetLanguage] || SupportedLanguages.ko);
+    const responseLangName = titleCase(SupportedLanguages[responseLanguage] || SupportedLanguages.en);
     
     let contextualInfo = '';
     if (context && context.sentenceId) {

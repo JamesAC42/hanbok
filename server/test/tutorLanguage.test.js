@@ -26,7 +26,7 @@ test('falls back to the request, then Korean', () => {
 
 test('the prompt for a non-Korean language never mentions Korean except as a do-not', () => {
     const prompt = TUTOR_PROMPT('nl', 'en', { sentenceId: 1, sentence: { text: 'door er van alles uit te flappen', translation: 'x' } });
-    assert.match(prompt, /expert dutch language tutor/);
+    assert.match(prompt, /expert Dutch language tutor/);
     assert.match(prompt, /do not compare it with/);
     const mentions = prompt.split('\n').filter((l) => /korean/i.test(l));
     assert.deepStrictEqual(mentions.length, 1);
