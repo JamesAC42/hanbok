@@ -49,9 +49,34 @@ const sendReddit = (event) => {
     try { window.rdt('track', name); } catch (e) { /* never break the app */ }
 };
 
+// Remembers the last search-page try (seo_try / landing_try) so the sign-up
+// wall and sign-up events can say which page's try led there: signups per
+// try source, which Umami can't join on its own.
+const LAST_TRY_KEY = 'hanbokLastTry';
+const LAST_TRY_MAX_AGE = 24 * 60 * 60 * 1000;
+const TRY_EVENTS = ['seo_try', 'landing_try'];
+const FOLLOW_EVENTS = ['signup', 'signup_wall', 'checkout_start'];
+
+const withTrySource = (event, data) => {
+    if (typeof window === 'undefined') return data;
+    try {
+        if (TRY_EVENTS.includes(event) && data?.source) {
+            localStorage.setItem(LAST_TRY_KEY, JSON.stringify({ source: String(data.source), at: Date.now() }));
+            return data;
+        }
+        if (!FOLLOW_EVENTS.includes(event)) return data;
+        const last = JSON.parse(localStorage.getItem(LAST_TRY_KEY) || 'null');
+        if (!last?.source || Date.now() - last.at > LAST_TRY_MAX_AGE) return data;
+        return { ...(data || {}), fromTry: last.source, tryMinutes: Math.round((Date.now() - last.at) / 60000) };
+    } catch (e) {
+        return data;
+    }
+};
+
 export const track = (event, data) => {
     sendReddit(event);
-    send('track', data ? [event, data] : [event]);
+    const props = withTrySource(event, data);
+    send('track', props ? [event, props] : [event]);
 };
 
 // Tags the visitor's Umami session with their plan, so traffic can be split by
