@@ -5,6 +5,7 @@ const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { logTutorEvent } = require('../../lib/tutorEvents');
 const { TIER_LIMITS } = require('../../lib/tutorLimits');
 const { shouldAskRating } = require('./tutorFeedback');
+const { resolveTutorLanguage } = require('../../lib/tutorLanguage');
 
 // The server picks the tutor model; clients can't choose a provider.
 const TUTOR_MODEL = 'openai';
@@ -317,6 +318,8 @@ async function createConversation(req, res) {
       }
     }
 
+    const tutorLanguage = resolveTutorLanguage({ sentence, requested: targetLanguage });
+
     // Generate IDs
     const conversationId = await getNextSequence('conversationId');
     const userMessageId = await getNextSequence('messageId');
@@ -336,7 +339,7 @@ async function createConversation(req, res) {
       userMessageCount: 1,
       isDeleted: false,
       // For the admin Tutor tab
-      targetLanguage: typeof targetLanguage === 'string' ? targetLanguage.slice(0, 10) : 'ko',
+      targetLanguage: tutorLanguage,
       tier: user ? user.tier || 0 : null
     };
 
@@ -381,7 +384,7 @@ async function createConversation(req, res) {
         // Generate AI response
         const aiContent = await generateTutorResponse(
           initialMessage,
-          targetLanguage,
+          tutorLanguage,
           responseLanguage,
           context,
           model,
@@ -534,9 +537,11 @@ async function addMessage(req, res) {
 
         // Get sentence context if conversation is linked to a sentence
         let context = null;
+        let linkedSentence = null;
         if (conversation.sentenceId) {
           const sentence = await db.collection('sentences')
             .findOne({ sentenceId: conversation.sentenceId });
+          linkedSentence = sentence;
           
           if (sentence) {
             context = {
@@ -553,7 +558,7 @@ async function addMessage(req, res) {
         // Generate AI response
         const aiContent = await generateTutorResponse(
           content,
-          targetLanguage,
+          resolveTutorLanguage({ sentence: linkedSentence, conversation, requested: targetLanguage }),
           responseLanguage,
           context,
           model,
@@ -999,9 +1004,11 @@ async function addMessageStream(req, res) {
 
         // Get sentence context if conversation is linked to a sentence
         let context = null;
+        let linkedSentence = null;
         if (conversation.sentenceId) {
           const sentence = await db.collection('sentences')
             .findOne({ sentenceId: conversation.sentenceId });
+          linkedSentence = sentence;
           
           if (sentence) {
             context = {
@@ -1030,7 +1037,7 @@ async function addMessageStream(req, res) {
         // Stream the AI response
         await generateTutorResponseStream(
           content,
-          targetLanguage,
+          resolveTutorLanguage({ sentence: linkedSentence, conversation, requested: targetLanguage }),
           responseLanguage,
           context,
           model,
