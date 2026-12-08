@@ -50,14 +50,8 @@ const loginEmail = async (req, res, redisClient) => {
             });
         }
 
-        // Check if user is verified
-        if (!user.verified) {
-            return res.status(403).json({
-                success: false,
-                message: 'Please verify your email address before signing in. Check your inbox for the verification email.',
-                requiresVerification: true
-            });
-        }
+        // Unverified accounts can sign in too: verification only confirms the
+        // address, and a broken mailbox used to lock every email signup out.
 
         // Apply polyfill data
         try {
