@@ -5,6 +5,7 @@ import Example from '@/components/learn/Example';
 import Mascot from '@/components/Mascot';
 import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
+import { phrasePresets, richest, whyFor } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import SaveWord from '@/components/adlanding/SaveWord';
 import StickyTry from '@/components/adlanding/StickyTry';
@@ -28,32 +29,6 @@ const REGISTER = {
     polite: 'Polite: safe with most people',
     formal: 'Formal: strangers, work, customers',
     any: 'Fine in most situations',
-};
-
-// The page's own example lines become the demo at the top, one tab each.
-const sentenceOf = (words) => words.map((w) => w.parts.map((part) => part.t).join('')).join(' ');
-const tabLabel = (en) => {
-    const clean = en.replace(/[.!?]+$/, '');
-    if (clean.length <= 26) return clean;
-    const space = clean.lastIndexOf(' ', 24);
-    return `${clean.slice(0, space > 10 ? space : 24)}…`;
-};
-const demoPresets = (p) => p.examples.map((ex, i) => ({
-    key: `ex${i + 1}`,
-    label: tabLabel(ex.en),
-    sentence: sentenceOf(ex.words),
-    en: ex.en,
-    context: ex.context,
-    words: ex.words,
-}));
-// Open on the richest example: the one with the most words to tap through.
-const richest = (presets) => presets.reduce((best, pr, i) => (pr.words.length > presets[best].words.length ? i : best), 0);
-
-const WHY = {
-    casual: (ko) => `${ko} is casual. Use it with close friends and people younger than you.`,
-    polite: (ko) => `${ko} is polite, so it is safe with most people.`,
-    formal: (ko) => `${ko} is formal. It fits strangers, work and customers, and it is never rude.`,
-    any: (ko) => `${ko} works in most situations.`,
 };
 
 export async function generateMetadata({ params }) {
@@ -111,9 +86,9 @@ export default async function PhrasePage({ params }) {
         },
     ].filter(Boolean);
 
-    const presets = demoPresets(p);
+    const presets = phrasePresets(p.examples);
     const start = richest(presets);
-    const why = (WHY[p.register] || WHY.any)(p.ko);
+    const why = whyFor(p.ko, p.register);
     const tryOwn = (id) => (
         <div className={styles.railCard}>
             <h2 className={styles.railTitle}>Heard <span lang="ko">{p.ko}</span> somewhere?</h2>

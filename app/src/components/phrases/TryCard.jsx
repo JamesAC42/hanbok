@@ -21,6 +21,8 @@ const REGISTER_CHOICES = [
     { key: 'formal', label: 'Strangers, customers, your boss' },
     { key: 'any', label: 'Pretty much anyone' },
 ];
+// Only words that are actually rude get the fifth choice, so it isn't a giveaway elsewhere.
+const RUDE_CHOICE = { key: 'rude', label: 'Nobody, really: it can offend' };
 
 const go = (router, setLanguage, lang, text, source, props) => {
     setLanguage(lang);
@@ -32,14 +34,15 @@ const go = (router, setLanguage, lang, text, source, props) => {
     router.push('/analyze');
 };
 
-function QuickCheck({ word, register, why, onDone }) {
+function QuickCheck({ word, register, why, lang, onDone }) {
+    const choices = register === 'rude' ? [...REGISTER_CHOICES, RUDE_CHOICE] : REGISTER_CHOICES;
     const [picked, setPicked] = useState(null);
     const right = picked === register;
     return (
         <div className={styles.check}>
-            <p className={styles.checkQ}>Quick check: who can you say <b lang="ko">{word}</b> to?</p>
+            <p className={styles.checkQ}>Quick check: who can you say <b lang={lang}>{word}</b> to?</p>
             <div className={styles.checkOptions}>
-                {REGISTER_CHOICES.map((c) => (
+                {choices.map((c) => (
                     <button key={c.key} type="button" disabled={picked !== null}
                         className={picked === null ? undefined : c.key === register ? styles.checkRight : c.key === picked ? styles.checkWrong : styles.checkOff}
                         onClick={() => { setPicked(c.key); track('phrase_check_answer', { right: c.key === register ? 1 : 0 }); }}>
@@ -69,7 +72,7 @@ function PasteFirst({ word, lang, picks, source }) {
         <div className={styles.pasteFirst}>
             <p className={styles.pasteFirstQ}>Heard <b lang={lang}>{word}</b> in a show or a song? Paste the whole line.</p>
             <form className={styles.demoForm} onSubmit={submit}>
-                <label htmlFor="live-demo" className={styles.srOnly}>Korean sentence to break down</label>
+                <label htmlFor="live-demo" className={styles.srOnly}>{lang === 'ja' ? 'Japanese' : 'Korean'} sentence to break down</label>
                 <input id="live-demo" lang={lang} className={styles.demoInput} value={text}
                     onChange={(e) => setText(e.target.value)} placeholder="Paste the line here" autoComplete="off" enterKeyHint="go" />
                 <button type="submit" className={styles.demoButton} disabled={!text.trim()}>Break it down</button>
@@ -106,11 +109,11 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
             if (VARIANTS.includes(want)) v = want;
         } catch { /* keep the default */ }
         setVariant(v);
-        if (!seen.current) { seen.current = true; track('phrase_card_view', { variant: v }); }
-    }, []);
+        if (!seen.current) { seen.current = true; track('phrase_card_view', { variant: v, source }); }
+    }, [source]);
 
     if (variant === 'check' && !checked) {
-        return <QuickCheck word={word} register={register} why={why} onDone={() => setChecked(true)} />;
+        return <QuickCheck word={word} register={register} why={why} lang={lang} onDone={() => setChecked(true)} />;
     }
 
     if (variant === 'paste') {

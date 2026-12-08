@@ -2,17 +2,16 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
-import LiveDemo from '@/components/adlanding/LiveDemo';
+import Mascot from '@/components/Mascot';
+import TryCard from '@/components/phrases/TryCard';
+import SayIt from '@/components/phrases/SayIt';
+import { phrasePresets, richest, whyFor } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
-import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
+import { Reviews, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { getProof } from '@/lib/proof';
-import { demoFromExamples } from '@/lib/demo';
 import { jaPhrases, getJaPhrase, jaPhraseHref, CATEGORIES } from '@/content/japanese-phrases';
-import { exampleText } from '@/content/japanese-grammar';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
-import styles from '@/styles/pages/learn.module.scss';
-import own from '@/styles/pages/phrases.module.scss';
 import al from '@/styles/pages/adlanding.module.scss';
 
 export const dynamicParams = false;
@@ -54,7 +53,8 @@ export default async function JapanesePhrasePage({ params }) {
     const url = `${SITE_URL}${jaPhraseHref(p)}`;
     const category = CATEGORIES.find((c) => c.key === p.category);
     const related = (p.related || []).map(getJaPhrase).filter(Boolean);
-    const presets = demoFromExamples(p.examples, { lang: 'ja' });
+    const presets = phrasePresets(p.examples, 'ja');
+    const start = presets.length ? richest(presets) : 0;
     const { stats } = await getProof();
 
     const structuredData = [
@@ -83,13 +83,22 @@ export default async function JapanesePhrasePage({ params }) {
         },
     ].filter(Boolean);
 
+    const tryOwn = (id) => (
+        <div className={al.railCard}>
+            <h2 className={al.railTitle}>Heard <span lang="ja">{p.ja}</span> somewhere?</h2>
+            <p className={al.railText}>Paste the whole line from the anime, song or chat. Hanbok explains every word and the grammar in it, with furigana.</p>
+            <PasteBox lang="ja" source="ja_phrase_page_rail" id={id} placeholder="Paste a Japanese line" />
+            <p className={al.railFine}>Free, no sign-up for your first breakdowns.</p>
+        </div>
+    );
+
     return (
         <LearnShell bleed>
             <JsonLd data={structuredData} />
             <div className={al.page}>
-                <Hero scene="ja" mascot="wave"
-                    title={(
-                        <>
+                <section className={`${al.phraseHero} ${al.sceneJa}`}>
+                    <div className={al.phraseHeroInner}>
+                        <div className={al.phraseAnswer}>
                             <nav className={al.crumbs} aria-label="Breadcrumb">
                                 <Link href="/japanese/phrases">Japanese words</Link> <span aria-hidden="true">›</span>{' '}
                                 {category && <><Link href={`/japanese/phrases#${category.key}`}>{category.title}</Link> <span aria-hidden="true">›</span> </>}
@@ -102,95 +111,99 @@ export default async function JapanesePhrasePage({ params }) {
                             </p>
                             <p className={al.phraseMeaning}>{p.meaning}</p>
                             <div className={al.phraseMeta}>
+                                <SayIt text={p.ja} lang="ja" translation={p.meaning} source="ja_phrase_page" />
                                 <span className={al.register}>{REGISTER[p.register]}</span>
                             </div>
-                        </>
-                    )}
-                >
-                    {presets.length > 0
-                        ? <LiveDemo presets={presets} lang="ja" source="ja_phrase_page_top" />
-                        : <PasteBox lang="ja" source="ja_phrase_page_top" id="live-demo" placeholder="Paste a Japanese sentence" />}
-                </Hero>
+                        </div>
+                        <div className={al.phraseCard}>
+                            <Mascot pose="wave" size={86} label="" className={al.heroMascot} />
+                            <p className={al.phraseCardLabel}>See it in a real sentence</p>
+                            {presets.length > 0
+                                ? <TryCard word={p.ja} register={p.register} why={whyFor(p.ja, p.register)} presets={presets} start={start} lang="ja" source="ja_phrase_page_top" />
+                                : <div className={al.demo}><PasteBox lang="ja" source="ja_phrase_page_top" id="live-demo" placeholder="Paste a Japanese sentence" /></div>}
+                        </div>
+                    </div>
+                </section>
 
-                <div className={al.answer}><p>{p.intro}</p></div>
+                <div className={al.phraseBody}>
+                    <div className={al.phraseMain}>
+                        <div className={al.answer}><p>{p.intro}</p></div>
 
-                <div className={al.articleBody}>
-                    <article className={styles.article}>
-
-                        <div className={styles.prose}>
+                        <section className={al.phraseSection}>
+                            <h2 className={al.phraseH2} id="how-to-use">How to use <span lang="ja">{p.ja}</span></h2>
+                            <ol className={al.usage}>
+                                {p.usage.map((para) => <li key={para}>{para}</li>)}
+                            </ol>
                             {p.literal && (
-                                <>
-                                    <h2 id="origin">Where it comes from</h2>
-                                    <p>{p.literal}</p>
-                                </>
+                                <p className={al.origin} id="origin"><b>Where it comes from</b>{p.literal}</p>
                             )}
+                        </section>
 
-                            <h2 id="how-to-use">How to use <span lang="ja">{p.ja}</span></h2>
-                            {p.usage.map((para) => <p key={para}>{para}</p>)}
-
-                            <h2 id="examples">Examples</h2>
-                            <p>Tap a word to see what it means and save it to your flashcards.</p>
+                        <section className={al.phraseSection}>
+                            <h2 className={al.phraseH2} id="examples">Examples</h2>
+                            <p className={al.phraseDek}>Tap a word to see what it means. Break down a line to get the grammar too.</p>
                             {p.examples.map((ex) => (
-                                <div key={ex.en} className={own.example}>
-                                    {ex.context && <p className={own.context}>{ex.context}</p>}
-                                    <Example words={ex.words} translation={ex.en} note={ex.romaji} lang="ja" />
+                                <div key={ex.en} className={al.phraseExample}>
+                                    {ex.context && <p className={al.phraseContext}>{ex.context}</p>}
+                                    <Example words={ex.words} translation={ex.en} note={ex.romaji} lang="ja" source="ja_phrase_page_example" cta="Break this down" />
                                 </div>
                             ))}
+                        </section>
 
-                            {p.forms?.length > 0 && (
-                                <>
-                                    <h2 id="forms">Other ways to say it</h2>
-                                    <div className={styles.tableWrap}>
-                                        <table className={styles.table}>
-                                            <thead><tr><th>Japanese</th><th>Meaning</th><th>When</th></tr></thead>
-                                            <tbody>
-                                                {p.forms.map((f) => (
-                                                    <tr key={f.ja}>
-                                                        <td lang="ja">{f.ja}</td>
-                                                        <td>{f.en}</td>
-                                                        <td>{f.note}</td>
-                                                    </tr>
-                                                ))}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </>
-                            )}
-                            <p>
-                                Learning the grammar too? The <Link href="/japanese/grammar">Japanese grammar list</Link> explains
-                                particles, verb forms and patterns from JLPT N5 to N3.
-                            </p>
-                        </div>
+                        <div className={al.railInline}>{tryOwn('ja-phrase-try-mid')}</div>
 
-                        {p.faq?.length > 0 && (
-                            <section className={styles.faq}>
-                                <h2 className={styles.sectionTitle} id="faq">Questions learners ask</h2>
-                                {p.faq.map(({ q, a }) => (
-                                    <details key={q} className={styles.faqItem}>
-                                        <summary>{q}</summary>
-                                        <p>{a}</p>
-                                    </details>
-                                ))}
+                        {p.forms?.length > 0 && (
+                            <section className={al.phraseSection}>
+                                <h2 className={al.phraseH2} id="forms">Other ways to say it</h2>
+                                <ul className={al.forms}>
+                                    {p.forms.map((f) => (
+                                        <li key={f.ja}>
+                                            <b lang="ja">{f.ja}</b>
+                                            <span>{f.en}</span>
+                                            {f.note && <small>{f.note}</small>}
+                                        </li>
+                                    ))}
+                                </ul>
                             </section>
                         )}
 
+                        <p className={al.phraseDek} style={{ marginTop: '1.5rem' }}>
+                            Learning the grammar too? The <Link href="/japanese/grammar">Japanese grammar list</Link> explains
+                            particles, verb forms and patterns from JLPT N5 to N3.
+                        </p>
+
+                        {p.faq?.length > 0 && <Faq items={p.faq} title="Questions learners ask" inColumn />}
 
                         {related.length > 0 && (
-                            <section>
-                                <h2 className={styles.sectionTitle}>Related words</h2>
-                                <ul className={styles.cards}>
+                            <section className={al.phraseSection}>
+                                <h2 className={al.phraseH2}>Related words</h2>
+                                <ul className={al.related}>
                                     {related.map((r) => (
                                         <li key={r.slug}>
-                                            <Link href={jaPhraseHref(r)} className={styles.card}>
-                                                <span className={styles.cardTitle} lang="ja">{r.ja} <small>{r.roman}</small></span>
-                                                <span className={styles.cardDek}>{r.meaning}</span>
+                                            <Link href={jaPhraseHref(r)}>
+                                                <b lang="ja">{r.ja}</b>
+                                                <small>{r.roman}</small>
+                                                <span>{r.meaning}</span>
                                             </Link>
                                         </li>
                                     ))}
                                 </ul>
                             </section>
                         )}
-                    </article>
+                    </div>
+
+                    <aside className={al.phraseRail}>
+                        <div className={al.railSticky}>
+                            {tryOwn('ja-phrase-try-rail')}
+                            <dl className={al.facts}>
+                                <div><dt>Japanese</dt><dd lang="ja">{p.ja}</dd></div>
+                                {p.kana && p.kana !== p.ja && <div><dt>Kana</dt><dd lang="ja">{p.kana}</dd></div>}
+                                <div><dt>Say it</dt><dd>{p.roman}</dd></div>
+                                {p.aka?.length > 0 && <div><dt>Also spelled</dt><dd>{p.aka.slice(0, 4).join(', ')}</dd></div>}
+                                <div><dt>Who to</dt><dd>{REGISTER[p.register]}</dd></div>
+                            </dl>
+                        </div>
+                    </aside>
                 </div>
 
                 <Reviews stats={stats} />
