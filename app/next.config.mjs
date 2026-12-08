@@ -24,6 +24,12 @@ const nextConfig = {
         source: '/((?!_next/static|_next/image).*)',
         headers: [{ key: 'X-Accel-Buffering', value: 'no' }],
       },
+      // Font pieces carry a content hash in their names
+      // (scripts/fonts/build-web-fonts.py), so they never change in place.
+      {
+        source: '/fonts/web/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
     ];
   },
   async redirects() {

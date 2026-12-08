@@ -4,6 +4,7 @@ import Tiger from '@/components/Tiger';
 import { FEATURED_REVIEW, MORE_REVIEWS, redditProfile } from '@/lib/reviews';
 import SignUpLine from '@/components/adlanding/SignUpLine';
 import styles from '@/styles/pages/adlanding.module.scss';
+import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
 
 // Building blocks shared by the ad landing pages (the sentence analyzer pages
 // and the phrase pages). Server components: everything here is in the HTML.
@@ -13,6 +14,7 @@ const fmt = (n) => (typeof n === 'number' && n > 0 ? n.toLocaleString('en-US') :
 export function Hero({ eyebrow, title, sub, children, scene = 'ko', mascot = 'teach' }) {
     return (
         <section className={styles.hero}>
+            <HeroArtPreload scene={scene} />
             <div className={`${styles.heroBand} ${scene === 'ja' ? styles.sceneJa : styles.sceneKo}`}>
                 <div className={styles.heroInner}>
                     {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}

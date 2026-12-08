@@ -1,5 +1,6 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, Suspense } from 'react';
+import { LoadingScreen } from '@/components/StatusScreen';
 import { useRouter, useSearchParams } from 'next/navigation';
 import ContentPage from '@/components/ContentPage';
 import styles from '@/styles/components/verify.module.scss';
@@ -134,4 +135,13 @@ const VerifyEmail = () => {
     );
 };
 
-export default VerifyEmail; 
+// useSearchParams needs a Suspense boundary of its own; the root layout no
+// longer wraps every page in one (it hid each page behind a loading screen
+// for the first paint, see app/layout.jsx).
+export default function VerifyEmailPage() {
+    return (
+        <Suspense fallback={<LoadingScreen />}>
+            <VerifyEmail />
+        </Suspense>
+    );
+}

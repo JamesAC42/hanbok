@@ -26,11 +26,12 @@ import { MaterialSymbolsArrowBackRounded } from '@/components/icons/ArrowBack';
 import { MaterialSymbolsChatBubbleOutline } from '@/components/icons/ChatBubble';
 import { MaterialSymbolsFavorite, MaterialSymbolsFavoriteOutline } from '@/components/icons/Favorite';
 import LyricComments from '@/components/lyrics/LyricComments';
+import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
 
-// Signed-in readers get the app shell; visitors keep the public site header.
-// While auth is still loading, render a plain surface so neither shell flashes,
-// but keep the song itself in it: that is the HTML search engines index.
-const BlankShell = ({ children }) => <div style={{ minHeight: '100dvh', background: 'var(--background)' }}>{children}</div>;
+// Signed-in readers get the app shell; everyone else, including the first
+// render while auth loads, gets the public page with its painted header. That
+// first render is the server HTML Google visitors get, so the header and hero
+// are in it from the start (see components/learn/LearnShell.jsx for why).
 
 // initialLyric is the English-translation lyric the server page fetched, so the
 // first render already has the song instead of a loading card.
@@ -44,9 +45,9 @@ const langLabel = (code) => {
 // publicExtras: server-rendered reviews + closing call to action, shown to signed-out visitors.
 const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras = null }) => {
     const { t } = useLanguage();
-    const { user, loading: authLoading } = useAuth();
-    const isPublic = !authLoading && !user;
-    const Shell = authLoading ? BlankShell : (user ? Dashboard : ContentPage);
+    const { user } = useAuth();
+    const isPublic = !user;
+    const Shell = user ? Dashboard : ContentPage;
     const { lyricId } = useParams();
     const [lyric, setLyric] = useState(initialLyric);
     const [loading, setLoading] = useState(!initialLyric);
@@ -500,6 +501,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras 
             {isPublic && (
                 // Visitors (mostly from Google) get the painted landing-page header.
                 <header className={`${al.heroBand} ${al.heroBandFlat} ${lyric.language === 'ja' ? al.sceneJa : al.sceneKo}`}>
+                    <HeroArtPreload scene={lyric.language === 'ja' ? 'ja' : 'ko'} />
                     <div className={al.heroInner}>
                         <nav className={al.crumbs} aria-label="Breadcrumb">
                             <Link href="/lyrics">Song lyrics</Link> <span aria-hidden="true">›</span> <span>{lyric.title}</span>
