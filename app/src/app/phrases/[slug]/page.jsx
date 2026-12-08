@@ -9,6 +9,7 @@ import { phrasePresets, richest, whyFor } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import SaveWord from '@/components/adlanding/SaveWord';
 import StickyTry from '@/components/adlanding/StickyTry';
+import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
 import { AfterBreakdown, Reviews, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { phrases, getPhrase, phraseHref, CATEGORIES } from '@/content/phrases';
 import { apiGet, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
@@ -103,6 +104,7 @@ export default async function PhrasePage({ params }) {
             <JsonLd data={structuredData} />
             <div className={styles.page}>
                 <section className={`${styles.phraseHero} ${styles.sceneKo}`}>
+                    <HeroArtPreload scene="ko" />
                     <div className={styles.phraseHeroInner}>
                         <div className={styles.phraseAnswer}>
                             <nav className={styles.crumbs} aria-label="Breadcrumb">

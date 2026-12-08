@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { preload } from 'react-dom';
 import styles from '@/styles/pages/landing.module.scss';
 
 // The watercolor behind the hero. ?art=<name> swaps in another painting so
@@ -16,6 +17,9 @@ const ART = {
 
 const HeroArt = () => {
     const [art, setArt] = useState(null);
+    // The painting is a CSS background and the largest paint on the home page,
+    // so start it from the page head instead of after the stylesheet.
+    preload('/images/landing/hero-pine.webp', { as: 'image', fetchPriority: 'high' });
 
     useEffect(() => {
         const name = new URLSearchParams(window.location.search).get('art');

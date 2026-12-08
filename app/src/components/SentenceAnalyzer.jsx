@@ -1,5 +1,6 @@
 'use client';
-import {useState, useEffect} from 'react';
+import {useState, useEffect, Suspense} from 'react';
+import { LoadingScreen } from '@/components/StatusScreen';
 import {useSearchParams} from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
@@ -260,4 +261,13 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId }) => {
     )
 }
 
-export default SentenceAnalyzer;
+// useSearchParams needs a Suspense boundary of its own; the root layout no
+// longer wraps every page in one (it hid each page behind a loading screen
+// for the first paint, see app/layout.jsx).
+export default function SentenceAnalyzerWithParams(props) {
+    return (
+        <Suspense fallback={<LoadingScreen />}>
+            <SentenceAnalyzer {...props} />
+        </Suspense>
+    );
+}

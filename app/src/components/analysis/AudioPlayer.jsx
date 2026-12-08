@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 
 import { MaterialSymbolsPlayArrowRounded } from '@/components/icons/Play';
 import { MaterialSymbolsPause } from '@/components/icons/Pause';
@@ -523,4 +523,13 @@ const AudioPlayer = ({ sentenceId: propSentenceId, voice1, voice2, voice1Slow, v
     )
 }
 
-export default AudioPlayer;
+// useSearchParams needs a Suspense boundary of its own; the root layout no
+// longer wraps every page in one (it hid each page behind a loading screen
+// for the first paint, see app/layout.jsx).
+export default function AudioPlayerWithParams(props) {
+    return (
+        <Suspense fallback={null}>
+            <AudioPlayer {...props} />
+        </Suspense>
+    );
+}

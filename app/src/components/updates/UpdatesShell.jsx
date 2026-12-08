@@ -5,14 +5,13 @@ import Footer from '@/components/Footer';
 import { useAuth } from '@/contexts/AuthContext';
 import styles from '@/styles/pages/updates.module.scss';
 
-// Signed-in readers get the app shell; visitors keep the public site header.
-// While auth loads, the post still renders without either shell around it.
+// Signed-in readers get the app shell; everyone else, including the first
+// render while auth loads, gets the public site header (see LearnShell for why).
 const UpdatesShell = ({ children }) => {
-    const { user, loading } = useAuth();
-    const isPublic = !loading && !user;
+    const { user } = useAuth();
+    const isPublic = !user;
     const body = <div className={`${styles.updatesPage} ${isPublic ? styles.publicPage : ''}`}>{children}</div>;
 
-    if (loading) return <div className={styles.blankShell}>{body}</div>;
     if (user) return <Dashboard>{body}</Dashboard>;
     return (
         <ContentPage>

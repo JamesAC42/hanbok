@@ -1,5 +1,4 @@
 
-import { Suspense } from 'react';
 import { AuthProvider } from '@/contexts/AuthContext';
 import { AdminProvider } from '@/contexts/AdminContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
@@ -11,7 +10,6 @@ import Image from 'next/image';
 import ClientLayoutWrapper from '@/components/ClientLayoutWrapper';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import RedditPixel from '@/components/RedditPixel';
-import { LoadingScreen } from '@/components/StatusScreen';
 import PwaSetup from '@/components/pwa/PwaSetup';
 
 export const metadata = {
@@ -101,9 +99,12 @@ export default function RootLayout({ children }) {
                     <script defer src="https://umami.fukuin.dev/script.js" data-website-id="ef4f8c80-9b1d-4d10-87f3-8b3f5c3963e8" data-domains="hanbokstudy.com,www.hanbokstudy.com"></script>
                     <RedditPixel />
                     <PwaSetup />
-                    <Suspense fallback={<LoadingScreen />}>
-                      {children}
-                    </Suspense>
+                    {/* No Suspense here. A boundary around every page made React
+                        send a "Loading" screen first and reveal the page at
+                        least 300 ms later, which was most of the mobile LCP on
+                        the Google landing pages. Components that need one
+                        (useSearchParams) bring their own. */}
+                    {children}
                   </ClientLayoutWrapper>
                 </PopupProvider>
               </ThemeProvider>
