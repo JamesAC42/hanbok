@@ -3,7 +3,12 @@ const {prompt_gemini} = require('./gemini');
 const {prompt_openai} = require('./openai');
 const {prompt_geminiThinking} = require('./geminiThinking');
 const { TUTOR_PROMPT } = require('./prompt_tutor');
-const { isChinese } = require('./chineseScript');
+const SupportedLanguages = require('../supported_languages');
+
+const languageName = (code) => {
+    const name = SupportedLanguages[code];
+    return name ? name.replace(/\b\w/g, (c) => c.toUpperCase()) : 'this language';
+};
 
 const models = {
     gemini: prompt_gemini,
@@ -177,7 +182,7 @@ const generateTutorResponseStream = async (
         // Return a helpful fallback response
         const fallbackResponse = `## I'm here to help!
 
-I apologize, but I'm experiencing some technical difficulties right now. However, I'm still here to help you learn ${targetLanguage === 'ko' ? 'Korean' : targetLanguage === 'ja' ? 'Japanese' : isChinese(targetLanguage) ? 'Chinese' : 'this language'}!
+I apologize, but I'm experiencing some technical difficulties right now. However, I'm still here to help you learn ${languageName(targetLanguage)}!
 
 Could you please try rephrasing your question? I'm ready to help with:
 
@@ -187,7 +192,7 @@ Could you please try rephrasing your question? I'm ready to help with:
 - **Pronunciation guidance** - How to say words correctly
 
 <example>
-Just ask something like: "How do I use the particle 이/가?" or "What does [word] mean?"
+Just ask something like: ${targetLanguage === 'ko' ? '"How do I use the particle 이/가?"' : '"How is this word used here?"'} or "What does [word] mean?"
 </example>
 
 What would you like to learn about today?`;

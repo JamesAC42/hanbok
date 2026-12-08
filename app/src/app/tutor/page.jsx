@@ -102,6 +102,8 @@ export default function TutorPage() {
       if (sentenceResponse.ok) {
         const sentenceData = await sentenceResponse.json();
         setLinkedSentence(sentenceData.sentence);
+        // Talk about the sentence in its own language, not the default.
+        if (sentenceData.sentence?.originalLanguage) setTargetLanguage(sentenceData.sentence.originalLanguage);
         numericId = sentenceData.sentence?.sentenceId ?? numericId;
       }
       if (!numericId) return;
@@ -172,6 +174,8 @@ export default function TutorPage() {
         const data = await response.json();
         setCurrentConversation(data.conversation);
         setMessages(data.conversation.messages);
+        const convLanguage = data.conversation.sentence?.originalLanguage || data.conversation.targetLanguage;
+        if (convLanguage) setTargetLanguage(convLanguage);
         setSidebarCollapsed(true);
       } else {
         //console.error('Failed to load conversation');
