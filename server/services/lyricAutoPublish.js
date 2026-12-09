@@ -10,7 +10,13 @@
 //   4. saves the song as a draft and runs the same line-by-line analysis the
 //      admin "generate" button runs,
 //   5. writes the "About this song" notes (meaning + a few FAQs),
-//   6. publishes it and marks the suggestion completed with the song's link.
+//   6. puts the draft in the review queue. Nothing goes live unreviewed:
+//      LYRIC_REVIEW_MODE=ai (default) has Gemini check the page and publishes
+//      it only if the check passes; anything it flags waits for a person.
+//      LYRIC_REVIEW_MODE=manual leaves every page for a person.
+//      People review in the lyrics admin (Review queue), which publishes or
+//      rejects through reviewLyric() below.
+//   7. once published, marks the suggestion completed with the song's link.
 // A suggestion that fails is tried once more on a later run, then left for a
 // person (autoPublish.status = 'failed' with the reason).
 //
@@ -41,6 +47,7 @@ const intFlag = (value, fallback, max) => {
 };
 const perDay = (env = process.env) => intFlag(env.LYRIC_AUTOPUBLISH_PER_DAY, 2, 10);
 const minVotes = (env = process.env) => intFlag(env.LYRIC_AUTOPUBLISH_MIN_VOTES, 2, 1000);
+const reviewMode = (env = process.env) => (env.LYRIC_REVIEW_MODE === 'manual' ? 'manual' : 'ai');
 
 // ---------- matching (pure) ----------
 
@@ -247,9 +254,9 @@ const searchLrclib = async (suggestion, fetchImpl = fetch) => {
     return pickRecord(await get({ q: `${suggestion.artist} ${suggestion.songName}` }), suggestion);
 };
 
-const publishedInLastDay = (db, now) => db.collection('lyrics').countDocuments({
-    'autoPublished.date': { $gte: new Date(now.getTime() - DAY_MS) },
-    published: true,
+// Songs the pipeline made in the last 24h, live or still in review.
+const madeInLastDay = (db, now) => db.collection('lyrics').countDocuments({
+    'autoPublished.createdAt': { $gte: new Date(now.getTime() - DAY_MS) },
 });
 
 // Claims the next suggestion so two runs never work on the same one.
@@ -260,7 +267,7 @@ const claimNext = async (db, env, now) => {
             upvotes: { $gte: minVotes(env) },
             'autoPublish.attempts': { $not: { $gte: MAX_ATTEMPTS } },
             $or: [
-                { 'autoPublish.status': { $nin: ['working', 'failed', 'duplicate', 'published'] } },
+                { 'autoPublish.status': { $nin: ['working', 'failed', 'duplicate', 'published', 'in_review', 'rejected'] } },
                 { 'autoPublish.status': 'working', 'autoPublish.startedAt': { $lt: new Date(now.getTime() - STALE_WORK_MS) } },
                 { 'autoPublish.status': 'failed', 'autoPublish.attempts': { $lt: MAX_ATTEMPTS }, 'autoPublish.lastTriedAt': { $lt: new Date(now.getTime() - DAY_MS) } },
             ],
@@ -293,7 +300,7 @@ const runAnalysis = async (lyric, userId) => {
 
 // Takes one suggestion from claimed to published (or failed/duplicate).
 const publishSuggestion = async (db, suggestion, deps = {}) => {
-    const { search = searchLrclib, analyze = runAnalysis, generate = generateResponse, now = new Date() } = deps;
+    const { search = searchLrclib, analyze = runAnalysis, generate = generateResponse, now = new Date(), env = process.env } = deps;
     const tag = `#${suggestion.suggestionId} "${suggestion.songName}" by ${suggestion.artist}`;
     const fail = async (reason) => {
         console.log(`[lyric-autopublish] ${tag}: ${reason}`);
@@ -337,7 +344,7 @@ const publishSuggestion = async (db, suggestion, deps = {}) => {
             language,
             isNew: true,
             lyricId,
-            autoPublished: { suggestionId: suggestion.suggestionId, source: 'lrclib', lrclibId: record.id || null, upvotes: suggestion.upvotes },
+            autoPublished: { suggestionId: suggestion.suggestionId, source: 'lrclib', lrclibId: record.id || null, upvotes: suggestion.upvotes, createdAt: now },
         };
         const { insertedId } = await db.collection('lyrics').insertOne(lyric);
         lyric._id = insertedId;
@@ -356,15 +363,110 @@ const publishSuggestion = async (db, suggestion, deps = {}) => {
             console.log(`[lyric-autopublish] ${tag}: about notes failed (${err.message}); publishing without them`);
         }
 
-        const date = new Date();
-        await db.collection('lyrics').updateOne({ _id: insertedId }, { $set: { published: true, 'autoPublished.date': date } });
-        await invalidateLyricsCache(lyricId);
-        await markSuggestion(db, suggestion, { status: 'completed', lyricId, 'autoPublish.status': 'published', 'autoPublish.publishedAt': date });
-        console.log(`[lyric-autopublish] ${tag}: published /lyrics/${lyricId}${about ? ' with about notes' : ''}`);
-        return { status: 'published', lyricId };
+        // Review before anything goes live.
+        let verdict = null;
+        if (reviewMode(env) === 'ai') {
+            try {
+                verdict = await aiReview(db, { ...lyric, about }, generate);
+            } catch (err) {
+                verdict = { approve: false, issues: [`AI review failed: ${err.message}`], summary: '' };
+            }
+        }
+        if (verdict && verdict.approve) {
+            await publishLyric(db, lyric, suggestion, { by: 'ai', summary: verdict.summary, issues: verdict.issues });
+            console.log(`[lyric-autopublish] ${tag}: AI review passed, published /lyrics/${lyricId}${about ? ' with about notes' : ''}`);
+            return { status: 'published', lyricId };
+        }
+        const review = {
+            status: 'waiting',
+            mode: reviewMode(env),
+            ...(verdict && { ai: { approve: false, summary: verdict.summary, issues: verdict.issues } }),
+            queuedAt: new Date(),
+        };
+        await db.collection('lyrics').updateOne({ _id: insertedId }, { $set: { review } });
+        await markSuggestion(db, suggestion, { 'autoPublish.status': 'in_review', lyricId });
+        console.log(`[lyric-autopublish] ${tag}: ${lyricId} is waiting in the review queue${verdict ? ` (AI: ${verdict.issues.join('; ') || 'no reason'})` : ''}`);
+        return { status: 'in_review', lyricId };
     } catch (err) {
         return fail(err.message || String(err));
     }
+};
+
+// ---------- review ----------
+
+const reviewPrompt = (lyric, lines) => `You check song pages on a language learning site before they go live.
+The page was built automatically: lyrics were fetched from a public lyrics database by title and artist, then each line was translated.
+
+Song as requested: "${lyric.title}"${lyric.artist ? ` by ${lyric.artist}` : ''}, language: ${LANGUAGE_NAMES[lyric.language] || lyric.language}.
+
+Lyrics (first 60 lines):
+${String(lyric.lyricsText || '').split('\n').slice(0, 60).join('\n')}
+
+Sample line translations:
+${lines.slice(0, 15).join('\n')}
+
+"About the song" notes:
+${lyric.about?.meaning || '(none)'}
+
+Reject (approve=false) if any of these is true:
+- The text is not song lyrics (an error message, a description, a track list, mostly timestamps or credits).
+- Most of the lyrics are romanized instead of written in ${LANGUAGE_NAMES[lyric.language] || 'the native script'}.
+- You recognize the song and these lyrics are clearly a different song. If you don't know the song, don't reject for this.
+- Big chunks are garbled, cut off after a few lines, or the same block is pasted many times beyond normal choruses.
+- The translations are clearly wrong for their lines.
+- The notes say something the lyrics don't support or are written badly.
+- The page would embarrass a learning site (hate speech; sexual content involving minors).
+Normal song themes (heartbreak, violence in metaphors, swearing) are fine.
+
+Answer JSON only: {"approve": true or false, "issues": ["short reason", ...], "summary": "one sentence on what you checked"}`;
+
+const aiReview = async (db, lyric, generate = generateResponse) => {
+    const groups = await loadGroups(db, lyric);
+    const lines = translatedLines(groups);
+    const issues = [];
+    const lineCount = String(lyric.lyricsText || '').split('\n').filter(Boolean).length;
+    if (lineCount < 8) issues.push(`only ${lineCount} lines`);
+    if (groups.length < 3) issues.push(`only ${groups.length} line groups analyzed`);
+    if (issues.length) return { approve: false, issues, summary: 'Failed the automatic checks.' };
+    const out = await generate(reviewPrompt(lyric, lines), 'gemini');
+    const approve = out && out.approve === true;
+    const aiIssues = (Array.isArray(out?.issues) ? out.issues : []).filter((i) => typeof i === 'string' && i.trim()).slice(0, 5);
+    return { approve, issues: aiIssues, summary: typeof out?.summary === 'string' ? out.summary : '' };
+};
+
+const publishLyric = async (db, lyric, suggestion, review) => {
+    const date = new Date();
+    await db.collection('lyrics').updateOne({ _id: lyric._id }, {
+        $set: { published: true, 'autoPublished.date': date, review: { status: 'approved', ...review, reviewedAt: date } },
+    });
+    await invalidateLyricsCache(lyric.lyricId);
+    if (suggestion) {
+        await markSuggestion(db, suggestion, { status: 'completed', lyricId: lyric.lyricId, 'autoPublish.status': 'published', 'autoPublish.publishedAt': date });
+    }
+};
+
+// A person's decision from the admin Review queue. action: 'publish' | 'reject'.
+const reviewLyric = async (db, lyricObjectId, action, reviewer = 'admin') => {
+    const lyric = await db.collection('lyrics').findOne({ _id: lyricObjectId });
+    if (!lyric) return { ok: false, status: 404, message: 'Song not found' };
+    if (lyric.review?.status !== 'waiting') return { ok: false, status: 409, message: 'This song is not waiting for review' };
+    const suggestion = lyric.autoPublished?.suggestionId != null
+        ? await db.collection('lyric_suggestions').findOne({ suggestionId: lyric.autoPublished.suggestionId })
+        : null;
+    if (action === 'publish') {
+        await publishLyric(db, lyric, suggestion, { by: reviewer, ai: lyric.review.ai || null });
+        console.log(`[lyric-autopublish] ${lyric.lyricId}: published from the review queue by ${reviewer}`);
+        return { ok: true, published: true, lyricId: lyric.lyricId };
+    }
+    if (action === 'reject') {
+        await db.collection('lyrics').updateOne({ _id: lyric._id }, {
+            $set: { review: { ...lyric.review, status: 'rejected', by: reviewer, reviewedAt: new Date() } },
+        });
+        if (suggestion) await markSuggestion(db, suggestion, { 'autoPublish.status': 'rejected', 'autoPublish.reason': `rejected in review by ${reviewer}` });
+        console.log(`[lyric-autopublish] ${lyric.lyricId}: rejected in the review queue by ${reviewer} (draft kept)`);
+        return { ok: true, published: false, lyricId: lyric.lyricId };
+    }
+    return { ok: false, status: 400, message: 'action must be publish or reject' };
 };
 
 const backfillAbout = async (db, limit = ABOUT_BACKFILL_PER_RUN, generate = generateResponse) => {
@@ -396,12 +498,12 @@ const runOnce = async (env = process.env, now = new Date()) => {
         const db = getDb();
         const result = {};
         if (isEnabled(env)) {
-            const done = await publishedInLastDay(db, now);
+            const done = await madeInLastDay(db, now);
             if (done >= perDay(env)) {
                 result.publish = `limit reached (${done}/${perDay(env)} in 24h)`;
             } else {
                 const suggestion = await claimNext(db, env, now);
-                result.publish = suggestion ? await publishSuggestion(db, suggestion, { now }) : 'nothing to publish';
+                result.publish = suggestion ? await publishSuggestion(db, suggestion, { now, env }) : 'nothing to publish';
             }
             console.log(`[lyric-autopublish] run: ${JSON.stringify(result.publish)}`);
         }
@@ -416,7 +518,7 @@ const runOnce = async (env = process.env, now = new Date()) => {
 };
 
 const startLyricAutoPublishScheduler = (env = process.env) => {
-    console.log(`[lyric-autopublish] ${isEnabled(env) ? `ON, ${perDay(env)}/day, min ${minVotes(env)} votes` : 'off'}; about backfill ${backfillEnabled(env) ? 'on' : 'off'}`);
+    console.log(`[lyric-autopublish] ${isEnabled(env) ? `ON, ${perDay(env)}/day, min ${minVotes(env)} votes, review ${reviewMode(env)}` : 'off'}; about backfill ${backfillEnabled(env) ? 'on' : 'off'}`);
     if (!isEnabled(env) && !backfillEnabled(env)) return null;
     setTimeout(() => runOnce(env), FIRST_RUN_DELAY_MS).unref?.();
     const timer = setInterval(() => runOnce(env), RUN_INTERVAL_MS);
@@ -428,6 +530,9 @@ module.exports = {
     startLyricAutoPublishScheduler,
     runOnce,
     publishSuggestion,
+    reviewLyric,
+    aiReview,
+    reviewMode,
     backfillAbout,
     writeAbout,
     // pure helpers, exported for tests

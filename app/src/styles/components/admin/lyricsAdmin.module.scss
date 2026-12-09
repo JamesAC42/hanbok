@@ -291,3 +291,39 @@
 .log_progress { color: var(--bp-ink2); }
 .log_success { color: color-mix(in srgb, var(--bp-und-d) 75%, var(--foreground)); font-weight: 800; }
 .log_error { color: var(--bp-rev-d); font-weight: 800; }
+
+// Review queue for songs the auto-publisher made
+.queue {
+    margin-bottom: 1.25rem;
+
+    h2 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .25rem; font-size: 1.15rem; }
+}
+
+.queueDek { margin: 0 0 .9rem; color: var(--bp-ink2); font-size: .9rem; }
+
+.queueList { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+
+.queueItem {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    padding: .8rem 1rem;
+    border: 2px solid var(--bp-line);
+    border-radius: 14px;
+}
+
+.queueMain {
+    display: grid;
+    gap: .1rem;
+    min-width: 0;
+    flex: 1 1 18rem;
+
+    strong { font-size: 1rem; }
+    span { font-size: .85rem; color: var(--bp-ink2); }
+}
+
+.queueWhy { margin: .3rem 0 0; font-size: .85rem; font-weight: 600; color: var(--bp-rev-d, #b4234a); }
+
+.queueActions { display: flex; flex-wrap: wrap; gap: .5rem; }

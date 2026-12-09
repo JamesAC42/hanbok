@@ -127,13 +127,17 @@ const fakeAnalyze = async (lyric) => {
     );
     data.lyrics_analysis.push({ lyricId: lyric._id.toString(), language: 'en', analysisData: JSON.stringify([{ sentenceId: 1 }, { sentenceId: 2 }, { sentenceId: 3 }]) });
 };
-const fakeGenerate = async () => ({ meaning: 'A breakup song where sadness rises like water until the singer cannot breathe. '.repeat(2), faq: [{ q: 'What language is it in?', a: 'Korean with an English chorus.' }] });
+const ABOUT = { meaning: 'A breakup song where sadness rises like water until the singer cannot breathe. '.repeat(2), faq: [{ q: 'What language is it in?', a: 'Korean with an English chorus.' }] };
+// About-notes prompt vs review prompt; `verdict` is what the AI reviewer says.
+const generator = (verdict) => async (prompt) => (prompt.includes('check song pages') ? verdict : ABOUT);
+const fakeGenerate = generator({ approve: true, issues: [], summary: 'Looks like the real song.' });
+const LONG_KO = Array.from({ length: 4 }, () => KO).join('\n\n');
 
-test('publishSuggestion: finds lyrics, analyzes, writes about notes, publishes, completes the suggestion', async () => {
+test('publishSuggestion: finds lyrics, analyzes, writes about notes, AI review passes, publishes', async () => {
     reset();
     const suggestion = { suggestionId: 5, songName: 'red lights', artist: 'stray kids', upvotes: 9, status: 'pending' };
     data.lyric_suggestions.push(suggestion);
-    const search = async () => ({ id: 42, trackName: 'Red Lights', artistName: 'Stray Kids', plainLyrics: KO });
+    const search = async () => ({ id: 42, trackName: 'Red Lights', artistName: 'Stray Kids', plainLyrics: LONG_KO });
     const res = await ap.publishSuggestion(db, suggestion, { search, analyze: fakeAnalyze, generate: fakeGenerate });
     assert.deepEqual(res, { status: 'published', lyricId: 'stray-kids-red-lights' });
     const song = data.lyrics.find((l) => l.lyricId === 'stray-kids-red-lights');
@@ -144,6 +148,61 @@ test('publishSuggestion: finds lyrics, analyzes, writes about notes, publishes, 
     assert.ok(song.about.meaning.length > 80);
     assert.equal(data.lyric_suggestions[0].status, 'completed');
     assert.equal(data.lyric_suggestions[0].lyricId, 'stray-kids-red-lights');
+    assert.equal(song.review.status, 'approved');
+    assert.equal(song.review.by, 'ai');
+});
+
+test('publishSuggestion: a page the AI flags waits in the queue; a person publishes it', async () => {
+    reset();
+    const suggestion = { suggestionId: 9, songName: 'S-Class', artist: 'Stray Kids', upvotes: 8, status: 'pending' };
+    data.lyric_suggestions.push(suggestion);
+    const search = async () => ({ trackName: 'S-Class', artistName: 'Stray Kids', plainLyrics: LONG_KO });
+    const generate = generator({ approve: false, issues: ['looks like a different song'], summary: 'x' });
+    const res = await ap.publishSuggestion(db, suggestion, { search, analyze: fakeAnalyze, generate });
+    assert.equal(res.status, 'in_review');
+    const song = data.lyrics.find((l) => l.lyricId === 'stray-kids-s-class');
+    assert.equal(song.published, false);
+    assert.equal(song.review.status, 'waiting');
+    assert.deepEqual(song.review.ai.issues, ['looks like a different song']);
+    assert.equal(data.lyric_suggestions[0].autoPublish.status, 'in_review');
+    assert.equal(data.lyric_suggestions[0].status, 'pending');
+
+    const out = await ap.reviewLyric(db, song._id, 'publish', 'admin:1');
+    assert.equal(out.ok, true);
+    assert.equal(song.published, true);
+    assert.equal(song.review.status, 'approved');
+    assert.equal(data.lyric_suggestions[0].status, 'completed');
+    assert.equal((await ap.reviewLyric(db, song._id, 'publish')).status, 409);
+});
+
+test('manual review mode never publishes on its own; reject keeps the draft', async () => {
+    reset();
+    const suggestion = { suggestionId: 10, songName: 'JJAM', artist: 'Stray Kids', upvotes: 7, status: 'pending' };
+    data.lyric_suggestions.push(suggestion);
+    const search = async () => ({ trackName: 'JJAM', artistName: 'Stray Kids', plainLyrics: LONG_KO });
+    let reviewed = false;
+    const generate = async (prompt) => { if (prompt.includes('check song pages')) reviewed = true; return ABOUT; };
+    const res = await ap.publishSuggestion(db, suggestion, { search, analyze: fakeAnalyze, generate, env: { LYRIC_REVIEW_MODE: 'manual' } });
+    assert.equal(res.status, 'in_review');
+    assert.equal(reviewed, false);
+    const song = data.lyrics.find((l) => l.lyricId === 'stray-kids-jjam');
+    assert.equal(song.published, false);
+    const out = await ap.reviewLyric(db, song._id, 'reject');
+    assert.equal(out.published, false);
+    assert.equal(song.review.status, 'rejected');
+    assert.ok(data.lyrics.includes(song));
+    assert.equal(data.lyric_suggestions[0].autoPublish.status, 'rejected');
+});
+
+test('aiReview fails short or barely analyzed pages without asking the model', async () => {
+    reset();
+    const song = { ...data.lyrics[0], lyricsText: '하나\n둘' };
+    let asked = false;
+    const v = await ap.aiReview(db, song, async () => { asked = true; return { approve: true }; });
+    assert.equal(v.approve, false);
+    assert.equal(asked, false);
+    assert.equal(ap.reviewMode({}), 'ai');
+    assert.equal(ap.reviewMode({ LYRIC_REVIEW_MODE: 'manual' }), 'manual');
 });
 
 test('publishSuggestion: a song already in the library just completes the suggestion', async () => {
@@ -167,7 +226,7 @@ test('publishSuggestion: no lyrics found or analysis failure marks it failed, ne
     const s2 = { suggestionId: 8, songName: 'Voices', artist: 'Stray Kids', upvotes: 3, status: 'pending' };
     data.lyric_suggestions.push(s2);
     res = await ap.publishSuggestion(db, s2, {
-        search: async () => ({ trackName: 'Voices', artistName: 'Stray Kids', plainLyrics: KO }),
+        search: async () => ({ trackName: 'Voices', artistName: 'Stray Kids', plainLyrics: LONG_KO }),
         analyze: async () => { throw new Error('Gemini down'); },
     });
     assert.equal(res.status, 'failed');

@@ -42,6 +42,8 @@ export default function AdminLyrics() {
     const [notice, setNotice] = useState(null); // { kind: 'good' | 'bad', text }
     const [analysis, setAnalysis] = useState({ running: false, log: [], progress: null });
     const [deletingAnalysis, setDeletingAnalysis] = useState(false);
+    const [reviewing, setReviewing] = useState(null); // song _id being published/rejected
+    const [reviewNotice, setReviewNotice] = useState(null);
     const logRef = useRef(null);
     const sourceRef = useRef(null);
 
@@ -234,6 +236,30 @@ export default function AdminLyrics() {
 
     if (loading || adminLoading || !isAuthenticated || !isAdmin(user?.email)) return null;
 
+    // Songs the auto-publisher made that wait for a person (AI flagged them, or review is manual).
+    const queue = lyrics.filter((l) => l.review?.status === 'waiting');
+
+    const review = async (song, action) => {
+        setReviewing(song._id);
+        setReviewNotice(null);
+        try {
+            const response = await fetch(`/api/lyrics/admin/review/${song._id}`, {
+                method: 'POST',
+                credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action }),
+            });
+            const data = await response.json().catch(() => ({}));
+            if (!response.ok || !data.success) throw new Error(data.message || 'Could not save that');
+            setReviewNotice({ kind: 'good', text: action === 'publish' ? `${song.title} is live.` : `${song.title} rejected. The draft stays in the library.` });
+            await loadLyrics();
+        } catch (error) {
+            setReviewNotice({ kind: 'bad', text: error.message });
+        } finally {
+            setReviewing(null);
+        }
+    };
+
     const videoId = youtubeId(form.youtubeUrl);
     const lines = lineCount(form.lyricsText);
 
@@ -247,6 +273,35 @@ export default function AdminLyrics() {
                     </div>
                     <button type="button" className={dash.pressButton} onClick={() => open('new')}>+ Add a song</button>
                 </header>
+
+                {(queue.length > 0 || reviewNotice) && (
+                    <section className={`${dash.card} ${styles.queue}`} aria-labelledby="review-queue">
+                        <h2 id="review-queue">Review queue <span className={dash.chip}>{queue.length}</span></h2>
+                        <p className={styles.queueDek}>Songs made from top-voted suggestions that the AI check didn&apos;t pass, or that wait for a person. Open the page, then publish or reject.</p>
+                        {reviewNotice && <p className={`${styles.notice} ${reviewNotice.kind === 'bad' ? styles.noticeBad : ''}`} role="status">{reviewNotice.text}</p>}
+                        <ul className={styles.queueList}>
+                            {queue.map((l) => (
+                                <li key={l._id} className={styles.queueItem}>
+                                    <div className={styles.queueMain}>
+                                        <strong>{l.title}</strong>
+                                        <span>{[l.artist, l.language === 'ja' ? 'Japanese' : 'Korean', l.autoPublished?.upvotes ? `${l.autoPublished.upvotes} votes` : null].filter(Boolean).join(' · ')}</span>
+                                        {l.review?.ai ? (
+                                            <p className={styles.queueWhy}>AI check: {l.review.ai.issues?.length ? l.review.ai.issues.join('; ') : 'flagged without a reason'}</p>
+                                        ) : (
+                                            <p className={styles.queueWhy}>Waiting for a person (manual review).</p>
+                                        )}
+                                    </div>
+                                    <div className={styles.queueActions}>
+                                        <a href={`/lyrics/${l.lyricId}`} target="_blank" rel="noopener noreferrer" className={dash.ghostButton}>Open page</a>
+                                        <button type="button" className={dash.ghostButton} disabled={reviewing === l._id} onClick={() => review(l, 'reject')}>Reject</button>
+                                        <button type="button" className={dash.pressButton} disabled={reviewing === l._id} onClick={() => review(l, 'publish')}>Publish</button>
+                                    </div>
+                                </li>
+                            ))}
+                            {!queue.length && <p className={dash.empty}>Nothing waiting.</p>}
+                        </ul>
+                    </section>
+                )}
 
                 <div className={`${styles.layout} ${selectedId ? styles.editing : ''}`}>
                     <aside className={`${dash.card} ${styles.listCard}`}>
@@ -279,7 +334,7 @@ export default function AdminLyrics() {
                                                 <span>{[l.artist, l.anime].filter(Boolean).join(' · ') || 'Unknown artist'}</span>
                                             </span>
                                             <span className={styles.songMeta}>
-                                                <span className={`${dash.chip} ${l.published ? styles.chipLive : ''}`}>{l.published ? 'Live' : 'Draft'}</span>
+                                                <span className={`${dash.chip} ${l.published ? styles.chipLive : ''}`}>{l.published ? 'Live' : l.review?.status === 'waiting' ? 'In review' : 'Draft'}</span>
                                                 {!l.hasAnalysis && <span className={`${dash.chip} ${dash.chipBad}`}>No analysis</span>}
                                                 <span className={styles.views}>{fmt(l.viewCount)} views</span>
                                             </span>
