@@ -533,6 +533,32 @@ const languageLabel = (code) => {
 };
 const perWindow = (days) => (days === 7 ? 'this week' : 'this month');
 
+// Runs `fn` once, the first time at least half of the element is on screen.
+// A card that was loaded but never scrolled to was not seen.
+const useSeen = (fn) => {
+    const ref = useRef(null);
+    const run = useRef(fn);
+    run.current = fn;
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return undefined;
+        if (typeof IntersectionObserver === 'undefined') { run.current(); return undefined; }
+        const io = new IntersectionObserver((entries) => {
+            if (entries.some((e) => e.isIntersecting)) { io.disconnect(); run.current(); }
+        }, { threshold: 0.5 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, []);
+    return ref;
+};
+
+// "Not now" on the card at the top of Home moves it back down the page for a week.
+const TRY_HIDE_KEY = 'composeTryHiddenAt';
+const TRY_HIDE_MS = 7 * 24 * 60 * 60 * 1000;
+const tryHidden = () => {
+    try { return Date.now() - Number(localStorage.getItem(TRY_HIDE_KEY) || 0) < TRY_HIDE_MS; } catch { return false; }
+};
+
 // Letters of the language being studied, to catch an answer typed in English letters.
 const SCRIPT = { ko: /[\u3131-\u318E\uAC00-\uD7A3]/, ja: /[\u3040-\u30FF\u4E00-\u9FFF]/ };
 
@@ -540,7 +566,11 @@ const SCRIPT = { ko: /[\u3131-\u318E\uAC00-\uD7A3]/, ja: /[\u3040-\u30FF\u4E00-\
 // write right here. Checking it opens Compose on the graded answer, as the
 // first sentence of a normal set (the Compose page picks it up from
 // sessionStorage "composeTry"). The plain card with a button got no presses.
-const ComposeTry = ({ stats, language }) => {
+// `top` is the wide version under the greeting, for people who already use
+// Hanbok: in the side column the card sat more than a screen down and nobody
+// reached it. `onHide` is its "Not now".
+const ComposeTry = ({ stats, language, top = false, onHide }) => {
+    const where = top ? 'home_try_top' : 'home_try';
     const router = useRouter();
     const name = languageLabel(language);
     const art = language === 'ja' ? 'ja' : 'ko';
@@ -551,7 +581,7 @@ const ComposeTry = ({ stats, language }) => {
     const [showWords, setShowWords] = useState(false);
     const [wrongLetters, setWrongLetters] = useState(false);
     const touched = useRef(false);
-    useEffect(() => { composeEvent('promo_view', { where: 'home_try' }); }, []);
+    const seenRef = useSeen(() => composeEvent('promo_view', { where }));
 
     const check = (e) => {
         e.preventDefault();
@@ -561,18 +591,21 @@ const ComposeTry = ({ stats, language }) => {
         try {
             sessionStorage.setItem('composeTry', JSON.stringify({ starter: starter.key, native: starter.native, language, answer, at: Date.now() }));
         } catch { /* storage blocked: Compose opens without the answer */ }
-        composeEvent('promo_click', { where: 'home_try' });
-        router.push('/compose?from=home_try');
+        composeEvent('promo_click', { where });
+        router.push(`/compose?from=${where}`);
     };
     // Enter that only commits a Korean or Japanese syllable must not send the answer.
     const onKeyDown = (e) => { if (e.key === 'Enter' && (e.nativeEvent.isComposing || e.keyCode === 229)) e.preventDefault(); };
-    const onFocus = () => { if (!touched.current) { touched.current = true; composeEvent('try_focus'); } };
+    const onFocus = () => { if (!touched.current) { touched.current = true; composeEvent('try_focus', { where }); } };
 
     return (
-        <section className={`${styles.card} ${styles.composePromo} ${styles.composeTry}`} aria-labelledby="compose-try-heading">
+        <section ref={seenRef} className={`${styles.card} ${styles.composePromo} ${styles.composeTry} ${top ? styles.composeTryTop : ''}`} aria-labelledby="compose-try-heading">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={styles.composePromoArt} src={`/images/compose/${art}-phone.webp`} alt="" />
             <form className={styles.composePromoText} onSubmit={check}>
+                {top && onHide && (
+                    <button type="button" className={styles.tryHide} onClick={() => { composeEvent('try_hide', { where }); onHide(); }}>Not now</button>
+                )}
                 {isNew && <span className={styles.composePromoTag}>New</span>}
                 <h2 id="compose-try-heading" className={styles.cardTitle}>Can you write this in {name}?</h2>
                 <p className={styles.trySentence}>{starter.native}</p>
@@ -606,7 +639,7 @@ const ComposeTry = ({ stats, language }) => {
                         {starter.hints.map((h) => <li key={h.word}><b lang={language}>{h.word}</b> {h.meaning}</li>)}
                     </ul>
                 ) : (
-                    <button type="button" className={styles.tryHint} onClick={() => { composeEvent('try_hint'); setShowWords(true); }}>
+                    <button type="button" className={styles.tryHint} onClick={() => { composeEvent('try_hint', { where }); setShowWords(true); }}>
                         Show me the words
                     </button>
                 )}
@@ -626,9 +659,9 @@ const ComposePromo = ({ stats, language }) => {
     const art = language === 'ja' ? 'ja' : 'ko';
     const a = stats.allowance;
     const isNew = useComposeNew();
-    useEffect(() => { composeEvent('promo_view', { where: 'home_promo' }); }, []);
+    const seenRef = useSeen(() => composeEvent('promo_view', { where: 'home_promo' }));
     return (
-        <section className={`${styles.card} ${styles.composePromo}`} aria-labelledby="compose-promo-heading">
+        <section ref={seenRef} className={`${styles.card} ${styles.composePromo}`} aria-labelledby="compose-promo-heading">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={styles.composePromoArt} src={`/images/compose/${art}-phone.webp`} alt="" />
             <div className={styles.composePromoText}>
@@ -782,6 +815,16 @@ const HomeView = () => {
     const compose = useComposeStats(!!user, language, nativeLanguage);
     // One big "new" card at a time: Compose first, then Speak once they've written something.
     const composeIsNew = !!compose && !compose.tried;
+    // People who have already broken a sentence down get the sentence to write
+    // on the first screen, under the greeting. Someone brand new gets their
+    // first breakdown there instead, and the card stays in the side column.
+    const [tryHiddenNow, setTryHiddenNow] = useState(true);
+    useEffect(() => { setTryHiddenNow(tryHidden()); }, []);
+    const hideTry = () => {
+        try { localStorage.setItem(TRY_HIDE_KEY, String(Date.now())); } catch { /* storage blocked */ }
+        setTryHiddenNow(true);
+    };
+    const tryOnTop = composeIsNew && !!compose.starter && !tryHiddenNow && Array.isArray(recent) && recent.length > 0;
     const path = useTodayPath({ progress, cardsToday: cardsToday || 0, recent, grammarDue: grammar?.due || 0 });
 
     const firstName = user?.name ? user.name.split(' ')[0] : '';
@@ -811,6 +854,8 @@ const HomeView = () => {
                 </div>
             </header>
 
+            {tryOnTop && <ComposeTry stats={compose} language={language} top onHide={hideTry} />}
+
             {Array.isArray(recent) && recent.length === 0 && <FirstBreakdownCard onOwnSentence={focusInput} trialDays={user?.plusTrialWaitingDays || 0} />}
 
             {progress || !loading ? (
@@ -827,7 +872,7 @@ const HomeView = () => {
                     <RecentWork items={recent} />
                 </div>
                 <div className={styles.column}>
-                    {composeIsNew && (compose.starter
+                    {composeIsNew && !tryOnTop && (compose.starter
                         ? <ComposeTry stats={compose} language={language} />
                         : <ComposePromo stats={compose} language={language} />)}
                     {speak && !speak.calls && !composeIsNew && <SpeakPromo stats={speak} />}

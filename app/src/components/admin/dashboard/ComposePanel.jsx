@@ -18,6 +18,7 @@ const LABELS = {
     announcement_dismiss: 'Closed the popup',
     try_focus: 'Tapped the answer box on the Home card',
     try_hint: 'Asked for the words on the Home card',
+    try_hide: 'Pressed Not now on the Home card',
     page_view: 'Opened the Compose page',
     signup_click: 'Clicked sign up (signed out)',
     // research card
@@ -63,10 +64,10 @@ const ENDING_COLORS = { finished: 'var(--bp-und)', 'ended early': 'var(--bp-keep
 const BAND_COLORS = { '95-100': 'var(--bp-und)', '80-94': 'var(--bp-und-line)', '60-79': 'var(--bp-keep)', '40-59': 'var(--bp-flame)', '0-39': 'var(--bp-rev)' };
 const FAILS = { daily_cap: 'Hit the daily cap on sets', empty_grammar: 'Picked saved grammar with none saved', empty_mine: 'Picked their sentences with too few', no_sentences: 'The model wrote no sentences', error: 'Writing the set failed' };
 const WHERE = {
-    sidebar: 'Sidebar', sidebar_new: 'Sidebar with the New badge', analysis: 'Link after a breakdown', home_promo: 'Home: big "new" card', home_try: 'Home: card with a sentence to write',
+    sidebar: 'Sidebar', sidebar_new: 'Sidebar with the New badge', analysis: 'Link after a breakdown', home_promo: 'Home: big "new" card', home_try: 'Home: card with a sentence to write, side column', home_try_top: 'Home: card with a sentence to write, top of the page',
     home_card: 'Home: small card', announcement: 'One-time popup', limit: 'Out-of-answers card', other: 'Not tagged',
 };
-const FROM = { analysis: 'A breakdown', home: 'Home', home_try: 'Home, with an answer written', announcement: 'The popup', other: 'Sidebar or a direct link' };
+const FROM = { analysis: 'A breakdown', home: 'Home', home_try: 'Home, with an answer written (side column)', home_try_top: 'Home, with an answer written (top of the page)', announcement: 'The popup', other: 'Sidebar or a direct link' };
 
 const eventRows = (rows, color) => rows.map((r) => ({ key: r.key, label: LABELS[r.key] || r.key, value: r.uses, note: `${fmt(r.people)} people`, color }));
 const countRows = (rows, labels, color) => rows.map((r) => ({ key: r.key, label: labels[r.key] || r.key, value: r.count, color: typeof color === 'function' ? color(r.key) : color }));
