@@ -410,6 +410,16 @@ const Suggestions = () => {
                       )}
                     </div>
                     
+                    {suggestion.status === 'completed' && suggestion.lyricId && (
+                      <Link href={`/lyrics/${suggestion.lyricId}`} className={styles.youtubeLink}>
+                        Read the lyrics
+                      </Link>
+                    )}
+
+                    {isAdmin && suggestion.autoPublish?.status === 'failed' && (
+                      <p className={styles.date}>Auto-publish skipped it: {suggestion.autoPublish.reason}</p>
+                    )}
+
                     {suggestion.youtubeUrl && (
                       <a 
                         href={suggestion.youtubeUrl} 

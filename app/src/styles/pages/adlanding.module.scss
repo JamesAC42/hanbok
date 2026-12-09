@@ -1935,3 +1935,14 @@ $split: 1080px;
     dd { margin: 0; font-weight: 700; font-size: .92rem; line-height: 1.4; }
     dd[lang='ko'], dd[lang='ja'] { font-family: var(--font-kr-sans); font-size: 1.1rem; font-weight: 900; }
 }
+
+// Song pages: a shorter painted header so the lyrics start on the first screen.
+.heroBand.heroBandSong {
+    padding: 1.1rem 1.1rem 1.3rem;
+
+    .heroTitle { margin-bottom: .2rem; }
+    .heroSub { margin-top: .2rem; font-size: 1.02rem; b { font-weight: 800; } }
+    .heroFacts { margin-top: .65rem; }
+
+    @media (min-width: $wide) { padding: 2rem 2rem 2.2rem; }
+}

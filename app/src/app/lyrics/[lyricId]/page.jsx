@@ -1,5 +1,7 @@
 import LyricPageClient from './LyricPageClient';
 import StudyNotes from '@/components/lyrics/StudyNotes';
+import AboutSong from '@/components/lyrics/AboutSong';
+import MoreSongs from '@/components/lyrics/MoreSongs';
 import PasteBox from '@/components/adlanding/PasteBox';
 import { Reviews, FinalCta } from '@/components/adlanding/LandingParts';
 import { getProof } from '@/lib/proof';
@@ -72,7 +74,13 @@ export default async function LyricPage({ params }) {
     return (
         <>
             {structuredData && <JsonLd data={structuredData} />}
-            <LyricPageClient initialLyric={lyric} studyNotes={lyric && <StudyNotes lyric={lyric} />} publicExtras={publicExtras} />
+            <LyricPageClient
+                initialLyric={lyric}
+                about={lyric && <AboutSong lyric={lyric} />}
+                studyNotes={lyric && <StudyNotes lyric={lyric} />}
+                moreSongs={lyric && <MoreSongs lyric={lyric} />}
+                publicExtras={publicExtras}
+            />
         </>
     );
 }

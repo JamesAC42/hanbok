@@ -647,6 +647,25 @@ app.put('/api/lyrics/admin/:lyricId', isAuthenticated, updateLyrics);
 app.delete('/api/lyrics/admin/:lyricId', isAuthenticated, deleteLyrics);
 app.put('/api/lyrics/admin/:lyricId/published', isAuthenticated, togglePublished);
 
+// Runs one auto-publish pass now (admin): the same work the hourly scheduler does.
+app.post('/api/lyrics/admin/autopublish/run', isAuthenticated, async (req, res) => {
+    const { isAdmin } = require('./controllers/lyrics/adminLyrics');
+    if (!await isAdmin(req)) return res.status(403).json({ success: false, message: 'Admin access required' });
+    const result = await require('./services/lyricAutoPublish').runOnce();
+    res.json({ success: true, result });
+});
+
+// Review queue (admin): publish or reject a song the pipeline made.
+app.post('/api/lyrics/admin/review/:id', isAuthenticated, async (req, res) => {
+    const { isAdmin } = require('./controllers/lyrics/adminLyrics');
+    if (!await isAdmin(req)) return res.status(403).json({ success: false, message: 'Admin access required' });
+    const { ObjectId } = require('mongodb');
+    if (!ObjectId.isValid(req.params.id)) return res.status(400).json({ success: false, message: 'Bad song id' });
+    const result = await require('./services/lyricAutoPublish').reviewLyric(getDb(), new ObjectId(req.params.id), req.body?.action, `admin:${req.session.user.userId}`);
+    if (!result.ok) return res.status(result.status).json({ success: false, message: result.message });
+    res.json({ success: true, ...result });
+});
+
 // Add the route for generating lyric analysis (SSE endpoint)
 app.get('/api/lyrics/admin/generate-analysis/:lyricId', isAuthenticated, async (req, res) => {
     generateLyricAnalysis(req, res);
@@ -1020,6 +1039,8 @@ async function startServer() {
     freeWeekEmail.startFreeWeekEmailScheduler();
     // One-time founder email to every account; does nothing unless FOUNDER_EMAIL_ENABLED=true
     founderEmail.startFounderEmailScheduler();
+    // Publishes top-voted song suggestions; does nothing unless LYRIC_AUTOPUBLISH_ENABLED=true
+    require('./services/lyricAutoPublish').startLyricAutoPublishScheduler();
     // Ends no-card Plus trials that have run out (AUTO_TRIAL_ENABLED grants them)
     startAutoTrialExpiry(getDb);
     
