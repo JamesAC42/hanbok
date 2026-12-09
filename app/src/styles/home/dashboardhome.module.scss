@@ -433,6 +433,8 @@
     .column { display: contents; }
     .column:first-child > :nth-child(-n + 2) { order: -2; }
     .composePromo { order: -1; }
+    // The wide card under the greeting is not in the columns: it stays where it is written.
+    .composeTryTop { order: 0; }
 }
 
 // Quick input
@@ -1068,6 +1070,47 @@ a.statTile {
 .composeTry {
     .composePromoArt { height: 104px; @media screen and (max-width: 900px) { height: 96px; } }
     .composePromoText { padding-top: .9rem; }
+}
+// The same card under the greeting, wide: the painting down the left side,
+// everything needed to answer on the right. On phones the painting goes, so
+// the answer box is on the first screen.
+.composeTryTop {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+
+    .composePromoArt {
+        height: 100%;
+        min-height: 100%;
+        border-bottom: none;
+        border-right: 2px solid var(--bp-line);
+        object-position: 62% 70%;
+    }
+    .composePromoText { padding: 1rem 1.35rem 1.1rem; }
+    .trySentence { font-size: 1.25rem !important; }
+    .tryRow { max-width: 640px; }
+
+    @media screen and (max-width: 900px) {
+        grid-template-columns: minmax(0, 1fr);
+        .composePromoArt { display: none; }
+        .composePromoText { padding: .9rem 1rem 1rem; }
+        .trySentence { font-size: 1.12rem !important; }
+        .tryFine { display: none; }
+    }
+}
+.tryHide {
+    position: absolute;
+    top: .8rem;
+    right: 1rem;
+    padding: .2rem .3rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font: 800 .78rem var(--font-display);
+    color: var(--bp-ink2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    &:hover { color: var(--foreground); }
 }
 .trySentence {
     width: 100%;

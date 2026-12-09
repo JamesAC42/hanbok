@@ -61,6 +61,15 @@ In its first week 25 people saw the `home_promo` card and nobody pressed it, so 
 - `POST /api/compose/set` with `starter` makes a normal beginner set whose first sentence is the starter (`compose_prompts.model` is `starter`, `compose_sets.starter` holds the key); the model writes the other seven. It counts against the allowance like any graded answer.
 - An answer with no Korean or Japanese letters in it is not sent. The card says so and links to Compose, where the mic works without a keyboard.
 
+### Where the card sits (Dec 9)
+
+In its first week the card with a sentence was loaded on 21 people's Home and nobody tapped the answer box. It sat at the top of the side column, which is more than one screen down on a laptop and over two screens down on a phone, and `promo_view` was logged when the card loaded, not when it was seen.
+
+- People who have at least one breakdown now get the card under the greeting, wide, with the answer box on the first screen (`where=home_try_top`, links carry `from=home_try_top`). "Not now" logs `try_hide` and moves it back to the side column for a week (`localStorage.composeTryHiddenAt`).
+- Someone with no breakdowns yet keeps their first-breakdown card on the first screen, and the Compose card stays in the side column (`where=home_try`).
+- `promo_view` for all three Home cards is logged once at least half the card is on screen. Numbers from before this change counted page loads and cannot be compared with later ones.
+- `try_focus`, `try_hint` and `try_hide` carry `meta.where`.
+
 ## Saying an answer out loud
 
 On Dec 3 and 4 the mic was started 16 times by at most three people and none of them sent an answer. Dictation itself works in Chrome (tested end to end with a fake microphone), so two things changed and three are now counted:
