@@ -1222,3 +1222,142 @@
     color: var(--t-rev);
     font-weight: 700;
 }
+
+// ===== Song page, public layout (2026-12): lyrics first, video and a
+// "paste a line" card in a sticky rail on wide screens =====
+.songBody {
+    padding-top: 1.5rem;
+    padding-bottom: 3rem;
+    font-family: var(--font-display);
+    @include lyr-tokens;
+
+    .lyricsText { margin: 1.75rem 0 2rem; max-width: none; }
+}
+
+.sheetHint {
+    margin: 0 0 .9rem;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+
+    b { color: var(--t-pink); font-weight: 800; }
+}
+
+.inlineExtras {
+    display: grid;
+    gap: 1rem;
+    margin: 0 0 2rem;
+
+    @media (min-width: 1080px) { display: none; }
+}
+
+.shareRow {
+    margin: 0 0 2rem;
+
+    .shareButtonsContainer { margin-top: .5rem; }
+}
+
+.shareLabel {
+    @include bp-label;
+}
+
+.video {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    overflow: hidden;
+    border: 2px solid var(--bp-line);
+    border-radius: 18px;
+    background: #111;
+
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+}
+
+.videoFacade {
+    cursor: pointer;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .9;
+        transition: opacity .15s ease;
+    }
+
+    &:hover img, &:focus-visible img { opacity: 1; }
+
+    &.noThumb { background: linear-gradient(135deg, #2B4FD0, #8a3fd1); }
+}
+
+.videoPlay {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 3.6rem;
+    height: 3.6rem;
+    margin: -1.8rem 0 0 -1.8rem;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--bp-pink);
+    color: #fff;
+    box-shadow: 0 4px 0 var(--bp-pink-d);
+}
+
+.videoLabel {
+    position: absolute;
+    left: .75rem;
+    bottom: .65rem;
+    padding: .3rem .7rem;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, .65);
+    color: #fff;
+    font-family: var(--font-display);
+    font-size: .75rem;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+// Under a line's breakdown, for visitors
+.panelTry {
+    margin-top: 1.75rem;
+    font-family: var(--font-display);
+
+    p { font-family: var(--font-display); }
+}
+
+.panelAlt p {
+    margin: .8rem 0 0;
+    color: var(--bp-ink2);
+    font-size: .88rem;
+    font-weight: 700;
+
+    a { color: var(--bp-read-d, var(--bp-read)); }
+}
+
+// Phones: each line with its English right under it, no tabs.
+@media screen and (max-width: 750px) {
+    .lyricsText.interleaved {
+        .viewTabs, .columnHeaders { display: none; }
+
+        .originalColumn, .translationColumn { display: flex; }
+
+        .originalColumn { padding: .45rem .4rem 0 0; border-radius: 10px 10px 0 0; }
+
+        .translationColumn {
+            padding: 0 .5rem .5rem 0;
+            border-radius: 0 0 10px 10px;
+            font-size: .9rem;
+        }
+
+        .translationContent { padding-left: 2.6rem; }
+
+        .noAnalysisRow .translationColumn,
+        .blankRow .translationColumn { display: none; }
+        .noAnalysisRow .originalColumn { border-radius: 10px; padding-bottom: .45rem; }
+    }
+}

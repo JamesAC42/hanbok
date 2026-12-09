@@ -16,7 +16,6 @@ import Mascot from '@/components/Mascot';
 
 import { MaterialSymbolsRightPanelClose } from '@/components/icons/RightPanelClose';
 import { MingcuteDownFill } from '@/components/icons/DownCarat';
-import { HeroiconsQuestionMarkCircle16Solid } from '@/components/icons/QuestionCircle';
 import { LineMdTwitterX } from '@/components/icons/Twitter';
 import { LineMdEmail } from '@/components/icons/Email';
 import { IcTwotoneDiscord } from '@/components/icons/DiscordIcon';
@@ -27,6 +26,11 @@ import { MaterialSymbolsChatBubbleOutline } from '@/components/icons/ChatBubble'
 import { MaterialSymbolsFavorite, MaterialSymbolsFavoriteOutline } from '@/components/icons/Favorite';
 import LyricComments from '@/components/lyrics/LyricComments';
 import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
+import PasteBox from '@/components/adlanding/PasteBox';
+import SignUpLine from '@/components/adlanding/SignUpLine';
+import VideoFacade from '@/components/lyrics/VideoFacade';
+import LyricTryCard from '@/components/lyrics/LyricTryCard';
+import { track } from '@/lib/analytics';
 
 // Signed-in readers get the app shell; everyone else, including the first
 // render while auth loads, gets the public page with its painted header. That
@@ -43,7 +47,8 @@ const langLabel = (code) => {
 };
 
 // publicExtras: server-rendered reviews + closing call to action, shown to signed-out visitors.
-const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras = null }) => {
+// about / moreSongs: server-rendered "About the song" and "More songs" blocks.
+const LyricPageClient = ({ initialLyric = null, studyNotes = null, about = null, moreSongs = null, publicExtras = null }) => {
     const { t } = useLanguage();
     const { user } = useAuth();
     const isPublic = !user;
@@ -58,6 +63,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras 
     const [activeAnalysisIndex, setActiveAnalysisIndex] = useState(null);
     const [hoveredLineGroup, setHoveredLineGroup] = useState(null);
     const lyricsTextRef = useRef(null);
+    const linesOpened = useRef(0);
 
     const [closingAnalysis, setClosingAnalysis] = useState(false);
     const [shareTooltipVisible, setShareTooltipVisible] = useState(false);
@@ -418,6 +424,8 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras 
                     const handleClick = () => {
                         if (group.groupIndex !== undefined && !group.hasNoAnalysis) {
                             setActiveAnalysisIndex(group.groupIndex);
+                            linesOpened.current += 1;
+                            track('lyric_line_open', { n: linesOpened.current, signedIn: user ? 1 : 0, lang: lyric.language });
                         }
                     };
                     
@@ -495,21 +503,119 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras 
         ? lyric.analysis.analysisData[activeAnalysisIndex] 
         : null;
 
-    // Render the lyric information and analysis
-    return (
-        <Shell>
-            {isPublic && (
-                // Visitors (mostly from Google) get the painted landing-page header.
-                <header className={`${al.heroBand} ${al.heroBandFlat} ${lyric.language === 'ja' ? al.sceneJa : al.sceneKo}`}>
+    const videoId = lyric.youtubeUrl || null;
+    const langName = langLabel(lyric.language);
+
+    const shareButtons = (
+        <div className={styles.shareButtonsContainer}>
+            <div className={styles.shareButtons}>
+                <button className={`${styles.shareButton} ${styles.twitter}`} onClick={handleTwitterShare}>
+                    <LineMdTwitterX />
+                    <span>{t('lyrics.detail.share.twitter')}</span>
+                </button>
+                <button className={`${styles.shareButton} ${styles.email}`} onClick={handleEmailShare}>
+                    <LineMdEmail />
+                    <span>{t('lyrics.detail.share.email')}</span>
+                </button>
+                <button className={`${styles.shareButton} ${styles.discord}`} onClick={handleDiscordShare}>
+                    <IcTwotoneDiscord />
+                    <span>{t('lyrics.detail.share.discord')}</span>
+                </button>
+                <button className={`${styles.shareButton} ${styles.copy}`} onClick={handleCopyLink}>
+                    <MaterialSymbolsPublishRounded />
+                    <span>{t('lyrics.detail.share.copyLink')}</span>
+                </button>
+            </div>
+            {shareTooltipVisible && (
+                <div className={styles.shareTooltip}>
+                    {t('lyrics.detail.share.copied')}
+                </div>
+            )}
+        </div>
+    );
+
+    // The lyric sheet. Phones show each line with its English under it.
+    const sheet = (
+        <div className={`${styles.lyricsText} ${styles.interleaved} ${activeAnalysisIndex !== null ? styles.lyricsTextActive : ''}`}>
+            {hasAnalysis && (
+                <p className={styles.sheetHint}><b>Tap any line</b> to see every word and the grammar.</p>
+            )}
+            <div className={styles.columnHeaders}>
+                <div className={styles.originalHeader}>{t('lyrics.detail.columns.original')}</div>
+                <div className={styles.translationHeader}>{t('lyrics.detail.columns.translation')}</div>
+            </div>
+            {renderLyricsWithHighlighting()}
+        </div>
+    );
+
+    const panel = (hasAnalysis && activeAnalysisIndex !== null) && (
+        <div className={`${styles.analysisContainer} ${closingAnalysis ? styles.closingAnalysis : ''}`}>
+            {activeAnalysis ? (
+                <div className={styles.activeAnalysis}>
+                    <div onClick={closeAnalysis} className={styles.closeAnalysis}>
+                        <div className={styles.closeAnalysisSymbolRight}>
+                            <MaterialSymbolsRightPanelClose />
+                        </div>
+                        <div className={styles.closeAnalysisSymbolDown}>
+                            <MingcuteDownFill/>
+                        </div>
+                        {t('lyrics.detail.analysis.close')}
+                    </div>
+                    <h3>{t('lyrics.detail.analysis.title')}</h3>
+                    <div className={styles.lineNumbers}>
+                        {Array.isArray(activeAnalysis.lines)
+                            ? t('lyrics.detail.analysis.lines')
+                                .replace('{start}', activeAnalysis.lines[0])
+                                .replace('{end}', activeAnalysis.lines[activeAnalysis.lines.length - 1])
+                            : t('lyrics.detail.analysis.line').replace('{number}', activeAnalysis.lines)}
+                    </div>
+                    <div className={styles.originalText}>
+                        <p>{activeAnalysis.text}</p>
+                        {activeAnalysis.sentence?.translation && (
+                            <p className={styles.lineTranslation}>{activeAnalysis.sentence.translation}</p>
+                        )}
+                    </div>
+                    {activeAnalysis.sentence?.analysis && (
+                        <Analysis
+                            analysis={activeAnalysis.sentence.analysis}
+                            voice1={activeAnalysis.sentence.voice1Key}
+                            voice2={activeAnalysis.sentence.voice2Key}
+                            voice1Slow={activeAnalysis.sentence.voice1SlowKey}
+                            voice2Slow={activeAnalysis.sentence.voice2SlowKey}
+                            originalLanguage={lyric.language}
+                            translationLanguage={lyric.analysis.language}
+                            showTransition={false}
+                            sentenceId={activeAnalysis.sentence.sentenceId}
+                            isLyric={true}
+                        />
+                    )}
+                    {isPublic && (
+                        <div className={`${al.railCard} ${styles.panelTry}`}>
+                            <h2 className={al.railTitle}>Want this for every song you play?</h2>
+                            <p className={al.railText}>Paste a line from any {langName} song, show or chat and get the same breakdown.</p>
+                            <PasteBox lang={lyric.language} source="lyrics_panel" id="lyrics-try-panel" placeholder={`Paste a ${langName} line`} />
+                            <div className={styles.panelAlt}><SignUpLine source="lyrics_panel" /></div>
+                        </div>
+                    )}
+                </div>
+            ) : null}
+        </div>
+    );
+
+    // Visitors (mostly from Google): compact painted header, then the lyrics
+    // right away, with the video and a try card beside them on wide screens.
+    if (isPublic) {
+        return (
+            <Shell>
+                <header className={`${al.heroBand} ${al.heroBandFlat} ${al.heroBandSong} ${lyric.language === 'ja' ? al.sceneJa : al.sceneKo}`}>
                     <HeroArtPreload scene={lyric.language === 'ja' ? 'ja' : 'ko'} />
                     <div className={al.heroInner}>
                         <nav className={al.crumbs} aria-label="Breadcrumb">
                             <Link href="/lyrics">Song lyrics</Link> <span aria-hidden="true">›</span> <span>{lyric.title}</span>
                         </nav>
-                        <span className={al.eyebrow}>{langLabel(lyric.language)} lyrics + English translation</span>
                         <h1 className={`${al.heroTitle} ${al.heroTitleSm}`}>{lyric.title}</h1>
                         <p className={al.heroSub}>
-                            {lyric.artist ? `${lyric.artist}. ` : ''}Tap any line to see every word and ending explained.
+                            {lyric.artist ? <><b>{lyric.artist}</b> · </> : null}{langName} lyrics with English translation
                         </p>
                         <ul className={al.heroFacts}>
                             {lyric.genre && <li>{lyric.genre}</li>}
@@ -518,20 +624,56 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras 
                         </ul>
                     </div>
                 </header>
-            )}
-            <div className={`${styles.lyricsContainer} ${isPublic ? styles.publicPage : ''}`}>
+
+                <div className={`${al.phraseBody} ${styles.songBody}`}>
+                    <div className={al.phraseMain}>
+                        {sheet}
+
+                        <div className={styles.inlineExtras}>
+                            {videoId && <VideoFacade id={videoId} title={lyric.title} source="lyrics_inline" />}
+                            <LyricTryCard lang={lyric.language} source="lyrics_mid" id="lyrics-try-mid" />
+                        </div>
+
+                        {about}
+                        {studyNotes}
+                        {moreSongs}
+
+                        <div className={styles.shareRow}>
+                            <p className={styles.shareLabel}>Share this song</p>
+                            {shareButtons}
+                        </div>
+
+                        <LyricComments lyricId={lyricId} />
+                    </div>
+
+                    <aside className={al.phraseRail}>
+                        <div className={al.railSticky}>
+                            {videoId && <VideoFacade id={videoId} title={lyric.title} source="lyrics_rail" />}
+                            <LyricTryCard lang={lyric.language} source="lyrics_rail" id="lyrics-try-rail" />
+                        </div>
+                    </aside>
+                </div>
+
+                {panel}
+                {publicExtras}
+                <Footer />
+            </Shell>
+        );
+    }
+
+    // Signed-in readers: the app shell with song details, then the lyrics.
+    return (
+        <Shell>
+            <div className={styles.lyricsContainer}>
                 <div className={styles.lyricsHeader}>
-                    {!isPublic && (<>
                     <div className={styles.backButton}>
                         <Link href="/lyrics">
                             <MaterialSymbolsArrowBackRounded />
                             {t('lyrics.detail.back')}
                         </Link>
-                        {user && (
-                            <Link href="/lyrics/favorites">
-                                {t('lyrics.detail.backToFavorites', 'Back to Favorites')}
-                            </Link>
-                        )}
+                        <Link href="/lyrics/favorites">
+                            {t('lyrics.detail.backToFavorites', 'Back to Favorites')}
+                        </Link>
                     </div>
 
                     <h1>{lyric.title}</h1>
@@ -558,138 +700,34 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, publicExtras 
                             <MaterialSymbolsChatBubbleOutline />
                             {lyric.commentCount || 0}
                         </div>
-                        <button 
+                        <button
                             className={`${styles.favoriteButton} ${isFavorited ? styles.favorited : ''}`}
                             onClick={handleFavoriteToggle}
                             disabled={favoritesLoading}
-                            title={user ? (isFavorited ? t('lyrics.detail.removeFavorite', 'Remove from favorites') : t('lyrics.detail.addFavorite', 'Add to favorites')) : t('lyrics.detail.loginToFavorite', 'Sign in to add to favorites')}
+                            title={isFavorited ? t('lyrics.detail.removeFavorite', 'Remove from favorites') : t('lyrics.detail.addFavorite', 'Add to favorites')}
                         >
                             {isFavorited ? <MaterialSymbolsFavorite /> : <MaterialSymbolsFavoriteOutline />}
                             {favoritesLoading ? '...' : (isFavorited ? t('lyrics.detail.favorited', 'Favorited') : t('lyrics.detail.favorite', 'Favorite'))}
                         </button>
                     </div>
-                    </>)}
 
-                    {lyric.youtubeUrl && (
+                    {videoId && (
                         <div className={styles.youtubeContainer}>
-                            <iframe 
-                                src={`https://www.youtube.com/embed/${lyric.youtubeUrl}`}
-                                title="YouTube video player"
-                            ></iframe>
+                            <VideoFacade id={videoId} title={lyric.title} source="lyrics_app" />
                         </div>
                     )}
 
-                    <div className={styles.shareButtonsContainer}>
-                        <div className={styles.shareButtons}>
-                            <button className={`${styles.shareButton} ${styles.twitter}`} onClick={handleTwitterShare}>
-                                <LineMdTwitterX />
-                                <span>{t('lyrics.detail.share.twitter')}</span>
-                            </button>
-                            <button className={`${styles.shareButton} ${styles.email}`} onClick={handleEmailShare}>
-                                <LineMdEmail />
-                                <span>{t('lyrics.detail.share.email')}</span>
-                            </button>
-                            <button className={`${styles.shareButton} ${styles.discord}`} onClick={handleDiscordShare}>
-                                <IcTwotoneDiscord />
-                                <span>{t('lyrics.detail.share.discord')}</span>
-                            </button>
-                            <button className={`${styles.shareButton} ${styles.copy}`} onClick={handleCopyLink}>
-                                <MaterialSymbolsPublishRounded />
-                                <span>{t('lyrics.detail.share.copyLink')}</span>
-                            </button>
-                        </div>
-                        {shareTooltipVisible && (
-                            <div className={styles.shareTooltip}>
-                                {t('lyrics.detail.share.copied')}
-                            </div>
-                        )}
-                    </div>
-
-                    <div className={styles.lyricsHelp}>
-                        <div className={styles.lyricsHelpInner}>
-                            <div className={styles.lyricsHelpBubble}>
-                                <HeroiconsQuestionMarkCircle16Solid />
-                            </div>
-                            <h3>{t('lyrics.detail.help.title')}</h3>
-                            <p>{t('lyrics.detail.help.description')}</p>
-                        </div>
-                    </div>
+                    {shareButtons}
                 </div>
 
-
-                <div className={`${styles.lyricsText} ${activeAnalysisIndex !== null ? styles.lyricsTextActive : ''}`}>
-                    <div className={styles.columnHeaders}>
-                        <div className={styles.originalHeader}>{t('lyrics.detail.columns.original')}</div>
-                        <div className={styles.translationHeader}>{t('lyrics.detail.columns.translation')}</div>
-                    </div>
-                    <div className={styles.viewTabs}>
-                        <div 
-                            className={`${styles.viewTab} ${activeView === 'original' ? styles.activeView : ''}`} 
-                            onClick={() => setActiveView('original')}>
-                            {t('lyrics.detail.columns.original')}
-                        </div>
-                        <div 
-                            className={`${styles.viewTab} ${activeView === 'translation' ? styles.activeView : ''}`} 
-                            onClick={() => setActiveView('translation')}>
-                            {t('lyrics.detail.columns.translation')}
-                        </div>
-                    </div>
-                    {renderLyricsWithHighlighting()}
-                </div>
-
-                {(hasAnalysis && activeAnalysisIndex !== null) && (
-                    <div className={`${styles.analysisContainer} ${closingAnalysis ? styles.closingAnalysis : ''}`}>
-                        {activeAnalysis ? (
-                            <div className={styles.activeAnalysis}>
-                                <div onClick={closeAnalysis} className={styles.closeAnalysis}>
-                                    <div className={styles.closeAnalysisSymbolRight}>
-                                        <MaterialSymbolsRightPanelClose /> 
-                                    </div> 
-                                    <div className={styles.closeAnalysisSymbolDown}>
-                                        <MingcuteDownFill/> 
-                                    </div> 
-                                    {t('lyrics.detail.analysis.close')}
-                                </div>
-                                <h3>{t('lyrics.detail.analysis.title')}</h3>
-                                <div className={styles.lineNumbers}>
-                                    {Array.isArray(activeAnalysis.lines) 
-                                        ? t('lyrics.detail.analysis.lines')
-                                            .replace('{start}', activeAnalysis.lines[0])
-                                            .replace('{end}', activeAnalysis.lines[activeAnalysis.lines.length - 1])
-                                        : t('lyrics.detail.analysis.line').replace('{number}', activeAnalysis.lines)}
-                                </div>
-                                <div className={styles.originalText}>
-                                    <p>{activeAnalysis.text}</p>
-                                    {activeAnalysis.sentence?.translation && (
-                                        <p className={styles.lineTranslation}>{activeAnalysis.sentence.translation}</p>
-                                    )}
-                                </div>
-                                {activeAnalysis.sentence?.analysis && (
-                                    <Analysis 
-                                        analysis={activeAnalysis.sentence.analysis} 
-                                        voice1={activeAnalysis.sentence.voice1Key} 
-                                        voice2={activeAnalysis.sentence.voice2Key}
-                                        voice1Slow={activeAnalysis.sentence.voice1SlowKey}
-                                        voice2Slow={activeAnalysis.sentence.voice2SlowKey}
-                                        originalLanguage={lyric.language}
-                                        translationLanguage={lyric.analysis.language}
-                                        showTransition={false}
-                                        sentenceId={activeAnalysis.sentence.sentenceId}
-                                        isLyric={true}
-                                    />
-                                )}
-                            </div>
-                        ) : null}
-                    </div>
-                )}
-
+                {sheet}
+                {panel}
+                {about}
                 {studyNotes}
+                {moreSongs}
 
-                {/* Comments Section */}
                 <LyricComments lyricId={lyricId} />
             </div>
-            {isPublic && publicExtras}
-            {isPublic && <Footer />}
         </Shell>
     );
 };

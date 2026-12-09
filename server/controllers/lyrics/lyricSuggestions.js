@@ -16,13 +16,8 @@ async function getSuggestions(req, res) {
         statusFilter = { status: requestedStatus };
       }
     } else {
-      // Non-admins can only see pending or approved
-      statusFilter = { 
-        $or: [
-          { status: 'pending' }, 
-          { status: 'approved' }
-        ]
-      };
+      // Non-admins see pending, approved and completed (completed ones link to the song)
+      statusFilter = { status: { $in: ['pending', 'approved', 'completed'] } };
     }
     
     // Define sort order

@@ -1,0 +1,450 @@
+// Publishes the most-upvoted song suggestions on its own, so nobody has to
+// paste lyrics and press "generate" by hand.
+//
+// OFF unless LYRIC_AUTOPUBLISH_ENABLED=true. Each hourly run, if fewer than
+// LYRIC_AUTOPUBLISH_PER_DAY songs went live in the last 24 hours, it takes the
+// top pending suggestion with at least LYRIC_AUTOPUBLISH_MIN_VOTES upvotes and:
+//   1. skips it (marks it completed) if the song is already in the library,
+//   2. finds the lyrics on LRCLIB (lrclib.net, a free open lyrics database),
+//   3. checks they are really Korean or Japanese (not romanized only),
+//   4. saves the song as a draft and runs the same line-by-line analysis the
+//      admin "generate" button runs,
+//   5. writes the "About this song" notes (meaning + a few FAQs),
+//   6. publishes it and marks the suggestion completed with the song's link.
+// A suggestion that fails is tried once more on a later run, then left for a
+// person (autoPublish.status = 'failed' with the reason).
+//
+// The same scheduler also writes the "About this song" notes for songs that
+// were published before this existed, a few per run (LYRIC_ABOUT_BACKFILL).
+
+// Loaded on first use so the scheduler (and tests) don't need model keys up front.
+const generateResponse = (...args) => require('../llm/generateResponse')(...args);
+const { invalidateLyricsCache } = require('../utils/lyricsCache');
+
+const RUN_INTERVAL_MS = 60 * 60 * 1000;
+const FIRST_RUN_DELAY_MS = 3 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const STALE_WORK_MS = 2 * 60 * 60 * 1000;
+const MAX_ATTEMPTS = 2;
+const MAX_LINES = 140;
+const ABOUT_BACKFILL_PER_RUN = 3;
+const LRCLIB = 'https://lrclib.net/api';
+const USER_AGENT = 'Hanbok lyric pages (https://hanbokstudy.com)';
+
+const isEnabled = (env = process.env) => env.LYRIC_AUTOPUBLISH_ENABLED === 'true';
+const backfillEnabled = (env = process.env) => env.LYRIC_ABOUT_BACKFILL === 'true';
+
+const intFlag = (value, fallback, max) => {
+    const n = parseInt(value, 10);
+    if (Number.isNaN(n) || n < 0) return fallback;
+    return Math.min(n, max);
+};
+const perDay = (env = process.env) => intFlag(env.LYRIC_AUTOPUBLISH_PER_DAY, 2, 10);
+const minVotes = (env = process.env) => intFlag(env.LYRIC_AUTOPUBLISH_MIN_VOTES, 2, 1000);
+
+// ---------- matching (pure) ----------
+
+// "Stray Kids" / "straykids" / "SKZ " all compare as "straykids"; "(Korean ver.)",
+// "feat. X" and punctuation are dropped from titles.
+const ARTIST_ALIASES = { skz: 'straykids', bangtan: 'bts', bangtanboys: 'bts', tomorrowxtogether: 'txt' };
+const squash = (s) => String(s || '').toLowerCase().normalize('NFKC').replace(/[^\p{L}\p{N}]+/gu, '');
+const normArtist = (s) => {
+    const a = squash(String(s || '').replace(/\(.*?\)/g, ''));
+    return ARTIST_ALIASES[a] || a;
+};
+const normTitle = (s) => squash(String(s || '')
+    .replace(/\((?:[^)]*\b(?:ver|version|feat|ft|prod)\b[^)]*)\)/gi, '')
+    .replace(/\[(?:[^\]]*)\]/g, '')
+    .replace(/\s(?:feat|ft)\.?\s.*$/i, ''));
+
+// One artist name contains the other ("jungkook bts" vs "Jung Kook"), or they match.
+const artistMatches = (a, b) => {
+    const x = normArtist(a);
+    const y = normArtist(b);
+    if (!x || !y) return false;
+    return x === y || x.includes(y) || y.includes(x);
+};
+const titleMatches = (a, b) => {
+    const x = normTitle(a);
+    const y = normTitle(b);
+    return !!x && x === y;
+};
+
+// The library song this suggestion already is, if any. Titles must match; the
+// artist must match too unless the library entry has a bad or missing artist.
+const findExisting = (suggestion, lyrics) => lyrics.find((l) =>
+    titleMatches(l.title, suggestion.songName) &&
+    (artistMatches(l.artist, suggestion.artist) || !l.artist || normArtist(l.artist) === normTitle(l.title)));
+
+const HANGUL = /[가-힣ㄱ-ㆎ]/g;
+const KANA = /[぀-ゟ゠-ヿ]/g;
+const KANJI = /[一-鿿]/g;
+const LETTER = /\p{L}/gu;
+const count = (text, re) => (text.match(re) || []).length;
+
+// 'ko' or 'ja' when enough of the lyrics are in that script, otherwise null
+// (romanized-only or English lyrics can't be studied line by line).
+const detectLanguage = (text) => {
+    const letters = count(text, LETTER);
+    if (!letters) return null;
+    const hangul = count(text, HANGUL);
+    const kana = count(text, KANA);
+    const kanji = count(text, KANJI);
+    if (hangul / letters >= 0.1 && hangul >= kana) return 'ko';
+    if ((kana + kanji) / letters >= 0.1 && kana > 0) return 'ja';
+    return null;
+};
+
+// Trim lines, drop bracketed section labels like [Chorus], keep single blank
+// lines between verses.
+const cleanLyrics = (text) => {
+    const lines = String(text || '').replace(/\r/g, '').split('\n')
+        .map((l) => l.trim())
+        .filter((l) => !/^\[[^\]]*\]$/.test(l) && !/^\([^)]*\)$/.test(l));
+    const out = [];
+    for (const line of lines) {
+        if (!line && (!out.length || !out[out.length - 1])) continue;
+        out.push(line);
+    }
+    while (out.length && !out[out.length - 1]) out.pop();
+    return out.join('\n');
+};
+
+// Best LRCLIB record for a suggestion: has plain lyrics, not instrumental, title
+// and artist match, lyrics in Korean or Japanese. Among equals, the lyrics most
+// records agree on win (catches one-off bad uploads).
+const pickRecord = (records, suggestion) => {
+    const usable = (records || []).filter((r) =>
+        r && !r.instrumental && r.plainLyrics && r.plainLyrics.trim().length > 40 &&
+        titleMatches(r.trackName || r.name, suggestion.songName) &&
+        artistMatches(r.artistName, suggestion.artist) &&
+        detectLanguage(r.plainLyrics));
+    if (!usable.length) return null;
+    const votes = new Map();
+    for (const r of usable) {
+        const key = squash(r.plainLyrics).slice(0, 400);
+        votes.set(key, (votes.get(key) || 0) + 1);
+    }
+    return usable
+        .map((r, i) => ({ r, i, v: votes.get(squash(r.plainLyrics).slice(0, 400)) }))
+        .sort((a, b) => (b.v - a.v) || (a.i - b.i))[0].r;
+};
+
+// Song pages embed youtube.com/embed/<id>, so the library stores the video id
+// (the admin form does the same). Suggestions carry whatever link people pasted.
+const YOUTUBE_ID = /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/i;
+const youtubeId = (url) => {
+    if (typeof url !== 'string') return null;
+    const m = url.trim().match(YOUTUBE_ID);
+    return m ? m[1] : null;
+};
+
+// Same rule as adminLyrics.generateLyricId.
+const lyricIdFor = (artist, title) => {
+    const part = (s) => String(s || '').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '');
+    return `${part(artist || 'unknown')}-${part(title)}`.replace(/-+/g, '-').replace(/^-|-$/g, '');
+};
+
+// A Latin title for the URL and the heading when LRCLIB has the title in
+// Hangul or kana only: fall back to what the suggester typed.
+const hasLatin = (s) => /[a-z0-9]/i.test(String(s || ''));
+const displayName = (lrclibName, typed) => {
+    const name = String(lrclibName || '').trim();
+    if (name && hasLatin(name)) return name;
+    return String(typed || name).trim();
+};
+
+// ---------- About this song ----------
+
+const LANGUAGE_NAMES = { ko: 'Korean', ja: 'Japanese' };
+
+// Lines of the song with no Korean/Japanese in them (English hooks etc.), so
+// the notes can say the song mixes languages.
+const otherLanguageLines = (lyric) => [...new Set(String(lyric.lyricsText || '').split('\n')
+    .map((l) => l.trim())
+    .filter((l) => l && !/[\uAC00-\uD7A3\u3040-\u30FF\u4E00-\u9FFF]/.test(l)))];
+
+const aboutPrompt = (lyric, lines) => {
+    const lang = LANGUAGE_NAMES[lyric.language] || lyric.language;
+    const other = otherLanguageLines(lyric);
+    return `You write short study notes for a language learning site.
+Song: "${lyric.title}"${lyric.artist ? ` by ${lyric.artist}` : ''} (${lang}).
+Here are the song's ${lang} lines with English translations:
+${lines.slice(0, 80).join('\n')}
+${other.length ? `\nThe song also has ${other.length} distinct lines that are not in ${lang} (mostly English), for example: ${other.slice(0, 3).map((l) => `"${l}"`).join(', ')}.\n` : ''}
+Write JSON only, in this shape:
+{"meaning": "...", "faq": [{"q": "...", "a": "..."}]}
+
+Rules:
+- "meaning": 2 or 3 short paragraphs separated by \\n\\n, 90-150 words total. What the song is about and how the lyrics say it. Point out one or two ${lang} words or phrases a learner would find interesting and why; write them in ${lang} script with the romanization in brackets. Do not quote more than 6 words of the lyrics in a row. Don't start with the song title.
+- "faq": exactly 3 items a searcher would ask, such as what the title means, what a key repeated phrase means, and what language or mix of languages the song uses. Each answer 1-3 sentences.
+- Call the narrator "the singer" and use they/them; don't guess anyone's gender.
+- Only say things the lyrics support. No release dates, chart facts, album names or band history.
+- Plain, friendly English, like a tutor talking. Short sentences. No em dashes. Avoid these words: captivating, poignant, masterpiece, delve, journey, tapestry, resonate, mirror, mirroring, evoke, underscore, testament, vivid. No "not just X but Y".`;
+};
+
+const translatedLines = (groups) => groups
+    .map((g) => {
+        const s = g.sentence || {};
+        const original = s.analysis?.sentence?.original || g.text || s.text;
+        const translation = s.analysis?.sentence?.translation;
+        return original && translation ? `${original} = ${translation}` : null;
+    })
+    .filter(Boolean);
+
+const BANNED = /\u2014|captivat|poignant|masterpiece|delve|tapestry|resonat|testament|vivid|mirroring|evocative/i;
+const validAbout = (about) => {
+    if (!about || typeof about.meaning !== 'string' || about.meaning.trim().length < 80) return null;
+    const faq = (Array.isArray(about.faq) ? about.faq : [])
+        .filter((f) => f && typeof f.q === 'string' && typeof f.a === 'string' && f.q.trim() && f.a.trim())
+        .slice(0, 4)
+        .map((f) => ({ q: f.q.trim(), a: f.a.trim().replace(/—/g, ', ') }));
+    const meaning = about.meaning.split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).join('\n\n').replace(/—/g, ', ');
+    if (BANNED.test(meaning)) return null;
+    return { meaning, faq, dateGenerated: new Date() };
+};
+
+// ---------- DB layer ----------
+
+const getDb = () => require('../database').getDb();
+
+const loadGroups = async (db, lyric) => {
+    const analysis = await db.collection('lyrics_analysis').findOne({ lyricId: lyric._id.toString(), language: 'en' });
+    if (!analysis) return [];
+    const data = JSON.parse(analysis.analysisData || '[]');
+    const sentences = await db.collection('sentences')
+        .find({ sentenceId: { $in: data.map((d) => d.sentenceId) } })
+        .project({ sentenceId: 1, text: 1, 'analysis.sentence': 1 })
+        .toArray();
+    const byId = new Map(sentences.map((s) => [s.sentenceId, s]));
+    return data.map((d) => ({ ...d, sentence: byId.get(d.sentenceId) || null }));
+};
+
+const writeAbout = async (db, lyric, generate = generateResponse) => {
+    const lines = translatedLines(await loadGroups(db, lyric));
+    if (lines.length < 3) return null;
+    // One retry when the notes come back thin or with words we don't allow.
+    let about = null;
+    for (let i = 0; i < 2 && !about; i++) about = validAbout(await generate(aboutPrompt(lyric, lines), 'gemini'));
+    if (!about) return null;
+    await db.collection('lyrics').updateOne({ _id: lyric._id }, { $set: { about } });
+    await invalidateLyricsCache(lyric.lyricId);
+    return about;
+};
+
+const searchLrclib = async (suggestion, fetchImpl = fetch) => {
+    const get = async (params) => {
+        const res = await fetchImpl(`${LRCLIB}/search?${new URLSearchParams(params)}`, {
+            headers: { 'User-Agent': USER_AGENT, Accept: 'application/json' },
+            signal: AbortSignal.timeout(20000),
+        });
+        if (!res.ok) throw new Error(`LRCLIB ${res.status}`);
+        return res.json();
+    };
+    const first = await get({ track_name: suggestion.songName.trim(), artist_name: suggestion.artist.trim() });
+    const hit = pickRecord(first, suggestion);
+    if (hit) return hit;
+    return pickRecord(await get({ q: `${suggestion.artist} ${suggestion.songName}` }), suggestion);
+};
+
+const publishedInLastDay = (db, now) => db.collection('lyrics').countDocuments({
+    'autoPublished.date': { $gte: new Date(now.getTime() - DAY_MS) },
+    published: true,
+});
+
+// Claims the next suggestion so two runs never work on the same one.
+const claimNext = async (db, env, now) => {
+    const result = await db.collection('lyric_suggestions').findOneAndUpdate(
+        {
+            status: { $in: ['pending', 'approved'] },
+            upvotes: { $gte: minVotes(env) },
+            'autoPublish.attempts': { $not: { $gte: MAX_ATTEMPTS } },
+            $or: [
+                { 'autoPublish.status': { $nin: ['working', 'failed', 'duplicate', 'published'] } },
+                { 'autoPublish.status': 'working', 'autoPublish.startedAt': { $lt: new Date(now.getTime() - STALE_WORK_MS) } },
+                { 'autoPublish.status': 'failed', 'autoPublish.attempts': { $lt: MAX_ATTEMPTS }, 'autoPublish.lastTriedAt': { $lt: new Date(now.getTime() - DAY_MS) } },
+            ],
+        },
+        { $set: { 'autoPublish.status': 'working', 'autoPublish.startedAt': now, 'autoPublish.lastTriedAt': now }, $inc: { 'autoPublish.attempts': 1 } },
+        { sort: { status: 1, upvotes: -1, dateCreated: 1 }, returnDocument: 'after' }
+    );
+    return result && result.value !== undefined ? result.value : result;
+};
+
+const markSuggestion = (db, suggestion, fields) => db.collection('lyric_suggestions')
+    .updateOne({ suggestionId: suggestion.suggestionId }, { $set: fields });
+
+// The account the analysis is saved under (it needs a real user).
+const analysisUserId = async (db) => {
+    const admins = require('../lib/adminEmails');
+    const user = await db.collection('users').findOne({ email: { $in: admins } }, { projection: { userId: 1 } });
+    if (!user) throw new Error('no admin account to save the analysis under');
+    return user.userId;
+};
+
+const runAnalysis = async (lyric, userId) => {
+    const { processLyricAnalysis } = require('../jobs/lyricAnalysisProcessor');
+    await processLyricAnalysis({
+        id: `auto-${lyric.lyricId}`,
+        data: { lyricId: lyric._id.toString(), userId, clientId: `auto-${lyric._id}`, lyricTitle: lyric.title },
+        progress: async () => {},
+    });
+};
+
+// Takes one suggestion from claimed to published (or failed/duplicate).
+const publishSuggestion = async (db, suggestion, deps = {}) => {
+    const { search = searchLrclib, analyze = runAnalysis, generate = generateResponse, now = new Date() } = deps;
+    const tag = `#${suggestion.suggestionId} "${suggestion.songName}" by ${suggestion.artist}`;
+    const fail = async (reason) => {
+        console.log(`[lyric-autopublish] ${tag}: ${reason}`);
+        await markSuggestion(db, suggestion, { 'autoPublish.status': 'failed', 'autoPublish.reason': reason });
+        return { status: 'failed', reason };
+    };
+
+    try {
+        const library = await db.collection('lyrics').find({}).project({ _id: 1, lyricId: 1, title: 1, artist: 1, published: 1 }).toArray();
+        const existing = findExisting(suggestion, library);
+        if (existing && existing.published) {
+            console.log(`[lyric-autopublish] ${tag}: already in the library as ${existing.lyricId}`);
+            await markSuggestion(db, suggestion, { status: 'completed', lyricId: existing.lyricId, 'autoPublish.status': 'duplicate' });
+            return { status: 'duplicate', lyricId: existing.lyricId };
+        }
+        if (existing) return fail(`a draft already exists (${existing.lyricId}); publish or delete it in the admin`);
+
+        const record = await search(suggestion);
+        if (!record) return fail('no Korean or Japanese lyrics found on LRCLIB');
+
+        const lyricsText = cleanLyrics(record.plainLyrics);
+        const lineCount = lyricsText.split('\n').filter(Boolean).length;
+        if (lineCount > MAX_LINES) return fail(`lyrics too long (${lineCount} lines)`);
+        const language = detectLanguage(lyricsText);
+
+        const title = displayName(record.trackName, suggestion.songName);
+        const artist = displayName(record.artistName, suggestion.artist);
+        const lyricId = lyricIdFor(artist, title);
+        if (!hasLatin(title)) return fail(`no Latin title for the page address ("${title}"); add the lyrics by hand`);
+        if (library.some((l) => l.lyricId === lyricId)) return fail(`${lyricId} already exists`);
+
+        const lyric = {
+            title,
+            artist,
+            anime: null,
+            genre: suggestion.genre || (language === 'ja' ? 'jpop' : 'kpop'),
+            youtubeUrl: youtubeId(suggestion.youtubeUrl),
+            published: false,
+            dateCreated: now,
+            lyricsText,
+            language,
+            isNew: true,
+            lyricId,
+            autoPublished: { suggestionId: suggestion.suggestionId, source: 'lrclib', lrclibId: record.id || null, upvotes: suggestion.upvotes },
+        };
+        const { insertedId } = await db.collection('lyrics').insertOne(lyric);
+        lyric._id = insertedId;
+        console.log(`[lyric-autopublish] ${tag}: saved draft ${lyricId} (${lineCount} lines, ${language}), analyzing`);
+
+        try {
+            await analyze(lyric, await analysisUserId(db));
+        } catch (err) {
+            return fail(`analysis failed: ${err.message} (draft ${lyricId} kept)`);
+        }
+
+        let about = null;
+        try {
+            about = await writeAbout(db, lyric, generate);
+        } catch (err) {
+            console.log(`[lyric-autopublish] ${tag}: about notes failed (${err.message}); publishing without them`);
+        }
+
+        const date = new Date();
+        await db.collection('lyrics').updateOne({ _id: insertedId }, { $set: { published: true, 'autoPublished.date': date } });
+        await invalidateLyricsCache(lyricId);
+        await markSuggestion(db, suggestion, { status: 'completed', lyricId, 'autoPublish.status': 'published', 'autoPublish.publishedAt': date });
+        console.log(`[lyric-autopublish] ${tag}: published /lyrics/${lyricId}${about ? ' with about notes' : ''}`);
+        return { status: 'published', lyricId };
+    } catch (err) {
+        return fail(err.message || String(err));
+    }
+};
+
+const backfillAbout = async (db, limit = ABOUT_BACKFILL_PER_RUN, generate = generateResponse) => {
+    const lyrics = await db.collection('lyrics')
+        .find({ published: true, about: { $exists: false }, 'aboutTries': { $not: { $gte: 2 } } })
+        .project({ _id: 1, lyricId: 1, title: 1, artist: 1, language: 1 })
+        .sort({ dateCreated: -1 })
+        .limit(limit)
+        .toArray();
+    let written = 0;
+    for (const lyric of lyrics) {
+        try {
+            if (await writeAbout(db, lyric, generate)) written++;
+            else await db.collection('lyrics').updateOne({ _id: lyric._id }, { $inc: { aboutTries: 1 } });
+        } catch (err) {
+            console.log(`[lyric-about] ${lyric.lyricId}: ${err.message}`);
+            await db.collection('lyrics').updateOne({ _id: lyric._id }, { $inc: { aboutTries: 1 } });
+        }
+    }
+    if (lyrics.length) console.log(`[lyric-about] wrote about notes for ${written}/${lyrics.length} songs`);
+    return written;
+};
+
+let running = false;
+const runOnce = async (env = process.env, now = new Date()) => {
+    if (running) return { skipped: 'busy' };
+    running = true;
+    try {
+        const db = getDb();
+        const result = {};
+        if (isEnabled(env)) {
+            const done = await publishedInLastDay(db, now);
+            if (done >= perDay(env)) {
+                result.publish = `limit reached (${done}/${perDay(env)} in 24h)`;
+            } else {
+                const suggestion = await claimNext(db, env, now);
+                result.publish = suggestion ? await publishSuggestion(db, suggestion, { now }) : 'nothing to publish';
+            }
+            console.log(`[lyric-autopublish] run: ${JSON.stringify(result.publish)}`);
+        }
+        if (backfillEnabled(env)) result.about = await backfillAbout(db);
+        return result;
+    } catch (err) {
+        console.error('[lyric-autopublish] run failed:', err);
+        return { error: err.message };
+    } finally {
+        running = false;
+    }
+};
+
+const startLyricAutoPublishScheduler = (env = process.env) => {
+    console.log(`[lyric-autopublish] ${isEnabled(env) ? `ON, ${perDay(env)}/day, min ${minVotes(env)} votes` : 'off'}; about backfill ${backfillEnabled(env) ? 'on' : 'off'}`);
+    if (!isEnabled(env) && !backfillEnabled(env)) return null;
+    setTimeout(() => runOnce(env), FIRST_RUN_DELAY_MS).unref?.();
+    const timer = setInterval(() => runOnce(env), RUN_INTERVAL_MS);
+    timer.unref?.();
+    return timer;
+};
+
+module.exports = {
+    startLyricAutoPublishScheduler,
+    runOnce,
+    publishSuggestion,
+    backfillAbout,
+    writeAbout,
+    // pure helpers, exported for tests
+    normArtist,
+    normTitle,
+    artistMatches,
+    titleMatches,
+    findExisting,
+    detectLanguage,
+    cleanLyrics,
+    pickRecord,
+    youtubeId,
+    lyricIdFor,
+    displayName,
+    validAbout,
+    translatedLines,
+    isEnabled,
+    perDay,
+    minVotes,
+};
