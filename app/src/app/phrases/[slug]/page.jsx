@@ -5,7 +5,7 @@ import Example from '@/components/learn/Example';
 import Mascot from '@/components/Mascot';
 import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
-import { phrasePresets, richest, whyFor } from '@/components/phrases/presets';
+import { phrasePresets, richest, shortest, whyFor } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import SaveWord from '@/components/adlanding/SaveWord';
 import StickyTry from '@/components/adlanding/StickyTry';
@@ -116,7 +116,7 @@ export default async function PhrasePage({ params }) {
                             <p className={styles.phraseWord}><b lang="ko">{p.ko}</b><span>{p.roman}</span></p>
                             <p className={styles.phraseMeaning}>{p.meaning}</p>
                             <div className={styles.phraseMeta}>
-                                <SayIt text={p.ko} />
+                                <SayIt text={p.ko} sentence={shortest(presets)} />
                                 <SaveWord ko={p.ko} en={p.meaning} />
                                 <span className={styles.register}>{REGISTER[p.register]}</span>
                             </div>

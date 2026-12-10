@@ -23,6 +23,11 @@ export const phrasePresets = (examples = [], lang = 'ko') => examples
 // Open on the richest example: the one with the most words to tap through.
 export const richest = (presets) => presets.reduce((best, pr, i) => (pr.words.length > presets[best].words.length ? i : best), 0);
 
+// The easiest line to hear after the word on its own: the one with the fewest words.
+export const shortest = (presets) => (presets.length
+    ? presets.reduce((best, pr) => (pr.words.length < best.words.length ? pr : best))
+    : undefined);
+
 // The answer shown after the "who can you say it to?" check.
 const WHY = {
     casual: (w) => `${w} is casual. Use it with close friends and people younger than you.`,
