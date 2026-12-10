@@ -10,6 +10,37 @@ export const PLAN_PRICES = {
     }
 };
 
+// English feature lines the pricing page shows, in the same order as each
+// plan's list. Grammar and Speak are the fallbacks in pricing/page.jsx
+// (those keys are not in the translation files). Offer descriptions join these.
+export const PLAN_FEATURES = {
+    free: [
+        '5 sentence analyses/week',
+        'Limited AI conversations',
+        'Limited dictionary access',
+        'Save 20 grammar points, 5 practice questions a day',
+        '5 minutes a week of speaking practice with Horang and Sora',
+        'Community support',
+    ],
+    basic: [
+        'Unlimited sentence analyses',
+        'Unlimited extended text',
+        '50 conversations per month',
+        'Unlimited saves',
+        'Unlimited grammar practice and Horangi lessons',
+        '60 minutes a month of speaking practice',
+        'Priority support',
+    ],
+    plus: [
+        'UNLIMITED everything',
+        'Unlimited grammar practice and Horangi lessons',
+        '120 minutes a month of speaking practice',
+        'Instant Audio Generation',
+        'Image Text Extraction',
+        'Priority Support',
+    ],
+};
+
 // Yearly price after the deal from /api/pricing/offer, or null without one.
 export const dealYearlyPrice = (plan, deal) => {
     const list = PLAN_PRICES[plan]?.yearly;

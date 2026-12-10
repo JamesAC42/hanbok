@@ -10,13 +10,14 @@ import HeroArt from '@/components/landing/HeroArt';
 import PromoVideo from '@/components/landing/PromoVideo';
 import SignedInRedirect from '@/components/landing/SignedInRedirect';
 import { Cast, SpeakSpotlight, NewFeatures } from '@/components/landing/Showcase';
-import { apiGet, JsonLd, SITE_NAME, SITE_URL } from '@/lib/seo';
+import { apiGet, JsonLd } from '@/lib/seo';
+import { HOME_DESCRIPTION, homeJsonLd } from '@/lib/structuredData';
 import { REVIEWS } from '@/lib/reviews';
 
 export const metadata = {
     // absolute: the landing title shouldn't get the "| Hanbok" suffix
     title: { absolute: 'Hanbok: Learn Korean, Japanese & Chinese from Real Sentences' },
-    description: 'Paste any Korean, Japanese or Chinese sentence and Hanbok breaks it down word by word: grammar, readings, translation and audio. Save words to flashcards, learn from K-pop lyrics, and practice speaking out loud with AI characters. Free to start.',
+    description: HOME_DESCRIPTION,
     alternates: { canonical: '/' },
 };
 
@@ -113,25 +114,7 @@ export default async function Home() {
     return (
         <ContentPage>
             <SignedInRedirect />
-            <JsonLd data={[
-                { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, alternateName: 'Hanbok Study', url: SITE_URL },
-                { '@context': 'https://schema.org', '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/hanbokicon-512x512.png` },
-                {
-                    '@context': 'https://schema.org',
-                    '@type': 'WebApplication',
-                    name: SITE_NAME,
-                    url: SITE_URL,
-                    applicationCategory: 'EducationalApplication',
-                    operatingSystem: 'Any (web browser)',
-                    description: 'Word-by-word breakdowns of Korean, Japanese and Chinese sentences with grammar, readings, translation, audio and flashcards.',
-                    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD', description: 'Free plan; paid plans from $4/month' },
-                },
-                {
-                    '@context': 'https://schema.org',
-                    '@type': 'FAQPage',
-                    mainEntity: FAQ.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
-                },
-            ]} />
+            <JsonLd data={homeJsonLd(FAQ)} />
 
             <main className={styles.landing}>
                 {/* ---------- Hero ---------- */}
