@@ -49,11 +49,20 @@ test('a published lyric is indexable and does not set robots', () => {
         language: 'ko',
     });
     assert.equal(missing, false);
-    assert.equal(metadata.title, 'Drowning (WOODZ) Lyrics: English Translation & Meaning');
+    assert.equal(metadata.title, 'Drowning lyrics: Woodz (Cho Seung-youn) English translation');
     assert.equal(metadata.alternates.canonical, '/lyrics/woodz-drowning');
-    assert.match(metadata.description, /by WOODZ/);
+    assert.match(metadata.description, /Cho Seung-youn/);
+    assert.match(metadata.description, /English translation/);
     assert.match(metadata.description, /Korean/);
     assert.equal(metadata.robots, undefined);
+    const menu = classifyLyricPage({
+        lyricId: 'stray-kids-gods-menu',
+        title: "God's Menu",
+        artist: 'Stray Kids',
+        language: 'ko',
+    }).metadata;
+    assert.equal(menu.description.startsWith("cooking like a chef, I'm a 5 star Michelin"), true);
+    assert.equal(menu.robots, undefined);
     assert.equal(classifyLyricPage({ lyricId: 'untitled', title: 'Untitled', language: 'ja' }).metadata.title,
         'Untitled Lyrics: English Translation & Meaning');
 });

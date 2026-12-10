@@ -29,6 +29,7 @@ import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
 import PasteBox from '@/components/adlanding/PasteBox';
 import SignUpLine from '@/components/adlanding/SignUpLine';
 import VideoFacade from '@/components/lyrics/VideoFacade';
+import { youtubeVideoId } from '@/lib/lyricVideo';
 import LyricTryCard from '@/components/lyrics/LyricTryCard';
 import { track } from '@/lib/analytics';
 import { recordLyricView } from '@/lib/lyricView';
@@ -509,7 +510,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, about = null,
         ? lyric.analysis.analysisData[activeAnalysisIndex] 
         : null;
 
-    const videoId = lyric.youtubeUrl || null;
+    const videoId = youtubeVideoId(lyric.youtubeUrl);
     const langName = langLabel(lyric.language);
 
     const shareButtons = (
