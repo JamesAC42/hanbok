@@ -1946,3 +1946,68 @@ $split: 1080px;
 
     @media (min-width: $wide) { padding: 2rem 2rem 2.2rem; }
 }
+
+// After Listen: the word in a sentence, then the breakdown.
+.sayNext {
+    // Last in the row of buttons, under Save and the register pill.
+    order: 1;
+    flex-basis: 100%;
+    max-width: 30rem;
+    display: grid;
+    gap: .55rem;
+    padding: .8rem .9rem .9rem;
+    border-radius: 18px;
+    background: var(--bp-card);
+    color: var(--foreground);
+    text-shadow: none;
+    text-align: left;
+    box-shadow: 0 5px 0 rgba(10, 20, 80, .3);
+    animation: sayNextIn .25s ease-out;
+
+    // Single column: leave room for the mascot perched on the card below.
+    @media (max-width: $split - 1) { margin-bottom: 2.6rem; }
+    @media (min-width: $wide) and (max-width: $split - 1) { margin: 0 auto 2.6rem; }
+}
+
+@keyframes sayNextIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sayNext { animation: none; }
+}
+
+.sayNextLabel { @include bp-label; }
+
+.sayNextRow {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+}
+
+.sayNextPlay {
+    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 3px);
+    flex: 0 0 auto;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border-radius: 50%;
+
+    svg { width: 1.2rem; height: 1.2rem; }
+    &[data-on] { filter: brightness(1.15); }
+}
+
+.sayNextText {
+    display: grid;
+    gap: .1rem;
+    min-width: 0;
+
+    b { font-family: var(--font-kr-sans); font-size: 1.15rem; font-weight: 800; line-height: 1.3; word-break: keep-all; }
+    small { font-size: .85rem; font-weight: 600; color: var(--bp-ink2); }
+}
+
+.sayNextGo {
+    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 4px);
+    justify-self: stretch;
+}
