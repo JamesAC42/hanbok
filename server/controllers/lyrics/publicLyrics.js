@@ -348,14 +348,24 @@ async function getRecentLyrics(req, res) {
   }
 }
 
-// Published song ids for sitemap.xml. No view counts and no comment
-// aggregation: the full catalog handler can time out while this one stays cheap.
+// Published songs for sitemap.xml, including the fields a <video:video>
+// entry needs (title, artist, youtubeUrl, and language for the description
+// template). No view counts, lyrics body, or comment aggregation: the full
+// catalog handler can time out while this one stays cheap.
 async function getSitemapLyrics(req, res) {
   try {
     const db = getDb();
     const lyrics = await db.collection('lyrics')
       .find({ published: true })
-      .project({ _id: 0, lyricId: 1, dateCreated: 1 })
+      .project({
+        _id: 0,
+        lyricId: 1,
+        dateCreated: 1,
+        title: 1,
+        artist: 1,
+        youtubeUrl: 1,
+        language: 1,
+      })
       .toArray();
 
     return res.status(200).json({

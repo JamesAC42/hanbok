@@ -1,4 +1,5 @@
 import { artistHubSitemapEntries } from '@/lib/artistHubs';
+import { escapeSitemapText, lyricUploadDate, sitemapVideoEntry } from '@/lib/lyricVideo';
 import { SITE_URL } from '@/lib/seo';
 import { fetchSitemapSongs } from '@/lib/sitemapSongs';
 import { articles } from '@/content/learn';
@@ -40,12 +41,26 @@ const STATIC_PAGES = [
 export default async function sitemap() {
     const pages = STATIC_PAGES.map(({ path, ...rest }) => ({ url: `${SITE_URL}${path}`, ...rest }));
 
-    const songs = (await fetchSitemapSongs()).filter((lyric) => lyric.lyricId).map((lyric) => ({
-        url: `${SITE_URL}/lyrics/${lyric.lyricId}`,
-        lastModified: lyric.dateCreated ? new Date(lyric.dateCreated) : undefined,
-        changeFrequency: 'monthly',
-        priority: 0.8,
-    }));
+    const songs = (await fetchSitemapSongs()).filter((lyric) => lyric.lyricId).map((lyric) => {
+        // Same parser as VideoObject uploadDate. An unparseable dateCreated is
+        // omitted: Next throws if <lastmod> is an Invalid Date.
+        const published = lyricUploadDate(lyric.dateCreated);
+        const entry = {
+            url: `${SITE_URL}/lyrics/${lyric.lyricId}`,
+            lastModified: published ? new Date(published) : undefined,
+            changeFrequency: 'monthly',
+            priority: 0.8,
+        };
+        const video = sitemapVideoEntry(lyric);
+        if (video) {
+            entry.videos = [{
+                ...video,
+                title: escapeSitemapText(video.title),
+                description: escapeSitemapText(video.description),
+            }];
+        }
+        return entry;
+    });
 
     const guides = articles.map(({ meta }) => ({
         url: `${SITE_URL}/learn/${meta.slug}`,
