@@ -129,6 +129,86 @@
     min-width: 0;
 }
 
+.toolbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+    margin-bottom: 1.75rem;
+}
+
+.searchLabel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 28rem;
+    min-width: 0;
+}
+
+.searchLabelText {
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--bp-ink2);
+}
+
+.search {
+    @include bp-input;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.filter {
+    font-family: var(--font-display);
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--bp-ink2);
+    background: var(--bp-card);
+    border: 0.125rem solid var(--bp-line);
+    border-radius: 62.5rem;
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+
+    &:hover { background: var(--bp-soft); }
+
+    &:focus-visible {
+        outline: 0.1875rem solid var(--bp-read-line);
+        outline-offset: 0.125rem;
+    }
+}
+
+.filterOn {
+    color: #fff;
+    background: var(--bp-pink);
+    border-color: var(--bp-pink);
+
+    &:hover { background: var(--bp-pink); }
+}
+
+.songCount {
+    margin-left: 0.55rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--bp-ink2);
+}
+
+.empty,
+.unavailable {
+    @include bp-card;
+    margin: 0;
+    padding: 1.25rem 1.5rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--bp-ink2);
+}
+
 .newThisWeekSection {
     margin-bottom: 2.25rem;
 }
@@ -181,7 +261,7 @@
         flex: 1;
         min-width: 0;
 
-        h4 {
+        h3 {
             margin: 0;
             font-family: var(--font-display), var(--font-kr-sans);
             font-size: 1.12rem;
@@ -444,11 +524,8 @@
     .songTitle {
         flex: 1;
         min-width: 0;
-
-        span:first-child {
-            font-weight: 800;
-            color: var(--t-pink);
-        }
+        font-weight: 800;
+        color: var(--t-pink);
     }
 
     .songViewCount,
@@ -482,7 +559,7 @@
         grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
     }
 
-    h3 {
+    h2 {
         @include bp-title;
         margin: 0 0 0.4rem;
         font-size: 1.3rem;
@@ -504,8 +581,8 @@
         }
     }
 
-    @media screen and (max-width: 725px) {
-        h3 { margin-bottom: 0.75rem; }
+    @media screen and (max-width: 45.3125rem) {
+        h2 { margin-bottom: 0.75rem; }
     }
 }
 
@@ -516,7 +593,7 @@
     box-shadow: 0 4px 0 var(--lyr-line);
     background: var(--lyr-tint);
 
-    h3::before {
+    h2::before {
         content: '♥';
         color: var(--bp-pink);
         font-size: 1.15rem;

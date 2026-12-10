@@ -685,12 +685,22 @@
 }
 
 .wordLink {
+    display: inline-flex;
+    align-items: baseline;
+    gap: .6rem;
+    min-width: 0;
     color: inherit;
-    text-decoration: underline;
-    text-decoration-color: var(--bp-read-line);
-    text-underline-offset: .2em;
+    text-decoration: none;
 
-    &:hover { color: var(--bp-read); }
+    .wordKo {
+        text-decoration: underline;
+        text-decoration-color: var(--bp-read-line);
+        text-underline-offset: .2em;
+    }
+
+    &:hover {
+        .wordKo { color: var(--bp-read); }
+    }
 }
 
 .wordRom {

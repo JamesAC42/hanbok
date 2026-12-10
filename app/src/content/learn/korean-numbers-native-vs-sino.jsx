@@ -102,6 +102,7 @@ export function Body() {
             <p>
                 Two number systems sounds scary, but each one has its own jobs, and those jobs rarely overlap. Once you know
                 which job you are doing, the right number follows. Tap any number in the examples below to see what it is.
+                For both sets in one scannable list, see the <Link href="/korean-words/numbers">Korean numbers word list</Link>.
             </p>
 
             <h2 id="one-to-ten">1. One to ten in both systems</h2>

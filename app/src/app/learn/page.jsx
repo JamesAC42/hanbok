@@ -7,8 +7,8 @@ import { JsonLd, SITE_URL } from '@/lib/seo';
 import styles from '@/styles/pages/learn.module.scss';
 
 export const metadata = {
-    title: 'Learn Korean with Interactive Guides',
-    description: 'Short, clear Korean guides where every example is interactive: tap a word to see what it means, save it to your flashcards, then test yourself.',
+    title: 'Korean Grammar Guides',
+    description: 'Korean grammar guides you can tap: particles, verb endings and sentence structure, with examples that break down word by word.',
     alternates: { canonical: '/learn' },
 };
 
@@ -32,17 +32,17 @@ export default function LearnIndex() {
             <JsonLd data={{
                 '@context': 'https://schema.org',
                 '@type': 'CollectionPage',
-                name: 'Hanbok Learn',
+                name: 'Korean grammar guides',
                 url: `${SITE_URL}/learn`,
                 hasPart: list.map(({ meta }) => ({ '@type': 'Article', headline: meta.title, url: `${SITE_URL}/learn/${meta.slug}` })),
             }} />
             <header className={styles.hubHeader}>
                 <Tiger pose="wave" size={110} motion="bob" />
                 <div>
-                    <p className={styles.label}>Hanbok Learn</p>
-                    <h1 className={styles.title}>Korean you can tap</h1>
+                    <p className={styles.label}>Korean grammar</p>
+                    <h1 className={styles.title}>Korean grammar guides</h1>
                     <p className={styles.dek}>
-                        Short guides with Horangi, sorted by topic and level. Every example is a real Hanbok breakdown: tap a word, save it, then check yourself. Tell us where you are and we&rsquo;ll pick what to read next.
+                        Korean grammar in short guides with Horangi, sorted by topic and level. Every example is a real Hanbok breakdown: tap a word, save it, then check yourself. Tell us where you are and we&rsquo;ll pick what to read next.
                     </p>
                     <p className={styles.dek}>
                         Stuck on a sentence of your own? Paste it into the{' '}

@@ -112,6 +112,12 @@ export default async function WordListPage({ params }) {
                 <div className={al.articleBody}>
                     <article className={styles.article}>
                         <div className={styles.prose}>
+                            {list.slug === 'numbers' && (
+                                <p>
+                                    This list is the cheat sheet. The guide to read first is{' '}
+                                    <Link href="/learn/korean-numbers-native-vs-sino">Korean numbers: native vs Sino-Korean</Link>.
+                                </p>
+                            )}
                             <nav className={`${styles.chipRow} ${own.jumpNav}`} aria-label="Jump to a section">
                                 {list.sections.map((s) => (
                                     <a key={s.title} href={`#${sectionId(s.title)}`} className={`${styles.filterChip} ${own.jump}`}>{s.title}</a>

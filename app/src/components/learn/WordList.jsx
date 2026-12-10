@@ -40,9 +40,18 @@ const WordList = ({ items, lang = 'ko', saveLabel = 'Save' }) => {
                     <li key={item.ko} className={styles.wordItem}>
                         <div className={styles.wordHead}>
                             {item.href
-                                ? <Link href={item.href} className={`${styles.wordKo} ${styles.wordLink}`} lang={lang}>{item.ko}</Link>
-                                : <span className={styles.wordKo} lang={lang}>{item.ko}</span>}
-                            <span className={styles.wordRom}>{item.rom}</span>
+                                ? (
+                                    <Link href={item.href} className={styles.wordLink}>
+                                        <span className={styles.wordKo} lang={lang}>{item.ko}</span>
+                                        <span className={styles.wordRom}>{item.rom}</span>
+                                    </Link>
+                                )
+                                : (
+                                    <>
+                                        <span className={styles.wordKo} lang={lang}>{item.ko}</span>
+                                        <span className={styles.wordRom}>{item.rom}</span>
+                                    </>
+                                )}
                             <button
                                 type="button"
                                 className={styles.saveButton}
