@@ -2,15 +2,14 @@
 // from the Express API during server rendering, and JSON-LD.
 import { cache } from 'react';
 import { supportedLanguages } from '@/translations/supportedLanguages';
+import { apiInternalUrl } from '@/lib/apiInternalUrl';
 
 export const SITE_URL = 'https://hanbokstudy.com';
 export const SITE_NAME = 'Hanbok';
 
-const API_URL = process.env.API_INTERNAL_URL || 'http://localhost:5666';
-
 export async function apiGet(path, { revalidate = 0 } = {}) {
     try {
-        const res = await fetch(`${API_URL}${path}`, revalidate
+        const res = await fetch(`${apiInternalUrl()}${path}`, revalidate
             ? { next: { revalidate } }
             : { cache: 'no-store' });
         if (!res.ok) return null;

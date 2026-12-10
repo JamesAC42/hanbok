@@ -1,12 +1,12 @@
-const apiUrl = process.env.API_INTERNAL_URL || 'http://localhost:5666';
+// Rewrites are serialized into the build, so this destination does not follow
+// a later process.env change. Server fetches do not use the rewrite: they call
+// apiInternalUrl() at request time (Compose http://api:5666, host PM2
+// http://127.0.0.1:5666). Do not add `env: { API_INTERNAL_URL }` — that inlines
+// the build-time string and a runtime override never applies.
+const apiUrl = process.env.API_INTERNAL_URL || 'http://127.0.0.1:5666';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Baked in at build time (like the rewrite below) so server-rendered pages
-  // reach the same API at runtime. See src/lib/seo.js.
-  env: {
-    API_INTERNAL_URL: apiUrl,
-  },
   // Deploys build into a side directory (NEXT_DIST_DIR) while the live site
   // keeps serving from .next, then swap it in. See scripts/deploy.sh.
   distDir: process.env.NEXT_DIST_DIR || '.next',

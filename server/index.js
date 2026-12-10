@@ -693,6 +693,13 @@ app.get('/api/lyrics/recent', async (req, res) => {
     getRecentLyrics(req, res);
 });
 
+// Published song ids for the Next sitemap. This literal path has to stay
+// above every /api/lyrics/:lyricId route, or Express treats "sitemap" as an id.
+app.get('/api/lyrics/sitemap', async (req, res) => {
+    const { getSitemapLyrics } = require('./controllers/lyrics/publicLyrics');
+    getSitemapLyrics(req, res);
+});
+
 // The sitemap and robots.txt are served by the Next app (app/src/app/sitemap.js, robots.js).
 
 // Lyric suggestions routes
