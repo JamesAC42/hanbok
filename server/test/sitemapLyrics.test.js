@@ -6,10 +6,37 @@ const path = require('path');
 const express = require('express');
 
 const lyrics = [
-    { _id: 'a', lyricId: 'woodz-drowning', title: 'Drowning', artist: 'WOODZ', published: true, dateCreated: new Date('2024-03-01T00:00:00.000Z'), viewCount: 9 },
-    { _id: 'b', lyricId: 'stray-kids-gods-menu', title: "God's Menu", artist: 'Stray Kids', published: true, dateCreated: new Date('2024-04-01T00:00:00.000Z') },
-    { _id: 'c', lyricId: 'draft-song', title: 'Draft', artist: 'X', published: false, dateCreated: new Date('2024-05-01T00:00:00.000Z') },
+    {
+        _id: 'a', lyricId: 'woodz-drowning', title: 'Drowning', artist: 'WOODZ',
+        youtubeUrl: 'dQw4w9WgXcQ', language: 'ko', published: true,
+        dateCreated: new Date('2024-03-01T00:00:00.000Z'),
+        viewCount: 9, lyricsText: 'line one', comments: [{ body: 'hi' }],
+    },
+    {
+        _id: 'b', lyricId: 'stray-kids-gods-menu', title: "God's Menu", artist: 'Stray Kids',
+        youtubeUrl: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', language: 'ko', published: true,
+        dateCreated: new Date('2024-04-01T00:00:00.000Z'), lyricsText: 'secret',
+    },
+    {
+        _id: 'c', lyricId: 'draft-song', title: 'Draft', artist: 'X', published: false,
+        dateCreated: new Date('2024-05-01T00:00:00.000Z'), lyricsText: 'draft body',
+    },
+    {
+        _id: 'd', lyricId: 'no-video', title: 'No Video', artist: 'DAY6',
+        youtubeUrl: null, language: 'ko', published: true,
+        dateCreated: new Date('2024-06-01T00:00:00.000Z'), viewCount: 3, lyricsText: 'body',
+    },
 ];
+
+const SITEMAP_PROJECTION = {
+    _id: 0,
+    lyricId: 1,
+    dateCreated: 1,
+    title: 1,
+    artist: 1,
+    youtubeUrl: 1,
+    language: 1,
+};
 
 const db = {
     collection(name) {
@@ -19,11 +46,18 @@ const db = {
                 assert.deepEqual(query, { published: true });
                 return {
                     project(projection) {
-                        assert.deepEqual(projection, { _id: 0, lyricId: 1, dateCreated: 1 });
+                        assert.deepEqual(projection, SITEMAP_PROJECTION);
                         return {
                             toArray: async () => lyrics
                                 .filter((row) => row.published === true)
-                                .map((row) => ({ lyricId: row.lyricId, dateCreated: row.dateCreated })),
+                                .map((row) => {
+                                    const slim = {};
+                                    for (const [key, include] of Object.entries(projection)) {
+                                        if (!include || key === '_id') continue;
+                                        if (row[key] !== undefined) slim[key] = row[key];
+                                    }
+                                    return slim;
+                                }),
                         };
                     },
                 };
@@ -50,15 +84,24 @@ const call = async () => {
     return { status, json };
 };
 
-test('sitemap lyrics are published ids and dates only', async () => {
+test('sitemap lyrics are published songs with the slim video fields', async () => {
     const { status, json } = await call();
     assert.equal(status, 200);
     assert.equal(json.success, true);
-    assert.deepEqual(json.lyrics.map((row) => row.lyricId), ['woodz-drowning', 'stray-kids-gods-menu']);
+    assert.deepEqual(json.lyrics.map((row) => row.lyricId), ['woodz-drowning', 'stray-kids-gods-menu', 'no-video']);
+    assert.equal(json.lyrics[0].title, 'Drowning');
+    assert.equal(json.lyrics[0].artist, 'WOODZ');
+    assert.equal(json.lyrics[0].youtubeUrl, 'dQw4w9WgXcQ');
+    assert.equal(json.lyrics[0].language, 'ko');
+    assert.equal(json.lyrics[1].youtubeUrl, 'https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+    assert.equal(json.lyrics[2].youtubeUrl, null);
+    const allowed = ['artist', 'dateCreated', 'language', 'lyricId', 'title', 'youtubeUrl'];
     for (const row of json.lyrics) {
-        assert.deepEqual(Object.keys(row).sort(), ['dateCreated', 'lyricId']);
+        assert.deepEqual(Object.keys(row).sort(), allowed);
         assert.equal('viewCount' in row, false);
-        assert.equal('title' in row, false);
+        assert.equal('lyricsText' in row, false);
+        assert.equal('comments' in row, false);
+        assert.equal('_id' in row, false);
     }
 });
 
