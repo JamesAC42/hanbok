@@ -13,7 +13,7 @@ export const meta = {
     language: 'ko',
     title: '25 Korean Words You Hear in Every K-Drama (and What They Mean)',
     shortTitle: '25 K-drama words',
-    description: 'What do daebak, aigoo, oppa and eotteokhae actually mean? The 25 Korean words and phrases that show up in every K-drama, with when people use them and one-tap saving to your flashcards.',
+    description: 'What daebak, aigoo, oppa, and eotteokhae mean: 25 Korean words and phrases from every K-drama, and when people use them.',
     level: 'Beginner',
     topic: 'vocab',
     minutes: 9,

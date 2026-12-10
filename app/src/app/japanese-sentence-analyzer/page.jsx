@@ -13,7 +13,7 @@ import styles from '@/styles/pages/adlanding.module.scss';
 export const revalidate = 900;
 
 const TITLE = 'Free Japanese Sentence Analyzer: Word-by-Word Breakdown with Furigana';
-const DESCRIPTION = 'Paste any Japanese sentence and see how it is built: every word with its reading and dictionary form, particles and verb endings explained, grammar points named, plus a translation and audio. Free to try, no account needed.';
+const DESCRIPTION = 'Paste any Japanese sentence. See each word\'s reading and dictionary form, particles, verb endings, grammar, a translation, and audio. Free to try.';
 
 export const metadata = {
     title: TITLE,

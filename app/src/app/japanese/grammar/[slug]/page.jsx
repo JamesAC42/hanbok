@@ -11,6 +11,7 @@ import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { demoFromExamples } from '@/lib/demo';
 import { jaPatterns, getJaPattern, jaPatternHref, exampleText, CATEGORIES } from '@/content/japanese-grammar';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import { japaneseGrammarDescription, japaneseGrammarName } from '@/lib/snippetCopy';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
 import al from '@/styles/pages/adlanding.module.scss';
@@ -26,9 +27,9 @@ export async function generateMetadata({ params }) {
     const g = getJaPattern(slug);
     if (!g) return {};
     // Forms like "敬語 (honorific speech)" already carry a gloss, so skip the romaji there.
-    const named = g.form.includes('(') ? g.form : `${g.form} (${g.roman})`;
+    const named = japaneseGrammarName(g);
     const title = `${named} Japanese Grammar: Meaning and Examples`;
-    const description = `What ${named} means in Japanese: ${g.meaning}. JLPT ${g.level}. How to form it, when to use it, look-alikes, common mistakes and example sentences with furigana you can tap to break down.`;
+    const description = japaneseGrammarDescription(g);
     const url = jaPatternHref(g);
     return {
         title,
@@ -47,6 +48,7 @@ export default async function JapaneseGrammarPage({ params }) {
     const category = CATEGORIES.find((c) => c.key === g.category);
     const related = (g.related || []).map(getJaPattern).filter(Boolean);
     const presets = demoFromExamples(g.examples, { lang: 'ja' });
+    const description = japaneseGrammarDescription(g);
 
     const structuredData = [
         {
@@ -61,6 +63,7 @@ export default async function JapaneseGrammarPage({ params }) {
             '@context': 'https://schema.org',
             '@type': 'Article',
             headline: `${g.form} Japanese grammar: ${g.meaning}`,
+            description,
             url,
             inLanguage: 'en',
             about: { '@type': 'Thing', name: `Japanese grammar ${g.form}` },
