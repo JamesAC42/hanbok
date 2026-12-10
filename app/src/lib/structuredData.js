@@ -228,3 +228,53 @@ export function songFaqPage(lyric) {
         mainEntity,
     };
 }
+
+// ItemList for a hub index. `items` must be the same entries the page renders,
+// in that order, each with the visible name and the absolute URL of its link.
+// Blank rows are dropped so a hole in the data does not shift later positions.
+// Returns null when nothing is left, so a failed catalog does not emit an empty list.
+export function buildItemList({ name, url, items } = {}) {
+    const entries = (Array.isArray(items) ? items : []).flatMap((item) => {
+        const itemName = typeof item?.name === 'string' ? item.name.trim() : '';
+        const itemUrl = typeof item?.url === 'string' ? item.url.trim() : '';
+        if (!itemName || !itemUrl) return [];
+        return [{ name: itemName, url: itemUrl }];
+    });
+    if (!entries.length) return null;
+    const list = {
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        itemListElement: entries.map((item, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            name: item.name,
+            url: item.url,
+        })),
+    };
+    if (typeof name === 'string' && name.trim()) list.name = name.trim();
+    if (typeof url === 'string' && url.trim()) list.url = url.trim();
+    return list;
+}
+
+// Copy for a song share card. getPublicLyric already drops missing and
+// unpublished songs, so a null lyric is the generic card: no title, artist,
+// or id from a draft.
+export function lyricShareCard(lyric, languageLabel = '') {
+    const title = typeof lyric?.title === 'string' ? lyric.title.trim() : '';
+    if (!title) {
+        return {
+            found: false,
+            eyebrow: 'SONG LYRICS',
+            title: 'Song lyrics',
+            artist: 'Line-by-line English translations',
+        };
+    }
+    const artist = typeof lyric.artist === 'string' ? lyric.artist.trim() : '';
+    const language = typeof languageLabel === 'string' ? languageLabel.trim() : '';
+    return {
+        found: true,
+        eyebrow: language ? `${language.toUpperCase()} LYRICS` : 'SONG LYRICS',
+        title,
+        artist,
+    };
+}

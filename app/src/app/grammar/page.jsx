@@ -3,6 +3,7 @@ import LearnShell from '@/components/learn/LearnShell';
 import Tiger from '@/components/Tiger';
 import { patterns, patternHref, CATEGORIES } from '@/content/grammar';
 import { JsonLd, SITE_URL } from '@/lib/seo';
+import { buildItemList } from '@/lib/structuredData';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
 
@@ -17,15 +18,27 @@ export const metadata = {
 
 export default function GrammarIndex() {
     const groups = CATEGORIES.map((c) => ({ ...c, items: patterns.filter((p) => p.category === c.key) })).filter((g) => g.items.length);
+    const rendered = groups.flatMap((group) => group.items);
+    const itemList = buildItemList({
+        name: 'Korean grammar patterns',
+        url: `${SITE_URL}/grammar`,
+        items: rendered.map((pattern) => ({
+            name: `${pattern.form} (${pattern.meaning})`,
+            url: `${SITE_URL}${patternHref(pattern)}`,
+        })),
+    });
     return (
         <LearnShell>
-            <JsonLd data={{
-                '@context': 'https://schema.org',
-                '@type': 'CollectionPage',
-                name: 'Korean grammar patterns',
-                url: `${SITE_URL}/grammar`,
-                hasPart: patterns.map((p) => ({ '@type': 'WebPage', name: `${p.form} (${p.meaning})`, url: `${SITE_URL}${patternHref(p)}` })),
-            }} />
+            <JsonLd data={[
+                {
+                    '@context': 'https://schema.org',
+                    '@type': 'CollectionPage',
+                    name: 'Korean grammar patterns',
+                    url: `${SITE_URL}/grammar`,
+                    hasPart: patterns.map((p) => ({ '@type': 'WebPage', name: `${p.form} (${p.meaning})`, url: `${SITE_URL}${patternHref(p)}` })),
+                },
+                itemList,
+            ].filter(Boolean)} />
             <header className={styles.hubHeader}>
                 <Tiger pose="teach" size={110} motion="bob" />
                 <div>

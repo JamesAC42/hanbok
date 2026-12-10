@@ -3,6 +3,7 @@ import LearnShell from '@/components/learn/LearnShell';
 import Tiger from '@/components/Tiger';
 import { phrases, phraseHref, CATEGORIES } from '@/content/phrases';
 import { JsonLd, SITE_URL } from '@/lib/seo';
+import { buildItemList } from '@/lib/structuredData';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
 
@@ -17,15 +18,27 @@ export const metadata = {
 
 export default function PhrasesIndex() {
     const groups = CATEGORIES.map((c) => ({ ...c, items: phrases.filter((p) => p.category === c.key) })).filter((g) => g.items.length);
+    const rendered = groups.flatMap((group) => group.items);
+    const itemList = buildItemList({
+        name: 'Hanbok Korean phrases',
+        url: `${SITE_URL}/phrases`,
+        items: rendered.map((phrase) => ({
+            name: phrase.ko,
+            url: `${SITE_URL}${phraseHref(phrase)}`,
+        })),
+    });
     return (
         <LearnShell>
-            <JsonLd data={{
-                '@context': 'https://schema.org',
-                '@type': 'DefinedTermSet',
-                name: 'Hanbok Korean phrases',
-                url: `${SITE_URL}/phrases`,
-                hasDefinedTerm: phrases.map((p) => ({ '@type': 'DefinedTerm', name: p.ko, alternateName: p.roman, description: p.meaning, url: `${SITE_URL}${phraseHref(p)}` })),
-            }} />
+            <JsonLd data={[
+                {
+                    '@context': 'https://schema.org',
+                    '@type': 'DefinedTermSet',
+                    name: 'Hanbok Korean phrases',
+                    url: `${SITE_URL}/phrases`,
+                    hasDefinedTerm: phrases.map((p) => ({ '@type': 'DefinedTerm', name: p.ko, alternateName: p.roman, description: p.meaning, url: `${SITE_URL}${phraseHref(p)}` })),
+                },
+                itemList,
+            ].filter(Boolean)} />
             <header className={styles.hubHeader}>
                 <Tiger pose="wave" size={110} motion="bob" />
                 <div>

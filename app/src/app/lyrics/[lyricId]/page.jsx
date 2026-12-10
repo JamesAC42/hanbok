@@ -13,6 +13,10 @@ import { getPublicLyric, languageName, songLabel, JsonLd, SITE_URL, SITE_NAME } 
 import { buildVideoObject } from '@/lib/lyricVideo';
 import { songFaqPage } from '@/lib/structuredData';
 
+// Share cards are the sibling opengraph-image and twitter-image modules.
+// classifyLyricPage leaves those image fields unset, so Next keeps the files.
+// No segment revalidate: without generateStaticParams this route is left out
+// of the prerender manifest and Next serves it no-store either way.
 export async function generateMetadata({ params }) {
     const { lyricId } = await params;
     // Empty metadata when the id is unknown. The page calls notFound() for the

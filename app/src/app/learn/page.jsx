@@ -4,6 +4,7 @@ import Tiger from '@/components/Tiger';
 import LearnHub from '@/components/learn/LearnHub';
 import { articles, LEVELS, TOPICS } from '@/content/learn';
 import { JsonLd, SITE_URL } from '@/lib/seo';
+import { buildItemList } from '@/lib/structuredData';
 import styles from '@/styles/pages/learn.module.scss';
 
 export const metadata = {
@@ -27,15 +28,28 @@ export default function LearnIndex() {
         color: meta.color,
         forms: (meta.grammar || []).map((g) => `${g.form} ${g.label}`).join(' '),
     }));
+    // Same topic groups LearnHub paints on the first render (no level, topic, or text filter).
+    const rendered = TOPICS.flatMap((topic) => items.filter((item) => item.topic === topic.key));
+    const itemList = buildItemList({
+        name: 'Korean grammar guides',
+        url: `${SITE_URL}/learn`,
+        items: rendered.map((item) => ({
+            name: item.title,
+            url: `${SITE_URL}/learn/${item.slug}`,
+        })),
+    });
     return (
         <LearnShell>
-            <JsonLd data={{
-                '@context': 'https://schema.org',
-                '@type': 'CollectionPage',
-                name: 'Korean grammar guides',
-                url: `${SITE_URL}/learn`,
-                hasPart: list.map(({ meta }) => ({ '@type': 'Article', headline: meta.title, url: `${SITE_URL}/learn/${meta.slug}` })),
-            }} />
+            <JsonLd data={[
+                {
+                    '@context': 'https://schema.org',
+                    '@type': 'CollectionPage',
+                    name: 'Korean grammar guides',
+                    url: `${SITE_URL}/learn`,
+                    hasPart: list.map(({ meta }) => ({ '@type': 'Article', headline: meta.title, url: `${SITE_URL}/learn/${meta.slug}` })),
+                },
+                itemList,
+            ].filter(Boolean)} />
             <header className={styles.hubHeader}>
                 <Tiger pose="wave" size={110} motion="bob" />
                 <div>

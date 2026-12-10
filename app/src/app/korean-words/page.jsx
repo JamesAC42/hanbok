@@ -3,6 +3,7 @@ import LearnShell from '@/components/learn/LearnShell';
 import Tiger from '@/components/Tiger';
 import { wordLists, wordListHref } from '@/content/korean-words';
 import { JsonLd, SITE_URL } from '@/lib/seo';
+import { buildItemList } from '@/lib/structuredData';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
 
@@ -19,15 +20,26 @@ export const metadata = {
 const first = (text) => text.split(/[,/…]/)[0].trim();
 
 export default function KoreanWordsIndex() {
+    const itemList = buildItemList({
+        name: 'Korean word lists',
+        url: `${SITE_URL}/korean-words`,
+        items: wordLists.map((list) => ({
+            name: list.topic,
+            url: `${SITE_URL}${wordListHref(list)}`,
+        })),
+    });
     return (
         <LearnShell>
-            <JsonLd data={{
-                '@context': 'https://schema.org',
-                '@type': 'CollectionPage',
-                name: 'Korean word lists',
-                url: `${SITE_URL}/korean-words`,
-                hasPart: wordLists.map((l) => ({ '@type': 'WebPage', name: l.topic, url: `${SITE_URL}${wordListHref(l)}` })),
-            }} />
+            <JsonLd data={[
+                {
+                    '@context': 'https://schema.org',
+                    '@type': 'CollectionPage',
+                    name: 'Korean word lists',
+                    url: `${SITE_URL}/korean-words`,
+                    hasPart: wordLists.map((l) => ({ '@type': 'WebPage', name: l.topic, url: `${SITE_URL}${wordListHref(l)}` })),
+                },
+                itemList,
+            ].filter(Boolean)} />
             <header className={styles.hubHeader}>
                 <Tiger pose="teach" size={110} motion="bob" />
                 <div>
