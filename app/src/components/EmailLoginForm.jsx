@@ -1,7 +1,6 @@
 'use client';
 import { useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import styles from '@/styles/components/emailauth.module.scss';
 
@@ -14,7 +13,6 @@ const EmailLoginForm = () => {
     const [error, setError] = useState('');
     const [showResendVerification, setShowResendVerification] = useState(false);
     const { login } = useAuth();
-    const router = useRouter();
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -51,9 +49,9 @@ const EmailLoginForm = () => {
             const data = await response.json();
 
             if (data.success) {
-                // Update auth context with user data
+                // The login page sends them on once the session exists,
+                // honoring ?next= or the stashed return path.
                 await login(data.user);
-                router.push('/home');
             } else {
                 setError(data.message);
                 if (data.requiresVerification) {

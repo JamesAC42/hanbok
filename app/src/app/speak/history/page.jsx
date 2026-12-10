@@ -5,6 +5,7 @@ import Dashboard from '@/components/Dashboard';
 import { characterOf } from '@/components/speak/characters';
 import { useAuth } from '@/contexts/AuthContext';
 import { speakEvent } from '@/lib/speakEvents';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import styles from '@/styles/pages/speakResults.module.scss';
 
 const when = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
@@ -43,7 +44,7 @@ export default function SpeakHistoryPage() {
                 {!authLoading && !isAuthenticated && (
                     <div className={styles.empty}>
                         Sign in to see your past calls with Horang and Sora.
-                        <Link className={styles.againBtn} href="/login?next=/speak/history">Sign in</Link>
+                        <Link className={styles.againBtn} href={loginHref(false)} onClick={() => rememberNext('/speak/history')}>Sign in</Link>
                     </div>
                 )}
                 {error && <p className={styles.noteMuted}>{error}</p>}

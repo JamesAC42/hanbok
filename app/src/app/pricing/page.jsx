@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { track } from '@/lib/analytics';
 import { PRICE_IDS, PLAN_BY_PRICE_ID, rememberCheckout } from '@/lib/checkout';
-import { loginHref } from '@/lib/anonSentences';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { PLAN_PRICES, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmountLabel, dealDurationLabel, dealEndsLabel, countdownLabel } from '@/lib/plans';
 import ContentPage from '@/components/ContentPage';
 import Dashboard from '@/components/Dashboard';
@@ -35,7 +35,7 @@ const PlayAppPlans = ({ user }) => (
                     </p>
                     {!user && (
                         <div className={appBase.heroActions}>
-                            <a href="/login" className={`${appBase.installButton} ${appBase.installBig}`}>Sign in</a>
+                            <a href={loginHref(false)} className={`${appBase.installButton} ${appBase.installBig}`} onClick={() => rememberNext()}>Sign in</a>
                         </div>
                     )}
                 </div>
@@ -171,6 +171,7 @@ const Pricing = () => {
         if (!user) {
             // Sign up first, then checkout continues on its own (components/ResumeCheckout).
             rememberCheckout(priceId, { lifetime: plan === 'LIFETIME' });
+            rememberNext();
             router.push(loginHref(true));
             return;
         }

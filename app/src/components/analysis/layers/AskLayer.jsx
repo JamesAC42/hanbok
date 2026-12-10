@@ -3,7 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
-import { loginHref } from '@/lib/anonSentences';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import Tiger from '@/components/Tiger';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import { streamTutorReply } from '@/lib/tutorStream';
@@ -90,7 +90,7 @@ const AskLayer = ({ analysis, language, sentenceId }) => {
                 <div className={styles.askChips}>
                     {suggestions.map(q => <span key={q} className={styles.askChip}>{q}</span>)}
                 </div>
-                <Link href={loginHref(true)} className={styles.gateButton}>Make a free account to ask</Link>
+                <Link href={loginHref(true)} className={styles.gateButton} onClick={() => rememberNext()}>Make a free account to ask</Link>
             </div>
         );
     }

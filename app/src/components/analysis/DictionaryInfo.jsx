@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
-import { loginHref } from '@/lib/anonSentences';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { LEVELS, canLookUp, fetchDictionary } from '@/lib/dictionary';
 import styles from '@/styles/components/sentenceanalyzer/dictionary.module.scss';
 
@@ -76,7 +76,7 @@ const DictionaryInfo = ({ wordInfo, language, translationLanguage }) => {
                         <Link
                             href={user ? '/pricing' : loginHref(true)}
                             className={styles.more}
-                            onClick={() => track('layer_upgrade_click', { layer: 'family', plan })}
+                            onClick={() => { if (!user) rememberNext(); track('layer_upgrade_click', { layer: 'family', plan }); }}
                         >
                             {hidden} more related {hidden === 1 ? 'word' : 'words'} with Plus
                         </Link>
