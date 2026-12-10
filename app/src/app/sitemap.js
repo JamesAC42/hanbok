@@ -1,3 +1,4 @@
+import { artistHubSitemapEntries } from '@/lib/artistHubs';
 import { SITE_URL } from '@/lib/seo';
 import { fetchSitemapSongs } from '@/lib/sitemapSongs';
 import { articles } from '@/content/learn';
@@ -96,5 +97,5 @@ export default async function sitemap() {
         priority: 0.4,
     }));
 
-    return [...pages, ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...posts, ...songs];
+    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...posts, ...songs];
 }
