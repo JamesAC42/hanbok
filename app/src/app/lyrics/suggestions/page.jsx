@@ -26,14 +26,13 @@ const genreOptions = [
   'K-Pop', 'J-Pop', 'Anime', 'Pop', 'Hip Hop', 'R&B', 'Rock', 'Ballad', 'Indie'
 ];
 
-// Signed-in readers get the app shell; visitors keep the public site header.
-// While auth is still loading, render a plain surface so neither shell flashes.
-const BlankShell = () => <div style={{ minHeight: '100dvh', background: 'var(--background)' }} />;
-
 const Suggestions = () => {
-  const { user, isAuthenticated, loading: authLoading } = useAuth();
-  const isPublic = !authLoading && !user;
-  const Shell = authLoading ? BlankShell : (user ? Dashboard : ContentPage);
+  const { user, isAuthenticated } = useAuth();
+  // Public shell on the server and while auth is still loading (user is null).
+  // Dashboard only after hydration, once a signed-in user is known.
+  // The page body stays a child either way — never an empty stand-in.
+  const isPublic = !user;
+  const Shell = user ? Dashboard : ContentPage;
   const { isAdmin } = useAdmin();
   const { t } = useLanguage();
   

@@ -8,9 +8,6 @@ import Footer from '@/components/Footer';
 import { CHROME_EXTENSION_URL, useExtensionInstalled } from '@/lib/extension';
 import styles from '@/styles/pages/extension.module.scss';
 
-// Signed-in readers get the app shell; visitors keep the public site header.
-const BlankShell = () => <div style={{ minHeight: '100dvh', background: 'var(--background)' }} />;
-
 const ICONS = {
     select: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3l14 7.2-6 1.8 3.8 6.6-2.6 1.5-3.8-6.6L6 18z"/></svg>,
     save: <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/><path d="M12 7v6M9 10h6" stroke="#3A2600" strokeWidth="2.2" strokeLinecap="round"/></svg>,
@@ -84,8 +81,11 @@ const FAQ = [
 const ExtensionPage = () => {
     const { user, loading: authLoading } = useAuth();
     const installed = useExtensionInstalled();
-    const isPublic = !authLoading && !user;
-    const Shell = authLoading ? BlankShell : (user ? Dashboard : ContentPage);
+    // Public shell on the server and while auth is still loading (user is null).
+    // Dashboard only after hydration, once a signed-in user is known.
+    // The page body stays a child either way — never an empty stand-in.
+    const isPublic = !user;
+    const Shell = user ? Dashboard : ContentPage;
 
     return (
         <Shell>
