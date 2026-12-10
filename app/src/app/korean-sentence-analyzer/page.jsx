@@ -13,7 +13,7 @@ import styles from '@/styles/pages/adlanding.module.scss';
 export const revalidate = 900;
 
 const TITLE = 'Free Korean Sentence Analyzer: Word-by-Word Breakdown';
-const DESCRIPTION = 'Paste any Korean sentence and see how it is built: every word with its dictionary form, the particles and endings marked, grammar explained, plus a translation and audio. Free to try, no account needed.';
+const DESCRIPTION = 'Paste any Korean sentence. See each word\'s dictionary form, particles, endings, grammar, a translation, and audio. Free to try.';
 
 export const metadata = {
     title: TITLE,

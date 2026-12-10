@@ -11,6 +11,7 @@ import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { demoFromExamples } from '@/lib/demo';
 import { patterns, getPattern, patternHref, CATEGORIES } from '@/content/grammar';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import { koreanGrammarTitle } from '@/lib/snippetCopy';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
 import al from '@/styles/pages/adlanding.module.scss';
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }) {
     const { slug } = await params;
     const g = getPattern(slug);
     if (!g) return {};
-    const title = `${g.form} Korean Grammar: "${g.meaning}" with Examples`;
+    const title = koreanGrammarTitle(g);
     const description = `What ${g.form} (${g.roman}) means in Korean: "${g.meaning}". How to attach it, when to use it, how it differs from similar forms, and example sentences you can tap to break down.`;
     const url = patternHref(g);
     return {

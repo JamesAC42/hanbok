@@ -1,5 +1,5 @@
 export const metadata = {
-    title: 'Your conversations | Hanbok',
+    title: 'Your conversations',
     robots: { index: false, follow: false },
 };
 
