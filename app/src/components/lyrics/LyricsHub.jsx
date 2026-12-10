@@ -9,6 +9,12 @@ import { IcSharpQueueMusic } from '@/components/icons/MusicLyrics';
 import { BasilEyeSolid } from '@/components/icons/Eye';
 import { MaterialSymbolsChatBubbleOutline } from '@/components/icons/ChatBubble';
 import {
+    ARTIST_HUBS,
+    artistHubPath,
+    artistHubTitle,
+    hubForArtist,
+} from '@/lib/artistHubs';
+import {
     GENRE_FILTERS,
     filterLyrics,
     genreLabel,
@@ -50,6 +56,17 @@ export default function LyricsHub({ lyrics, unavailable }) {
 
             <div className={styles.lyricsHomeContainer}>
                 <div className={styles.mainContent}>
+                    <nav className={styles.artistHubs} aria-label="Artists">
+                        <h2 className={styles.sectionTitle}>Artists</h2>
+                        <ul>
+                            {ARTIST_HUBS.map((hub) => (
+                                <li key={hub.slug}>
+                                    <Link href={artistHubPath(hub)}>{artistHubTitle(hub)}</Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
+
                     <div className={styles.toolbar}>
                         <label className={styles.searchLabel}>
                             <span className={styles.searchLabelText}>{t('lyrics.search.label', 'Search songs')}</span>
@@ -128,30 +145,37 @@ export default function LyricsHub({ lyrics, unavailable }) {
                                 <p className={styles.empty}>{t('lyrics.filters.none', 'No songs match that search.')}</p>
                             ) : (
                                 <div className={styles.lyricsList}>
-                                    {groups.map((group) => (
-                                        <section key={group.artist} className={styles.lyricsSection}>
-                                            <h3>{group.artist}</h3>
-                                            <ul>
-                                                {group.songs.map((song) => (
-                                                    <li key={song.lyricId}>
-                                                        <Link href={songHref(song)}>
-                                                            <div className={styles.songItemContent}>
-                                                                <span className={styles.songTitle}>{songLinkLabel(song)}</span>
-                                                                <span className={styles.songViewCount}>
-                                                                    <BasilEyeSolid />
-                                                                    {song.viewCount}
-                                                                </span>
-                                                                <span className={styles.songCommentCount}>
-                                                                    <MaterialSymbolsChatBubbleOutline />
-                                                                    {song.commentCount}
-                                                                </span>
-                                                            </div>
-                                                        </Link>
-                                                    </li>
-                                                ))}
-                                            </ul>
-                                        </section>
-                                    ))}
+                                    {groups.map((group) => {
+                                        const hub = hubForArtist(group.artist);
+                                        return (
+                                            <section key={group.artist} className={styles.lyricsSection}>
+                                                <h3>
+                                                    {hub ? (
+                                                        <Link href={artistHubPath(hub)} className={styles.artistHeadingLink}>{group.artist}</Link>
+                                                    ) : group.artist}
+                                                </h3>
+                                                <ul>
+                                                    {group.songs.map((song) => (
+                                                        <li key={song.lyricId}>
+                                                            <Link href={songHref(song)}>
+                                                                <div className={styles.songItemContent}>
+                                                                    <span className={styles.songTitle}>{songLinkLabel(song)}</span>
+                                                                    <span className={styles.songViewCount}>
+                                                                        <BasilEyeSolid />
+                                                                        {song.viewCount}
+                                                                    </span>
+                                                                    <span className={styles.songCommentCount}>
+                                                                        <MaterialSymbolsChatBubbleOutline />
+                                                                        {song.commentCount}
+                                                                    </span>
+                                                                </div>
+                                                            </Link>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </section>
+                                        );
+                                    })}
                                 </div>
                             )}
                         </>
