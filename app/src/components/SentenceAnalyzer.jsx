@@ -15,6 +15,7 @@ import TranslationSwitcher from '@/components/TranslationSwitcher';
 import Tiger from '@/components/Tiger';
 import Mascot from '@/components/Mascot';
 import { takeSentence } from '@/lib/pendingSentence';
+import { rememberTutorSentence } from '@/lib/tutorSentence';
 import { playFinishedSound } from '@/lib/finishedSound';
 
 
@@ -243,9 +244,10 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId }) => {
             {/* Floating Chat Button */}
             {analysis && loadedIds && (
                 <Link 
-                    href={`/tutor?sentenceId=${loadedIds.publicId || loadedIds.sentenceId}`}
+                    href="/tutor"
                     className={styles.floatingChatButton}
                     title={t('sentenceForm.askAIHelp')}
+                    onClick={() => rememberTutorSentence(loadedIds.publicId || loadedIds.sentenceId)}
                 >
                     <Tiger size={34} />
                     <span>Ask Horangi</span>

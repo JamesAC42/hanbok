@@ -6,6 +6,7 @@ import useCardsToday from '@/hooks/useCardsToday';
 import Mascot from '@/components/Mascot';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
+import { rememberTutorSentence } from '@/lib/tutorSentence';
 import { queuePendingSave } from '@/lib/pendingSaves';
 import { track } from '@/lib/analytics';
 import Tiger from '@/components/Tiger';
@@ -173,7 +174,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
             />
 
             {sentenceId && (
-                <Link href={`/tutor?sentenceId=${sentenceId}`} className={styles.alt}>
+                <Link href="/tutor" className={styles.alt} onClick={() => rememberTutorSentence(sentenceId)}>
                     <Tiger size={48} />
                     <span>
                         <b>Ask Horangi about this sentence</b>

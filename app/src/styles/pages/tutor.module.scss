@@ -620,7 +620,7 @@
     min-width: 0;
     text-align: left;
 
-    h2 {
+    h1 {
         @include bp-title;
         margin: 0.25rem 0 0;
         font-size: 2.1rem;
@@ -822,7 +822,7 @@
     .tutorIntroText {
         text-align: center;
 
-        h2 { font-size: 1.7rem; }
+        h1 { font-size: 1.7rem; }
     }
 
     .languageSwitcher {
