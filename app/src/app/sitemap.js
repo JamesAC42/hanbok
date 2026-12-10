@@ -1,4 +1,5 @@
-import { apiGet, SITE_URL } from '@/lib/seo';
+import { SITE_URL } from '@/lib/seo';
+import { fetchSitemapSongs } from '@/lib/sitemapSongs';
 import { articles } from '@/content/learn';
 import { phrases, phraseHref } from '@/content/phrases';
 import { sayings, sayingHref } from '@/content/how-to-say';
@@ -8,8 +9,10 @@ import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
 import { updates } from '@/content/updates';
 
-// Rebuilt at most hourly so new songs show up without a deploy.
-export const revalidate = 3600;
+// Generated on each request. The API hostname does not resolve during
+// `docker build`, and a prerender or ISR refresh that swallowed that failure
+// shipped a 200 with zero songs. There is no `revalidate` on purpose.
+export const dynamic = 'force-dynamic';
 
 const STATIC_PAGES = [
     { path: '/', changeFrequency: 'weekly', priority: 1 },
@@ -36,8 +39,7 @@ const STATIC_PAGES = [
 export default async function sitemap() {
     const pages = STATIC_PAGES.map(({ path, ...rest }) => ({ url: `${SITE_URL}${path}`, ...rest }));
 
-    const data = await apiGet('/api/lyrics', { revalidate });
-    const songs = (data?.lyrics || []).map((lyric) => ({
+    const songs = (await fetchSitemapSongs()).filter((lyric) => lyric.lyricId).map((lyric) => ({
         url: `${SITE_URL}/lyrics/${lyric.lyricId}`,
         lastModified: lyric.dateCreated ? new Date(lyric.dateCreated) : undefined,
         changeFrequency: 'monthly',

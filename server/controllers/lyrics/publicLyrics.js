@@ -362,9 +362,34 @@ async function getRecentLyrics(req, res) {
   }
 }
 
+// Published song ids for sitemap.xml. No view counts and no comment
+// aggregation: the full catalog handler can time out while this one stays cheap.
+async function getSitemapLyrics(req, res) {
+  try {
+    const db = getDb();
+    const lyrics = await db.collection('lyrics')
+      .find({ published: true })
+      .project({ _id: 0, lyricId: 1, dateCreated: 1 })
+      .toArray();
+
+    return res.status(200).json({
+      success: true,
+      lyrics
+    });
+  } catch (error) {
+    console.error('Error getting sitemap lyrics:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to get sitemap lyrics',
+      error: error.message
+    });
+  }
+}
+
 module.exports = {
   getPublishedLyrics,
   getPublishedLyric,
   getFilterOptions,
-  getRecentLyrics
+  getRecentLyrics,
+  getSitemapLyrics
 }; 
