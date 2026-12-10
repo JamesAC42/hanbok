@@ -49,10 +49,6 @@ const PlayAppPlans = ({ user }) => (
 // "Monday, November 2"
 const carryOverLabel = (iso) => new Date(iso).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 
-// Signed-in readers get the app shell; visitors keep the public site header.
-// While auth is still loading, render a plain surface so neither shell flashes.
-const BlankShell = () => <div style={{ minHeight: '100dvh', background: 'var(--background)' }} />;
-
 // Live price IDs are in lib/checkout.js.
 //test
 // const PRICE_IDS = {
@@ -100,8 +96,11 @@ const FAQ_ITEMS = [
 
 const Pricing = () => {
     const { user, loading: authLoading } = useAuth();
-    const isPublic = !authLoading && !user;
-    const Shell = authLoading ? BlankShell : (user ? Dashboard : ContentPage);
+    // Public shell on the server and while auth is still loading (user is null).
+    // Dashboard only after hydration, once a signed-in user is known.
+    // The page body stays a child either way — never an empty stand-in.
+    const isPublic = !user;
+    const Shell = user ? Dashboard : ContentPage;
     const router = useRouter();
     const [loading, setLoading] = useState(false);
     // Yearly is the better deal for anyone who sticks with it, so it's shown first.

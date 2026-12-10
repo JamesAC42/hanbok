@@ -12,7 +12,6 @@ import styles from '@/styles/pages/app.module.scss';
 
 // /app: how to install Hanbok as an app. Linked from the sidebar, the footer
 // and the install card (components/interstitials/InstallCard.jsx).
-const BlankShell = () => <div style={{ minHeight: '100dvh', background: 'var(--background)' }} />;
 
 const ICONS = {
     screen: <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3" fill="currentColor"/><rect x="8" y="5" width="8" height="12" rx="1" fill="#fff" opacity=".9"/></svg>,
@@ -65,8 +64,11 @@ const FAQ = [
 
 const AppPage = () => {
     const { user, loading: authLoading } = useAuth();
-    const isPublic = !authLoading && !user;
-    const Shell = authLoading ? BlankShell : (user ? Dashboard : ContentPage);
+    // Public shell on the server and while auth is still loading (user is null).
+    // Dashboard only after hydration, once a signed-in user is known.
+    // The page body stays a child either way — never an empty stand-in.
+    const isPublic = !user;
+    const Shell = user ? Dashboard : ContentPage;
     const [mode, setMode] = useState(null);
     const [device, setDevice] = useState('android');
     const [result, setResult] = useState(null);

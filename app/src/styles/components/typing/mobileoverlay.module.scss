@@ -2,10 +2,9 @@
 
 .overlay {
     width: 100%;
-    min-height: 100%;
     display: flex;
     justify-content: center;
-    padding: 2rem 1rem 3rem;
+    padding: 0.5rem 0 2rem;
     font-family: var(--font-display);
     color: var(--foreground);
 }
@@ -85,7 +84,7 @@
 }
 
 .altButton {
-    @include bp-press(var(--bp-und), var(--bp-und-d), #fff, 4px);
+    @include bp-press(var(--bp-und), var(--bp-und-d), #fff, 0.25rem);
     width: 100%;
     margin-top: .5rem;
 }

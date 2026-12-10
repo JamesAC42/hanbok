@@ -108,6 +108,8 @@ const KEYBOARD_ROWS = {
 export default function TypingPractice() {
     const { t } = useLanguage();
     
+    // False on the server, so the first HTML is the practice page. A phone
+    // swaps in the desktop notice underneath the same H1; it does not replace it.
     const [isMobile, setIsMobile] = useState(false);
     const [currentMode, setCurrentMode] = useState(PRACTICE_MODES.ROW_DRILL);
     const [currentRow, setCurrentRow] = useState(1);
@@ -323,10 +325,6 @@ export default function TypingPractice() {
         return Math.round(((totalCharacters - errors) / totalCharacters) * 100);
     };
     
-    if (isMobile) {
-        return <MobileOverlay />;
-    }
-    
     return (
         <>
             <Dashboard>
@@ -335,13 +333,18 @@ export default function TypingPractice() {
                         <div className={styles.header}>
                             <h1 className={styles.title}>Korean Typing Practice</h1>
                             <p className={styles.subtitle}>
-                                {currentMode === PRACTICE_MODES.PARAGRAPH 
-                                    ? "Practice typing Korean paragraphs with your Korean IME enabled!" 
+                                {isMobile
+                                    ? 'Practice Korean characters and short paragraphs on a desktop keyboard, with row drills, speed, and accuracy.'
+                                    : currentMode === PRACTICE_MODES.PARAGRAPH
+                                    ? "Practice typing Korean paragraphs with your Korean IME enabled!"
                                     : "Practice Korean characters using your English keyboard - no Korean IME required!"
                                 }
                             </p>
                         </div>
-                        
+
+                        {isMobile ? (
+                            <MobileOverlay />
+                        ) : (
                         <div className={styles.mainLayout}>
                             <div className={styles.leftPanel}>
                                 <ModeSelector
@@ -389,15 +392,18 @@ export default function TypingPractice() {
                                 </div>
                             </div>
                         </div>
+                        )}
                     </div>
                 </div>
             </Dashboard>
-            
+
+            {!isMobile && (
             <IMEModal
                 isOpen={showIMEModal}
                 onClose={handleIMEModalClose}
                 onConfirm={handleIMEModalConfirm}
             />
+            )}
         </>
     );
 } 

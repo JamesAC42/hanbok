@@ -4,9 +4,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import ContentPage from '@/components/ContentPage';
 import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
+import Footer from '@/components/Footer';
 import styles from '@/styles/pages/partners.module.scss';
-
-const BlankShell = () => <div style={{ minHeight: '100dvh', background: 'var(--background)' }} />;
 
 const CONTACT = 'admin@hanbokstudy.com';
 const APPLY_SUBJECT = encodeURIComponent('Hanbok partner program');
@@ -26,8 +25,12 @@ const FAQ = [
 ];
 
 export default function Partners() {
-    const { user, loading } = useAuth();
-    const Shell = loading ? BlankShell : (user ? Dashboard : ContentPage);
+    const { user } = useAuth();
+    // Public shell on the server and while auth is still loading (user is null).
+    // Dashboard only after hydration, once a signed-in user is known.
+    // The page body stays a child either way — never an empty stand-in.
+    const isPublic = !user;
+    const Shell = user ? Dashboard : ContentPage;
 
     return (
         <Shell>
@@ -76,6 +79,7 @@ export default function Partners() {
                     Questions? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a> or see <Link href="/pricing">our prices</Link>.
                 </p>
             </div>
+            {isPublic && <Footer />}
         </Shell>
     );
 }

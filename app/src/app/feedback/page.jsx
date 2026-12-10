@@ -11,10 +11,6 @@ import Mascot from '@/components/Mascot';
 import Footer from '@/components/Footer';
 import { track } from '@/lib/analytics';
 
-// Signed-in readers get the app shell; visitors keep the public site header.
-// While auth is still loading, render a plain surface so neither shell flashes.
-const BlankShell = () => <div style={{ minHeight: '100dvh', background: 'var(--background)' }} />;
-
 // Move FeedbackItem outside the main component
 const FeedbackItem = ({ 
     item, 
@@ -111,9 +107,12 @@ const Feedback = () => {
     const [replyingTo, setReplyingTo] = useState(null);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(1);
-    const { user, isAuthenticated, loading: authLoading } = useAuth();
-    const isPublic = !authLoading && !user;
-    const Shell = authLoading ? BlankShell : (user ? Dashboard : ContentPage);
+    const { user, isAuthenticated } = useAuth();
+    // Public shell on the server and while auth is still loading (user is null).
+    // Dashboard only after hydration, once a signed-in user is known.
+    // The page body stays a child either way — never an empty stand-in.
+    const isPublic = !user;
+    const Shell = user ? Dashboard : ContentPage;
 
     const fetchFeedback = async () => {
         try {

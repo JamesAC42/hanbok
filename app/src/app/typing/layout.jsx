@@ -1,6 +1,6 @@
 export const metadata = {
-    title: 'Korean & Japanese Typing Practice',
-    description: 'Practice typing Korean and Japanese with real sentences.',
+    title: 'Korean Typing Practice',
+    description: 'Practice typing Korean with row drills, random characters, and short paragraphs. The drills run on a desktop keyboard.',
     alternates: { canonical: '/typing' },
 };
 
