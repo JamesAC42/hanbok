@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
@@ -6,8 +7,8 @@ import LiveDemo from '@/components/adlanding/LiveDemo';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
 import SaveWord from '@/components/adlanding/SaveWord';
-import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
-import { getProof } from '@/lib/proof';
+import { Hero, FinalCta } from '@/components/adlanding/LandingParts';
+import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { demoFromExamples } from '@/lib/demo';
 import { sayings, getSaying, sayingHref, CATEGORIES } from '@/content/how-to-say';
 import { phraseHref } from '@/content/phrases';
@@ -55,7 +56,6 @@ export default async function SayingPage({ params }) {
     const category = CATEGORIES.find((c) => c.key === s.category);
     const related = (s.related || []).map(getSaying).filter(Boolean);
     const presets = demoFromExamples(s.examples, { lang: 'ko' });
-    const { stats } = await getProof();
     const phraseLinks = s.ways.filter((w) => w.phrase);
 
     const structuredData = [
@@ -179,7 +179,9 @@ export default async function SayingPage({ params }) {
                     </article>
                 </div>
 
-                <Reviews stats={stats} />
+                <Suspense fallback={null}>
+                    <ProofReviews />
+                </Suspense>
 
                 <FinalCta source="how_to_say" title={`Want to say more than ${s.answer.ko}?`}>
                     <p className={al.finalSub}>Paste any Korean line you saw. Hanbok explains every word in it.</p>

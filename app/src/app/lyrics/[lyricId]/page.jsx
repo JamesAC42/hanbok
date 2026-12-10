@@ -1,10 +1,11 @@
+import { Suspense } from 'react';
 import LyricPageClient from './LyricPageClient';
 import StudyNotes from '@/components/lyrics/StudyNotes';
 import AboutSong from '@/components/lyrics/AboutSong';
 import MoreSongs from '@/components/lyrics/MoreSongs';
 import PasteBox from '@/components/adlanding/PasteBox';
-import { Reviews, FinalCta } from '@/components/adlanding/LandingParts';
-import { getProof } from '@/lib/proof';
+import { FinalCta } from '@/components/adlanding/LandingParts';
+import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import al from '@/styles/pages/adlanding.module.scss';
 import { getPublicLyric, languageName, songLabel, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 
@@ -31,12 +32,16 @@ export async function generateMetadata({ params }) {
 
 export default async function LyricPage({ params }) {
     const { lyricId } = await params;
-    const [lyric, { stats }] = await Promise.all([getPublicLyric(lyricId), getProof()]);
+    // The song itself is required for the H1. Review counts and the rest of
+    // the catalog stream in after the hero, so neither blocks the first byte.
+    const lyric = await getPublicLyric(lyricId);
 
     // Shown under the comments to signed-out visitors (most arrive from Google).
     const publicExtras = lyric && (
         <div className={al.page}>
-            <Reviews stats={stats} />
+            <Suspense fallback={null}>
+                <ProofReviews />
+            </Suspense>
             <FinalCta source="lyrics_page" title="Stuck on a line from another song?">
                 <p className={al.finalSub}>Paste it here. Hanbok explains every word in it.</p>
                 <PasteBox lang={lyric.language} source="lyrics_page" id="lyrics-try-bottom" tone="dark" placeholder="Paste the line here" />
@@ -78,7 +83,11 @@ export default async function LyricPage({ params }) {
                 initialLyric={lyric}
                 about={lyric && <AboutSong lyric={lyric} />}
                 studyNotes={lyric && <StudyNotes lyric={lyric} />}
-                moreSongs={lyric && <MoreSongs lyric={lyric} />}
+                moreSongs={lyric && (
+                    <Suspense fallback={null}>
+                        <MoreSongs lyric={lyric} />
+                    </Suspense>
+                )}
                 publicExtras={publicExtras}
             />
         </>

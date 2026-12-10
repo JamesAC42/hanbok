@@ -1,3 +1,4 @@
+// Latin faces only. CJK faces load from /fonts/fonts-cjk.css without blocking first paint.
 @import './fonts.scss';
 @import './theme.scss';
 @import './brightpath.scss';

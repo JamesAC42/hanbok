@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
@@ -8,8 +9,9 @@ import SayIt from '@/components/phrases/SayIt';
 import { phrasePresets, richest, whyFor } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
-import { Reviews, Faq, FinalCta } from '@/components/adlanding/LandingParts';
-import { getProof } from '@/lib/proof';
+import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
+import { Faq, FinalCta } from '@/components/adlanding/LandingParts';
+import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { jaPhrases, getJaPhrase, jaPhraseHref, CATEGORIES } from '@/content/japanese-phrases';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import al from '@/styles/pages/adlanding.module.scss';
@@ -55,7 +57,6 @@ export default async function JapanesePhrasePage({ params }) {
     const related = (p.related || []).map(getJaPhrase).filter(Boolean);
     const presets = phrasePresets(p.examples, 'ja');
     const start = presets.length ? richest(presets) : 0;
-    const { stats } = await getProof();
 
     const structuredData = [
         {
@@ -97,6 +98,7 @@ export default async function JapanesePhrasePage({ params }) {
             <JsonLd data={structuredData} />
             <div className={al.page}>
                 <section className={`${al.phraseHero} ${al.sceneJa}`}>
+                    <HeroArtPreload scene="ja" />
                     <div className={al.phraseHeroInner}>
                         <div className={al.phraseAnswer}>
                             <nav className={al.crumbs} aria-label="Breadcrumb">
@@ -206,7 +208,9 @@ export default async function JapanesePhrasePage({ params }) {
                     </aside>
                 </div>
 
-                <Reviews stats={stats} />
+                <Suspense fallback={null}>
+                    <ProofReviews />
+                </Suspense>
 
                 <FinalCta source="ja_phrase_page" title={`Heard ${p.ja} in an anime or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word in it, with furigana.</p>

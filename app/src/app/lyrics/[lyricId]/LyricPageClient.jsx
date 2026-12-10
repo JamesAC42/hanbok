@@ -31,6 +31,7 @@ import SignUpLine from '@/components/adlanding/SignUpLine';
 import VideoFacade from '@/components/lyrics/VideoFacade';
 import LyricTryCard from '@/components/lyrics/LyricTryCard';
 import { track } from '@/lib/analytics';
+import { recordLyricView } from '@/lib/lyricView';
 
 // Signed-in readers get the app shell; everyone else, including the first
 // render while auth loads, gets the public page with its painted header. That
@@ -56,7 +57,8 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, about = null,
     const { lyricId } = useParams();
     const [lyric, setLyric] = useState(initialLyric);
     const [loading, setLoading] = useState(!initialLyric);
-    // The server already fetched (and counted the view for) the English version.
+    // The server already fetched the English version. The view is recorded
+    // once from the browser, not by that read.
     const skipInitialFetch = useRef(!!initialLyric);
     const [error, setError] = useState(null);
     const [selectedLanguage, setSelectedLanguage] = useState('en');
@@ -71,6 +73,10 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, about = null,
     const [activeView, setActiveView] = useState('original');
     const [isFavorited, setIsFavorited] = useState(false);
     const [favoritesLoading, setFavoritesLoading] = useState(false);
+
+    useEffect(() => {
+        if (lyric?.lyricId) recordLyricView(lyric.lyricId);
+    }, [lyric?.lyricId]);
 
     useEffect(() => {
         if (skipInitialFetch.current && selectedLanguage === 'en') {
