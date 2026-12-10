@@ -36,6 +36,8 @@ const nextConfig = {
     return [
       { source: '/lessons', destination: '/learn', statusCode: 301 },
       { source: '/lessons/:path*', destination: '/learn', statusCode: 301 },
+      // Truncated slug from an earlier title. The article is the k-drama word list.
+      { source: '/learn/25-korean-words-you-hear-in-every-k', destination: '/learn/korean-words-from-kdramas', statusCode: 301 },
     ];
   },
   async rewrites() {

@@ -1,4 +1,5 @@
 import { Suspense } from 'react';
+import { notFound } from 'next/navigation';
 import LyricPageClient from './LyricPageClient';
 import StudyNotes from '@/components/lyrics/StudyNotes';
 import AboutSong from '@/components/lyrics/AboutSong';
@@ -7,27 +8,14 @@ import PasteBox from '@/components/adlanding/PasteBox';
 import { FinalCta } from '@/components/adlanding/LandingParts';
 import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import al from '@/styles/pages/adlanding.module.scss';
+import { classifyLyricPage } from '@/lib/lyricMetadata';
 import { getPublicLyric, languageName, songLabel, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 
 export async function generateMetadata({ params }) {
     const { lyricId } = await params;
-    const lyric = await getPublicLyric(lyricId);
-    if (!lyric) {
-        return { title: 'Lyrics', robots: { index: false } };
-    }
-
-    const language = languageName(lyric.language);
-    const title = `${lyric.title}${lyric.artist ? ` (${lyric.artist})` : ''} Lyrics: English Translation & Meaning`;
-    const description = `${lyric.title}${lyric.artist ? ` by ${lyric.artist}` : ''}: full lyrics with a line-by-line English translation, plus study notes on the key ${language} words and grammar. Tap any line for a full breakdown.`;
-    const url = `/lyrics/${lyric.lyricId}`;
-
-    return {
-        title,
-        description,
-        alternates: { canonical: url },
-        openGraph: { type: 'article', url, title, description, siteName: SITE_NAME },
-        twitter: { card: 'summary_large_image', title, description },
-    };
+    // Empty metadata when the id is unknown. The page calls notFound() for the
+    // HTTP 404. See classifyLyricPage for why this is not a noindex title.
+    return classifyLyricPage(await getPublicLyric(lyricId)).metadata;
 }
 
 export default async function LyricPage({ params }) {
@@ -35,6 +23,7 @@ export default async function LyricPage({ params }) {
     // The song itself is required for the H1. Review counts and the rest of
     // the catalog stream in after the hero, so neither blocks the first byte.
     const lyric = await getPublicLyric(lyricId);
+    if (classifyLyricPage(lyric).missing) notFound();
 
     // Shown under the comments to signed-out visitors (most arrive from Google).
     const publicExtras = lyric && (

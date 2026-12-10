@@ -13,6 +13,7 @@ import { MaterialSymbolsHistory } from '@/components/icons/History';
 import { track } from '@/lib/analytics';
 import { sentenceHref } from '@/lib/sentenceLink';
 import { tutorEvent } from '@/lib/tutorEvents';
+import { forgetTutorSentence, holdTutorSentence, peekTutorSentence, releaseTutorSentence } from '@/lib/tutorSentence';
 import ReplyFeedback from '@/components/tutor/ReplyFeedback';
 import TutorRating from '@/components/tutor/TutorRating';
 
@@ -35,6 +36,20 @@ export default function TutorPage() {
   
   // Use the existing language context
   const { t, supportedLanguages, getIcon } = useLanguage();
+
+  // `?sentenceId=` still wins for a direct visit. Otherwise this is the id
+  // stashed on the way in from a breakdown, cleared so the next bare /tutor
+  // visit does not reopen it.
+  const currentSentenceId = () => {
+    if (typeof window === 'undefined') return null;
+    return peekTutorSentence(window.location.search);
+  };
+
+  useEffect(() => {
+    holdTutorSentence();
+    if (typeof window !== 'undefined') peekTutorSentence(window.location.search);
+    return () => releaseTutorSentence();
+  }, []);
 
   // Example questions for popular languages
   const exampleQuestions = {
@@ -70,7 +85,7 @@ export default function TutorPage() {
   useEffect(() => {
     if (loading || !isAuthenticated) return;
     const params = new URLSearchParams(window.location.search);
-    tutorEvent('page_view', { from: params.get('sentenceId') ? 'sentence' : params.get('conversation') ? 'conversation' : 'direct' });
+    tutorEvent('page_view', { from: currentSentenceId() ? 'sentence' : params.get('conversation') ? 'conversation' : 'direct' });
   }, [loading, isAuthenticated]);
 
   // The server says when to ask "How is Horang helping?" (askRating).
@@ -80,7 +95,7 @@ export default function TutorPage() {
   useEffect(() => {
     const urlParams = new URLSearchParams(window.location.search);
     const conversationId = urlParams.get('conversation');
-    const sentenceId = urlParams.get('sentenceId');
+    const sentenceId = currentSentenceId();
     
     if (conversationId && conversations.length > 0) {
       loadConversation(parseInt(conversationId));
@@ -360,9 +375,9 @@ export default function TutorPage() {
   };
 
   const sendMessage = async (content) => {
-    // Get sentence ID from URL if available
-    const urlParams = new URLSearchParams(window.location.search);
-    const sentenceId = urlParams.get('sentenceId') ? (linkedSentence?.sentenceId ?? urlParams.get('sentenceId')) : null;
+    // URL sentenceId wins; otherwise the id stashed on the way in from a breakdown.
+    const rawSentenceId = currentSentenceId();
+    const sentenceId = rawSentenceId ? (linkedSentence?.sentenceId ?? rawSentenceId) : null;
     
     // Check if user can create new conversations when sentence is linked
     if (!currentConversation && sentenceId && conversationCount && !conversationCount.canCreateMore) {
@@ -598,8 +613,7 @@ export default function TutorPage() {
   const canCreateNewConversation = () => {
     if (!conversationLimits) return true;
     
-    const urlParams = new URLSearchParams(window.location.search);
-    const sentenceId = urlParams.get('sentenceId');
+    const sentenceId = currentSentenceId();
     
     // Check monthly limit
     if (!conversationLimits.canCreateConversation) return false;
@@ -631,8 +645,7 @@ export default function TutorPage() {
   const getInputDisableReason = () => {
     if (!conversationLimits) return null;
     
-    const urlParams = new URLSearchParams(window.location.search);
-    const sentenceId = urlParams.get('sentenceId');
+    const sentenceId = currentSentenceId();
     
     if (!currentConversation) {
       // New conversation restrictions
@@ -683,6 +696,7 @@ export default function TutorPage() {
             className={styles.newChatButton}
             onClick={() => {
               // Clear URL parameters when starting a blank conversation
+              forgetTutorSentence();
               const url = new URL(window.location);
               url.searchParams.delete('sentenceId');
               url.searchParams.delete('conversation');
@@ -929,7 +943,7 @@ export default function TutorPage() {
                   <Tiger pose="wave" size={124} motion="bob" label={t('tutor.messages.aiTutor')} />
                 </div>
                 <div className={styles.tutorIntroText}>
-                  <h2>{t('tutor.intro.title')}</h2>
+                  <h1>{t('tutor.intro.title')}</h1>
                   <div className={styles.languageSwitcher}>
                     <label className={styles.languageLabel}>
                       {t('tutor.intro.chooseLanguage')}
