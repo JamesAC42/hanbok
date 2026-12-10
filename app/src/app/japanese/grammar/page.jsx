@@ -3,6 +3,7 @@ import LearnShell from '@/components/learn/LearnShell';
 import Tiger from '@/components/Tiger';
 import { jaPatterns, jaPatternHref, CATEGORIES, LEVELS } from '@/content/japanese-grammar';
 import { JsonLd, SITE_URL } from '@/lib/seo';
+import { buildItemList } from '@/lib/structuredData';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
 
@@ -23,15 +24,27 @@ export default function JapaneseGrammarIndex() {
             .filter((p) => p.category === c.key)
             .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level)),
     })).filter((g) => g.items.length);
+    const rendered = groups.flatMap((group) => group.items);
+    const itemList = buildItemList({
+        name: 'Japanese grammar list',
+        url: `${SITE_URL}/japanese/grammar`,
+        items: rendered.map((pattern) => ({
+            name: `${pattern.form} (${pattern.meaning})`,
+            url: `${SITE_URL}${jaPatternHref(pattern)}`,
+        })),
+    });
     return (
         <LearnShell>
-            <JsonLd data={{
-                '@context': 'https://schema.org',
-                '@type': 'CollectionPage',
-                name: 'Japanese grammar list',
-                url: `${SITE_URL}/japanese/grammar`,
-                hasPart: jaPatterns.map((p) => ({ '@type': 'WebPage', name: `${p.form} (${p.meaning})`, url: `${SITE_URL}${jaPatternHref(p)}` })),
-            }} />
+            <JsonLd data={[
+                {
+                    '@context': 'https://schema.org',
+                    '@type': 'CollectionPage',
+                    name: 'Japanese grammar list',
+                    url: `${SITE_URL}/japanese/grammar`,
+                    hasPart: jaPatterns.map((p) => ({ '@type': 'WebPage', name: `${p.form} (${p.meaning})`, url: `${SITE_URL}${jaPatternHref(p)}` })),
+                },
+                itemList,
+            ].filter(Boolean)} />
             <header className={`${styles.hubHeader} ${styles.hubJa}`}>
                 <Tiger pose="think" size={110} motion="bob" />
                 <div>
