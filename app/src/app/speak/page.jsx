@@ -9,6 +9,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { speakEvent } from '@/lib/speakEvents';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
+import { SPEAK_SCENARIOS } from '@/content/speakScenarios';
 import styles from '@/styles/pages/speak.module.scss';
 
 const LEVELS = [
@@ -99,7 +100,8 @@ export default function SpeakPage() {
 
 
     const nativeName = languageName(nativeLanguage || 'en');
-    const scenarios = data?.scenarios || [];
+    // The static list is the first HTML. A live response replaces it once it arrives.
+    const scenarios = data?.scenarios?.length ? data.scenarios : SPEAK_SCENARIOS;
 
     if (active) {
         return (
@@ -144,8 +146,8 @@ export default function SpeakPage() {
             <div className={styles.page}>
                 <header className={styles.hero}>
                     <div className={styles.heroCast} aria-hidden="true">
-                        <img className={styles.heroSora} src="/images/speak/sora/happy.webp" alt="" />
-                        <img className={styles.heroHorang} src="/images/speak/horang/happy.webp" alt="" />
+                        <img className={styles.heroSora} src="/images/speak/sora/happy.webp" alt="" width={705} height={940} />
+                        <img className={styles.heroHorang} src="/images/speak/horang/happy.webp" alt="" width={705} height={940} />
                     </div>
                     <div className={styles.heroText}>
                         <p className={styles.label}>Speak {data?.beta !== false && <span className={styles.betaPill}>Beta</span>}</p>
@@ -318,6 +320,9 @@ function SceneCardBody({ s }) {
                 <span className={styles.sceneLevel}>{s.level === 'any' ? 'Any level' : s.level}</span>
                 <span className={styles.sceneName}>{s.title}</span>
                 <span className={styles.sceneBlurb}>{s.blurb}</span>
+                {s.goals?.length > 0 && (
+                    <span className={styles.sceneGoals}>{s.goals.join(' · ')}</span>
+                )}
             </span>
         </>
     );
