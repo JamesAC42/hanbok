@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import Tiger from '@/components/Tiger';
-import { loginHref } from '@/lib/anonSentences';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/pages/learn.module.scss';
 
@@ -24,7 +24,7 @@ export default function SignUpCta({ title, source }) {
                     <div className={styles.signUpGoogle}>
                         <GoogleSignInButton text="signup_with" onSignIn={() => track('seo_signup_click', { source, method: 'google' })} />
                     </div>
-                    <Link href={loginHref(true)} className={styles.signUpEmail} onClick={() => track('seo_signup_click', { source, method: 'email' })}>
+                    <Link href={loginHref(true)} className={styles.signUpEmail} onClick={() => { rememberNext(); track('seo_signup_click', { source, method: 'email' }); }}>
                         Sign up with email
                     </Link>
                 </div>

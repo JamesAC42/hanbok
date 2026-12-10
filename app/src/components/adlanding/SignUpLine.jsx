@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
-import { loginHref } from '@/lib/anonSentences';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/pages/adlanding.module.scss';
 
@@ -12,7 +12,7 @@ export default function SignUpLine({ source }) {
     if (loading || user) return null;
     return (
         <p className={styles.finalAlt}>
-            Or <Link href={loginHref(true)} onClick={() => track('seo_signup_click', { source, method: 'final_link' })}>make a free account</Link> and save words as you go.
+            Or <Link href={loginHref(true)} onClick={() => { rememberNext(); track('seo_signup_click', { source, method: 'final_link' }); }}>make a free account</Link> and save words as you go.
         </p>
     );
 }

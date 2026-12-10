@@ -10,6 +10,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { readSetStream } from '@/lib/composeStream';
 import { composeEvent } from '@/lib/composeEvents';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import styles from '@/styles/pages/compose.module.scss';
 
 const LEVELS = [
@@ -432,7 +433,7 @@ export default function ComposePage() {
                                     </>
                                 ) : (
                                     <>
-                                        <Link className={`${styles.checkBtn} ${styles.startBtn}`} href="/login?next=/compose" onClick={() => composeEvent('signup_click')}>Sign up free to start</Link>
+                                        <Link className={`${styles.checkBtn} ${styles.startBtn}`} href={loginHref(true)} onClick={() => { rememberNext('/compose'); composeEvent('signup_click'); }}>Sign up free to start</Link>
                                         <p className={styles.panelNote}>Free accounts get {data?.plans?.[0]?.checks || 5} graded answers a week. Plus is practically unlimited.</p>
                                     </>
                                 )}

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import Mascot from '@/components/Mascot';
-import { loginHref } from '@/lib/anonSentences';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/components/sentenceanalyzer/layers.module.scss';
 
@@ -12,7 +12,10 @@ const PlusGate = ({ layer, title, children }) => {
     const { user } = useAuth();
     const signedOut = !user;
 
-    const onClick = () => track('layer_upgrade_click', { layer, plan: ['free', 'basic', 'plus'][user?.tier || 0] });
+    const onClick = () => {
+        if (!user) rememberNext();
+        track('layer_upgrade_click', { layer, plan: ['free', 'basic', 'plus'][user?.tier || 0] });
+    };
 
     return (
         <div className={styles.gate}>

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
@@ -13,6 +13,7 @@ import RegisterForm from '@/components/RegisterForm';
 import HeardFromSelect from '@/components/HeardFromSelect';
 import ContentPage from '@/components/ContentPage';
 import Footer from '@/components/Footer';
+import { loginReturnPath } from '@/lib/anonSentences';
 
 const PERKS = [
     { color: 'read', icon: '✓', text: 'Free to start, no card needed' },
@@ -20,22 +21,23 @@ const PERKS = [
     { color: 'und', icon: '↻', text: 'Your history follows you to every device' },
 ];
 
-// /login?next=/sentence/abc returns there after signing in. Only same-site paths.
-const nextPath = () => {
-    if (typeof window === 'undefined') return '/home';
-    const next = new URLSearchParams(window.location.search).get('next');
-    return next && next.startsWith('/') && !next.startsWith('//') && !next.startsWith('/\\') ? next : '/home';
-};
-
 const Login = () => {
     const router = useRouter();
     const { isAuthenticated, loading } = useAuth();
     const { t } = useLanguage();
     const [mode, setMode] = useState('login');
+    // Locked once, so a second effect run cannot send them home after the
+    // stashed path has already been consumed.
+    const destination = useRef(null);
 
     useEffect(() => {
         if (!loading && isAuthenticated) {
-            router.push(nextPath());
+            // ?next= still wins for old emails. Otherwise the path stashed
+            // by rememberNext() on the page they left.
+            if (destination.current == null) {
+                destination.current = loginReturnPath(window.location.search) || '/home';
+            }
+            router.push(destination.current);
         }
         document.title = t('login.pageTitle');
     }, [isAuthenticated, loading, router, t]);

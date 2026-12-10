@@ -3,7 +3,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
-import { loginHref } from '@/lib/anonSentences';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import Mascot from '@/components/Mascot';
 
@@ -64,6 +64,7 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
     };
 
     const handleLoginClick = () => {
+        rememberNext();
         router.push(loginHref(true));
         onClose();
     };

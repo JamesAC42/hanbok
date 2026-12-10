@@ -8,6 +8,7 @@ import { CHARACTERS, ASSISTS, defaultAssist } from '@/components/speak/character
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { speakEvent } from '@/lib/speakEvents';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import styles from '@/styles/pages/speak.module.scss';
 
 const LEVELS = [
@@ -196,7 +197,7 @@ export default function SpeakPage() {
                         <div className={styles.meterBlock}>
                             <div className={styles.meterHead}><strong>Try it free</strong><span>No card needed</span></div>
                             <p className={styles.meterNote}>Make a free account and get {plans[0]?.minutes || 5} speaking minutes every week.</p>
-                            <Link className={styles.primaryBtn} href="/login?next=/speak" onClick={() => speakEvent('signup_click', { where: 'plan_card' })}>Sign up free to talk</Link>
+                            <Link className={styles.primaryBtn} href={loginHref(true)} onClick={() => { rememberNext('/speak'); speakEvent('signup_click', { where: 'plan_card' }); }}>Sign up free to talk</Link>
                         </div>
                     )}
                     {plans.length > 0 && tier < 2 && (
@@ -290,7 +291,7 @@ export default function SpeakPage() {
                                                 <SceneCardBody s={s} />
                                             </button>
                                         ) : (
-                                            <Link className={styles.sceneCard} href="/login?next=/speak" onClick={() => speakEvent('signup_click', { where: 'scene', scene: s.id })}>
+                                            <Link className={styles.sceneCard} href={loginHref(true)} onClick={() => { rememberNext('/speak'); speakEvent('signup_click', { where: 'scene', scene: s.id }); }}>
                                                 <SceneCardBody s={s} />
                                             </Link>
                                         )}

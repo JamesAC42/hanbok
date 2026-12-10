@@ -5,7 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import useCardsToday from '@/hooks/useCardsToday';
 import Mascot from '@/components/Mascot';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
-import { loginHref } from '@/lib/anonSentences';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { queuePendingSave } from '@/lib/pendingSaves';
 import { track } from '@/lib/analytics';
 import Tiger from '@/components/Tiger';
@@ -74,7 +74,7 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
                 <div className={styles.keepGoogle}>
                     <GoogleSignInButton text="signup_with" onSignIn={() => queue('google')} />
                 </div>
-                <Link href={loginHref(true)} className={styles.keepEmail} onClick={() => queue('email')}>Sign up with email</Link>
+                <Link href={loginHref(true)} className={styles.keepEmail} onClick={() => { rememberNext(); queue('email'); }}>Sign up with email</Link>
             </section>
         );
     }
