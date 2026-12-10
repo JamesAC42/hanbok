@@ -1,8 +1,9 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
-import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
+import ContentPage from '@/components/ContentPage';
 import Dashboard from '@/components/Dashboard';
+import Footer from '@/components/Footer';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import { useLanguage } from '@/contexts/LanguageContext';
 import styles from '@/styles/pages/tutor.module.scss';
@@ -11,15 +12,75 @@ import Tiger from '@/components/Tiger';
 import { MaterialSymbolsDelete } from '@/components/icons/Delete';
 import { MaterialSymbolsHistory } from '@/components/icons/History';
 import { track } from '@/lib/analytics';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { sentenceHref } from '@/lib/sentenceLink';
 import { tutorEvent } from '@/lib/tutorEvents';
 import { forgetTutorSentence, holdTutorSentence, peekTutorSentence, releaseTutorSentence } from '@/lib/tutorSentence';
 import ReplyFeedback from '@/components/tutor/ReplyFeedback';
 import TutorRating from '@/components/tutor/TutorRating';
 
+// One question per language, shared by the public page and the signed-in empty state.
+const exampleQuestions = {
+  ko: "How do I use the particle 이/가?",
+  ja: "What's the difference between は and が?",
+  es: "When do I use ser vs estar?",
+  fr: "How do subjunctive verbs work?"
+};
+
+const EXAMPLE_LANGUAGE = {
+  ko: 'Korean',
+  ja: 'Japanese',
+  es: 'Spanish',
+  fr: 'French',
+};
+
+// First byte for a signed-out visitor. Auth starts with user === null, so this
+// is the server HTML. The chat stays the signed-in view below.
+function PublicTutor({ getIcon }) {
+  return (
+    <ContentPage>
+      <div className={styles.publicPage}>
+        <header className={styles.publicHero}>
+          <div className={styles.tutorCharacter}>
+            <Tiger pose="wave" size={124} motion="bob" label="Horangi the tutor tiger" />
+          </div>
+          <div className={styles.publicCopy}>
+            <h1 className={styles.publicTitle}>AI Korean, Japanese and Chinese tutor</h1>
+            <p className={styles.publicLead}>
+              Ask about grammar, what a word means, pronunciation, or a sentence you already broke down.
+              Horang answers in a chat for Korean, Japanese, and Chinese.
+            </p>
+            <Link
+              href={loginHref(true)}
+              className={styles.publicCta}
+              onClick={() => rememberNext('/tutor')}
+            >
+              Sign in to start
+            </Link>
+          </div>
+        </header>
+        <div className={styles.exampleQuestions}>
+          <strong>Try asking:</strong>
+          <ul className={styles.exampleList}>
+            {Object.entries(exampleQuestions).map(([lang, question]) => (
+              <li key={lang} className={styles.exampleItem}>
+                <span className={styles.exampleIcon} aria-hidden="true">{getIcon(lang)}</span>
+                <span><span className={styles.exampleLang}>{EXAMPLE_LANGUAGE[lang]}: </span>{question}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <Footer />
+    </ContentPage>
+  );
+}
+
 export default function TutorPage() {
-  const router = useRouter();
-  const { isAuthenticated, loading } = useAuth();
+  const { user, isAuthenticated, loading } = useAuth();
+  // Public shell on the server and while auth is still loading (user is null).
+  // The signed-in chat renders only after a user is known.
+  const isPublic = !user;
   const [conversations, setConversations] = useState([]);
   const [currentConversation, setCurrentConversation] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -51,26 +112,16 @@ export default function TutorPage() {
     return () => releaseTutorSentence();
   }, []);
 
-  // Example questions for popular languages
-  const exampleQuestions = {
-    ko: "How do I use the particle 이/가?",
-    ja: "What's the difference between は and が?",
-    es: "When do I use ser vs estar?",
-    fr: "How do subjunctive verbs work?"
-  };
-
   // Scroll to bottom of messages
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Authentication check
+  // Signed-in tab title. The public page keeps the layout title.
   useEffect(() => {
-    if (!loading && !isAuthenticated) {
-      router.replace('/login');
-    }
+    if (!isAuthenticated) return;
     document.title = t('tutor.pageTitle');
-  }, [isAuthenticated, loading, router, t]);
+  }, [isAuthenticated, t]);
 
   useEffect(() => {
     scrollToBottom();
@@ -672,8 +723,7 @@ export default function TutorPage() {
     return null;
   };
 
-  // Don't render while main auth is loading
-  if (loading || !isAuthenticated) return null;
+  if (isPublic) return <PublicTutor getIcon={getIcon} />;
 
   return (
     <Dashboard noScroll>
