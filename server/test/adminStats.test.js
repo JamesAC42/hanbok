@@ -237,12 +237,22 @@ test('ttl cache reuses values, shares in-flight work and never caches failures',
 test('ttl cache serves a stale value at once and refreshes it in the background', async () => {
     const cache = createTtlCache(10, { staleMs: 10000 });
     let calls = 0;
-    const compute = async () => { calls += 1; return calls; };
+    let releaseRefresh = () => {};
+    const compute = () => {
+        calls += 1;
+        const n = calls;
+        if (n === 1) return n;
+        // Hold the refresh so a slow runner cannot age the new value past ttl
+        // before the test reads it, which used to start a third compute.
+        return new Promise((resolve) => { releaseRefresh = () => resolve(n); });
+    };
 
     assert.strictEqual((await cache.get('k', compute)).value, 1);
     await new Promise((resolve) => setTimeout(resolve, 20));
     assert.strictEqual((await cache.get('k', compute)).value, 1); // stale, refresh started
-    await new Promise((resolve) => setTimeout(resolve, 5));
+    assert.strictEqual(calls, 2);
+    releaseRefresh();
+    await new Promise((resolve) => setImmediate(resolve));
     assert.strictEqual((await cache.get('k', compute)).value, 2);
     assert.strictEqual(calls, 2);
 });
