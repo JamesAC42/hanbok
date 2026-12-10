@@ -109,6 +109,9 @@ export default async function KoreanSentenceAnalyzer() {
                     <h2 className={styles.sectionTitle} id="how-to-read">How to read a Korean sentence</h2>
                     <div className={styles.prose}>
                         <p>
+                            Paste any line into the <Link href="/analyze">Korean sentence analyzer</Link> and it splits the sentence the same way: every word, particle and ending.
+                        </p>
+                        <p>
                             The verb comes last, and each word carries a particle that says what job it does.
                             In <span lang="ko">식당에 갔어</span>, <span lang="ko">에</span> marks the place you went.
                             Split those pieces off and most sentences stop looking like one long blur.
