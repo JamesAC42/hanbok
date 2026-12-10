@@ -2,49 +2,9 @@ import styles from '@/styles/components/footer.module.scss';
 import Link from 'next/link';
 import Mascot from '@/components/Mascot';
 import { IcTwotoneDiscord } from '@/components/icons/DiscordIcon';
+import { FOOTER_COLUMNS } from '@/components/footerLinks';
 
 const DISCORD = 'https://discord.gg/EQVvphzctc';
-
-const COLUMNS = [
-    {
-        title: 'Learn',
-        links: [
-            { href: '/analyze', label: 'Break down a sentence' },
-            { href: '/lyrics', label: 'Song lyrics' },
-            { href: '/learn', label: 'Grammar guides' },
-            { href: '/hangeul', label: 'Learn Hangeul' },
-            { href: '/app', label: 'Get the app' },
-            { href: '/extension', label: 'Chrome extension' },
-        ],
-    },
-    {
-        title: 'Hanbok',
-        links: [
-            { href: '/about', label: 'About' },
-            { href: '/updates', label: "What's new" },
-            { href: '/pricing', label: 'Pricing' },
-            { href: '/feedback', label: 'Send feedback' },
-            { href: 'mailto:admin@hanbokstudy.com', label: 'Email us', external: true },
-        ],
-    },
-    {
-        title: 'Follow',
-        links: [
-            { href: 'https://www.tiktok.com/@hanbokstudy', label: 'TikTok', external: true },
-            { href: 'https://www.instagram.com/hanbokstudy', label: 'Instagram', external: true },
-            { href: 'https://www.youtube.com/@HanbokStudy', label: 'YouTube', external: true },
-            { href: 'https://x.com/fifltriggi', label: 'X (Twitter)', external: true },
-            { href: 'https://github.com/JamesAC42/hanbok', label: 'GitHub', external: true },
-        ],
-    },
-    {
-        title: 'Legal',
-        links: [
-            { href: '/privacy-policy.html', label: 'Privacy Policy' },
-            { href: '/terms-of-service.html', label: 'Terms of Service' },
-        ],
-    },
-];
 
 function Footer() {
     return (
@@ -69,7 +29,7 @@ function Footer() {
                         </Link>
                         <p>Understand Korean, Japanese and Chinese sentences word by word, then keep what you learn.</p>
                     </div>
-                    {COLUMNS.map((col) => (
+                    {FOOTER_COLUMNS.map((col) => (
                         <nav key={col.title} className={styles.column} aria-label={col.title}>
                             <h2>{col.title}</h2>
                             <ul>

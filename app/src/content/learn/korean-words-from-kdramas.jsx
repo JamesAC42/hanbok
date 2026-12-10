@@ -4,7 +4,8 @@ import TryIt from '@/components/learn/TryIt';
 import WordList from '@/components/learn/WordList';
 import Link from 'next/link';
 import { chip, W, P } from './parts';
-import { phraseForWord, phraseHref } from '@/content/phrases';
+import { getPhrase, phraseForWord, phraseHref } from '@/content/phrases';
+import { headTermSlug } from './kdramaHeadTerms';
 import styles from '@/styles/pages/learn.module.scss';
 
 export const meta = {
@@ -55,9 +56,17 @@ const PHRASES = [
     { ko: '왜', rom: 'wae', en: 'Why? / What?', note: 'Alone, it can also mean "What do you want?"' },
 ];
 
-// Words with their own phrase page link to it.
+const ALSO = [
+    { ko: '여보', rom: 'yeobo', en: 'honey (between spouses)', note: 'What married couples call each other. Dating couples usually say 자기야 instead.' },
+    { ko: '애교', rom: 'aegyo', en: 'acting cute', note: 'A sweet voice, a pout, a little gesture. Idols get asked to show it on variety shows.' },
+];
+
+// Words with their own phrase page link to it. The ten head terms (saranghae,
+// yeobo, sunbae, ahjussi, noona, unnie, oppa, aegyo, daebak, aigoo) resolve by
+// slug first so the href stays /phrases/<slug> even if another entry shares the Korean.
 const linked = (items) => items.map((item) => {
-    const phrase = phraseForWord(item.ko);
+    const slug = headTermSlug(item.ko);
+    const phrase = (slug && getPhrase(slug)) || phraseForWord(item.ko);
     return phrase ? { ...item, href: phraseHref(phrase) } : item;
 });
 
@@ -130,6 +139,10 @@ export function Body() {
                 coworkers and couples too, and which one you use depends on <em>your</em> gender as well as theirs.
             </p>
             <WordList items={linked(PEOPLE)} />
+
+            <h2 id="yeobo-and-aegyo">Yeobo and aegyo</h2>
+            <p>Two more words every romance uses. Each one links to its own page.</p>
+            <WordList items={linked(ALSO)} />
             <Tutor>
                 Rule of thumb: if they&rsquo;re older than you, don&rsquo;t just use their name. Pick the word that matches
                 you both, or add <span lang="ko">씨</span> after their name with people you don&rsquo;t know well.

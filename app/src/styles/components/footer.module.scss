@@ -47,14 +47,22 @@
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr));
-  gap: 2rem;
+  grid-template-columns: minmax(0, 1.35fr) repeat(5, minmax(0, 1fr));
+  gap: 2rem 1.25rem;
   margin-top: 2.75rem;
-  @media (max-width: 900px) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.25rem; }
+  // Brand on its own row, then the link columns, once six columns get tight.
+  @media (max-width: 80rem) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.75rem 1.5rem;
+  }
+  @media (max-width: 40rem) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem 1rem;
+  }
 }
 
 .brand {
-  @media (max-width: 900px) { grid-column: 1 / -1; }
+  @media (max-width: 80rem) { grid-column: 1 / -1; }
   p { margin: .75rem 0 0; max-width: 20rem; font-size: .92rem; font-weight: 600; line-height: 1.55; color: var(--bp-ink2); }
 }
 
