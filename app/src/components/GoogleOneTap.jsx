@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
+import { ensureGoogleIdentity } from '@/lib/googleIdentity';
 
 // Google's one-tap "Continue as …" prompt for signed-out visitors, on every
 // page except the ones that already ask (login, sign-up) or where it would get
@@ -11,6 +12,9 @@ import { useAuth } from '@/contexts/AuthContext';
 // itself after someone closes it, so it won't nag.
 const CLIENT_ID = '404846185478-rg9vrit25ke3kbkfbntcadb69c79mv2q.apps.googleusercontent.com';
 const SKIP = /^\/(login|register|forgot|reset|verify|admin|pricing|success|cancel|unsubscribe)(\/|$)/;
+// Phrase, grammar, learn and lyric pages are the mobile LCP templates. They
+// do not render a Google button on first paint, so they never load gsi/client.
+const CONTENT = /^\/(?:phrases|how-to-say|grammar|learn|lyrics)(?:\/|$)|^\/japanese\/(?:grammar|phrases)(?:\/|$)/;
 const DELAY_MS = 6000;
 // Paid visitors (Reddit ads) land on these pages cold. A Google sheet sliding
 // over the demo before they've tried it reads as spam, so on an ad visit the
@@ -32,20 +36,22 @@ export default function GoogleOneTap() {
     const pathname = usePathname();
 
     useEffect(() => {
-        if (loading || isAuthenticated || SKIP.test(pathname || '')) return;
+        if (loading || isAuthenticated || SKIP.test(pathname || '') || CONTENT.test(pathname || '')) return;
         if (AD_LANDINGS.test(pathname || '') && fromAd()) return;
         let cancelled = false;
         const timer = setTimeout(() => {
-            if (cancelled || !window.google?.accounts?.id) return;
-            window.google.accounts.id.initialize({
-                client_id: CLIENT_ID,
-                callback: (response) => login(response),
-                context: 'signup',
-                itp_support: true,
-                use_fedcm_for_prompt: true,
-                cancel_on_tap_outside: false,
+            ensureGoogleIdentity().then((ok) => {
+                if (cancelled || !ok || !window.google?.accounts?.id) return;
+                window.google.accounts.id.initialize({
+                    client_id: CLIENT_ID,
+                    callback: (response) => login(response),
+                    context: 'signup',
+                    itp_support: true,
+                    use_fedcm_for_prompt: true,
+                    cancel_on_tap_outside: false,
+                });
+                window.google.accounts.id.prompt();
             });
-            window.google.accounts.id.prompt();
         }, DELAY_MS);
         return () => {
             cancelled = true;

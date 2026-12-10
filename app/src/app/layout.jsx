@@ -4,7 +4,6 @@ import { AdminProvider } from '@/contexts/AdminContext';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import "../styles/globals.scss";
 import NavBar from '@/components/NavBar';
-import Script from 'next/script';
 import { PopupProvider } from '@/contexts/PopupContext';
 import Image from 'next/image';
 import ClientLayoutWrapper from '@/components/ClientLayoutWrapper';
@@ -83,6 +82,12 @@ export default function RootLayout({ children }) {
         <meta name="mobile-web-app-capable" content="yes" />
         <script dangerouslySetInnerHTML={{ __html: INSTALL_PROMPT_STASH }} />
         <link rel="icon" type="image/png" sizes="512x512" href="/hanbokicon-512x512.png" />
+        {/* CJK faces are not in the critical CSS. media="print" keeps this
+            stylesheet from blocking first paint; the inline script flips it
+            to screen as soon as it loads. */}
+        <link id="hanbok-cjk-fonts" rel="stylesheet" href="/fonts/fonts-cjk.css" media="print" />
+        <script dangerouslySetInnerHTML={{ __html: "(function(){var l=document.getElementById('hanbok-cjk-fonts');if(!l)return;function a(){l.media='all'}l.addEventListener('load',a);if(l.sheet)a();})();" }} />
+        <noscript dangerouslySetInnerHTML={{ __html: '<link rel="stylesheet" href="/fonts/fonts-cjk.css" />' }} />
       </head>
       <body>
         <AuthProvider>
@@ -91,11 +96,9 @@ export default function RootLayout({ children }) {
               <ThemeProvider>
                 <PopupProvider>
                   <ClientLayoutWrapper>
-                    <Script
-                      src="https://accounts.google.com/gsi/client"
-                      strategy="afterInteractive"
-                    />
-                    {/* data-domains keeps staging and local dev out of the real numbers. */}
+                    {/* Google Sign-In loads from the button (and one-tap off content
+                        URLs), not from this layout. data-domains keeps staging
+                        and local dev out of the real numbers. */}
                     <script defer src="https://umami.fukuin.dev/script.js" data-website-id="ef4f8c80-9b1d-4d10-87f3-8b3f5c3963e8" data-domains="hanbokstudy.com,www.hanbokstudy.com"></script>
                     <RedditPixel />
                     <PwaSetup />

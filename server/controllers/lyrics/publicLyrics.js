@@ -121,26 +121,12 @@ async function getPublishedLyric(req, res) {
       });
     }
     
-    // Increment view count or create a new view record if it doesn't exist
-    let viewData = await db.collection('lyric_views').findOne({ lyricId });
-    
-    if (viewData) {
-      await db.collection('lyric_views').updateOne(
-        { lyricId },
-        { 
-          $inc: { viewCount: 1 },
-          $set: { lastViewed: new Date() }
-        }
-      );
-      viewData.viewCount += 1;
-    } else {
-      viewData = { 
-        lyricId, 
-        viewCount: 1, 
-        lastViewed: new Date() 
-      };
-      await db.collection('lyric_views').insertOne(viewData);
-    }
+    // Read the count only. POST /api/lyrics/:lyricId/view records the view, so
+    // this GET stays a cacheable read and page render does not wait on a write.
+    const viewData = await db.collection('lyric_views').findOne(
+      { lyricId },
+      { projection: { viewCount: 1 } }
+    ) || { viewCount: 0 };
     
     // Get comment count for this lyric
     const commentCount = await db.collection('lyric_comments').countDocuments({
@@ -386,10 +372,53 @@ async function getSitemapLyrics(req, res) {
   }
 }
 
+// Bots that fetch the HTML (and some that run JS) must not inflate lyric_views.
+const CRAWLER_UA = /googlebot|adsbot-google|mediapartners-google|google-inspectiontool|storebot-google|bingbot|slurp|duckduckbot|baiduspider|yandexbot|sogou|exabot|facebot|facebookexternalhit|ia_archiver|applebot|semrushbot|ahrefsbot|mj12bot|dotbot|petalbot|bytespider|gptbot|claudebot|amazonbot|linkedinbot|twitterbot|embedly|quora link preview|pinterestbot|redditbot|whatsapp|telegrambot|discordbot|slackbot|headlesschrome|lighthouse|pagespeed/i;
+
+// Lightweight view counter. The public page fires this once after paint.
+async function recordLyricView(req, res) {
+  try {
+    const lyricId = req.params.lyricId;
+    if (!lyricId || CRAWLER_UA.test(req.get('user-agent') || '')) {
+      return res.status(204).end();
+    }
+
+    const db = getDb();
+    const lyric = await db.collection('lyrics').findOne(
+      { lyricId, published: true },
+      { projection: { _id: 1 } }
+    );
+    if (!lyric) {
+      return res.status(404).json({
+        success: false,
+        message: 'Lyrics not found or not published'
+      });
+    }
+
+    await db.collection('lyric_views').updateOne(
+      { lyricId },
+      {
+        $inc: { viewCount: 1 },
+        $set: { lastViewed: new Date() }
+      },
+      { upsert: true }
+    );
+    return res.status(204).end();
+  } catch (error) {
+    console.error('Error recording lyric view:', error);
+    return res.status(500).json({
+      success: false,
+      message: 'Failed to record lyric view',
+      error: error.message
+    });
+  }
+}
+
 module.exports = {
   getPublishedLyrics,
   getPublishedLyric,
   getFilterOptions,
   getRecentLyrics,
-  getSitemapLyrics
+  getSitemapLyrics,
+  recordLyricView
 }; 

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
@@ -10,11 +11,36 @@ import PasteBox from '@/components/adlanding/PasteBox';
 import SaveWord from '@/components/adlanding/SaveWord';
 import StickyTry from '@/components/adlanding/StickyTry';
 import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
-import { AfterBreakdown, Reviews, Faq, FinalCta } from '@/components/adlanding/LandingParts';
+import { AfterBreakdown, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { phrases, getPhrase, phraseHref, CATEGORIES } from '@/content/phrases';
+import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { apiGet, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
-import { getProof } from '@/lib/proof';
 import styles from '@/styles/pages/adlanding.module.scss';
+
+// Song lines that contain this word. Fetched below the hero so the phone
+// image and the H1 are in the first HTML chunk.
+async function PhraseSongLines({ word }) {
+    const songs = await apiGet(`/api/lyrics/lines?q=${encodeURIComponent(word)}&limit=4`, { revalidate });
+    const lines = songs?.lines || [];
+    if (!lines.length) return null;
+    return (
+        <section className={styles.phraseSection}>
+            <h2 className={styles.phraseH2} id="songs">Hear it in songs</h2>
+            <p className={styles.phraseDek}>Real lines from songs broken down on Hanbok.</p>
+            <ul className={styles.lines}>
+                {lines.map((line) => (
+                    <li key={`${line.lyricId}-${line.text}`}>
+                        <Link href={`/lyrics/${line.lyricId}`} className={styles.line}>
+                            <span className={styles.lineKo} lang="ko">{line.text}</span>
+                            <span className={styles.lineEn}>{line.translation}</span>
+                            <span className={styles.lineSong}>{line.title}{line.artist ? ` · ${line.artist}` : ''}</span>
+                        </Link>
+                    </li>
+                ))}
+            </ul>
+        </section>
+    );
+}
 
 export const dynamicParams = false;
 // Song lines come from the API; refresh them daily as new songs are added.
@@ -56,11 +82,6 @@ export default async function PhrasePage({ params }) {
     const url = `${SITE_URL}${phraseHref(p)}`;
     const category = CATEGORIES.find((c) => c.key === p.category);
     const related = (p.related || []).map(getPhrase).filter(Boolean);
-    const [songs, { stats }] = await Promise.all([
-        apiGet(`/api/lyrics/lines?q=${encodeURIComponent(p.ko)}&limit=4`, { revalidate }),
-        getProof(revalidate),
-    ]);
-    const lines = songs?.lines || [];
     const structuredData = [
         {
             '@context': 'https://schema.org',
@@ -125,7 +146,7 @@ export default async function PhrasePage({ params }) {
                             <div className={styles.phraseCard}>
                                 <Mascot pose="teach" size={86} label="" className={styles.heroMascot} />
                                 <p className={styles.phraseCardLabel}>See it in a real sentence</p>
-                                <TryCard word={p.ko} register={p.register} why={why} presets={presets} start={start} lines={lines} />
+                                <TryCard word={p.ko} register={p.register} why={why} presets={presets} start={start} />
                             </div>
                         )}
                     </div>
@@ -173,23 +194,9 @@ export default async function PhrasePage({ params }) {
                             </section>
                         )}
 
-                        {lines.length > 0 && (
-                            <section className={styles.phraseSection}>
-                                <h2 className={styles.phraseH2} id="songs">Hear it in songs</h2>
-                                <p className={styles.phraseDek}>Real lines from songs broken down on Hanbok.</p>
-                                <ul className={styles.lines}>
-                                    {lines.map((line) => (
-                                        <li key={`${line.lyricId}-${line.text}`}>
-                                            <Link href={`/lyrics/${line.lyricId}`} className={styles.line}>
-                                                <span className={styles.lineKo} lang="ko">{line.text}</span>
-                                                <span className={styles.lineEn}>{line.translation}</span>
-                                                <span className={styles.lineSong}>{line.title}{line.artist ? ` · ${line.artist}` : ''}</span>
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </section>
-                        )}
+                        <Suspense fallback={null}>
+                            <PhraseSongLines word={p.ko} />
+                        </Suspense>
 
                         {p.faq?.length > 0 && <Faq items={p.faq} title="Questions learners ask" inColumn />}
 
@@ -230,7 +237,9 @@ export default async function PhrasePage({ params }) {
                     sentence={presets[start]?.sentence || p.ko}
                 />
 
-                <Reviews stats={stats} />
+                <Suspense fallback={null}>
+                    <ProofReviews revalidate={revalidate} />
+                </Suspense>
 
                 <FinalCta source="phrase_page" title={`Heard ${p.ko} in a drama or a song?`}>
                     <p className={styles.finalSub}>Paste the whole line. Hanbok explains every word in it.</p>

@@ -21,9 +21,10 @@ export async function apiGet(path, { revalidate = 0 } = {}) {
 }
 
 // One fetch per request even though generateMetadata and the page both ask.
-// Uncached on purpose: this request is what counts the page view.
+// Cached for a few minutes. This GET does not increment lyric_views; the
+// page records the view with POST /api/lyrics/:lyricId/view after paint.
 export const getPublicLyric = cache(async (lyricId) => {
-    const data = await apiGet(`/api/lyrics/${encodeURIComponent(lyricId)}?language=en`);
+    const data = await apiGet(`/api/lyrics/${encodeURIComponent(lyricId)}?language=en`, { revalidate: 300 });
     return data?.success && data.lyric?.published ? data.lyric : null;
 });
 

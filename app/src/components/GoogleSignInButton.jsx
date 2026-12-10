@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
+import { ensureGoogleIdentity } from '@/lib/googleIdentity';
 
 // `text` is Google's button wording (signin_with, signup_with, continue_with).
 // The button fills its container, within Google's 200-400px limits.
@@ -27,19 +28,12 @@ export default function GoogleSignInButton({ text = 'signin_with', onSignIn }) {
             }
         };
 
-        // Check if the Google script is already loaded
-        if (window.google) {
-            initializeGoogleSignIn();
-        } else {
-            // If not, wait for it to load
-            const script = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
-            script?.addEventListener('load', initializeGoogleSignIn);
-        }
+        let cancelled = false;
+        ensureGoogleIdentity().then((ok) => {
+            if (!cancelled && ok) initializeGoogleSignIn();
+        });
 
-        return () => {
-            const script = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
-            script?.removeEventListener('load', initializeGoogleSignIn);
-        };
+        return () => { cancelled = true; };
     }, [login, text]);
 
     return <div ref={buttonRef} style={{ width: '100%', display: 'flex', justifyContent: 'center', minHeight: 44 }}></div>;

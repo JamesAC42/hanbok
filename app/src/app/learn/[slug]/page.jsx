@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Quiz from '@/components/learn/Quiz';
@@ -6,9 +7,9 @@ import MarkRead from '@/components/learn/MarkRead';
 import LiveDemo from '@/components/adlanding/LiveDemo';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
-import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
+import { Hero, FinalCta } from '@/components/adlanding/LandingParts';
+import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { KO_PRESETS, JA_PRESETS } from '@/content/adlanding/presets';
-import { getProof } from '@/lib/proof';
 import ArticleToc from '@/components/learn/ArticleToc';
 import Mascot from '@/components/Mascot';
 import { articles, getArticle, TOPICS } from '@/content/learn';
@@ -54,7 +55,6 @@ export default async function LearnArticle({ params }) {
     const more = [1, 2, 3].map((i) => articles[(at + i) % articles.length]).filter((a) => a.meta.slug !== meta.slug);
     const topic = TOPICS.find((t) => t.key === meta.topic);
     const ja = meta.language === 'ja';
-    const { stats } = await getProof();
 
     const structuredData = [
         {
@@ -199,7 +199,9 @@ export default async function LearnArticle({ params }) {
             </article>
                 </div>
 
-                <Reviews stats={stats} />
+                <Suspense fallback={null}>
+                    <ProofReviews />
+                </Suspense>
 
                 <FinalCta source="learn_article" title="Now try it on a real sentence">
                     <p className={al.finalSub}>Paste a line from a show, a song or a text. Hanbok explains every word in it.</p>

@@ -1,12 +1,13 @@
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
 import LiveDemo from '@/components/adlanding/LiveDemo';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
-import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
-import { getProof } from '@/lib/proof';
+import { Hero, FinalCta } from '@/components/adlanding/LandingParts';
+import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { demoFromExamples } from '@/lib/demo';
 import { jaPatterns, getJaPattern, jaPatternHref, exampleText, CATEGORIES } from '@/content/japanese-grammar';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
@@ -46,7 +47,6 @@ export default async function JapaneseGrammarPage({ params }) {
     const category = CATEGORIES.find((c) => c.key === g.category);
     const related = (g.related || []).map(getJaPattern).filter(Boolean);
     const presets = demoFromExamples(g.examples, { lang: 'ja' });
-    const { stats } = await getProof();
 
     const structuredData = [
         {
@@ -184,7 +184,9 @@ export default async function JapaneseGrammarPage({ params }) {
                     </article>
                 </div>
 
-                <Reviews stats={stats} />
+                <Suspense fallback={null}>
+                    <ProofReviews />
+                </Suspense>
 
                 <FinalCta source="ja_grammar_page" title={`Found ${g.form} in an anime or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word, particle and ending in it.</p>

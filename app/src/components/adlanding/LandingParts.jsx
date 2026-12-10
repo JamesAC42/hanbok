@@ -14,8 +14,8 @@ const fmt = (n) => (typeof n === 'number' && n > 0 ? n.toLocaleString('en-US') :
 export function Hero({ eyebrow, title, sub, children, scene = 'ko', mascot = 'teach' }) {
     return (
         <section className={styles.hero}>
-            <HeroArtPreload scene={scene} />
             <div className={`${styles.heroBand} ${scene === 'ja' ? styles.sceneJa : styles.sceneKo}`}>
+                <HeroArtPreload scene={scene} />
                 <div className={styles.heroInner}>
                     {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
                     {title}

@@ -749,7 +749,14 @@ app.get('/api/lyrics/:lyricId/favorited', async (req, res) => {
     checkFavorite(req, res);
 });
 
-// Single lyric and analysis routes (must come after specific routes)
+// Single lyric and analysis routes (must come after specific routes).
+// The GET is a cacheable read. Views are recorded by the POST, so
+// generateMetadata and the page HTML do not wait on a lyric_views write.
+app.post('/api/lyrics/:lyricId/view', async (req, res) => {
+    const { recordLyricView } = require('./controllers/lyrics/publicLyrics');
+    recordLyricView(req, res);
+});
+
 app.get('/api/lyrics/:lyricId', async (req, res) => {
     const { getPublishedLyric } = require('./controllers/lyrics/publicLyrics');
     getPublishedLyric(req, res);
