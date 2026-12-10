@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { captureAttribution } from '@/lib/analytics';
 import Interstitials from '@/components/interstitials/Interstitials';
 import TrialBanner from '@/components/TrialBanner';
-import SaleBanner from '@/components/SaleBanner';
+import SaleBanner, { isIndexableContentPath } from '@/components/SaleBanner';
+import styles from '@/styles/components/trialbanner.module.scss';
 import GoogleOneTap from '@/components/GoogleOneTap';
 import PendingSaves from '@/components/PendingSaves';
 import ResumeCheckout from '@/components/ResumeCheckout';
@@ -12,16 +14,25 @@ import WelcomeFirstBreakdown from '@/components/WelcomeFirstBreakdown';
 import CardTrialOffer from '@/components/CardTrialOffer';
 
 function ClientLayoutWrapper({ children }) {
+  const pathname = usePathname() || '';
+  // Content URLs never mount the strips. Everywhere else they sit in a fixed
+  // stack, so a late offer still cannot push the page down.
+  const showPromos = !isIndexableContentPath(pathname);
+
   useEffect(() => {
     captureAttribution();
   }, []);
 
   return (
     <>
-      {/* "Plus trial: 3 days left" strip for no-card trial users */}
-      <TrialBanner />
-      {/* Lifetime sale countdown, only while a sale coupon is live */}
-      <SaleBanner />
+      {showPromos && (
+        <div className={styles.stack}>
+          {/* "Plus trial: 3 days left" strip for no-card trial users */}
+          <TrialBanner />
+          {/* Lifetime sale countdown, only while a sale coupon is live */}
+          <SaleBanner />
+        </div>
+      )}
       {children} {/* Render the main layout content passed from layout.jsx */}
       {/* Plans/deal popup and announcements, on a shared budget (lib/interstitials.js) */}
       <Interstitials />

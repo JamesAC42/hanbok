@@ -14,6 +14,12 @@ const HIDDEN_ON = /^\/(admin|pricing|success|login)(\/|$)/;
 // The Reddit ad test lands on these pages until Dec 16, 2026; keep them as they were.
 const AD_TEST_ENDS = Date.parse('2026-12-17T00:00:00Z');
 const AD_TEST_PAGES = /^\/(korean-sentence-analyzer|japanese-sentence-analyzer|phrases\/yeobo)(\/|$)/;
+// Indexable lesson, phrase, grammar, lyric and analyzer pages. The offer fetch
+// resolves after first paint, so a strip here would push the H1. App, checkout
+// and pricing flows are not in this list.
+export const INDEXABLE_CONTENT = /^\/(phrases|how-to-say|grammar|japanese|korean-words|learn|lyrics|korean-sentence-analyzer|japanese-sentence-analyzer)(\/|$)/;
+
+export const isIndexableContentPath = (pathname) => INDEXABLE_CONTENT.test(pathname || '');
 
 const dismissedToday = () => {
     try { return localStorage.getItem(DISMISS_KEY) === new Date().toDateString(); } catch { return false; }
@@ -58,7 +64,8 @@ const SaleBanner = () => {
     const left = sale?.endsAt ? countdownLabel(sale.endsAt, now) : '';
     const onAdTest = Date.now() < AD_TEST_ENDS && AD_TEST_PAGES.test(pathname);
     const show = !!sale && !lifetime.owned && !user?.lifetime && !user?.plusTrialEndsAt
-        && (!sale.endsAt || !!left) && !hidden && !onAdTest && !HIDDEN_ON.test(pathname);
+        && (!sale.endsAt || !!left) && !hidden && !onAdTest && !HIDDEN_ON.test(pathname)
+        && !isIndexableContentPath(pathname);
 
     useEffect(() => {
         if (show) track('sale_banner_view');

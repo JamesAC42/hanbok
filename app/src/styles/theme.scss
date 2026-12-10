@@ -33,7 +33,9 @@
   
     --border-radius: 0.3rem;
   
-    --font-body: 'Merriweather', serif;
+    // Merriweather Fallback is the metric-matched local face in fonts.scss.
+    // Listing it here keeps line boxes still while Merriweather swaps in.
+    --font-body: 'Merriweather', 'Merriweather Fallback', serif;
     --font-display: 'Montserrat', sans-serif;
     --font-kr-sans: 'Noto Sans KR', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif;
     --font-serif: 'Noto Serif', serif;
