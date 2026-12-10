@@ -1,4 +1,5 @@
 import { supportedLanguages } from '../translations/supportedLanguages.js';
+import { lyricPageMeta } from '../app/lyrics/[lyricId]/lyricMeta.js';
 
 // Same naming as lib/seo.js languageName, kept here so this module does not
 // pull the server fetch helper (and its `@/` import) into unit tests.
@@ -12,9 +13,7 @@ const languageName = (code) => {
 const SITE_NAME = 'Hanbok';
 
 const buildLyricMetadata = (lyric) => {
-    const language = languageName(lyric.language);
-    const title = `${lyric.title}${lyric.artist ? ` (${lyric.artist})` : ''} Lyrics: English Translation & Meaning`;
-    const description = `${lyric.title}${lyric.artist ? ` by ${lyric.artist}` : ''}: full lyrics with a line-by-line English translation, plus study notes on the key ${language} words and grammar. Tap any line for a full breakdown.`;
+    const { title, description } = lyricPageMeta(lyric, languageName(lyric.language));
     const url = `/lyrics/${lyric.lyricId}`;
 
     return {

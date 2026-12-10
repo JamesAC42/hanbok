@@ -1399,6 +1399,26 @@
     text-transform: uppercase;
 }
 
+.videoBlock {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: 100%;
+}
+
+.youtubeWatch {
+    align-self: flex-start;
+    color: var(--bp-read-d, var(--bp-read));
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1.3;
+    text-decoration: underline;
+    text-underline-offset: 0.15rem;
+
+    &:hover { color: var(--t-pink); }
+}
+
 // Under a line's breakdown, for visitors
 .panelTry {
     margin-top: 1.75rem;

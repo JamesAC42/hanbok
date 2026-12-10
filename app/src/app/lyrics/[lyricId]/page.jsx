@@ -10,6 +10,7 @@ import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import al from '@/styles/pages/adlanding.module.scss';
 import { classifyLyricPage } from '@/lib/lyricMetadata';
 import { getPublicLyric, languageName, songLabel, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import { buildVideoObject } from '@/lib/lyricVideo';
 
 export async function generateMetadata({ params }) {
     const { lyricId } = await params;
@@ -23,10 +24,19 @@ export default async function LyricPage({ params }) {
     // The song itself is required for the H1. Review counts and the rest of
     // the catalog stream in after the hero, so neither blocks the first byte.
     const lyric = await getPublicLyric(lyricId);
-    if (classifyLyricPage(lyric).missing) notFound();
+    const classified = classifyLyricPage(lyric);
+    if (classified.missing) notFound();
+
+    // uploadDate is included only when the lyric document has a valid dateCreated.
+    const videoObject = buildVideoObject({
+        name: songLabel(lyric),
+        description: classified.metadata.description,
+        youtubeUrl: lyric.youtubeUrl,
+        dateCreated: lyric.dateCreated,
+    });
 
     // Shown under the comments to signed-out visitors (most arrive from Google).
-    const publicExtras = lyric && (
+    const publicExtras = (
         <div className={al.page}>
             <Suspense fallback={null}>
                 <ProofReviews />
@@ -38,7 +48,7 @@ export default async function LyricPage({ params }) {
         </div>
     );
 
-    const structuredData = lyric && [
+    const structuredData = [
         {
             '@context': 'https://schema.org',
             '@type': 'LearningResource',
@@ -63,16 +73,17 @@ export default async function LyricPage({ params }) {
                 { '@type': 'ListItem', position: 2, name: songLabel(lyric), item: `${SITE_URL}/lyrics/${lyric.lyricId}` },
             ],
         },
+        ...(videoObject ? [videoObject] : []),
     ];
 
     return (
         <>
-            {structuredData && <JsonLd data={structuredData} />}
+            <JsonLd data={structuredData} />
             <LyricPageClient
                 initialLyric={lyric}
-                about={lyric && <AboutSong lyric={lyric} />}
-                studyNotes={lyric && <StudyNotes lyric={lyric} />}
-                moreSongs={lyric && (
+                about={<AboutSong lyric={lyric} />}
+                studyNotes={<StudyNotes lyric={lyric} />}
+                moreSongs={(
                     <Suspense fallback={null}>
                         <MoreSongs lyric={lyric} />
                     </Suspense>
