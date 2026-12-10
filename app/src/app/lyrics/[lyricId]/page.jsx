@@ -11,6 +11,7 @@ import al from '@/styles/pages/adlanding.module.scss';
 import { classifyLyricPage } from '@/lib/lyricMetadata';
 import { getPublicLyric, languageName, songLabel, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import { buildVideoObject } from '@/lib/lyricVideo';
+import { songFaqPage } from '@/lib/structuredData';
 
 export async function generateMetadata({ params }) {
     const { lyricId } = await params;
@@ -34,6 +35,7 @@ export default async function LyricPage({ params }) {
         youtubeUrl: lyric.youtubeUrl,
         dateCreated: lyric.dateCreated,
     });
+    const faqPage = songFaqPage(lyric);
 
     // Shown under the comments to signed-out visitors (most arrive from Google).
     const publicExtras = (
@@ -74,6 +76,7 @@ export default async function LyricPage({ params }) {
             ],
         },
         ...(videoObject ? [videoObject] : []),
+        ...(faqPage ? [faqPage] : []),
     ];
 
     return (

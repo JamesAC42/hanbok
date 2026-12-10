@@ -14,6 +14,7 @@ import ArticleToc from '@/components/learn/ArticleToc';
 import Mascot from '@/components/Mascot';
 import { articles, getArticle, TOPICS } from '@/content/learn';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import { learnArticleJsonLd } from '@/lib/structuredData';
 import styles from '@/styles/pages/learn.module.scss';
 import al from '@/styles/pages/adlanding.module.scss';
 
@@ -57,18 +58,7 @@ export default async function LearnArticle({ params }) {
     const ja = meta.language === 'ja';
 
     const structuredData = [
-        {
-            '@context': 'https://schema.org',
-            '@type': 'Article',
-            headline: meta.title,
-            description: meta.description,
-            url,
-            datePublished: meta.published,
-            dateModified: meta.updated || meta.published,
-            inLanguage: 'en',
-            author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
-            publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL, logo: { '@type': 'ImageObject', url: `${SITE_URL}/hanbokicon-512x512.png` } },
-        },
+        learnArticleJsonLd(meta, url),
         {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',

@@ -1,3 +1,6 @@
+import { JsonLd } from '@/lib/seo';
+import { analyzeWebApplicationJsonLd } from '@/lib/structuredData';
+
 export const metadata = {
     title: 'Korean sentence analyzer',
     description: 'Paste any Korean, Japanese or Chinese sentence and get a word-by-word breakdown with grammar, readings, translation and audio.',
@@ -5,5 +8,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-    return children;
+    return (
+        <>
+            <JsonLd data={analyzeWebApplicationJsonLd()} />
+            {children}
+        </>
+    );
 }

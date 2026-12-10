@@ -1,3 +1,6 @@
+import { JsonLd } from '@/lib/seo';
+import { pricingOfferCatalog } from '@/lib/structuredData';
+
 export const metadata = {
     title: 'Hanbok pricing',
     description: 'Start free with Hanbok, then upgrade for unlimited sentence breakdowns, audio, flashcards and the AI tutor.',
@@ -5,5 +8,10 @@ export const metadata = {
 };
 
 export default function Layout({ children }) {
-    return children;
+    return (
+        <>
+            <JsonLd data={pricingOfferCatalog()} />
+            {children}
+        </>
+    );
 }
