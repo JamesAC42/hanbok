@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
 import { PLAN_PRICES, dealYearlyPrice, formatPrice, dealAmountLabel, monthlyOfferPrice } from '@/lib/plans';
+import { isIndexableContentPath } from '@/components/SaleBanner';
 import styles from '@/styles/components/trialbanner.module.scss';
 
 const HOUR = 60 * 60 * 1000;
@@ -74,7 +75,7 @@ const TrialBanner = () => {
     }, [user?.userId, recentlyEnded]);
 
     const offerLive = offer && new Date(offer.endsAt).getTime() > now;
-    const show = !hidden && !HIDDEN_ON.test(pathname) && (onTrial || offerLive);
+    const show = !hidden && !HIDDEN_ON.test(pathname) && !isIndexableContentPath(pathname) && (onTrial || offerLive);
 
     useEffect(() => {
         if (show) track('trial_banner_view', { kind: onTrial ? 'trial' : 'offer' });

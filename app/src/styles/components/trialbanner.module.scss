@@ -1,5 +1,18 @@
 @import "../variables.module.scss";
 
+// Out of document flow, so a banner that appears after the offer fetch cannot
+// push the H1. pointer-events stay off the empty box and on the strip itself.
+.stack {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    pointer-events: none;
+}
+
 // Strip across the top of the page for no-card trial users (components/TrialBanner).
 .banner {
     position: relative;
@@ -14,16 +27,18 @@
     font-size: 1rem;
     line-height: 1.4;
     color: var(--foreground);
-    border-bottom: 2px solid var(--tone-line);
+    border-bottom: 0.125rem solid var(--tone-line);
     background: var(--tone-soft);
+    pointer-events: auto;
 
     // The sidebar's fixed menu button sits at the top left on tablets and
     // phones (sidebar.module.scss .mobileMenuButton), so leave room for it.
-    @media (max-width: 1000px) {
+    // 62.5rem matches that tablet breakpoint at the default root font size.
+    @media (max-width: 62.5rem) {
         padding-left: 4.25rem;
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 40rem) {
         justify-content: flex-start;
         font-size: .95rem;
         padding: .55rem 2.75rem .55rem 4.25rem;
@@ -54,15 +69,15 @@
 .cta {
     flex-shrink: 0;
     padding: .35rem 1rem;
-    border-radius: 10px;
+    border-radius: 0.625rem;
     background: var(--tone);
     color: #FFFFFF;
     font-weight: 800;
     text-decoration: none;
-    box-shadow: 0 3px 0 var(--tone-d);
+    box-shadow: 0 0.1875rem 0 var(--tone-d);
 
     &:hover { filter: brightness(1.05); }
-    &:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--tone-d); }
+    &:active { transform: translateY(0.125rem); box-shadow: 0 0.0625rem 0 var(--tone-d); }
 }
 
 .close {
@@ -88,5 +103,5 @@
 
 // Extra words dropped on phones to keep the strip to two lines.
 .wide {
-    @media (max-width: 640px) { display: none; }
+    @media (max-width: 40rem) { display: none; }
 }

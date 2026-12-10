@@ -213,7 +213,8 @@ export function NewFeatures() {
                             guided read with translations, key words and the grammar that keeps coming up, then a short
                             quiz at the end. Up to 1,000 characters free.
                         </p>
-                        <Link href="/extended-text" className={styles.rowLink}>Read something longer →</Link>
+                        {/* /extended-text is noindex. The public homepage points at the analyzer. */}
+                        <Link href="/analyze" className={styles.rowLink}>Read something longer →</Link>
                     </div>
                     <ReaderDrawing />
                 </article>
