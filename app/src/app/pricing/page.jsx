@@ -4,6 +4,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { resources } from '@/translations';
+import { pricingTabTitle } from '@/lib/pricingTitle';
 import { track } from '@/lib/analytics';
 import { PRICE_IDS, PLAN_BY_PRICE_ID, rememberCheckout } from '@/lib/checkout';
 import { loginHref } from '@/lib/anonSentences';
@@ -117,13 +119,13 @@ const Pricing = () => {
     const [openFaqIndex, setOpenFaqIndex] = useState(null);
     const [playApp, setPlayApp] = useState(false);
     useEffect(() => { setPlayApp(isPlayStoreApp()); }, []);
-    const { t } = useLanguage();
+    const { t, nativeLanguage } = useLanguage();
     // Newer lines fall back to English until they're translated.
     const tl = (key, fallback) => { const value = t(key); return !value || value === key ? fallback : value; };
 
     useEffect(() => {
-        document.title = t('pricing.pageTitle');
-    }, [t]);
+        document.title = pricingTabTitle(nativeLanguage, resources);
+    }, [nativeLanguage]);
 
     useEffect(() => {
         track('pricing_view');

@@ -238,7 +238,7 @@ export const en = {
         girlImageAlt: 'Illustration of a girl'
     },
     pricing: {
-        pageTitle: 'Hanbok - Pricing',
+        pageTitle: 'Hanbok pricing | Hanbok',
         title: 'Become Fluent Faster. Choose the Perfect Plan.',
         subtitle: 'Join thousands of language learners. Upgrade your fluency today with a 30-day money-back guarantee.',
         

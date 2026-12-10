@@ -3,6 +3,16 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pricingTabTitle, PRICING_METADATA_TITLE } from '../src/lib/pricingTitle.js';
+import { en } from '../src/translations/en.js';
+import { es } from '../src/translations/es.js';
+import { fr } from '../src/translations/fr.js';
+import { ja } from '../src/translations/ja.js';
+import { ko } from '../src/translations/ko.js';
+import { de } from '../src/translations/de.js';
+import { hi } from '../src/translations/hi.js';
+import { id } from '../src/translations/id.js';
+import { vi } from '../src/translations/vi.js';
 
 const appRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(appRoot, rel), 'utf8');
@@ -109,6 +119,28 @@ test('root template appends | Hanbok and these routes do not set their own', () 
     assert.match(pricing, /description:\s*'Start free with Hanbok/);
     composed('Korean sentence analyzer');
     composed('Hanbok pricing');
+});
+
+test('pricing hydration keeps the metadata title unless a locale has its own', () => {
+    const resources = { en, es, fr, ja, ko, de, hi, id, vi };
+    assert.equal(PRICING_METADATA_TITLE, 'Hanbok pricing | Hanbok');
+    assert.equal(en.pricing.pageTitle, PRICING_METADATA_TITLE);
+    assert.equal(pricingTabTitle('en', resources), PRICING_METADATA_TITLE);
+    assert.equal(pricingTabTitle(undefined, resources), PRICING_METADATA_TITLE);
+    // de, hi, id, and vi have no pricing copy, so they fall back to English.
+    for (const lang of ['de', 'hi', 'id', 'vi']) {
+        assert.equal(resources[lang].pricing, undefined);
+        assert.equal(pricingTabTitle(lang, resources), PRICING_METADATA_TITLE);
+    }
+    assert.equal(pricingTabTitle('es', resources), 'Hanbok - Precios');
+    assert.equal(pricingTabTitle('fr', resources), 'Hanbok - Tarifs');
+    assert.equal(pricingTabTitle('ja', resources), 'Hanbokの料金');
+    assert.equal(pricingTabTitle('ko', resources), 'Hanbok - 가격');
+
+    const page = read('src/app/pricing/page.jsx');
+    assert.match(page, /document\.title = pricingTabTitle\(nativeLanguage, resources\)/);
+    assert.equal(page.includes("t('pricing.pageTitle')"), false);
+    assert.equal(page.includes('Hanbok - Pricing'), false);
 });
 
 test('korean sentence analyzer keeps its long title and links to /analyze', () => {
