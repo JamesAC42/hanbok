@@ -11,7 +11,7 @@ import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { demoFromExamples } from '@/lib/demo';
 import { patterns, getPattern, patternHref, CATEGORIES } from '@/content/grammar';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
-import { koreanGrammarTitle } from '@/lib/snippetCopy';
+import { koreanGrammarDescription, koreanGrammarTitle } from '@/lib/snippetCopy';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
 import al from '@/styles/pages/adlanding.module.scss';
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }) {
     const g = getPattern(slug);
     if (!g) return {};
     const title = koreanGrammarTitle(g);
-    const description = `What ${g.form} (${g.roman}) means in Korean: "${g.meaning}". How to attach it, when to use it, how it differs from similar forms, and example sentences you can tap to break down.`;
+    const description = koreanGrammarDescription(g);
     const url = patternHref(g);
     return {
         title,
@@ -46,6 +46,7 @@ export default async function GrammarPatternPage({ params }) {
     const category = CATEGORIES.find((c) => c.key === g.category);
     const related = (g.related || []).map(getPattern).filter(Boolean);
     const presets = demoFromExamples(g.examples);
+    const description = koreanGrammarDescription(g);
 
     const structuredData = [
         {
@@ -60,6 +61,7 @@ export default async function GrammarPatternPage({ params }) {
             '@context': 'https://schema.org',
             '@type': 'Article',
             headline: `${g.form} Korean grammar: ${g.meaning}`,
+            description,
             url,
             inLanguage: 'en',
             about: { '@type': 'Thing', name: `Korean grammar ${g.form}` },

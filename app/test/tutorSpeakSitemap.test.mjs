@@ -80,6 +80,25 @@ test('speak keeps its H1 and paints scenarios and hero dimensions before the API
         page.includes('className={styles.heroHorang} src="/images/speak/horang/happy.webp" alt="" width={705} height={940}'),
         true,
     );
+    const portraits = [
+        'public/images/speak/sora/happy.webp',
+        'public/images/speak/horang/happy.webp',
+    ];
+    for (const rel of portraits) {
+        const buf = readFileSync(join(appRoot, rel));
+        assert.equal(buf.subarray(0, 4).toString('ascii'), 'RIFF', rel);
+        assert.equal(buf.subarray(8, 12).toString('ascii'), 'WEBP', rel);
+        assert.equal(buf.subarray(12, 16).toString('ascii'), 'VP8X', rel);
+        assert.equal(1 + buf.readUIntLE(24, 3), 705, rel);
+        assert.equal(1 + buf.readUIntLE(27, 3), 940, rel);
+    }
+    const imgs = [...page.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+    assert.equal(imgs.length, 4);
+    for (const img of imgs) {
+        assert.match(img, /width=\{705\}/, img);
+        assert.match(img, /height=\{940\}/, img);
+    }
+    assert.match(css, /\.castFace[\s\S]*img \{[^}]*height: auto/);
     assert.match(page, /rememberNext\('\/speak'\)/);
     assert.equal(page.includes('?next='), false);
     assert.match(page, /s\.goals\.join\(' · '\)/);

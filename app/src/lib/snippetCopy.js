@@ -2,7 +2,7 @@
 // (the root layout adds " | Hanbok") and descriptions around 155–160.
 
 const DESCRIPTION_LIMIT = 155;
-const JA_TAIL = 'Formation, examples, and look-alikes.';
+const GRAMMAR_TAIL = 'Formation, examples, and look-alikes.';
 
 export function japaneseGrammarName(pattern) {
     return pattern.form.includes('(') ? pattern.form : `${pattern.form} (${pattern.roman})`;
@@ -18,15 +18,12 @@ function cutAtWord(text, max) {
     return slice || text.slice(0, max).trimEnd();
 }
 
-export function japaneseGrammarDescription(pattern) {
-    const named = japaneseGrammarName(pattern);
-    const head = `What ${named} means in Japanese (${pattern.level}): `;
-    const meaning = String(pattern.meaning ?? '').trim();
-    const full = `${head}${meaning}. ${JA_TAIL}`;
+// Keep the closing promise. Shorten the gloss on a word boundary, never mid-word.
+function boundedDescription(head, meaning, tail) {
+    const full = `${head}${meaning}. ${tail}`;
     if (full.length <= DESCRIPTION_LIMIT) return full;
 
-    // Keep the closing promise and shorten the gloss.
-    const ending = `… ${JA_TAIL}`;
+    const ending = `… ${tail}`;
     const room = DESCRIPTION_LIMIT - head.length - ending.length;
     if (room >= 8) {
         let gloss = meaning.length > room ? cutAtWord(meaning, room) : meaning;
@@ -41,6 +38,19 @@ export function japaneseGrammarDescription(pattern) {
     const clipped = cutAtWord(full, DESCRIPTION_LIMIT - 1);
     const fallback = `${clipped || full.slice(0, DESCRIPTION_LIMIT - 1)}…`;
     return fallback.length <= DESCRIPTION_LIMIT ? fallback : fallback.slice(0, DESCRIPTION_LIMIT);
+}
+
+export function japaneseGrammarDescription(pattern) {
+    const named = japaneseGrammarName(pattern);
+    const head = `What ${named} means in Japanese (${pattern.level}): `;
+    const meaning = String(pattern.meaning ?? '').trim();
+    return boundedDescription(head, meaning, GRAMMAR_TAIL);
+}
+
+export function koreanGrammarDescription(pattern) {
+    const head = `What ${pattern.form} (${pattern.roman}) means in Korean (${pattern.level}): `;
+    const meaning = String(pattern.meaning ?? '').trim();
+    return boundedDescription(head, meaning, GRAMMAR_TAIL);
 }
 
 // The ending is the query, so it stays at the front of the title.

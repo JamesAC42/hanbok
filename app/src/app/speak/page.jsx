@@ -225,7 +225,7 @@ export default function SpeakPage() {
                         <span className={styles.pastFaces} aria-hidden="true">
                             {Object.values(CHARACTERS).map((ch) => (
                                 <span key={ch.id} className={styles.castFace} style={{ '--face': ch.face, '--accent': ch.color, '--accent-soft': ch.soft, '--size': '52px' }}>
-                                    <img src={`/images/speak/${ch.id}/happy.webp`} alt="" />
+                                    <img src={`/images/speak/${ch.id}/happy.webp`} alt="" width={705} height={940} />
                                 </span>
                             ))}
                         </span>
@@ -279,7 +279,7 @@ export default function SpeakPage() {
                     return (
                         <section key={ch.id} className={styles.castGroup} style={{ '--accent': ch.color, '--accent-soft': ch.soft }}>
                             <div className={styles.castHead}>
-                                <span className={styles.castFace} style={{ '--face': ch.face }}><img src={`/images/speak/${ch.id}/happy.webp`} alt="" /></span>
+                                <span className={styles.castFace} style={{ '--face': ch.face }}><img src={`/images/speak/${ch.id}/happy.webp`} alt="" width={705} height={940} /></span>
                                 <div>
                                     <h2 className={styles.castName}>With {ch.name}</h2>
                                     <p className={styles.castTag}>{ch.tagline}</p>
