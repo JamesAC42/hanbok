@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { japaneseGrammarDescription, koreanGrammarTitle } from '../src/lib/snippetCopy.js';
+import { japaneseGrammarDescription, koreanGrammarDescription, koreanGrammarTitle } from '../src/lib/snippetCopy.js';
 
 const appRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(appRoot, rel), 'utf8');
@@ -53,6 +53,54 @@ test('a very long Japanese grammar gloss truncates cleanly', () => {
         level: 'N5',
         meaning: 'hello there friend',
     });
+    assert.ok(huge.length <= 155, `${huge.length}: ${huge}`);
+    assert.ok(huge.startsWith('What '));
+    assert.ok(huge.endsWith('…'));
+});
+
+test('all 105 Korean grammar descriptions fit a snippet', () => {
+    const patterns = JSON.parse(read('src/content/grammar/patterns.json'));
+    assert.equal(patterns.length, 105);
+    const page = read('src/app/grammar/[slug]/page.jsx');
+    assert.equal(page.match(/koreanGrammarDescription\(g\)/g).length, 2);
+    assert.match(page, /const title = koreanGrammarTitle\(g\);/);
+    assert.match(page, /@type': 'Article',\n\s*headline:.*\n\s*description,/);
+    assert.equal(page.includes('you can tap to break down'), false);
+
+    for (const pattern of patterns) {
+        const description = koreanGrammarDescription(pattern);
+        const expected = `What ${pattern.form} (${pattern.roman}) means in Korean (${pattern.level}): ${pattern.meaning}. Formation, examples, and look-alikes.`;
+        assert.ok(description.length > 0, pattern.slug);
+        assert.ok(description.length <= 155, `${pattern.slug} is ${description.length}: ${description}`);
+        assert.equal(description.includes('…'), false, pattern.slug);
+        assert.equal(description, expected);
+    }
+});
+
+test('a very long Korean grammar gloss truncates on a word boundary', () => {
+    const meaning = 'you know as you know and everyone already knows this shared fact '.repeat(6).trim();
+    const description = koreanGrammarDescription({
+        form: '-잖아(요)',
+        roman: '-janha(yo)',
+        level: 'Intermediate',
+        meaning,
+    });
+    assert.ok(description.length > 0);
+    assert.ok(description.length <= 155, `${description.length}: ${description}`);
+    assert.match(description, /^What -잖아\(요\) \(-janha\(yo\)\) means in Korean \(Intermediate\): /);
+    assert.match(description, /[a-z]… Formation, examples, and look-alikes\.$/);
+    const gloss = description.slice(description.indexOf(': ') + 2, description.lastIndexOf('…'));
+    assert.equal(meaning.startsWith(gloss), true, gloss);
+    assert.equal(/[A-Za-z0-9]/.test(meaning[gloss.length] || ' '), false, meaning.slice(gloss.length, gloss.length + 8));
+    assert.equal(description.includes('  '), false);
+
+    const huge = koreanGrammarDescription({
+        form: 'X'.repeat(200),
+        roman: 'eks',
+        level: 'Beginner',
+        meaning: 'hello there friend',
+    });
+    assert.ok(huge.length > 0);
     assert.ok(huge.length <= 155, `${huge.length}: ${huge}`);
     assert.ok(huge.startsWith('What '));
     assert.ok(huge.endsWith('…'));

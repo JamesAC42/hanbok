@@ -151,8 +151,9 @@ $horang: #FF8A00;
 .castGroup { margin-bottom: 1.75rem; }
 .castHead { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; }
 .castFace { --size: 56px; width: var(--size); height: var(--size); border-radius: 50%; overflow: hidden; flex-shrink: 0; background: var(--accent-soft); border: 3px solid var(--accent); box-sizing: border-box;
-    // Zoom the full-body art onto the head.
-    img { display: block; width: 190%; max-width: none; margin-top: 2%; margin-left: calc(50% - var(--face) * 1.9%); } }
+    // Zoom the full-body art onto the head. height: auto keeps the width/height
+    // attributes from stretching that crop.
+    img { display: block; width: 190%; max-width: none; height: auto; margin-top: 2%; margin-left: calc(50% - var(--face) * 1.9%); } }
 .castName { @include bp-title; margin: 0; font-size: 1.5rem; }
 .castTag { margin: 0; font-size: .92rem; color: var(--bp-ink2); font-weight: 600; }
 
