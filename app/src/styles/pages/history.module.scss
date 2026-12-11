@@ -764,3 +764,12 @@ $purple-text: color-mix(in srgb, var(--bp-purple) 68%, var(--foreground));
     font-weight: 800;
     color: var(--foreground);
 }
+
+// Spot illustration in an empty state (public/images/topics/*.webp).
+.libraryEmptyArt {
+    width: 8.5rem;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+    margin-bottom: .25rem;
+}

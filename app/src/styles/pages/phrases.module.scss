@@ -174,3 +174,24 @@
     font-weight: 500;
     color: var(--bp-ink2);
 }
+
+// Section header with a spot illustration (components/learn/GroupHead.jsx).
+.groupHead {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0 1rem;
+
+    h2 { margin: 0 0 .35rem; }
+    .groupDek { margin: 0; }
+}
+
+.groupArt {
+    flex: 0 0 auto;
+    width: 5.5rem;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: contain;
+
+    @media (min-width: 900px) { width: 7rem; }
+}

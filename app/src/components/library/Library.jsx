@@ -6,7 +6,6 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Dashboard from '@/components/Dashboard';
 import LanguageFilter from '@/components/LanguageFilter';
 import Link from 'next/link';
-import Mascot from '@/components/Mascot';
 import styles from '@/styles/pages/history.module.scss';
 import { sentenceHref, sentenceKey } from '@/lib/sentenceLink';
 import FolderPicker, { FolderIcon } from '@/components/library/FolderPicker';
@@ -29,16 +28,19 @@ const ENDPOINTS = {
 
 const EMPTY_STATES = {
   history: {
+    art: 'library',
     text: 'Nothing here yet. Every sentence and paragraph you analyze is kept here so you can come back to it.',
     action: 'Analyze a sentence',
     href: '/analyze',
   },
   saved: {
+    art: 'mygrammar',
     text: 'Bookmark a sentence from its analysis page to keep it here.',
     action: 'Browse your history',
     tab: 'history',
   },
   words: {
+    art: 'cards',
     text: 'Save words from any analysis and they will show up here and in Review.',
     action: 'Analyze a sentence',
     href: '/analyze',
@@ -321,7 +323,7 @@ export default function Library({ initialTab = 'history' }) {
     const empty = EMPTY_STATES[tab];
     return (
       <div className={styles.libraryEmpty}>
-        <Mascot pose="sleep" size={104} />
+        <img src={`/images/topics/${empty.art}.webp`} alt="" width="160" height="128" className={styles.libraryEmptyArt} />
         <p>{empty.text}</p>
         {empty.href ? (
           <Link href={empty.href} className={styles.libraryEmptyAction}>{empty.action}</Link>

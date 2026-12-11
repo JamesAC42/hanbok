@@ -208,7 +208,7 @@ const FavoriteLyrics = () => {
                                 <div className={lyricsStyles.error}>{error}</div>
                             ) : favorites.length === 0 ? (
                                 <div className={lyricsStyles.noFavorites}>
-                                    <Mascot pose="sleep" size={110} />
+                                    <img src="/images/topics/favorites.webp" alt="" width="160" height="128" className={lyricsStyles.emptyArt} />
                                     <h3>{t('lyrics.favorites.empty.title', 'No Favorites Yet')}</h3>
                                     <p>{t('lyrics.favorites.empty.description', 'Start exploring lyrics and add songs to your favorites!')}</p>
                                     <Link href="/lyrics" className={lyricsStyles.exploreButton}>
