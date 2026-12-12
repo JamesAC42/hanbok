@@ -16,6 +16,7 @@ import { speakEvent } from '@/lib/speakEvents';
 import { composeEvent } from '@/lib/composeEvents';
 import { useComposeNew } from '@/lib/composeNew';
 import { MaterialSymbolsEditNoteRounded } from '@/components/icons/EditNote';
+import TrialCard from '@/components/analysis/TrialCard';
 import styles from '@/styles/components/sentenceanalyzer/nextsteps.module.scss';
 
 const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
@@ -172,6 +173,8 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                 cardsToday={cardsToday}
                 onKept={(count) => count && setToast(`${plural(count, 'word')} added to your flashcards!`)}
             />
+
+            <TrialCard where={compact ? 'inline' : 'sidebar'} />
 
             {sentenceId && (
                 <Link href="/tutor" className={styles.alt} onClick={() => rememberTutorSentence(sentenceId)}>
