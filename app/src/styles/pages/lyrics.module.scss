@@ -1474,6 +1474,9 @@
 
     a {
         @include bp-press-card(var(--bp-line), 0.1875rem);
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
         min-height: 2.75rem;
         padding: 0.7rem 0.95rem;
         color: var(--foreground);
