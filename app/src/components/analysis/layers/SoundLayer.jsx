@@ -8,7 +8,7 @@ import styles from '@/styles/components/sentenceanalyzer/layers.module.scss';
 // "How it's said": the sentence as Koreans pronounce it, with every sound
 // change marked. Free shows the spoken line and the first change explained;
 // Plus explains them all.
-const SoundLayer = ({ analysis, hasPlus, sentenceId }) => {
+const SoundLayer = ({ analysis, hasPlus, sentenceId, auto = false }) => {
     const result = useMemo(
         () => pronounce(analysis?.sentence?.original || '', analysis?.components || []),
         [analysis]
@@ -81,7 +81,7 @@ const SoundLayer = ({ analysis, hasPlus, sentenceId }) => {
             {(hasPlus || locked.length === 0) && karaoke}
 
             {locked.length > 0 && (
-                <PlusGate layer="sound" title={`${locked.length} more sound ${locked.length === 1 ? 'change' : 'changes'} in this sentence`}>
+                <PlusGate layer="sound" auto={auto} title={`${locked.length} more sound ${locked.length === 1 ? 'change' : 'changes'} in this sentence`}>
                     Plus explains every sound change on every sentence, and lets you play along and shadow it out loud.
                 </PlusGate>
             )}
