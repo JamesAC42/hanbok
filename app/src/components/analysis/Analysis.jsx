@@ -284,7 +284,8 @@ const Analysis = ({
                             analysis={analysis}
                             language={originalLanguage}
                             sentenceKey={shareKey || sentenceId || analysis.sentence.original}
-                            sentenceId={isLyric ? null : sentenceId} />
+                            sentenceId={isLyric ? null : sentenceId}
+                            autoPreview={!isLyric} />
                     </div>
                     
                     {/* Next steps (shown here when the side column is a bottom sheet) */}
