@@ -183,6 +183,7 @@
 
 .planCard {
     position: relative;
+    min-width: 0;
     display: grid;
     grid-row: span 4;
     grid-template-rows: subgrid;
@@ -434,6 +435,10 @@
 .whyUpgradeCard {
     @include bp-card;
     padding: 1.25rem 1.3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
 
     --tile: var(--bp-read-soft);
     --tile-line: var(--bp-read-line);
@@ -822,7 +827,20 @@
 // Spot illustration on the Why upgrade cards (public/images/topics/why-*.webp).
 .whyUpgradeArt {
     display: block;
+    // Same box for every card, so the headings line up.
     width: 8rem;
-    height: auto;
-    margin: -.25rem 0 .5rem;
+    height: 6.25rem;
+    object-fit: contain;
+    margin: -.25rem auto .5rem;
+}
+
+// After the plan colours (bp-press sets nowrap and wide padding): long labels
+// like "Try Plus free for 7 days" wrap onto two lines on narrow cards instead
+// of running past the edges.
+.planButton {
+    box-sizing: border-box;
+    padding-inline: 1rem;
+    line-height: 1.2;
+    white-space: normal;
+    text-wrap: balance;
 }
