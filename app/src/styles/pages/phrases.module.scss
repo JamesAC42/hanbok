@@ -194,3 +194,23 @@
 
     @media (min-width: 900px) { width: 7rem; }
 }
+
+// /korean-words: bigger tiles, each with its spot illustration on top.
+.listGrid {
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 520px) { grid-template-columns: 1fr 1fr; gap: .65rem; }
+}
+
+.listTile {
+    padding: 1rem 1.1rem 1.1rem;
+}
+
+.listArt {
+    display: block;
+    width: 100%;
+    max-width: 10rem;
+    height: auto;
+    margin: 0 auto .6rem;
+}

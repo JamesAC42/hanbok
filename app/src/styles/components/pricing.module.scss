@@ -818,3 +818,11 @@
     font-weight: 800;
     color: var(--t-plus);
 }
+
+// Spot illustration on the Why upgrade cards (public/images/topics/why-*.webp).
+.whyUpgradeArt {
+    display: block;
+    width: 8rem;
+    height: auto;
+    margin: -.25rem 0 .5rem;
+}

@@ -141,6 +141,7 @@ export default async function LearnArticle({ params }) {
                                     {more.map(({ meta: m }) => (
                                         <li key={m.slug}>
                                             <Link href={`/learn/${m.slug}`} className={`${styles.card} ${styles[`tone_${m.color}`] || ''}`}>
+                                                {m.topic && <img src={`/images/topics/${m.topic}.webp`} alt="" width="160" height="125" loading="lazy" className={styles.moreArt} />}
                                                 <span className={styles.cardTitle} lang={m.language}>{m.shortTitle}</span>
                                                 <span className={styles.cardDek}>{m.description.split('. ')[0].replace(/\.$/, '')}.</span>
                                                 <span className={styles.cardMeta}>{m.level} · {m.minutes} min</span>

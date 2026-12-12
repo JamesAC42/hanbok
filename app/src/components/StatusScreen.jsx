@@ -4,11 +4,13 @@ import styles from '@/styles/components/statusscreen.module.scss';
 
 // Full-page message used by not-found, error and loading screens:
 // Kkachi, a short title, one sentence and the next step.
-const StatusScreen = ({ pose = 'think', title, text, children, live = false }) => (
+const StatusScreen = ({ pose = 'think', art, title, text, children, live = false }) => (
     <main className={styles.screen} aria-live={live ? 'polite' : undefined}>
         <Link href="/" className={styles.logo} aria-label="Hanbok home">hanbok</Link>
         <div className={styles.card}>
-            <Mascot pose={pose} size={120} motion="bob" className={styles.mascot} />
+            {art
+                ? <img src={`/images/topics/${art}.webp`} alt="" width="200" height="160" className={styles.art} />
+                : <Mascot pose={pose} size={120} motion="bob" className={styles.mascot} />}
             {title && <h1 className={styles.title}>{title}</h1>}
             {text && <p className={styles.text}>{text}</p>}
             {children && <div className={styles.actions}>{children}</div>}

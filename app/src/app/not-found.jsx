@@ -9,7 +9,7 @@ export const metadata = {
 export default function NotFound() {
     return (
         <StatusScreen
-            pose="think"
+            art="notfound"
             title="Page not found"
             text="This page doesn't exist, or it has moved."
         >

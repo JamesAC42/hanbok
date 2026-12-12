@@ -202,6 +202,11 @@
 .empty,
 .unavailable {
     @include bp-card;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: .5rem;
     margin: 0;
     padding: 1.25rem 1.5rem;
     font-weight: 700;
@@ -1521,4 +1526,12 @@
     height: auto;
     object-fit: contain;
     margin-bottom: .25rem;
+}
+
+.heroArt {
+    flex-shrink: 0;
+    width: 6rem;
+    height: auto;
+
+    @media (min-width: 900px) { width: 7.5rem; }
 }
