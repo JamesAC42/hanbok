@@ -17,6 +17,7 @@ import EditCardModal from '@/components/cards/EditCardModal';
 import StudyStatsDisplay from '@/components/StudyStatsDisplay';
 import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
+import { deckArt } from '@/lib/deckArt';
 import { use } from 'react';
 
 const DeckView = ({ params }) => {
@@ -568,14 +569,11 @@ const DeckView = ({ params }) => {
                             <MaterialSymbolsArrowBackRounded />
                         </button>
 
+                        {deck && <img className={deckStyles.headerArt} src={deckArt(deck.language)} alt="" width="160" height="125" />}
+
                         <div className={deckStyles.titleBlock}>
                             {deck && <span className={deckStyles.eyebrow}>{t('cards.deckTitle')}</span>}
                             <h1 className={deckStyles.deckName}>
-                                {deck && (
-                                    <span className={deckStyles.languageIcon}>
-                                        {getIcon(deck.language)}
-                                    </span>
-                                )}
                                 <span className={deckStyles.deckNameText}>{deck ? deck.name : t('cards.deckTitle')}</span>
                             </h1>
                         </div>

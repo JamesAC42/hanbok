@@ -51,6 +51,7 @@ export default function SpeakHistoryPage() {
                 {isAuthenticated && rows === null && !error && <div className={styles.shimmerBox}><span /><span /><span /></div>}
                 {rows && rows.length === 0 && (
                     <div className={styles.empty}>
+                        <img src="/images/topics/speakhist.webp" alt="" width="160" height="128" className={styles.emptyArt} />
                         No conversations yet. Your calls, their transcripts and notes will show up here.
                         <Link className={styles.againBtn} href="/speak">Start a conversation</Link>
                     </div>

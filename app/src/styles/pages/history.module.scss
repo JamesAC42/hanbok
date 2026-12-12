@@ -20,6 +20,14 @@ $purple-text: color-mix(in srgb, var(--bp-purple) 68%, var(--foreground));
 
 .libraryHeader {
     margin-bottom: 1.1rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+    column-gap: 1rem;
+    align-items: center;
+
+    > * { grid-column: 2; }
+    > .libraryHeaderArt { grid-column: 1; grid-row: 1 / span 2; }
 
     h1.pageTitle {
         margin: 0;
@@ -763,4 +771,19 @@ $purple-text: color-mix(in srgb, var(--bp-purple) 68%, var(--foreground));
     font-size: .76rem;
     font-weight: 800;
     color: var(--foreground);
+}
+
+// Spot illustration in an empty state (public/images/topics/*.webp).
+.libraryEmptyArt {
+    width: 8.5rem;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: .25rem;
+}
+
+.libraryHeaderArt {
+    width: 6.5rem;
+    height: auto;
+
+    @media (max-width: 600px) { width: 4.75rem; }
 }

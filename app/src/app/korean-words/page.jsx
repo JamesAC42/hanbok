@@ -19,6 +19,13 @@ export const metadata = {
 // A tile shows the first headline word only ("월요일", not the whole list).
 const first = (text) => text.split(/[,/…]/)[0].trim();
 
+// Spot illustration per list (public/images/topics/wl-*.webp).
+const LIST_ART = {
+    numbers: 'wl-numbers', 'days-of-the-week': 'wl-days', months: 'wl-months', colors: 'wl-colors',
+    family: 'wl-family', animals: 'wl-animals', weather: 'wl-weather', 'texting-slang': 'wl-texting',
+    'swear-words': 'wl-swear',
+};
+
 export default function KoreanWordsIndex() {
     const itemList = buildItemList({
         name: 'Korean word lists',
@@ -53,10 +60,11 @@ export default function KoreanWordsIndex() {
                 </div>
             </header>
             <section className={own.group}>
-                <ul className={own.grid}>
+                <ul className={`${own.grid} ${own.listGrid}`}>
                     {wordLists.map((l) => (
                         <li key={l.slug}>
-                            <Link href={wordListHref(l)} className={own.tile}>
+                            <Link href={wordListHref(l)} className={`${own.tile} ${own.listTile}`}>
+                                {LIST_ART[l.slug] && <img src={`/images/topics/${LIST_ART[l.slug]}.webp`} alt="" width="160" height="125" loading="lazy" className={own.listArt} />}
                                 <span className={own.tileSay}>{l.topic}</span>
                                 <span className={own.tileKo} lang="ko">{first(l.answer.ko)}</span>
                                 <span className={own.tileRom}>{first(l.answer.roman)}</span>

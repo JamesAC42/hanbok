@@ -12,7 +12,7 @@ export default function Error({ error, reset }) {
 
     return (
         <StatusScreen
-            pose="think"
+            art="error"
             title="Something went wrong"
             text="This page hit a problem, so please try again."
         >

@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import LearnShell from '@/components/learn/LearnShell';
+import GroupHead from '@/components/learn/GroupHead';
 import Tiger from '@/components/Tiger';
 import { phrases, phraseHref, CATEGORIES } from '@/content/phrases';
 import { JsonLd, SITE_URL } from '@/lib/seo';
@@ -57,8 +58,7 @@ export default function PhrasesIndex() {
             </nav>
             {groups.map((g) => (
                 <section key={g.key} id={g.key} className={own.group}>
-                    <h2 className={styles.sectionTitle}>{g.title}</h2>
-                    <p className={own.groupDek}>{g.dek}</p>
+                    <GroupHead hub="phrases" group={g} />
                     <ul className={own.grid}>
                         {g.items.map((p) => (
                             <li key={p.slug}>

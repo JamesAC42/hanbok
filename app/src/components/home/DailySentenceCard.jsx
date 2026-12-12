@@ -35,6 +35,7 @@ const DailySentenceCard = ({ streak }) => {
 
     return (
         <section className={`${styles.card} ${styles.dailyCard}`} aria-labelledby="daily-heading">
+            <img className={styles.dailyArt} src="/images/topics/daily.webp" alt="" width="160" height="125" />
             <h2 id="daily-heading" className={styles.cardTitle}>Sentence of the day</h2>
             <p className={styles.dailyText} lang="ko">{sentence.text}</p>
             <p className={styles.dailyGist}>{sentence.gist}</p>

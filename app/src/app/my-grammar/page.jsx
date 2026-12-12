@@ -64,7 +64,10 @@ const LevelPanel = ({ level, group, hereId, font, guides }) => {
     return (
         <section className={styles.levelPanel} aria-label={`Level ${level}`}>
             <header className={styles.levelHead}>
-                <span className={styles.levelNumber}>{level}</span>
+                <span className={styles.levelArtWrap}>
+                    <img className={styles.levelArt} src={`/images/topics/lvl${Math.min(5, Math.max(1, level))}.webp`} alt="" width="160" height="125" />
+                    <span className={styles.levelNumber}>{level}</span>
+                </span>
                 <span className={styles.levelTitle}>
                     <b>Level {level}</b>
                     {LEVEL_NAMES[level] || ''}

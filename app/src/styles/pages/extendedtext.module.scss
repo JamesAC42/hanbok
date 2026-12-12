@@ -375,3 +375,20 @@
 
 .recentStatus { font-size: .82rem; font-weight: 800; color: var(--bp-read-d); }
 .recentStatusDone { font-size: .82rem; font-weight: 800; color: var(--bp-und-d); }
+
+// Spot illustrations: paragraph art in the header, one per "What you get" row.
+.heroArt {
+    flex: none;
+    width: 9rem;
+    height: auto;
+    margin-left: auto;
+
+    @media (max-width: 900px) { display: none; }
+}
+
+.benefitArt {
+    flex: none;
+    width: 4rem;
+    height: auto;
+    margin-top: -.15rem;
+}

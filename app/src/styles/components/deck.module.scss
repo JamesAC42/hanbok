@@ -573,3 +573,12 @@
     display: none;
   }
 }
+
+// Deck illustration by language (lib/deckArt.js), between the back button and the title.
+.headerArt {
+  flex: none;
+  width: 5.5rem;
+  height: auto;
+
+  @media (max-width: 600px) { width: 4rem; }
+}

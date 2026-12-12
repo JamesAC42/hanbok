@@ -45,7 +45,7 @@ export default function LyricsHub({ lyrics, unavailable }) {
     return (
         <>
             <div className={styles.lyricsHero}>
-                <span className={styles.heroIcon}><IcSharpQueueMusic /></span>
+                <img className={styles.heroArt} src="/images/topics/lyrics.webp" alt="" width="160" height="125" />
                 <div>
                     <h1 className={styles.heroTitle}>{t('lyrics.title', 'Lyrics')}</h1>
                     <p className={styles.heroSubtitle}>
@@ -95,6 +95,7 @@ export default function LyricsHub({ lyrics, unavailable }) {
 
                     {unavailable ? (
                         <p className={styles.unavailable} role="status">
+                            <img className={styles.emptyArt} src="/images/topics/lyrics.webp" alt="" width="160" height="125" loading="lazy" />
                             {t('lyrics.status.unavailable', 'Songs could not be loaded just now. Refresh this page in a moment.')}
                         </p>
                     ) : (
@@ -142,7 +143,10 @@ export default function LyricsHub({ lyrics, unavailable }) {
                             </h2>
 
                             {songs.length === 0 ? (
-                                <p className={styles.empty}>{t('lyrics.filters.none', 'No songs match that search.')}</p>
+                                <p className={styles.empty}>
+                                    <img className={styles.emptyArt} src="/images/topics/questions.webp" alt="" width="160" height="125" loading="lazy" />
+                                    {t('lyrics.filters.none', 'No songs match that search.')}
+                                </p>
                             ) : (
                                 <div className={styles.lyricsList}>
                                     {groups.map((group) => {

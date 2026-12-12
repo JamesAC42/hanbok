@@ -14,19 +14,6 @@ import { track } from '@/lib/analytics';
 import getFontClass from '@/lib/fontClass';
 import styles from '@/styles/pages/extendedtext.module.scss';
 
-const BookIcon = () => (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M2 4h8a4 4 0 0 1 2 2v14a3 3 0 0 0-3-3H2z" /><path d="M22 4h-8a4 4 0 0 0-2 2v14a3 3 0 0 1 3-3h7z" /></svg>
-);
-const BulbIcon = () => (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18h6" /><path d="M10 22h4" /><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z" /></svg>
-);
-const BookmarkIcon = () => (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z" /></svg>
-);
-const CheckIcon = () => (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4" /><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
-);
-
 export default function ExtendedTextPage() {
     const router = useRouter();
     const { user, isAuthenticated, loading } = useAuth();
@@ -132,6 +119,7 @@ export default function ExtendedTextPage() {
                         <h1>{t('reader.paste_title')}</h1>
                         <p>{t('reader.paste_description')}</p>
                     </div>
+                    <img className={styles.heroArt} src="/images/topics/paragraph.webp" alt="" width="160" height="125" />
                 </header>
 
                 <div className={styles.layout}>
@@ -237,19 +225,19 @@ export default function ExtendedTextPage() {
                         <div className={styles.sideCard}>
                             <h2>{t('reader.what_you_get')}</h2>
                             <div className={styles.benefit}>
-                                <span className={`${styles.benefitIcon} ${styles.tintRead}`}><BookIcon /></span>
+                                <img className={styles.benefitArt} src="/images/topics/reader.webp" alt="" width="160" height="125" />
                                 <div><strong>{t('reader.benefit_read_title')}</strong><p>{t('reader.benefit_read')}</p></div>
                             </div>
                             <div className={styles.benefit}>
-                                <span className={`${styles.benefitIcon} ${styles.tintUnd}`}><BulbIcon /></span>
+                                <img className={styles.benefitArt} src="/images/topics/why-analysis.webp" alt="" width="160" height="125" />
                                 <div><strong>{t('reader.benefit_grammar_title')}</strong><p>{t('reader.benefit_grammar')}</p></div>
                             </div>
                             <div className={styles.benefit}>
-                                <span className={`${styles.benefitIcon} ${styles.tintKeep}`}><BookmarkIcon /></span>
+                                <img className={styles.benefitArt} src="/images/topics/cards.webp" alt="" width="160" height="125" />
                                 <div><strong>{t('reader.benefit_keep_title')}</strong><p>{t('reader.benefit_keep')}</p></div>
                             </div>
                             <div className={styles.benefit}>
-                                <span className={`${styles.benefitIcon} ${styles.tintRev}`}><CheckIcon /></span>
+                                <img className={styles.benefitArt} src="/images/topics/quiz.webp" alt="" width="160" height="125" />
                                 <div><strong>{t('reader.benefit_quiz_title')}</strong><p>{t('reader.benefit_quiz')}</p></div>
                             </div>
                         </div>

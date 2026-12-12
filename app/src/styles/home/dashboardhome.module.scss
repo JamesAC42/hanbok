@@ -1370,3 +1370,13 @@ a.statTile {
     cursor: pointer;
     &:hover { text-decoration: underline; }
 }
+
+// Spot illustration on the Sentence of the day card.
+.dailyArt {
+    float: right;
+    width: 6.5rem;
+    height: auto;
+    margin: -.4rem -.4rem .25rem .75rem;
+
+    @media (min-width: 900px) { width: 8rem; }
+}

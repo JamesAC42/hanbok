@@ -188,3 +188,10 @@
 
     &:hover { text-decoration: underline; }
 }
+
+// Deck illustration by language (lib/deckArt.js).
+.deckArt {
+    flex: none;
+    width: 5rem;
+    height: auto;
+}

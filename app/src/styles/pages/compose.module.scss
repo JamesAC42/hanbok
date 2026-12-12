@@ -719,3 +719,13 @@
     &[data-tone="keep"] { border-left-color: var(--bp-keep) !important; }
     &[data-tone="rev"] { border-left-color: var(--bp-rev) !important; }
 }
+
+// Spot illustration on each "What to write" card. Hidden on phones, where the cards stack.
+.sourceArt {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: 7rem;
+    height: auto;
+    margin-bottom: .2rem;
+    @media screen and (max-width: 725px) { display: none; }
+}

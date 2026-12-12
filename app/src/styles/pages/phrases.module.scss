@@ -174,3 +174,43 @@
     font-weight: 500;
     color: var(--bp-ink2);
 }
+
+// Section header with a spot illustration (components/learn/GroupHead.jsx).
+.groupHead {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0 1rem;
+
+    h2 { margin: 0 0 .35rem; }
+    .groupDek { margin: 0; }
+}
+
+.groupArt {
+    flex: 0 0 auto;
+    width: 5.5rem;
+    height: auto;
+    object-fit: contain;
+
+    @media (min-width: 900px) { width: 7rem; }
+}
+
+// /korean-words: bigger tiles, each with its spot illustration on top.
+.listGrid {
+    grid-template-columns: repeat(auto-fill, minmax(13.5rem, 1fr));
+    gap: 1rem;
+
+    @media (max-width: 520px) { grid-template-columns: 1fr 1fr; gap: .65rem; }
+}
+
+.listTile {
+    padding: 1rem 1.1rem 1.1rem;
+}
+
+.listArt {
+    display: block;
+    width: 100%;
+    max-width: 10rem;
+    height: auto;
+    margin: 0 auto .6rem;
+}

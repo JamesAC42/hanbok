@@ -202,6 +202,11 @@
 .empty,
 .unavailable {
     @include bp-card;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: .5rem;
     margin: 0;
     padding: 1.25rem 1.5rem;
     font-weight: 700;
@@ -1516,4 +1521,20 @@
             text-decoration: underline;
         }
     }
+}
+
+// Spot illustration in an empty state (public/images/topics/*.webp).
+.emptyArt {
+    width: 8.5rem;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: .25rem;
+}
+
+.heroArt {
+    flex-shrink: 0;
+    width: 6rem;
+    height: auto;
+
+    @media (min-width: 56.25rem) { width: 7.5rem; }
 }

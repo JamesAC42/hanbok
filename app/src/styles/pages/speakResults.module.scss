@@ -271,3 +271,11 @@
     .surveyNote { flex: 1; min-width: 0; resize: none; }
     .surveySend { flex: none; }
 }
+
+// Spot illustration in an empty state (public/images/topics/*.webp).
+.emptyArt {
+    width: 8.5rem;
+    height: auto;
+    object-fit: contain;
+    margin-bottom: .25rem;
+}
