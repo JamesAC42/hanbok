@@ -57,6 +57,7 @@ const payersFrom = ({ people, cohorts, recent, now }) => {
             language: p.language || null,
             heardFrom: p.heardFrom || null,
             source: p.source || null,
+            button: p.button || null,
             country: p.country || null,
             coupon: !!p.coupon,
         }))
@@ -70,6 +71,7 @@ const payersFrom = ({ people, cohorts, recent, now }) => {
         country: countBy(list, 'country'),
         heardFrom: countBy(list, 'heardFrom'),
         source: countBy(list, 'source'),
+        button: countBy(list, 'button'),
         plan: countBy(list, 'plan'),
     });
     return {
@@ -153,6 +155,10 @@ const buildPayers = async (db, { now = Date.now(), recentSince = new Date('2026-
             language: usage.language || null,
             heardFrom: user?.attribution?.heardFrom || null,
             source: sourceOf(user?.attribution),
+            // The button that started this subscription's checkout (createCheckoutSession tags)
+            button: first.metadata?.checkoutSource
+                ? [first.metadata.checkoutSource, first.metadata.checkoutPlacement].filter(Boolean).join(':')
+                : null,
             country: card?.country || customer.address?.country || null,
             coupon: !!(first.discount || first.discounts?.length),
         };

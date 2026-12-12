@@ -184,7 +184,7 @@ const Pricing = () => {
                 headers: {
                     'Content-Type': 'application/json',
                 },
-                body: JSON.stringify({ priceId }),
+                body: JSON.stringify({ priceId, source: 'pricing' }),
                 credentials: 'include'
             });
 
