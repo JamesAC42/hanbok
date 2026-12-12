@@ -6,7 +6,7 @@ import styles from '@/styles/components/pagelayout.module.scss';
 import cardsStyles from '@/styles/components/cards.module.scss';
 import Image from 'next/image';
 import { useLanguage } from '@/contexts/LanguageContext';
-import FlashcardsFeature from '@/components/FlashcardsFeature';
+import EmptyReview from '@/components/review/EmptyReview';
 import Dashboard from '@/components/Dashboard';
 import Link from 'next/link';
 import Mascot from '@/components/Mascot';
@@ -24,6 +24,7 @@ const Cards = () => {
     const [decks, setDecks] = useState([]);
     const [loadingContent, setLoadingContent] = useState(true);
     const [error, setError] = useState(null);
+    const [reload, setReload] = useState(0);
     const { t, getIcon, supportedAnalysisLanguages } = useLanguage();
     const { progress } = useProgress(isAuthenticated && !loading, 14);
     
@@ -71,7 +72,7 @@ const Cards = () => {
         if (isAuthenticated && !loading) {
             fetchDecks();
         }
-    }, [isAuthenticated, loading, supportedAnalysisLanguages, t]);
+    }, [isAuthenticated, loading, supportedAnalysisLanguages, t, reload]);
 
     const handleDeckClick = (deckId) => {
         router.push(`/cards/${deckId}`);
@@ -88,9 +89,7 @@ const Cards = () => {
 
         if (decks.length === 0) {
             return (
-                <div className={cardsStyles.noDecks}>
-                    <FlashcardsFeature />
-                </div>
+                <EmptyReview onWordsAdded={() => setReload((n) => n + 1)} />
             );
         }
 
