@@ -16,8 +16,22 @@ const trialCheckoutMessage = (days) => (days > REMINDER_DAYS
     ? `You won't be charged today. We'll email you ${REMINDER_DAYS} days before your ${days}-day trial ends, and you can cancel anytime from your Hanbok profile.`
     : `You won't be charged today. You can cancel anytime from your Hanbok profile before your ${days}-day trial ends.`);
 
+// Which button started the checkout (e.g. layerGate, trialCard) and where it
+// sat (e.g. map, sidebar). Saved on the session and the subscription so a paid
+// subscriber can be traced back to the button (admin payers: `button`).
+const tag = (value) => (typeof value === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(value) ? value : null);
+const checkoutTags = (body = {}) => {
+    const tags = {};
+    const source = tag(body.source);
+    const placement = tag(body.placement);
+    if (source) tags.checkoutSource = source;
+    if (placement) tags.checkoutPlacement = placement;
+    return tags;
+};
+
 const createCheckoutSession = async (req, res) => {
     const { priceId } = req.body;
+    const tags = checkoutTags(req.body);
     const userId = req.session.user.userId;
 
     console.log('Creating checkout session for user:', userId);
@@ -48,7 +62,8 @@ const createCheckoutSession = async (req, res) => {
                 quantity: 1,
             }],
             metadata: {
-                priceId: priceId
+                priceId: priceId,
+                ...tags,
             },
             allow_promotion_codes: true,
             success_url: 'https://hanbokstudy.com/success?session_id={CHECKOUT_SESSION_ID}',
@@ -134,6 +149,13 @@ const createCheckoutSession = async (req, res) => {
             }
         }
 
+        if (isSubscription && Object.keys(tags).length) {
+            sessionConfig.subscription_data = {
+                ...(sessionConfig.subscription_data || {}),
+                metadata: { ...(sessionConfig.subscription_data?.metadata || {}), ...tags },
+            };
+        }
+
         const session = await stripe.checkout.sessions.create(sessionConfig);
 
         console.log('Created session with ID:', session.id);
@@ -147,3 +169,4 @@ const createCheckoutSession = async (req, res) => {
 
 module.exports = createCheckoutSession;
 module.exports.trialCheckoutMessage = trialCheckoutMessage;
+module.exports.checkoutTags = checkoutTags;

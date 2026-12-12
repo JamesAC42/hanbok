@@ -55,7 +55,12 @@ export const startCheckout = async (priceId, extra = {}) => {
         const response = await fetch('/api/create-checkout-session', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ priceId }),
+            // Saved on the Stripe subscription, so a payer can be traced to the button.
+            body: JSON.stringify({
+                priceId,
+                source: extra.offer || extra.from || (extra.resumed ? 'resume' : undefined),
+                placement: extra.layer || extra.where || undefined,
+            }),
             credentials: 'include',
         });
         const { url } = await response.json();

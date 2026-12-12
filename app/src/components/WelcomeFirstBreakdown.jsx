@@ -21,6 +21,13 @@ const FALLBACK = {
 
 // Already analyzing, or on the way to pay: leave them be.
 const SKIP_PATHS = ['/analyze', '/sentence', '/pricing', '/extended-text'];
+const onSkipPath = (path) => SKIP_PATHS.some((p) => (path || '').startsWith(p));
+
+// Broke down a sentence while signed out (lib/anonSentences): they already
+// know what a breakdown is, and are usually on their way back to it.
+const analyzedSignedOut = () => {
+    try { return JSON.parse(localStorage.getItem('hanbok_anon_sentences') || '[]').length > 0; } catch { return false; }
+};
 
 export default function WelcomeFirstBreakdown() {
     const { user } = useAuth();
@@ -32,7 +39,7 @@ export default function WelcomeFirstBreakdown() {
     useEffect(() => {
         if (!user?.userId) return;
         if (!takeNewSignup()) return;
-        if (SKIP_PATHS.some((p) => pathname.startsWith(p))) return;
+        if (onSkipPath(pathname) || analyzedSignedOut()) return;
         try { if (localStorage.getItem('hanbok_pending_checkout')) return; } catch {}
         const ctx = readContextSentence();
         const lang = ctx?.lang || language || 'ko';
@@ -41,10 +48,13 @@ export default function WelcomeFirstBreakdown() {
             ? { text: ctx.text, lang, source: ctx.source || 'context', trialDays: user.plusTrialWaitingDays || 0 }
             : { text: fallback.text, en: fallback.en, lang, source: 'example', trialDays: user.plusTrialWaitingDays || 0 };
         // Let the sign-in toasts land first.
+        // Sign-up usually happens on /login, which then sends them back to the
+        // page they came from: check where they are by the time it would show.
         const timer = setTimeout(() => {
+            if (onSkipPath(window.location.pathname)) return;
             setOffer(next);
             track('welcome_breakdown_view', { source: next.source });
-        }, 800);
+        }, 1200);
         return () => clearTimeout(timer);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user?.userId]);
