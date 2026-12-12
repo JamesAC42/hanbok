@@ -28,7 +28,7 @@ const ENDPOINTS = {
 
 const EMPTY_STATES = {
   history: {
-    art: 'library',
+    art: 'why-analysis',
     text: 'Nothing here yet. Every sentence and paragraph you analyze is kept here so you can come back to it.',
     action: 'Analyze a sentence',
     href: '/analyze',
@@ -811,6 +811,7 @@ export default function Library({ initialTab = 'history' }) {
       <div className={styles.historyContainer}>
         <div className={styles.historyContent}>
           <header className={styles.libraryHeader}>
+            <img className={styles.libraryHeaderArt} src="/images/topics/library.webp" alt="" width="160" height="125" />
             <h1 className={styles.pageTitle}>Library</h1>
             <p className={styles.librarySubtitle}>
               {TABS.find(x => x.key === tab).title}

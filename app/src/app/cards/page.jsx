@@ -13,6 +13,7 @@ import Mascot from '@/components/Mascot';
 import useProgress from '@/hooks/useProgress';
 import { WeekStrip } from '@/components/home/ActivityCharts';
 import reviewStyles from '@/styles/pages/review.module.scss';
+import { deckArt } from '@/lib/deckArt';
 
 const SECONDS_PER_CARD = 8;
 const plural = (n, word) => `${n} ${n === 1 ? word : `${word}s`}`;
@@ -141,7 +142,7 @@ const Cards = () => {
                         return (
                             <div key={deck.id} className={reviewStyles.deck}>
                                 <div className={reviewStyles.deckTop}>
-                                    <span className={reviewStyles.deckIcon}>{getIcon(deck.language)}</span>
+                                    <img className={reviewStyles.deckArt} src={deckArt(deck.language)} alt="" width="160" height="125" />
                                     <div>
                                         <div className={reviewStyles.deckName}>{deck.name}</div>
                                         <div className={reviewStyles.deckMeta}>

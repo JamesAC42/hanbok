@@ -19,9 +19,9 @@ const LEVELS = [
     { id: 'advanced', label: 'Advanced' },
 ];
 const SOURCES = [
-    { id: 'level', title: 'New sentences', body: 'Written for your level. They use words you saved and the mistakes you made last time.' },
-    { id: 'grammar', title: 'My saved grammar', body: 'One sentence per grammar point you saved, so you have to use it yourself.', needs: 'grammar' },
-    { id: 'mine', title: 'My analyzed sentences', body: 'Sentences you broke down before, given back in English. Write the original again.', needs: 'mine' },
+    { id: 'level', art: 'compose-new', title: 'New sentences', body: 'Written for your level. They use words you saved and the mistakes you made last time.' },
+    { id: 'grammar', art: 'mygrammar', title: 'My saved grammar', body: 'One sentence per grammar point you saved, so you have to use it yourself.', needs: 'grammar' },
+    { id: 'mine', art: 'library', title: 'My analyzed sentences', body: 'Sentences you broke down before, given back in English. Write the original again.', needs: 'mine' },
 ];
 const PLAN_NAMES = ['Free', 'Basic', 'Plus'];
 const ART = { ja: 'ja' };
@@ -396,6 +396,7 @@ export default function ComposePage() {
                                                 <button key={s.id} type="button" role="radio" aria-checked={source === s.id}
                                                     className={styles.sourceCard} data-on={source === s.id ? 'y' : 'n'} data-locked={locked ? 'y' : 'n'}
                                                     onClick={() => pickSource(s.id)}>
+                                                    <img className={styles.sourceArt} src={`/images/topics/${s.art}.webp`} alt="" width="160" height="125" />
                                                     <span className={styles.radioDot} aria-hidden="true" />
                                                     <b>{s.title}</b>
                                                     <span>{locked ? (s.needs === 'grammar' ? 'Save grammar from a breakdown to use this.' : 'Break down a few sentences to use this.') : s.body}</span>
