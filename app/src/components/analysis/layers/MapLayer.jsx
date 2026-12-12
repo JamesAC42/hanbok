@@ -14,6 +14,8 @@ const MapLayer = ({ analysis, language, hasPlus, auto = false }) => {
     const groups = useMemo(() => buildMap(analysis), [analysis]);
     const [active, setActive] = useState(0);
     const font = getFontClass(language);
+    // Japanese and Chinese are written without spaces between words.
+    const sep = language === 'ja' || String(language).startsWith('zh') ? '' : ' ';
 
     if (!groups) {
         return (
@@ -38,14 +40,14 @@ const MapLayer = ({ analysis, language, hasPlus, auto = false }) => {
                         aria-pressed={active === i}
                         onClick={() => setActive(i)}
                     >
-                        <span className={`${styles.mapWords} ${font}`}>{g.words.join(' ')}</span>
+                        <span className={`${styles.mapWords} ${font}`}>{g.words.join(sep)}</span>
                         <span className={styles.mapRole}>{g.role || 'Part'}</span>
                     </button>
                 ))}
             </div>
 
             <div className={styles.explain}>
-                <b className={font}>{current.words.join(' ')}</b>
+                <b className={font}>{current.words.join(sep)}</b>
                 {canSee(active)
                     ? <p>{current.role ? `${current.role}: ` : ''}{current.gloss || 'No note for this part.'}</p>
                     : <p className={styles.muted}>{current.role ? `${current.role}: ` : ''}Plus shows what each phrase means.</p>}
@@ -54,7 +56,7 @@ const MapLayer = ({ analysis, language, hasPlus, auto = false }) => {
             {hasPlus && groups.some(g => g.gloss) && (
                 <p className={styles.mapRead}>
                     <span className={styles.rowLabel}>Read it as</span>{' '}
-                    {groups.map(g => g.gloss || g.words.join(' ')).join(' · ')}
+                    {groups.map(g => g.gloss || g.words.join(sep)).join(' · ')}
                 </p>
             )}
 
@@ -63,7 +65,7 @@ const MapLayer = ({ analysis, language, hasPlus, auto = false }) => {
                 <p className={`${styles.mapRead} ${styles.mapReadLocked}`}>
                     <span className={styles.rowLabel}>Read it as</span>{' '}
                     <span className={styles.blurred} aria-hidden="true">
-                        {groups.map(g => g.gloss || g.words.join(' ')).join(' · ')}
+                        {groups.map(g => g.gloss || g.words.join(sep)).join(' · ')}
                     </span>
                     <span className={styles.plusBadge}>Plus</span>
                 </p>

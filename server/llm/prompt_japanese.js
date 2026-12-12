@@ -135,6 +135,13 @@ For valid input:
         "note": "cultural context in ${SupportedLanguages[translationLanguage]}",
         "importance": "importance level in ${SupportedLanguages[translationLanguage]}"
       }
+    ],
+    "chunks": [
+      {
+        "components": ["indices of the components in this chunk, in sentence order"],
+        "role": "1-3 word label in ${SupportedLanguages[translationLanguage]} for the chunk's job, e.g. When, Where, Who, What, How, Why, Topic, Condition, Describes, Main verb",
+        "gloss": "what this chunk means, in ${SupportedLanguages[translationLanguage]}"
+      }
     ]
   }
 }
@@ -167,6 +174,7 @@ Important notes for the response:
 11. It is EXTREMELY important that the text, dictionary_form, and reading fields are populated for every single component.
 12. When constructing components, include compound expressions as a single component when appropriate (e.g., お願いします should be a single component).
 13. DO NOT INCLUDE PUNCTUATION IN THE COMPONENTS.
+14. Chunks group the components into the phrases a native speaker hears (a time phrase, the topic with は, the object with its modifiers and particle, the main verb with its auxiliaries and sentence-ending particles). Every component belongs to exactly one chunk and chunks follow sentence order. A single word is one chunk.
 
 Important note for Japanese analysis:
 1. Always include the reading field for each component with the proper hiragana/katakana.
