@@ -30,6 +30,52 @@
     font-size: .8rem;
 }
 
+// Phones: one scrolling row of tabs instead of a stack of full-width rows,
+// so the open layer stays close to the breakdown.
+@media (max-width: 40rem) {
+    .layerRow {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: .4rem;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar { display: none; }
+    }
+
+    .rowLabel,
+    .layerTab {
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .layerTab {
+        padding: .5rem .75rem;
+        font-size: .74rem;
+    }
+
+    // The lock: mascot above the text so the copy gets the full width.
+    .gate {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .6rem;
+
+        > :first-child { align-self: flex-start; }
+    }
+
+    .gateBody {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .gateButton {
+        align-self: stretch;
+        box-sizing: border-box;
+        max-width: 100%;
+        text-align: center;
+        white-space: normal;
+    }
+}
+
 .layerTabOpen {
     border-color: var(--bp-read);
     background: var(--bp-read-soft);
@@ -374,6 +420,19 @@
     font-size: .92rem;
     font-weight: 600;
     line-height: 1.5;
+}
+
+.mapReadLocked {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem;
+}
+
+.blurred {
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
 }
 
 // Ask Horangi
