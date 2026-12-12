@@ -233,3 +233,72 @@ li:last-child .check {
     from { opacity: 0; transform: translate(-50%, 24px); }
     to { opacity: 1; transform: translate(-50%, 0); }
 }
+
+// Trial offer beside the breakdown (components/analysis/TrialCard).
+.trial {
+    @include bp-card;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .55rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border-color: var(--bp-read-line);
+    background: color-mix(in srgb, var(--bp-read) 6%, var(--background));
+    color: var(--foreground);
+}
+
+.trialPill {
+    @include bp-label;
+    padding: .2rem .6rem;
+    border-radius: 99px;
+    background: var(--bp-read);
+    color: #fff;
+}
+
+.trialTitle {
+    @include bp-title;
+    margin: 0;
+    font-size: 1.25rem;
+    color: var(--bp-read-d);
+}
+
+.trialPerks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    font-size: .88rem;
+    font-weight: 600;
+
+    li { display: flex; gap: .5rem; }
+    span { color: var(--bp-read); font-weight: 800; }
+}
+
+.trialButton {
+    @include bp-press(var(--bp-read), var(--bp-read-d));
+    width: 100%;
+    margin-top: .2rem;
+}
+
+.trialFine {
+    margin: 0;
+    font-size: .76rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
+
+.trialHide {
+    align-self: center;
+    border: 0;
+    background: none;
+    padding: .2rem .4rem;
+    font: inherit;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+}
