@@ -184,7 +184,7 @@ export default function MoneyPanel({ days, tz, refreshKey, onForbidden, onLoaded
                             <li key={p.id}>
                                 <PersonRow person={p} onOpenUser={onOpenUser}
                                     side={<>
-                                        <span className={styles.chip}>{p.kind === 'subscription' ? 'Subscription' : 'Pack'}</span>
+                                        <span className={styles.chip}>{p.kind === 'subscription' ? 'Subscription' : p.kind === 'lifetime' ? 'Lifetime' : 'Pack'}</span>
                                         <strong className={styles.amount}>{p.refunded ? 'Refunded' : fmtMoney(p.amount, p.currency, { exact: true })}</strong>
                                         <time dateTime={p.date}>{timeAgo(p.date)}</time>
                                     </>}

@@ -401,12 +401,22 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
             amount: net(c),
             currency: c.currency,
             date: new Date(c.created * 1000),
-            kind: c.invoice ? 'subscription' : 'one-time',
+            kind: chargeKind(c),
             description: c.description || null,
             refunded: !!c.refunded,
             ...who(c.customer, c.billing_details?.email || c.receipt_email),
         })),
     };
+};
+
+// One-time charges are $1 sentence packs or Lifetime Plus. Lifetime charges carry
+// metadata.lifetime since the checkout sets it; older ones are told apart by
+// size (packs are a few dollars, lifetime is $149+).
+const LIFETIME_MIN_CENTS = 5000;
+const chargeKind = (c) => {
+    if (c.invoice) return 'subscription';
+    if (c.metadata?.lifetime === 'true' || (c.amount || 0) >= LIFETIME_MIN_CENTS) return 'lifetime';
+    return 'one-time';
 };
 
 const buildRevenue = async (db, { days, tz = 'UTC' }) => {
@@ -447,4 +457,4 @@ const getRevenue = async (req, res) => {
     }
 };
 
-module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf };
+module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind };
