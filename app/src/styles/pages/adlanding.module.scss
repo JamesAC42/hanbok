@@ -2054,3 +2054,119 @@ $split: 1080px;
     @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 4px);
     justify-self: stretch;
 }
+
+// "Keep it and N words like it": a ready-made flashcard deck with one-tap sign-up.
+.deck {
+    @include bp-card;
+    border-color: var(--bp-keep-line);
+    background: color-mix(in srgb, var(--bp-keep) 7%, var(--background));
+    box-shadow: 0 5px 0 var(--bp-keep-line);
+    padding: 1.2rem;
+    margin-top: 2.5rem;
+
+    // In the sticky rail it has to fit under the paste box on a laptop screen.
+    .phraseRail & { margin-top: 0; padding: 1rem 1.1rem; }
+    .phraseRail & .deckStack, .phraseRail & .deckText { display: none; }
+}
+
+.deckStack {
+    position: relative;
+    height: 6.4rem;
+    margin: 0 auto .9rem;
+    max-width: 13rem;
+
+    span {
+        position: absolute;
+        inset: 0;
+        border-radius: 16px;
+        border: 2px solid var(--bp-keep-line);
+        background: var(--bp-card);
+    }
+}
+
+.deckBack2 { transform: rotate(-7deg) translate(-.6rem, .2rem); opacity: .55; }
+.deckBack1 { transform: rotate(4deg) translate(.5rem, .1rem); opacity: .8; }
+
+.deckFront {
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: .1rem;
+    box-shadow: 0 4px 0 var(--bp-keep-line);
+
+    small {
+        font-size: .62rem;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--bp-keep-d);
+    }
+
+    b { font-family: var(--font-kr-sans); font-size: 1.7rem; font-weight: 900; line-height: 1.15; }
+    i { font-style: normal; font-weight: 700; font-size: .85rem; color: var(--bp-ink2); }
+}
+
+.deckTitle {
+    @include heading;
+    font-size: 1.4rem;
+    line-height: 1.2;
+    margin: 0 0 .35rem;
+
+    span { font-family: var(--font-kr-sans); }
+}
+
+.deckText {
+    margin: 0 0 .8rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bp-ink2);
+}
+
+.deckWords {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+
+    li {
+        display: inline-flex;
+        align-items: baseline;
+        gap: .35rem;
+        padding: .3rem .6rem;
+        border-radius: 99px;
+        background: var(--bp-card);
+        border: 2px solid var(--bp-line);
+        font-size: .8rem;
+        font-weight: 700;
+        color: var(--bp-ink2);
+    }
+
+    b { font-family: var(--font-kr-sans); font-size: .95rem; font-weight: 800; color: var(--foreground); }
+
+    // Words only: the meanings are already on the page.
+    span { display: none; }
+}
+
+.deckGoogle {
+    min-height: 44px;
+    margin-bottom: .6rem;
+    display: flex;
+    justify-content: center;
+}
+
+.deckEmail {
+    display: block;
+    text-align: center;
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--bp-keep-d);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.deckButton {
+    @include bp-press(var(--bp-keep), var(--bp-keep-d), var(--bp-keep-ink), 4px);
+    width: 100%;
+}

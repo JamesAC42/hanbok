@@ -6,7 +6,8 @@ import { ensureGoogleIdentity } from '@/lib/googleIdentity';
 // The button fills its container, within Google's 200-400px limits.
 // onSignIn runs just before the login call: the button lives in Google's iframe,
 // so click handlers on a wrapper never see the click.
-export default function GoogleSignInButton({ text = 'signin_with', onSignIn }) {
+// prompt: also show Google One Tap. Off where the page decides that itself (phrase pages).
+export default function GoogleSignInButton({ text = 'signin_with', onSignIn, prompt = true }) {
     const buttonRef = useRef(null);
     const onSignInRef = useRef(onSignIn);
     onSignInRef.current = onSignIn;
@@ -24,7 +25,7 @@ export default function GoogleSignInButton({ text = 'signin_with', onSignIn }) {
                     buttonRef.current,
                     { theme: "outline", size: "large", shape: "pill", text, width }
                 );
-                google.accounts.id.prompt();
+                if (prompt) google.accounts.id.prompt();
             }
         };
 
@@ -34,7 +35,7 @@ export default function GoogleSignInButton({ text = 'signin_with', onSignIn }) {
         });
 
         return () => { cancelled = true; };
-    }, [login, text]);
+    }, [login, text, prompt]);
 
     return <div ref={buttonRef} style={{ width: '100%', display: 'flex', justifyContent: 'center', minHeight: 44 }}></div>;
 }

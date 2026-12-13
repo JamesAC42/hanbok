@@ -6,7 +6,8 @@ import Example from '@/components/learn/Example';
 import Mascot from '@/components/Mascot';
 import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
-import { phrasePresets, richest, shortest, whyFor } from '@/components/phrases/presets';
+import DeckCard from '@/components/phrases/DeckCard';
+import { phrasePresets, richest, shortest, whyFor, deckWords } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
 import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
@@ -57,6 +58,12 @@ export default async function JapanesePhrasePage({ params }) {
     const related = (p.related || []).map(getJaPhrase).filter(Boolean);
     const presets = phrasePresets(p.examples, 'ja');
     const start = presets.length ? richest(presets) : 0;
+    const deck = deckWords(
+        { w: p.ja, en: p.meaning },
+        (p.forms || []).map((f) => ({ w: f.ja, en: f.en })),
+        related.map((r) => ({ w: r.ja, en: r.meaning })),
+    );
+    const deckCard = (spot) => deck.length > 2 && <DeckCard word={p.ja} words={deck} lang="ja" source="ja_phrase_page" spot={spot} />;
 
     const structuredData = [
         {
@@ -152,6 +159,8 @@ export default async function JapanesePhrasePage({ params }) {
                             ))}
                         </section>
 
+                        <div className={al.railInline}>{deckCard('inline')}</div>
+
                         <div className={al.railInline}>{tryOwn('ja-phrase-try-mid')}</div>
 
                         {p.forms?.length > 0 && (
@@ -197,13 +206,7 @@ export default async function JapanesePhrasePage({ params }) {
                     <aside className={al.phraseRail}>
                         <div className={al.railSticky}>
                             {tryOwn('ja-phrase-try-rail')}
-                            <dl className={al.facts}>
-                                <div><dt>Japanese</dt><dd lang="ja">{p.ja}</dd></div>
-                                {p.kana && p.kana !== p.ja && <div><dt>Kana</dt><dd lang="ja">{p.kana}</dd></div>}
-                                <div><dt>Say it</dt><dd>{p.roman}</dd></div>
-                                {p.aka?.length > 0 && <div><dt>Also spelled</dt><dd>{p.aka.slice(0, 4).join(', ')}</dd></div>}
-                                <div><dt>Who to</dt><dd>{REGISTER[p.register]}</dd></div>
-                            </dl>
+                            {deckCard('rail')}
                         </div>
                     </aside>
                 </div>
