@@ -7,6 +7,7 @@ import Mascot from '@/components/Mascot';
 import InterstitialFrame from '@/components/interstitials/InterstitialFrame';
 import { track } from '@/lib/analytics';
 import { readContextSentence, takeNewSignup } from '@/lib/firstBreakdown';
+import { isPlayStoreApp } from '@/lib/pwa';
 import styles from '@/styles/components/interstitials.module.scss';
 
 // Half of new accounts never run a single breakdown, and few of them ever open
@@ -39,8 +40,20 @@ export default function WelcomeFirstBreakdown() {
     useEffect(() => {
         if (!user?.userId) return;
         if (!takeNewSignup()) return;
-        if (onSkipPath(pathname) || analyzedSignedOut()) return;
         try { if (localStorage.getItem('hanbok_pending_checkout')) return; } catch {}
+        if (onSkipPath(pathname) || analyzedSignedOut()) {
+            // They have seen a breakdown already and just signed up to keep
+            // going: the moment half of all payers buy. Ask about the trial
+            // now (CardTrialOffer) instead of after their next breakdown.
+            if ((user.plusCardTrialDays || 0) > 0 && !isPlayStoreApp()) {
+                const t = setTimeout(() => {
+                    if (window.location.pathname.startsWith('/pricing')) return;
+                    window.dispatchEvent(new CustomEvent('hanbok:offer-trial', { detail: { trigger: 'signup' } }));
+                }, 2500);
+                return () => clearTimeout(t);
+            }
+            return;
+        }
         const ctx = readContextSentence();
         const lang = ctx?.lang || language || 'ko';
         const fallback = FALLBACK[lang] || FALLBACK.ko;
