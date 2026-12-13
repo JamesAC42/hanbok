@@ -34,6 +34,11 @@ const REGISTER = {
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+// The spellings people search for (michoso, kamnida), said once in the text so
+// a search for them finds the page. Romanized only, without the main one.
+const alsoSpelled = (p) => [...new Set((p.aka || [])
+    .filter((a) => /^[a-z][a-z' -]*$/i.test(a) && a.toLowerCase() !== p.roman.toLowerCase()))].slice(0, 8);
+
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const p = getJaPhrase(slug);
@@ -139,6 +144,7 @@ export default async function JapanesePhrasePage({ params }) {
                 <div className={al.phraseBody}>
                     <div className={al.phraseMain}>
                         <div className={al.answer}><p>{p.intro}</p></div>
+                        {alsoSpelled(p).length > 0 && <p className={al.alsoSpelled}>Also spelled {alsoSpelled(p).join(', ')}</p>}
 
                         <section className={al.phraseSection}>
                             <h2 className={al.phraseH2} id="how-to-use">How to use <span lang="ja">{p.ja}</span></h2>

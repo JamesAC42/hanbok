@@ -2223,7 +2223,8 @@
   "aka": [
    "ajussi",
    "ajeossi",
-   "ahjusshi"
+   "ahjusshi",
+   "ahjusi"
   ],
   "meaning": "Mister / middle-aged man",
   "category": "people",
@@ -2393,7 +2394,8 @@
   "aka": [
    "ahjumma",
    "ajoomma",
-   "ajumeoni"
+   "ajumeoni",
+   "ajima"
   ],
   "meaning": "Middle-aged woman / ma'am",
   "category": "people",
@@ -3720,7 +3722,9 @@
   "aka": [
    "sarang hae",
    "saranghe",
-   "salanghae"
+   "salanghae",
+   "sarange",
+   "saranhe"
   ],
   "meaning": "I love you",
   "category": "love",
@@ -4703,7 +4707,8 @@
   "roman": "wae",
   "aka": [
    "way",
-   "whae"
+   "whae",
+   "weyo"
   ],
   "meaning": "Why? / What?",
   "category": "everyday",
@@ -5437,7 +5442,10 @@
    "kamsahamida",
    "kamsamida",
    "gamsamnida",
-   "kansamnida"
+   "kansamnida",
+   "kamnida",
+   "kam sam nida",
+   "kamshamida"
   ],
   "meaning": "Thank you",
   "category": "everyday",
@@ -5575,7 +5583,8 @@
   "aka": [
    "anyong",
    "annyong",
-   "anyeong"
+   "anyeong",
+   "anneyong"
   ],
   "meaning": "Hi / Bye",
   "category": "everyday",
@@ -7301,7 +7310,10 @@
   "aka": [
    "michyeoseo",
    "michyeotseo",
-   "michyeosso"
+   "michyeosso",
+   "michoso",
+   "micheoso",
+   "michyeoso"
   ],
   "meaning": "Are you crazy? / That's insane",
   "category": "slang",
