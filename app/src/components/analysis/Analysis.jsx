@@ -20,6 +20,8 @@ import getFontClass from '@/lib/fontClass';
 import QuotaDisplay from '@/components/QuotaDisplay';
 import RecentlyAnalyzed from '@/components/analysis/RecentlyAnalyzed';
 import NextSteps from '@/components/analysis/NextSteps';
+import PhraseKeep from '@/components/analysis/PhraseKeep';
+import { usePhraseBehindTry } from '@/lib/lastPhrase';
 import FitLine from '@/components/analysis/FitLine';
 import AnalysisLayers from '@/components/analysis/layers/AnalysisLayers';
 import useSavedWords from '@/hooks/useSavedWords';
@@ -61,6 +63,10 @@ const Analysis = ({
         sentenceId,
     });
 
+    // Signed out and came here from a phrase page: ask to keep that word right under the breakdown.
+    const phrase = usePhraseBehindTry(!user && !isLyric);
+    const phraseKeep = !user && !isLyric && !!phrase;
+
     const nextStepsProps = {
         sentenceId: isLyric ? null : sentenceId,
         words: savedWordsState.words,
@@ -69,6 +75,7 @@ const Analysis = ({
         addingAll: savedWordsState.addingAll,
         saveAll: savedWordsState.saveAll,
         showParagraphLink: !inParagraph,
+        hideAnonKeep: phraseKeep,
     };
 
     const sectionRefs = {
@@ -279,6 +286,7 @@ const Analysis = ({
                             )}
                             <span className={styles.legendHint}>Tap a word for details</span>
                         </div>
+                        {phraseKeep && <PhraseKeep phrase={phrase} words={savedWordsState.words} />}
                         {!isLyric && <FitLine sentenceId={sentenceId} />}
                         <AnalysisLayers
                             analysis={analysis}

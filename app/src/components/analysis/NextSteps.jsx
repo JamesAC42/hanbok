@@ -138,7 +138,7 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
     );
 };
 
-const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, saveAll, className = '', compact = false, showParagraphLink = true }) => {
+const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, saveAll, className = '', compact = false, showParagraphLink = true, hideAnonKeep = false }) => {
     const { user } = useAuth();
     const savedCount = words.length - unsavedWords.length;
     // Refetch after saving words, since new cards change today's count.
@@ -163,7 +163,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                 </div>
             )}
 
-            <KeepBox
+            {!(hideAnonKeep && !user) && <KeepBox
                 user={user}
                 words={words}
                 unsavedWords={unsavedWords}
@@ -172,7 +172,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                 saveAll={saveAll}
                 cardsToday={cardsToday}
                 onKept={(count) => count && setToast(`${plural(count, 'word')} added to your flashcards!`)}
-            />
+            />}
 
             <TrialCard where={compact ? 'inline' : 'sidebar'} />
 

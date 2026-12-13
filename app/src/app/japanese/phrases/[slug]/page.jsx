@@ -7,6 +7,7 @@ import Mascot from '@/components/Mascot';
 import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
 import DeckCard from '@/components/phrases/DeckCard';
+import RememberPhrase from '@/components/phrases/RememberPhrase';
 import { phrasePresets, richest, shortest, whyFor, deckWords } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
@@ -106,6 +107,7 @@ export default async function JapanesePhrasePage({ params }) {
             <div className={al.page}>
                 <section className={`${al.phraseHero} ${al.sceneJa}`}>
                     <HeroArtPreload scene="ja" />
+                    <RememberPhrase ko={p.ja} en={p.meaning} lang="ja" />
                     <div className={al.phraseHeroInner}>
                         <div className={al.phraseAnswer}>
                             <nav className={al.crumbs} aria-label="Breadcrumb">

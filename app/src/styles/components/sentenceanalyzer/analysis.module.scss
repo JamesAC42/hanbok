@@ -326,3 +326,80 @@
         padding: 0 .25rem;
     }
 }
+
+// Sign-up ask under the breakdown for visitors from a phrase page (PhraseKeep).
+.phraseKeep {
+    display: grid;
+    gap: .9rem;
+    margin-top: 1.3rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 2px solid var(--bp-keep-line);
+    border-radius: 18px;
+    box-shadow: 0 4px 0 var(--bp-keep-line);
+    background: color-mix(in srgb, var(--bp-keep) 8%, var(--background));
+    text-align: left;
+
+    @media (min-width: 760px) {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 1.4rem;
+        padding: 1.1rem 1.3rem;
+    }
+
+    h3 {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.12rem;
+        line-height: 1.25;
+        color: var(--foreground);
+
+        b { color: var(--bp-keep-d, var(--foreground)); }
+    }
+
+    p {
+        margin: .3rem 0 .6rem;
+        font-size: .88rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--bp-ink2);
+    }
+}
+
+.phraseKeepWords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .35rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        font-weight: 800;
+        font-size: .9rem;
+        padding: .2rem .6rem;
+        border-radius: 99px;
+        border: 2px solid var(--bp-line);
+        background: var(--bp-card);
+        color: var(--foreground);
+    }
+}
+
+.phraseKeepMain {
+    border-color: var(--bp-keep-line) !important;
+    background: var(--bp-keep) !important;
+    color: #3a2600 !important;
+}
+
+.phraseKeepActions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+}
+
+.phraseKeepEmail {
+    font-size: .88rem;
+    font-weight: 700;
+    color: var(--bp-read);
+    text-decoration: underline;
+}
