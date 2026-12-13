@@ -213,6 +213,14 @@ const resetPasswordLimit = authLimit({ name: 'reset-password', ip: { max: 20, wi
 app.use('/api', trackExtensionUsage);
 app.post('/api/extension/installed', reportInstalled);
 
+// Public ad-pixel IDs for the client (MetaPixel.jsx). Set META_PIXEL_ID in
+// config/flags.production.env; empty means no Meta pixel anywhere.
+app.get('/api/tracking-config', (req, res) => {
+    const id = (process.env.META_PIXEL_ID || '').trim();
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json({ metaPixelId: /^\d{6,20}$/.test(id) ? id : null });
+});
+
 app.get('/api/session', async (req, res) => {
     await getSession(req, res);
 });

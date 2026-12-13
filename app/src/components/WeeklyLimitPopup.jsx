@@ -2,6 +2,8 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Mascot from '@/components/Mascot';
+import { useAuth } from '@/contexts/AuthContext';
+import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import { PRICE_IDS, startCheckout } from '@/lib/checkout';
 import { PLAN_PRICES, dealYearlyPrice, formatPrice, dealAmountLabel, dealEndsLabel } from '@/lib/plans';
@@ -19,7 +21,11 @@ const resetLabel = (now = new Date()) => {
 // is already asking for more, so each option goes straight to Stripe Checkout
 // instead of through the pricing page. Prices come from lib/plans and, when a
 // deal or trial-end offer is running, from /api/pricing/offer.
+// Accounts that can still start the card trial get it as the first option:
+// at the limit is when people want more, and "$0 today" is the easiest yes.
 const WeeklyLimitPopup = ({ onClose }) => {
+    const { user } = useAuth();
+    const trialDays = (typeof window !== 'undefined' && isPlayStoreApp()) ? 0 : (user?.plusCardTrialDays || 0);
     const [deal, setDeal] = useState(null);
     const [busy, setBusy] = useState(null);
 
@@ -33,11 +39,11 @@ const WeeklyLimitPopup = ({ onClose }) => {
         return () => { cancelled = true; };
     }, []);
 
-    const buy = async (option, priceId) => {
+    const buy = async (option, priceId, extra = {}) => {
         if (busy) return;
         setBusy(option);
-        track('limit_upgrade_click', { type: 'sentence-analyses', option });
-        const ok = await startCheckout(priceId, { from: 'weekly_limit' });
+        track('limit_upgrade_click', { type: 'sentence-analyses', option, trialOffered: trialDays ? 1 : 0 });
+        const ok = await startCheckout(priceId, { from: 'weekly_limit', ...extra });
         if (!ok) window.location.href = '/pricing';
     };
 
@@ -45,7 +51,18 @@ const WeeklyLimitPopup = ({ onClose }) => {
     const plus = deal ? dealYearlyPrice('plus', deal) : PLAN_PRICES.plus.yearly;
     const ends = dealEndsLabel(deal);
 
+    const trialOption = trialDays ? [{
+        key: 'plus_trial',
+        priceId: PRICE_IDS.PLUS_SUBSCRIPTION,
+        extra: { offer: 'cardTrial' },
+        title: `Plus free for ${trialDays} days`,
+        price: <>$0 today</>,
+        note: `Unlimited breakdowns right now. Then $10 a month, unless you cancel before day ${trialDays}. We email you 3 days before.`,
+        featured: true,
+    }] : [];
+
     const options = [
+        ...trialOption,
         {
             key: 'basic_yearly',
             priceId: PRICE_IDS.BASIC_SUBSCRIPTION_YEARLY,
@@ -59,7 +76,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
             title: 'Plus',
             price: <>{deal && <s>{formatPrice(PLAN_PRICES.plus.yearly)}</s>} {formatPrice(plus)} a year</>,
             note: 'Everything: audio, practice, the full sentence layers and 120 Speak minutes a month.',
-            featured: true,
+            featured: !trialDays,
         },
         {
             key: 'more_sentences',
@@ -94,7 +111,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
                             key={o.key}
                             type="button"
                             className={`${styles.option} ${o.featured ? styles.optionFeatured : ''}`}
-                            onClick={() => buy(o.key, o.priceId)}
+                            onClick={() => buy(o.key, o.priceId, o.extra)}
                             disabled={!!busy}
                         >
                             <span className={styles.optionHead}>

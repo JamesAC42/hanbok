@@ -73,8 +73,21 @@ const withTrySource = (event, data) => {
     }
 };
 
+// Same idea for Meta ads (MetaPixel.jsx defines window.fbq once the pixel ID is set).
+const META_EVENTS = { signup: 'CompleteRegistration', checkout_start: 'InitiateCheckout', purchase: 'Purchase' };
+
+const sendMeta = (event) => {
+    const name = META_EVENTS[event];
+    if (!name || typeof window === 'undefined' || typeof window.fbq !== 'function') return;
+    try {
+        if (name === 'Purchase') window.fbq('track', name, { currency: 'USD', value: 0 });
+        else window.fbq('track', name);
+    } catch (e) { /* never break the app */ }
+};
+
 export const track = (event, data) => {
     sendReddit(event);
+    sendMeta(event);
     const props = withTrySource(event, data);
     send('track', props ? [event, props] : [event]);
 };

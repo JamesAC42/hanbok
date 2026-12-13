@@ -9,6 +9,7 @@ import Image from 'next/image';
 import ClientLayoutWrapper from '@/components/ClientLayoutWrapper';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import RedditPixel from '@/components/RedditPixel';
+import MetaPixel from '@/components/MetaPixel';
 import PwaSetup from '@/components/pwa/PwaSetup';
 
 export const metadata = {
@@ -101,6 +102,7 @@ export default function RootLayout({ children }) {
                         and local dev out of the real numbers. */}
                     <script defer src="https://umami.fukuin.dev/script.js" data-website-id="ef4f8c80-9b1d-4d10-87f3-8b3f5c3963e8" data-domains="hanbokstudy.com,www.hanbokstudy.com"></script>
                     <RedditPixel />
+                    <MetaPixel />
                     <PwaSetup />
                     {/* No Suspense here. A boundary around every page made React
                         send a "Loading" screen first and reveal the page at
