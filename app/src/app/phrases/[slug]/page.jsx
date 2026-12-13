@@ -6,7 +6,8 @@ import Example from '@/components/learn/Example';
 import Mascot from '@/components/Mascot';
 import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
-import { phrasePresets, richest, shortest, whyFor } from '@/components/phrases/presets';
+import DeckCard from '@/components/phrases/DeckCard';
+import { phrasePresets, richest, shortest, whyFor, deckWords } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import SaveWord from '@/components/adlanding/SaveWord';
 import StickyTry from '@/components/adlanding/StickyTry';
@@ -111,6 +112,12 @@ export default async function PhrasePage({ params }) {
     const presets = phrasePresets(p.examples);
     const start = richest(presets);
     const why = whyFor(p.ko, p.register);
+    const deck = deckWords(
+        { w: p.ko, en: p.meaning },
+        (p.forms || []).map((f) => ({ w: f.ko, en: f.en })),
+        related.map((r) => ({ w: r.ko, en: r.meaning })),
+    );
+    const deckCard = (spot) => deck.length > 2 && <DeckCard word={p.ko} words={deck} spot={spot} />;
     const tryOwn = (id) => (
         <div className={styles.railCard}>
             <h2 className={styles.railTitle}>Heard <span lang="ko">{p.ko}</span> somewhere?</h2>
@@ -177,6 +184,8 @@ export default async function PhrasePage({ params }) {
                             ))}
                         </section>
 
+                        <div className={styles.railInline}>{deckCard('inline')}</div>
+
                         <div className={styles.railInline}>{tryOwn('phrase-try-mid')}</div>
 
                         {p.forms?.length > 0 && (
@@ -221,12 +230,7 @@ export default async function PhrasePage({ params }) {
                     <aside className={styles.phraseRail}>
                         <div className={styles.railSticky}>
                             {tryOwn('phrase-try-rail')}
-                            <dl className={styles.facts}>
-                                <div><dt>Korean</dt><dd lang="ko">{p.ko}</dd></div>
-                                <div><dt>Say it</dt><dd>{p.roman}</dd></div>
-                                {p.aka?.length > 0 && <div><dt>Also spelled</dt><dd>{p.aka.slice(0, 4).join(', ')}</dd></div>}
-                                <div><dt>Who to</dt><dd>{REGISTER[p.register]}</dd></div>
-                            </dl>
+                            {deckCard('rail')}
                         </div>
                     </aside>
                 </div>

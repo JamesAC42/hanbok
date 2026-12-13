@@ -37,3 +37,13 @@ const WHY = {
     rude: (w) => `${w} is rude. You hear it in anime and fights, but saying it to someone can easily offend.`,
 };
 export const whyFor = (word, register) => (WHY[register] || WHY.any)(word);
+
+// The deck offered on a phrase page: the word, its other forms, then related
+// words. Duplicates dropped, at most 8.
+export const deckWords = (head, forms = [], related = []) => {
+    const seen = new Set();
+    return [head, ...forms, ...related]
+        // Skip chat shorthand made only of consonants/vowels (ㄳ): not worth a card.
+        .filter((x) => x && x.w && x.en && !/^[\u3131-\u318E]+$/.test(x.w) && !seen.has(x.w) && seen.add(x.w))
+        .slice(0, 8);
+};
