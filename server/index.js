@@ -324,6 +324,7 @@ app.get('/api/user/sentences', isAuthenticated, async (req, res) => {
 app.get('/api/analysis/encounters', isAuthenticated, (req, res) => require('./controllers/auth/encounters').getEncounters(req, res));
 app.get('/api/analysis/grammar-depth', (req, res) => require('./controllers/auth/grammarDepth').getGrammarDepth(req, res));
 app.get('/api/analysis/chunks', (req, res) => require('./controllers/auth/sentenceChunks').getSentenceChunks(req, res));
+app.get('/api/analysis/registers', (req, res) => require('./controllers/auth/sentenceRegisters').getSentenceRegisters(req, res));
 app.get('/api/sentences/:sentenceId/karaoke', isAuthenticated, (req, res) => require('./controllers/auth/karaoke').getKaraoke(req, res));
 
 // Search everything analyzed (Basic+) and export it for Anki (Plus).

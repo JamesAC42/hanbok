@@ -611,3 +611,124 @@ span.askChip {
 @media (prefers-reduced-motion: reduce) {
     .turn i { animation: none; }
 }
+
+// Other ways to say it
+
+.regList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+}
+
+.regRow {
+    padding: .75rem 1rem;
+    border-radius: 14px;
+    background: var(--bp-card);
+    border: 2px solid var(--bp-line);
+    min-width: 0;
+}
+
+.regOwn {
+    border-color: var(--bp-read-line);
+}
+
+.regHead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .45rem;
+    margin-bottom: .35rem;
+}
+
+.regLabel {
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--bp-ink2);
+}
+
+.regYours {
+    padding: .05rem .45rem;
+    border-radius: 99px;
+    background: var(--bp-read-soft);
+    color: var(--bp-read);
+    font-size: .62rem;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.regLine {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+}
+
+.regText {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+}
+
+.regPlay {
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    border: 2px solid var(--bp-line);
+    background: var(--bp-soft);
+    color: var(--bp-read);
+    font-size: .75rem;
+    cursor: pointer;
+
+    &:hover { background: var(--bp-read-soft); }
+}
+
+.regReading {
+    display: block;
+    margin-top: .15rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
+
+.regWhen {
+    margin: .35rem 0 0;
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.regChange {
+    color: var(--bp-ink2);
+}
+
+.regSkeleton {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+
+    span {
+        display: block;
+        height: 4.2rem;
+        border-radius: 14px;
+        background: var(--bp-card);
+        border: 2px solid var(--bp-line);
+        animation: regPulse 1.2s ease-in-out infinite alternate;
+    }
+}
+
+@keyframes regPulse {
+    from { opacity: .55; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 40rem) {
+    .regRow { padding: .7rem .8rem; }
+    .regText { font-size: 1.08rem; }
+}
