@@ -72,6 +72,9 @@ const revenueFrom = (week, month) => {
         paying: week.subscribers.paying,
         trialing: week.subscribers.trialing,
         pastDue: week.subscribers.pastDue,
+        // Failed charges in the last 7 days (count only: no names in the outbox)
+        failed7d: (week.failedPayments || []).length,
+        failedAmount7d: (week.failedPayments || []).reduce((sum, p) => sum + p.amount, 0),
         cancelling: week.subscribers.cancelling,
         new7d: week.subscribers.newInRange,
         cancelled7d: week.subscribers.cancelledInRange,

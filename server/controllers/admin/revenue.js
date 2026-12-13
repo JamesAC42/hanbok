@@ -55,7 +55,9 @@ const subscriptionMonthly = (sub) => (sub.items?.data || []).reduce((sum, item) 
 // trial, and had not been cancelled. Like Stripe, a subscription set to cancel
 // at the end of its period leaves MRR when the cancellation is made, not when
 // access ends. Unpaid, paused and never-completed subscriptions don't count.
-const NEVER_PAYING = new Set(['incomplete', 'incomplete_expired', 'paused', 'unpaid']);
+// past_due: the latest charge failed and Stripe is retrying. Not counted as
+// paying until a retry succeeds (reported separately as pastDue).
+const NEVER_PAYING = new Set(['incomplete', 'incomplete_expired', 'paused', 'unpaid', 'past_due']);
 const payingAt = (sub, t) => {
     if (NEVER_PAYING.has(sub.status)) return false;
     const start = (sub.start_date || sub.created) * 1000;
@@ -189,7 +191,7 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
     const sec = (ms) => ms / 1000;
 
     const live = subs.filter((sub) => ['active', 'past_due', 'trialing'].includes(sub.status));
-    const paying = live.filter((sub) => sub.status !== 'trialing');
+    const paying = live.filter((sub) => sub.status === 'active');
     const currency = (paying[0] || live[0] || charges[0])?.currency || 'usd';
 
     const value = new Map(subs.map((sub) => [sub, netMonthly(sub, now)]));
@@ -384,7 +386,7 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
         subscribers: {
             paying: paying.length,
             inMrr: counted.length,
-            trialing: live.length - paying.length,
+            trialing: live.filter((sub) => sub.status === 'trialing').length,
             pastDue: live.filter((sub) => sub.status === 'past_due').length,
             cancelling: live.filter((sub) => sub.cancel_at_period_end).length,
             discounted: counted.filter((sub) => value.get(sub) < subscriptionMonthly(sub) - 0.5).length,
@@ -396,6 +398,17 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
         plans: [...plans.values()].sort((a, b) => b.mrr - a.mrr),
         mrrHistory,
         revenue: { current: revenue(from, now), prev: revenue(prevFrom, from), gross: gross(from, now), grossPrev: gross(prevFrom, from) },
+        failedPayments: charges
+            .filter((c) => c.status === 'failed' && inWindow(c, from, now))
+            .map((c) => ({
+                id: c.id,
+                amount: c.amount,
+                currency: c.currency,
+                date: new Date(c.created * 1000),
+                reason: c.outcome?.reason || c.failure_code || null,
+                message: c.failure_message || null,
+                ...who(c.customer, c.billing_details?.email || c.receipt_email),
+            })),
         recentPayments: paid.slice(0, 12).map((c) => ({
             id: c.id,
             amount: net(c),
