@@ -5,6 +5,8 @@ const { sendCardTrialReminder } = require('../services/cardTrialReminder');
 const { sendCheckoutRecovery } = require('../services/checkoutRecovery');
 
 // Events we care about and want to log
+const { failedInvoiceSubscription } = require('../utils/stripeInvoice');
+
 const IMPORTANT_EVENTS = [
     'checkout.session.completed',
     'customer.subscription.updated',
@@ -14,13 +16,6 @@ const IMPORTANT_EVENTS = [
     'checkout.session.expired',
     'invoice.payment_failed'
 ];
-
-// Subscription of a failed invoice: top-level on older Stripe API versions,
-// under parent.subscription_details on 2025-03-31 and later.
-const failedInvoiceSubscription = (invoice) => {
-    const sub = invoice?.subscription || invoice?.parent?.subscription_details?.subscription || null;
-    return typeof sub === 'string' ? sub : sub?.id || null;
-};
 
 const handleWebhook = async (req, res) => {
     const sig = req.headers['stripe-signature'];
@@ -257,4 +252,3 @@ const handleWebhook = async (req, res) => {
 };
 
 module.exports = handleWebhook;
-module.exports.failedInvoiceSubscription = failedInvoiceSubscription;
