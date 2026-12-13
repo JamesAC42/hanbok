@@ -192,6 +192,24 @@ export default function MoneyPanel({ days, tz, refreshKey, onForbidden, onLoaded
                             </li>
                         )) : <p className={styles.empty}>No payments in the last 60 days.</p>}
                     </ul>
+                    {r.failedPayments?.length > 0 && (
+                        <>
+                            <header className={styles.cardHead}><div><h2>Failed payments</h2><p>Plus is paused for these until a retry succeeds.</p></div></header>
+                            <ul className={styles.feed}>
+                                {r.failedPayments.map((p) => (
+                                    <li key={p.id}>
+                                        <PersonRow person={p} onOpenUser={onOpenUser}
+                                            side={<>
+                                                <span className={`${styles.chip} ${styles.chipBad}`}>{p.reason ? p.reason.replace(/_/g, ' ') : 'Failed'}</span>
+                                                <strong className={styles.amount}>{fmtMoney(p.amount, p.currency, { exact: true })}</strong>
+                                                <time dateTime={p.date}>{timeAgo(p.date)}</time>
+                                            </>}
+                                        />
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    )}
                 </section>
             </div>
 
