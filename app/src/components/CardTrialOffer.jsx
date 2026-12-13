@@ -9,7 +9,8 @@ import { track } from '@/lib/analytics';
 import styles from '@/styles/components/interstitials.module.scss';
 
 // Card-required trial (no-card trial off): a few seconds after a breakdown
-// finishes, offer free days of Plus through Stripe Checkout. The card is taken
+// that leaves 1 or 2 free breakdowns this week, or right after sign-up from a
+// breakdown, offer free days of Plus through Stripe Checkout. The card is taken
 // there and charged when the trial ends. Shown at most 3 times, 3 days apart.
 const KEY = 'hanbok_card_trial_offer';
 const MAX_SHOWS = 3;
@@ -38,12 +39,14 @@ export default function CardTrialOffer() {
     const [open, setOpen] = useState(false);
     const [busy, setBusy] = useState(false);
     const [trigger, setTrigger] = useState('breakdown');
+    const [left, setLeft] = useState(null);
     const signup = trigger === 'signup';
     const freeWeek = user?.weekSentencesTotal || 5;
 
     useEffect(() => {
         if (!days || isPlayStoreApp()) return;
         let timer = null;
+        let lastLeft = null;
         // Wait for any other popup (welcome sheet, plans, speak) to close,
         // checking every few seconds for up to two minutes.
         const show = (why, delay) => {
@@ -60,13 +63,25 @@ export default function CardTrialOffer() {
                     return;
                 }
                 try { localStorage.setItem(KEY, JSON.stringify({ count: state.count + 1, last: Date.now() })); } catch {}
-                track('card_trial_view', { shown: state.count + 1, trigger: why });
+                track('card_trial_view', { shown: state.count + 1, trigger: why, left: why === 'breakdown' ? lastLeft : undefined });
                 setTrigger(why);
                 setOpen(true);
             };
             timer = setTimeout(tryShow, delay);
         };
-        const onDone = () => show('breakdown', DELAY_MS);
+        // After a breakdown, only when the free week is nearly used up
+        // (1 or 2 left): shown cold after any breakdown, 18 of 19 closed it.
+        const onDone = async () => {
+            try {
+                const res = await fetch('/api/quota', { credentials: 'include' });
+                const q = res.ok ? await res.json() : null;
+                const left = Number(q?.remainingWeekly);
+                if (left !== 1 && left !== 2) return;
+                lastLeft = left;
+                setLeft(left);
+            } catch { return; }
+            show('breakdown', DELAY_MS);
+        };
         // Right after sign-up from a breakdown (WelcomeFirstBreakdown).
         const onAsk = (e) => show(e?.detail?.trigger || 'signup', 0);
         window.addEventListener('hanbok:breakdown-done', onDone);
@@ -97,12 +112,14 @@ export default function CardTrialOffer() {
                 <Mascot pose="point" size={84} />
                 <span className={styles.pill}>{signup ? "You're in" : `${days} days free`}</span>
                 <h2 id="card-trial-title" className={styles.title}>
-                    {signup ? `Want no limit? Try Plus free for ${days} days` : `Try Plus free for ${days} days`}
+                    {signup
+                        ? `Want no limit? Try Plus free for ${days} days`
+                        : left ? `${left} free breakdown${left === 1 ? '' : 's'} left this week` : `Try Plus free for ${days} days`}
                 </h2>
                 <p className={styles.subtitle}>
                     {signup
                         ? `Your free account gets ${freeWeek} breakdowns a week. Plus has no limit.`
-                        : 'Everything Hanbok can do, on every sentence you read.'}
+                        : left ? `Try Plus free for ${days} days and stop counting.` : 'Everything Hanbok can do, on every sentence you read.'}
                 </p>
                 <ul className={styles.cardTrialPerks}>
                     {PERKS.map((perk) => <li key={perk}><span aria-hidden="true">✓</span>{perk}</li>)}
