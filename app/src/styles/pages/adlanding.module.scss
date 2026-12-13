@@ -2170,3 +2170,93 @@ $split: 1080px;
     @include bp-press(var(--bp-keep), var(--bp-keep-d), var(--bp-keep-ink), 4px);
     width: 100%;
 }
+
+// ===== Phrase try card, "one" design: one sentence, one button =====
+
+.oneTap {
+    @include bp-card;
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--bp-line);
+    padding: 1.2rem 1rem 1rem;
+    text-align: center;
+
+    @media (min-width: $wide) {
+        padding: 1.6rem 1.5rem 1.3rem;
+    }
+}
+
+.oneTapContext {
+    @include bp-label;
+    margin: 0 0 .6rem;
+}
+
+.oneTapKo {
+    font-family: var(--font-kr-sans);
+    font-weight: 800;
+    font-size: clamp(1.6rem, 5.5vw, 2.1rem);
+    line-height: 1.25;
+    color: var(--foreground);
+    margin: 0;
+}
+
+.oneTapEn {
+    margin: .45rem 0 1rem;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: var(--bp-ink2);
+    line-height: 1.4;
+}
+
+.oneTapPieces {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem;
+    margin: 0 0 1.1rem;
+    padding: 0;
+
+    li {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .3rem;
+        border: 2px dashed var(--bp-read-line);
+        background: var(--bp-read-soft);
+        border-radius: 14px;
+        padding: .45rem .7rem .55rem;
+        min-width: 3.6rem;
+    }
+
+    b {
+        font-family: var(--font-kr-sans);
+        font-size: 1.15rem;
+        font-weight: 800;
+        color: var(--bp-read);
+    }
+
+    // Where the meaning goes: shown after the tap, on the breakdown.
+    span {
+        display: block;
+        width: 100%;
+        min-width: 2.6rem;
+        height: .55rem;
+        border-radius: 99px;
+        background: var(--bp-read-line);
+        opacity: .55;
+    }
+}
+
+.oneTapButton {
+    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 4px);
+    width: 100%;
+    font-size: 1rem;
+    padding: 1rem 1.2rem;
+}
+
+.oneTapNote {
+    margin: .7rem 0 0;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}

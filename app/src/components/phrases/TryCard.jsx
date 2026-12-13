@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { track } from '@/lib/analytics';
 import LiveDemo from '@/components/adlanding/LiveDemo';
+import { isPunct } from '@/components/learn/Example';
 import styles from '@/styles/pages/adlanding.module.scss';
 
 // The card under the answer on a phrase page. Three designs, split evenly at random
@@ -13,8 +14,11 @@ import styles from '@/styles/pages/adlanding.module.scss';
 //   check:            one quick question about who you can say it to, then the demo.
 //   paste:            an empty box for the line the visitor heard, with real song
 //                     lines and examples to tap instead.
+//   one:              the page's own best sentence, its pieces with the meanings
+//                     hidden, and a single "Break this down" button. Nothing to
+//                     type or choose; sign-up is asked for under the result.
 // Every try is counted as seo_try { source, variant }.
-const VARIANTS = ['scenes', 'check', 'paste'];
+const VARIANTS = ['scenes', 'check', 'paste', 'one'];
 const VARIANT_KEY = 'phraseCardVariant';
 
 const REGISTER_CHOICES = [
@@ -99,6 +103,29 @@ function PasteFirst({ word, lang, picks, source }) {
     );
 }
 
+function OneTap({ preset, lang, source }) {
+    const router = useRouter();
+    const { setLanguage } = useLanguage();
+    const pieces = preset.words.map((w) => w.parts.filter((p) => !isPunct(p)).map((p) => p.t).join('')).filter(Boolean);
+    return (
+        <div className={styles.oneTap}>
+            {preset.context && <p className={styles.oneTapContext}>{preset.context}</p>}
+            <p className={styles.oneTapKo} lang={lang}>{preset.sentence}</p>
+            <p className={styles.oneTapEn}>&ldquo;{preset.en}&rdquo;</p>
+            <ul className={styles.oneTapPieces} aria-label={`${pieces.length} pieces in this sentence`}>
+                {pieces.map((t, i) => (
+                    <li key={i}><b lang={lang}>{t}</b><span aria-hidden="true" /></li>
+                ))}
+            </ul>
+            <button type="button" className={styles.oneTapButton}
+                onClick={() => go(router, setLanguage, lang, preset.sentence, source, { own: 0, variant: 'one' })}>
+                Break this down
+            </button>
+            <p className={styles.oneTapNote}>Every word, the grammar and the audio. Free, no sign-up.</p>
+        </div>
+    );
+}
+
 export default function TryCard({ word, register, why, presets, start = 0, lines = [], lang = 'ko', source = 'phrase_page_top' }) {
     // null until the visitor's design is picked, so 2 in 3 visitors don't see the scenes card flash first.
     const [variant, setVariant] = useState(null);
@@ -132,6 +159,8 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
         ].slice(0, 4);
         return <PasteFirst word={word} lang={lang} picks={picks} source={source} />;
     }
+
+    if (variant === 'one') return <OneTap preset={presets[start] || presets[0]} lang={lang} source={source} />;
 
     const demo = (
         <LiveDemo presets={presets} start={start} lang={lang} source={source}
