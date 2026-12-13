@@ -6,10 +6,29 @@ import SoundLayer from '@/components/analysis/layers/SoundLayer';
 import PracticeLayer from '@/components/analysis/layers/PracticeLayer';
 import MapLayer from '@/components/analysis/layers/MapLayer';
 import AskLayer from '@/components/analysis/layers/AskLayer';
+import RegistersLayer from '@/components/analysis/layers/RegistersLayer';
 import { buildMap } from '@/lib/sentenceMap';
 import styles from '@/styles/components/sentenceanalyzer/layers.module.scss';
 
 const PLAN_NAMES = ['free', 'basic', 'plus'];
+
+// Dec 2026 test: half of free visitors get "Other ways to say it" open under
+// the breakdown instead of the sentence map (Korean and Japanese). Kept per
+// browser so the same person always sees the same one.
+const BUCKET_KEY = 'hanbok_preview_bucket';
+const usePreviewBucket = () => {
+    const [bucket, setBucket] = useState(null);
+    useEffect(() => {
+        let b = null;
+        try { b = localStorage.getItem(BUCKET_KEY); } catch {}
+        if (b !== 'map' && b !== 'registers') {
+            b = Math.random() < 0.5 ? 'map' : 'registers';
+            try { localStorage.setItem(BUCKET_KEY, b); } catch {}
+        }
+        setBucket(b);
+    }, []);
+    return bucket;
+};
 
 // The row of extra layers under a breakdown. Each layer opens in place; free
 // learners see a real part of it and a lock. Every open is tracked so we can
@@ -47,14 +66,17 @@ const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, au
     const layers = [
         language === 'ko' && { id: 'sound', label: "How it's said", plus: true },
         buildMap(analysis) && { id: 'map', label: 'Sentence map', plus: true },
+        savedId && (language === 'ko' || language === 'ja') && { id: 'registers', label: 'Other ways to say it', plus: true },
         { id: 'practice', label: 'Practice it', plus: true },
         /^\d+$/.test(String(sentenceId ?? '')) && { id: 'ask', label: 'Ask Horangi' },
     ].filter(Boolean);
 
     // Wait for a map being made, so the preview doesn't jump from one layer to another.
     const mapPending = missingMap && savedId && !chunksDone;
-    const autoId = autoPreview && !loading && !hasPlus && !mapPending
-        ? (layers.find(l => l.id === 'map') || layers.find(l => l.id === 'sound'))?.id || null
+    const bucket = usePreviewBucket();
+    const autoOrder = bucket === 'registers' ? ['registers', 'map', 'sound'] : ['map', 'sound'];
+    const autoId = autoPreview && !loading && !hasPlus && !mapPending && bucket
+        ? autoOrder.map(id => layers.find(l => l.id === id)).find(Boolean)?.id || null
         : null;
     const open = picked === undefined ? autoId : picked;
     const auto = picked === undefined && open !== null;
@@ -85,6 +107,9 @@ const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, au
             </div>
             {open === 'sound' && <SoundLayer analysis={analysis} hasPlus={hasPlus} sentenceId={sentenceId} auto={auto} />}
             {open === 'map' && <MapLayer analysis={analysis} language={language} hasPlus={hasPlus} auto={auto} />}
+            {open === 'registers' && (
+                <RegistersLayer language={language} sentenceKey={sentenceKey || savedId} hasPlus={hasPlus} auto={auto} />
+            )}
             {open === 'ask' && <AskLayer analysis={analysis} language={language} sentenceId={sentenceId} />}
             {open === 'practice' && (
                 <PracticeLayer analysis={analysis} language={language} sentenceKey={sentenceKey} tier={tier} />
