@@ -4,16 +4,22 @@ import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { track } from '@/lib/analytics';
 import LiveDemo from '@/components/adlanding/LiveDemo';
+import { isPunct } from '@/components/learn/Example';
 import styles from '@/styles/pages/adlanding.module.scss';
 
-// The card under the answer on a phrase page. Three designs, picked with ?v=:
+// The card under the answer on a phrase page. Three designs, split evenly at random
+// per visitor (kept in localStorage), or forced with ?v=:
 //   scenes (default): the page's example lines as tabs, already broken down,
 //                     one tap to the full breakdown.
 //   check:            one quick question about who you can say it to, then the demo.
 //   paste:            an empty box for the line the visitor heard, with real song
 //                     lines and examples to tap instead.
+//   one:              the page's own best sentence, its pieces with the meanings
+//                     hidden, and a single "Break this down" button. Nothing to
+//                     type or choose; sign-up is asked for under the result.
 // Every try is counted as seo_try { source, variant }.
-const VARIANTS = ['scenes', 'check', 'paste'];
+const VARIANTS = ['scenes', 'check', 'paste', 'one'];
+const VARIANT_KEY = 'phraseCardVariant';
 
 const REGISTER_CHOICES = [
     { key: 'casual', label: 'Close friends, or people younger than you' },
@@ -97,8 +103,32 @@ function PasteFirst({ word, lang, picks, source }) {
     );
 }
 
+function OneTap({ preset, lang, source }) {
+    const router = useRouter();
+    const { setLanguage } = useLanguage();
+    const pieces = preset.words.map((w) => w.parts.filter((p) => !isPunct(p)).map((p) => p.t).join('')).filter(Boolean);
+    return (
+        <div className={styles.oneTap}>
+            {preset.context && <p className={styles.oneTapContext}>{preset.context}</p>}
+            <p className={styles.oneTapKo} lang={lang}>{preset.sentence}</p>
+            <p className={styles.oneTapEn}>&ldquo;{preset.en}&rdquo;</p>
+            <ul className={styles.oneTapPieces} aria-label={`${pieces.length} pieces in this sentence`}>
+                {pieces.map((t, i) => (
+                    <li key={i}><b lang={lang}>{t}</b><span aria-hidden="true" /></li>
+                ))}
+            </ul>
+            <button type="button" className={styles.oneTapButton}
+                onClick={() => go(router, setLanguage, lang, preset.sentence, source, { own: 0, variant: 'one' })}>
+                Break this down
+            </button>
+            <p className={styles.oneTapNote}>Every word, the grammar and the audio. Free, no sign-up.</p>
+        </div>
+    );
+}
+
 export default function TryCard({ word, register, why, presets, start = 0, lines = [], lang = 'ko', source = 'phrase_page_top' }) {
-    const [variant, setVariant] = useState('scenes');
+    // null until the visitor's design is picked, so 2 in 3 visitors don't see the scenes card flash first.
+    const [variant, setVariant] = useState(null);
     const [checked, setChecked] = useState(false);
     const seen = useRef(false);
 
@@ -107,7 +137,13 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
         try {
             const want = new URLSearchParams(window.location.search).get('v');
             if (VARIANTS.includes(want)) v = want;
-        } catch { /* keep the default */ }
+            else {
+                // Even three-way split, kept per visitor so every phrase page shows them the same card.
+                const kept = localStorage.getItem(VARIANT_KEY);
+                v = VARIANTS.includes(kept) ? kept : VARIANTS[Math.floor(Math.random() * VARIANTS.length)];
+                localStorage.setItem(VARIANT_KEY, v);
+            }
+        } catch { /* private mode: keep the default */ }
         setVariant(v);
         if (!seen.current) { seen.current = true; track('phrase_card_view', { variant: v, source }); }
     }, [source]);
@@ -124,8 +160,12 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
         return <PasteFirst word={word} lang={lang} picks={picks} source={source} />;
     }
 
-    return (
+    if (variant === 'one') return <OneTap preset={presets[start] || presets[0]} lang={lang} source={source} />;
+
+    const demo = (
         <LiveDemo presets={presets} start={start} lang={lang} source={source}
             trackProps={{ variant }} tabsLabel={`Example sentences with ${word}`} />
     );
+    // Server HTML keeps the example sentences for crawlers; hidden until the pick is made.
+    return variant ? demo : <div style={{ visibility: 'hidden' }}>{demo}</div>;
 }
