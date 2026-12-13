@@ -60,6 +60,11 @@ const REGISTER = {
     any: 'Fine in most situations',
 };
 
+// The spellings people search for (michoso, kamnida), said once in the text so
+// a search for them finds the page. Romanized only, without the main one.
+const alsoSpelled = (p) => [...new Set((p.aka || [])
+    .filter((a) => /^[a-z][a-z' -]*$/i.test(a) && a.toLowerCase() !== p.roman.toLowerCase()))].slice(0, 8);
+
 export async function generateMetadata({ params }) {
     const { slug } = await params;
     const p = getPhrase(slug);
@@ -164,6 +169,7 @@ export default async function PhrasePage({ params }) {
                 <div className={styles.phraseBody}>
                     <div className={styles.phraseMain}>
                         <div className={styles.answer}><p>{p.intro}</p></div>
+                        {alsoSpelled(p).length > 0 && <p className={styles.alsoSpelled}>Also spelled {alsoSpelled(p).join(', ')}</p>}
 
                         <section className={styles.phraseSection}>
                             <h2 className={styles.phraseH2} id="how-to-use">How to use <span lang="ko">{p.ko}</span></h2>
