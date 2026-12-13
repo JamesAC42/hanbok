@@ -143,8 +143,14 @@ test('default phrase titles drop the filler and keep hand-written overrides', ()
         assert.ok(title.length + SUFFIX.length <= 60, phrase.slug);
     }
     assert.equal(phrases.length, 304);
-    assert.equal(phrases.filter((phrase) => phrase.seo?.title).length, 30);
-    assert.equal(fallbacks, 274);
+    const written = phrases.filter((phrase) => phrase.seo?.title);
+    assert.equal(written.length, 80);
+    assert.equal(fallbacks, 224);
+    for (const phrase of written) {
+        assert.ok(phrase.seo.title.length + SUFFIX.length <= 60, `${phrase.slug} title is ${phrase.seo.title.length}`);
+        assert.ok(phrase.seo.description && phrase.seo.description.length <= 160, `${phrase.slug} description is ${phrase.seo.description?.length}`);
+        assert.ok(phrase.seo.description.includes(phrase.ko), `${phrase.slug} description names ${phrase.ko}`);
+    }
 });
 
 test('analyzer and K-drama descriptions fit a snippet', () => {
