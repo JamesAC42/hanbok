@@ -6,7 +6,8 @@ import { track } from '@/lib/analytics';
 import LiveDemo from '@/components/adlanding/LiveDemo';
 import styles from '@/styles/pages/adlanding.module.scss';
 
-// The card under the answer on a phrase page. Three designs, picked with ?v=:
+// The card under the answer on a phrase page. Three designs, split evenly at random
+// per visitor (kept in localStorage), or forced with ?v=:
 //   scenes (default): the page's example lines as tabs, already broken down,
 //                     one tap to the full breakdown.
 //   check:            one quick question about who you can say it to, then the demo.
@@ -14,6 +15,7 @@ import styles from '@/styles/pages/adlanding.module.scss';
 //                     lines and examples to tap instead.
 // Every try is counted as seo_try { source, variant }.
 const VARIANTS = ['scenes', 'check', 'paste'];
+const VARIANT_KEY = 'phraseCardVariant';
 
 const REGISTER_CHOICES = [
     { key: 'casual', label: 'Close friends, or people younger than you' },
@@ -98,7 +100,8 @@ function PasteFirst({ word, lang, picks, source }) {
 }
 
 export default function TryCard({ word, register, why, presets, start = 0, lines = [], lang = 'ko', source = 'phrase_page_top' }) {
-    const [variant, setVariant] = useState('scenes');
+    // null until the visitor's design is picked, so 2 in 3 visitors don't see the scenes card flash first.
+    const [variant, setVariant] = useState(null);
     const [checked, setChecked] = useState(false);
     const seen = useRef(false);
 
@@ -107,7 +110,13 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
         try {
             const want = new URLSearchParams(window.location.search).get('v');
             if (VARIANTS.includes(want)) v = want;
-        } catch { /* keep the default */ }
+            else {
+                // Even three-way split, kept per visitor so every phrase page shows them the same card.
+                const kept = localStorage.getItem(VARIANT_KEY);
+                v = VARIANTS.includes(kept) ? kept : VARIANTS[Math.floor(Math.random() * VARIANTS.length)];
+                localStorage.setItem(VARIANT_KEY, v);
+            }
+        } catch { /* private mode: keep the default */ }
         setVariant(v);
         if (!seen.current) { seen.current = true; track('phrase_card_view', { variant: v, source }); }
     }, [source]);
@@ -124,8 +133,10 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
         return <PasteFirst word={word} lang={lang} picks={picks} source={source} />;
     }
 
-    return (
+    const demo = (
         <LiveDemo presets={presets} start={start} lang={lang} source={source}
             trackProps={{ variant }} tabsLabel={`Example sentences with ${word}`} />
     );
+    // Server HTML keeps the example sentences for crawlers; hidden until the pick is made.
+    return variant ? demo : <div style={{ visibility: 'hidden' }}>{demo}</div>;
 }
