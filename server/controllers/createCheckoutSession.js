@@ -73,6 +73,8 @@ const createCheckoutSession = async (req, res) => {
 
         if (lifetime) {
             sessionConfig.metadata.lifetime = 'true';
+            // Also on the charge, so the admin payments list can label it
+            sessionConfig.payment_intent_data = { metadata: { lifetime: 'true' } };
             sessionConfig.customer_creation = 'always';
             const offer = await getLifetimeOffer({
                 retrievePrice: (id) => stripe.prices.retrieve(id),
