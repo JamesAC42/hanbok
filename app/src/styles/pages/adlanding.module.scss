@@ -1692,7 +1692,8 @@ $split: 1080px;
 .phraseCard {
     position: relative;
     max-width: 48rem;
-    margin: 2.2rem auto 0;
+    // Room for the mascot (top: -4.2rem) so it doesn't sit on a long register pill.
+    margin: 4.4rem auto 0;
 
     @media (min-width: $split) {
         margin: 0;

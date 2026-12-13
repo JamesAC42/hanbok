@@ -17,7 +17,7 @@ export const phraseBehindTry = () => {
     try {
         const phrase = JSON.parse(localStorage.getItem(KEY) || 'null');
         const last = JSON.parse(localStorage.getItem(TRY_KEY) || 'null');
-        if (!phrase?.ko || !last?.source || !/phrase_page/.test(last.source)) return null;
+        if (!phrase?.ko || !last?.source || !/phrase_page|how_to_say/.test(last.source)) return null;
         if (Date.now() - last.at > MAX_AGE || Date.now() - phrase.at > MAX_AGE) return null;
         return { ko: phrase.ko, en: phrase.en, lang: phrase.lang, source: last.source };
     } catch {
