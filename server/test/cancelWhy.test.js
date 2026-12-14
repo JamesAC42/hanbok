@@ -12,3 +12,19 @@ test('no reason given means nothing to show', () => {
     assert.equal(cancelWhy({ cancellation_details: { reason: 'cancellation_requested', feedback: null, comment: null } }), null);
     assert.equal(cancelWhy({}), null);
 });
+
+const { savedWith } = require('../controllers/admin/revenue');
+const from = Date.parse('2026-12-08T00:00:00Z');
+const t = (iso) => Date.parse(iso) / 1000;
+
+test('a discount added later to a live subscription is a save', () => {
+    const sub = { status: 'active', created: t('2026-11-01T00:00:00Z'), discounts: [{ id: 'di_1', start: t('2026-12-14T18:00:00Z'), coupon: { id: 'keep50', percent_off: 50 } }] };
+    const saved = savedWith(sub, from);
+    assert.equal(saved.coupon.id, 'keep50');
+});
+
+test('a coupon used at checkout, or a sub still set to cancel, is not a save', () => {
+    const created = t('2026-12-14T09:00:00Z');
+    assert.equal(savedWith({ status: 'active', created, discounts: [{ start: created + 5, coupon: { id: 'x' } }] }, from), null);
+    assert.equal(savedWith({ status: 'active', cancel_at_period_end: true, created: t('2026-11-01T00:00:00Z'), discounts: [{ start: t('2026-12-14T18:00:00Z'), coupon: { id: 'x' } }] }, from), null);
+});
