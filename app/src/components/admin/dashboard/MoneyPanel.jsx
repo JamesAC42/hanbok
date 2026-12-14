@@ -457,6 +457,11 @@ function EventRow({ event: e, exact, onOpenUser }) {
             <span className={styles.eventMain}>
                 <strong>{person}</strong>
                 <span>{details.join(' · ')}</span>
+                {e.why && (
+                    <span className={styles.eventWhy}>
+                        Why: {[e.why.feedback, e.why.comment && `"${e.why.comment}"`].filter(Boolean).join(' · ')}
+                    </span>
+                )}
                 {(e.coupon || (e.type === 'new' && e.status !== 'active')) && (
                     <span className={styles.chips}>
                         {e.coupon && <span className={`${styles.chip} ${styles.chipWarn}`}>{couponText(e.coupon, exact, e.currency)}</span>}
