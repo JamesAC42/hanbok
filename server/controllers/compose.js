@@ -8,7 +8,7 @@ const { buildSet, claimReadySet, prefetchSet, publicPrompt, weakSpots, LEVELS, S
 const { gradeAnswer } = require('../compose/grade');
 const { allowanceFor, planTable, SETS_PER_DAY } = require('../compose/limits');
 const { speakText } = require('../compose/audio');
-const { starterItem, starterOfDay } = require('../compose/seeds');
+const { starterItem, starterOfDay, starterNotSeen } = require('../compose/seeds');
 const { logComposeEvent } = require('../lib/composeEvents');
 
 const TRANSCRIBE_MODEL = process.env.COMPOSE_TRANSCRIBE_MODEL || 'gpt-4o-transcribe';
@@ -34,6 +34,29 @@ const fail = (res, e, label, msg = 'Something went wrong. Please try again.') =>
     res.status(500).json({ success: false, error: msg });
 };
 
+// How long after an answer before Home offers the next sentence again.
+const DAILY_GAP_MS = 16 * 60 * 60 * 1000;
+
+// The sentence Home shows someone who has used Compose before: the next one
+// in the set they left open, or else a starter they have not had. Never the answers.
+const nextSentence = async (db, userId, language, nativeLanguage) => {
+    const set = await db.collection('compose_sets').findOne(
+        { userId, language, status: 'active', startedAt: { $gte: new Date(Date.now() - 7 * DAY_MS) } },
+        { sort: { startedAt: -1 } },
+    );
+    if (set) {
+        const detail = await loadSetDetail(db, set);
+        const at = detail.items.findIndex((it) => !it.attempts.length && !it.revealed);
+        if (at >= 0) {
+            const p = detail.items[at].prompt;
+            return { promptId: p.promptId, setId: set.setId, native: p.native, hints: p.hints || [], number: at + 1, size: detail.size };
+        }
+    }
+    const had = await db.collection('compose_prompts')
+        .find({ userId, language, model: 'starter' }, { projection: { _id: 0, native: 1 } }).limit(50).toArray();
+    return starterNotSeen(language, nativeLanguage, had.map((p) => p.native));
+};
+
 // GET /api/compose?language=ko
 const overview = async (req, res) => {
     const language = langOr(req.query.language, 'ko');
@@ -49,13 +72,19 @@ const overview = async (req, res) => {
             weakSpots(db, user.userId, language),
             db.collection('compose_attempts').find(
                 { userId: user.userId, language, createdAt: { $gte: since }, counted: true },
-                { projection: { 'result.score': 1 } },
+                { projection: { 'result.score': 1, createdAt: 1 } },
             ).toArray(),
             db.collection('saved_grammar').countDocuments({ userId: user.userId, language }),
             db.collection('sentences').countDocuments({ userId: user.userId, originalLanguage: language }, { limit: 3 }),
             db.collection('compose_attempts').countDocuments({ userId: user.userId }, { limit: 1 }),
         ]);
         const scores = week.map((a) => a.result?.score).filter(Number.isFinite);
+        const nativeLanguage = langOr(req.query.nativeLanguage, 'en');
+        // Someone who has written before gets their next sentence on Home, once a day.
+        const wroteToday = week.some((a) => Date.now() - new Date(a.createdAt).getTime() < DAILY_GAP_MS);
+        const next = everCount > 0 && allowance.left > 0 && !wroteToday
+            ? await nextSentence(db, user.userId, language, nativeLanguage).catch(() => null)
+            : null;
         res.json({
             ...base,
             allowance,
@@ -65,7 +94,8 @@ const overview = async (req, res) => {
             // Has this person ever answered a sentence, in any language? The home page shows
             // the big "new" card until they have, with a starter sentence to answer right there.
             tried: everCount > 0,
-            starter: everCount > 0 || allowance.left <= 0 ? null : starterOfDay(language, langOr(req.query.nativeLanguage, 'en')),
+            starter: everCount > 0 || allowance.left <= 0 ? null : starterOfDay(language, nativeLanguage),
+            next,
         });
     } catch (e) { fail(res, e, 'overview'); }
 };

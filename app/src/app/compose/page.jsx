@@ -320,6 +320,27 @@ export default function ComposePage() {
 
     const submit = (answer, input) => gradeAt(index, item.prompt.promptId, answer, input);
 
+    // An answer written on Home for the next sentence of the set left open:
+    // open that set at that sentence and grade the answer. If the set has
+    // moved on since (closed, or that sentence already answered), the answer
+    // is not graded against anything else and the page opens as usual.
+    const continueWith = async (tried) => {
+        setStage('loading');
+        const d = await getJson(`/api/compose/active?language=${encodeURIComponent(lang)}`).catch(() => ({}));
+        const set = d.set;
+        const list = (set?.items || []).map((it) => ({ prompt: it.prompt, attempts: it.attempts, revealed: it.revealed }));
+        const at = set?.setId === tried.setId ? list.findIndex((it) => it.prompt.promptId === tried.promptId) : -1;
+        if (at < 0 || list[at].attempts.length || list[at].revealed) { setStage('setup'); return; }
+        composeEvent('resume_click', { where: 'home_daily' }, set.setId);
+        starts.current += 1;
+        setActiveSet(null);
+        setItems(list);
+        setSetId(set.setId);
+        setIndex(at);
+        setRetry(tried.answer);
+        gradeAt(at, tried.promptId, tried.answer, 'typed');
+    };
+
     // An answer written on the Home card (components/home/HomeView, ComposeTry):
     // open its set and grade it right away. Once per visit, and only while fresh.
     const triedRan = useRef(false);
@@ -331,8 +352,9 @@ export default function ComposePage() {
             tried = JSON.parse(sessionStorage.getItem('composeTry') || 'null');
             sessionStorage.removeItem('composeTry');
         } catch { /* storage blocked */ }
-        if (!tried?.starter || !tried.answer || tried.language !== lang || Date.now() - tried.at > 10 * 60 * 1000) return;
-        start('home_try', tried);
+        if (!tried?.answer || tried.language !== lang || Date.now() - tried.at > 10 * 60 * 1000) return;
+        if (tried.promptId) continueWith(tried);
+        else if (tried.starter) start('home_try', tried);
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAuthenticated]);
 
