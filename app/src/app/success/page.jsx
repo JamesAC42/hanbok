@@ -42,7 +42,15 @@ const SuccessContent = () => {
                 try {
                     if (sessionId && !sessionStorage.getItem(trackedKey)) {
                         sessionStorage.setItem(trackedKey, '1');
-                        track('purchase');
+                        // Real amount for the ad pixels; still counts if the lookup fails.
+                        let result = null;
+                        try {
+                            const r = await fetch(`/api/checkout-result?session_id=${encodeURIComponent(sessionId)}`, { credentials: 'include' });
+                            if (r.ok) result = await r.json();
+                        } catch (e) { /* track without the amount */ }
+                        track('purchase', result?.success
+                            ? { value: result.value, currency: result.currency, trial: result.trial }
+                            : undefined);
                     }
                 } catch (e) {
                     // sessionStorage unavailable; skip tracking

@@ -501,6 +501,7 @@ app.get('/api/progress', isAuthenticated, async (req, res) => {
 
 // Stripe endpoints
 app.post('/api/create-checkout-session', isAuthenticated, createCheckoutSession);
+app.get('/api/checkout-result', isAuthenticated, (req, res) => require('./controllers/checkoutResultRoute')(req, res));
 app.get('/api/pricing/offer', require('./controllers/pricingOffer'));
 app.get('/api/daily-sentence', (req, res) => {
     const { text, gist, date } = require('./utils/dailySentence').dailySentence();
