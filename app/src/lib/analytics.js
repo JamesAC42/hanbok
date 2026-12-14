@@ -77,12 +77,18 @@ const withTrySource = (event, data) => {
 // Same idea for Meta ads (MetaPixel.jsx defines window.fbq once the pixel ID is set).
 const META_EVENTS = { signup: 'CompleteRegistration', checkout_start: 'InitiateCheckout', purchase: 'Purchase' };
 
-const sendMeta = (event) => {
+const sendMeta = (event, data) => {
     const name = META_EVENTS[event];
     if (!name || typeof window === 'undefined' || typeof window.fbq !== 'function') return;
     try {
-        if (name === 'Purchase') window.fbq('track', name, { currency: 'USD', value: 0 });
-        else window.fbq('track', name);
+        if (name === 'Purchase') {
+            // A card trial charges $0 today: report it as StartTrial so Meta
+            // never counts it as a sale. Real charges carry their amount.
+            const value = Number(data?.value) || 0;
+            const currency = data?.currency || 'USD';
+            if (data?.trial) window.fbq('track', 'StartTrial', { currency, value: 0 });
+            else window.fbq('track', name, { currency, value });
+        } else window.fbq('track', name);
     } catch (e) { /* never break the app */ }
 };
 
@@ -91,7 +97,7 @@ export const track = (event, data) => {
     // holds a token (see lib/privatePages.js).
     if (!onPrivatePage()) {
         sendReddit(event);
-        sendMeta(event);
+        sendMeta(event, data);
     }
     const props = withTrySource(event, data);
     send('track', props ? [event, props] : [event]);
