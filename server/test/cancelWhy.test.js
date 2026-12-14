@@ -28,3 +28,16 @@ test('a coupon used at checkout, or a sub still set to cancel, is not a save', (
     assert.equal(savedWith({ status: 'active', created, discounts: [{ start: created + 5, coupon: { id: 'x' } }] }, from), null);
     assert.equal(savedWith({ status: 'active', cancel_at_period_end: true, created: t('2026-11-01T00:00:00Z'), discounts: [{ start: t('2026-12-14T18:00:00Z'), coupon: { id: 'x' } }] }, from), null);
 });
+
+test('snapshot exports cancel reasons as counts, never comments', () => {
+    const { revenueFrom } = require('../controllers/admin/snapshot');
+    const ev = (feedback, comment) => ({ type: 'cancelling', why: { feedback, comment }, plan: 'Basic', interval: 'monthly' });
+    const week = {
+        available: true, currency: 'usd', mrr: 1, subscribers: {}, revenue: {}, plans: [], mrrHistory: [],
+        events: [ev('Too expensive', 'my name is Jo, student'), ev('Too expensive', null), ev(null, 'just a comment'), { type: 'saved' }],
+    };
+    const out = revenueFrom(week, { subscribers: {}, revenue: {} });
+    assert.deepEqual(out.cancelReasons7d, { 'Too expensive': 2, 'No reason picked': 1 });
+    assert.equal(out.saves7d, 1);
+    assert.ok(!JSON.stringify(out).includes('Jo'));
+});

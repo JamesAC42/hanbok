@@ -76,10 +76,15 @@ const revenueFrom = (week, month) => {
         failed7d: (week.failedPayments || []).length,
         failedAmount7d: (week.failedPayments || []).reduce((sum, p) => sum + p.amount, 0),
         cancelling: week.subscribers.cancelling,
-        // Cancel-page answers and retention-offer saves in the last 7 days
-        // (reasons only, no names).
+        // Cancel-page answers and retention-offer saves in the last 7 days.
+        // Counts by reason only: the outbox commits snapshots to Git, so
+        // customers' free-text comments stay in the admin Money tab.
         cancelReasons7d: (week.events || []).filter((e) => (e.type === 'cancelling' || e.type === 'cancelled') && e.why)
-            .map((e) => ({ reason: e.why.feedback, comment: e.why.comment, plan: e.plan, interval: e.interval })),
+            .reduce((counts, e) => {
+                const key = e.why.feedback || 'No reason picked';
+                counts[key] = (counts[key] || 0) + 1;
+                return counts;
+            }, {}),
         saves7d: (week.events || []).filter((e) => e.type === 'saved').length,
         new7d: week.subscribers.newInRange,
         cancelled7d: week.subscribers.cancelledInRange,
