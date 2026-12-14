@@ -1,3 +1,4 @@
+import { onPrivatePage } from '@/lib/privatePages';
 // Thin wrapper around Umami custom events plus first-touch attribution capture.
 // Every call is a no-op when Umami hasn't loaded (ad blockers, local dev).
 
@@ -86,8 +87,12 @@ const sendMeta = (event) => {
 };
 
 export const track = (event, data) => {
-    sendReddit(event);
-    sendMeta(event);
+    // Ad pixels report the page URL, so they stay silent on pages whose URL
+    // holds a token (see lib/privatePages.js).
+    if (!onPrivatePage()) {
+        sendReddit(event);
+        sendMeta(event);
+    }
     const props = withTrySource(event, data);
     send('track', props ? [event, props] : [event]);
 };
