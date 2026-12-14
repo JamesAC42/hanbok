@@ -352,10 +352,10 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
             });
         }
         if (canceledIn(sub, from, now + 1)) {
-            events.push({ type: 'cancelled', at: new Date(sub.ended_at * 1000), ...describe(sub) });
+            events.push({ type: 'cancelled', at: new Date(sub.ended_at * 1000), why: cancelWhy(sub), ...describe(sub) });
         } else if (sub.cancel_at_period_end && sub.status !== 'canceled' && sub.canceled_at && sub.canceled_at * 1000 >= from) {
             const ends = sub.cancel_at || sub.current_period_end || sub.items?.data?.[0]?.current_period_end;
-            events.push({ type: 'cancelling', at: new Date(sub.canceled_at * 1000), endsAt: ends ? new Date(ends * 1000) : null, ...describe(sub) });
+            events.push({ type: 'cancelling', at: new Date(sub.canceled_at * 1000), endsAt: ends ? new Date(ends * 1000) : null, why: cancelWhy(sub), ...describe(sub) });
         }
     }
     events.sort((a, b) => b.at - a.at);
@@ -470,4 +470,25 @@ const getRevenue = async (req, res) => {
     }
 };
 
-module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind };
+
+// What the customer told Stripe's billing page when they cancelled.
+// Only filled in when the portal's "Ask for cancellation reason" is on.
+const FEEDBACK_LABELS = {
+    too_expensive: 'Too expensive',
+    missing_features: 'Missing features',
+    switched_service: 'Switched to another service',
+    unused: "Doesn't use it enough",
+    customer_service: 'Customer service',
+    too_complex: 'Too complicated',
+    low_quality: 'Quality',
+    other: 'Other',
+};
+const cancelWhy = (sub) => {
+    const d = sub?.cancellation_details || {};
+    const feedback = d.feedback ? (FEEDBACK_LABELS[d.feedback] || d.feedback) : null;
+    const comment = d.comment ? String(d.comment).slice(0, 300) : null;
+    if (!feedback && !comment) return null;
+    return { feedback, comment };
+};
+
+module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy };
