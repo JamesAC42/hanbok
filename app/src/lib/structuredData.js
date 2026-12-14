@@ -2,6 +2,7 @@
 // Kept free of the server fetch helper so unit tests can import it.
 import { PLAN_FEATURES, PLAN_PRICES } from './plans.js';
 import { supportedLanguages } from '../translations/supportedLanguages.js';
+import { ONE_LINER } from './brand.js';
 
 const SITE_URL = 'https://hanbokstudy.com';
 const SITE_NAME = 'Hanbok';
@@ -114,6 +115,7 @@ export function homeJsonLd(faq) {
             name: SITE_NAME,
             url: SITE_URL,
             logo: `${SITE_URL}/hanbokicon-512x512.png`,
+            description: ONE_LINER,
             sameAs: ORGANIZATION_SAME_AS,
         },
         {
@@ -123,7 +125,7 @@ export function homeJsonLd(faq) {
             url: SITE_URL,
             applicationCategory: 'EducationalApplication',
             operatingSystem: 'Any (web browser)',
-            description: 'Word-by-word breakdowns of Korean, Japanese and Chinese sentences with grammar, readings, translation, audio and flashcards.',
+            description: ONE_LINER,
             offers: planOffers(),
         },
         {

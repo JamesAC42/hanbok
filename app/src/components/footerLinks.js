@@ -30,6 +30,7 @@ export const FOOTER_COLUMNS = [
             { href: '/about', label: 'About' },
             { href: '/updates', label: "What's new" },
             { href: '/pricing', label: 'Pricing' },
+            { href: '/alternatives', label: 'Compare tools' },
             { href: '/feedback', label: 'Send feedback' },
             { href: 'mailto:admin@hanbokstudy.com', label: 'Email us', external: true },
         ],
