@@ -70,6 +70,14 @@ In its first week the card with a sentence was loaded on 21 people's Home and no
 - `promo_view` for all three Home cards is logged once at least half the card is on screen. Numbers from before this change counted page loads and cannot be compared with later ones.
 - `try_focus`, `try_hint` and `try_hide` carry `meta.where`.
 
+### Today's sentence, for people who wrote before (Dec 14)
+
+Moving the card up worked: 24 people saw it in five days and 5 sent an answer. But of 8 people who answered that week only 1 came back another day, and after a first answer the only way back on Home was the small card in the side column.
+
+- `GET /api/compose` returns `next` for someone who has answered before, has graded answers left and has not answered in the last 16 hours. It is the next unanswered sentence of the set they left open (`promptId`, `setId`, `native`, `hints`, `number`, `size`), or else a starter they have not been given (`starterNotSeen` in `compose/seeds.js`), or null. Never the answers.
+- Home shows it under the greeting as the same card (`where=home_daily`, "Not now" hides it for 16 hours via `localStorage.composeDailyHiddenAt`).
+- An answer to a sentence from the open set rides in `sessionStorage.composeTry` with `promptId` and `setId`. The Compose page opens that set at that sentence and grades it (`continueWith`), logging `resume_click` with `where=home_daily`. If the set was closed or the sentence answered in the meantime, nothing is graded and the page opens as usual.
+
 ## Saying an answer out loud
 
 On Dec 3 and 4 the mic was started 16 times by at most three people and none of them sent an answer. Dictation itself works in Chrome (tested end to end with a fake microphone), so two things changed and three are now counted:

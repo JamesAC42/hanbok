@@ -97,4 +97,17 @@ const starterOfDay = (language, nativeLanguage, now = Date.now()) => {
     return { key: s.key, native: s.native, hints: s.hints };
 };
 
-module.exports = { STARTERS, starterItem, starterOfDay };
+// For someone who has written before and has no set open: today's starter, or
+// the next one along that they have not been given yet. null once they have had all of them.
+const starterNotSeen = (language, nativeLanguage, seenNatives = [], now = Date.now()) => {
+    const list = listFor(language, nativeLanguage);
+    const seen = new Set(seenNatives);
+    const from = Math.floor(now / DAY_MS);
+    for (let i = 0; i < list.length; i++) {
+        const s = list[(from + i) % list.length];
+        if (!seen.has(s.native)) return { key: s.key, native: s.native, hints: s.hints };
+    }
+    return null;
+};
+
+module.exports = { STARTERS, starterItem, starterOfDay, starterNotSeen };

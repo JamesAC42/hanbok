@@ -558,6 +558,12 @@ const TRY_HIDE_MS = 7 * 24 * 60 * 60 * 1000;
 const tryHidden = () => {
     try { return Date.now() - Number(localStorage.getItem(TRY_HIDE_KEY) || 0) < TRY_HIDE_MS; } catch { return false; }
 };
+// The daily sentence for people who have written before: "Not now" hides it until tomorrow.
+const DAILY_HIDE_KEY = 'composeDailyHiddenAt';
+const DAILY_HIDE_MS = 16 * 60 * 60 * 1000;
+const dailyHidden = () => {
+    try { return Date.now() - Number(localStorage.getItem(DAILY_HIDE_KEY) || 0) < DAILY_HIDE_MS; } catch { return false; }
+};
 
 // Letters of the language being studied, to catch an answer typed in English letters.
 const SCRIPT = { ko: /[\u3131-\u318E\uAC00-\uD7A3]/, ja: /[\u3040-\u30FF\u4E00-\u9FFF]/ };
@@ -569,12 +575,15 @@ const SCRIPT = { ko: /[\u3131-\u318E\uAC00-\uD7A3]/, ja: /[\u3040-\u30FF\u4E00-\
 // `top` is the wide version under the greeting, for people who already use
 // Hanbok: in the side column the card sat more than a screen down and nobody
 // reached it. `onHide` is its "Not now".
-const ComposeTry = ({ stats, language, top = false, onHide }) => {
-    const where = top ? 'home_try_top' : 'home_try';
+// `daily` is the same card for someone who has written before: `stats.next` is
+// the next sentence of the set they left open (or a starter they have not had),
+// offered once a day so there is a reason to come back.
+const ComposeTry = ({ stats, language, top = false, daily = false, onHide }) => {
+    const where = daily ? 'home_daily' : top ? 'home_try_top' : 'home_try';
     const router = useRouter();
     const name = languageLabel(language);
     const art = language === 'ja' ? 'ja' : 'ko';
-    const starter = stats.starter;
+    const starter = daily ? stats.next : stats.starter;
     const a = stats.allowance;
     const isNew = useComposeNew();
     const [text, setText] = useState('');
@@ -589,7 +598,11 @@ const ComposeTry = ({ stats, language, top = false, onHide }) => {
         if (!answer) return;
         if (SCRIPT[language] && !SCRIPT[language].test(answer)) { setWrongLetters(true); return; }
         try {
-            sessionStorage.setItem('composeTry', JSON.stringify({ starter: starter.key, native: starter.native, language, answer, at: Date.now() }));
+            // A sentence from an open set carries its ids; a starter carries its key.
+            sessionStorage.setItem('composeTry', JSON.stringify({
+                ...(starter.promptId ? { promptId: starter.promptId, setId: starter.setId } : { starter: starter.key }),
+                native: starter.native, language, answer, at: Date.now(),
+            }));
         } catch { /* storage blocked: Compose opens without the answer */ }
         composeEvent('promo_click', { where });
         router.push(`/compose?from=${where}`);
@@ -606,8 +619,8 @@ const ComposeTry = ({ stats, language, top = false, onHide }) => {
                 {top && onHide && (
                     <button type="button" className={styles.tryHide} onClick={() => { composeEvent('try_hide', { where }); onHide(); }}>Not now</button>
                 )}
-                {isNew && <span className={styles.composePromoTag}>New</span>}
-                <h2 id="compose-try-heading" className={styles.cardTitle}>Can you write this in {name}?</h2>
+                {daily ? <span className={styles.composePromoTag}>Today</span> : isNew && <span className={styles.composePromoTag}>New</span>}
+                <h2 id="compose-try-heading" className={styles.cardTitle}>{daily ? `Today's sentence to write in ${name}` : `Can you write this in ${name}?`}</h2>
                 <p className={styles.trySentence}>{starter.native}</p>
                 <div className={styles.tryRow}>
                     <input
@@ -634,7 +647,7 @@ const ComposeTry = ({ stats, language, top = false, onHide }) => {
                         <Link href="/compose?from=home" onClick={() => composeEvent('promo_click', { where: 'home_promo' })}>Say your answer out loud in Compose</Link>.
                     </p>
                 )}
-                {showWords ? (
+                {!starter.hints?.length ? null : showWords ? (
                     <ul className={styles.tryWords}>
                         {starter.hints.map((h) => <li key={h.word}><b lang={language}>{h.word}</b> {h.meaning}</li>)}
                     </ul>
@@ -643,10 +656,17 @@ const ComposeTry = ({ stats, language, top = false, onHide }) => {
                         Show me the words
                     </button>
                 )}
-                <p className={styles.tryFine}>
-                    You get it marked in a few seconds: what was right, what to fix and why.
-                    {a?.tier === 0 ? ` ${a.checks} answers a week are free.` : ''}
-                </p>
+                {daily ? (
+                    <p className={styles.tryFine}>
+                        {starter.promptId ? `Sentence ${starter.number} of ${starter.size} in the set you started.` : 'One sentence is enough for today.'}
+                        {a?.tier === 0 ? ` ${plural(a.left, 'graded answer')} left ${perWindow(a.windowDays)}.` : ''}
+                    </p>
+                ) : (
+                    <p className={styles.tryFine}>
+                        You get it marked in a few seconds: what was right, what to fix and why.
+                        {a?.tier === 0 ? ` ${a.checks} answers a week are free.` : ''}
+                    </p>
+                )}
             </form>
         </section>
     );
@@ -825,6 +845,15 @@ const HomeView = () => {
         setTryHiddenNow(true);
     };
     const tryOnTop = composeIsNew && !!compose.starter && !tryHiddenNow && Array.isArray(recent) && recent.length > 0;
+    // Once they have written, the next sentence takes that place once a day.
+    // After the first answer the only way back was a small card far down the page.
+    const [dailyHiddenNow, setDailyHiddenNow] = useState(true);
+    useEffect(() => { setDailyHiddenNow(dailyHidden()); }, []);
+    const hideDaily = () => {
+        try { localStorage.setItem(DAILY_HIDE_KEY, String(Date.now())); } catch { /* storage blocked */ }
+        setDailyHiddenNow(true);
+    };
+    const dailyOnTop = !!compose?.tried && !!compose.next && !dailyHiddenNow;
     const path = useTodayPath({ progress, cardsToday: cardsToday || 0, recent, grammarDue: grammar?.due || 0 });
 
     const firstName = user?.name ? user.name.split(' ')[0] : '';
@@ -855,6 +884,7 @@ const HomeView = () => {
             </header>
 
             {tryOnTop && <ComposeTry stats={compose} language={language} top onHide={hideTry} />}
+            {dailyOnTop && <ComposeTry stats={compose} language={language} top daily onHide={hideDaily} />}
 
             {Array.isArray(recent) && recent.length === 0 && <FirstBreakdownCard onOwnSentence={focusInput} trialDays={user?.plusTrialWaitingDays || 0} />}
 
