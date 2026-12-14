@@ -372,6 +372,7 @@ const EVENT_TEXT = {
     trial: { icon: '◷', label: 'Started a trial' },
     cancelling: { icon: '!', label: 'Set to cancel' },
     cancelled: { icon: '−', label: 'Cancelled' },
+    saved: { icon: '♥', label: 'Kept after the cancel offer' },
 };
 
 const dayHeading = (date) => {
@@ -443,6 +444,9 @@ function EventRow({ event: e, exact, onOpenUser }) {
     } else if (e.type === 'trial') {
         amount = 'Free trial';
         note = `${exact(e.listMonthly, e.currency)}/mo after`;
+    } else if (e.type === 'saved') {
+        amount = 'Saved';
+        note = `${exact(e.listMonthly, e.currency)}/mo kept`;
     } else {
         amount = `−${exact(e.monthly, e.currency)}`;
         note = 'MRR';

@@ -358,6 +358,10 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
             events.push({ type: 'cancelling', at: new Date(sub.canceled_at * 1000), endsAt: ends ? new Date(ends * 1000) : null, why: cancelWhy(sub), ...describe(sub) });
         }
     }
+    for (const sub of subs) {
+        const saved = savedWith(sub, from);
+        if (saved) events.push({ type: 'saved', at: saved.at, ...describe(sub), coupon: couponFor(sub) });
+    }
     events.sort((a, b) => b.at - a.at);
 
     return {
@@ -491,4 +495,14 @@ const cancelWhy = (sub) => {
     return { feedback, comment };
 };
 
-module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy };
+
+// A discount added to a live subscription after it started, and not set to
+// cancel: almost always someone who took the cancel-page retention offer.
+const savedWith = (sub, from) => {
+    if (!sub || sub.status === 'canceled' || sub.cancel_at_period_end) return null;
+    const hour = 3600;
+    const d = attachedDiscounts(sub).find((x) => x.start && x.start * 1000 >= from && x.start > sub.created + hour);
+    return d ? { at: new Date(d.start * 1000), coupon: couponOf(d) } : null;
+};
+
+module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy, savedWith };
