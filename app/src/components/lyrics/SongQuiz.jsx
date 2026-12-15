@@ -7,15 +7,16 @@ import { useAuth } from '@/contexts/AuthContext';
 import { usePopup } from '@/contexts/PopupContext';
 import { addWord } from '@/api/words';
 import { queuePendingSave } from '@/lib/pendingSaves';
-import { buildSongQuiz } from '@/lib/songQuiz';
+import { buildSongQuiz, GAP } from '@/lib/songQuiz';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/components/songquiz.module.scss';
 
-// Five quick "what does this word mean?" questions from the song's key words,
-// then the words you missed with one button to save them all. Signed-out
+// Five quick questions from the song's key words, "what does this word mean?"
+// and "fill the gap in this line", then the words you missed with one button to
+// save them all. Signed-out
 // visitors get the sign-up popup there and the words wait in this browser
 // (lib/pendingSaves) until the account exists. Free for everyone.
-const SongQuiz = ({ words, lang = 'ko', lyricId = '', title = '' }) => {
+const SongQuiz = ({ words, lang = 'ko', lyricId = '', title = '', id = 'song-quiz' }) => {
     const { user } = useAuth();
     const { showLoginRequiredPopup } = usePopup();
     const [round, setRound] = useState(0);
@@ -46,7 +47,7 @@ const SongQuiz = ({ words, lang = 'ko', lyricId = '', title = '' }) => {
         }
         const right = i === q.answer;
         setPicked(i);
-        setAnswers((list) => [...list, { ko: q.ko, rom: q.rom, en: q.en, right, said: q.choices[i] }]);
+        setAnswers((list) => [...list, { ko: q.ko, rom: q.rom, en: q.en, right, said: q.choices[i], type: q.type }]);
     };
 
     const next = () => {
@@ -54,7 +55,7 @@ const SongQuiz = ({ words, lang = 'ko', lyricId = '', title = '' }) => {
         const after = index + 1;
         setIndex(after);
         if (after >= total) {
-            track('song_quiz_done', { score: answers.filter((a) => a.right).length, total, signedIn: user ? 1 : 0, lang });
+            track('song_quiz_done', { score: answers.filter((a) => a.right).length, total, gaps: questions.filter((x) => x.type === 'gap').length, signedIn: user ? 1 : 0, lang });
         }
     };
 
@@ -90,7 +91,7 @@ const SongQuiz = ({ words, lang = 'ko', lyricId = '', title = '' }) => {
     if (done) {
         const perfect = score === total;
         return (
-            <section className={`${styles.quiz} ${styles.done}`} aria-labelledby="song-quiz-title" aria-live="polite">
+            <section id={id} className={`${styles.quiz} ${styles.done}`} aria-labelledby="song-quiz-title" aria-live="polite">
                 {perfect && <Confetti />}
                 <div className={styles.head}>
                     <Tiger pose={perfect ? 'celebrate' : 'teach'} size={72} />
@@ -140,7 +141,7 @@ const SongQuiz = ({ words, lang = 'ko', lyricId = '', title = '' }) => {
     }
 
     return (
-        <section className={styles.quiz} aria-labelledby="song-quiz-title" aria-live="polite">
+        <section id={id} className={styles.quiz} aria-labelledby="song-quiz-title" aria-live="polite">
             <div className={styles.head}>
                 <Tiger pose="think" size={64} />
                 <div>
@@ -150,17 +151,38 @@ const SongQuiz = ({ words, lang = 'ko', lyricId = '', title = '' }) => {
             </div>
             <div className={styles.bar}><i style={{ width: `${(index / total) * 100}%` }} /></div>
 
-            <p className={styles.prompt}>
-                <span className={styles.word} lang={lang}>{q.ko}</span>
-                {q.rom && <span className={styles.rom}>{q.rom}</span>}
-            </p>
-            <p className={styles.ask}>What does it mean?</p>
+            {q.type === 'gap' ? (
+                <>
+                    <p className={styles.ask}>Fill the gap in the lyrics</p>
+                    <p className={styles.gapLine} lang={lang}>
+                        {q.line.split(GAP).map((part, i, all) => (
+                            <span key={i}>
+                                {part}
+                                {i < all.length - 1 && (
+                                    <span className={`${styles.gap} ${picked !== null ? styles.gapFilled : ''}`}>
+                                        {picked !== null ? q.choices[q.answer] : ''}
+                                    </span>
+                                )}
+                            </span>
+                        ))}
+                    </p>
+                    {q.lineEn && <p className={styles.gapEn}>{q.lineEn}</p>}
+                </>
+            ) : (
+                <>
+                    <p className={styles.prompt}>
+                        <span className={styles.word} lang={lang}>{q.ko}</span>
+                        {q.rom && <span className={styles.rom}>{q.rom}</span>}
+                    </p>
+                    <p className={styles.ask}>What does it mean?</p>
+                </>
+            )}
 
             <div className={styles.choices}>
                 {q.choices.map((c, i) => {
                     const state = picked === null ? '' : i === q.answer ? styles.right : i === picked ? styles.wrong : styles.dim;
                     return (
-                        <button key={`${round}-${index}-${i}`} type="button" className={`${styles.choice} ${state}`} onClick={() => pick(i)}>
+                        <button key={`${round}-${index}-${i}`} type="button" className={`${styles.choice} ${q.type === 'gap' ? styles.choiceKo : ''} ${state}`} onClick={() => pick(i)} lang={q.type === 'gap' ? lang : undefined}>
                             {c}
                         </button>
                     );
@@ -171,7 +193,11 @@ const SongQuiz = ({ words, lang = 'ko', lyricId = '', title = '' }) => {
                 <div className={`${styles.feedback} ${picked === q.answer ? styles.right : styles.wrong}`}>
                     <p>
                         <strong>{picked === q.answer ? 'Right!' : 'Not quite.'}</strong>{' '}
-                        <span lang={lang}>{q.ko}</span> means &ldquo;{q.en}&rdquo;.
+                        {q.type === 'gap'
+                            ? (q.choices[q.answer] === q.ko
+                                ? <>The song says <span lang={lang}>{q.ko}</span>, &ldquo;{q.en}&rdquo;.</>
+                                : <>The song says <span lang={lang}>{q.choices[q.answer]}</span>, from <span lang={lang}>{q.ko}</span> &ldquo;{q.en}&rdquo;.</>)
+                            : <><span lang={lang}>{q.ko}</span> means &ldquo;{q.en}&rdquo;.</>}
                     </p>
                     <button type="button" className={styles.nextButton} onClick={next}>
                         {index + 1 < total ? 'Next' : 'See my score'}

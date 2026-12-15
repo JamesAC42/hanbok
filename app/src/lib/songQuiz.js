@@ -35,10 +35,29 @@ const shuffle = (list, random) => {
     return out;
 };
 
-// words: [{ ko, rom, en }] most useful first. Returns up to `size` questions,
-// each { ko, rom, en, choices: [4 meanings], answer: index of the right one }.
-// A word is skipped when the song has fewer than three other distinct meanings.
-export function buildSongQuiz(words = [], { seed = '', size = 5 } = {}) {
+// The blank in a gap question's line.
+export const GAP = '＿＿＿';
+
+// The song's line with the word blanked out, or null when the word's form in
+// the song isn't in the line as written. Every place the word is sung as a whole word becomes a gap, so a repeated
+// word ("더 깊게 더 깊게") doesn't give the answer away. Falls back to the first
+// match inside a word when the song never sings it on its own.
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+export const gapLine = (word) => {
+    if (!word?.line || !word?.seen || !word.line.includes(word.seen)) return null;
+    const whole = new RegExp(`(^|[\\s"'“‘(])${escapeRe(word.seen)}(?=$|[\\s,.!?"'”’)~…])`, 'gu');
+    if (word.line.match(whole)) return word.line.replace(whole, (m, before) => before + GAP);
+    return word.line.replace(word.seen, GAP);
+};
+
+// words: [{ ko, rom, en, seen?, line?, lineEn? }] most useful first. Returns up to
+// `size` questions. Two kinds, alternating where the song allows:
+//   meaning: { type: 'meaning', ko, rom, en, choices: [4 meanings], answer }
+//   gap:     { type: 'gap', ko, rom, en, line (with GAP), lineEn, choices: [4 forms as sung], answer }
+// The gap questions use the form sung in the line (떠나고, not 떠나다) and other
+// words' sung forms as the wrong choices. A word is skipped when the song has
+// fewer than three other distinct answers for it.
+export function buildSongQuiz(words = [], { seed = '', size = 5, gaps = true } = {}) {
     const pool = words
         .filter((w) => w?.ko && w?.en)
         .map((w) => ({ ...w, short: shortMeaning(w.en) }))
@@ -46,8 +65,7 @@ export function buildSongQuiz(words = [], { seed = '', size = 5 } = {}) {
     const random = seededRandom(seed);
     const questions = [];
 
-    for (const word of pool) {
-        if (questions.length >= size) break;
+    const meaning = (word) => {
         const seen = new Set([sameAnswer(word.short)]);
         const others = [];
         for (const other of shuffle(pool, random)) {
@@ -57,9 +75,35 @@ export function buildSongQuiz(words = [], { seed = '', size = 5 } = {}) {
             others.push(other.short);
             if (others.length === 3) break;
         }
-        if (others.length < 3) continue;
+        if (others.length < 3) return null;
         const choices = shuffle([word.short, ...others], random);
-        questions.push({ ko: word.ko, rom: word.rom || '', en: word.en, choices, answer: choices.indexOf(word.short) });
+        return { type: 'meaning', ko: word.ko, rom: word.rom || '', en: word.en, choices, answer: choices.indexOf(word.short) };
+    };
+
+    const gap = (word) => {
+        const line = gapLine(word);
+        if (!line) return null;
+        const others = [];
+        const used = new Set([word.seen]);
+        for (const other of shuffle(pool, random)) {
+            const form = other.seen || other.ko;
+            // a wrong choice can't also be sung in this line, or it could be right too
+            if (other.ko === word.ko || used.has(form) || word.line.includes(form)) continue;
+            used.add(form);
+            others.push(form);
+            if (others.length === 3) break;
+        }
+        if (others.length < 3) return null;
+        const choices = shuffle([word.seen, ...others], random);
+        return { type: 'gap', ko: word.ko, rom: word.rom || '', en: word.en, line, lineEn: word.lineEn || '', choices, answer: choices.indexOf(word.seen) };
+    };
+
+    for (const word of pool) {
+        if (questions.length >= size) break;
+        // every other question fills a gap in the lyrics, when it can
+        const wantGap = gaps && questions.length % 2 === 1;
+        const q = (wantGap && gap(word)) || meaning(word);
+        if (q) questions.push(q);
     }
     return questions;
 }

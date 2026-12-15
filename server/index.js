@@ -666,6 +666,16 @@ app.post('/api/lyrics/admin/autopublish/run', isAuthenticated, async (req, res) 
     res.json({ success: true, result });
 });
 
+// Line timings (admin): time one song from LRCLIB now, or set its offset in seconds
+// ({ offset: 2.5 } makes every line 2.5 s later, for a video with a longer intro).
+app.post('/api/lyrics/admin/sync/:lyricId', isAuthenticated, async (req, res) => {
+    const { isAdmin } = require('./controllers/lyrics/adminLyrics');
+    if (!await isAdmin(req)) return res.status(403).json({ success: false, message: 'Admin access required' });
+    const result = await require('./services/lyricSync').adminSync(req.params.lyricId, { offset: req.body?.offset });
+    if (!result.ok) return res.status(result.status).json({ success: false, message: result.message });
+    res.json({ success: true, ...result });
+});
+
 // Review queue (admin): publish or reject a song the pipeline made.
 app.post('/api/lyrics/admin/review/:id', isAuthenticated, async (req, res) => {
     const { isAdmin } = require('./controllers/lyrics/adminLyrics');

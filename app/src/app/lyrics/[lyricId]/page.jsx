@@ -14,6 +14,7 @@ import { getPublicLyric, languageName, songLabel, JsonLd, SITE_URL, SITE_NAME } 
 import { buildVideoObject } from '@/lib/lyricVideo';
 import { songFaqPage } from '@/lib/structuredData';
 import { buildStudyNotes } from '@/lib/lyricStudy';
+import { romanizeLyrics } from '@/lib/lyricRomanize';
 
 // Share cards are the sibling opengraph-image and twitter-image modules.
 // classifyLyricPage leaves those image fields unset, so Next keeps the files.
@@ -101,6 +102,7 @@ export default async function LyricPage({ params }) {
                     </Suspense>
                 )}
                 publicExtras={publicExtras}
+                romanized={romanizeLyrics(lyric.lyricsText, lyric.language)}
             />
         </>
     );
