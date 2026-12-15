@@ -49,7 +49,8 @@ export default function JapaneseHowToSayIndex() {
                     <p className={styles.dek}>
                         {jaSayings.length} everyday things to say, each with the casual, polite and formal version and
                         examples with furigana you can tap. Wondering what a word you heard means instead? Try{' '}
-                        <Link href="/japanese/phrases">Japanese words</Link>. For grammar, see the{' '}
+                        <Link href="/japanese/phrases">Japanese words</Link>. Need a whole set of words, like numbers or the kana charts? See{' '}
+                        <Link href="/japanese-words">Japanese word lists</Link>. For grammar, see the{' '}
                         <Link href="/japanese/grammar">Japanese grammar list</Link>.
                     </p>
                 </div>

@@ -1,0 +1,8767 @@
+[
+ {
+  "slug": "numbers",
+  "topic": "Japanese numbers",
+  "h1": "Japanese numbers",
+  "seo": {
+   "title": "Japanese Numbers 1 to 100 and Beyond: Ichi, Ni, San",
+   "description": "Japanese numbers from 1 to 10, then 100, 1,000 and 10,000 (man). Why 4 is yon or shi, 7 is nana or shichi, and the sound changes in sanbyaku and happyaku."
+  },
+  "answer": {
+   "ja": "一, 二, 三",
+   "kana": "いち, に, さん",
+   "roman": "ichi, ni, san",
+   "en": "one, two, three"
+  },
+  "intro": "Japanese numbers are built from just ten words. Once you know 1 to 10, you can say 11 (ten-one), 20 (two-ten) and 99 (nine-ten-nine). Two traps: 4, 7 and 9 have two readings each, and bigger numbers are grouped by 10,000 (万, man), not by 1,000.",
+  "sections": [
+   {
+    "title": "1 to 10",
+    "words": [
+     {
+      "ja": "零",
+      "kana": "れい",
+      "roman": "rei",
+      "en": "zero",
+      "note": "ゼロ (zero) is just as common. In phone numbers, 0 is often まる (maru), \"circle\"."
+     },
+     {
+      "ja": "一",
+      "kana": "いち",
+      "roman": "ichi",
+      "en": "one"
+     },
+     {
+      "ja": "二",
+      "kana": "に",
+      "roman": "ni",
+      "en": "two"
+     },
+     {
+      "ja": "三",
+      "kana": "さん",
+      "roman": "san",
+      "en": "three"
+     },
+     {
+      "ja": "四",
+      "kana": "よん",
+      "roman": "yon",
+      "en": "four",
+      "note": "Also し (shi), but し sounds like 死, \"death\". Use yon on its own and in most numbers."
+     },
+     {
+      "ja": "五",
+      "kana": "ご",
+      "roman": "go",
+      "en": "five"
+     },
+     {
+      "ja": "六",
+      "kana": "ろく",
+      "roman": "roku",
+      "en": "six"
+     },
+     {
+      "ja": "七",
+      "kana": "なな",
+      "roman": "nana",
+      "en": "seven",
+      "note": "Also しち (shichi). Nana is more common when counting; shichi appears in fixed words like 七月 (shichigatsu, July)."
+     },
+     {
+      "ja": "八",
+      "kana": "はち",
+      "roman": "hachi",
+      "en": "eight"
+     },
+     {
+      "ja": "九",
+      "kana": "きゅう",
+      "roman": "kyuu",
+      "en": "nine",
+      "note": "Also く (ku), which sounds like 苦, \"suffering\". Kyuu is the safe default."
+     },
+     {
+      "ja": "十",
+      "kana": "じゅう",
+      "roman": "juu",
+      "en": "ten"
+     }
+    ]
+   },
+   {
+    "title": "11 to 99",
+    "words": [
+     {
+      "ja": "十一",
+      "kana": "じゅういち",
+      "roman": "juuichi",
+      "en": "eleven",
+      "note": "Ten + one. 12 is juuni, 13 is juusan, and so on."
+     },
+     {
+      "ja": "二十",
+      "kana": "にじゅう",
+      "roman": "nijuu",
+      "en": "twenty",
+      "note": "Two + ten."
+     },
+     {
+      "ja": "三十",
+      "kana": "さんじゅう",
+      "roman": "sanjuu",
+      "en": "thirty"
+     },
+     {
+      "ja": "四十",
+      "kana": "よんじゅう",
+      "roman": "yonjuu",
+      "en": "forty",
+      "note": "Use yon here, not shi."
+     },
+     {
+      "ja": "七十",
+      "kana": "ななじゅう",
+      "roman": "nanajuu",
+      "en": "seventy",
+      "note": "Use nana here."
+     },
+     {
+      "ja": "九十",
+      "kana": "きゅうじゅう",
+      "roman": "kyuujuu",
+      "en": "ninety"
+     },
+     {
+      "ja": "九十九",
+      "kana": "きゅうじゅうきゅう",
+      "roman": "kyuujuukyuu",
+      "en": "ninety-nine"
+     }
+    ]
+   },
+   {
+    "title": "Hundreds",
+    "words": [
+     {
+      "ja": "百",
+      "kana": "ひゃく",
+      "roman": "hyaku",
+      "en": "one hundred",
+      "note": "Just 百, never いちひゃく."
+     },
+     {
+      "ja": "二百",
+      "kana": "にひゃく",
+      "roman": "nihyaku",
+      "en": "two hundred"
+     },
+     {
+      "ja": "三百",
+      "kana": "さんびゃく",
+      "roman": "sanbyaku",
+      "en": "three hundred",
+      "note": "Sound change: h becomes b."
+     },
+     {
+      "ja": "四百",
+      "kana": "よんひゃく",
+      "roman": "yonhyaku",
+      "en": "four hundred"
+     },
+     {
+      "ja": "六百",
+      "kana": "ろっぴゃく",
+      "roman": "roppyaku",
+      "en": "six hundred",
+      "note": "Sound change: roku + hyaku becomes roppyaku."
+     },
+     {
+      "ja": "八百",
+      "kana": "はっぴゃく",
+      "roman": "happyaku",
+      "en": "eight hundred",
+      "note": "Sound change: hachi + hyaku becomes happyaku."
+     },
+     {
+      "ja": "九百",
+      "kana": "きゅうひゃく",
+      "roman": "kyuuhyaku",
+      "en": "nine hundred"
+     }
+    ]
+   },
+   {
+    "title": "Thousands and up",
+    "words": [
+     {
+      "ja": "千",
+      "kana": "せん",
+      "roman": "sen",
+      "en": "one thousand",
+      "note": "Just 千. いっせん (issen) appears only in long numbers like 1,000万."
+     },
+     {
+      "ja": "三千",
+      "kana": "さんぜん",
+      "roman": "sanzen",
+      "en": "three thousand",
+      "note": "Sound change: s becomes z."
+     },
+     {
+      "ja": "八千",
+      "kana": "はっせん",
+      "roman": "hassen",
+      "en": "eight thousand",
+      "note": "Sound change: hachi + sen becomes hassen."
+     },
+     {
+      "ja": "一万",
+      "kana": "いちまん",
+      "roman": "ichiman",
+      "en": "ten thousand",
+      "note": "Always say ichi before man. Japanese counts in units of 10,000."
+     },
+     {
+      "ja": "十万",
+      "kana": "じゅうまん",
+      "roman": "juuman",
+      "en": "one hundred thousand",
+      "note": "Ten 万."
+     },
+     {
+      "ja": "百万",
+      "kana": "ひゃくまん",
+      "roman": "hyakuman",
+      "en": "one million",
+      "note": "One hundred 万."
+     },
+     {
+      "ja": "一億",
+      "kana": "いちおく",
+      "roman": "ichioku",
+      "en": "one hundred million",
+      "note": "The next unit after 万. 10,000 万 = 1 億."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Paying at a shop",
+    "en": "This is 300 yen.",
+    "romaji": "Kore wa sanbyaku en desu.",
+    "chips": [
+     [
+      {
+       "t": "これ",
+       "g": "this"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "三百",
+       "g": "three hundred",
+       "r": "さんびゃく"
+      },
+      {
+       "t": "円",
+       "g": "yen",
+       "r": "えん"
+      }
+     ],
+     [
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Getting a test back",
+    "en": "I got 90 points!",
+    "romaji": "Kyuujutten deshita!",
+    "chips": [
+     [
+      {
+       "t": "九十点",
+       "g": "ninety points",
+       "r": "きゅうじゅってん"
+      }
+     ],
+     [
+      {
+       "t": "でした",
+       "g": "was",
+       "p": true,
+       "base": "です"
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Checking your wallet",
+    "en": "I have 10,000 yen.",
+    "romaji": "Ichiman en arimasu.",
+    "chips": [
+     [
+      {
+       "t": "一万",
+       "g": "ten thousand",
+       "r": "いちまん"
+      },
+      {
+       "t": "円",
+       "g": "yen",
+       "r": "えん"
+      }
+     ],
+     [
+      {
+       "t": "あります",
+       "g": "have",
+       "base": "ある"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Large numbers are grouped by four digits. 1,000,000 is 百万 (hyakuman), \"a hundred ten-thousands\". It helps to move the comma in your head: 100,0000.",
+   "Phone numbers are read digit by digit. 2 and 5 are often stretched to にい (nii) and ごお (goo) so every digit has the same length.",
+   "In everyday writing, Japanese uses 1, 2, 3 more than 一, 二, 三. You see kanji numbers on menus, signs, vertical text and in fixed words like 一人 (hitori).",
+   "The sound changes in 300, 600, 800, 3,000 and 8,000 are the ones learners get wrong most. Learn those five as words."
+  ],
+  "faq": [
+   {
+    "q": "How do you count to 10 in Japanese?",
+    "a": "ichi, ni, san, yon (shi), go, roku, nana (shichi), hachi, kyuu (ku), juu. Written 一 二 三 四 五 六 七 八 九 十."
+   },
+   {
+    "q": "Is 4 yon or shi in Japanese?",
+    "a": "Both are correct. Yon is used more, partly because shi sounds like the word for death. When counting out loud from one, many people say ichi, ni, san, shi, but they say yon in most other numbers."
+   },
+   {
+    "q": "Is 7 nana or shichi?",
+    "a": "Both. Nana is the default for most numbers, like 七十 (nanajuu, 70). Shichi is fixed in some words, such as 七月 (shichigatsu, July) and 七時 (shichiji, 7 o'clock)."
+   },
+   {
+    "q": "How do you say 10,000 in Japanese?",
+    "a": "一万 (ichiman). Japanese has its own word for 10,000, so 50,000 is 五万 (goman) and 1,000,000 is 百万 (hyakuman)."
+   },
+   {
+    "q": "How do you say 100 in Japanese?",
+    "a": "百 (hyaku). 300 is sanbyaku, 600 is roppyaku and 800 is happyaku because of sound changes."
+   }
+  ],
+  "related": [
+   "counters",
+   "dates",
+   "telling-time"
+  ],
+  "sayings": [
+   "how-much",
+   "how-old-are-you",
+   "what-time-is-it"
+  ]
+ },
+ {
+  "slug": "counters",
+  "topic": "Japanese counters",
+  "h1": "Japanese counters",
+  "seo": {
+   "title": "Japanese Counters: Hitotsu, Hitori, Hon, Mai, Hiki and More",
+   "description": "How to count things in Japanese: hitotsu, futatsu, mittsu for objects, hitori and futari for people, and counters like 本, 枚, 匹 and 歳 with their sound changes."
+  },
+  "answer": {
+   "ja": "一つ, 二つ, 三つ",
+   "kana": "ひとつ, ふたつ, みっつ",
+   "roman": "hitotsu, futatsu, mittsu",
+   "en": "one, two, three (things)"
+  },
+  "intro": "In Japanese you cannot put a number straight onto a noun. You add a counter that fits the kind of thing: 人 (nin) for people, 本 (hon) for long thin things, 枚 (mai) for flat things. If you are not sure, the native つ (tsu) set works for most objects up to ten.",
+  "sections": [
+   {
+    "title": "General counting (つ)",
+    "words": [
+     {
+      "ja": "一つ",
+      "kana": "ひとつ",
+      "roman": "hitotsu",
+      "en": "one (thing)"
+     },
+     {
+      "ja": "二つ",
+      "kana": "ふたつ",
+      "roman": "futatsu",
+      "en": "two (things)"
+     },
+     {
+      "ja": "三つ",
+      "kana": "みっつ",
+      "roman": "mittsu",
+      "en": "three (things)"
+     },
+     {
+      "ja": "四つ",
+      "kana": "よっつ",
+      "roman": "yottsu",
+      "en": "four (things)"
+     },
+     {
+      "ja": "五つ",
+      "kana": "いつつ",
+      "roman": "itsutsu",
+      "en": "five (things)"
+     },
+     {
+      "ja": "六つ",
+      "kana": "むっつ",
+      "roman": "muttsu",
+      "en": "six (things)"
+     },
+     {
+      "ja": "七つ",
+      "kana": "ななつ",
+      "roman": "nanatsu",
+      "en": "seven (things)"
+     },
+     {
+      "ja": "八つ",
+      "kana": "やっつ",
+      "roman": "yattsu",
+      "en": "eight (things)"
+     },
+     {
+      "ja": "九つ",
+      "kana": "ここのつ",
+      "roman": "kokonotsu",
+      "en": "nine (things)"
+     },
+     {
+      "ja": "十",
+      "kana": "とお",
+      "roman": "too",
+      "en": "ten (things)",
+      "note": "No つ on ten. From 11 up, use normal numbers or another counter."
+     },
+     {
+      "ja": "いくつ",
+      "kana": "いくつ",
+      "roman": "ikutsu",
+      "en": "how many",
+      "note": "Also used for age: おいくつですか (oikutsu desu ka), \"how old are you?\", is polite."
+     }
+    ]
+   },
+   {
+    "title": "People (人)",
+    "words": [
+     {
+      "ja": "一人",
+      "kana": "ひとり",
+      "roman": "hitori",
+      "en": "one person, alone",
+      "note": "Irregular."
+     },
+     {
+      "ja": "二人",
+      "kana": "ふたり",
+      "roman": "futari",
+      "en": "two people",
+      "note": "Irregular."
+     },
+     {
+      "ja": "三人",
+      "kana": "さんにん",
+      "roman": "sannin",
+      "en": "three people",
+      "note": "From three, it is number + nin."
+     },
+     {
+      "ja": "四人",
+      "kana": "よにん",
+      "roman": "yonin",
+      "en": "four people",
+      "note": "Not yonnin and not shinin."
+     },
+     {
+      "ja": "七人",
+      "kana": "ななにん",
+      "roman": "nananin",
+      "en": "seven people",
+      "note": "しちにん (shichinin) is also used."
+     },
+     {
+      "ja": "何人",
+      "kana": "なんにん",
+      "roman": "nannin",
+      "en": "how many people",
+      "note": "Also read なにじん (nanijin), \"what nationality\". Context tells you which."
+     }
+    ]
+   },
+   {
+    "title": "Long, thin things (本)",
+    "words": [
+     {
+      "ja": "一本",
+      "kana": "いっぽん",
+      "roman": "ippon",
+      "en": "one (bottle, pen, tree)",
+      "note": "h becomes pp after 1, 6, 8 and 10."
+     },
+     {
+      "ja": "二本",
+      "kana": "にほん",
+      "roman": "nihon",
+      "en": "two (long things)"
+     },
+     {
+      "ja": "三本",
+      "kana": "さんぼん",
+      "roman": "sanbon",
+      "en": "three (long things)",
+      "note": "h becomes b after 3 and 何."
+     },
+     {
+      "ja": "六本",
+      "kana": "ろっぽん",
+      "roman": "roppon",
+      "en": "six (long things)"
+     },
+     {
+      "ja": "八本",
+      "kana": "はっぽん",
+      "roman": "happon",
+      "en": "eight (long things)",
+      "note": "はちほん (hachihon) is also heard."
+     },
+     {
+      "ja": "十本",
+      "kana": "じゅっぽん",
+      "roman": "juppon",
+      "en": "ten (long things)",
+      "note": "じっぽん (jippon) is the older standard reading."
+     },
+     {
+      "ja": "何本",
+      "kana": "なんぼん",
+      "roman": "nanbon",
+      "en": "how many (long things)"
+     }
+    ]
+   },
+   {
+    "title": "Small animals (匹)",
+    "words": [
+     {
+      "ja": "一匹",
+      "kana": "いっぴき",
+      "roman": "ippiki",
+      "en": "one (cat, dog, fish)",
+      "note": "Same pattern as 本: pp after 1, 6, 8, 10."
+     },
+     {
+      "ja": "二匹",
+      "kana": "にひき",
+      "roman": "nihiki",
+      "en": "two (animals)"
+     },
+     {
+      "ja": "三匹",
+      "kana": "さんびき",
+      "roman": "sanbiki",
+      "en": "three (animals)"
+     },
+     {
+      "ja": "六匹",
+      "kana": "ろっぴき",
+      "roman": "roppiki",
+      "en": "six (animals)"
+     },
+     {
+      "ja": "何匹",
+      "kana": "なんびき",
+      "roman": "nanbiki",
+      "en": "how many (animals)"
+     }
+    ]
+   },
+   {
+    "title": "Other common counters",
+    "words": [
+     {
+      "ja": "一個",
+      "kana": "いっこ",
+      "roman": "ikko",
+      "en": "one (small object)",
+      "note": "個 (ko) is for small, round or solid things: apples, eggs, candies. Also 六個 (rokko), 八個 (hakko), 十個 (jukko)."
+     },
+     {
+      "ja": "一枚",
+      "kana": "いちまい",
+      "roman": "ichimai",
+      "en": "one (flat thing)",
+      "note": "枚 (mai) is for paper, tickets, shirts, plates. No sound changes."
+     },
+     {
+      "ja": "一冊",
+      "kana": "いっさつ",
+      "roman": "issatsu",
+      "en": "one (book)",
+      "note": "冊 (satsu) is for books and notebooks. Also 八冊 (hassatsu), 十冊 (jussatsu)."
+     },
+     {
+      "ja": "一台",
+      "kana": "いちだい",
+      "roman": "ichidai",
+      "en": "one (machine, car)",
+      "note": "台 (dai) is for cars, bikes, computers. No sound changes."
+     },
+     {
+      "ja": "一回",
+      "kana": "いっかい",
+      "roman": "ikkai",
+      "en": "once, one time",
+      "note": "回 (kai) counts times. Also 六回 (rokkai), 十回 (jukkai)."
+     },
+     {
+      "ja": "一歳",
+      "kana": "いっさい",
+      "roman": "issai",
+      "en": "one year old",
+      "note": "歳 (sai) is for age. Also written 才 on informal signs. 8 is hassai, 10 is jussai."
+     },
+     {
+      "ja": "二十歳",
+      "kana": "はたち",
+      "roman": "hatachi",
+      "en": "twenty years old",
+      "note": "Irregular. Twenty is the age of adulthood in many legal senses, so this word comes up a lot."
+     },
+     {
+      "ja": "何歳",
+      "kana": "なんさい",
+      "roman": "nansai",
+      "en": "how old"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Ordering at a café",
+    "en": "Two coffees, please.",
+    "romaji": "Koohii o futatsu kudasai.",
+    "chips": [
+     [
+      {
+       "t": "コーヒー",
+       "g": "coffee"
+      },
+      {
+       "t": "を",
+       "g": "(object)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "二つ",
+       "g": "two",
+       "r": "ふたつ"
+      }
+     ],
+     [
+      {
+       "t": "ください",
+       "g": "please give",
+       "base": "くださる"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Asked how many at a restaurant",
+    "en": "There are three of us.",
+    "romaji": "Sannin desu.",
+    "chips": [
+     [
+      {
+       "t": "三人",
+       "g": "three people",
+       "r": "さんにん"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Talking about pets",
+    "en": "I have two cats.",
+    "romaji": "Neko ga nihiki imasu.",
+    "chips": [
+     [
+      {
+       "t": "猫",
+       "g": "cat",
+       "r": "ねこ"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "二匹",
+       "g": "two (animals)",
+       "r": "にひき"
+      }
+     ],
+     [
+      {
+       "t": "います",
+       "g": "there are",
+       "base": "いる"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Word order: thing + particle + number-counter + verb. ペンを三本ください (pen o sanbon kudasai), \"three pens, please\".",
+   "Most sound changes follow one pattern. With counters starting in k, s, t or h, the numbers 1, 6, 8 and 10 shorten and double the consonant (ikko, roppon, hassatsu, juppiki). With h counters, 3 and 何 turn h into b (sanbon, nanbiki).",
+   "If you forget the right counter, つ (hitotsu, futatsu) is understood for almost any object. It does not work for people or animals.",
+   "Shops often skip the counter question for you. Pointing and saying これを一つ (kore o hitotsu), \"one of these\", works almost everywhere."
+  ],
+  "faq": [
+   {
+    "q": "How do you count things in Japanese?",
+    "a": "For general objects, use hitotsu, futatsu, mittsu, yottsu, itsutsu, muttsu, nanatsu, yattsu, kokonotsu, too. For specific kinds of things, add a counter to the number: 三本 (sanbon), three long things."
+   },
+   {
+    "q": "Why is it hitori and futari but sannin?",
+    "a": "One and two people use old native Japanese words. From three on, the counter is the Chinese-origin 人 (nin) after a normal number. Four people is yonin, not yonnin."
+   },
+   {
+    "q": "How do you say your age in Japanese?",
+    "a": "Number + 歳 (sai) + です: 二十五歳です (nijuugo sai desu), \"I'm 25.\" Watch the irregular ones: 1 is issai, 8 is hassai, 10 is jussai and 20 is hatachi."
+   },
+   {
+    "q": "What is the counter for animals in Japanese?",
+    "a": "匹 (hiki) for small animals like cats, dogs and fish: ippiki, nihiki, sanbiki. Large animals like cows and horses use 頭 (tou), and birds traditionally use 羽 (wa)."
+   },
+   {
+    "q": "How do you ask how many in Japanese?",
+    "a": "何 (nan) + the counter: 何人 (nannin), how many people; 何本 (nanbon), how many long things. For general objects, いくつ (ikutsu)."
+   }
+  ],
+  "related": [
+   "numbers",
+   "animals",
+   "food"
+  ],
+  "sayings": [
+   "how-old-are-you",
+   "how-much",
+   "this-one-please"
+  ]
+ },
+ {
+  "slug": "days-of-the-week",
+  "topic": "Days of the week in Japanese",
+  "h1": "Days of the week in Japanese",
+  "seo": {
+   "title": "Days of the Week in Japanese: Getsuyoubi to Nichiyoubi",
+   "description": "Monday to Sunday in Japanese: 月曜日, 火曜日, 水曜日, 木曜日, 金曜日, 土曜日, 日曜日. Readings, the moon, fire and water behind each name, and week words."
+  },
+  "answer": {
+   "ja": "月曜日, 火曜日, 水曜日…",
+   "kana": "げつようび, かようび, すいようび…",
+   "roman": "getsuyoubi, kayoubi, suiyoubi…",
+   "en": "Monday, Tuesday, Wednesday…"
+  },
+  "intro": "Every day of the week in Japanese ends in 曜日 (youbi), \"day of the week\". The first kanji names a sky body: the moon, then the five planets you can see with your eyes (fire, water, wood, metal and earth), then the sun. So Monday is 月曜日 (getsuyoubi), the moon day, and Sunday is 日曜日 (nichiyoubi), the sun day.",
+  "sections": [
+   {
+    "title": "Monday to Sunday",
+    "words": [
+     {
+      "ja": "月曜日",
+      "kana": "げつようび",
+      "roman": "getsuyoubi",
+      "en": "Monday",
+      "note": "月 = moon."
+     },
+     {
+      "ja": "火曜日",
+      "kana": "かようび",
+      "roman": "kayoubi",
+      "en": "Tuesday",
+      "note": "火 = fire. Mars is 火星 (kasei), the fire star."
+     },
+     {
+      "ja": "水曜日",
+      "kana": "すいようび",
+      "roman": "suiyoubi",
+      "en": "Wednesday",
+      "note": "水 = water. Mercury is 水星 (suisei)."
+     },
+     {
+      "ja": "木曜日",
+      "kana": "もくようび",
+      "roman": "mokuyoubi",
+      "en": "Thursday",
+      "note": "木 = wood, tree. Jupiter is 木星 (mokusei)."
+     },
+     {
+      "ja": "金曜日",
+      "kana": "きんようび",
+      "roman": "kin'youbi",
+      "en": "Friday",
+      "note": "金 = gold, metal. Venus is 金星 (kinsei). Say kin-you-bi, not ki-nyou-bi."
+     },
+     {
+      "ja": "土曜日",
+      "kana": "どようび",
+      "roman": "doyoubi",
+      "en": "Saturday",
+      "note": "土 = earth, soil. Saturn is 土星 (dosei), the same planet as in English Saturday."
+     },
+     {
+      "ja": "日曜日",
+      "kana": "にちようび",
+      "roman": "nichiyoubi",
+      "en": "Sunday",
+      "note": "日 = sun."
+     }
+    ]
+   },
+   {
+    "title": "Week words",
+    "words": [
+     {
+      "ja": "曜日",
+      "kana": "ようび",
+      "roman": "youbi",
+      "en": "day of the week",
+      "note": "何曜日 (nan'youbi) = which day?"
+     },
+     {
+      "ja": "週",
+      "kana": "しゅう",
+      "roman": "shuu",
+      "en": "week"
+     },
+     {
+      "ja": "一週間",
+      "kana": "いっしゅうかん",
+      "roman": "isshuukan",
+      "en": "one week, a whole week",
+      "note": "間 (kan) marks a length of time."
+     },
+     {
+      "ja": "週末",
+      "kana": "しゅうまつ",
+      "roman": "shuumatsu",
+      "en": "weekend",
+      "saying": "weekend"
+     },
+     {
+      "ja": "平日",
+      "kana": "へいじつ",
+      "roman": "heijitsu",
+      "en": "weekday"
+     },
+     {
+      "ja": "今週",
+      "kana": "こんしゅう",
+      "roman": "konshuu",
+      "en": "this week"
+     },
+     {
+      "ja": "来週",
+      "kana": "らいしゅう",
+      "roman": "raishuu",
+      "en": "next week"
+     },
+     {
+      "ja": "先週",
+      "kana": "せんしゅう",
+      "roman": "senshuu",
+      "en": "last week"
+     },
+     {
+      "ja": "毎週",
+      "kana": "まいしゅう",
+      "roman": "maishuu",
+      "en": "every week"
+     }
+    ]
+   },
+   {
+    "title": "Days around today",
+    "words": [
+     {
+      "ja": "今日",
+      "kana": "きょう",
+      "roman": "kyou",
+      "en": "today",
+      "saying": "today"
+     },
+     {
+      "ja": "明日",
+      "kana": "あした",
+      "roman": "ashita",
+      "en": "tomorrow",
+      "note": "あす (asu) is a more formal reading of the same kanji.",
+      "saying": "tomorrow"
+     },
+     {
+      "ja": "昨日",
+      "kana": "きのう",
+      "roman": "kinou",
+      "en": "yesterday",
+      "saying": "yesterday"
+     },
+     {
+      "ja": "明後日",
+      "kana": "あさって",
+      "roman": "asatte",
+      "en": "the day after tomorrow"
+     },
+     {
+      "ja": "一昨日",
+      "kana": "おととい",
+      "roman": "ototoi",
+      "en": "the day before yesterday"
+     },
+     {
+      "ja": "花金",
+      "kana": "はなきん",
+      "roman": "hanakin",
+      "en": "Friday night out",
+      "note": "Short for 花の金曜日, \"flower Friday\". Slang for TGIF, a bit dated now."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Asking a friend",
+    "en": "What day is it today?",
+    "romaji": "Kyou wa nan'youbi desu ka?",
+    "chips": [
+     [
+      {
+       "t": "今日",
+       "g": "today",
+       "r": "きょう"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "何曜日",
+       "g": "what day of the week",
+       "r": "なんようび"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Making plans",
+    "en": "Let's meet on Monday.",
+    "romaji": "Getsuyoubi ni aimashou.",
+    "chips": [
+     [
+      {
+       "t": "月曜日",
+       "g": "Monday",
+       "r": "げつようび"
+      },
+      {
+       "t": "に",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "会いましょう",
+       "g": "let's meet",
+       "base": "会う",
+       "r": "あいましょう"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Small talk at work",
+    "en": "What are you doing this weekend?",
+    "romaji": "Shuumatsu wa nani o shimasu ka?",
+    "chips": [
+     [
+      {
+       "t": "週末",
+       "g": "weekend",
+       "r": "しゅうまつ"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "何",
+       "g": "what",
+       "r": "なに"
+      },
+      {
+       "t": "を",
+       "g": "(object)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "します",
+       "g": "do",
+       "base": "する"
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Calendars, timetables and shop signs often show only the first kanji, usually in brackets: (月) (火) (水) (木) (金) (土) (日).",
+   "In speech, people often drop the final 日: 月曜 (getsuyou), 金曜 (kin'you). It sounds natural and casual.",
+   "Use に (ni) for \"on\" a day: 月曜日に (getsuyoubi ni). Do not use に with 今日, 明日 or 来週."
+  ],
+  "faq": [
+   {
+    "q": "How do you ask what day it is in Japanese?",
+    "a": "Say 今日は何曜日ですか？ (kyou wa nan'youbi desu ka?), \"What day is it today?\" With friends: 今日、何曜日？"
+   },
+   {
+    "q": "Why are the Japanese days named after fire, water and wood?",
+    "a": "They come from the sun, the moon and the five planets visible without a telescope. In Japanese the planets are named after five elements: Mars is fire, Mercury water, Jupiter wood, Venus metal and Saturn earth. English Saturday and Sunday follow the same old system."
+   },
+   {
+    "q": "How do you say Monday in Japanese?",
+    "a": "Monday is 月曜日 (getsuyoubi). On a calendar it is often just 月."
+   },
+   {
+    "q": "How do you say weekend in Japanese?",
+    "a": "週末 (shuumatsu). 土日 (donichi), \"Saturday and Sunday\", is also very common in speech."
+   }
+  ],
+  "related": [
+   "months",
+   "dates",
+   "numbers"
+  ],
+  "sayings": [
+   "today",
+   "tomorrow",
+   "yesterday",
+   "weekend",
+   "have-a-good-weekend"
+  ]
+ },
+ {
+  "slug": "months",
+  "topic": "Months in Japanese",
+  "h1": "Months in Japanese",
+  "seo": {
+   "title": "Months in Japanese: Ichigatsu to Juunigatsu (1月 to 12月)",
+   "description": "The 12 months in Japanese are just number + 月 (gatsu). Learn the traps in shigatsu, shichigatsu and kugatsu, and how to say how many months with kagetsu."
+  },
+  "answer": {
+   "ja": "一月, 二月, 三月…",
+   "kana": "いちがつ, にがつ, さんがつ…",
+   "roman": "ichigatsu, nigatsu, sangatsu…",
+   "en": "January, February, March…"
+  },
+  "intro": "Japanese months have no names. They are numbered: 一月 (ichigatsu) is \"month one\", January, and 十二月 (juunigatsu) is December. The only hard part is three months that use an unexpected reading of the number: April, July and September.",
+  "sections": [
+   {
+    "title": "January to December",
+    "words": [
+     {
+      "ja": "一月",
+      "kana": "いちがつ",
+      "roman": "ichigatsu",
+      "en": "January"
+     },
+     {
+      "ja": "二月",
+      "kana": "にがつ",
+      "roman": "nigatsu",
+      "en": "February"
+     },
+     {
+      "ja": "三月",
+      "kana": "さんがつ",
+      "roman": "sangatsu",
+      "en": "March"
+     },
+     {
+      "ja": "四月",
+      "kana": "しがつ",
+      "roman": "shigatsu",
+      "en": "April",
+      "note": "Always shi, never yongatsu."
+     },
+     {
+      "ja": "五月",
+      "kana": "ごがつ",
+      "roman": "gogatsu",
+      "en": "May"
+     },
+     {
+      "ja": "六月",
+      "kana": "ろくがつ",
+      "roman": "rokugatsu",
+      "en": "June"
+     },
+     {
+      "ja": "七月",
+      "kana": "しちがつ",
+      "roman": "shichigatsu",
+      "en": "July",
+      "note": "The standard reading. Some people say なながつ (nanagatsu) so it is not mixed up with ichigatsu."
+     },
+     {
+      "ja": "八月",
+      "kana": "はちがつ",
+      "roman": "hachigatsu",
+      "en": "August"
+     },
+     {
+      "ja": "九月",
+      "kana": "くがつ",
+      "roman": "kugatsu",
+      "en": "September",
+      "note": "Always ku, never kyuugatsu."
+     },
+     {
+      "ja": "十月",
+      "kana": "じゅうがつ",
+      "roman": "juugatsu",
+      "en": "October"
+     },
+     {
+      "ja": "十一月",
+      "kana": "じゅういちがつ",
+      "roman": "juuichigatsu",
+      "en": "November"
+     },
+     {
+      "ja": "十二月",
+      "kana": "じゅうにがつ",
+      "roman": "juunigatsu",
+      "en": "December"
+     }
+    ]
+   },
+   {
+    "title": "Month words",
+    "words": [
+     {
+      "ja": "何月",
+      "kana": "なんがつ",
+      "roman": "nangatsu",
+      "en": "what month"
+     },
+     {
+      "ja": "今月",
+      "kana": "こんげつ",
+      "roman": "kongetsu",
+      "en": "this month"
+     },
+     {
+      "ja": "来月",
+      "kana": "らいげつ",
+      "roman": "raigetsu",
+      "en": "next month"
+     },
+     {
+      "ja": "先月",
+      "kana": "せんげつ",
+      "roman": "sengetsu",
+      "en": "last month"
+     },
+     {
+      "ja": "毎月",
+      "kana": "まいつき",
+      "roman": "maitsuki",
+      "en": "every month",
+      "note": "まいげつ (maigetsu) is also correct."
+     },
+     {
+      "ja": "月末",
+      "kana": "げつまつ",
+      "roman": "getsumatsu",
+      "en": "end of the month"
+     }
+    ]
+   },
+   {
+    "title": "How many months (か月)",
+    "words": [
+     {
+      "ja": "一か月",
+      "kana": "いっかげつ",
+      "roman": "ikkagetsu",
+      "en": "one month",
+      "note": "Also written 一ヶ月 or 一カ月. The small ヶ is read か."
+     },
+     {
+      "ja": "二か月",
+      "kana": "にかげつ",
+      "roman": "nikagetsu",
+      "en": "two months"
+     },
+     {
+      "ja": "三か月",
+      "kana": "さんかげつ",
+      "roman": "sankagetsu",
+      "en": "three months"
+     },
+     {
+      "ja": "六か月",
+      "kana": "ろっかげつ",
+      "roman": "rokkagetsu",
+      "en": "six months",
+      "note": "Sound change: roku becomes rok."
+     },
+     {
+      "ja": "十か月",
+      "kana": "じゅっかげつ",
+      "roman": "jukkagetsu",
+      "en": "ten months"
+     },
+     {
+      "ja": "何か月",
+      "kana": "なんかげつ",
+      "roman": "nankagetsu",
+      "en": "how many months"
+     },
+     {
+      "ja": "半年",
+      "kana": "はんとし",
+      "roman": "hantoshi",
+      "en": "half a year, six months"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Asking about a birthday",
+    "en": "What month is your birthday?",
+    "romaji": "Tanjoubi wa nangatsu desu ka?",
+    "chips": [
+     [
+      {
+       "t": "誕生日",
+       "g": "birthday",
+       "r": "たんじょうび"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "何月",
+       "g": "what month",
+       "r": "なんがつ"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Talking about a trip",
+    "en": "I'm going to Japan in April.",
+    "romaji": "Shigatsu ni nihon e ikimasu.",
+    "chips": [
+     [
+      {
+       "t": "四月",
+       "g": "April",
+       "r": "しがつ"
+      },
+      {
+       "t": "に",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "日本",
+       "g": "Japan",
+       "r": "にほん"
+      },
+      {
+       "t": "へ",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "行きます",
+       "g": "go",
+       "base": "行く",
+       "r": "いきます"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Introducing yourself",
+    "en": "I studied Japanese for three months.",
+    "romaji": "Nihongo o sankagetsu benkyou shimashita.",
+    "chips": [
+     [
+      {
+       "t": "日本語",
+       "g": "Japanese",
+       "r": "にほんご"
+      },
+      {
+       "t": "を",
+       "g": "(object)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "三か月",
+       "g": "three months",
+       "r": "さんかげつ"
+      }
+     ],
+     [
+      {
+       "t": "勉強しました",
+       "g": "studied",
+       "base": "勉強する",
+       "r": "べんきょうしました"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "がつ (gatsu) names a month on the calendar. かげつ (kagetsu) counts a length of time. 三月 is March; 三か月 is three months.",
+   "In writing, Japanese usually uses numbers: 4月 for April. The reading stays the same: shigatsu.",
+   "The Japanese school and business year starts in April, so 四月 is the month of new starts, like September in many other countries.",
+   "December also has an old name, 師走 (shiwasu), still used in news and greetings for the busy end of the year."
+  ],
+  "faq": [
+   {
+    "q": "Why is April shigatsu and not yongatsu?",
+    "a": "The month names keep the older readings of the numbers. 4 is read shi, 7 is read shichi and 9 is read ku in month names, even though yon, nana and kyuu are more common elsewhere."
+   },
+   {
+    "q": "How do you say one month in Japanese?",
+    "a": "一か月 (ikkagetsu). Do not use 一月 (ichigatsu), which means January."
+   },
+   {
+    "q": "How do you say what month in Japanese?",
+    "a": "何月 (nangatsu). 誕生日は何月ですか？ means \"What month is your birthday?\""
+   },
+   {
+    "q": "How do you say December in Japanese?",
+    "a": "十二月 (juunigatsu), written 12月 in most text."
+   }
+  ],
+  "related": [
+   "days-of-the-week",
+   "dates",
+   "seasons",
+   "numbers"
+  ],
+  "sayings": [
+   "happy-new-year",
+   "merry-christmas",
+   "happy-birthday"
+  ]
+ },
+ {
+  "slug": "dates",
+  "topic": "Dates in Japanese",
+  "h1": "Dates in Japanese",
+  "seo": {
+   "title": "Dates in Japanese: Tsuitachi, Futsuka, Hatsuka and More",
+   "description": "Days of the month in Japanese from tsuitachi (1st) to sanjuuichinichi (31st), with the irregular 14th, 20th and 24th, plus how to say a full date and year."
+  },
+  "answer": {
+   "ja": "一日, 二日, 三日…",
+   "kana": "ついたち, ふつか, みっか…",
+   "roman": "tsuitachi, futsuka, mikka…",
+   "en": "the 1st, the 2nd, the 3rd…"
+  },
+  "intro": "Japanese dates are written year, month, day: 2026年12月15日. The days of the month have their own readings. The 1st to the 10th, plus the 14th, 20th and 24th, use old native words. Every other day is just the number + 日 (nichi).",
+  "sections": [
+   {
+    "title": "1st to 10th",
+    "words": [
+     {
+      "ja": "一日",
+      "kana": "ついたち",
+      "roman": "tsuitachi",
+      "en": "the 1st",
+      "note": "いちにち (ichinichi) is the same kanji but means \"one day\" or \"all day\"."
+     },
+     {
+      "ja": "二日",
+      "kana": "ふつか",
+      "roman": "futsuka",
+      "en": "the 2nd",
+      "note": "Also \"two days\"."
+     },
+     {
+      "ja": "三日",
+      "kana": "みっか",
+      "roman": "mikka",
+      "en": "the 3rd",
+      "note": "Also \"three days\"."
+     },
+     {
+      "ja": "四日",
+      "kana": "よっか",
+      "roman": "yokka",
+      "en": "the 4th",
+      "note": "Easy to mix up with 八日 (youka)."
+     },
+     {
+      "ja": "五日",
+      "kana": "いつか",
+      "roman": "itsuka",
+      "en": "the 5th"
+     },
+     {
+      "ja": "六日",
+      "kana": "むいか",
+      "roman": "muika",
+      "en": "the 6th"
+     },
+     {
+      "ja": "七日",
+      "kana": "なのか",
+      "roman": "nanoka",
+      "en": "the 7th",
+      "note": "なぬか (nanuka) is also heard."
+     },
+     {
+      "ja": "八日",
+      "kana": "ようか",
+      "roman": "youka",
+      "en": "the 8th"
+     },
+     {
+      "ja": "九日",
+      "kana": "ここのか",
+      "roman": "kokonoka",
+      "en": "the 9th"
+     },
+     {
+      "ja": "十日",
+      "kana": "とおか",
+      "roman": "tooka",
+      "en": "the 10th"
+     }
+    ]
+   },
+   {
+    "title": "11th to 31st",
+    "words": [
+     {
+      "ja": "十一日",
+      "kana": "じゅういちにち",
+      "roman": "juuichinichi",
+      "en": "the 11th",
+      "note": "From here, number + nichi."
+     },
+     {
+      "ja": "十四日",
+      "kana": "じゅうよっか",
+      "roman": "juuyokka",
+      "en": "the 14th",
+      "note": "Irregular: uses yokka."
+     },
+     {
+      "ja": "十七日",
+      "kana": "じゅうしちにち",
+      "roman": "juushichinichi",
+      "en": "the 17th",
+      "note": "Shichi, not nana."
+     },
+     {
+      "ja": "十九日",
+      "kana": "じゅうくにち",
+      "roman": "juukunichi",
+      "en": "the 19th",
+      "note": "Ku, not kyuu."
+     },
+     {
+      "ja": "二十日",
+      "kana": "はつか",
+      "roman": "hatsuka",
+      "en": "the 20th",
+      "note": "Irregular. Also \"twenty days\"."
+     },
+     {
+      "ja": "二十四日",
+      "kana": "にじゅうよっか",
+      "roman": "nijuuyokka",
+      "en": "the 24th",
+      "note": "Irregular: uses yokka."
+     },
+     {
+      "ja": "三十一日",
+      "kana": "さんじゅういちにち",
+      "roman": "sanjuuichinichi",
+      "en": "the 31st"
+     },
+     {
+      "ja": "何日",
+      "kana": "なんにち",
+      "roman": "nannichi",
+      "en": "what date, how many days"
+     }
+    ]
+   },
+   {
+    "title": "Years and full dates",
+    "words": [
+     {
+      "ja": "年",
+      "kana": "ねん",
+      "roman": "nen",
+      "en": "year (after a number)",
+      "note": "2026年 is nisen nijuuroku nen."
+     },
+     {
+      "ja": "2026年12月15日",
+      "kana": "にせんにじゅうろくねんじゅうにがつじゅうごにち",
+      "roman": "nisen nijuuroku nen juunigatsu juugonichi",
+      "en": "December 15, 2026",
+      "note": "Biggest unit first: year, month, day."
+     },
+     {
+      "ja": "今年",
+      "kana": "ことし",
+      "roman": "kotoshi",
+      "en": "this year"
+     },
+     {
+      "ja": "去年",
+      "kana": "きょねん",
+      "roman": "kyonen",
+      "en": "last year"
+     },
+     {
+      "ja": "来年",
+      "kana": "らいねん",
+      "roman": "rainen",
+      "en": "next year"
+     },
+     {
+      "ja": "令和",
+      "kana": "れいわ",
+      "roman": "reiwa",
+      "en": "Reiwa, the current era",
+      "note": "Japan also counts years by era. 2026 is 令和8年 (reiwa hachi nen). Forms and official papers often use this."
+     },
+     {
+      "ja": "誕生日",
+      "kana": "たんじょうび",
+      "roman": "tanjoubi",
+      "en": "birthday"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Checking the date",
+    "en": "What's the date today?",
+    "romaji": "Kyou wa nannichi desu ka?",
+    "chips": [
+     [
+      {
+       "t": "今日",
+       "g": "today",
+       "r": "きょう"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "何日",
+       "g": "what date",
+       "r": "なんにち"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "Talking about birthdays",
+    "en": "My birthday is May 5th.",
+    "romaji": "Tanjoubi wa gogatsu itsuka desu.",
+    "chips": [
+     [
+      {
+       "t": "誕生日",
+       "g": "birthday",
+       "r": "たんじょうび"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "五月",
+       "g": "May",
+       "r": "ごがつ"
+      }
+     ],
+     [
+      {
+       "t": "五日",
+       "g": "the 5th",
+       "r": "いつか"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   },
+   {
+    "context": "At work",
+    "en": "There's a meeting on the 20th.",
+    "romaji": "Hatsuka ni kaigi ga arimasu.",
+    "chips": [
+     [
+      {
+       "t": "二十日",
+       "g": "the 20th",
+       "r": "はつか"
+      },
+      {
+       "t": "に",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "会議",
+       "g": "meeting",
+       "r": "かいぎ"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "あります",
+       "g": "there is",
+       "base": "ある"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ]
+   }
+  ],
+  "tips": [
+   "Most of the irregular readings also count days: 三日 (mikka) is both \"the 3rd\" and \"three days\". The exception is the 1st: one day is いちにち (ichinichi), not tsuitachi.",
+   "Always go from big to small: year, month, day, then the day of the week. 12月15日(月) is \"Monday, December 15\".",
+   "The 14th and 24th trip up learners. They end in yokka like the 4th, not yonnichi.",
+   "On forms you may need your birth year in the era system. Reiwa started in 2019 (Reiwa 1, written 令和元年, reiwa gannen) and Heisei (平成) covered 1989 to 2019."
+  ],
+  "faq": [
+   {
+    "q": "How do you say the date in Japanese?",
+    "a": "Year, then month, then day: 2026年12月15日 is nisen nijuuroku nen juunigatsu juugonichi. Leave out the year in daily talk: 12月15日."
+   },
+   {
+    "q": "Why is the 1st of the month tsuitachi?",
+    "a": "Tsuitachi comes from an old word for the moon appearing, because months once followed the moon. It is only used for the date. For \"one day\" say ichinichi."
+   },
+   {
+    "q": "How do you say the 20th in Japanese?",
+    "a": "二十日 (hatsuka). It is irregular, unlike nijuuichinichi (21st) and the other days in the 20s, except nijuuyokka (24th)."
+   },
+   {
+    "q": "How do you ask what the date is in Japanese?",
+    "a": "今日は何日ですか？ (kyou wa nannichi desu ka?), \"What's the date today?\""
+   }
+  ],
+  "related": [
+   "months",
+   "days-of-the-week",
+   "numbers",
+   "counters"
+  ],
+  "sayings": [
+   "happy-birthday",
+   "today",
+   "tomorrow",
+   "yesterday"
+  ]
+ },
+ {
+  "slug": "telling-time",
+  "topic": "Telling time in Japanese",
+  "h1": "Telling time in Japanese",
+  "seo": {
+   "title": "Telling Time in Japanese: Hours, Minutes and 何時 (nanji)",
+   "description": "Telling time in Japanese: 一時 (ichiji) to 十二時, minutes with fun or pun, 半 for half past, 午前 and 午後 for a.m. and p.m., and how to ask the time."
+  },
+  "answer": {
+   "ja": "一時、二時、三時…",
+   "kana": "いちじ、にじ、さんじ…",
+   "roman": "ichiji, niji, sanji…",
+   "en": "one o'clock, two o'clock, three o'clock…"
+  },
+  "intro": "Japanese time is a number plus a counter. Hours take 時 (ji) and minutes take 分 (fun or pun). So 3:15 is 三時十五分 (sanji juugofun). A few hours have fixed readings that trip people up: 4 o'clock is yoji, 7 is shichiji and 9 is kuji.",
+  "sections": [
+   {
+    "title": "Hours: 1 to 12 o'clock",
+    "words": [
+     {
+      "ja": "一時",
+      "kana": "いちじ",
+      "roman": "ichiji",
+      "en": "one o'clock"
+     },
+     {
+      "ja": "二時",
+      "kana": "にじ",
+      "roman": "niji",
+      "en": "two o'clock"
+     },
+     {
+      "ja": "三時",
+      "kana": "さんじ",
+      "roman": "sanji",
+      "en": "three o'clock"
+     },
+     {
+      "ja": "四時",
+      "kana": "よじ",
+      "roman": "yoji",
+      "en": "four o'clock",
+      "note": "Always yoji. Never yonji or shiji."
+     },
+     {
+      "ja": "五時",
+      "kana": "ごじ",
+      "roman": "goji",
+      "en": "five o'clock"
+     },
+     {
+      "ja": "六時",
+      "kana": "ろくじ",
+      "roman": "rokuji",
+      "en": "six o'clock"
+     },
+     {
+      "ja": "七時",
+      "kana": "しちじ",
+      "roman": "shichiji",
+      "en": "seven o'clock",
+      "note": "Usually shichiji. Nanaji is also heard, often to avoid mixing it up with ichiji."
+     },
+     {
+      "ja": "八時",
+      "kana": "はちじ",
+      "roman": "hachiji",
+      "en": "eight o'clock"
+     },
+     {
+      "ja": "九時",
+      "kana": "くじ",
+      "roman": "kuji",
+      "en": "nine o'clock",
+      "note": "Always kuji. Never kyuuji."
+     },
+     {
+      "ja": "十時",
+      "kana": "じゅうじ",
+      "roman": "juuji",
+      "en": "ten o'clock"
+     },
+     {
+      "ja": "十一時",
+      "kana": "じゅういちじ",
+      "roman": "juuichiji",
+      "en": "eleven o'clock"
+     },
+     {
+      "ja": "十二時",
+      "kana": "じゅうにじ",
+      "roman": "juuniji",
+      "en": "twelve o'clock"
+     }
+    ]
+   },
+   {
+    "title": "Minutes: fun or pun",
+    "words": [
+     {
+      "ja": "一分",
+      "kana": "いっぷん",
+      "roman": "ippun",
+      "en": "one minute"
+     },
+     {
+      "ja": "二分",
+      "kana": "にふん",
+      "roman": "nifun",
+      "en": "two minutes"
+     },
+     {
+      "ja": "三分",
+      "kana": "さんぷん",
+      "roman": "sanpun",
+      "en": "three minutes"
+     },
+     {
+      "ja": "四分",
+      "kana": "よんぷん",
+      "roman": "yonpun",
+      "en": "four minutes"
+     },
+     {
+      "ja": "五分",
+      "kana": "ごふん",
+      "roman": "gofun",
+      "en": "five minutes"
+     },
+     {
+      "ja": "六分",
+      "kana": "ろっぷん",
+      "roman": "roppun",
+      "en": "six minutes"
+     },
+     {
+      "ja": "七分",
+      "kana": "ななふん",
+      "roman": "nanafun",
+      "en": "seven minutes"
+     },
+     {
+      "ja": "八分",
+      "kana": "はっぷん",
+      "roman": "happun",
+      "en": "eight minutes",
+      "note": "Hachifun is also used."
+     },
+     {
+      "ja": "九分",
+      "kana": "きゅうふん",
+      "roman": "kyuufun",
+      "en": "nine minutes",
+      "note": "Kyuufun here, not kufun."
+     },
+     {
+      "ja": "十分",
+      "kana": "じゅっぷん",
+      "roman": "juppun",
+      "en": "ten minutes",
+      "note": "Also jippun. Same kanji as juubun, \"enough\"."
+     },
+     {
+      "ja": "十五分",
+      "kana": "じゅうごふん",
+      "roman": "juugofun",
+      "en": "fifteen minutes, quarter past"
+     },
+     {
+      "ja": "三十分",
+      "kana": "さんじゅっぷん",
+      "roman": "sanjuppun",
+      "en": "thirty minutes"
+     },
+     {
+      "ja": "半",
+      "kana": "はん",
+      "roman": "han",
+      "en": "half past",
+      "note": "二時半 (nijihan) = 2:30."
+     }
+    ]
+   },
+   {
+    "title": "Asking and other time words",
+    "words": [
+     {
+      "ja": "何時",
+      "kana": "なんじ",
+      "roman": "nanji",
+      "en": "what time"
+     },
+     {
+      "ja": "何分",
+      "kana": "なんぷん",
+      "roman": "nanpun",
+      "en": "how many minutes, what minute"
+     },
+     {
+      "ja": "午前",
+      "kana": "ごぜん",
+      "roman": "gozen",
+      "en": "a.m.",
+      "note": "Goes before the time: 午前十時, 10 a.m."
+     },
+     {
+      "ja": "午後",
+      "kana": "ごご",
+      "roman": "gogo",
+      "en": "p.m.",
+      "note": "午後三時, 3 p.m."
+     },
+     {
+      "ja": "ちょうど",
+      "kana": "ちょうど",
+      "roman": "choudo",
+      "en": "exactly, on the dot",
+      "note": "三時ちょうど = exactly 3:00."
+     },
+     {
+      "ja": "前",
+      "kana": "まえ",
+      "roman": "mae",
+      "en": "before, to",
+      "note": "五時十分前 = ten to five."
+     },
+     {
+      "ja": "過ぎ",
+      "kana": "すぎ",
+      "roman": "sugi",
+      "en": "past, after",
+      "note": "五時過ぎ = just after five."
+     },
+     {
+      "ja": "頃",
+      "kana": "ごろ",
+      "roman": "goro",
+      "en": "around, about",
+      "note": "三時頃 = around 3. Usually written ごろ."
+     },
+     {
+      "ja": "時間",
+      "kana": "じかん",
+      "roman": "jikan",
+      "en": "time; hours (duration)",
+      "note": "二時間 = two hours. 二時 = two o'clock."
+     },
+     {
+      "ja": "朝",
+      "kana": "あさ",
+      "roman": "asa",
+      "en": "morning",
+      "saying": "morning"
+     },
+     {
+      "ja": "夜",
+      "kana": "よる",
+      "roman": "yoru",
+      "en": "night, evening",
+      "saying": "night"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Asking someone",
+    "chips": [
+     [
+      {
+       "t": "今",
+       "g": "now",
+       "r": "いま"
+      }
+     ],
+     [
+      {
+       "t": "何時",
+       "g": "what time",
+       "r": "なんじ"
+      },
+      {
+       "t": "です",
+       "g": "is it",
+       "p": true
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Ima nanji desu ka?",
+    "en": "What time is it now?"
+   },
+   {
+    "context": "Answering",
+    "chips": [
+     [
+      {
+       "t": "四時",
+       "g": "four o'clock",
+       "r": "よじ"
+      }
+     ],
+     [
+      {
+       "t": "半",
+       "g": "half past",
+       "r": "はん"
+      },
+      {
+       "t": "です",
+       "g": "it is",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Yoji han desu.",
+    "en": "It's 4:30."
+   },
+   {
+    "context": "Making plans",
+    "chips": [
+     [
+      {
+       "t": "午後",
+       "g": "p.m.",
+       "r": "ごご"
+      }
+     ],
+     [
+      {
+       "t": "三時",
+       "g": "three o'clock",
+       "r": "さんじ"
+      },
+      {
+       "t": "に",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "会いましょう",
+       "g": "let's meet",
+       "base": "会う",
+       "r": "あいましょう"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Gogo sanji ni aimashou.",
+    "en": "Let's meet at 3 p.m."
+   }
+  ],
+  "tips": [
+   "Use に (ni) after a set time: 三時に, at three. With ごろ (goro), \"around\", the に is optional: 三時ごろ.",
+   "午前 and 午後 go before the time, not after: 午後七時, 7 p.m.",
+   "Train timetables, TV listings and shop hours often use the 24-hour clock: 十八時 (juuhachiji) is 6 p.m.",
+   "時 (ji) is a point on the clock and 時間 (jikan) is a length of time. 二時 is 2:00 and 二時間 is two hours."
+  ],
+  "faq": [
+   {
+    "q": "How do you ask what time it is in Japanese?",
+    "a": "Say 今何時ですか？ (ima nanji desu ka?), \"What time is it now?\" With friends: 今何時？ (ima nanji?)."
+   },
+   {
+    "q": "Why is 4 o'clock yoji and not yonji?",
+    "a": "It is a fixed reading. 四時 is always よじ (yoji) and 九時 is always くじ (kuji). 七時 is usually しちじ (shichiji)."
+   },
+   {
+    "q": "When do you say fun and when pun?",
+    "a": "After 2, 5, 7 and 9 it is ふん (fun). After 1, 3, 4, 6, 8, 10 and 何 it is ぷん (pun), and 1, 6, 8 and 10 add a small っ: いっぷん, ろっぷん, はっぷん, じゅっぷん."
+   },
+   {
+    "q": "How do you say half past in Japanese?",
+    "a": "Add 半 (han) after the hour. 二時半 (nijihan) is 2:30."
+   },
+   {
+    "q": "How do you say a.m. and p.m. in Japanese?",
+    "a": "午前 (gozen) is a.m. and 午後 (gogo) is p.m. Both come before the time: 午前九時 (gozen kuji), 9 a.m."
+   }
+  ],
+  "related": [
+   "numbers",
+   "dates",
+   "days-of-the-week"
+  ],
+  "sayings": [
+   "what-time-is-it",
+   "morning",
+   "night",
+   "today",
+   "tomorrow"
+  ]
+ },
+ {
+  "slug": "colors",
+  "topic": "Colors in Japanese",
+  "h1": "Colors in Japanese",
+  "seo": {
+   "title": "Colors in Japanese: Aka, Ao, Kiiro, Midori and More",
+   "description": "Colors in Japanese: 赤 (aka), 青 (ao), 黄色 (kiiro), 緑 (midori) and more. Which colors are adjectives, why green lights are ao, and katakana colors like pink."
+  },
+  "answer": {
+   "ja": "赤、青、黄色、緑…",
+   "kana": "あか、あお、きいろ、みどり…",
+   "roman": "aka, ao, kiiro, midori…",
+   "en": "red, blue, yellow, green…"
+  },
+  "intro": "Japanese color words come in two kinds. Six basic colors have an adjective form ending in い, like 赤い (akai), red. The rest are nouns and take の before another noun, like 緑の車 (midori no kuruma), a green car. Many newer colors, like pink and orange, are written in katakana.",
+  "sections": [
+   {
+    "title": "Colors with an い-adjective form",
+    "words": [
+     {
+      "ja": "赤",
+      "kana": "あか",
+      "roman": "aka",
+      "en": "red",
+      "note": "Adjective: 赤い (akai). 赤い車 = a red car."
+     },
+     {
+      "ja": "青",
+      "kana": "あお",
+      "roman": "ao",
+      "en": "blue",
+      "note": "Adjective: 青い (aoi). Also covers some greens, like traffic lights."
+     },
+     {
+      "ja": "白",
+      "kana": "しろ",
+      "roman": "shiro",
+      "en": "white",
+      "note": "Adjective: 白い (shiroi)."
+     },
+     {
+      "ja": "黒",
+      "kana": "くろ",
+      "roman": "kuro",
+      "en": "black",
+      "note": "Adjective: 黒い (kuroi)."
+     },
+     {
+      "ja": "黄色",
+      "kana": "きいろ",
+      "roman": "kiiro",
+      "en": "yellow",
+      "note": "Adjective: 黄色い (kiiroi). One of only two that keep 色 and add い."
+     },
+     {
+      "ja": "茶色",
+      "kana": "ちゃいろ",
+      "roman": "chairo",
+      "en": "brown",
+      "note": "Adjective: 茶色い (chairoi). Literally \"tea color\"."
+     }
+    ]
+   },
+   {
+    "title": "Colors that are nouns (use の)",
+    "words": [
+     {
+      "ja": "緑",
+      "kana": "みどり",
+      "roman": "midori",
+      "en": "green",
+      "note": "No い form. Say 緑の (midori no), never 緑い."
+     },
+     {
+      "ja": "紫",
+      "kana": "むらさき",
+      "roman": "murasaki",
+      "en": "purple"
+     },
+     {
+      "ja": "灰色",
+      "kana": "はいいろ",
+      "roman": "haiiro",
+      "en": "gray",
+      "note": "Literally \"ash color\". グレー is just as common."
+     },
+     {
+      "ja": "水色",
+      "kana": "みずいろ",
+      "roman": "mizuiro",
+      "en": "light blue, sky blue",
+      "note": "Literally \"water color\". Treated as its own color, not a shade of 青."
+     },
+     {
+      "ja": "桃色",
+      "kana": "ももいろ",
+      "roman": "momoiro",
+      "en": "pink",
+      "note": "Literally \"peach color\". Sounds a bit old or poetic. ピンク is the everyday word."
+     },
+     {
+      "ja": "紺",
+      "kana": "こん",
+      "roman": "kon",
+      "en": "navy blue",
+      "note": "Common for school uniforms and suits."
+     },
+     {
+      "ja": "金色",
+      "kana": "きんいろ",
+      "roman": "kin'iro",
+      "en": "gold"
+     },
+     {
+      "ja": "銀色",
+      "kana": "ぎんいろ",
+      "roman": "gin'iro",
+      "en": "silver"
+     },
+     {
+      "ja": "色",
+      "kana": "いろ",
+      "roman": "iro",
+      "en": "color",
+      "note": "何色 (naniiro) = what color?"
+     }
+    ]
+   },
+   {
+    "title": "Katakana colors",
+    "words": [
+     {
+      "ja": "ピンク",
+      "kana": "ピンク",
+      "roman": "pinku",
+      "en": "pink"
+     },
+     {
+      "ja": "オレンジ",
+      "kana": "オレンジ",
+      "roman": "orenji",
+      "en": "orange",
+      "note": "The usual word for the color. 橙 (daidai) exists but is rare."
+     },
+     {
+      "ja": "グレー",
+      "kana": "グレー",
+      "roman": "guree",
+      "en": "gray"
+     },
+     {
+      "ja": "ベージュ",
+      "kana": "ベージュ",
+      "roman": "beeju",
+      "en": "beige"
+     },
+     {
+      "ja": "ゴールド",
+      "kana": "ゴールド",
+      "roman": "goorudo",
+      "en": "gold"
+     },
+     {
+      "ja": "シルバー",
+      "kana": "シルバー",
+      "roman": "shirubaa",
+      "en": "silver"
+     },
+     {
+      "ja": "カラー",
+      "kana": "カラー",
+      "roman": "karaa",
+      "en": "color (in fashion, hair, printing)",
+      "note": "カラー印刷 = color printing."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Shopping",
+    "chips": [
+     [
+      {
+       "t": "赤い",
+       "g": "red",
+       "r": "あかい"
+      },
+      {
+       "t": "の",
+       "g": "one",
+       "p": true
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "あります",
+       "g": "there is, you have",
+       "base": "ある"
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Akai no wa arimasu ka?",
+    "en": "Do you have a red one?"
+   },
+   {
+    "context": "Crossing the street",
+    "chips": [
+     [
+      {
+       "t": "信号",
+       "g": "traffic light",
+       "r": "しんごう"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "青",
+       "g": "green (blue)",
+       "r": "あお"
+      },
+      {
+       "t": "に",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "なった",
+       "g": "became",
+       "base": "なる"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Shingou ga ao ni natta.",
+    "en": "The light turned green."
+   },
+   {
+    "context": "Getting to know someone",
+    "chips": [
+     [
+      {
+       "t": "好き",
+       "g": "liked, favorite",
+       "r": "すき"
+      },
+      {
+       "t": "な",
+       "g": "(links to noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "色",
+       "g": "color",
+       "r": "いろ"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "何",
+       "g": "what",
+       "r": "なん"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Suki na iro wa nan desu ka?",
+    "en": "What is your favorite color?"
+   }
+  ],
+  "tips": [
+   "Only six colors have an い-adjective form: 赤い, 青い, 白い, 黒い, 黄色い and 茶色い. All others take の before a noun: 紫の花, a purple flower.",
+   "青 (ao) covers some things English calls green: traffic lights, green apples (青りんご) and fresh leaves. Use 緑 (midori) for green in general.",
+   "For pink, orange and gray, the katakana words ピンク, オレンジ and グレー are what most people say."
+  ],
+  "faq": [
+   {
+    "q": "Why is a green traffic light called ao in Japanese?",
+    "a": "Older Japanese used 青 (ao) for both blue and green, and the habit stuck for some things. The light is green, but it is still called 青信号 (aoshingou)."
+   },
+   {
+    "q": "How do you say green in Japanese?",
+    "a": "Green is 緑 (midori). Before a noun, say 緑の (midori no), as in 緑の車, a green car."
+   },
+   {
+    "q": "What is the difference between aka and akai?",
+    "a": "赤 (aka) is the noun, \"red\". 赤い (akai) is the adjective, \"is red\" or \"red\" before a noun: 赤いりんご, a red apple."
+   },
+   {
+    "q": "How do you ask what color something is in Japanese?",
+    "a": "Say 何色ですか？ (naniiro desu ka?), \"What color is it?\""
+   }
+  ],
+  "related": [
+   "animals",
+   "weather",
+   "food"
+  ],
+  "sayings": [
+   "sky",
+   "sea",
+   "flower"
+  ]
+ },
+ {
+  "slug": "family",
+  "topic": "Family words in Japanese",
+  "h1": "Family words in Japanese",
+  "seo": {
+   "title": "Japanese Family Words: Haha vs Okaasan and More",
+   "description": "Japanese family words: 母 (haha) vs お母さん (okaasan), my family vs someone else's, older and younger siblings, spouses, relatives and in-laws."
+  },
+  "answer": {
+   "ja": "母 / お母さん",
+   "kana": "はは / おかあさん",
+   "roman": "haha / okaasan",
+   "en": "my mother / someone's mother, Mom"
+  },
+  "intro": "Japanese has two sets of family words. You use the plain, humble set for your own family when talking to outsiders: 母 (haha), my mother. You use the polite set for other people's family: お母さん (okaasan), your mother. The polite set is also what you call your own family to their face.",
+  "sections": [
+   {
+    "title": "Parents and grandparents",
+    "words": [
+     {
+      "ja": "母",
+      "kana": "はは",
+      "roman": "haha",
+      "en": "my mother",
+      "note": "Used when talking about your own mother to others."
+     },
+     {
+      "ja": "お母さん",
+      "kana": "おかあさん",
+      "roman": "okaasan",
+      "en": "mother (someone else's); Mom",
+      "note": "Also what you call your own mother.",
+      "phrase": "okaasan"
+     },
+     {
+      "ja": "父",
+      "kana": "ちち",
+      "roman": "chichi",
+      "en": "my father"
+     },
+     {
+      "ja": "お父さん",
+      "kana": "おとうさん",
+      "roman": "otousan",
+      "en": "father (someone else's); Dad",
+      "phrase": "otousan"
+     },
+     {
+      "ja": "両親",
+      "kana": "りょうしん",
+      "roman": "ryoushin",
+      "en": "my parents",
+      "note": "Someone else's: ご両親 (goryoushin)."
+     },
+     {
+      "ja": "祖母",
+      "kana": "そぼ",
+      "roman": "sobo",
+      "en": "my grandmother"
+     },
+     {
+      "ja": "おばあさん",
+      "kana": "おばあさん",
+      "roman": "obaasan",
+      "en": "grandmother (someone else's); Grandma",
+      "note": "Also any elderly woman. Long あ: obaasan, not obasan.",
+      "phrase": "obaasan"
+     },
+     {
+      "ja": "祖父",
+      "kana": "そふ",
+      "roman": "sofu",
+      "en": "my grandfather"
+     },
+     {
+      "ja": "おじいさん",
+      "kana": "おじいさん",
+      "roman": "ojiisan",
+      "en": "grandfather (someone else's); Grandpa",
+      "note": "Also any elderly man. Long い: ojiisan, not ojisan."
+     }
+    ]
+   },
+   {
+    "title": "Siblings",
+    "words": [
+     {
+      "ja": "兄",
+      "kana": "あに",
+      "roman": "ani",
+      "en": "my older brother"
+     },
+     {
+      "ja": "お兄さん",
+      "kana": "おにいさん",
+      "roman": "oniisan",
+      "en": "older brother (someone else's)",
+      "note": "Casual: お兄ちゃん (oniichan).",
+      "phrase": "oniisan"
+     },
+     {
+      "ja": "姉",
+      "kana": "あね",
+      "roman": "ane",
+      "en": "my older sister"
+     },
+     {
+      "ja": "お姉さん",
+      "kana": "おねえさん",
+      "roman": "oneesan",
+      "en": "older sister (someone else's)",
+      "note": "Casual: お姉ちゃん (oneechan).",
+      "phrase": "oneesan"
+     },
+     {
+      "ja": "弟",
+      "kana": "おとうと",
+      "roman": "otouto",
+      "en": "my younger brother",
+      "note": "Someone else's: 弟さん (otoutosan)."
+     },
+     {
+      "ja": "妹",
+      "kana": "いもうと",
+      "roman": "imouto",
+      "en": "my younger sister",
+      "note": "Someone else's: 妹さん (imoutosan).",
+      "phrase": "imouto"
+     },
+     {
+      "ja": "兄弟",
+      "kana": "きょうだい",
+      "roman": "kyoudai",
+      "en": "siblings, brothers",
+      "note": "Used for siblings in general, even with sisters."
+     },
+     {
+      "ja": "姉妹",
+      "kana": "しまい",
+      "roman": "shimai",
+      "en": "sisters"
+     },
+     {
+      "ja": "一人っ子",
+      "kana": "ひとりっこ",
+      "roman": "hitorikko",
+      "en": "only child"
+     }
+    ]
+   },
+   {
+    "title": "Spouses and children",
+    "words": [
+     {
+      "ja": "夫",
+      "kana": "おっと",
+      "roman": "otto",
+      "en": "my husband"
+     },
+     {
+      "ja": "主人",
+      "kana": "しゅじん",
+      "roman": "shujin",
+      "en": "my husband (traditional)",
+      "note": "Literally \"master\". Many younger people prefer 夫."
+     },
+     {
+      "ja": "ご主人",
+      "kana": "ごしゅじん",
+      "roman": "goshujin",
+      "en": "someone else's husband"
+     },
+     {
+      "ja": "旦那さん",
+      "kana": "だんなさん",
+      "roman": "dannasan",
+      "en": "husband (casual, yours or theirs)"
+     },
+     {
+      "ja": "妻",
+      "kana": "つま",
+      "roman": "tsuma",
+      "en": "my wife"
+     },
+     {
+      "ja": "奥さん",
+      "kana": "おくさん",
+      "roman": "okusan",
+      "en": "someone else's wife"
+     },
+     {
+      "ja": "息子",
+      "kana": "むすこ",
+      "roman": "musuko",
+      "en": "my son",
+      "note": "Someone else's: 息子さん (musukosan)."
+     },
+     {
+      "ja": "娘",
+      "kana": "むすめ",
+      "roman": "musume",
+      "en": "my daughter",
+      "note": "Someone else's: 娘さん (musumesan)."
+     },
+     {
+      "ja": "子供",
+      "kana": "こども",
+      "roman": "kodomo",
+      "en": "child, children",
+      "note": "Someone else's: お子さん (okosan)."
+     }
+    ]
+   },
+   {
+    "title": "Relatives and in-laws",
+    "words": [
+     {
+      "ja": "家族",
+      "kana": "かぞく",
+      "roman": "kazoku",
+      "en": "family",
+      "saying": "family"
+     },
+     {
+      "ja": "親戚",
+      "kana": "しんせき",
+      "roman": "shinseki",
+      "en": "relatives"
+     },
+     {
+      "ja": "おじ",
+      "kana": "おじ",
+      "roman": "oji",
+      "en": "my uncle",
+      "note": "Written 伯父 for a parent's older brother and 叔父 for a younger one. Both read おじ."
+     },
+     {
+      "ja": "おじさん",
+      "kana": "おじさん",
+      "roman": "ojisan",
+      "en": "uncle (someone else's); middle-aged man",
+      "phrase": "ojisan"
+     },
+     {
+      "ja": "おば",
+      "kana": "おば",
+      "roman": "oba",
+      "en": "my aunt",
+      "note": "伯母 or 叔母, both read おば."
+     },
+     {
+      "ja": "おばさん",
+      "kana": "おばさん",
+      "roman": "obasan",
+      "en": "aunt (someone else's); middle-aged woman",
+      "note": "Calling a woman this can sound rude. She may feel called old.",
+      "phrase": "obasan"
+     },
+     {
+      "ja": "いとこ",
+      "kana": "いとこ",
+      "roman": "itoko",
+      "en": "cousin"
+     },
+     {
+      "ja": "義理の母",
+      "kana": "ぎりのはは",
+      "roman": "giri no haha",
+      "en": "my mother-in-law",
+      "note": "In writing: 義母 (gibo)."
+     },
+     {
+      "ja": "義理の父",
+      "kana": "ぎりのちち",
+      "roman": "giri no chichi",
+      "en": "my father-in-law",
+      "note": "In writing: 義父 (gifu)."
+     },
+     {
+      "ja": "義理の兄",
+      "kana": "ぎりのあに",
+      "roman": "giri no ani",
+      "en": "my older brother-in-law",
+      "note": "Same pattern for 義理の姉, 義理の弟, 義理の妹."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Talking about your family",
+    "chips": [
+     [
+      {
+       "t": "母",
+       "g": "my mother",
+       "r": "はは"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "先生",
+       "g": "teacher",
+       "r": "せんせい"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Haha wa sensei desu.",
+    "en": "My mother is a teacher."
+   },
+   {
+    "context": "Asking about theirs",
+    "chips": [
+     [
+      {
+       "t": "お兄さん",
+       "g": "older brother",
+       "r": "おにいさん"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "います",
+       "g": "have, there is",
+       "base": "いる"
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Oniisan wa imasu ka?",
+    "en": "Do you have an older brother?"
+   },
+   {
+    "context": "Getting to know someone",
+    "chips": [
+     [
+      {
+       "t": "何人",
+       "g": "how many people",
+       "r": "なんにん"
+      }
+     ],
+     [
+      {
+       "t": "家族",
+       "g": "family",
+       "r": "かぞく"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Nannin kazoku desu ka?",
+    "en": "How many people are in your family?"
+   }
+  ],
+  "tips": [
+   "At home, people call their own family with the polite set: a child says お母さん to their mother. To a teacher or boss, the same child says 母.",
+   "Older siblings are called by title, like お兄ちゃん or お姉ちゃん. Younger siblings are called by name.",
+   "おじさん and おばさん also mean any middle-aged man or woman. おじいさん and おばあさん mean an elderly one. The long vowel changes the meaning.",
+   "In-laws are usually called お母さん and お父さん to their face, just like your own parents."
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between haha and okaasan?",
+    "a": "母 (haha) is your own mother when you talk about her to others. お母さん (okaasan) is someone else's mother, or what you call your own mother directly."
+   },
+   {
+    "q": "How do you say brother in Japanese?",
+    "a": "Japanese splits by age. Older brother is 兄 (ani) or お兄さん (oniisan). Younger brother is 弟 (otouto) or 弟さん (otoutosan)."
+   },
+   {
+    "q": "How do you say mother-in-law in Japanese?",
+    "a": "Say 義理の母 (giri no haha), or 義母 (gibo) in writing. When speaking to her, people usually call her お母さん."
+   },
+   {
+    "q": "How do you say siblings in Japanese?",
+    "a": "兄弟 (kyoudai). It is written with the kanji for older and younger brother but is used for any mix of siblings. 兄弟はいますか？ means \"Do you have any siblings?\""
+   }
+  ],
+  "related": [
+   "honorifics",
+   "pronouns",
+   "numbers"
+  ],
+  "sayings": [
+   "family",
+   "mom",
+   "dad",
+   "older-brother",
+   "older-sister"
+  ]
+ },
+ {
+  "slug": "animals",
+  "topic": "Animals in Japanese",
+  "h1": "Animals in Japanese",
+  "seo": {
+   "title": "Animals in Japanese: Neko, Inu, Kitsune and Animal Sounds",
+   "description": "Animal names in Japanese: 猫 (neko), 犬 (inu), うさぎ (usagi), 狐 (kitsune), 狸 (tanuki) and more, plus animal sounds like ニャー (nyaa) and ワンワン (wan wan)."
+  },
+  "answer": {
+   "ja": "猫、犬、うさぎ…",
+   "kana": "ねこ、いぬ、うさぎ…",
+   "roman": "neko, inu, usagi…",
+   "en": "cat, dog, rabbit…"
+  },
+  "intro": "Most common Japanese animal names are short native words, like 猫 (neko), cat, and 犬 (inu), dog. Animals from abroad usually have katakana names, like ライオン (raion), lion. Japanese also has its own animal sounds: a dog says ワンワン (wan wan), not woof.",
+  "sections": [
+   {
+    "title": "Pets and farm animals",
+    "words": [
+     {
+      "ja": "猫",
+      "kana": "ねこ",
+      "roman": "neko",
+      "en": "cat",
+      "saying": "cat"
+     },
+     {
+      "ja": "犬",
+      "kana": "いぬ",
+      "roman": "inu",
+      "en": "dog",
+      "saying": "dog"
+     },
+     {
+      "ja": "うさぎ",
+      "kana": "うさぎ",
+      "roman": "usagi",
+      "en": "rabbit",
+      "note": "Kanji 兎 is rarely used."
+     },
+     {
+      "ja": "鳥",
+      "kana": "とり",
+      "roman": "tori",
+      "en": "bird",
+      "note": "Chicken meat is 鶏肉 (toriniku)."
+     },
+     {
+      "ja": "金魚",
+      "kana": "きんぎょ",
+      "roman": "kingyo",
+      "en": "goldfish"
+     },
+     {
+      "ja": "ハムスター",
+      "kana": "ハムスター",
+      "roman": "hamusutaa",
+      "en": "hamster"
+     },
+     {
+      "ja": "馬",
+      "kana": "うま",
+      "roman": "uma",
+      "en": "horse"
+     },
+     {
+      "ja": "牛",
+      "kana": "うし",
+      "roman": "ushi",
+      "en": "cow"
+     },
+     {
+      "ja": "豚",
+      "kana": "ぶた",
+      "roman": "buta",
+      "en": "pig",
+      "note": "Also an insult for an overweight person."
+     },
+     {
+      "ja": "羊",
+      "kana": "ひつじ",
+      "roman": "hitsuji",
+      "en": "sheep"
+     },
+     {
+      "ja": "鶏",
+      "kana": "にわとり",
+      "roman": "niwatori",
+      "en": "chicken (the bird)"
+     }
+    ]
+   },
+   {
+    "title": "Wild animals",
+    "words": [
+     {
+      "ja": "狐",
+      "kana": "きつね",
+      "roman": "kitsune",
+      "en": "fox",
+      "note": "In folklore, a shapeshifter and messenger of the god Inari."
+     },
+     {
+      "ja": "狸",
+      "kana": "たぬき",
+      "roman": "tanuki",
+      "en": "raccoon dog",
+      "note": "A real wild canid, not a raccoon. A raccoon is アライグマ (araiguma)."
+     },
+     {
+      "ja": "熊",
+      "kana": "くま",
+      "roman": "kuma",
+      "en": "bear",
+      "saying": "bear"
+     },
+     {
+      "ja": "猿",
+      "kana": "さる",
+      "roman": "saru",
+      "en": "monkey"
+     },
+     {
+      "ja": "鹿",
+      "kana": "しか",
+      "roman": "shika",
+      "en": "deer",
+      "note": "Famous in Nara, where they roam the park."
+     },
+     {
+      "ja": "虎",
+      "kana": "とら",
+      "roman": "tora",
+      "en": "tiger",
+      "saying": "tiger"
+     },
+     {
+      "ja": "ライオン",
+      "kana": "ライオン",
+      "roman": "raion",
+      "en": "lion"
+     },
+     {
+      "ja": "象",
+      "kana": "ぞう",
+      "roman": "zou",
+      "en": "elephant"
+     },
+     {
+      "ja": "キリン",
+      "kana": "キリン",
+      "roman": "kirin",
+      "en": "giraffe"
+     },
+     {
+      "ja": "パンダ",
+      "kana": "パンダ",
+      "roman": "panda",
+      "en": "panda"
+     },
+     {
+      "ja": "ねずみ",
+      "kana": "ねずみ",
+      "roman": "nezumi",
+      "en": "mouse, rat"
+     },
+     {
+      "ja": "蛇",
+      "kana": "へび",
+      "roman": "hebi",
+      "en": "snake"
+     },
+     {
+      "ja": "亀",
+      "kana": "かめ",
+      "roman": "kame",
+      "en": "turtle, tortoise"
+     },
+     {
+      "ja": "カエル",
+      "kana": "カエル",
+      "roman": "kaeru",
+      "en": "frog"
+     },
+     {
+      "ja": "竜",
+      "kana": "りゅう",
+      "roman": "ryuu",
+      "en": "dragon",
+      "note": "Also written 龍.",
+      "saying": "dragon"
+     }
+    ]
+   },
+   {
+    "title": "Sea creatures and bugs",
+    "words": [
+     {
+      "ja": "魚",
+      "kana": "さかな",
+      "roman": "sakana",
+      "en": "fish"
+     },
+     {
+      "ja": "イルカ",
+      "kana": "イルカ",
+      "roman": "iruka",
+      "en": "dolphin"
+     },
+     {
+      "ja": "クジラ",
+      "kana": "クジラ",
+      "roman": "kujira",
+      "en": "whale"
+     },
+     {
+      "ja": "蝶",
+      "kana": "ちょう",
+      "roman": "chou",
+      "en": "butterfly",
+      "note": "Kids say ちょうちょ (choucho).",
+      "saying": "butterfly"
+     },
+     {
+      "ja": "虫",
+      "kana": "むし",
+      "roman": "mushi",
+      "en": "bug, insect"
+     }
+    ]
+   },
+   {
+    "title": "Animal sounds",
+    "words": [
+     {
+      "ja": "ニャー",
+      "kana": "ニャー",
+      "roman": "nyaa",
+      "en": "meow",
+      "note": "Also ニャン (nyan). 鳴く (naku) is the verb for an animal's call."
+     },
+     {
+      "ja": "ワンワン",
+      "kana": "ワンワン",
+      "roman": "wan wan",
+      "en": "woof",
+      "note": "Kids also say ワンちゃん (wanchan) for a dog."
+     },
+     {
+      "ja": "モー",
+      "kana": "モー",
+      "roman": "moo",
+      "en": "moo"
+     },
+     {
+      "ja": "ブーブー",
+      "kana": "ブーブー",
+      "roman": "buu buu",
+      "en": "oink"
+     },
+     {
+      "ja": "メー",
+      "kana": "メー",
+      "roman": "mee",
+      "en": "baa"
+     },
+     {
+      "ja": "ヒヒーン",
+      "kana": "ヒヒーン",
+      "roman": "hihiin",
+      "en": "neigh"
+     },
+     {
+      "ja": "コケコッコー",
+      "kana": "コケコッコー",
+      "roman": "kokekokkoo",
+      "en": "cock-a-doodle-doo"
+     },
+     {
+      "ja": "チュンチュン",
+      "kana": "チュンチュン",
+      "roman": "chun chun",
+      "en": "tweet (a sparrow)"
+     },
+     {
+      "ja": "ケロケロ",
+      "kana": "ケロケロ",
+      "roman": "kero kero",
+      "en": "ribbit"
+     },
+     {
+      "ja": "コンコン",
+      "kana": "コンコン",
+      "roman": "kon kon",
+      "en": "a fox's call"
+     }
+    ]
+   },
+   {
+    "title": "Counting animals",
+    "words": [
+     {
+      "ja": "匹",
+      "kana": "ひき",
+      "roman": "hiki",
+      "en": "counter for small animals",
+      "note": "Changes sound: いっぴき, さんびき, ろっぴき, はっぴき, じゅっぴき."
+     },
+     {
+      "ja": "頭",
+      "kana": "とう",
+      "roman": "tou",
+      "en": "counter for large animals",
+      "note": "For cows, horses, elephants."
+     },
+     {
+      "ja": "羽",
+      "kana": "わ",
+      "roman": "wa",
+      "en": "counter for birds",
+      "note": "Can become ば or ぱ: さんば, ろっぱ."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Talking about pets",
+    "chips": [
+     [
+      {
+       "t": "猫",
+       "g": "cat",
+       "r": "ねこ"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "好き",
+       "g": "like",
+       "r": "すき"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Neko ga suki desu.",
+    "en": "I like cats."
+   },
+   {
+    "context": "Talking about pets",
+    "chips": [
+     [
+      {
+       "t": "犬",
+       "g": "dog",
+       "r": "いぬ"
+      },
+      {
+       "t": "を",
+       "g": "(object)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "二匹",
+       "g": "two (animals)",
+       "r": "にひき"
+      }
+     ],
+     [
+      {
+       "t": "飼って",
+       "g": "keep (a pet)",
+       "base": "飼う",
+       "r": "かって"
+      },
+      {
+       "t": "います",
+       "g": "(ongoing)",
+       "p": true,
+       "base": "いる"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Inu o nihiki katte imasu.",
+    "en": "I have two dogs."
+   },
+   {
+    "context": "Teaching a child",
+    "chips": [
+     [
+      {
+       "t": "猫",
+       "g": "cat",
+       "r": "ねこ"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "ニャー",
+       "g": "meow"
+      },
+      {
+       "t": "と",
+       "g": "(quote)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "鳴く",
+       "g": "make its call",
+       "r": "なく"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Neko wa nyaa to naku.",
+    "en": "Cats go meow."
+   }
+  ],
+  "tips": [
+   "Zoos, science books and signs often write animals in katakana even when they have kanji: ネコ, イヌ, ゾウ.",
+   "Use 匹 (hiki) for small animals, 頭 (tou) for large ones and 羽 (wa) for birds. 二匹の猫 = two cats.",
+   "鳴く (naku) is the verb for an animal's call. A dog barking is 吠える (hoeru)."
+  ],
+  "faq": [
+   {
+    "q": "What is a tanuki?",
+    "a": "A 狸 (tanuki) is a raccoon dog, a real wild animal related to foxes and dogs. In folklore it is a playful shapeshifter. Its statue, with a round belly and a straw hat, stands outside many shops and restaurants."
+   },
+   {
+    "q": "What does kitsune mean?",
+    "a": "狐 (kitsune) means fox. In folklore foxes can take human form, and they are messengers of Inari, the god of rice. Shrines to Inari have fox statues."
+   },
+   {
+    "q": "What sound does a cat make in Japanese?",
+    "a": "ニャー (nyaa) or ニャン (nyan). Cat-like characters in anime often end their sentences with にゃ (nya)."
+   },
+   {
+    "q": "What sound does a dog make in Japanese?",
+    "a": "ワンワン (wan wan). Because of this, kids call dogs ワンちゃん (wanchan) or ワンワン."
+   }
+  ],
+  "related": [
+   "counters",
+   "colors",
+   "anime-words"
+  ],
+  "sayings": [
+   "cat",
+   "dog",
+   "bear",
+   "tiger",
+   "dragon"
+  ]
+ },
+ {
+  "slug": "weather",
+  "topic": "Weather words in Japanese",
+  "h1": "Weather words in Japanese",
+  "seo": {
+   "title": "Weather in Japanese: Hare, Ame, Yuki, Kumori and More",
+   "description": "Weather words in Japanese: 晴れ (hare), 雨 (ame), 雪 (yuki), 曇り (kumori), 台風 (typhoon), 梅雨 (rainy season), and how to say hot, cold and humid."
+  },
+  "answer": {
+   "ja": "晴れ、雨、雪、曇り",
+   "kana": "はれ、あめ、ゆき、くもり",
+   "roman": "hare, ame, yuki, kumori",
+   "en": "sunny, rain, snow, cloudy"
+  },
+  "intro": "The weather is 天気 (tenki). The four words on every forecast are 晴れ (hare), sunny, 曇り (kumori), cloudy, 雨 (ame), rain, and 雪 (yuki), snow. Weather is also the standard way to start small talk: 暑いですね (atsui desu ne), \"Hot, isn't it?\"",
+  "sections": [
+   {
+    "title": "Sky and forecast",
+    "words": [
+     {
+      "ja": "天気",
+      "kana": "てんき",
+      "roman": "tenki",
+      "en": "weather",
+      "note": "いい天気 = nice weather."
+     },
+     {
+      "ja": "晴れ",
+      "kana": "はれ",
+      "roman": "hare",
+      "en": "sunny, clear",
+      "note": "Verb: 晴れる (hareru), to clear up."
+     },
+     {
+      "ja": "曇り",
+      "kana": "くもり",
+      "roman": "kumori",
+      "en": "cloudy",
+      "note": "Cloud itself is 雲 (kumo)."
+     },
+     {
+      "ja": "雨",
+      "kana": "あめ",
+      "roman": "ame",
+      "en": "rain",
+      "note": "Same reading as 飴, candy. Only the pitch differs.",
+      "saying": "rain"
+     },
+     {
+      "ja": "雪",
+      "kana": "ゆき",
+      "roman": "yuki",
+      "en": "snow",
+      "saying": "snow"
+     },
+     {
+      "ja": "風",
+      "kana": "かぜ",
+      "roman": "kaze",
+      "en": "wind",
+      "note": "Same reading as 風邪, a cold (the illness)."
+     },
+     {
+      "ja": "雷",
+      "kana": "かみなり",
+      "roman": "kaminari",
+      "en": "thunder, lightning"
+     },
+     {
+      "ja": "霧",
+      "kana": "きり",
+      "roman": "kiri",
+      "en": "fog, mist"
+     },
+     {
+      "ja": "虹",
+      "kana": "にじ",
+      "roman": "niji",
+      "en": "rainbow"
+     },
+     {
+      "ja": "嵐",
+      "kana": "あらし",
+      "roman": "arashi",
+      "en": "storm"
+     },
+     {
+      "ja": "大雨",
+      "kana": "おおあめ",
+      "roman": "ooame",
+      "en": "heavy rain"
+     },
+     {
+      "ja": "小雨",
+      "kana": "こさめ",
+      "roman": "kosame",
+      "en": "light rain, drizzle",
+      "note": "あめ changes to さめ here."
+     },
+     {
+      "ja": "天気予報",
+      "kana": "てんきよほう",
+      "roman": "tenki yohou",
+      "en": "weather forecast"
+     },
+     {
+      "ja": "晴れのち曇り",
+      "kana": "はれのちくもり",
+      "roman": "hare nochi kumori",
+      "en": "sunny, cloudy later",
+      "note": "のち = later. Forecast style."
+     }
+    ]
+   },
+   {
+    "title": "Seasons of weather",
+    "words": [
+     {
+      "ja": "台風",
+      "kana": "たいふう",
+      "roman": "taifuu",
+      "en": "typhoon",
+      "note": "Peak season is August to September. Each one gets a number: 台風10号."
+     },
+     {
+      "ja": "梅雨",
+      "kana": "つゆ",
+      "roman": "tsuyu",
+      "en": "rainy season",
+      "note": "Early June to mid July in most of Japan. Forecasts also read it ばいう (baiu)."
+     },
+     {
+      "ja": "夕立",
+      "kana": "ゆうだち",
+      "roman": "yuudachi",
+      "en": "summer evening shower"
+     },
+     {
+      "ja": "花粉",
+      "kana": "かふん",
+      "roman": "kafun",
+      "en": "pollen",
+      "note": "Spring forecasts include pollen levels."
+     }
+    ]
+   },
+   {
+    "title": "Hot, cold and humid",
+    "words": [
+     {
+      "ja": "暑い",
+      "kana": "あつい",
+      "roman": "atsui",
+      "en": "hot (weather)",
+      "note": "Hot to the touch is 熱い, also あつい.",
+      "saying": "its-hot"
+     },
+     {
+      "ja": "寒い",
+      "kana": "さむい",
+      "roman": "samui",
+      "en": "cold (weather)",
+      "note": "Cold to the touch is 冷たい (tsumetai).",
+      "saying": "its-cold"
+     },
+     {
+      "ja": "暖かい",
+      "kana": "あたたかい",
+      "roman": "atatakai",
+      "en": "warm"
+     },
+     {
+      "ja": "涼しい",
+      "kana": "すずしい",
+      "roman": "suzushii",
+      "en": "cool, pleasantly cool"
+     },
+     {
+      "ja": "蒸し暑い",
+      "kana": "むしあつい",
+      "roman": "mushiatsui",
+      "en": "hot and humid",
+      "note": "The usual word for a Japanese summer day."
+     },
+     {
+      "ja": "ジメジメ",
+      "kana": "ジメジメ",
+      "roman": "jimejime",
+      "en": "damp, muggy",
+      "note": "ジメジメしている = it's muggy."
+     },
+     {
+      "ja": "気温",
+      "kana": "きおん",
+      "roman": "kion",
+      "en": "air temperature"
+     },
+     {
+      "ja": "湿度",
+      "kana": "しつど",
+      "roman": "shitsudo",
+      "en": "humidity"
+     },
+     {
+      "ja": "熱中症",
+      "kana": "ねっちゅうしょう",
+      "roman": "netchuushou",
+      "en": "heatstroke",
+      "note": "Summer news gives heatstroke warnings."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Small talk",
+    "chips": [
+     [
+      {
+       "t": "今日",
+       "g": "today",
+       "r": "きょう"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "いい",
+       "g": "good"
+      }
+     ],
+     [
+      {
+       "t": "天気",
+       "g": "weather",
+       "r": "てんき"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "ね",
+       "g": "isn't it",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Kyou wa ii tenki desu ne.",
+    "en": "Nice weather today, isn't it?"
+   },
+   {
+    "context": "Checking the forecast",
+    "chips": [
+     [
+      {
+       "t": "明日",
+       "g": "tomorrow",
+       "r": "あした"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "雨",
+       "g": "rain",
+       "r": "あめ"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "降る",
+       "g": "fall",
+       "r": "ふる"
+      },
+      {
+       "t": "そうです",
+       "g": "I hear",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Ashita wa ame ga furu sou desu.",
+    "en": "I hear it will rain tomorrow."
+   },
+   {
+    "context": "Complaining in summer",
+    "chips": [
+     [
+      {
+       "t": "毎日",
+       "g": "every day",
+       "r": "まいにち"
+      }
+     ],
+     [
+      {
+       "t": "蒸し暑い",
+       "g": "hot and humid",
+       "r": "むしあつい"
+      },
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "ね",
+       "g": "isn't it",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Mainichi mushiatsui desu ne.",
+    "en": "It's hot and humid every day, isn't it?"
+   }
+  ],
+  "tips": [
+   "Rain and snow \"fall\" with 降る (furu): 雨が降っています, it's raining. Sunny weather uses 晴れる (hareru): 晴れた, it cleared up.",
+   "暑い is hot weather and 熱い is a hot thing, like tea. 寒い is cold weather and 冷たい is a cold thing, like water.",
+   "Japanese small talk often starts with the weather: 暑いですね or 寒いですね. A simple そうですね is all you need to reply."
+  ],
+  "faq": [
+   {
+    "q": "How do you say it's raining in Japanese?",
+    "a": "Say 雨が降っています (ame ga futte imasu). With friends: 雨降ってる (ame futteru)."
+   },
+   {
+    "q": "What is tsuyu in Japan?",
+    "a": "梅雨 (tsuyu) is the rainy season, from about early June to mid July in most of Japan. It is warm, wet and humid. Okinawa's starts and ends earlier, and Hokkaido is usually said to have none."
+   },
+   {
+    "q": "How do you say typhoon in Japanese?",
+    "a": "台風 (taifuu). Typhoons are most common from August to September, and each one is numbered, like 台風10号 (taifuu juugou)."
+   },
+   {
+    "q": "How do you say hot and cold in Japanese?",
+    "a": "For weather, hot is 暑い (atsui) and cold is 寒い (samui). For things you touch, hot is 熱い (atsui) and cold is 冷たい (tsumetai)."
+   }
+  ],
+  "related": [
+   "seasons",
+   "months",
+   "colors"
+  ],
+  "sayings": [
+   "rain",
+   "snow",
+   "its-hot",
+   "its-cold",
+   "sky"
+  ]
+ },
+ {
+  "slug": "seasons",
+  "topic": "Seasons in Japanese",
+  "h1": "Seasons in Japanese",
+  "seo": {
+   "title": "Seasons in Japanese: Haru, Natsu, Aki, Fuyu (春夏秋冬)",
+   "description": "The four seasons in Japanese: 春 haru, 夏 natsu, 秋 aki, 冬 fuyu. Plus seasonal words and events like sakura, hanami, momiji and tsuyu, with examples."
+  },
+  "answer": {
+   "ja": "春, 夏, 秋, 冬",
+   "kana": "はる, なつ, あき, ふゆ",
+   "roman": "haru, natsu, aki, fuyu",
+   "en": "spring, summer, autumn, winter"
+  },
+  "intro": "The four seasons in Japanese are 春 (haru), 夏 (natsu), 秋 (aki) and 冬 (fuyu). Each is one kanji with a native Japanese reading. Seasons matter a lot in Japan: food, festivals, greetings and even shop displays change with them.",
+  "sections": [
+   {
+    "title": "The four seasons",
+    "words": [
+     {
+      "ja": "春",
+      "kana": "はる",
+      "roman": "haru",
+      "en": "spring",
+      "note": "March to May. The season of cherry blossoms and the new school year."
+     },
+     {
+      "ja": "夏",
+      "kana": "なつ",
+      "roman": "natsu",
+      "en": "summer",
+      "note": "June to August. Hot and humid."
+     },
+     {
+      "ja": "秋",
+      "kana": "あき",
+      "roman": "aki",
+      "en": "autumn, fall",
+      "note": "September to November."
+     },
+     {
+      "ja": "冬",
+      "kana": "ふゆ",
+      "roman": "fuyu",
+      "en": "winter",
+      "note": "December to February."
+     },
+     {
+      "ja": "季節",
+      "kana": "きせつ",
+      "roman": "kisetsu",
+      "en": "season",
+      "note": "好きな季節 = favorite season."
+     },
+     {
+      "ja": "四季",
+      "kana": "しき",
+      "roman": "shiki",
+      "en": "the four seasons",
+      "note": "Same sound as 指揮, conducting an orchestra. Context makes it clear."
+     }
+    ]
+   },
+   {
+    "title": "Seasonal nature and weather",
+    "words": [
+     {
+      "ja": "桜",
+      "kana": "さくら",
+      "roman": "sakura",
+      "en": "cherry blossom, cherry tree",
+      "saying": "cherry-blossom"
+     },
+     {
+      "ja": "梅雨",
+      "kana": "つゆ",
+      "roman": "tsuyu",
+      "en": "rainy season",
+      "note": "Early June to mid July in most of Japan. Weather reports also read it ばいう (baiu)."
+     },
+     {
+      "ja": "台風",
+      "kana": "たいふう",
+      "roman": "taifuu",
+      "en": "typhoon",
+      "note": "Most come in late summer and early autumn."
+     },
+     {
+      "ja": "紅葉",
+      "kana": "こうよう",
+      "roman": "kouyou",
+      "en": "autumn leaves turning red",
+      "note": "The same kanji are also read もみじ (momiji), which also means a maple tree."
+     },
+     {
+      "ja": "雪",
+      "kana": "ゆき",
+      "roman": "yuki",
+      "en": "snow",
+      "saying": "snow"
+     },
+     {
+      "ja": "暑い",
+      "kana": "あつい",
+      "roman": "atsui",
+      "en": "hot (weather)",
+      "saying": "its-hot"
+     },
+     {
+      "ja": "寒い",
+      "kana": "さむい",
+      "roman": "samui",
+      "en": "cold (weather)",
+      "saying": "its-cold"
+     },
+     {
+      "ja": "暖かい",
+      "kana": "あたたかい",
+      "roman": "atatakai",
+      "en": "warm",
+      "note": "Used for spring weather."
+     },
+     {
+      "ja": "涼しい",
+      "kana": "すずしい",
+      "roman": "suzushii",
+      "en": "cool, pleasantly cool",
+      "note": "Used for autumn weather and cool summer evenings."
+     }
+    ]
+   },
+   {
+    "title": "Seasonal events",
+    "words": [
+     {
+      "ja": "花見",
+      "kana": "はなみ",
+      "roman": "hanami",
+      "en": "cherry blossom viewing",
+      "note": "A picnic under the cherry trees, usually late March or early April."
+     },
+     {
+      "ja": "春休み",
+      "kana": "はるやすみ",
+      "roman": "haruyasumi",
+      "en": "spring break"
+     },
+     {
+      "ja": "ゴールデンウィーク",
+      "kana": "ごーるでんうぃーく",
+      "roman": "gooruden wiiku",
+      "en": "Golden Week",
+      "note": "A run of holidays from late April to early May. Often shortened to GW."
+     },
+     {
+      "ja": "夏休み",
+      "kana": "なつやすみ",
+      "roman": "natsuyasumi",
+      "en": "summer vacation"
+     },
+     {
+      "ja": "夏祭り",
+      "kana": "なつまつり",
+      "roman": "natsumatsuri",
+      "en": "summer festival",
+      "note": "People wear 浴衣 (yukata), light cotton kimono."
+     },
+     {
+      "ja": "花火大会",
+      "kana": "はなびたいかい",
+      "roman": "hanabi taikai",
+      "en": "fireworks festival"
+     },
+     {
+      "ja": "お盆",
+      "kana": "おぼん",
+      "roman": "obon",
+      "en": "Obon",
+      "note": "A mid August holiday to honor ancestors. Many people go back to their hometown."
+     },
+     {
+      "ja": "月見",
+      "kana": "つきみ",
+      "roman": "tsukimi",
+      "en": "moon viewing",
+      "note": "Autumn full moon viewing, usually in September."
+     },
+     {
+      "ja": "紅葉狩り",
+      "kana": "もみじがり",
+      "roman": "momijigari",
+      "en": "going to see autumn leaves",
+      "note": "Literally \"maple hunting\". Nothing is picked or hunted."
+     },
+     {
+      "ja": "冬休み",
+      "kana": "ふゆやすみ",
+      "roman": "fuyuyasumi",
+      "en": "winter break"
+     },
+     {
+      "ja": "お正月",
+      "kana": "おしょうがつ",
+      "roman": "oshougatsu",
+      "en": "New Year",
+      "note": "The biggest holiday of the year, January 1 to 3."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Small talk",
+    "chips": [
+     [
+      {
+       "t": "どの",
+       "g": "which"
+      }
+     ],
+     [
+      {
+       "t": "季節",
+       "g": "season",
+       "r": "きせつ"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "一番",
+       "g": "most",
+       "r": "いちばん"
+      }
+     ],
+     [
+      {
+       "t": "好き",
+       "g": "like",
+       "r": "すき"
+      },
+      {
+       "t": "です",
+       "g": "(polite)",
+       "p": true
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Dono kisetsu ga ichiban suki desu ka?",
+    "en": "Which season do you like best?"
+   },
+   {
+    "context": "Talking about Japan",
+    "chips": [
+     [
+      {
+       "t": "春",
+       "g": "spring",
+       "r": "はる"
+      },
+      {
+       "t": "に",
+       "g": "into",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "なる",
+       "g": "becomes",
+       "base": "なる"
+      },
+      {
+       "t": "と",
+       "g": "when",
+       "p": true
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "桜",
+       "g": "cherry blossoms",
+       "r": "さくら"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "咲きます",
+       "g": "bloom",
+       "r": "さきます",
+       "base": "咲く"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Haru ni naru to, sakura ga sakimasu.",
+    "en": "When spring comes, the cherry blossoms bloom."
+   },
+   {
+    "context": "Making plans with a friend",
+    "chips": [
+     [
+      {
+       "t": "週末",
+       "g": "weekend",
+       "r": "しゅうまつ"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "花見",
+       "g": "cherry blossom viewing",
+       "r": "はなみ"
+      },
+      {
+       "t": "に",
+       "g": "for",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "行こう",
+       "g": "let's go",
+       "r": "いこう",
+       "base": "行く"
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Shuumatsu, hanami ni ikou!",
+    "en": "Let's go cherry blossom viewing this weekend!"
+   }
+  ],
+  "tips": [
+   "The usual order is 春夏秋冬 (shunkashuutou), spring, summer, autumn, winter. In that set phrase each kanji takes its Chinese reading.",
+   "Autumn has many nicknames: 食欲の秋 (shokuyoku no aki), autumn of appetite, and 読書の秋 (dokusho no aki), autumn of reading.",
+   "Talking about the weather of the season is a normal way to start a chat: 暑いですね (atsui desu ne), \"It's hot, isn't it?\""
+  ],
+  "faq": [
+   {
+    "q": "What are the four seasons in Japanese?",
+    "a": "Spring is 春 (haru), summer is 夏 (natsu), autumn is 秋 (aki) and winter is 冬 (fuyu). Season is 季節 (kisetsu)."
+   },
+   {
+    "q": "What does hanami mean?",
+    "a": "花見 (hanami) means \"flower viewing\". In practice it means a picnic under the cherry blossoms in spring."
+   },
+   {
+    "q": "What does momiji mean?",
+    "a": "もみじ (momiji) means the red autumn leaves, and also the maple tree. The same kanji 紅葉 are also read こうよう (kouyou)."
+   },
+   {
+    "q": "Does Japan have a rainy season?",
+    "a": "Yes. 梅雨 (tsuyu) runs from early June to mid July in most of Japan. Hokkaido mostly does not get it."
+   }
+  ],
+  "related": [
+   "weather",
+   "months",
+   "food"
+  ],
+  "sayings": [
+   "cherry-blossom",
+   "snow",
+   "its-hot",
+   "its-cold",
+   "rain"
+  ]
+ },
+ {
+  "slug": "food",
+  "topic": "Japanese food words",
+  "h1": "Japanese food words",
+  "seo": {
+   "title": "Japanese Food Words: Gohan, Sushi, Ramen, Oishii",
+   "description": "Japanese food vocabulary: ご飯 gohan, sushi, ramen, onigiri, meals, menu and restaurant words, and tastes like amai (sweet) and karai (spicy), with examples."
+  },
+  "answer": {
+   "ja": "ご飯, 寿司, ラーメン, おにぎり",
+   "kana": "ごはん, すし, ラーメン, おにぎり",
+   "roman": "gohan, sushi, raamen, onigiri",
+   "en": "rice or a meal, sushi, ramen, rice ball"
+  },
+  "intro": "The most important food word in Japanese is ご飯 (gohan). It means cooked rice, and also a meal in general. Many other food words are loanwords from English written in katakana, like パン (pan), bread, and コーヒー (koohii), coffee.",
+  "sections": [
+   {
+    "title": "Basic food words",
+    "words": [
+     {
+      "ja": "ご飯",
+      "kana": "ごはん",
+      "roman": "gohan",
+      "en": "cooked rice; a meal",
+      "note": "ご飯食べた? = Did you eat?",
+      "saying": "rice"
+     },
+     {
+      "ja": "食べ物",
+      "kana": "たべもの",
+      "roman": "tabemono",
+      "en": "food",
+      "saying": "food"
+     },
+     {
+      "ja": "料理",
+      "kana": "りょうり",
+      "roman": "ryouri",
+      "en": "cooking; a dish",
+      "note": "日本料理 = Japanese food."
+     },
+     {
+      "ja": "肉",
+      "kana": "にく",
+      "roman": "niku",
+      "en": "meat"
+     },
+     {
+      "ja": "魚",
+      "kana": "さかな",
+      "roman": "sakana",
+      "en": "fish"
+     },
+     {
+      "ja": "野菜",
+      "kana": "やさい",
+      "roman": "yasai",
+      "en": "vegetables"
+     },
+     {
+      "ja": "卵",
+      "kana": "たまご",
+      "roman": "tamago",
+      "en": "egg"
+     },
+     {
+      "ja": "パン",
+      "kana": "パン",
+      "roman": "pan",
+      "en": "bread",
+      "note": "From Portuguese pão, not from English."
+     },
+     {
+      "ja": "水",
+      "kana": "みず",
+      "roman": "mizu",
+      "en": "water",
+      "note": "Often said politely as お水 (omizu).",
+      "saying": "water"
+     },
+     {
+      "ja": "お茶",
+      "kana": "おちゃ",
+      "roman": "ocha",
+      "en": "tea, usually green tea"
+     },
+     {
+      "ja": "コーヒー",
+      "kana": "コーヒー",
+      "roman": "koohii",
+      "en": "coffee",
+      "saying": "coffee"
+     }
+    ]
+   },
+   {
+    "title": "Meals",
+    "words": [
+     {
+      "ja": "朝ご飯",
+      "kana": "あさごはん",
+      "roman": "asagohan",
+      "en": "breakfast"
+     },
+     {
+      "ja": "昼ご飯",
+      "kana": "ひるごはん",
+      "roman": "hirugohan",
+      "en": "lunch",
+      "note": "Also お昼 (ohiru)."
+     },
+     {
+      "ja": "晩ご飯",
+      "kana": "ばんごはん",
+      "roman": "bangohan",
+      "en": "dinner",
+      "note": "夕ご飯 (yuugohan) also means dinner."
+     },
+     {
+      "ja": "お弁当",
+      "kana": "おべんとう",
+      "roman": "obentou",
+      "en": "boxed lunch, bento"
+     }
+    ]
+   },
+   {
+    "title": "Japanese dishes",
+    "words": [
+     {
+      "ja": "寿司",
+      "kana": "すし",
+      "roman": "sushi",
+      "en": "sushi",
+      "note": "After a word it often becomes ずし (zushi): 巻き寿司 (makizushi), rolled sushi."
+     },
+     {
+      "ja": "刺身",
+      "kana": "さしみ",
+      "roman": "sashimi",
+      "en": "sliced raw fish",
+      "note": "No rice. Sushi always has rice."
+     },
+     {
+      "ja": "ラーメン",
+      "kana": "ラーメン",
+      "roman": "raamen",
+      "en": "ramen"
+     },
+     {
+      "ja": "うどん",
+      "kana": "うどん",
+      "roman": "udon",
+      "en": "thick wheat noodles"
+     },
+     {
+      "ja": "そば",
+      "kana": "そば",
+      "roman": "soba",
+      "en": "buckwheat noodles"
+     },
+     {
+      "ja": "おにぎり",
+      "kana": "おにぎり",
+      "roman": "onigiri",
+      "en": "rice ball"
+     },
+     {
+      "ja": "天ぷら",
+      "kana": "てんぷら",
+      "roman": "tenpura",
+      "en": "tempura",
+      "note": "Spelled tempura in English, but the sound is ten-pu-ra."
+     },
+     {
+      "ja": "味噌汁",
+      "kana": "みそしる",
+      "roman": "misoshiru",
+      "en": "miso soup"
+     },
+     {
+      "ja": "焼き鳥",
+      "kana": "やきとり",
+      "roman": "yakitori",
+      "en": "grilled chicken skewers"
+     },
+     {
+      "ja": "カレーライス",
+      "kana": "カレーライス",
+      "roman": "karee raisu",
+      "en": "Japanese curry with rice",
+      "note": "Usually just カレー (karee)."
+     }
+    ]
+   },
+   {
+    "title": "Tastes",
+    "words": [
+     {
+      "ja": "おいしい",
+      "kana": "おいしい",
+      "roman": "oishii",
+      "en": "delicious, tasty",
+      "note": "Kanji: 美味しい. Men also say うまい (umai) casually.",
+      "phrase": "oishii",
+      "saying": "delicious"
+     },
+     {
+      "ja": "まずい",
+      "kana": "まずい",
+      "roman": "mazui",
+      "en": "tastes bad",
+      "note": "Blunt. Avoid it about food someone made for you."
+     },
+     {
+      "ja": "甘い",
+      "kana": "あまい",
+      "roman": "amai",
+      "en": "sweet"
+     },
+     {
+      "ja": "辛い",
+      "kana": "からい",
+      "roman": "karai",
+      "en": "spicy, hot",
+      "note": "The same kanji read つらい (tsurai) means \"painful, hard\".",
+      "saying": "spicy"
+     },
+     {
+      "ja": "しょっぱい",
+      "kana": "しょっぱい",
+      "roman": "shoppai",
+      "en": "salty",
+      "note": "Also 塩辛い (shiokarai)."
+     },
+     {
+      "ja": "酸っぱい",
+      "kana": "すっぱい",
+      "roman": "suppai",
+      "en": "sour"
+     },
+     {
+      "ja": "苦い",
+      "kana": "にがい",
+      "roman": "nigai",
+      "en": "bitter"
+     }
+    ]
+   },
+   {
+    "title": "At a restaurant",
+    "words": [
+     {
+      "ja": "メニュー",
+      "kana": "メニュー",
+      "roman": "menyuu",
+      "en": "menu"
+     },
+     {
+      "ja": "注文",
+      "kana": "ちゅうもん",
+      "roman": "chuumon",
+      "en": "order",
+      "note": "注文お願いします = Can I order?"
+     },
+     {
+      "ja": "おすすめ",
+      "kana": "おすすめ",
+      "roman": "osusume",
+      "en": "recommendation",
+      "note": "おすすめは何ですか? = What do you recommend?"
+     },
+     {
+      "ja": "お冷",
+      "kana": "おひや",
+      "roman": "ohiya",
+      "en": "glass of water",
+      "note": "The free ice water restaurants bring you."
+     },
+     {
+      "ja": "お会計",
+      "kana": "おかいけい",
+      "roman": "okaikei",
+      "en": "the bill, check",
+      "saying": "check-please"
+     },
+     {
+      "ja": "いただきます",
+      "kana": "いただきます",
+      "roman": "itadakimasu",
+      "en": "said before eating",
+      "note": "Roughly \"I humbly receive\".",
+      "phrase": "itadakimasu"
+     },
+     {
+      "ja": "ごちそうさまでした",
+      "kana": "ごちそうさまでした",
+      "roman": "gochisousama deshita",
+      "en": "said after eating",
+      "note": "Thanks for the meal. Casual: ごちそうさま.",
+      "phrase": "gochisousama"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Ordering at a ramen shop",
+    "chips": [
+     [
+      {
+       "t": "ラーメン",
+       "g": "ramen"
+      },
+      {
+       "t": "を",
+       "g": "(object)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "一つ",
+       "g": "one (thing)",
+       "r": "ひとつ"
+      }
+     ],
+     [
+      {
+       "t": "ください",
+       "g": "please give me"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Raamen o hitotsu kudasai.",
+    "en": "One ramen, please."
+   },
+   {
+    "context": "Eating with a friend",
+    "chips": [
+     [
+      {
+       "t": "この",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "カレー",
+       "g": "curry"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "ちょっと",
+       "g": "a little"
+      }
+     ],
+     [
+      {
+       "t": "辛い",
+       "g": "spicy",
+       "r": "からい"
+      },
+      {
+       "t": "ね",
+       "g": "huh, right",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Kono karee, chotto karai ne.",
+    "en": "This curry is a bit spicy, huh."
+   },
+   {
+    "context": "Asking a coworker",
+    "chips": [
+     [
+      {
+       "t": "お昼ご飯",
+       "g": "lunch",
+       "r": "おひるごはん"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "何",
+       "g": "what",
+       "r": "なに"
+      }
+     ],
+     [
+      {
+       "t": "食べる",
+       "g": "eat",
+       "r": "たべる"
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Ohirugohan, nani taberu?",
+    "en": "What are you having for lunch?"
+   }
+  ],
+  "tips": [
+   "Say いただきます (itadakimasu) before eating and ごちそうさまでした (gochisousama deshita) after. Almost everyone does, even alone at home.",
+   "Many food words take a polite お in front: お茶, お水, お弁当, お酒. Leaving it off sounds a bit rough in some cases.",
+   "辛い (karai) means spicy, not salty. Salty is しょっぱい (shoppai)."
+  ],
+  "faq": [
+   {
+    "q": "What does gohan mean in Japanese?",
+    "a": "ご飯 (gohan) means cooked rice. It also means a meal, as in 朝ご飯 (asagohan), breakfast."
+   },
+   {
+    "q": "How do you say delicious in Japanese?",
+    "a": "Say おいしい (oishii). Casual male speech also uses うまい (umai). To say it about food now: おいしい! or おいしいです."
+   },
+   {
+    "q": "How do you say spicy in Japanese?",
+    "a": "Spicy is 辛い (karai). Ask 辛いですか? (karai desu ka?) for \"Is it spicy?\""
+   },
+   {
+    "q": "What is the difference between sushi and sashimi?",
+    "a": "Sushi (寿司) always uses vinegared rice. Sashimi (刺身) is sliced raw fish with no rice."
+   },
+   {
+    "q": "What do Japanese people say before eating?",
+    "a": "They say いただきます (itadakimasu) with hands together. After the meal they say ごちそうさまでした (gochisousama deshita)."
+   }
+  ],
+  "related": [
+   "counters",
+   "numbers",
+   "seasons"
+  ],
+  "sayings": [
+   "delicious",
+   "im-hungry",
+   "check-please",
+   "thank-you-for-the-meal",
+   "lets-eat"
+  ]
+ },
+ {
+  "slug": "body-parts",
+  "topic": "Body parts in Japanese",
+  "h1": "Body parts in Japanese",
+  "seo": {
+   "title": "Body Parts in Japanese: Atama, Me, Mimi, Te, Ashi",
+   "description": "Body parts in Japanese: 頭 atama, 目 me, 耳 mimi, 口 kuchi, 手 te, 足 ashi and more, plus how to say something hurts with 痛い (itai). With examples."
+  },
+  "answer": {
+   "ja": "頭, 目, 耳, 口, 手, 足",
+   "kana": "あたま, め, みみ, くち, て, あし",
+   "roman": "atama, me, mimi, kuchi, te, ashi",
+   "en": "head, eye, ear, mouth, hand, foot or leg"
+  },
+  "intro": "Most basic body parts in Japanese are short native words, often one kanji: 目 (me), eye, 手 (te), hand. To say a part hurts, put the part before が痛い (ga itai): 頭が痛い (atama ga itai), \"my head hurts\". Japanese does not need \"my\".",
+  "sections": [
+   {
+    "title": "Head and face",
+    "words": [
+     {
+      "ja": "頭",
+      "kana": "あたま",
+      "roman": "atama",
+      "en": "head",
+      "note": "Also the mind: 頭がいい = smart."
+     },
+     {
+      "ja": "顔",
+      "kana": "かお",
+      "roman": "kao",
+      "en": "face"
+     },
+     {
+      "ja": "髪",
+      "kana": "かみ",
+      "roman": "kami",
+      "en": "hair (on the head)",
+      "note": "Also 髪の毛 (kami no ke). Same sound as 紙, paper, and 神, god."
+     },
+     {
+      "ja": "目",
+      "kana": "め",
+      "roman": "me",
+      "en": "eye"
+     },
+     {
+      "ja": "耳",
+      "kana": "みみ",
+      "roman": "mimi",
+      "en": "ear"
+     },
+     {
+      "ja": "鼻",
+      "kana": "はな",
+      "roman": "hana",
+      "en": "nose",
+      "note": "Same sound as 花, flower."
+     },
+     {
+      "ja": "口",
+      "kana": "くち",
+      "roman": "kuchi",
+      "en": "mouth"
+     },
+     {
+      "ja": "歯",
+      "kana": "は",
+      "roman": "ha",
+      "en": "tooth"
+     },
+     {
+      "ja": "頬",
+      "kana": "ほお",
+      "roman": "hoo",
+      "en": "cheek",
+      "note": "Casual and cute: ほっぺ (hoppe)."
+     },
+     {
+      "ja": "首",
+      "kana": "くび",
+      "roman": "kubi",
+      "en": "neck",
+      "note": "首になる also means to get fired."
+     },
+     {
+      "ja": "喉",
+      "kana": "のど",
+      "roman": "nodo",
+      "en": "throat",
+      "note": "喉が渇いた = I'm thirsty."
+     }
+    ]
+   },
+   {
+    "title": "Body",
+    "words": [
+     {
+      "ja": "体",
+      "kana": "からだ",
+      "roman": "karada",
+      "en": "body",
+      "note": "体に気をつけて = take care of yourself."
+     },
+     {
+      "ja": "肩",
+      "kana": "かた",
+      "roman": "kata",
+      "en": "shoulder"
+     },
+     {
+      "ja": "胸",
+      "kana": "むね",
+      "roman": "mune",
+      "en": "chest, breast"
+     },
+     {
+      "ja": "お腹",
+      "kana": "おなか",
+      "roman": "onaka",
+      "en": "stomach, belly",
+      "note": "お腹すいた = I'm hungry."
+     },
+     {
+      "ja": "背中",
+      "kana": "せなか",
+      "roman": "senaka",
+      "en": "back"
+     },
+     {
+      "ja": "腰",
+      "kana": "こし",
+      "roman": "koshi",
+      "en": "lower back, hips"
+     },
+     {
+      "ja": "お尻",
+      "kana": "おしり",
+      "roman": "oshiri",
+      "en": "butt, bottom"
+     }
+    ]
+   },
+   {
+    "title": "Arms and legs",
+    "words": [
+     {
+      "ja": "腕",
+      "kana": "うで",
+      "roman": "ude",
+      "en": "arm"
+     },
+     {
+      "ja": "手",
+      "kana": "て",
+      "roman": "te",
+      "en": "hand",
+      "note": "Also arm in some phrases, like 手を挙げる, raise your hand."
+     },
+     {
+      "ja": "指",
+      "kana": "ゆび",
+      "roman": "yubi",
+      "en": "finger",
+      "note": "Toes are 足の指 (ashi no yubi)."
+     },
+     {
+      "ja": "爪",
+      "kana": "つめ",
+      "roman": "tsume",
+      "en": "nail"
+     },
+     {
+      "ja": "足",
+      "kana": "あし",
+      "roman": "ashi",
+      "en": "foot; leg",
+      "note": "One word for both. 脚 is sometimes written for the leg only."
+     },
+     {
+      "ja": "膝",
+      "kana": "ひざ",
+      "roman": "hiza",
+      "en": "knee"
+     }
+    ]
+   },
+   {
+    "title": "Inside the body",
+    "words": [
+     {
+      "ja": "心臓",
+      "kana": "しんぞう",
+      "roman": "shinzou",
+      "en": "heart (the organ)",
+      "note": "Heart as in feelings is 心 (kokoro)."
+     },
+     {
+      "ja": "心",
+      "kana": "こころ",
+      "roman": "kokoro",
+      "en": "heart, mind",
+      "phrase": "kokoro",
+      "saying": "heart"
+     },
+     {
+      "ja": "骨",
+      "kana": "ほね",
+      "roman": "hone",
+      "en": "bone"
+     },
+     {
+      "ja": "血",
+      "kana": "ち",
+      "roman": "chi",
+      "en": "blood"
+     }
+    ]
+   },
+   {
+    "title": "Saying something hurts",
+    "words": [
+     {
+      "ja": "痛い",
+      "kana": "いたい",
+      "roman": "itai",
+      "en": "it hurts; ouch",
+      "note": "Said alone as \"Ouch!\"",
+      "phrase": "itai",
+      "saying": "it-hurts"
+     },
+     {
+      "ja": "頭が痛い",
+      "kana": "あたまがいたい",
+      "roman": "atama ga itai",
+      "en": "I have a headache"
+     },
+     {
+      "ja": "お腹が痛い",
+      "kana": "おなかがいたい",
+      "roman": "onaka ga itai",
+      "en": "I have a stomachache"
+     },
+     {
+      "ja": "熱がある",
+      "kana": "ねつがある",
+      "roman": "netsu ga aru",
+      "en": "I have a fever"
+     },
+     {
+      "ja": "けが",
+      "kana": "けが",
+      "roman": "kega",
+      "en": "injury",
+      "note": "けがをした = I got hurt. Kanji: 怪我."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "At the doctor",
+    "chips": [
+     [
+      {
+       "t": "頭",
+       "g": "head",
+       "r": "あたま"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "痛い",
+       "g": "hurts",
+       "r": "いたい"
+      },
+      {
+       "t": "です",
+       "g": "(polite)",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Atama ga itai desu.",
+    "en": "I have a headache."
+   },
+   {
+    "context": "Checking on someone who fell",
+    "chips": [
+     [
+      {
+       "t": "どこ",
+       "g": "where"
+      },
+      {
+       "t": "が",
+       "g": "(subject)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "痛い",
+       "g": "hurts",
+       "r": "いたい"
+      },
+      {
+       "t": "です",
+       "g": "(polite)",
+       "p": true
+      },
+      {
+       "t": "か",
+       "g": "(question)",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Doko ga itai desu ka?",
+    "en": "Where does it hurt?"
+   },
+   {
+    "context": "Explaining an injury",
+    "chips": [
+     [
+      {
+       "t": "足",
+       "g": "foot",
+       "r": "あし"
+      },
+      {
+       "t": "を",
+       "g": "(object)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "けがしました",
+       "g": "injured",
+       "base": "けがする"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Ashi o kega shimashita.",
+    "en": "I hurt my foot."
+   }
+  ],
+  "tips": [
+   "Japanese drops \"my\". 手が痛い (te ga itai) is simply \"my hand hurts\".",
+   "足 (ashi) covers the whole leg and the foot. Point if you need to be exact.",
+   "Body parts show up in many idioms: 顔が広い (kao ga hiroi), \"wide face\", means someone knows a lot of people."
+  ],
+  "faq": [
+   {
+    "q": "How do you say \"it hurts\" in Japanese?",
+    "a": "Say 痛い (itai). Put the body part first: お腹が痛い (onaka ga itai), my stomach hurts. Politely: 痛いです."
+   },
+   {
+    "q": "Is ashi leg or foot in Japanese?",
+    "a": "Both. 足 (ashi) means foot and leg. Some writers use 脚 for the leg, but the word is the same."
+   },
+   {
+    "q": "How do you say heart in Japanese?",
+    "a": "The organ is 心臓 (shinzou). Heart as in feelings or mind is 心 (kokoro)."
+   },
+   {
+    "q": "What does atama ga ii mean?",
+    "a": "頭がいい (atama ga ii) literally means \"the head is good\". It means smart."
+   }
+  ],
+  "related": [
+   "colors",
+   "family",
+   "numbers"
+  ],
+  "sayings": [
+   "it-hurts",
+   "im-sick",
+   "heart"
+  ]
+ },
+ {
+  "slug": "honorifics",
+  "topic": "Japanese honorifics",
+  "h1": "Japanese honorifics",
+  "seo": {
+   "title": "Japanese Honorifics: San, Kun, Chan, Sama, Senpai",
+   "description": "Japanese honorifics explained: san, kun, chan, sama, senpai, sensei and dono, who uses each, and what it means to drop them (yobisute). With examples."
+  },
+  "answer": {
+   "ja": "さん, くん, ちゃん, 様",
+   "kana": "さん, くん, ちゃん, さま",
+   "roman": "san, kun, chan, sama",
+   "en": "Mr./Ms., (for boys), (affectionate), (very respectful)"
+  },
+  "intro": "In Japanese you add a suffix to someone's name: 田中さん (Tanaka-san). The suffix shows how close you are and who ranks higher. さん (san) is the safe default for almost anyone. You never add an honorific to your own name.",
+  "sections": [
+   {
+    "title": "Name suffixes",
+    "words": [
+     {
+      "ja": "さん",
+      "kana": "さん",
+      "roman": "san",
+      "en": "Mr., Ms., the default",
+      "note": "Works with family names, given names and job titles. Never use it for yourself.",
+      "phrase": "san"
+     },
+     {
+      "ja": "くん",
+      "kana": "くん",
+      "roman": "kun",
+      "en": "for boys and younger men",
+      "note": "Written 君. Also used by bosses for junior staff, men and women alike.",
+      "phrase": "kun"
+     },
+     {
+      "ja": "ちゃん",
+      "kana": "ちゃん",
+      "roman": "chan",
+      "en": "affectionate, for kids and close friends",
+      "note": "Mostly for girls and small children. On an adult man it sounds cute or teasing.",
+      "phrase": "chan"
+     },
+     {
+      "ja": "様",
+      "kana": "さま",
+      "roman": "sama",
+      "en": "very respectful",
+      "note": "For customers, letters and addresses, and gods. In speech to a person it can sound grand or sarcastic.",
+      "phrase": "sama"
+     },
+     {
+      "ja": "殿",
+      "kana": "どの",
+      "roman": "dono",
+      "en": "old-style respectful",
+      "note": "Old fashioned in speech. Still seen in some official documents. Common for samurai characters."
+     },
+     {
+      "ja": "氏",
+      "kana": "し",
+      "roman": "shi",
+      "en": "Mr., Ms. (in writing)",
+      "note": "Used in news and formal writing, not in speech to the person."
+     },
+     {
+      "ja": "たん",
+      "kana": "たん",
+      "roman": "tan",
+      "en": "baby-talk version of chan",
+      "note": "Cutesy, internet and fan use."
+     }
+    ]
+   },
+   {
+    "title": "Titles used like honorifics",
+    "words": [
+     {
+      "ja": "先生",
+      "kana": "せんせい",
+      "roman": "sensei",
+      "en": "teacher, doctor",
+      "note": "Also for doctors, lawyers, authors and politicians. Use it alone or after a name: 田中先生.",
+      "phrase": "sensei",
+      "saying": "teacher"
+     },
+     {
+      "ja": "先輩",
+      "kana": "せんぱい",
+      "roman": "senpai",
+      "en": "senior at school or work",
+      "note": "Anyone who started before you. Used alone or after a name.",
+      "phrase": "senpai"
+     },
+     {
+      "ja": "後輩",
+      "kana": "こうはい",
+      "roman": "kouhai",
+      "en": "junior at school or work",
+      "note": "Not used as a title. Seniors call juniors by name with くん or さん, or no suffix.",
+      "phrase": "kouhai"
+     },
+     {
+      "ja": "社長",
+      "kana": "しゃちょう",
+      "roman": "shachou",
+      "en": "company president",
+      "note": "Used as a title: 田中社長, or just 社長."
+     },
+     {
+      "ja": "部長",
+      "kana": "ぶちょう",
+      "roman": "buchou",
+      "en": "department head; club captain",
+      "note": "Job titles replace さん at work."
+     },
+     {
+      "ja": "お客様",
+      "kana": "おきゃくさま",
+      "roman": "okyakusama",
+      "en": "customer, guest",
+      "note": "Shop staff always use this."
+     },
+     {
+      "ja": "御中",
+      "kana": "おんちゅう",
+      "roman": "onchuu",
+      "en": "to (a company or department)",
+      "note": "Only in written addresses, after a company name."
+     }
+    ]
+   },
+   {
+    "title": "Family and strangers",
+    "words": [
+     {
+      "ja": "お兄さん",
+      "kana": "おにいさん",
+      "roman": "oniisan",
+      "en": "older brother; young man",
+      "note": "Also a friendly way to call a young man you don't know.",
+      "phrase": "oniisan",
+      "saying": "older-brother"
+     },
+     {
+      "ja": "お姉さん",
+      "kana": "おねえさん",
+      "roman": "oneesan",
+      "en": "older sister; young woman",
+      "note": "Also used to call a young woman, like a shop clerk.",
+      "phrase": "oneesan",
+      "saying": "older-sister"
+     },
+     {
+      "ja": "神様",
+      "kana": "かみさま",
+      "roman": "kamisama",
+      "en": "god",
+      "note": "様 on things that deserve awe."
+     }
+    ]
+   },
+   {
+    "title": "No honorific",
+    "words": [
+     {
+      "ja": "呼び捨て",
+      "kana": "よびすて",
+      "roman": "yobisute",
+      "en": "calling someone by their bare name",
+      "note": "Normal between close friends, family and partners. From a stranger it is rude."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Greeting a coworker",
+    "chips": [
+     [
+      {
+       "t": "田中",
+       "g": "Tanaka (a name)",
+       "r": "たなか"
+      },
+      {
+       "t": "さん",
+       "g": "Mr./Ms.",
+       "p": true
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "おはようございます",
+       "g": "good morning"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Tanaka-san, ohayou gozaimasu.",
+    "en": "Good morning, Tanaka-san."
+   },
+   {
+    "context": "After school",
+    "chips": [
+     [
+      {
+       "t": "ユキ",
+       "g": "Yuki (a name)"
+      },
+      {
+       "t": "ちゃん",
+       "g": "(affectionate)",
+       "p": true
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "一緒に",
+       "g": "together",
+       "r": "いっしょに"
+      }
+     ],
+     [
+      {
+       "t": "帰ろう",
+       "g": "let's go home",
+       "r": "かえろう",
+       "base": "帰る"
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Yuki-chan, issho ni kaerou!",
+    "en": "Yuki, let's go home together!"
+   },
+   {
+    "context": "Asking a senior at work",
+    "chips": [
+     [
+      {
+       "t": "先輩",
+       "g": "senpai",
+       "r": "せんぱい"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "これ",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "教えて",
+       "g": "teach, show",
+       "r": "おしえて",
+       "base": "教える"
+      }
+     ],
+     [
+      {
+       "t": "ください",
+       "g": "please"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Senpai, kore oshiete kudasai.",
+    "en": "Senpai, could you show me this?"
+   }
+  ],
+  "tips": [
+   "When unsure, use さん with the family name. It is never wrong with adults you have just met.",
+   "Never put an honorific on your own name or your own family members when talking to outsiders. Say 田中です, not 田中さんです.",
+   "At work, titles replace names: people say 部長 (buchou) or 田中部長, not 田中さん, to a department head.",
+   "Moving from さん to a first name with ちゃん or no suffix is a real step closer. Let the other person offer it."
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between san, kun and chan?",
+    "a": "さん is polite and neutral for anyone. くん is for boys and junior men, and juniors at work. ちゃん is affectionate, for kids, girls and close friends."
+   },
+   {
+    "q": "Can you use san for yourself?",
+    "a": "No. Adding さん to your own name sounds strange or childish. Just say your name: ユキです."
+   },
+   {
+    "q": "What does sama mean in Japanese?",
+    "a": "様 (sama) is a very respectful san. Shops use it for customers, and it appears on letters. Used on a friend, it sounds dramatic or joking."
+   },
+   {
+    "q": "What is yobisute?",
+    "a": "呼び捨て (yobisute) means calling someone by their name with no honorific. It is normal with close friends and partners, and rude from a stranger."
+   },
+   {
+    "q": "What does dono mean?",
+    "a": "殿 (dono) is an old respectful suffix. It is rare in speech today but common for samurai in anime and period dramas."
+   }
+  ],
+  "related": [
+   "pronouns",
+   "family",
+   "anime-words"
+  ],
+  "sayings": [
+   "teacher",
+   "older-brother",
+   "older-sister"
+  ]
+ },
+ {
+  "slug": "pronouns",
+  "topic": "Japanese pronouns",
+  "h1": "Japanese pronouns",
+  "seo": {
+   "title": "Japanese Pronouns: Watashi, Boku, Ore, Anata, Kimi",
+   "description": "I and you in Japanese: watashi, boku, ore, atashi, anata, kimi, omae. Who uses each, how rude they are, and why Japanese often drops pronouns. With examples."
+  },
+  "answer": {
+   "ja": "私, 僕, 俺, あなた",
+   "kana": "わたし, ぼく, おれ, あなた",
+   "roman": "watashi, boku, ore, anata",
+   "en": "I (neutral), I (boys, men), I (casual male), you"
+  },
+  "intro": "Japanese has many words for \"I\" and \"you\", and each one says something about the speaker. 私 (watashi) is the neutral \"I\". But most of the time Japanese leaves pronouns out. If it is clear who you mean, say nothing, and use a person's name instead of \"you\".",
+  "sections": [
+   {
+    "title": "I",
+    "words": [
+     {
+      "ja": "私",
+      "kana": "わたし",
+      "roman": "watashi",
+      "en": "I",
+      "note": "Neutral and polite. Used by everyone at work. In casual talk it sounds feminine or formal.",
+      "phrase": "watashi"
+     },
+     {
+      "ja": "わたくし",
+      "kana": "わたくし",
+      "roman": "watakushi",
+      "en": "I (very formal)",
+      "note": "Same kanji 私. For speeches, business and ceremonies."
+     },
+     {
+      "ja": "僕",
+      "kana": "ぼく",
+      "roman": "boku",
+      "en": "I (boys, men)",
+      "note": "Soft and polite enough. Common for boys and young men.",
+      "phrase": "boku"
+     },
+     {
+      "ja": "俺",
+      "kana": "おれ",
+      "roman": "ore",
+      "en": "I (casual male)",
+      "note": "Rough and confident. Fine with friends, too rough for a boss or a client.",
+      "phrase": "ore"
+     },
+     {
+      "ja": "あたし",
+      "kana": "あたし",
+      "roman": "atashi",
+      "en": "I (casual female)",
+      "note": "A softer, casual version of わたし."
+     },
+     {
+      "ja": "うち",
+      "kana": "うち",
+      "roman": "uchi",
+      "en": "I (casual, western Japan)",
+      "note": "Used by girls and young women, especially in Kansai. Also means \"home\"."
+     },
+     {
+      "ja": "自分",
+      "kana": "じぶん",
+      "roman": "jibun",
+      "en": "oneself; I",
+      "note": "Also used to mean \"I\" by some men, especially in sports. In Kansai it can mean \"you\"."
+     }
+    ]
+   },
+   {
+    "title": "You",
+    "words": [
+     {
+      "ja": "あなた",
+      "kana": "あなた",
+      "roman": "anata",
+      "en": "you",
+      "note": "Polite but distant. Saying it to someone you know can sound cold. Some wives use it to their husbands.",
+      "phrase": "anata"
+     },
+     {
+      "ja": "君",
+      "kana": "きみ",
+      "roman": "kimi",
+      "en": "you (to an equal or junior)",
+      "note": "Used by men to juniors, and in songs. From a junior to a senior it is rude.",
+      "phrase": "kimi"
+     },
+     {
+      "ja": "あんた",
+      "kana": "あんた",
+      "roman": "anta",
+      "en": "you (casual)",
+      "note": "Casual form of あなた. Often sounds annoyed or blunt."
+     },
+     {
+      "ja": "お前",
+      "kana": "おまえ",
+      "roman": "omae",
+      "en": "you (rough)",
+      "note": "Between close male friends it is normal. To anyone else it is rude.",
+      "phrase": "omae"
+     },
+     {
+      "ja": "てめえ",
+      "kana": "てめえ",
+      "roman": "temee",
+      "en": "you (very rude)",
+      "note": "Picking a fight. Dangerous to say for real."
+     },
+     {
+      "ja": "貴様",
+      "kana": "きさま",
+      "roman": "kisama",
+      "en": "you (hostile)",
+      "note": "Originally respectful, now an insult. Mostly heard in anime and old films. Dangerous to say for real.",
+      "phrase": "kisama"
+     }
+    ]
+   },
+   {
+    "title": "He, she and others",
+    "words": [
+     {
+      "ja": "彼",
+      "kana": "かれ",
+      "roman": "kare",
+      "en": "he; boyfriend",
+      "note": "Also means boyfriend. 彼氏 (kareshi) is more common for boyfriend."
+     },
+     {
+      "ja": "彼女",
+      "kana": "かのじょ",
+      "roman": "kanojo",
+      "en": "she; girlfriend",
+      "note": "Very often means girlfriend.",
+      "saying": "girlfriend"
+     },
+     {
+      "ja": "あの人",
+      "kana": "あのひと",
+      "roman": "ano hito",
+      "en": "that person",
+      "note": "More natural than 彼 or 彼女 for someone you don't know well. Politer: あの方 (ano kata)."
+     },
+     {
+      "ja": "みんな",
+      "kana": "みんな",
+      "roman": "minna",
+      "en": "everyone"
+     }
+    ]
+   },
+   {
+    "title": "Plurals",
+    "words": [
+     {
+      "ja": "私たち",
+      "kana": "わたしたち",
+      "roman": "watashitachi",
+      "en": "we"
+     },
+     {
+      "ja": "僕ら",
+      "kana": "ぼくら",
+      "roman": "bokura",
+      "en": "we (boys, men)"
+     },
+     {
+      "ja": "我々",
+      "kana": "われわれ",
+      "roman": "wareware",
+      "en": "we (formal)",
+      "note": "Speeches and writing."
+     },
+     {
+      "ja": "あなたたち",
+      "kana": "あなたたち",
+      "roman": "anatatachi",
+      "en": "you (plural)"
+     },
+     {
+      "ja": "彼ら",
+      "kana": "かれら",
+      "roman": "karera",
+      "en": "they",
+      "note": "Used for a group of men or a mixed group."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Introducing yourself",
+    "chips": [
+     [
+      {
+       "t": "私",
+       "g": "I",
+       "r": "わたし"
+      },
+      {
+       "t": "は",
+       "g": "(topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "学生",
+       "g": "student",
+       "r": "がくせい"
+      },
+      {
+       "t": "です",
+       "g": "am",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Watashi wa gakusei desu.",
+    "en": "I'm a student."
+   },
+   {
+    "context": "No pronoun needed",
+    "chips": [
+     [
+      {
+       "t": "明日",
+       "g": "tomorrow",
+       "r": "あした"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "来る",
+       "g": "come",
+       "r": "くる"
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Ashita, kuru?",
+    "en": "Are you coming tomorrow?"
+   },
+   {
+    "context": "A boy agreeing with a friend",
+    "chips": [
+     [
+      {
+       "t": "僕",
+       "g": "I",
+       "r": "ぼく"
+      },
+      {
+       "t": "も",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "そう",
+       "g": "so"
+      }
+     ],
+     [
+      {
+       "t": "思う",
+       "g": "think",
+       "r": "おもう"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Boku mo sou omou.",
+    "en": "I think so too."
+   }
+  ],
+  "tips": [
+   "Drop the pronoun when it is clear. 行く? (iku?) already means \"Are you going?\" Adding あなた makes it heavy.",
+   "Instead of \"you\", use the person's name or title: 田中さんは? (Tanaka-san wa?), \"And you, Tanaka-san?\"",
+   "Your choice of \"I\" shapes your image. A man who says 俺 at a job interview sounds rude. 私 is always safe."
+  ],
+  "faq": [
+   {
+    "q": "How do you say \"I\" in Japanese?",
+    "a": "The safe choice is 私 (watashi). Boys and men also use 僕 (boku) or, casually, 俺 (ore). Girls may say あたし (atashi) casually."
+   },
+   {
+    "q": "Is anata rude in Japanese?",
+    "a": "Not rude, but distant. Using あなた for someone whose name you know can sound cold. Use their name with さん instead."
+   },
+   {
+    "q": "What does omae mean?",
+    "a": "お前 (omae) means \"you\" in a rough way. Close male friends use it with each other. To anyone else it sounds rude or aggressive."
+   },
+   {
+    "q": "Why do Japanese people rarely say \"you\"?",
+    "a": "Context usually makes it clear, and pointing at someone with a pronoun can feel direct. Names and titles are used instead."
+   },
+   {
+    "q": "Can girls use boku?",
+    "a": "Some do, especially tomboyish girls and anime characters. It stands out and sounds boyish. 私 or あたし are the usual choices."
+   }
+  ],
+  "related": [
+   "honorifics",
+   "family",
+   "anime-words"
+  ],
+  "sayings": [
+   "girlfriend",
+   "boyfriend",
+   "me-too"
+  ]
+ },
+ {
+  "slug": "swear-words",
+  "topic": "Japanese swear words",
+  "h1": "Japanese swear words and insults",
+  "seo": {
+   "title": "Japanese Swear Words: Kuso, Baka, Chikushou and How Strong",
+   "description": "Japanese swear words and insults: kuso, baka, aho, chikushou, kisama, temee, urusai, and why you should never say shine. How strong each one really is."
+  },
+  "answer": {
+   "ja": "クソ, バカ, ちくしょう",
+   "roman": "kuso, baka, chikushou",
+   "en": "crap, idiot, damn it"
+  },
+  "intro": "Japanese has very few true swear words. There is no word as strong as the English f-word. Rudeness comes from tone, rough words for \"you\", and blunt commands. The most offensive things you can say are not dirty words but lines like 死ね (shine), \"die\", which you should never say.",
+  "sections": [
+   {
+    "title": "Mild: when something goes wrong",
+    "words": [
+     {
+      "ja": "クソ",
+      "kana": "クソ",
+      "roman": "kuso",
+      "en": "crap, damn, shit",
+      "note": "Said alone when something goes wrong. Also a prefix: クソ暑い (kuso atsui), damn hot. Common, but rough. Not for work."
+     },
+     {
+      "ja": "畜生",
+      "kana": "ちくしょう",
+      "roman": "chikushou",
+      "en": "damn it",
+      "note": "Literally \"beast\". Said to yourself after a loss or mistake. Usually written in kana. Rough form: ちきしょう (chikishou)."
+     },
+     {
+      "ja": "くそったれ",
+      "kana": "くそったれ",
+      "roman": "kusottare",
+      "en": "bastard, piece of shit",
+      "note": "Stronger than クソ. Can be aimed at a person."
+     },
+     {
+      "ja": "うるさい",
+      "kana": "うるさい",
+      "roman": "urusai",
+      "en": "shut up, you're so annoying",
+      "note": "Literally \"noisy\". Rude when said to a person. Short form: うるせえ (urusee).",
+      "phrase": "urusai"
+     },
+     {
+      "ja": "うざい",
+      "kana": "うざい",
+      "roman": "uzai",
+      "en": "annoying, get lost",
+      "note": "Slang. Often just うざ (uza). Hurtful when said about someone."
+     },
+     {
+      "ja": "キモい",
+      "kana": "キモい",
+      "roman": "kimoi",
+      "en": "gross, creepy",
+      "note": "Short for 気持ち悪い (kimochi warui). Hurts when aimed at a person."
+     }
+    ]
+   },
+   {
+    "title": "Insults",
+    "words": [
+     {
+      "ja": "バカ",
+      "kana": "バカ",
+      "roman": "baka",
+      "en": "idiot, stupid",
+      "note": "The standard insult. Between friends it can be teasing. Said coldly, it stings.",
+      "phrase": "baka"
+     },
+     {
+      "ja": "アホ",
+      "kana": "アホ",
+      "roman": "aho",
+      "en": "idiot, fool",
+      "note": "Normal and light in Kansai (Osaka). In Tokyo it can sound harsher than バカ. In Kansai it is the other way around."
+     },
+     {
+      "ja": "馬鹿野郎",
+      "kana": "ばかやろう",
+      "roman": "bakayarou",
+      "en": "you idiot, you bastard",
+      "note": "Much stronger than バカ. Yelled in anger. Often shortened to バカヤロー."
+     },
+     {
+      "ja": "間抜け",
+      "kana": "まぬけ",
+      "roman": "manuke",
+      "en": "dimwit, clumsy fool",
+      "note": "Old fashioned and mild."
+     },
+     {
+      "ja": "ブス",
+      "kana": "ブス",
+      "roman": "busu",
+      "en": "ugly (about a woman)",
+      "note": "Very hurtful. Attacks looks, not actions."
+     },
+     {
+      "ja": "デブ",
+      "kana": "デブ",
+      "roman": "debu",
+      "en": "fatty",
+      "note": "Very hurtful. Attacks looks."
+     },
+     {
+      "ja": "変態",
+      "kana": "へんたい",
+      "roman": "hentai",
+      "en": "pervert",
+      "note": "In Japanese this means a pervert, not a genre. A real insult."
+     },
+     {
+      "ja": "ふざけるな",
+      "kana": "ふざけるな",
+      "roman": "fuzakeru na",
+      "en": "don't mess with me, screw you",
+      "note": "Angry. Rough form: ざけんな (zakenna)."
+     },
+     {
+      "ja": "黙れ",
+      "kana": "だまれ",
+      "roman": "damare",
+      "en": "shut up",
+      "note": "A blunt command. Much harsher than うるさい."
+     }
+    ]
+   },
+   {
+    "title": "Rude ways to say \"you\"",
+    "words": [
+     {
+      "ja": "お前",
+      "kana": "おまえ",
+      "roman": "omae",
+      "en": "you (rough)",
+      "note": "Fine between close male friends. Rude to strangers, elders or a boss.",
+      "phrase": "omae"
+     },
+     {
+      "ja": "てめえ",
+      "kana": "てめえ",
+      "roman": "temee",
+      "en": "you (bastard)",
+      "note": "From 手前 (temae). Hostile. Saying it means you want a fight."
+     },
+     {
+      "ja": "貴様",
+      "kana": "きさま",
+      "roman": "kisama",
+      "en": "you (bastard)",
+      "note": "Once polite, now very hostile. Mostly heard in anime, games and old films.",
+      "phrase": "kisama"
+     },
+     {
+      "ja": "こいつ",
+      "kana": "こいつ",
+      "roman": "koitsu",
+      "en": "this guy, this jerk",
+      "note": "Rough way to point at someone. Rude if they can hear you."
+     }
+    ]
+   },
+   {
+    "title": "Dangerous: do not say these",
+    "words": [
+     {
+      "ja": "死ね",
+      "kana": "しね",
+      "roman": "shine",
+      "en": "die",
+      "note": "Dangerous. The worst common insult. Do not say it, not even as a joke. Read it as shi-ne, not English \"shine\"."
+     },
+     {
+      "ja": "殺すぞ",
+      "kana": "ころすぞ",
+      "roman": "korosu zo",
+      "en": "I'll kill you",
+      "note": "Dangerous. Heard as a real threat. Can get you in serious trouble."
+     },
+     {
+      "ja": "くたばれ",
+      "kana": "くたばれ",
+      "roman": "kutabare",
+      "en": "drop dead",
+      "note": "Dangerous. Close to 死ね in meaning."
+     },
+     {
+      "ja": "消えろ",
+      "kana": "きえろ",
+      "roman": "kiero",
+      "en": "get lost, disappear",
+      "note": "Very harsh. Tells someone they should not exist here."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Stubbing your toe",
+    "chips": [
+     [
+      {
+       "t": "クソ",
+       "g": "damn"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "痛い",
+       "g": "it hurts",
+       "r": "いたい"
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Kuso, itai!",
+    "en": "Damn, that hurts!"
+   },
+   {
+    "context": "Teasing a close friend",
+    "chips": [
+     [
+      {
+       "t": "お前",
+       "g": "you (rough)",
+       "r": "おまえ"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "バカ",
+       "g": "idiot"
+      },
+      {
+       "t": "じゃない",
+       "g": "aren't you",
+       "p": true,
+       "base": "だ"
+      },
+      {
+       "t": "の",
+       "g": "question ending",
+       "p": true
+      },
+      {
+       "t": "？",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Omae, baka ja nai no?",
+    "en": "Are you an idiot or what?"
+   },
+   {
+    "context": "Losing a game",
+    "chips": [
+     [
+      {
+       "t": "ちくしょう",
+       "g": "damn it"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "また",
+       "g": "again"
+      }
+     ],
+     [
+      {
+       "t": "負けた",
+       "g": "lost",
+       "r": "まけた",
+       "base": "負ける"
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Chikushou, mata maketa!",
+    "en": "Damn it, I lost again!"
+   }
+  ],
+  "tips": [
+   "Tone does most of the work. バカ said with a laugh is teasing. The same word said coldly is an insult.",
+   "Rough Japanese comes from rough pronouns and bare commands, like お前 and 黙れ, more than from dirty words.",
+   "Never say 死ね or 殺すぞ to anyone, even as a joke. These are the most offensive lines in the language.",
+   "Learn these to understand anime and films. In real life, a polite tone with strangers matters more than any word list."
+  ],
+  "faq": [
+   {
+    "q": "What is the worst swear word in Japanese?",
+    "a": "死ね (shine), \"die\". There is no f-word in Japanese, so telling someone to die is the most offensive thing most people will hear. Never say it."
+   },
+   {
+    "q": "Is baka a bad word?",
+    "a": "It is an insult, \"idiot\". Between close friends it can be playful. To a stranger or a boss it is rude. バカやろう (bakayarou) is much stronger."
+   },
+   {
+    "q": "What does kuso mean in Japanese?",
+    "a": "クソ (kuso) means \"crap\" or \"shit\". People say it alone when something goes wrong, like \"damn!\". It is rough but common."
+   },
+   {
+    "q": "What is the difference between kisama and temee?",
+    "a": "Both are hostile ways to say \"you\". 貴様 (kisama) sounds old and dramatic, so you hear it mostly in anime. てめえ (temee) sounds like a street fight. Neither is safe to use."
+   },
+   {
+    "q": "Is there an f-word in Japanese?",
+    "a": "No. Japanese has no single word that strong. People show anger with tone, rough pronouns and harsh commands instead."
+   }
+  ],
+  "related": [
+   "anime-words",
+   "texting-slang",
+   "pronouns",
+   "honorifics"
+  ],
+  "sayings": [
+   "shut-up",
+   "stupid",
+   "go-away",
+   "i-hate-you",
+   "crazy"
+  ]
+ },
+ {
+  "slug": "texting-slang",
+  "topic": "Japanese texting and internet slang",
+  "h1": "Japanese texting and internet slang",
+  "seo": {
+   "title": "Japanese Texting Slang: w, www, 草, りょ, 乙 and More",
+   "description": "Japanese texting and internet slang explained: w and www, 草 (kusa), (笑), りょ (ryo), 乙 (otsu), kwsk, JK and イケメン. What each one means and how to use it."
+  },
+  "answer": {
+   "ja": "w, 草, りょ",
+   "roman": "w (wara), kusa, ryo",
+   "en": "lol, lol, got it"
+  },
+  "intro": "Japanese chat is full of short forms. Laughing is written w, from 笑う (warau), \"to laugh\". Many replies are cut down to one or two kana, like りょ (ryo) for 了解 (ryoukai), \"got it\". Some slang uses Latin letters taken from the romaji of a word, like kwsk for 詳しく (kuwashiku).",
+  "sections": [
+   {
+    "title": "Laughing",
+    "words": [
+     {
+      "ja": "w",
+      "kana": "わら",
+      "roman": "wara",
+      "en": "lol",
+      "note": "From 笑う (warau), to laugh. One w is a small laugh. Not usually read aloud."
+     },
+     {
+      "ja": "www",
+      "kana": "わらわら",
+      "roman": "warawara",
+      "en": "LOL, hahaha",
+      "note": "More w means harder laughing. Usually not read aloud at all."
+     },
+     {
+      "ja": "草",
+      "kana": "くさ",
+      "roman": "kusa",
+      "en": "lol",
+      "note": "Literally \"grass\". A row of www looks like grass, so 草 came to mean lol."
+     },
+     {
+      "ja": "草生える",
+      "kana": "くさはえる",
+      "roman": "kusa haeru",
+      "en": "that's hilarious",
+      "note": "Literally \"grass grows\". Also 大草原 (daisougen), \"huge meadow\", for big laughs."
+     },
+     {
+      "ja": "(笑)",
+      "kana": "かっこわらい",
+      "roman": "kakko warai",
+      "en": "(laughs), (lol)",
+      "note": "Put after a sentence to show you are joking. Feels softer and a bit older than w."
+     },
+     {
+      "ja": "ワロタ",
+      "kana": "ワロタ",
+      "roman": "warota",
+      "en": "lol, I laughed",
+      "note": "Net slang form of 笑った (waratta). A bit dated now."
+     }
+    ]
+   },
+   {
+    "title": "Replies and reactions",
+    "words": [
+     {
+      "ja": "了解",
+      "kana": "りょうかい",
+      "roman": "ryoukai",
+      "en": "got it, OK",
+      "note": "Fine with friends. Some people find it too casual for a boss."
+     },
+     {
+      "ja": "りょ",
+      "kana": "りょ",
+      "roman": "ryo",
+      "en": "k, got it",
+      "note": "Short for 了解. Even shorter: り (ri)."
+     },
+     {
+      "ja": "おけ",
+      "kana": "おけ",
+      "roman": "oke",
+      "en": "OK",
+      "note": "From オッケー (okkee)."
+     },
+     {
+      "ja": "それな",
+      "kana": "それな",
+      "roman": "sore na",
+      "en": "so true, exactly",
+      "note": "Used to agree with what someone just said."
+     },
+     {
+      "ja": "あざす",
+      "kana": "あざす",
+      "roman": "azasu",
+      "en": "thanks",
+      "note": "Cut down from ありがとうございます. Casual, mostly young men. Also あざっす."
+     },
+     {
+      "ja": "乙",
+      "kana": "おつ",
+      "roman": "otsu",
+      "en": "good work, thanks",
+      "note": "Short for お疲れ様 (otsukaresama). Also おつかれ (otsukare)."
+     },
+     {
+      "ja": "kwsk",
+      "kana": "くわしく",
+      "roman": "kuwashiku",
+      "en": "details please",
+      "note": "The consonants of 詳しく (kuwashiku), \"in detail\". Means \"tell me more\"."
+     },
+     {
+      "ja": "マジ",
+      "kana": "マジ",
+      "roman": "maji",
+      "en": "seriously, for real",
+      "note": "マジで？ (maji de?) = for real?",
+      "phrase": "maji"
+     },
+     {
+      "ja": "ぴえん",
+      "kana": "ぴえん",
+      "roman": "pien",
+      "en": "boo-hoo, so sad",
+      "note": "Sound of light crying. Popular around 2019 and 2020. Used half jokingly."
+     },
+     {
+      "ja": "8888",
+      "kana": "ぱちぱち",
+      "roman": "pachipachi",
+      "en": "clap clap, applause",
+      "note": "8 is はち (hachi), which sounds like ぱち (pachi), the sound of clapping."
+     }
+    ]
+   },
+   {
+    "title": "People and life",
+    "words": [
+     {
+      "ja": "JK",
+      "kana": "ジェーケー",
+      "roman": "jeekee",
+      "en": "high school girl",
+      "note": "From 女子高生 (joshi kousei). DK (diikee) is a high school boy."
+     },
+     {
+      "ja": "イケメン",
+      "kana": "イケメン",
+      "roman": "ikemen",
+      "en": "good-looking guy",
+      "note": "From イケてる (iketeru), cool, plus メン (men) or 面 (men), face."
+     },
+     {
+      "ja": "リア充",
+      "kana": "リアじゅう",
+      "roman": "riajuu",
+      "en": "someone with a happy real life",
+      "note": "From リアル (riaru), real, plus 充実 (juujitsu), fulfilled. Often means someone with a partner."
+     },
+     {
+      "ja": "ググる",
+      "kana": "ググる",
+      "roman": "guguru",
+      "en": "to google",
+      "note": "A verb made from Google. Past form: ググった (gugutta)."
+     },
+     {
+      "ja": "KY",
+      "kana": "ケーワイ",
+      "roman": "keewai",
+      "en": "can't read the room",
+      "note": "From 空気読めない (kuuki yomenai). A bit dated."
+     },
+     {
+      "ja": "あけおめ",
+      "kana": "あけおめ",
+      "roman": "akeome",
+      "en": "Happy New Year",
+      "note": "Short for あけましておめでとう (akemashite omedetou)."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Replying in a group chat",
+    "chips": [
+     [
+      {
+       "t": "了解",
+       "g": "got it",
+       "r": "りょうかい"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "すぐ",
+       "g": "right away"
+      }
+     ],
+     [
+      {
+       "t": "行く",
+       "g": "go",
+       "r": "いく"
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Ryoukai, sugu iku!",
+    "en": "Got it, I'm coming right away!"
+   },
+   {
+    "context": "Reacting to a joke",
+    "chips": [
+     [
+      {
+       "t": "それな",
+       "g": "so true"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "マジで",
+       "g": "seriously"
+      }
+     ],
+     [
+      {
+       "t": "草",
+       "g": "lol",
+       "r": "くさ"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Sore na, majide kusa.",
+    "en": "So true, seriously lol."
+   },
+   {
+    "context": "Texting a friend after work",
+    "chips": [
+     [
+      {
+       "t": "今日",
+       "g": "today",
+       "r": "きょう"
+      },
+      {
+       "t": "も",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "バイト",
+       "g": "part-time job"
+      }
+     ],
+     [
+      {
+       "t": "おつ",
+       "g": "good work"
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Kyou mo baito otsu!",
+    "en": "Good work at your part-time job again today!"
+   }
+  ],
+  "tips": [
+   "Save slang for friends. In messages to a teacher or boss, write the full form, like 了解です or 承知しました (shouchi shimashita).",
+   "w and 草 are for chat and comments. (笑) is softer and is also used in emails between friends.",
+   "Slang ages fast. Words like ワロタ and KY now sound a little old, while 草 is still common."
+  ],
+  "faq": [
+   {
+    "q": "What does w mean in Japanese texting?",
+    "a": "w means lol. It comes from 笑う (warau), \"to laugh\". More w, like www, means harder laughing."
+   },
+   {
+    "q": "Why does 草 (kusa) mean lol?",
+    "a": "A row of www looks like grass growing. 草 means grass, so people started writing it for lol."
+   },
+   {
+    "q": "What does ryo mean in Japanese?",
+    "a": "りょ (ryo) is short for 了解 (ryoukai), \"got it\". It is a quick, casual OK."
+   },
+   {
+    "q": "What does (笑) mean?",
+    "a": "(笑) is read かっこわらい (kakko warai), \"laugh in brackets\". It works like (lol) or (laughs) and often marks a joke."
+   },
+   {
+    "q": "What does JK mean in Japanese?",
+    "a": "JK means high school girl, from 女子高生 (joshi kousei). It does not mean \"just kidding\"."
+   }
+  ],
+  "related": [
+   "swear-words",
+   "anime-words",
+   "katakana"
+  ],
+  "sayings": [
+   "funny",
+   "okay",
+   "really",
+   "cool",
+   "no-problem"
+  ]
+ },
+ {
+  "slug": "anime-words",
+  "topic": "Japanese words from anime",
+  "h1": "Common Japanese words from anime",
+  "seo": {
+   "title": "Common Anime Words: Nani, Sugoi, Kawaii, Senpai and More",
+   "description": "Common Japanese words from anime: nani, sugoi, kawaii, baka, senpai, itadakimasu, yamete, nakama, plus endings like dattebayo and de gozaru explained."
+  },
+  "answer": {
+   "ja": "なに, すごい, かわいい",
+   "roman": "nani, sugoi, kawaii",
+   "en": "what, amazing, cute"
+  },
+  "intro": "Most words you hear in anime are normal Japanese. People really say なに, すごい and かわいい every day. What is less real is the way some characters end their sentences. Endings like だってばよ (dattebayo) or でござる (de gozaru) are character traits, not how people talk.",
+  "sections": [
+   {
+    "title": "Reactions",
+    "words": [
+     {
+      "ja": "なに",
+      "kana": "なに",
+      "roman": "nani",
+      "en": "what",
+      "note": "なに？！ is a shocked \"what?!\". In real life, なんで (nande), \"why\", and え？ (e?) are just as common.",
+      "phrase": "nani"
+     },
+     {
+      "ja": "すごい",
+      "kana": "すごい",
+      "roman": "sugoi",
+      "en": "amazing, wow",
+      "note": "Works for good and bad things. Casual form: すげえ (sugee).",
+      "phrase": "sugoi"
+     },
+     {
+      "ja": "かわいい",
+      "kana": "かわいい",
+      "roman": "kawaii",
+      "en": "cute",
+      "note": "Used for people, pets, clothes, even food.",
+      "phrase": "kawaii"
+     },
+     {
+      "ja": "かっこいい",
+      "kana": "かっこいい",
+      "roman": "kakkoii",
+      "en": "cool, good-looking",
+      "note": "For a cool person, move or design.",
+      "phrase": "kakkoii"
+     },
+     {
+      "ja": "やばい",
+      "kana": "やばい",
+      "roman": "yabai",
+      "en": "crazy, dangerous, awesome",
+      "note": "Can be good or bad. Context decides.",
+      "phrase": "yabai"
+     },
+     {
+      "ja": "うそ",
+      "kana": "うそ",
+      "roman": "uso",
+      "en": "no way, a lie",
+      "note": "うそ！ = no way! Not an accusation when said in surprise.",
+      "phrase": "uso"
+     },
+     {
+      "ja": "まさか",
+      "kana": "まさか",
+      "roman": "masaka",
+      "en": "it can't be, no way",
+      "note": "Said when something unbelievable happens."
+     },
+     {
+      "ja": "やった",
+      "kana": "やった",
+      "roman": "yatta",
+      "en": "yes!, I did it",
+      "note": "Shout of joy after a win.",
+      "phrase": "yatta"
+     },
+     {
+      "ja": "よし",
+      "kana": "よし",
+      "roman": "yoshi",
+      "en": "all right, OK, let's do this",
+      "note": "Said to yourself before starting something.",
+      "phrase": "yoshi"
+     }
+    ]
+   },
+   {
+    "title": "People",
+    "words": [
+     {
+      "ja": "先輩",
+      "kana": "せんぱい",
+      "roman": "senpai",
+      "en": "senior (at school or work)",
+      "note": "Someone who started before you. Not a crush word in Japan, just a role.",
+      "phrase": "senpai"
+     },
+     {
+      "ja": "仲間",
+      "kana": "なかま",
+      "roman": "nakama",
+      "en": "comrades, friends, crew",
+      "note": "A group you share a goal with. Big in shounen anime.",
+      "phrase": "nakama"
+     },
+     {
+      "ja": "お兄ちゃん",
+      "kana": "おにいちゃん",
+      "roman": "onii-chan",
+      "en": "big brother",
+      "note": "Warm, casual way to call an older brother.",
+      "phrase": "onii-chan"
+     },
+     {
+      "ja": "バカ",
+      "kana": "バカ",
+      "roman": "baka",
+      "en": "idiot",
+      "note": "Often teasing in anime. Said coldly, it is a real insult.",
+      "phrase": "baka"
+     },
+     {
+      "ja": "貴様",
+      "kana": "きさま",
+      "roman": "kisama",
+      "en": "you (bastard)",
+      "note": "Villain talk. Very hostile. Rare in real life.",
+      "phrase": "kisama"
+     }
+    ]
+   },
+   {
+    "title": "Everyday lines",
+    "words": [
+     {
+      "ja": "いただきます",
+      "kana": "いただきます",
+      "roman": "itadakimasu",
+      "en": "thanks for the food (before eating)",
+      "note": "Said before every meal, alone or with others.",
+      "phrase": "itadakimasu"
+     },
+     {
+      "ja": "ただいま",
+      "kana": "ただいま",
+      "roman": "tadaima",
+      "en": "I'm home",
+      "note": "Answered with おかえり (okaeri), welcome back.",
+      "phrase": "tadaima"
+     },
+     {
+      "ja": "大丈夫",
+      "kana": "だいじょうぶ",
+      "roman": "daijoubu",
+      "en": "OK, all right",
+      "note": "大丈夫？ = are you OK?",
+      "phrase": "daijoubu"
+     },
+     {
+      "ja": "頑張って",
+      "kana": "がんばって",
+      "roman": "ganbatte",
+      "en": "good luck, do your best",
+      "note": "Cheering someone on.",
+      "phrase": "ganbatte"
+     },
+     {
+      "ja": "やめて",
+      "kana": "やめて",
+      "roman": "yamete",
+      "en": "stop it, don't",
+      "note": "From やめる (yameru), to stop. Real and common.",
+      "phrase": "yamete"
+     },
+     {
+      "ja": "ちょっと待って",
+      "kana": "ちょっとまって",
+      "roman": "chotto matte",
+      "en": "wait a second",
+      "note": "Casual. Polite: 少々お待ちください.",
+      "phrase": "chotto-matte"
+     },
+     {
+      "ja": "行くぞ",
+      "kana": "いくぞ",
+      "roman": "iku zo",
+      "en": "let's go, here I come",
+      "note": "ぞ adds force. Rough and masculine.",
+      "phrase": "ikuzo"
+     }
+    ]
+   },
+   {
+    "title": "Character endings",
+    "words": [
+     {
+      "ja": "だってばよ",
+      "kana": "だってばよ",
+      "roman": "dattebayo",
+      "en": "no real meaning, \"you know!\"",
+      "note": "Naruto's verbal tic. Adds energy. Nobody talks like this in real life."
+     },
+     {
+      "ja": "でござる",
+      "kana": "でござる",
+      "roman": "de gozaru",
+      "en": "old samurai \"is\"",
+      "note": "Very old, stiff form of です. Used for samurai and ninja characters."
+     },
+     {
+      "ja": "なのだ",
+      "kana": "なのだ",
+      "roman": "na no da",
+      "en": "it is! (childish emphasis)",
+      "note": "Used for cute or childish characters. Plain のだ is normal Japanese."
+     },
+     {
+      "ja": "ぜ",
+      "kana": "ぜ",
+      "roman": "ze",
+      "en": "rough emphasis",
+      "note": "Cool, tough male speech: 行くぜ (iku ze), let's go."
+     },
+     {
+      "ja": "ですわ",
+      "kana": "ですわ",
+      "roman": "desu wa",
+      "en": "refined \"is\" (rich girl)",
+      "note": "Marks an elegant, upper-class girl. Rare in real speech."
+     },
+     {
+      "ja": "っす",
+      "kana": "っす",
+      "roman": "ssu",
+      "en": "casual \"is\" (junior to senior)",
+      "note": "Short for です. Real, used by young people, often to a senpai."
+     },
+     {
+      "ja": "にゃ",
+      "kana": "にゃ",
+      "roman": "nya",
+      "en": "meow ending",
+      "note": "Cat-like characters add it to sentences.",
+      "phrase": "nya"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Before eating",
+    "chips": [
+     [
+      {
+       "t": "いただきます",
+       "g": "thanks for the food"
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Itadakimasu!",
+    "en": "Thanks for the food!"
+   },
+   {
+    "context": "Praising an older student",
+    "chips": [
+     [
+      {
+       "t": "先輩",
+       "g": "senpai",
+       "r": "せんぱい"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "すごい",
+       "g": "amazing"
+      }
+     ],
+     [
+      {
+       "t": "です",
+       "g": "is",
+       "p": true
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Senpai, sugoi desu!",
+    "en": "Senpai, that's amazing!"
+   },
+   {
+    "context": "A big scene in a shounen anime",
+    "chips": [
+     [
+      {
+       "t": "俺たち",
+       "g": "we (rough, male)",
+       "r": "おれたち"
+      },
+      {
+       "t": "は",
+       "g": "topic",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "仲間",
+       "g": "comrades",
+       "r": "なかま"
+      },
+      {
+       "t": "だ",
+       "g": "are",
+       "p": true
+      },
+      {
+       "t": "！",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Oretachi wa nakama da!",
+    "en": "We're comrades!"
+   }
+  ],
+  "tips": [
+   "The words are real, but the endings are often not. Copying だってばよ or でござる will make people laugh.",
+   "Anime speech is often rough. Words like お前, 貴様 and 行くぞ can sound rude in real life. Use です and ます with people you do not know.",
+   "Watch with Japanese subtitles if you can. Spoken lines often drop sounds, so seeing the full words helps."
+  ],
+  "faq": [
+   {
+    "q": "What does dattebayo mean?",
+    "a": "だってばよ (dattebayo) is Naruto's catchphrase. It has no real meaning. It adds energy, like \"you know!\" or \"believe it!\"."
+   },
+   {
+    "q": "What does senpai mean?",
+    "a": "先輩 (senpai) is someone senior to you at school, work or a club. In Japan it is a normal role word, not a word for a crush."
+   },
+   {
+    "q": "What does nakama mean?",
+    "a": "仲間 (nakama) means friends or comrades who share a goal, like a team or a crew."
+   },
+   {
+    "q": "What does yamete mean?",
+    "a": "やめて (yamete) means \"stop it\" or \"don't\". It is everyday Japanese."
+   },
+   {
+    "q": "Do Japanese people really talk like anime characters?",
+    "a": "Partly. Words like すごい, かわいい and いただきます are everyday Japanese. Special endings like だってばよ, でござる and ですわ are not."
+   }
+  ],
+  "related": [
+   "swear-words",
+   "honorifics",
+   "texting-slang",
+   "pronouns"
+  ],
+  "sayings": [
+   "what",
+   "wow",
+   "no-way",
+   "im-home",
+   "thank-you-for-the-meal"
+  ]
+ },
+ {
+  "slug": "hiragana",
+  "topic": "Hiragana chart",
+  "h1": "Hiragana chart with romaji",
+  "seo": {
+   "title": "Hiragana Chart with Romaji: All 46 Letters and Combos",
+   "description": "Full hiragana chart with romaji: all 46 basic characters, dakuten (が ざ だ ば ぱ), small ゃ ゅ ょ combos and small っ, each with an example word."
+  },
+  "answer": {
+   "ja": "あ, い, う, え, お",
+   "roman": "a, i, u, e, o",
+   "en": "the five vowels, the first row of hiragana"
+  },
+  "intro": "Hiragana is the basic Japanese script. Each character is one sound. There are 46 basic characters. Two small marks, ゛ (dakuten) and ゜ (handakuten), make 25 more sounds, like か to が and は to ぱ. A small ゃ, ゅ or ょ after an i-sound makes combos like きゃ (kya). A small っ doubles the next consonant.",
+  "sections": [
+   {
+    "title": "Vowels: あ い う え お",
+    "words": [
+     {
+      "ja": "あ",
+      "kana": "あ",
+      "roman": "a",
+      "en": "あめ (ame) rain",
+      "note": "Looks like お. あ has a cross at the top."
+     },
+     {
+      "ja": "い",
+      "kana": "い",
+      "roman": "i",
+      "en": "いぬ (inu) dog"
+     },
+     {
+      "ja": "う",
+      "kana": "う",
+      "roman": "u",
+      "en": "うみ (umi) sea"
+     },
+     {
+      "ja": "え",
+      "kana": "え",
+      "roman": "e",
+      "en": "えき (eki) station"
+     },
+     {
+      "ja": "お",
+      "kana": "お",
+      "roman": "o",
+      "en": "おに (oni) ogre"
+     }
+    ]
+   },
+   {
+    "title": "K row: か き く け こ",
+    "words": [
+     {
+      "ja": "か",
+      "kana": "か",
+      "roman": "ka",
+      "en": "かさ (kasa) umbrella"
+     },
+     {
+      "ja": "き",
+      "kana": "き",
+      "roman": "ki",
+      "en": "きつね (kitsune) fox",
+      "note": "Often written with the bottom stroke split in fonts. Do not confuse with さ."
+     },
+     {
+      "ja": "く",
+      "kana": "く",
+      "roman": "ku",
+      "en": "くつ (kutsu) shoes"
+     },
+     {
+      "ja": "け",
+      "kana": "け",
+      "roman": "ke",
+      "en": "けむり (kemuri) smoke"
+     },
+     {
+      "ja": "こ",
+      "kana": "こ",
+      "roman": "ko",
+      "en": "こえ (koe) voice"
+     }
+    ]
+   },
+   {
+    "title": "S row: さ し す せ そ",
+    "words": [
+     {
+      "ja": "さ",
+      "kana": "さ",
+      "roman": "sa",
+      "en": "さかな (sakana) fish"
+     },
+     {
+      "ja": "し",
+      "kana": "し",
+      "roman": "shi",
+      "en": "しお (shio) salt",
+      "note": "Said shi, not si."
+     },
+     {
+      "ja": "す",
+      "kana": "す",
+      "roman": "su",
+      "en": "すし (sushi) sushi"
+     },
+     {
+      "ja": "せ",
+      "kana": "せ",
+      "roman": "se",
+      "en": "せみ (semi) cicada"
+     },
+     {
+      "ja": "そ",
+      "kana": "そ",
+      "roman": "so",
+      "en": "そら (sora) sky"
+     }
+    ]
+   },
+   {
+    "title": "T row: た ち つ て と",
+    "words": [
+     {
+      "ja": "た",
+      "kana": "た",
+      "roman": "ta",
+      "en": "たまご (tamago) egg"
+     },
+     {
+      "ja": "ち",
+      "kana": "ち",
+      "roman": "chi",
+      "en": "ちず (chizu) map",
+      "note": "Said chi, not ti."
+     },
+     {
+      "ja": "つ",
+      "kana": "つ",
+      "roman": "tsu",
+      "en": "つき (tsuki) moon",
+      "note": "Said tsu, not tu."
+     },
+     {
+      "ja": "て",
+      "kana": "て",
+      "roman": "te",
+      "en": "てがみ (tegami) letter"
+     },
+     {
+      "ja": "と",
+      "kana": "と",
+      "roman": "to",
+      "en": "とり (tori) bird"
+     }
+    ]
+   },
+   {
+    "title": "N row: な に ぬ ね の",
+    "words": [
+     {
+      "ja": "な",
+      "kana": "な",
+      "roman": "na",
+      "en": "なつ (natsu) summer"
+     },
+     {
+      "ja": "に",
+      "kana": "に",
+      "roman": "ni",
+      "en": "にく (niku) meat"
+     },
+     {
+      "ja": "ぬ",
+      "kana": "ぬ",
+      "roman": "nu",
+      "en": "ぬの (nuno) cloth",
+      "note": "Looks like め. ぬ has a loop at the end."
+     },
+     {
+      "ja": "ね",
+      "kana": "ね",
+      "roman": "ne",
+      "en": "ねこ (neko) cat",
+      "note": "Looks like れ and わ. ね ends in a loop."
+     },
+     {
+      "ja": "の",
+      "kana": "の",
+      "roman": "no",
+      "en": "のり (nori) seaweed"
+     }
+    ]
+   },
+   {
+    "title": "H row: は ひ ふ へ ほ",
+    "words": [
+     {
+      "ja": "は",
+      "kana": "は",
+      "roman": "ha",
+      "en": "はな (hana) flower",
+      "note": "As the topic particle は, it is read wa."
+     },
+     {
+      "ja": "ひ",
+      "kana": "ひ",
+      "roman": "hi",
+      "en": "ひと (hito) person"
+     },
+     {
+      "ja": "ふ",
+      "kana": "ふ",
+      "roman": "fu",
+      "en": "ふね (fune) boat",
+      "note": "A soft sound between f and h."
+     },
+     {
+      "ja": "へ",
+      "kana": "へ",
+      "roman": "he",
+      "en": "へや (heya) room",
+      "note": "As the direction particle へ, it is read e."
+     },
+     {
+      "ja": "ほ",
+      "kana": "ほ",
+      "roman": "ho",
+      "en": "ほし (hoshi) star"
+     }
+    ]
+   },
+   {
+    "title": "M row: ま み む め も",
+    "words": [
+     {
+      "ja": "ま",
+      "kana": "ま",
+      "roman": "ma",
+      "en": "まど (mado) window"
+     },
+     {
+      "ja": "み",
+      "kana": "み",
+      "roman": "mi",
+      "en": "みず (mizu) water"
+     },
+     {
+      "ja": "む",
+      "kana": "む",
+      "roman": "mu",
+      "en": "むし (mushi) bug"
+     },
+     {
+      "ja": "め",
+      "kana": "め",
+      "roman": "me",
+      "en": "めがね (megane) glasses"
+     },
+     {
+      "ja": "も",
+      "kana": "も",
+      "roman": "mo",
+      "en": "もも (momo) peach"
+     }
+    ]
+   },
+   {
+    "title": "Y row: や ゆ よ",
+    "words": [
+     {
+      "ja": "や",
+      "kana": "や",
+      "roman": "ya",
+      "en": "やま (yama) mountain"
+     },
+     {
+      "ja": "ゆ",
+      "kana": "ゆ",
+      "roman": "yu",
+      "en": "ゆき (yuki) snow"
+     },
+     {
+      "ja": "よ",
+      "kana": "よ",
+      "roman": "yo",
+      "en": "よる (yoru) night"
+     }
+    ]
+   },
+   {
+    "title": "R row: ら り る れ ろ",
+    "words": [
+     {
+      "ja": "ら",
+      "kana": "ら",
+      "roman": "ra",
+      "en": "らくだ (rakuda) camel",
+      "note": "The Japanese r is a light tap, between r and l."
+     },
+     {
+      "ja": "り",
+      "kana": "り",
+      "roman": "ri",
+      "en": "りんご (ringo) apple"
+     },
+     {
+      "ja": "る",
+      "kana": "る",
+      "roman": "ru",
+      "en": "るす (rusu) not at home",
+      "note": "Looks like ろ. る has a loop at the end."
+     },
+     {
+      "ja": "れ",
+      "kana": "れ",
+      "roman": "re",
+      "en": "れきし (rekishi) history"
+     },
+     {
+      "ja": "ろ",
+      "kana": "ろ",
+      "roman": "ro",
+      "en": "ろうそく (rousoku) candle"
+     }
+    ]
+   },
+   {
+    "title": "W row and ん",
+    "words": [
+     {
+      "ja": "わ",
+      "kana": "わ",
+      "roman": "wa",
+      "en": "わに (wani) crocodile"
+     },
+     {
+      "ja": "を",
+      "kana": "を",
+      "roman": "o",
+      "en": "ほんをよむ (hon o yomu) read a book",
+      "note": "Only used as the object particle. Said o. Some people romanize it wo."
+     },
+     {
+      "ja": "ん",
+      "kana": "ん",
+      "roman": "n",
+      "en": "みかん (mikan) mandarin orange",
+      "note": "Never starts a word. Before p, b or m it sounds like m: さんぽ (sanpo)."
+     }
+    ]
+   },
+   {
+    "title": "Dakuten: が ざ だ ば",
+    "words": [
+     {
+      "ja": "が",
+      "kana": "が",
+      "roman": "ga",
+      "en": "がっこう (gakkou) school"
+     },
+     {
+      "ja": "ぎ",
+      "kana": "ぎ",
+      "roman": "gi",
+      "en": "ぎんこう (ginkou) bank"
+     },
+     {
+      "ja": "ぐ",
+      "kana": "ぐ",
+      "roman": "gu",
+      "en": "かぐ (kagu) furniture"
+     },
+     {
+      "ja": "げ",
+      "kana": "げ",
+      "roman": "ge",
+      "en": "げんき (genki) well, lively"
+     },
+     {
+      "ja": "ご",
+      "kana": "ご",
+      "roman": "go",
+      "en": "ごはん (gohan) rice, meal"
+     },
+     {
+      "ja": "ざ",
+      "kana": "ざ",
+      "roman": "za",
+      "en": "ざっし (zasshi) magazine"
+     },
+     {
+      "ja": "じ",
+      "kana": "じ",
+      "roman": "ji",
+      "en": "じかん (jikan) time"
+     },
+     {
+      "ja": "ず",
+      "kana": "ず",
+      "roman": "zu",
+      "en": "ずつう (zutsuu) headache"
+     },
+     {
+      "ja": "ぜ",
+      "kana": "ぜ",
+      "roman": "ze",
+      "en": "ぜんぶ (zenbu) all"
+     },
+     {
+      "ja": "ぞ",
+      "kana": "ぞ",
+      "roman": "zo",
+      "en": "ぞう (zou) elephant"
+     },
+     {
+      "ja": "だ",
+      "kana": "だ",
+      "roman": "da",
+      "en": "だれ (dare) who"
+     },
+     {
+      "ja": "ぢ",
+      "kana": "ぢ",
+      "roman": "ji",
+      "en": "はなぢ (hanaji) nosebleed",
+      "note": "Sounds the same as じ. Rare. Used mainly when ち becomes ぢ in a compound."
+     },
+     {
+      "ja": "づ",
+      "kana": "づ",
+      "roman": "zu",
+      "en": "つづく (tsuzuku) to continue",
+      "note": "Sounds the same as ず. Rare, like ぢ."
+     },
+     {
+      "ja": "で",
+      "kana": "で",
+      "roman": "de",
+      "en": "でんわ (denwa) phone"
+     },
+     {
+      "ja": "ど",
+      "kana": "ど",
+      "roman": "do",
+      "en": "どこ (doko) where"
+     },
+     {
+      "ja": "ば",
+      "kana": "ば",
+      "roman": "ba",
+      "en": "ばら (bara) rose"
+     },
+     {
+      "ja": "び",
+      "kana": "び",
+      "roman": "bi",
+      "en": "えび (ebi) shrimp"
+     },
+     {
+      "ja": "ぶ",
+      "kana": "ぶ",
+      "roman": "bu",
+      "en": "ぶた (buta) pig"
+     },
+     {
+      "ja": "べ",
+      "kana": "べ",
+      "roman": "be",
+      "en": "べんとう (bentou) boxed lunch"
+     },
+     {
+      "ja": "ぼ",
+      "kana": "ぼ",
+      "roman": "bo",
+      "en": "ぼうし (boushi) hat"
+     }
+    ]
+   },
+   {
+    "title": "Handakuten: ぱ ぴ ぷ ぺ ぽ",
+    "words": [
+     {
+      "ja": "ぱ",
+      "kana": "ぱ",
+      "roman": "pa",
+      "en": "かんぱい (kanpai) cheers"
+     },
+     {
+      "ja": "ぴ",
+      "kana": "ぴ",
+      "roman": "pi",
+      "en": "えんぴつ (enpitsu) pencil"
+     },
+     {
+      "ja": "ぷ",
+      "kana": "ぷ",
+      "roman": "pu",
+      "en": "てんぷら (tenpura) tempura"
+     },
+     {
+      "ja": "ぺ",
+      "kana": "ぺ",
+      "roman": "pe",
+      "en": "ぺこぺこ (pekopeko) starving"
+     },
+     {
+      "ja": "ぽ",
+      "kana": "ぽ",
+      "roman": "po",
+      "en": "さんぽ (sanpo) a walk"
+     }
+    ]
+   },
+   {
+    "title": "Combinations with small ゃ ゅ ょ",
+    "words": [
+     {
+      "ja": "きゃ",
+      "kana": "きゃ",
+      "roman": "kya",
+      "en": "きゃく (kyaku) guest"
+     },
+     {
+      "ja": "きゅ",
+      "kana": "きゅ",
+      "roman": "kyu",
+      "en": "きゅうり (kyuuri) cucumber"
+     },
+     {
+      "ja": "きょ",
+      "kana": "きょ",
+      "roman": "kyo",
+      "en": "きょう (kyou) today"
+     },
+     {
+      "ja": "しゃ",
+      "kana": "しゃ",
+      "roman": "sha",
+      "en": "しゃしん (shashin) photo"
+     },
+     {
+      "ja": "しゅ",
+      "kana": "しゅ",
+      "roman": "shu",
+      "en": "しゅくだい (shukudai) homework"
+     },
+     {
+      "ja": "しょ",
+      "kana": "しょ",
+      "roman": "sho",
+      "en": "しょうゆ (shouyu) soy sauce"
+     },
+     {
+      "ja": "ちゃ",
+      "kana": "ちゃ",
+      "roman": "cha",
+      "en": "おちゃ (ocha) tea"
+     },
+     {
+      "ja": "ちゅ",
+      "kana": "ちゅ",
+      "roman": "chu",
+      "en": "ちゅうごく (chuugoku) China"
+     },
+     {
+      "ja": "ちょ",
+      "kana": "ちょ",
+      "roman": "cho",
+      "en": "ちょっと (chotto) a little"
+     },
+     {
+      "ja": "にゃ",
+      "kana": "にゃ",
+      "roman": "nya",
+      "en": "にゃあ (nyaa) meow"
+     },
+     {
+      "ja": "にゅ",
+      "kana": "にゅ",
+      "roman": "nyu",
+      "en": "ぎゅうにゅう (gyuunyuu) milk"
+     },
+     {
+      "ja": "にょ",
+      "kana": "にょ",
+      "roman": "nyo",
+      "en": "にょろにょろ (nyoronyoro) slithering"
+     },
+     {
+      "ja": "ひゃ",
+      "kana": "ひゃ",
+      "roman": "hya",
+      "en": "ひゃく (hyaku) hundred"
+     },
+     {
+      "ja": "ひゅ",
+      "kana": "ひゅ",
+      "roman": "hyu",
+      "en": "ひゅうひゅう (hyuuhyuu) whistling wind"
+     },
+     {
+      "ja": "ひょ",
+      "kana": "ひょ",
+      "roman": "hyo",
+      "en": "ひょう (hyou) leopard, hail"
+     },
+     {
+      "ja": "みゃ",
+      "kana": "みゃ",
+      "roman": "mya",
+      "en": "みゃく (myaku) pulse"
+     },
+     {
+      "ja": "みゅ",
+      "kana": "みゅ",
+      "roman": "myu",
+      "en": "ミュージック (myuujikku) music",
+      "note": "Rare in hiragana. Mostly seen in katakana."
+     },
+     {
+      "ja": "みょ",
+      "kana": "みょ",
+      "roman": "myo",
+      "en": "みょうじ (myouji) family name"
+     },
+     {
+      "ja": "りゃ",
+      "kana": "りゃ",
+      "roman": "rya",
+      "en": "りゃく (ryaku) abbreviation"
+     },
+     {
+      "ja": "りゅ",
+      "kana": "りゅ",
+      "roman": "ryu",
+      "en": "りゅう (ryuu) dragon"
+     },
+     {
+      "ja": "りょ",
+      "kana": "りょ",
+      "roman": "ryo",
+      "en": "りょこう (ryokou) travel"
+     },
+     {
+      "ja": "ぎゃ",
+      "kana": "ぎゃ",
+      "roman": "gya",
+      "en": "ぎゃく (gyaku) opposite"
+     },
+     {
+      "ja": "ぎゅ",
+      "kana": "ぎゅ",
+      "roman": "gyu",
+      "en": "ぎゅうにく (gyuuniku) beef"
+     },
+     {
+      "ja": "ぎょ",
+      "kana": "ぎょ",
+      "roman": "gyo",
+      "en": "きんぎょ (kingyo) goldfish"
+     },
+     {
+      "ja": "じゃ",
+      "kana": "じゃ",
+      "roman": "ja",
+      "en": "じゃま (jama) in the way"
+     },
+     {
+      "ja": "じゅ",
+      "kana": "じゅ",
+      "roman": "ju",
+      "en": "じゅぎょう (jugyou) class, lesson"
+     },
+     {
+      "ja": "じょ",
+      "kana": "じょ",
+      "roman": "jo",
+      "en": "じょうず (jouzu) good at"
+     },
+     {
+      "ja": "びゃ",
+      "kana": "びゃ",
+      "roman": "bya",
+      "en": "さんびゃく (sanbyaku) three hundred"
+     },
+     {
+      "ja": "びゅ",
+      "kana": "びゅ",
+      "roman": "byu",
+      "en": "びゅうびゅう (byuubyuu) howling wind"
+     },
+     {
+      "ja": "びょ",
+      "kana": "びょ",
+      "roman": "byo",
+      "en": "びょういん (byouin) hospital",
+      "note": "Compare びよういん (biyouin), beauty salon. The small ょ matters."
+     },
+     {
+      "ja": "ぴゃ",
+      "kana": "ぴゃ",
+      "roman": "pya",
+      "en": "ろっぴゃく (roppyaku) six hundred"
+     },
+     {
+      "ja": "ぴゅ",
+      "kana": "ぴゅ",
+      "roman": "pyu",
+      "en": "ぴゅうぴゅう (pyuupyuu) whistling, blowing hard"
+     },
+     {
+      "ja": "ぴょ",
+      "kana": "ぴょ",
+      "roman": "pyo",
+      "en": "はっぴょう (happyou) presentation"
+     }
+    ]
+   },
+   {
+    "title": "Small っ",
+    "words": [
+     {
+      "ja": "っ",
+      "kana": "っ",
+      "roman": "(double consonant)",
+      "en": "きって (kitte) stamp",
+      "note": "A small つ. It doubles the next consonant and adds a short pause: き-って. Compare きて (kite), come."
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Introducing yourself, all in hiragana",
+    "chips": [
+     [
+      {
+       "t": "わたし",
+       "g": "I"
+      },
+      {
+       "t": "は",
+       "g": "topic (read wa)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "がくせい",
+       "g": "student"
+      },
+      {
+       "t": "です",
+       "g": "am",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Watashi wa gakusei desu.",
+    "en": "I am a student."
+   },
+   {
+    "context": "Small っ in a word",
+    "chips": [
+     [
+      {
+       "t": "きって",
+       "g": "stamps"
+      },
+      {
+       "t": "を",
+       "g": "object",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "かいました",
+       "g": "bought",
+       "base": "かう"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Kitte o kaimashita.",
+    "en": "I bought stamps."
+   },
+   {
+    "context": "A combo with small ょ",
+    "chips": [
+     [
+      {
+       "t": "びょういん",
+       "g": "hospital"
+      },
+      {
+       "t": "に",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "いきます",
+       "g": "go",
+       "base": "いく"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Byouin ni ikimasu.",
+    "en": "I'm going to the hospital."
+   }
+  ],
+  "tips": [
+   "Learn the vowel order あ い う え お first. Every row follows it: か き く け こ, さ し す せ そ.",
+   "Watch the look-alikes: ぬ and め, ね and れ and わ, る and ろ, は and ほ, さ and ち.",
+   "Long vowels in hiragana are written with an extra vowel: おかあさん (okaasan), くうき (kuuki). Most o sounds are stretched with う: とうきょう (toukyou).",
+   "Small ゃ ゅ ょ make one sound with the kana before them. きゃ is kya, one beat. A full-size や makes two: きや (kiya)."
+  ],
+  "faq": [
+   {
+    "q": "How many hiragana are there?",
+    "a": "46 basic characters. With dakuten and handakuten there are 71, and with the small ゃ ゅ ょ combos there are 104 sounds."
+   },
+   {
+    "q": "How long does it take to learn hiragana?",
+    "a": "Many learners can read all of it in one or two weeks with daily practice. Writing it well takes longer."
+   },
+   {
+    "q": "Why is は read wa?",
+    "a": "は is read wa when it is the topic particle, as in わたしは (watashi wa). Inside words it is ha. The same goes for へ, read e as a particle."
+   },
+   {
+    "q": "What is the difference between hiragana and katakana?",
+    "a": "They have the same sounds. Hiragana is for Japanese words and grammar. Katakana is mostly for foreign words, names and emphasis."
+   }
+  ],
+  "related": [
+   "katakana",
+   "numbers",
+   "anime-words"
+  ],
+  "sayings": [
+   "hello",
+   "japanese-language",
+   "im-learning-japanese"
+  ]
+ },
+ {
+  "slug": "katakana",
+  "topic": "Katakana chart",
+  "h1": "Katakana chart with romaji",
+  "seo": {
+   "title": "Katakana Chart with Romaji: All 46 Letters and Combos",
+   "description": "Full katakana chart with romaji: all 46 basic characters, dakuten, combos, small ッ, the long vowel ー, and extra combos like ファ ティ ヴ for foreign words."
+  },
+  "answer": {
+   "ja": "ア, イ, ウ, エ, オ",
+   "roman": "a, i, u, e, o",
+   "en": "the five vowels, the first row of katakana"
+  },
+  "intro": "Katakana has the same sounds as hiragana, but it is used mostly for foreign words, foreign names and sound effects. コーヒー (koohii) is coffee and テレビ (terebi) is TV. Katakana writes long vowels with a dash, ー. It also has extra combos like ファ (fa) and ティ (ti) for sounds that Japanese does not have.",
+  "sections": [
+   {
+    "title": "Vowels: ア イ ウ エ オ",
+    "words": [
+     {
+      "ja": "ア",
+      "kana": "ア",
+      "roman": "a",
+      "en": "アイス (aisu) ice cream"
+     },
+     {
+      "ja": "イ",
+      "kana": "イ",
+      "roman": "i",
+      "en": "イギリス (igirisu) the UK"
+     },
+     {
+      "ja": "ウ",
+      "kana": "ウ",
+      "roman": "u",
+      "en": "ウインク (uinku) wink"
+     },
+     {
+      "ja": "エ",
+      "kana": "エ",
+      "roman": "e",
+      "en": "エアコン (eakon) air conditioner"
+     },
+     {
+      "ja": "オ",
+      "kana": "オ",
+      "roman": "o",
+      "en": "オレンジ (orenji) orange"
+     }
+    ]
+   },
+   {
+    "title": "K row: カ キ ク ケ コ",
+    "words": [
+     {
+      "ja": "カ",
+      "kana": "カ",
+      "roman": "ka",
+      "en": "カメラ (kamera) camera"
+     },
+     {
+      "ja": "キ",
+      "kana": "キ",
+      "roman": "ki",
+      "en": "キス (kisu) kiss"
+     },
+     {
+      "ja": "ク",
+      "kana": "ク",
+      "roman": "ku",
+      "en": "クラス (kurasu) class",
+      "note": "Looks like ワ and タ."
+     },
+     {
+      "ja": "ケ",
+      "kana": "ケ",
+      "roman": "ke",
+      "en": "ケーキ (keeki) cake"
+     },
+     {
+      "ja": "コ",
+      "kana": "コ",
+      "roman": "ko",
+      "en": "コーヒー (koohii) coffee"
+     }
+    ]
+   },
+   {
+    "title": "S row: サ シ ス セ ソ",
+    "words": [
+     {
+      "ja": "サ",
+      "kana": "サ",
+      "roman": "sa",
+      "en": "サラダ (sarada) salad"
+     },
+     {
+      "ja": "シ",
+      "kana": "シ",
+      "roman": "shi",
+      "en": "タクシー (takushii) taxi",
+      "note": "Looks like ツ. シ's strokes lean flatter and the last one goes up from the bottom left."
+     },
+     {
+      "ja": "ス",
+      "kana": "ス",
+      "roman": "su",
+      "en": "スキー (sukii) skiing"
+     },
+     {
+      "ja": "セ",
+      "kana": "セ",
+      "roman": "se",
+      "en": "セーター (seetaa) sweater"
+     },
+     {
+      "ja": "ソ",
+      "kana": "ソ",
+      "roman": "so",
+      "en": "ソファ (sofa) sofa",
+      "note": "Looks like ン. ソ's long stroke goes down from the top."
+     }
+    ]
+   },
+   {
+    "title": "T row: タ チ ツ テ ト",
+    "words": [
+     {
+      "ja": "タ",
+      "kana": "タ",
+      "roman": "ta",
+      "en": "タオル (taoru) towel"
+     },
+     {
+      "ja": "チ",
+      "kana": "チ",
+      "roman": "chi",
+      "en": "チーズ (chiizu) cheese"
+     },
+     {
+      "ja": "ツ",
+      "kana": "ツ",
+      "roman": "tsu",
+      "en": "ツアー (tsuaa) tour",
+      "note": "Looks like シ. ツ's dots are on top and the last stroke goes down from the top right."
+     },
+     {
+      "ja": "テ",
+      "kana": "テ",
+      "roman": "te",
+      "en": "テレビ (terebi) TV"
+     },
+     {
+      "ja": "ト",
+      "kana": "ト",
+      "roman": "to",
+      "en": "トマト (tomato) tomato"
+     }
+    ]
+   },
+   {
+    "title": "N row: ナ ニ ヌ ネ ノ",
+    "words": [
+     {
+      "ja": "ナ",
+      "kana": "ナ",
+      "roman": "na",
+      "en": "ナイフ (naifu) knife"
+     },
+     {
+      "ja": "ニ",
+      "kana": "ニ",
+      "roman": "ni",
+      "en": "テニス (tenisu) tennis"
+     },
+     {
+      "ja": "ヌ",
+      "kana": "ヌ",
+      "roman": "nu",
+      "en": "カヌー (kanuu) canoe"
+     },
+     {
+      "ja": "ネ",
+      "kana": "ネ",
+      "roman": "ne",
+      "en": "ネクタイ (nekutai) necktie"
+     },
+     {
+      "ja": "ノ",
+      "kana": "ノ",
+      "roman": "no",
+      "en": "ノート (nooto) notebook"
+     }
+    ]
+   },
+   {
+    "title": "H row: ハ ヒ フ ヘ ホ",
+    "words": [
+     {
+      "ja": "ハ",
+      "kana": "ハ",
+      "roman": "ha",
+      "en": "ハンバーガー (hanbaagaa) hamburger"
+     },
+     {
+      "ja": "ヒ",
+      "kana": "ヒ",
+      "roman": "hi",
+      "en": "ヒーロー (hiiroo) hero"
+     },
+     {
+      "ja": "フ",
+      "kana": "フ",
+      "roman": "fu",
+      "en": "フランス (furansu) France"
+     },
+     {
+      "ja": "ヘ",
+      "kana": "ヘ",
+      "roman": "he",
+      "en": "ヘリコプター (herikoputaa) helicopter",
+      "note": "Almost the same as hiragana へ."
+     },
+     {
+      "ja": "ホ",
+      "kana": "ホ",
+      "roman": "ho",
+      "en": "ホテル (hoteru) hotel"
+     }
+    ]
+   },
+   {
+    "title": "M row: マ ミ ム メ モ",
+    "words": [
+     {
+      "ja": "マ",
+      "kana": "マ",
+      "roman": "ma",
+      "en": "マスク (masuku) mask"
+     },
+     {
+      "ja": "ミ",
+      "kana": "ミ",
+      "roman": "mi",
+      "en": "ミルク (miruku) milk"
+     },
+     {
+      "ja": "ム",
+      "kana": "ム",
+      "roman": "mu",
+      "en": "ゲーム (geemu) game"
+     },
+     {
+      "ja": "メ",
+      "kana": "メ",
+      "roman": "me",
+      "en": "メール (meeru) email"
+     },
+     {
+      "ja": "モ",
+      "kana": "モ",
+      "roman": "mo",
+      "en": "メモ (memo) memo"
+     }
+    ]
+   },
+   {
+    "title": "Y row: ヤ ユ ヨ",
+    "words": [
+     {
+      "ja": "ヤ",
+      "kana": "ヤ",
+      "roman": "ya",
+      "en": "タイヤ (taiya) tire"
+     },
+     {
+      "ja": "ユ",
+      "kana": "ユ",
+      "roman": "yu",
+      "en": "ユーモア (yuumoa) humor"
+     },
+     {
+      "ja": "ヨ",
+      "kana": "ヨ",
+      "roman": "yo",
+      "en": "ヨーグルト (yooguruto) yogurt"
+     }
+    ]
+   },
+   {
+    "title": "R row: ラ リ ル レ ロ",
+    "words": [
+     {
+      "ja": "ラ",
+      "kana": "ラ",
+      "roman": "ra",
+      "en": "ラジオ (rajio) radio",
+      "note": "Foreign l and r both become the R row."
+     },
+     {
+      "ja": "リ",
+      "kana": "リ",
+      "roman": "ri",
+      "en": "リボン (ribon) ribbon"
+     },
+     {
+      "ja": "ル",
+      "kana": "ル",
+      "roman": "ru",
+      "en": "ルール (ruuru) rule"
+     },
+     {
+      "ja": "レ",
+      "kana": "レ",
+      "roman": "re",
+      "en": "レモン (remon) lemon"
+     },
+     {
+      "ja": "ロ",
+      "kana": "ロ",
+      "roman": "ro",
+      "en": "ロボット (robotto) robot"
+     }
+    ]
+   },
+   {
+    "title": "W row and ン",
+    "words": [
+     {
+      "ja": "ワ",
+      "kana": "ワ",
+      "roman": "wa",
+      "en": "ワイン (wain) wine"
+     },
+     {
+      "ja": "ヲ",
+      "kana": "ヲ",
+      "roman": "o",
+      "en": "almost never used",
+      "note": "Kept for completeness. Words use オ instead."
+     },
+     {
+      "ja": "ン",
+      "kana": "ン",
+      "roman": "n",
+      "en": "パン (pan) bread",
+      "note": "Looks like ソ. ン's long stroke goes up from the bottom."
+     }
+    ]
+   },
+   {
+    "title": "Dakuten: ガ ザ ダ バ",
+    "words": [
+     {
+      "ja": "ガ",
+      "kana": "ガ",
+      "roman": "ga",
+      "en": "ガム (gamu) chewing gum"
+     },
+     {
+      "ja": "ギ",
+      "kana": "ギ",
+      "roman": "gi",
+      "en": "ギター (gitaa) guitar"
+     },
+     {
+      "ja": "グ",
+      "kana": "グ",
+      "roman": "gu",
+      "en": "グラス (gurasu) glass"
+     },
+     {
+      "ja": "ゲ",
+      "kana": "ゲ",
+      "roman": "ge",
+      "en": "ゲーム (geemu) game"
+     },
+     {
+      "ja": "ゴ",
+      "kana": "ゴ",
+      "roman": "go",
+      "en": "ゴルフ (gorufu) golf"
+     },
+     {
+      "ja": "ザ",
+      "kana": "ザ",
+      "roman": "za",
+      "en": "ピザ (piza) pizza"
+     },
+     {
+      "ja": "ジ",
+      "kana": "ジ",
+      "roman": "ji",
+      "en": "ジム (jimu) gym"
+     },
+     {
+      "ja": "ズ",
+      "kana": "ズ",
+      "roman": "zu",
+      "en": "ズボン (zubon) trousers"
+     },
+     {
+      "ja": "ゼ",
+      "kana": "ゼ",
+      "roman": "ze",
+      "en": "ゼロ (zero) zero"
+     },
+     {
+      "ja": "ゾ",
+      "kana": "ゾ",
+      "roman": "zo",
+      "en": "ゾンビ (zonbi) zombie"
+     },
+     {
+      "ja": "ダ",
+      "kana": "ダ",
+      "roman": "da",
+      "en": "ダンス (dansu) dance"
+     },
+     {
+      "ja": "ヂ",
+      "kana": "ヂ",
+      "roman": "ji",
+      "en": "almost never used",
+      "note": "Same sound as ジ. Loanwords use ジ."
+     },
+     {
+      "ja": "ヅ",
+      "kana": "ヅ",
+      "roman": "zu",
+      "en": "almost never used",
+      "note": "Same sound as ズ. Loanwords use ズ."
+     },
+     {
+      "ja": "デ",
+      "kana": "デ",
+      "roman": "de",
+      "en": "デザート (dezaato) dessert"
+     },
+     {
+      "ja": "ド",
+      "kana": "ド",
+      "roman": "do",
+      "en": "ドア (doa) door"
+     },
+     {
+      "ja": "バ",
+      "kana": "バ",
+      "roman": "ba",
+      "en": "バス (basu) bus"
+     },
+     {
+      "ja": "ビ",
+      "kana": "ビ",
+      "roman": "bi",
+      "en": "ビール (biiru) beer"
+     },
+     {
+      "ja": "ブ",
+      "kana": "ブ",
+      "roman": "bu",
+      "en": "ブログ (burogu) blog"
+     },
+     {
+      "ja": "ベ",
+      "kana": "ベ",
+      "roman": "be",
+      "en": "ベッド (beddo) bed"
+     },
+     {
+      "ja": "ボ",
+      "kana": "ボ",
+      "roman": "bo",
+      "en": "ボール (booru) ball"
+     }
+    ]
+   },
+   {
+    "title": "Handakuten: パ ピ プ ペ ポ",
+    "words": [
+     {
+      "ja": "パ",
+      "kana": "パ",
+      "roman": "pa",
+      "en": "パン (pan) bread"
+     },
+     {
+      "ja": "ピ",
+      "kana": "ピ",
+      "roman": "pi",
+      "en": "ピアノ (piano) piano"
+     },
+     {
+      "ja": "プ",
+      "kana": "プ",
+      "roman": "pu",
+      "en": "プール (puuru) swimming pool"
+     },
+     {
+      "ja": "ペ",
+      "kana": "ペ",
+      "roman": "pe",
+      "en": "ペン (pen) pen"
+     },
+     {
+      "ja": "ポ",
+      "kana": "ポ",
+      "roman": "po",
+      "en": "ポスト (posuto) mailbox"
+     }
+    ]
+   },
+   {
+    "title": "Combinations with small ャ ュ ョ",
+    "words": [
+     {
+      "ja": "キャ",
+      "kana": "キャ",
+      "roman": "kya",
+      "en": "キャンプ (kyanpu) camping"
+     },
+     {
+      "ja": "キュ",
+      "kana": "キュ",
+      "roman": "kyu",
+      "en": "キュート (kyuuto) cute"
+     },
+     {
+      "ja": "キョ",
+      "kana": "キョ",
+      "roman": "kyo",
+      "en": "キョロキョロ (kyorokyoro) looking around"
+     },
+     {
+      "ja": "シャ",
+      "kana": "シャ",
+      "roman": "sha",
+      "en": "シャツ (shatsu) shirt"
+     },
+     {
+      "ja": "シュ",
+      "kana": "シュ",
+      "roman": "shu",
+      "en": "シュークリーム (shuukuriimu) cream puff"
+     },
+     {
+      "ja": "ショ",
+      "kana": "ショ",
+      "roman": "sho",
+      "en": "ショッピング (shoppingu) shopping"
+     },
+     {
+      "ja": "チャ",
+      "kana": "チャ",
+      "roman": "cha",
+      "en": "チャンス (chansu) chance"
+     },
+     {
+      "ja": "チュ",
+      "kana": "チュ",
+      "roman": "chu",
+      "en": "チューリップ (chuurippu) tulip"
+     },
+     {
+      "ja": "チョ",
+      "kana": "チョ",
+      "roman": "cho",
+      "en": "チョコレート (chokoreeto) chocolate"
+     },
+     {
+      "ja": "ニャ",
+      "kana": "ニャ",
+      "roman": "nya",
+      "en": "ニャー (nyaa) meow"
+     },
+     {
+      "ja": "ニュ",
+      "kana": "ニュ",
+      "roman": "nyu",
+      "en": "ニュース (nyuusu) news"
+     },
+     {
+      "ja": "ニョ",
+      "kana": "ニョ",
+      "roman": "nyo",
+      "en": "ニョッキ (nyokki) gnocchi"
+     },
+     {
+      "ja": "ヒュ",
+      "kana": "ヒュ",
+      "roman": "hyu",
+      "en": "ヒューズ (hyuuzu) fuse"
+     },
+     {
+      "ja": "ミュ",
+      "kana": "ミュ",
+      "roman": "myu",
+      "en": "ミュージック (myuujikku) music"
+     },
+     {
+      "ja": "リュ",
+      "kana": "リュ",
+      "roman": "ryu",
+      "en": "リュック (ryukku) backpack"
+     },
+     {
+      "ja": "ギャ",
+      "kana": "ギャ",
+      "roman": "gya",
+      "en": "ギャグ (gyagu) gag, joke"
+     },
+     {
+      "ja": "ギュ",
+      "kana": "ギュ",
+      "roman": "gyu",
+      "en": "ギュッと (gyutto) tightly"
+     },
+     {
+      "ja": "ギョ",
+      "kana": "ギョ",
+      "roman": "gyo",
+      "en": "ギョーザ (gyooza) dumplings"
+     },
+     {
+      "ja": "ジャ",
+      "kana": "ジャ",
+      "roman": "ja",
+      "en": "ジャム (jamu) jam"
+     },
+     {
+      "ja": "ジュ",
+      "kana": "ジュ",
+      "roman": "ju",
+      "en": "ジュース (juusu) juice"
+     },
+     {
+      "ja": "ジョ",
+      "kana": "ジョ",
+      "roman": "jo",
+      "en": "ジョギング (jogingu) jogging"
+     },
+     {
+      "ja": "ビュ",
+      "kana": "ビュ",
+      "roman": "byu",
+      "en": "ビュッフェ (byuffe) buffet"
+     },
+     {
+      "ja": "ピュ",
+      "kana": "ピュ",
+      "roman": "pyu",
+      "en": "コンピューター (konpyuutaa) computer"
+     }
+    ]
+   },
+   {
+    "title": "Small ッ and long vowel ー",
+    "words": [
+     {
+      "ja": "ッ",
+      "kana": "ッ",
+      "roman": "(double consonant)",
+      "en": "ベッド (beddo) bed",
+      "note": "A small ツ. Doubles the next consonant: ベッド, not ベド."
+     },
+     {
+      "ja": "ー",
+      "kana": "ー",
+      "roman": "(long vowel)",
+      "en": "コーヒー (koohii) coffee",
+      "note": "Stretches the vowel before it. In vertical text it is written as a vertical line."
+     }
+    ]
+   },
+   {
+    "title": "Extra combos for foreign words",
+    "words": [
+     {
+      "ja": "ファ",
+      "kana": "ファ",
+      "roman": "fa",
+      "en": "ファン (fan) fan"
+     },
+     {
+      "ja": "フィ",
+      "kana": "フィ",
+      "roman": "fi",
+      "en": "フィルム (firumu) film"
+     },
+     {
+      "ja": "フェ",
+      "kana": "フェ",
+      "roman": "fe",
+      "en": "カフェ (kafe) cafe"
+     },
+     {
+      "ja": "フォ",
+      "kana": "フォ",
+      "roman": "fo",
+      "en": "フォーク (fooku) fork"
+     },
+     {
+      "ja": "ティ",
+      "kana": "ティ",
+      "roman": "ti",
+      "en": "パーティー (paatii) party",
+      "note": "Older words use チ instead: チケット (chiketto), ticket."
+     },
+     {
+      "ja": "ディ",
+      "kana": "ディ",
+      "roman": "di",
+      "en": "ディナー (dinaa) dinner"
+     },
+     {
+      "ja": "トゥ",
+      "kana": "トゥ",
+      "roman": "tu",
+      "en": "タトゥー (tatuu) tattoo"
+     },
+     {
+      "ja": "ドゥ",
+      "kana": "ドゥ",
+      "roman": "du",
+      "en": "ヒンドゥー (hinduu) Hindu"
+     },
+     {
+      "ja": "デュ",
+      "kana": "デュ",
+      "roman": "dyu",
+      "en": "デュエット (dyuetto) duet"
+     },
+     {
+      "ja": "ウィ",
+      "kana": "ウィ",
+      "roman": "wi",
+      "en": "ウィンドウ (windou) window (on a screen)"
+     },
+     {
+      "ja": "ウェ",
+      "kana": "ウェ",
+      "roman": "we",
+      "en": "ウェブ (webu) web"
+     },
+     {
+      "ja": "ウォ",
+      "kana": "ウォ",
+      "roman": "wo",
+      "en": "ウォッカ (wokka) vodka"
+     },
+     {
+      "ja": "ヴ",
+      "kana": "ヴ",
+      "roman": "vu",
+      "en": "ヴァイオリン (vaiorin) violin",
+      "note": "Used for a v sound. Many words use the B row instead: バイオリン (baiorin)."
+     },
+     {
+      "ja": "シェ",
+      "kana": "シェ",
+      "roman": "she",
+      "en": "シェフ (shefu) chef"
+     },
+     {
+      "ja": "ジェ",
+      "kana": "ジェ",
+      "roman": "je",
+      "en": "ジェット (jetto) jet"
+     },
+     {
+      "ja": "チェ",
+      "kana": "チェ",
+      "roman": "che",
+      "en": "チェック (chekku) check"
+     },
+     {
+      "ja": "ツァ",
+      "kana": "ツァ",
+      "roman": "tsa",
+      "en": "モーツァルト (mootsaruto) Mozart"
+     }
+    ]
+   }
+  ],
+  "examples": [
+   {
+    "context": "Ordering at a cafe",
+    "chips": [
+     [
+      {
+       "t": "コーヒー",
+       "g": "coffee"
+      },
+      {
+       "t": "を",
+       "g": "object",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "ください",
+       "g": "please give me"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Koohii o kudasai.",
+    "en": "Coffee, please."
+   },
+   {
+    "context": "Talking about weekend plans",
+    "chips": [
+     [
+      {
+       "t": "週末",
+       "g": "weekend",
+       "r": "しゅうまつ"
+      },
+      {
+       "t": "、",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "パーティー",
+       "g": "party"
+      },
+      {
+       "t": "に",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "行きます",
+       "g": "go",
+       "r": "いきます",
+       "base": "行く"
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Shuumatsu, paatii ni ikimasu.",
+    "en": "I'm going to a party this weekend."
+   },
+   {
+    "context": "Asking for a snack",
+    "chips": [
+     [
+      {
+       "t": "ジュース",
+       "g": "juice"
+      },
+      {
+       "t": "と",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "ケーキ",
+       "g": "cake"
+      },
+      {
+       "t": "が",
+       "g": "subject",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "ほしい",
+       "g": "want"
+      }
+     ],
+     [
+      {
+       "t": "です",
+       "g": "polite",
+       "p": true
+      },
+      {
+       "t": "。",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "romaji": "Juusu to keeki ga hoshii desu.",
+    "en": "I want juice and cake."
+   }
+  ],
+  "tips": [
+   "Watch the two classic pairs: シ (shi) and ツ (tsu), ソ (so) and ン (n). The direction of the last stroke tells them apart.",
+   "Foreign words change to fit Japanese sounds. Most consonants get a vowel after them: \"milk\" becomes ミルク (miruku).",
+   "The long vowel ー only appears in katakana words. In hiragana, the vowel is written out: おかあさん, not おかーさん.",
+   "Katakana is also used for emphasis and sound effects in manga, like ドキドキ (dokidoki) for a pounding heart."
+  ],
+  "faq": [
+   {
+    "q": "How many katakana are there?",
+    "a": "46 basic characters, the same as hiragana. Dakuten, combos and the extra foreign-word combos add many more sounds."
+   },
+   {
+    "q": "How do you write your name in katakana?",
+    "a": "Split your name into Japanese sounds and use katakana for each. For example, Emma is エマ (ema) and Ryan is ライアン (raian)."
+   },
+   {
+    "q": "What does ー mean in katakana?",
+    "a": "ー makes the vowel before it long. コーヒー is koohii, with long o and long i."
+   },
+   {
+    "q": "How do you write v in katakana?",
+    "a": "Use ヴ with small vowels, like ヴァ (va). Many common words just use the B row instead: バイオリン (baiorin), violin."
+   }
+  ],
+  "related": [
+   "hiragana",
+   "texting-slang",
+   "numbers"
+  ],
+  "sayings": [
+   "japanese-language",
+   "coffee",
+   "im-learning-japanese"
+  ]
+ }
+]

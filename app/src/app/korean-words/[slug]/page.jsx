@@ -11,6 +11,7 @@ import { demoFromExamples } from '@/lib/demo';
 import { wordLists, getWordList, wordListHref } from '@/content/korean-words';
 import { phraseHref } from '@/content/phrases';
 import { sayingHref } from '@/content/how-to-say';
+import { getJaWordList, jaWordListHref } from '@/content/japanese-words';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import styles from '@/styles/pages/learn.module.scss';
 import own from '@/styles/pages/phrases.module.scss';
@@ -54,6 +55,7 @@ export default async function WordListPage({ params }) {
     const url = `${SITE_URL}${wordListHref(list)}`;
     const related = (list.related || []).map(getWordList).filter(Boolean);
     const presets = demoFromExamples(list.examples, { lang: 'ko' });
+    const japanese = getJaWordList(list.slug);
     const { stats } = await getProof();
 
     const structuredData = [
@@ -157,6 +159,9 @@ export default async function WordListPage({ params }) {
 
                             <h2 id="tips">Tips</h2>
                             {list.tips.map((para) => <p key={para}>{para}</p>)}
+                            {japanese && (
+                                <p>Learning Japanese too? See <Link href={jaWordListHref(japanese)}>{japanese.topic.toLowerCase()}</Link>.</p>
+                            )}
                         </div>
 
                         {list.faq?.length > 0 && (
