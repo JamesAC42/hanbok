@@ -1,0 +1,253 @@
+@import '../variables.module.scss';
+
+// Song quiz on lyric pages, Bright Path. Understand teal for progress and
+// right answers, Review coral for misses, Keep amber for saving words.
+
+@mixin quiz-heading {
+    @include bp-title;
+    font-family: var(--font-lilita), var(--font-kr-sans);
+    font-weight: 900;
+    font-synthesis: none;
+    word-break: keep-all;
+}
+
+.quiz {
+    @include bp-card;
+    position: relative;
+    overflow: hidden;
+    max-width: 64rem;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 auto 2rem;
+    padding: 1.5rem 2rem 1.75rem;
+    font-family: var(--font-display);
+    color: var(--foreground);
+
+    @media screen and (max-width: 725px) {
+        padding: 1.25rem 1rem 1.25rem;
+    }
+}
+
+.head {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.label {
+    @include bp-label;
+    color: var(--bp-und);
+    margin: 0 0 .25rem;
+}
+
+.title {
+    @include quiz-heading;
+    font-size: 1.6rem;
+    margin: 0;
+
+    @media screen and (max-width: 725px) {
+        font-size: 1.3rem;
+    }
+}
+
+.dek {
+    margin: 0 0 .75rem;
+    font-size: 1.02rem;
+    line-height: 1.5;
+    font-weight: 600;
+    color: var(--bp-ink2);
+    max-width: 42rem;
+}
+
+.bar {
+    @include bp-bar(var(--bp-und), 12px);
+    margin-bottom: 1.25rem;
+}
+
+.prompt {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: .25rem .75rem;
+    margin: 0;
+}
+
+.word {
+    font-family: var(--font-kr-sans);
+    font-size: 2.6rem;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.rom {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+}
+
+.ask {
+    margin: .25rem 0 1rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .75rem;
+
+    @media screen and (max-width: 480px) {
+        grid-template-columns: 1fr;
+        gap: .6rem;
+    }
+}
+
+.choice {
+    @include bp-press-card(var(--bp-line));
+    text-align: left;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.3;
+    padding: .85rem 1.1rem;
+    color: var(--foreground);
+}
+
+.choice.right {
+    border-color: var(--bp-und);
+    background: var(--bp-und-soft);
+    box-shadow: 0 4px 0 var(--bp-und-d);
+}
+
+.choice.wrong {
+    border-color: var(--bp-rev);
+    background: var(--bp-rev-soft);
+    box-shadow: 0 4px 0 var(--bp-rev-d);
+}
+
+.choice.dim {
+    opacity: .5;
+}
+
+.feedback {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+    margin-top: 1.1rem;
+    padding: .9rem 1.1rem;
+    border-radius: 16px;
+    font-weight: 600;
+    line-height: 1.5;
+    animation: bp-pop-in .18s ease-out both;
+
+    p { margin: 0; flex: 1 1 16rem; }
+    strong { font-weight: 800; }
+
+    &.right { background: var(--bp-und-soft); }
+    &.wrong { background: var(--bp-rev-soft); }
+}
+
+.nextButton {
+    @include bp-press(var(--bp-read), var(--bp-read-d));
+    margin-left: auto;
+}
+
+// ===== Score and words to review =====
+
+.done {
+    canvas {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+    }
+}
+
+.review {
+    list-style: none;
+    padding: 0;
+    margin: .5rem 0 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: .75rem;
+}
+
+.reviewItem {
+    border: 2px solid var(--bp-rev);
+    border-left-width: 6px;
+    border-radius: 16px;
+    padding: .8rem 1rem;
+    background: color-mix(in srgb, var(--bp-rev-soft) 55%, transparent);
+
+    p { margin: 0; }
+}
+
+.reviewRight {
+    border-color: var(--bp-und);
+    background: color-mix(in srgb, var(--bp-und-soft) 55%, transparent);
+}
+
+.reviewWord {
+    display: flex;
+    align-items: baseline;
+    gap: .6rem;
+
+    span:first-child {
+        font-family: var(--font-kr-sans);
+        font-size: 1.45rem;
+        font-weight: 800;
+    }
+}
+
+.reviewRom {
+    font-weight: 700;
+    color: var(--bp-ink2);
+}
+
+.reviewMeaning {
+    font-weight: 700;
+    margin-top: .2rem !important;
+}
+
+.reviewSaid {
+    margin-top: .3rem !important;
+    font-size: .92rem;
+    font-weight: 700;
+    color: var(--bp-rev-d);
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1rem;
+}
+
+.saveButton {
+    @include bp-press(var(--bp-keep), var(--bp-keep-d), var(--bp-keep-ink));
+}
+
+.againButton {
+    @include bp-press-ghost(var(--bp-read));
+}
+
+@media screen and (max-width: 480px) {
+    .saveButton, .againButton { flex: 1 1 100%; }
+}
+
+.saved {
+    margin: 0;
+    font-weight: 800;
+
+    a { color: var(--bp-read); }
+}
+
+.waiting {
+    margin: .75rem 0 0;
+    font-size: .95rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
