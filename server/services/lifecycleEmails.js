@@ -37,6 +37,15 @@ const isEnabled = (env = process.env) =>
     env.EMAIL_ENABLED === 'true' &&
     !!getUnsubscribeSecret(env);
 
+// Which emails may go out: LIFECYCLE_EMAIL_TYPES=next,limit (comma list).
+// Unset means all of them. A type left out is never queried or sent.
+const enabledTypes = (env = process.env) => {
+    const raw = env.LIFECYCLE_EMAIL_TYPES;
+    if (raw == null || raw.trim() === '') return [...EMAIL_TYPES];
+    const wanted = raw.split(',').map((t) => t.trim()).filter(Boolean);
+    return EMAIL_TYPES.filter((t) => wanted.includes(t));
+};
+
 // ---------- unsubscribe tokens ----------
 
 const signUnsubscribeToken = (userId, secret) =>
@@ -560,6 +569,7 @@ const runLifecycleEmails = async ({
     delayMs = SEND_DELAY_MS,
     secret = getUnsubscribeSecret(),
     send,
+    types = enabledTypes(),
 } = {}) => {
     const summary = { limit: 0, next: 0, day3: 0, winback: 0, failed: 0, skipped: 0 };
     const candidates = await findCandidates(db, now);
@@ -574,7 +584,7 @@ const runLifecycleEmails = async ({
 
     const emailedThisRun = new Set(); // one lifecycle email per user per run
     let sent = 0;
-    for (const type of EMAIL_TYPES) {
+    for (const type of types) {
         for (const user of candidates[type]) {
             if (sent >= cap) break;
             if (emailedThisRun.has(user.userId)) { summary.skipped++; continue; }
@@ -607,7 +617,7 @@ const runLifecycleEmails = async ({
 const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) => {
     const candidates = await findCandidates(db, now);
     const secret = getUnsubscribeSecret() || 'preview-secret-not-configured';
-    const result = { enabled: isEnabled(), secretConfigured: !!getUnsubscribeSecret(), counts: {}, samples: {}, emails: {} };
+    const result = { enabled: isEnabled(), types: enabledTypes(), secretConfigured: !!getUnsubscribeSecret(), counts: {}, samples: {}, emails: {} };
     for (const type of EMAIL_TYPES) {
         result.counts[type] = candidates[type].length;
         result.samples[type] = candidates[type].slice(0, 5).map((u) => ({ userId: u.userId, name: u.name }));
@@ -690,7 +700,7 @@ const startLifecycleEmailScheduler = () => {
     };
     const first = setTimeout(tick, FIRST_RUN_DELAY_MS);
     const interval = setInterval(tick, RUN_INTERVAL_MS);
-    console.log('Lifecycle emails: scheduler started (hourly)');
+    console.log(`Lifecycle emails: scheduler started (hourly), types=${enabledTypes().join(',')}`);
     return { stop: () => { clearTimeout(first); clearInterval(interval); } };
 };
 
@@ -699,6 +709,7 @@ module.exports = {
     WEEKLY_FREE_LIMIT,
     getUnsubscribeSecret,
     isEnabled,
+    enabledTypes,
     signUnsubscribeToken,
     verifyUnsubscribeToken,
     unsubscribeUrl,
