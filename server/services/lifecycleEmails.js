@@ -1,8 +1,10 @@
 // Lifecycle ("upgrade") emails to free users. OFF unless both
 // LIFECYCLE_EMAILS_ENABLED=true and EMAIL_ENABLED=true are set.
 //
-// Three emails:
+// Four emails:
 //   limit   - used all their free analyses this week (at most once per 30 days)
+//   next    - account 20-72 hours old with 0-2 analyses: one sentence to try
+//             next, in their language, linked straight into the analyzer (once ever)
 //   day3    - verified account 3-7 days old with at least 1 analysis (once ever)
 //   winback - 3+ analyses, last one 14-60 days ago (once ever)
 //
@@ -22,7 +24,7 @@ const RUN_CAP = 200;              // most emails sent per run
 const SEND_DELAY_MS = 2000;       // pause between sends so the mail host isn't flooded
 const RUN_INTERVAL_MS = 60 * 60 * 1000;
 const FIRST_RUN_DELAY_MS = 60 * 1000;
-const EMAIL_TYPES = ['limit', 'day3', 'winback'];
+const EMAIL_TYPES = ['limit', 'next', 'day3', 'winback'];
 const SIGNATURE = 'James from Hanbok';
 
 // ---------- switch and secret ----------
@@ -75,6 +77,45 @@ const isEligibleForLimit = (user, rateLimit, now = new Date(), weekStart = getPr
     if ((rateLimit.weekSentences || 0) < WEEKLY_FREE_LIMIT) return false;
     const last = sentAt(user, 'limit');
     return !last || daysBetween(last, now) >= LIMIT_COOLDOWN_DAYS;
+};
+
+// Most new accounts never come back after day one (Dec 2026: 1 of 24 returned
+// the next week). A day later, hand them one short sentence to try.
+const isEligibleForNext = (user, sentenceCount, now = new Date()) => {
+    if (skipReason(user)) return false;
+    if (sentAt(user, 'next') || !user.dateCreated) return false;
+    const hours = daysBetween(user.dateCreated, now) * 24;
+    return hours >= 20 && hours <= 72 && sentenceCount <= 2;
+};
+
+// Short everyday lines, picked by userId so a resend would match.
+const NEXT_SENTENCES = {
+    ko: [
+        { text: '오늘 뭐 해?', en: 'What are you doing today?' },
+        { text: '배고파서 라면 먹으려고요.', en: "I'm hungry, so I'm going to eat ramyeon." },
+        { text: '이 노래 진짜 좋다.', en: 'This song is really good.' },
+        { text: '내일 시간 있어요?', en: 'Do you have time tomorrow?' },
+        { text: '한국어 공부하는 게 재미있어요.', en: 'Studying Korean is fun.' },
+    ],
+    ja: [
+        { text: '今日は何するの？', en: 'What are you doing today?' },
+        { text: 'お腹すいたからラーメン食べよう。', en: "I'm hungry, so let's eat ramen." },
+        { text: 'この曲、本当にいいね。', en: 'This song is really good.' },
+        { text: '明日、時間ありますか？', en: 'Do you have time tomorrow?' },
+        { text: '日本語の勉強は楽しいです。', en: 'Studying Japanese is fun.' },
+    ],
+    zh: [
+        { text: '你今天做什么？', en: 'What are you doing today?' },
+        { text: '我饿了，想吃面条。', en: "I'm hungry and want to eat noodles." },
+        { text: '这首歌真好听。', en: 'This song sounds really good.' },
+    ],
+};
+const LANGUAGE_NAMES = { ko: 'Korean', ja: 'Japanese', zh: 'Chinese' };
+
+const nextSentenceFor = (userId, language) => {
+    const lang = NEXT_SENTENCES[String(language || '').slice(0, 2)] ? String(language).slice(0, 2) : 'ko';
+    const list = NEXT_SENTENCES[lang];
+    return { lang, ...list[Math.abs(Number(userId) || 0) % list.length] };
 };
 
 const isEligibleForDay3 = (user, sentenceCount, now = new Date()) => {
@@ -138,12 +179,27 @@ const COPY = {
         subject: `You've used this week's ${WEEKLY_FREE_LIMIT} free analyses`,
         intro: `Hi ${name},`,
         paragraphs: [
-            "You've used all 10 of your free sentence analyses this week. That's a good sign you're studying regularly.",
+            "You've used all ${WEEKLY_FREE_LIMIT} of your free sentence analyses this week. That's a good sign you're studying regularly.",
             "You have two options. You can wait: your free analyses reset every Sunday, and everything you've saved stays in your Library.",
             'Or, if you want to keep going now, Basic gives you unlimited analyses. The yearly plan is $40 a year, which works out to about $3.33 a month (or $4 month to month). Plus is $99 a year or $10 a month and adds more audio and grammar practice.',
             "Either way is fine. I'd rather you keep learning than feel rushed.",
         ],
         button: { label: 'See plans', path: '/pricing' },
+    }),
+    // Plain, so it reads like a note from a person and lands in Primary.
+    next: (name, { count = 0, sentence = nextSentenceFor(0, 'ko') } = {}) => ({
+        plain: true,
+        subject: `Try this one: ${sentence.text}`,
+        intro: `Hi ${name},`,
+        paragraphs: [
+            count > 0
+                ? `Thanks for trying Hanbok. Here's a short ${LANGUAGE_NAMES[sentence.lang]} sentence to break down next:`
+                : `Thanks for signing up for Hanbok. Here's a short ${LANGUAGE_NAMES[sentence.lang]} sentence to start with:`,
+            `${sentence.text} (${sentence.en})`,
+            'The link puts it in the analyzer for you. One tap and you see what each word and ending does.',
+            `Your free account has ${WEEKLY_FREE_LIMIT} breakdowns a week, and they come back every Sunday.`,
+        ],
+        button: { label: 'Break it down', path: `/analyze?text=${encodeURIComponent(sentence.text)}` },
     }),
     day3: (name) => ({
         subject: 'Three things to try in Hanbok',
@@ -415,12 +471,12 @@ const sentenceStats = async (db, userIds) => {
     if (userIds.length === 0) return new Map();
     const rows = await db.collection('sentences').aggregate([
         { $match: { userId: { $in: userIds } } },
-        { $group: { _id: '$userId', count: { $sum: 1 }, last: { $max: '$dateCreated' } } },
+        { $group: { _id: '$userId', count: { $sum: 1 }, last: { $max: '$dateCreated' }, lang: { $last: '$originalLanguage' } } },
     ]).toArray();
     return new Map(rows.map((r) => [r._id, r]));
 };
 
-// Returns { limit: [user], day3: [user], winback: [user] } of who qualifies now.
+// Returns { limit, next, day3, winback } (arrays of users) of who qualifies now.
 const findCandidates = async (db, now = new Date()) => {
     const weekStart = getPreviousSunday();
     const users = db.collection('users');
@@ -437,6 +493,16 @@ const findCandidates = async (db, now = new Date()) => {
         userId: { $in: [...rateByUser.keys()] },
     }).project(USER_PROJECTION).toArray();
     const limit = limitUsers.filter((u) => isEligibleForLimit(u, rateByUser.get(u.userId), now, weekStart));
+
+    // next: accounts 20-72 hours old with 0-2 analyses
+    const nextUsers = await users.find({
+        ...baseUserFilter(),
+        dateCreated: { $gte: new Date(now - 72 * 60 * 60 * 1000), $lte: new Date(now - 20 * 60 * 60 * 1000) },
+        'lifecycleEmails.next': { $exists: false },
+    }).project(USER_PROJECTION).toArray();
+    const nextStats = await sentenceStats(db, nextUsers.map((u) => u.userId));
+    const next = nextUsers.filter((u) => isEligibleForNext(u, nextStats.get(u.userId)?.count || 0, now))
+        .map((u) => ({ ...u, emailData: { count: nextStats.get(u.userId)?.count || 0, sentence: nextSentenceFor(u.userId, nextStats.get(u.userId)?.lang) } }));
 
     // day3: accounts created 3-7 days ago that haven't had it
     const day3Users = await users.find({
@@ -464,7 +530,7 @@ const findCandidates = async (db, now = new Date()) => {
         return stats && isEligibleForWinback(u, stats.count, stats.last, now);
     });
 
-    return { limit, day3, winback };
+    return { limit, next, day3, winback };
 };
 
 // Atomically marks the email as sent. Returns true only for the run that wins
@@ -495,7 +561,7 @@ const runLifecycleEmails = async ({
     secret = getUnsubscribeSecret(),
     send,
 } = {}) => {
-    const summary = { limit: 0, day3: 0, winback: 0, failed: 0, skipped: 0 };
+    const summary = { limit: 0, next: 0, day3: 0, winback: 0, failed: 0, skipped: 0 };
     const candidates = await findCandidates(db, now);
 
     let sendMail = send;
@@ -517,7 +583,7 @@ const runLifecycleEmails = async ({
             emailedThisRun.add(user.userId);
             sent++;
             try {
-                const mail = renderEmail(type, { name: user.name, userId: user.userId, secret });
+                const mail = renderEmail(type, { name: user.name, userId: user.userId, secret, data: user.emailData });
                 await sendMail({ to: user.email, ...mail });
                 summary[type]++;
             } catch (error) {
@@ -545,7 +611,8 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
     for (const type of EMAIL_TYPES) {
         result.counts[type] = candidates[type].length;
         result.samples[type] = candidates[type].slice(0, 5).map((u) => ({ userId: u.userId, name: u.name }));
-        const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret });
+        const data = type === 'next' ? { count: 1, sentence: nextSentenceFor(0, 'ko') } : undefined;
+        const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data });
         result.emails[type] = { subject, html };
     }
     // The trial emails (services/trialEmails.js), with sample numbers
@@ -614,7 +681,7 @@ const startLifecycleEmailScheduler = () => {
         running = true;
         try {
             const s = await runLifecycleEmails();
-            console.log(`Lifecycle emails: sent limit=${s.limit} day3=${s.day3} winback=${s.winback} failed=${s.failed} skipped=${s.skipped}`);
+            console.log(`Lifecycle emails: sent limit=${s.limit} next=${s.next} day3=${s.day3} winback=${s.winback} failed=${s.failed} skipped=${s.skipped}`);
         } catch (error) {
             console.error('Lifecycle email run failed:', error);
         } finally {
@@ -637,6 +704,8 @@ module.exports = {
     unsubscribeUrl,
     skipReason,
     isEligibleForLimit,
+    isEligibleForNext,
+    nextSentenceFor,
     isEligibleForDay3,
     isEligibleForWinback,
     withUtm,
