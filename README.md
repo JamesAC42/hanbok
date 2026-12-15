@@ -1,8 +1,10 @@
 # Hanbok
 
-[Visit Hanbok](https://hanbokstudy.com)
+Hanbok (hanbokstudy.com) is a language learning app that breaks down Korean, Japanese and Chinese sentences word by word, with grammar, translation, audio and flashcards.
 
-Originally a Korean language learning app, Hanbok is now a general purpose language learning tool that supports:
+[Visit Hanbok](https://hanbokstudy.com) · [Pricing](https://hanbokstudy.com/pricing) · [How it compares to other tools](https://hanbokstudy.com/alternatives)
+
+It started as a Korean app and now works for:
 
 - Korean
 - Japanese

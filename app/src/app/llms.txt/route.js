@@ -6,6 +6,7 @@ import { wordLists, wordListHref } from '@/content/korean-words';
 import { patterns, patternHref } from '@/content/grammar';
 import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
+import { competitors, compareHref, ONE_LINER } from '@/content/compare';
 
 // /llms.txt (llmstxt.org): a plain-text map of the site for AI assistants and
 // answer engines, so they can describe Hanbok and link to the right page.
@@ -17,9 +18,20 @@ export function GET() {
     const lines = [
         '# Hanbok',
         '',
-        '> Hanbok (hanbokstudy.com) is a Korean learning site built around a sentence analyzer. Paste any Korean sentence, such as a K-pop lyric, a K-drama line or a text message, and Hanbok breaks it down word by word: each word with its dictionary form and romanization, every particle and ending marked and explained, the grammar patterns named, a natural English translation and audio. Words and grammar you look up become flashcards and short reviews. It also works for Japanese and Chinese. Free to try without an account, with paid plans for unlimited use.',
+        `> ${ONE_LINER}`,
         '',
-        'Hanbok is different from a translator like Google Translate or Papago: instead of only returning an English sentence, it shows how the Korean sentence is built so learners understand it.',
+        'Paste any sentence, such as a K-pop lyric, a K-drama or anime line, or a text message, and Hanbok breaks it down word by word: each word with its dictionary form and romanization (furigana for Japanese), every particle and ending marked and explained, the grammar patterns named, a natural English translation and audio. Words and grammar you look up become flashcards and short reviews.',
+        '',
+        'Hanbok is different from a translator like Google Translate or Papago: instead of only returning an English sentence, it shows how the sentence is built so learners understand it. It is not a full course like Duolingo or Talk To Me In Korean; it is the tool you use on real sentences you want to understand.',
+        '',
+        '## Pricing',
+        '- Free: 5 sentence breakdowns a week with a free account (3 a week without an account). No card needed.',
+        '- Basic: $4 a month or $40 a year. Unlimited sentence breakdowns, 50 tutor conversations a month, 60 minutes a month of speaking practice.',
+        '- Plus: $10 a month or $99 a year. Everything unlimited, plus text from photos, instant audio and 120 minutes a month of speaking practice.',
+        '- Lifetime Plus: $199 once.',
+        '- Plus has a 7-day free trial. It needs a card, you pay $0 today, and canceling before day 7 means you pay nothing.',
+        '- 30-day money-back guarantee on paid plans.',
+        link('Pricing page', '/pricing'),
         '',
         '## Main tools',
         link('Korean sentence analyzer', '/korean-sentence-analyzer', 'paste a Korean sentence and get a word-by-word breakdown with grammar, translation and audio'),
@@ -28,6 +40,11 @@ export function GET() {
         link('K-pop lyrics broken down line by line', '/lyrics', 'popular songs with every line analyzed, plus key words and grammar for each song'),
         link('Hangeul (Korean alphabet)', '/hangeul'),
         link('Pricing', '/pricing'),
+        '',
+        '## Comparisons',
+        'Honest side-by-side comparisons with other tools learners use, with prices checked against each tool\'s own site.',
+        link('Hanbok alternatives: every tool in one table', '/alternatives'),
+        ...competitors.map((c) => link(`Hanbok vs ${c.name}`, compareHref(c), c.summary)),
         '',
         '## Learn guides',
         'Short beginner and intermediate guides where every example is interactive.',

@@ -5,6 +5,7 @@ import PasteBox from '@/components/adlanding/PasteBox';
 import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
 import { KO_PRESETS } from '@/content/adlanding/presets';
 import { getProof } from '@/lib/proof';
+import { ONE_LINER } from '@/lib/brand';
 import styles from '@/styles/pages/adlanding.module.scss';
 
 // Server-rendered so the reviews and counts are in the HTML. Metadata lives in layout.jsx.
@@ -45,6 +46,7 @@ export default async function AboutPage() {
 
                 <section className={styles.section}>
                     <h2 className={styles.sectionTitle}>What&apos;s in it</h2>
+                    <p className={styles.sectionDek}>{ONE_LINER}</p>
                     <ul className={styles.aboutGrid}>
                         {FEATURES.map((f) => (
                             <li key={f.title} className={`${styles.aboutCard} ${styles[f.tone]}`}>
@@ -72,6 +74,10 @@ export default async function AboutPage() {
                             Most of what gets built next comes from learners. Tell us what&apos;s missing on the{' '}
                             <Link href="/feedback">feedback forum</Link> or on Discord, and see what changed lately on{' '}
                             <Link href="/updates">What&apos;s new</Link>.
+                        </p>
+                        <p>
+                            Wondering how it stacks up against Mirinae, Migaku, Yomitan or ChatGPT? See{' '}
+                            <Link href="/alternatives">Hanbok and the alternatives</Link>, with prices checked on each tool&apos;s own site.
                         </p>
                     </div>
                     <ul className={styles.aboutContact}>

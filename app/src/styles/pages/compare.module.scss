@@ -1,0 +1,414 @@
+@import '../variables.module.scss';
+
+// Comparison pages (/vs/<slug>) and the /alternatives hub. Built on the ad
+// landing page parts (hero, sections, FAQ, final call); this file holds what
+// only these pages have: the verdict card, the side-by-side table and the
+// "where each one is better" pair. Mobile first, widened at $wide.
+
+$wide: 900px;
+
+@mixin heading {
+    @include bp-title;
+    font-family: 'Lilita One', var(--font-kr-sans);
+    font-weight: 900;
+    word-break: keep-all;
+}
+
+// ===== Verdict (the answer, in the hero card) =====
+
+.verdict {
+    @include bp-card;
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--bp-line);
+    padding: 1rem;
+    display: grid;
+    gap: .8rem;
+
+    @media (min-width: 40rem) {
+        grid-template-columns: 1fr 1fr;
+        padding: 1.25rem;
+        gap: 1rem;
+    }
+}
+
+.pick {
+    border-radius: 18px;
+    padding: 1rem 1rem .9rem;
+    background: var(--tone-soft);
+    border: 2px solid var(--tone-line);
+
+    h2 {
+        @include heading;
+        font-size: 1.3rem;
+        margin: 0 0 .6rem;
+        color: var(--tone);
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: .5rem;
+    }
+
+    li {
+        position: relative;
+        padding-left: 1.5rem;
+        font-weight: 600;
+        line-height: 1.45;
+        font-size: .95rem;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: .1rem;
+            top: .38rem;
+            width: .7rem;
+            height: .7rem;
+            border-radius: 50%;
+            background: var(--tone);
+        }
+    }
+}
+
+.pickThem {
+    --tone: var(--bp-ink2);
+    --tone-soft: var(--bp-soft);
+    --tone-line: var(--bp-line);
+}
+
+.pickUs {
+    --tone: var(--bp-read);
+    --tone-soft: var(--bp-read-soft);
+    --tone-line: var(--bp-read-line);
+}
+
+.checked {
+    margin: 0;
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+
+    @media (min-width: 40rem) {
+        grid-column: 1 / -1;
+    }
+
+    a { color: var(--bp-read); }
+}
+
+// ===== Side-by-side table =====
+
+.tableWrap {
+    @include bp-card;
+    overflow: hidden;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+    line-height: 1.45;
+
+    thead th {
+        @include bp-label;
+        text-align: left;
+        padding: .85rem 1rem;
+        background: var(--bp-soft);
+        border-bottom: 2px solid var(--bp-line);
+    }
+
+    thead th:last-child {
+        color: var(--bp-read);
+    }
+
+    tbody tr + tr {
+        border-top: 1px solid var(--bp-line);
+    }
+
+    tbody th {
+        text-align: left;
+        font-weight: 800;
+        padding: .85rem 1rem;
+        vertical-align: top;
+        width: 24%;
+    }
+
+    td {
+        padding: .85rem 1rem;
+        vertical-align: top;
+        font-weight: 500;
+    }
+
+    td:last-child {
+        background: color-mix(in srgb, var(--bp-read) 5%, var(--background));
+        font-weight: 600;
+    }
+
+    // Phones: each row becomes a label over two side-by-side cells.
+    @media (max-width: 40rem) {
+        thead { display: none; }
+
+        tbody tr {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        tbody th {
+            grid-column: 1 / -1;
+            width: auto;
+            padding: .8rem .85rem .2rem;
+            font-size: .82rem;
+            letter-spacing: .02em;
+        }
+
+        td {
+            padding: .35rem .85rem .85rem;
+            font-size: .88rem;
+
+            &::before {
+                content: attr(data-label);
+                display: block;
+                margin-bottom: .2rem;
+                font-size: .66rem;
+                font-weight: 800;
+                letter-spacing: .08em;
+                text-transform: uppercase;
+                color: var(--bp-ink2);
+            }
+        }
+
+        td:last-child::before { color: var(--bp-read); }
+    }
+}
+
+// ===== Where each one is better =====
+
+.wins {
+    display: grid;
+    gap: .9rem;
+
+    @media (min-width: 46rem) {
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+}
+
+.win {
+    @include bp-card;
+    padding: 1.1rem 1.1rem 1rem;
+    border-top: 6px solid var(--tone);
+
+    h3 {
+        @include heading;
+        font-size: 1.35rem;
+        margin: 0 0 .7rem;
+    }
+
+    ul {
+        margin: 0;
+        padding-left: 1.1rem;
+        display: grid;
+        gap: .55rem;
+    }
+
+    li {
+        line-height: 1.5;
+        font-weight: 500;
+    }
+}
+
+.winThem { --tone: var(--bp-gray); }
+.winUs { --tone: var(--bp-read); }
+
+.together {
+    max-width: 46rem;
+    margin: 1.25rem auto 0;
+    font-weight: 600;
+    line-height: 1.6;
+    color: var(--bp-ink2);
+
+    @media (min-width: $wide) {
+        text-align: center;
+    }
+}
+
+// ===== More comparisons =====
+
+.others {
+    display: grid;
+    gap: .6rem;
+    grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.other {
+    @include bp-press-card;
+    display: grid;
+    gap: .15rem;
+    padding: .85rem 1rem;
+    text-decoration: none;
+    color: inherit;
+
+    b { font-weight: 800; }
+
+    span {
+        font-size: .85rem;
+        font-weight: 600;
+        color: var(--bp-ink2);
+        line-height: 1.4;
+    }
+}
+
+.otherHub {
+    border-color: var(--bp-read-line);
+    background: var(--bp-read-soft);
+
+    b { color: var(--bp-read); }
+}
+
+// ===== Sources =====
+
+.sources {
+    max-width: 46rem;
+    margin: 0 auto;
+    font-size: .85rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+    line-height: 1.6;
+
+    ul {
+        margin: .4rem 0 0;
+        padding-left: 1.1rem;
+    }
+
+    a { color: var(--bp-read); }
+}
+
+// ===== /alternatives hub =====
+
+.jobs {
+    @include bp-card;
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--bp-line);
+    padding: 1rem;
+    display: grid;
+    gap: .6rem;
+    grid-template-columns: 1fr 1fr;
+
+    @media (min-width: 48rem) {
+        grid-template-columns: repeat(4, 1fr);
+        padding: 1.25rem;
+    }
+}
+
+.job {
+    display: grid;
+    align-content: start;
+    gap: .3rem;
+    padding: .9rem;
+    border-radius: 16px;
+    background: var(--tone-soft);
+    text-decoration: none;
+    color: inherit;
+
+    b {
+        @include heading;
+        font-size: 1.15rem;
+        color: var(--tone);
+    }
+
+    span {
+        font-size: .84rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: color-mix(in srgb, var(--foreground) 80%, var(--background));
+    }
+
+    &:hover { outline: 2px solid var(--tone); }
+}
+
+.job_analyzer { --tone: var(--bp-read); --tone-soft: var(--bp-read-soft); }
+.job_translator { --tone: var(--bp-und-d); --tone-soft: var(--bp-und-soft); }
+.job_dictionary { --tone: var(--bp-keep-d); --tone-soft: var(--bp-keep-soft); }
+.job_immersion { --tone: var(--bp-purple-d); --tone-soft: var(--bp-purple-soft); }
+
+.hubTable {
+    a { color: var(--bp-read); font-weight: 800; }
+
+    td:last-child { background: none; font-weight: 500; }
+
+    tr.hubUs th,
+    tr.hubUs td { background: color-mix(in srgb, var(--bp-read) 7%, var(--background)); }
+
+    @media (min-width: 40rem) {
+        tbody th { width: 16%; }
+    }
+}
+
+.group {
+    margin-top: 2rem;
+
+    h3 {
+        @include heading;
+        font-size: 1.5rem;
+        margin: 0 0 .3rem;
+        color: var(--tone);
+    }
+
+    > p {
+        margin: 0 0 .9rem;
+        font-weight: 600;
+        color: var(--bp-ink2);
+    }
+}
+
+.cards {
+    display: grid;
+    gap: .8rem;
+
+    @media (min-width: 46rem) {
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    }
+}
+
+.card {
+    @include bp-card;
+    padding: 1rem 1.1rem;
+    display: grid;
+    gap: .45rem;
+    align-content: start;
+
+    h4 {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+
+    p {
+        margin: 0;
+        line-height: 1.5;
+        font-weight: 500;
+    }
+
+    a {
+        color: var(--bp-read);
+        font-weight: 800;
+        text-decoration: none;
+
+        &:hover { text-decoration: underline; }
+    }
+}
+
+.cardUs {
+    border-color: var(--bp-read-line);
+    background: var(--bp-read-soft);
+}
+
+.cardMeta {
+    font-size: .8rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+}
