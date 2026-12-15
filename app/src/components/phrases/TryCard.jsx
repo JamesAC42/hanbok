@@ -78,7 +78,7 @@ function PasteFirst({ word, lang, picks, source }) {
         <div className={styles.pasteFirst}>
             <p className={styles.pasteFirstQ}>Heard <b lang={lang}>{word}</b> in a show or a song? Paste the whole line.</p>
             <form className={styles.demoForm} onSubmit={submit}>
-                <label htmlFor="live-demo" className={styles.srOnly}>{lang === 'ja' ? 'Japanese' : 'Korean'} sentence to break down</label>
+                <label htmlFor="live-demo" className={styles.srOnly}>{{ ja: 'Japanese', zh: 'Chinese' }[lang] || 'Korean'} sentence to break down</label>
                 <input id="live-demo" lang={lang} className={styles.demoInput} value={text}
                     onChange={(e) => setText(e.target.value)} placeholder="Paste the line here" autoComplete="off" enterKeyHint="go" />
                 <button type="submit" className={styles.demoButton} disabled={!text.trim()}>Break it down</button>

@@ -14,7 +14,7 @@ export const phrasePresets = (examples = [], lang = 'ko') => examples
     .map((ex, i) => ({
         key: `ex${i + 1}`,
         label: tabLabel(ex.en),
-        sentence: ex.words.map((w) => w.parts.map((part) => part.t).join('')).join(lang === 'ja' ? '' : ' '),
+        sentence: ex.words.map((w) => w.parts.map((part) => part.t).join('')).join(lang === 'ja' || lang === 'zh' ? '' : ' '),
         en: ex.en,
         context: ex.context,
         words: ex.words,

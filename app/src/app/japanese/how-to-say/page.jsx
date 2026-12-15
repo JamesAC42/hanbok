@@ -51,7 +51,8 @@ export default function JapaneseHowToSayIndex() {
                         examples with furigana you can tap. Wondering what a word you heard means instead? Try{' '}
                         <Link href="/japanese/phrases">Japanese words</Link>. Need a whole set of words, like numbers or the kana charts? See{' '}
                         <Link href="/japanese-words">Japanese word lists</Link>. For grammar, see the{' '}
-                        <Link href="/japanese/grammar">Japanese grammar list</Link>.
+                        <Link href="/japanese/grammar">Japanese grammar list</Link>. Learning Chinese too? See{' '}
+                        <Link href="/chinese/how-to-say">how to say it in Chinese</Link>.
                     </p>
                 </div>
             </header>

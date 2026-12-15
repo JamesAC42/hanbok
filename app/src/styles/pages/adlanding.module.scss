@@ -68,6 +68,11 @@ $wide: 900px;
     --hero-desk: url('/images/hero/ja-desk.webp');
 }
 
+.sceneZh {
+    --hero-phone: url('/images/hero/zh-phone.webp');
+    --hero-desk: url('/images/hero/zh-desk.webp');
+}
+
 // Phone LCP image. Absolutely positioned so it cannot move the hero (CLS stays
 // 0). Hidden from 43.75rem up, where the desk background takes over.
 .heroPicture {

@@ -17,6 +17,7 @@ import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { jaSayings, getJaSaying, jaSayingHref, CATEGORIES } from '@/content/japanese-how-to-say';
 import { jaPhraseHref } from '@/content/japanese-phrases';
 import { getSaying, sayingHref } from '@/content/how-to-say';
+import { getZhSaying, zhSayingHref } from '@/content/chinese-how-to-say';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import styles from '@/styles/pages/learn.module.scss';
 import al from '@/styles/pages/adlanding.module.scss';
@@ -67,6 +68,7 @@ export default async function JapaneseSayingPage({ params }) {
     const related = (s.related || []).map(getJaSaying).filter(Boolean);
     const phraseLinks = s.ways.filter((w) => w.phrase);
     const korean = getSaying(s.slug);
+    const chinese = getZhSaying(s.slug);
     const { ja } = s.answer;
     const register = s.ways.find((w) => w.ja === ja)?.register || 'any';
 
@@ -196,6 +198,11 @@ export default async function JapaneseSayingPage({ params }) {
                             {korean && (
                                 <p className={al.phraseDek}>
                                     Learning Korean too? Here is <Link href={sayingHref(korean)}>how to say &ldquo;{korean.english}&rdquo; in Korean</Link>.
+                                </p>
+                            )}
+                            {chinese && (
+                                <p className={al.phraseDek}>
+                                    Learning Chinese too? Here is <Link href={zhSayingHref(chinese)}>how to say &ldquo;{chinese.english}&rdquo; in Chinese</Link>.
                                 </p>
                             )}
                         </section>
