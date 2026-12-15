@@ -169,7 +169,7 @@
 }
 
 // Weekly limit popup (components/WeeklyLimitPopup): one-tap plan options.
-.wide { max-width: 32rem; }
+.wide { max-width: 36rem; }
 
 .dealLine { color: var(--bp-rev-d); }
 
@@ -232,4 +232,167 @@
     font-size: .88rem !important;
 
     a { color: var(--bp-purple-d); font-weight: 800; }
+}
+
+// Plan picker (Dec 2026): billing switch, two plan cards, one buy button.
+.billing {
+    display: inline-flex;
+    gap: .25rem;
+    margin: 1rem auto .75rem;
+    padding: .25rem;
+    border-radius: 99px;
+    background: var(--bp-soft);
+    border: 2px solid var(--bp-line);
+
+    button {
+        display: inline-flex;
+        align-items: center;
+        gap: .4rem;
+        padding: .45rem 1rem;
+        border: 0;
+        border-radius: 99px;
+        background: transparent;
+        color: var(--bp-ink2);
+        font-family: var(--font-display);
+        font-size: .9rem;
+        font-weight: 800;
+        cursor: pointer;
+    }
+}
+
+.billingOn {
+    background: var(--background) !important;
+    color: var(--foreground) !important;
+    box-shadow: 0 2px 0 var(--bp-line);
+}
+
+.save {
+    padding: .05rem .4rem;
+    border-radius: 99px;
+    background: var(--bp-keep-soft);
+    color: var(--bp-keep-d, var(--foreground));
+    font-size: .7rem;
+    font-weight: 800;
+}
+
+.plans {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .65rem;
+    margin-bottom: 1rem;
+    text-align: left;
+
+}
+
+.plan {
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+    min-width: 0;
+    padding: .85rem .95rem;
+    border-radius: 16px;
+    border: 2px solid var(--bp-line);
+    box-shadow: 0 4px 0 var(--bp-line);
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-display);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color .15s ease, transform .08s ease;
+
+    &:hover { border-color: var(--bp-purple); }
+    &:focus-visible { outline: 3px solid var(--bp-read-line); outline-offset: 2px; }
+
+    ul {
+        margin: .45rem 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: .25rem;
+    }
+
+    li {
+        position: relative;
+        padding-left: 1.1rem;
+        font-size: .82rem;
+        font-weight: 600;
+        line-height: 1.35;
+        color: var(--bp-ink2);
+
+        &::before { content: '✓'; position: absolute; left: 0; color: var(--bp-purple); font-weight: 800; }
+    }
+}
+
+.planOn {
+    border-color: var(--bp-purple);
+    box-shadow: 0 4px 0 var(--bp-purple-d);
+    background: var(--bp-purple-soft);
+}
+
+.planTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem;
+
+    b { font-size: 1.05rem; font-weight: 800; }
+}
+
+.planTag {
+    padding: .05rem .45rem;
+    border-radius: 99px;
+    background: var(--bp-purple);
+    color: #fff;
+    font-size: .68rem;
+    font-weight: 800;
+    letter-spacing: .03em;
+}
+
+.planPrice {
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1.1;
+
+    small { font-size: .8rem; font-weight: 700; color: var(--bp-ink2); margin-left: .1rem; }
+}
+
+.planBilled {
+    font-size: .78rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+
+    s { margin-right: .15rem; }
+}
+
+.buyButton {
+    @include bp-press(var(--bp-purple), var(--bp-purple-d), #fff, 5px);
+    width: 100%;
+    min-height: 52px;
+    font-size: 1.02rem;
+    white-space: normal;
+}
+
+.linkButton {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bp-purple-d);
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.ctaNote { margin-top: .7rem !important; }
+
+// Phones: keep both plans side by side so the button stays on the first screen.
+@media (max-width: 30rem) {
+    .wide .art { display: none; }
+    .billing { margin: .75rem auto .6rem; button { padding: .4rem .75rem; font-size: .84rem; } }
+    .plans { gap: .5rem; }
+    .plan { padding: .7rem .7rem; li { font-size: .76rem; padding-left: .95rem; } }
+    .planPrice { font-size: 1.3rem; small { font-size: .7rem; } }
+    .planBilled { font-size: .72rem; }
 }
