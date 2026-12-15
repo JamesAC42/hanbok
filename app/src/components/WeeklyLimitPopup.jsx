@@ -56,7 +56,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
     }, [trialDays, touched]);
 
     useEffect(() => {
-        const saved = readWaitingSentence();
+        const saved = readWaitingSentence(user?.userId);
         setWaiting(saved);
         track('limit_hit', { type: 'sentence-analyses', trialOffered: trialDays ? 1 : 0, waiting: saved ? 1 : 0 });
         let cancelled = false;
@@ -119,7 +119,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
                     <div className={styles.waiting}>
                         <span className={styles.waitingLabel}>Your sentence is waiting</span>
                         <p className={styles.waitingText} lang={waiting.language || undefined}>{waiting.text}</p>
-                        <span className={styles.waitingNote}>Upgrade and we&apos;ll break it down as soon as you&apos;re back.</span>
+                        <span className={styles.waitingNote}>Upgrade and it&apos;ll be ready to break down when you&apos;re back.</span>
                     </div>
                 )}
                 <p className={styles.subText}>
