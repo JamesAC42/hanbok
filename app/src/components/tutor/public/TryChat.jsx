@@ -100,7 +100,7 @@ export default function TryChat({ prefill, onLanguage }) {
     // While the answer streams in, keep the question at the top of the chat so
     // the answer is read from its start. Stops once the visitor scrolls.
     useEffect(() => {
-        if (state !== 'asking' || !bodyRef.current || !followRef.current) return;
+        if ((state !== 'asking' && state !== 'done') || !bodyRef.current || !followRef.current) return;
         const q = bodyRef.current.querySelector('[data-asked]');
         if (q) bodyRef.current.scrollTop = Math.max(0, q.offsetTop - 12);
     }, [asked, answer, state]);
