@@ -1084,6 +1084,8 @@ async function startServer() {
     require('./services/lyricAutoPublish').startLyricAutoPublishScheduler();
     // Ends no-card Plus trials that have run out (AUTO_TRIAL_ENABLED grants them)
     startAutoTrialExpiry(getDb);
+    // Hourly: deletes the text of free tutor questions nobody claimed in a day
+    require('./services/tutorTryCleanup').startTutorTryCleanup();
     
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
