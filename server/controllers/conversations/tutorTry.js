@@ -17,9 +17,8 @@ const { getDb } = require('../../database');
 const { clientIp } = require('../../utils/authRateLimit');
 const { logTutorEvent } = require('../../lib/tutorEvents');
 const SupportedLanguages = require('../../supported_languages');
+const { tutorModelConfig } = require('../../llm/tutorModel');
 
-// The server picks the model, same as the Tutor page.
-const TUTOR_MODEL = 'openai';
 const MAX_QUESTION = 300;
 const CLAIM_HOURS = 24;
 
@@ -171,7 +170,6 @@ async function askTry(req, res) {
             language,
             'en',
             null,
-            TUTOR_MODEL,
             [],
             (chunk) => {
                 if (firstChunkMs === null) firstChunkMs = Date.now() - started;
@@ -179,7 +177,7 @@ async function askTry(req, res) {
             },
             async (answer) => {
                 const replyMs = Date.now() - started;
-                await db.collection('tutor_tries').updateOne({ tryId }, { $set: { answer, replyMs, firstChunkMs } });
+                await db.collection('tutor_tries').updateOne({ tryId }, { $set: { answer, replyMs, firstChunkMs, model: tutorModelConfig().model } });
                 // A free account's question goes straight into its chats.
                 const conversationId = account ? await saveTryAsConversation(db, tryId, account).catch((error) => {
                     console.error('tutor try save', error);
@@ -216,7 +214,7 @@ const claimedConversation = ({ tryDoc, user, conversationId, userMessageId, aiMe
         },
         messages: [
             { messageId: userMessageId, conversationId, role: 'user', content: tryDoc.question, timestamp: tryDoc.createdAt },
-            { messageId: aiMessageId, conversationId, role: 'assistant', content: tryDoc.answer, timestamp: new Date(tryDoc.createdAt.getTime() + (tryDoc.replyMs || 0)) },
+            { messageId: aiMessageId, conversationId, role: 'assistant', content: tryDoc.answer, timestamp: new Date(tryDoc.createdAt.getTime() + (tryDoc.replyMs || 0)), ...(tryDoc.model ? { model: tryDoc.model } : {}) },
         ],
     };
 };
