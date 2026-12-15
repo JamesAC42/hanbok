@@ -854,6 +854,12 @@ app.post('/api/conversations/:conversationId/messages/stream', isAuthenticated, 
 });
 
 // Tutor feedback: 👍/👎 on replies, the occasional rating, and the event log (admin Tutor tab)
+// One free question to Horang from the signed-out /tutor page (tutorTry.js).
+const tutorTry = require('./controllers/conversations/tutorTry');
+app.get('/api/tutor/try', tutorTry.tryStatus);
+app.post('/api/tutor/try', tutorTry.askTry);
+app.post('/api/tutor/try/claim', isAuthenticated, tutorTry.claimTry);
+
 const tutorFeedback = require('./controllers/conversations/tutorFeedback');
 app.post('/api/conversations/:conversationId/messages/:messageId/feedback', isAuthenticated, tutorFeedback.messageFeedback);
 app.post('/api/conversations/:conversationId/feedback', isAuthenticated, tutorFeedback.conversationFeedback);

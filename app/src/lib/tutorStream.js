@@ -3,8 +3,19 @@
 // so far after every chunk (the server sends only the new text each time). Resolves with the finished reply
 // ({ messageId, content, askRating }) and throws on any error event.
 export async function streamTutorReply(conversationId, body, { onText, signal } = {}) {
+    return postTutorStream(`/api/conversations/${conversationId}/messages/stream`, body, { onText, signal });
+}
+
+// The signed-out page's one free question (POST /api/tutor/try). Same events;
+// the finished reply also carries tryId, for the claim after sign-up. A refusal
+// (already used, daily cap) throws with err.reason set.
+export async function streamTutorTry(body, { onText, signal } = {}) {
+    return postTutorStream('/api/tutor/try', body, { onText, signal });
+}
+
+async function postTutorStream(url, body, { onText, signal } = {}) {
     const failed = 'Horangi could not answer just now. Try again in a moment.';
-    const res = await fetch(`/api/conversations/${conversationId}/messages/stream`, {
+    const res = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'text/event-stream' },
         credentials: 'include',
@@ -13,7 +24,9 @@ export async function streamTutorReply(conversationId, body, { onText, signal } 
     });
     if (!res.ok || !res.body) {
         const data = await res.json().catch(() => ({}));
-        throw new Error(data.message || data.error?.message || data.error || failed);
+        const err = new Error(data.message || data.error?.message || data.error || failed);
+        if (data.reason) err.reason = data.reason;
+        throw err;
     }
 
     const reader = res.body.getReader();

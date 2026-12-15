@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { startCheckout, takePendingCheckout } from '@/lib/checkout';
+import { startCheckout, takePendingCheckoutInfo } from '@/lib/checkout';
 import styles from '@/styles/components/pendingsaves.module.scss';
 
 // Someone picked a plan on /pricing while signed out and was sent to sign up.
@@ -13,12 +13,12 @@ export default function ResumeCheckout() {
 
     useEffect(() => {
         if (!user?.userId) return;
-        const priceId = takePendingCheckout();
-        if (!priceId) return;
+        const pending = takePendingCheckoutInfo();
+        if (!pending) return;
         const paying = user.tier > 0 && !user.plusTrialEndsAt;
         if (paying) return;
         setBusy(true);
-        startCheckout(priceId, { resumed: true }).then((ok) => { if (!ok) setBusy(false); });
+        startCheckout(pending.priceId, { resumed: true, where: pending.where }).then((ok) => { if (!ok) setBusy(false); });
     }, [user?.userId]);
 
     if (!busy) return null;
