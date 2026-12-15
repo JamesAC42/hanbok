@@ -243,3 +243,21 @@ test('next: a sentence in their language, linked into the analyzer', () => {
     const first = renderEmail('next', { name: 'x', userId: 1, secret: SECRET, data: { count: 0, sentence } });
     assert.ok(first.text.includes('to start with'));
 });
+
+test('enabledTypes: LIFECYCLE_EMAIL_TYPES picks which emails send', () => {
+    const { enabledTypes } = require('../services/lifecycleEmails');
+    assert.deepStrictEqual(enabledTypes({}), ['limit', 'next', 'day3', 'winback']);
+    assert.deepStrictEqual(enabledTypes({ LIFECYCLE_EMAIL_TYPES: '' }), ['limit', 'next', 'day3', 'winback']);
+    assert.deepStrictEqual(enabledTypes({ LIFECYCLE_EMAIL_TYPES: 'next, day3,limit' }), ['limit', 'next', 'day3']);
+    assert.deepStrictEqual(enabledTypes({ LIFECYCLE_EMAIL_TYPES: 'next,bogus' }), ['next']);
+});
+
+test('run sends only the enabled types', async () => {
+    const users = [freeUser({ userId: 1, email: 'u1@example.com', dateCreated: daysAgo(4) })];
+    const db = fakeDb({ users, sentences: [{ userId: 1, dateCreated: daysAgo(1) }] });
+    const sent = [];
+    const summary = await runLifecycleEmails({ db, now: NOW, delayMs: 0, secret: SECRET, types: ['next', 'limit'], send: async (m) => sent.push(m.to) });
+    assert.deepEqual(sent, []);
+    assert.equal(summary.day3, 0);
+    assert.equal(users[0].lifecycleEmails, undefined, 'nothing claimed for a paused type');
+});
