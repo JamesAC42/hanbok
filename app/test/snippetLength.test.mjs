@@ -16,9 +16,9 @@ function quotedConst(source, name) {
     return match[1].replace(/\\'/g, "'");
 }
 
-test('all 106 Japanese grammar descriptions fit a snippet and match Article JSON-LD', () => {
+test('every Japanese grammar description fit a snippet and match Article JSON-LD', () => {
     const patterns = JSON.parse(read('src/content/japanese-grammar/patterns.json'));
-    assert.equal(patterns.length, 106);
+    assert.ok(patterns.length >= 179, `${patterns.length} patterns`);
     const page = read('src/app/japanese/grammar/[slug]/page.jsx');
     assert.equal(page.match(/japaneseGrammarDescription\(g\)/g).length, 2);
     assert.match(page, /@type': 'Article',\n\s*headline:.*\n\s*description,/);

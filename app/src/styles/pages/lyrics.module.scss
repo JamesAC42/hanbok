@@ -1464,6 +1464,218 @@
     }
 }
 
+// ===== Lyrics that follow the song (2026-12-15) =====
+// SyncedPlayer: thumbnail until pressed, then YouTube's player in .syncFrame.
+.syncFrame {
+    position: absolute;
+    inset: 0;
+
+    iframe, > div { display: block; width: 100%; height: 100%; border: 0; }
+}
+
+.syncStart {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+
+    img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: .9;
+        transition: opacity .15s ease;
+    }
+
+    &:hover img, &:focus-visible img { opacity: 1; }
+}
+
+.syncBar {
+    display: flex;
+    flex-wrap: wrap;
+    @media (max-width: 600px) { flex-wrap: nowrap; }
+    align-items: center;
+    justify-content: space-between;
+    gap: .35rem .75rem;
+    min-height: 1.6rem;
+    font-family: var(--font-display);
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+}
+
+.syncLive {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    color: var(--foreground);
+    font-weight: 800;
+
+    &::before {
+        content: '';
+        width: .55rem;
+        height: .55rem;
+        border-radius: 50%;
+        background: var(--bp-pink);
+    }
+}
+
+.syncNudge {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+
+    button {
+        padding: .2rem .6rem;
+        border: 2px solid var(--bp-line);
+        border-radius: 99px;
+        background: var(--background);
+        color: var(--foreground);
+        font: inherit;
+        font-weight: 800;
+        cursor: pointer;
+
+        &:hover { border-color: var(--bp-pink); }
+    }
+
+    em { font-style: normal; color: var(--t-pink); }
+
+    // phones: one short row under the video
+    @media (max-width: 600px) {
+        button { padding: .15rem .55rem; }
+    }
+}
+
+.syncNudgeLabel {
+    @media (max-width: 600px) { display: none; }
+}
+
+// Phones and tablets: the player rides on top of the lyrics. Wide screens
+// have it in the side rail, so this one is hidden there.
+.sheetPlayer {
+    position: sticky;
+    top: calc(4.5rem + 2px); // under the site header
+    z-index: 5;
+    margin: 0 -.25rem 1rem;
+    padding: .5rem .25rem .4rem;
+    background: var(--background);
+
+    .syncBar { margin-top: .4rem; }
+
+    @media (max-width: 600px) { top: calc(4rem + 2px); }
+    @media (min-width: 1080px) { display: none; }
+}
+
+.sheetTools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem 1rem;
+    margin: 0 0 .9rem;
+
+    .sheetHint { margin: 0; }
+}
+
+.sheetToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    padding: .35rem .8rem;
+    border: 2px solid var(--bp-line);
+    border-radius: 99px;
+    background: var(--background);
+    color: var(--bp-ink2);
+    font-family: var(--font-display);
+    font-size: .85rem;
+    font-weight: 800;
+    cursor: pointer;
+
+    // a small on/off switch
+    &::before {
+        content: '';
+        width: 1.75rem;
+        height: 1rem;
+        border-radius: 99px;
+        background: radial-gradient(circle at .5rem 50%, #fff 0 .3rem, transparent .32rem), var(--bp-line);
+        transition: background .15s ease;
+    }
+
+    &.sheetToggleOn {
+        color: var(--foreground);
+
+        &::before {
+            background: radial-gradient(circle at 1.25rem 50%, #fff 0 .3rem, transparent .32rem), var(--bp-pink);
+        }
+    }
+}
+
+// Romanized Korean under each line, in Latin type so it reads as a guide.
+.lineRoman {
+    display: block;
+    margin-top: .05rem;
+    font-family: var(--font-display);
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.35;
+    letter-spacing: .01em;
+    color: var(--bp-ink2);
+    opacity: .85;
+    white-space: normal;
+}
+
+// The line being sung right now.
+.lyricsRow.rowSung {
+    .originalColumn, .translationColumn {
+        opacity: 1;
+        background: color-mix(in srgb, var(--bp-pink) 12%, var(--background));
+    }
+
+    .translationColumn { color: var(--foreground); }
+}
+
+.lineSung {
+    .lineContent { color: var(--t-pink); font-weight: 700; }
+    .lineRoman { color: var(--t-pink); opacity: 1; }
+}
+
+.sheetPlaying .lyricsRow:not(.rowSung) .originalColumn { opacity: .78; }
+
+// While the song plays, line numbers become "play from here" buttons.
+.lineJump {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    align-self: center;
+    border: 0;
+    background: none;
+    color: var(--bp-ink2);
+    cursor: pointer;
+
+    svg { padding: .2rem; border-radius: 50%; box-sizing: content-box; }
+
+    &:hover svg, &:focus-visible svg { background: var(--bp-pink); color: #fff; }
+}
+
+.songOver {
+    display: block;
+    margin: 1.25rem 0 0;
+    padding: .8rem 1rem;
+    border: 2px solid var(--bp-pink);
+    border-radius: 14px;
+    background: var(--lyr-tint, rgba(255, 92, 141, .08));
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-decoration: none;
+
+    b { color: var(--t-pink); font-weight: 800; }
+}
+
 // Artist hubs. Lengths are rem so a phone zoom does not leave a pixel grid.
 .artistHubs {
     margin: 0 0 1.75rem;

@@ -251,3 +251,45 @@
     font-weight: 600;
     color: var(--bp-ink2);
 }
+
+// Fill-the-gap questions: the sung line with a blank, the English under it.
+.gapLine {
+    margin: 0.2rem 0 0.35rem;
+    font-family: var(--font-kr-serif);
+    font-size: 1.7rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--foreground);
+    word-break: keep-all;
+
+    @media (max-width: 480px) { font-size: 1.35rem; }
+}
+
+.gap {
+    display: inline-block;
+    min-width: 4.5rem;
+    margin: 0 0.25rem;
+    padding: 0 0.4rem;
+    border-bottom: 3px solid var(--bp-und);
+    color: var(--bp-und);
+    text-align: center;
+    vertical-align: baseline;
+    min-height: 1.2em;
+}
+
+.gapFilled {
+    border-bottom-color: var(--bp-keep);
+    color: var(--foreground);
+}
+
+.gapEn {
+    margin: 0 0 1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
+
+.choiceKo {
+    font-family: var(--font-kr-serif);
+    font-size: 1.25rem;
+}
