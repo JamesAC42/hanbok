@@ -13,6 +13,7 @@ import { Cast, SpeakSpotlight, NewFeatures } from '@/components/landing/Showcase
 import { apiGet, JsonLd } from '@/lib/seo';
 import { HOME_DESCRIPTION, homeJsonLd } from '@/lib/structuredData';
 import { REVIEWS } from '@/lib/reviews';
+import { FREE_WEEKLY } from '@/lib/freePlan';
 
 export const metadata = {
     // absolute: the landing title shouldn't get the "| Hanbok" suffix
@@ -57,7 +58,7 @@ const QUOTES = REVIEWS;
 const FAQ = [
     {
         q: 'Is Hanbok free?',
-        a: 'Yes. A free account breaks down 5 sentences a week and includes flashcards, song lyrics and 5 minutes of Speak a week. New accounts can also try Plus free for 7 days. Paid plans start at $4 a month for unlimited sentences.',
+        a: `Yes. A free account breaks down ${FREE_WEEKLY} sentences a week and includes flashcards, song lyrics and 5 minutes of Speak a week. New accounts can also try Plus free for 7 days. Paid plans start at $4 a month for unlimited sentences.`,
     },
     {
         q: 'Which languages can I learn?',
@@ -284,7 +285,7 @@ export default async function Home() {
                             <span className={styles.planName}>Free</span>
                             <strong>$0</strong>
                             <ul>
-                                <li>5 sentences a week</li>
+                                <li>{FREE_WEEKLY} sentences a week</li>
                                 <li>Flashcards, song lyrics and phrases</li>
                                 <li>5 minutes of Speak a week</li>
                             </ul>

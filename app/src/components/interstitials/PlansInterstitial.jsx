@@ -7,6 +7,7 @@ import { PLAN_PRICES, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmoun
 import { startCheckout, PRICE_IDS } from '@/lib/checkout';
 import InterstitialFrame from './InterstitialFrame';
 import styles from '@/styles/components/interstitials.module.scss';
+import { FREE_WEEKLY } from '@/lib/freePlan';
 
 const PLANS = [
     {
@@ -111,9 +112,9 @@ const PlansInterstitial = ({ deal, monthly = null, trial, trialEnded = false, on
         ? 'Your free week of Plus is over'
         : deal ? `${dealAmountLabel(deal)} a year of Hanbok` : 'Study without limits';
     const subtitle = trialEnded && deal
-        ? `You're back on the free plan, with 5 breakdowns a week. As a thank-you for trying Plus, keep it for ${formatPrice(plusDeal)} ${dealDurationLabel(deal)} instead of ${formatPrice(PLAN_PRICES.plus.yearly)}.`
+        ? `You're back on the free plan, with ${FREE_WEEKLY} breakdowns a week. As a thank-you for trying Plus, keep it for ${formatPrice(plusDeal)} ${dealDurationLabel(deal)} instead of ${formatPrice(PLAN_PRICES.plus.yearly)}.`
         : trialEnded
-        ? `You're back on the free plan, with 5 breakdowns a week. Keep Plus from ${perMonth(PLAN_PRICES.plus.yearly)} a month on a yearly plan, and everything you saved stays put.`
+        ? `You're back on the free plan, with ${FREE_WEEKLY} breakdowns a week. Keep Plus from ${perMonth(PLAN_PRICES.plus.yearly)} a month on a yearly plan, and everything you saved stays put.`
         : deal
         ? `Get Plus for ${formatPrice(plusDeal)} ${dealDurationLabel(deal)} instead of ${formatPrice(PLAN_PRICES.plus.yearly)}.`
         : trial

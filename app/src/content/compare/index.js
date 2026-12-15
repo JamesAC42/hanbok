@@ -1,3 +1,5 @@
+import { FREE_WEEKLY } from '../../lib/freePlan.js';
+
 // Comparison pages: /vs/<slug> for each tool learners weigh against Hanbok, and
 // the /alternatives hub. Chosen from what ChatGPT and Gemini name when learners
 // ask for sentence tools (Dec 2026 run, /mnt/project-files/aeo/2026-12-14/).
@@ -30,7 +32,7 @@ export const ROWS = [
     { key: 'photos', label: 'Text from photos', us: 'Yes, on Plus' },
     { key: 'course', label: 'Lessons', us: 'Short guides and grammar practice, but no step-by-step course' },
     { key: 'platforms', label: 'Where it runs', us: 'Web, a phone app you install from the browser, Chrome extension' },
-    { key: 'free', label: 'Free plan', us: '5 breakdowns a week, flashcards and song lyrics' },
+    { key: 'free', label: 'Free plan', us: `${FREE_WEEKLY} breakdowns a week, flashcards and song lyrics` },
     { key: 'price', label: 'Paid plans', us: 'Basic $4 a month, Plus $10 a month or $99 a year, Lifetime Plus $199' },
 ];
 
@@ -229,7 +231,7 @@ export const competitors = [
         },
         faq: [
             { q: 'Is Migaku worth it for Korean?', a: 'If you watch a lot of Korean shows on a computer and like building flashcard decks, it can be. If you mainly want to understand the sentences you come across, a sentence analyzer does that for less, and Hanbok has a free plan to try first.' },
-            { q: 'Does Migaku have a free plan?', a: 'No. Migaku is a paid subscription at $10 a month or $96 a year (its Chrome listing mentions a 10-day trial). Hanbok has a free plan with 5 breakdowns a week, and Basic is $4 a month.' },
+            { q: 'Does Migaku have a free plan?', a: `No. Migaku is a paid subscription at $10 a month or $96 a year (its Chrome listing mentions a 10-day trial). Hanbok has a free plan with ${FREE_WEEKLY} breakdowns a week, and Basic is $4 a month.` },
             { q: 'Can I use Hanbok and Migaku together?', a: 'Yes. Watch with Migaku and paste any line that confuses you into Hanbok for the full breakdown.' },
         ],
         sources: [
