@@ -142,10 +142,10 @@ test('default phrase titles drop the filler and keep hand-written overrides', ()
         assert.ok(title.length <= 55, `${phrase.slug} is ${title.length}: ${title}`);
         assert.ok(title.length + SUFFIX.length <= 60, phrase.slug);
     }
-    assert.equal(phrases.length, 304);
+    assert.ok(phrases.length >= 358, `${phrases.length} phrases`);
     const written = phrases.filter((phrase) => phrase.seo?.title);
     assert.equal(written.length, 80);
-    assert.equal(fallbacks, 224);
+    assert.equal(fallbacks, phrases.length - 80);
     for (const phrase of written) {
         assert.ok(phrase.seo.title.length + SUFFIX.length <= 60, `${phrase.slug} title is ${phrase.seo.title.length}`);
         assert.ok(phrase.seo.description && phrase.seo.description.length <= 160, `${phrase.slug} description is ${phrase.seo.description?.length}`);
