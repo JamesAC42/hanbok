@@ -6,6 +6,7 @@ import { wordLists, wordListHref } from '@/content/korean-words';
 import { patterns, patternHref } from '@/content/grammar';
 import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
+import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
 import { competitors, compareHref, ONE_LINER } from '@/content/compare';
 
 // /llms.txt (llmstxt.org): a plain-text map of the site for AI assistants and
@@ -74,6 +75,11 @@ export function GET() {
         'What common Japanese words, honorifics and anime expressions mean, with usage notes and examples with furigana.',
         link('All Japanese words', '/japanese/phrases'),
         ...jaPhrases.map((p) => link(`What does ${p.ja} (${p.roman}) mean? ${p.meaning}`, jaPhraseHref(p))),
+        '',
+        `## How to say it in Japanese (${jaSayings.length} pages)`,
+        'Everyday things to say in Japanese, each with the casual, polite and formal versions and examples with furigana.',
+        link('All "How to say it in Japanese" pages', '/japanese/how-to-say'),
+        ...jaSayings.map((s) => link(`How to say "${s.english}" in Japanese: ${s.answer.ja} (${s.answer.roman})`, jaSayingHref(s))),
         '',
         `## Korean words and slang explained (${phrases.length} pages)`,
         'What common Korean words, slang and texting abbreviations mean, with usage notes and examples.',
