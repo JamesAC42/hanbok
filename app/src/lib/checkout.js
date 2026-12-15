@@ -26,23 +26,35 @@ const PENDING_KEY = 'hanbok_pending_checkout';
 const PENDING_MAX_AGE_MS = 30 * 60 * 1000;
 
 // lifetime: the lifetime price comes from the server (LIFETIME_PRICE_ID), so it isn't in PRICE_IDS.
-export const rememberCheckout = (priceId, { lifetime = false } = {}) => {
-    try { localStorage.setItem(PENDING_KEY, JSON.stringify({ priceId, at: Date.now(), ...(lifetime && { lifetime: true }) })); } catch {}
+// `where`: the page or button it came from, saved on the Stripe session as
+// checkoutPlacement (e.g. 'tutorPage'), so a payer can be traced to it.
+export const rememberCheckout = (priceId, { lifetime = false, where } = {}) => {
+    try {
+        localStorage.setItem(PENDING_KEY, JSON.stringify({
+            priceId,
+            at: Date.now(),
+            ...(lifetime && { lifetime: true }),
+            ...(typeof where === 'string' && where && { where: where.slice(0, 40) }),
+        }));
+    } catch {}
 };
 
-// The remembered plan if it's recent, and forgets it either way.
-export const takePendingCheckout = () => {
+// The remembered plan ({ priceId, where }) if it's recent, and forgets it either way.
+export const takePendingCheckoutInfo = () => {
     try {
         const raw = localStorage.getItem(PENDING_KEY);
         localStorage.removeItem(PENDING_KEY);
         const pending = raw ? JSON.parse(raw) : null;
         const known = PLAN_BY_PRICE_ID[pending?.priceId] || (pending?.lifetime && /^price_\w+$/.test(pending.priceId));
         if (!pending?.priceId || !known) return null;
-        return Date.now() - pending.at <= PENDING_MAX_AGE_MS ? pending.priceId : null;
+        if (Date.now() - pending.at > PENDING_MAX_AGE_MS) return null;
+        return { priceId: pending.priceId, where: typeof pending.where === 'string' ? pending.where : undefined };
     } catch {
         return null;
     }
 };
+
+export const takePendingCheckout = () => takePendingCheckoutInfo()?.priceId ?? null;
 
 // Sends a signed-in user straight to Stripe Checkout. Returns false if the
 // session couldn't be created, so the caller can fall back to /pricing.

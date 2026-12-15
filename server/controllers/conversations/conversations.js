@@ -1137,6 +1137,7 @@ async function addMessageStream(req, res) {
 }
 
 module.exports = {
+  getNextSequence,
   createConversation,
   addMessage,
   addMessageStream,
