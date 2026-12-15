@@ -48,7 +48,8 @@ export default function JapanesePhrasesIndex() {
                     <h1 className={styles.title}>What does that Japanese word mean?</h1>
                     <p className={styles.dek}>
                         The {jaPhrases.length} words you keep hearing in anime, songs and everyday Japanese, explained in plain
-                        English with real examples. For grammar, see the <Link href="/japanese/grammar">Japanese grammar list</Link>.
+                        English with real examples. Want to say something instead? See{' '}
+                        <Link href="/japanese/how-to-say">how to say it in Japanese</Link>. For grammar, see the <Link href="/japanese/grammar">Japanese grammar list</Link>.
                     </p>
                 </div>
             </header>
