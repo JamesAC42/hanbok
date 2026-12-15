@@ -40,18 +40,37 @@ healthy() {
 
 run_tag() { HANBOK_TAG="$1" docker compose up -d --remove-orphans; }
 
+# Deletes Hanbok images except the tags given here and the ones prod or staging
+# on this server runs or would roll back to (.tag, .tag-prev). Builds used to
+# stay 7 days; at about 10 deploys a day they filled the disk (Dec 15 2026).
+trim_images() {
+  local keep=" $* " f image
+  for f in /srv/hanbok/.tag /srv/hanbok/.tag-prev /srv/hanbok-staging/.tag /srv/hanbok-staging/.tag-prev; do
+    if [ -r "$f" ]; then keep+="$(cat "$f") "; fi
+  done
+  docker image ls --format '{{.Repository}}:{{.Tag}}' \
+    | { grep -E '^ghcr\.io/jamesac42/hanbok-(api|app):[0-9a-f]{40}$' || true; } \
+    | while read -r image; do
+        if [[ "$keep" != *" ${image##*:} "* ]]; then docker image rm "$image" >/dev/null 2>&1 || true; fi
+      done
+  docker image prune -f >/dev/null 2>&1 || true
+}
+
 current="$(cat .tag 2>/dev/null || true)"
 
 case "$action" in
   deploy)
     [[ "$sha" =~ ^[0-9a-f]{40}$ && -z "${extra:-}" ]] || { echo "usage: deploy <40-char sha>" >&2; exit 2; }
     log "deploying ${sha:0:7} (was ${current:0:7})"
+    # room for the new images; the running and rollback ones stay
+    trim_images "$current" "$(cat .tag-prev 2>/dev/null || true)"
     HANBOK_TAG="$sha" docker compose pull -q
     run_tag "$sha"
     if healthy; then
       [ -n "$current" ] && [ "$current" != "$sha" ] && echo "$current" > .tag-prev
       echo "$sha" > .tag
       log "live on ${sha:0:7}"
+      trim_images "$sha" "$current"
       docker image prune -af --filter "until=168h" >/dev/null || true
     else
       log "health check failed on ${sha:0:7}"
