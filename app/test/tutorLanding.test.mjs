@@ -106,3 +106,47 @@ test('the hint script hides the page only for people who get the app', async () 
     assert.equal(run({ hint: 'free', tryStash: '{}' }), true);
 });
 
+
+test('the saved free question survives a failed claim and is claimed on retry', async () => {
+    const store = new Map();
+    globalThis.localStorage = {
+        getItem: (k) => (store.has(k) ? store.get(k) : null),
+        setItem: (k, v) => store.set(k, String(v)),
+        removeItem: (k) => store.delete(k),
+    };
+    const answers = [];
+    const calls = [];
+    globalThis.fetch = async (url, init) => {
+        calls.push(JSON.parse(init.body).tryId);
+        const next = answers.shift();
+        if (next === 'network') throw new Error('offline');
+        return { ok: next.status === 200, status: next.status, json: async () => next.body };
+    };
+    try {
+        const { rememberTutorTry, hasTutorTry, claimTutorTry } = await import('../src/lib/tutorTry.js');
+        const tryId = 'b'.repeat(24);
+        rememberTutorTry(tryId);
+        const fast = { delays: [0] };
+
+        // Server error, then offline, then busy: nothing lost.
+        answers.push({ status: 500, body: {} }, 'network', { status: 409, body: { busy: true } });
+        assert.equal(await claimTutorTry(fast), null);
+        assert.equal(calls.length, 3);
+        assert.equal(hasTutorTry(), true, 'kept for the next visit');
+
+        // Next visit: it works, and the question is cleared.
+        answers.push({ status: 200, body: { conversationId: 77 } });
+        assert.equal(await claimTutorTry(fast), 77);
+        assert.equal(hasTutorTry(), false);
+        assert.deepEqual(calls, [tryId, tryId, tryId, tryId]);
+
+        // A 200 with nothing to claim (expired, someone else's) also clears it.
+        rememberTutorTry(tryId);
+        answers.push({ status: 200, body: { conversationId: null } });
+        assert.equal(await claimTutorTry(fast), null);
+        assert.equal(hasTutorTry(), false);
+    } finally {
+        delete globalThis.localStorage;
+        delete globalThis.fetch;
+    }
+});

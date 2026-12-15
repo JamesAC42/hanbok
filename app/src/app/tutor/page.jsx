@@ -110,7 +110,8 @@ export default function TutorPage() {
   useEffect(() => {
     if (!user?.userId || !hasTutorTry()) return;
     claimTutorTry().then((conversationId) => {
-      track('tutor_try_claim', { ok: !!conversationId });
+      // kept: it failed and stays saved in this browser for the next visit.
+      track('tutor_try_claim', { ok: !!conversationId, kept: !conversationId && hasTutorTry() });
       if (!conversationId) return;
       const url = new URL(window.location);
       url.searchParams.set('conversation', String(conversationId));

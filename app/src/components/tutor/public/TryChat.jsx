@@ -87,8 +87,13 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
             setAnswer(done.content);
             // Signed out: kept for the claim after sign-up. A free account's
             // answer is already a chat in that account.
-            if (account) setChatId(done.conversationId || null);
-            else rememberTutorTry(done.tryId);
+            if (account) {
+                setChatId(done.conversationId || null);
+                // The save didn't go through: kept here so /tutor saves it on the way in.
+                if (!done.conversationId) rememberTutorTry(done.tryId);
+            } else {
+                rememberTutorTry(done.tryId);
+            }
             setState('done');
             track('tutor_try_answer', { lang, seconds: Math.round((Date.now() - started) / 1000), account: account ? 'free' : 'none' });
         } catch (e) {

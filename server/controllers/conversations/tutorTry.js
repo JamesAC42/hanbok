@@ -5,10 +5,20 @@
 // Free accounts (they can't start blank chats) get one too, per account
 // instead of per IP, and it is saved straight into their chats.
 //
+// What tutor_tries keeps, and for how long:
+//   - the question and answer text: until the try is saved as a chat (then it
+//     lives only in that account's chat) or, if nobody claims it, until the
+//     one-day claim window ends (scrubUnclaimedTries, run hourly by
+//     services/tutorTryCleanup.js);
+//   - the IP address (and the account id for a free account's try): until a
+//     TTL index deletes the whole record TRY_TTL_DAYS after it was asked. The
+//     once-a-week limit needs them for that long, so TUTOR_TRY_DAYS can't go
+//     past TRY_TTL_DAYS - 1.
+//
 // Flags (server/config/flags.<target>.env):
 //   TUTOR_TRY_ENABLED   'false' turns the free question off (default on)
 //   TUTOR_TRY_DAILY_CAP free questions answered per UTC day, site-wide (default 200)
-//   TUTOR_TRY_DAYS      window for the per-IP limit, in days (default 7)
+//   TUTOR_TRY_DAYS      window for the per-IP limit, in days (default 7, at most 7)
 //   TUTOR_TRY_PER_IP    free questions per IP in that window (default 1)
 //   TUTOR_TRY_FREE_ACCOUNTS 'false' stops free accounts getting one (default on)
 //   TUTOR_TRY_PER_ACCOUNT   free questions per free account in that window (default 1)
@@ -21,6 +31,11 @@ const { tutorModelConfig } = require('../../llm/tutorModel');
 
 const MAX_QUESTION = 300;
 const CLAIM_HOURS = 24;
+const HOUR_MS = 60 * 60 * 1000;
+// Whole try records (with the IP) are deleted this many days after they were asked.
+const TRY_TTL_DAYS = 8;
+// A claim that crashed mid-save frees the try again after this long.
+const CLAIM_LOCK_MS = 60 * 1000;
 
 const intFlag = (name, fallback) => {
     const n = parseInt(process.env[name], 10);
@@ -30,7 +45,7 @@ const intFlag = (name, fallback) => {
 const tryConfig = () => ({
     enabled: String(process.env.TUTOR_TRY_ENABLED || '').toLowerCase() !== 'false',
     dailyCap: intFlag('TUTOR_TRY_DAILY_CAP', 200),
-    days: Math.max(1, intFlag('TUTOR_TRY_DAYS', 7)),
+    days: Math.min(TRY_TTL_DAYS - 1, Math.max(1, intFlag('TUTOR_TRY_DAYS', 7))),
     perIp: Math.max(1, intFlag('TUTOR_TRY_PER_IP', 1)),
     freeAccounts: String(process.env.TUTOR_TRY_FREE_ACCOUNTS || '').toLowerCase() !== 'false',
     perAccount: Math.max(1, intFlag('TUTOR_TRY_PER_ACCOUNT', 1)),
@@ -219,31 +234,111 @@ const claimedConversation = ({ tryDoc, user, conversationId, userMessageId, aiMe
     };
 };
 
-// Turns an answered, unclaimed try into a conversation owned by `user`, once.
-// Resolves the new conversationId, or null when there is nothing to claim.
-async function saveTryAsConversation(db, tryId, user) {
+const withoutKey = (doc, key) => {
+    const { [key]: _drop, ...rest } = doc;
+    return rest;
+};
+
+// Thrown when another request is saving the same try right now; the caller
+// should try again in a moment (the claim endpoint answers 409).
+class TryBusyError extends Error {
+    constructor() {
+        super('This free question is being saved right now.');
+        this.code = 'TRY_BUSY';
+    }
+}
+
+// Turns an answered try into a conversation owned by `user`, exactly once, and
+// can be retried after any failure:
+//   - a try already saved for this account resolves to that same chat;
+//   - a short lock (claimLock) keeps two requests from saving it at once;
+//   - the ids are reserved once and kept on the try (claimIds), and the chat and
+//     messages are upserted by those ids, so a retry after a half-finished save
+//     finishes it instead of making a second chat;
+//   - once saved, the question and answer are removed from tutor_tries.
+// Resolves the conversationId, or null when there is nothing to claim (expired,
+// unanswered, someone else's, or already in another account).
+// `nextId` and `now` are for tests.
+async function saveTryAsConversation(db, tryId, user, { now = new Date(), nextId } = {}) {
     // Lazy: conversations.js is the big controller; only this needs its id counter.
-    const { getNextSequence } = require('./conversations');
-    const since = new Date(Date.now() - CLAIM_HOURS * 60 * 60 * 1000);
-    // Mark it first so two tabs can't both claim it.
-    const marked = await db.collection('tutor_tries').findOneAndUpdate(
-        { tryId, claimedBy: null, answer: { $type: 'string' }, createdAt: { $gte: since } },
-        { $set: { claimedBy: user.userId, claimedAt: new Date() } },
+    const getNextSequence = nextId || require('./conversations').getNextSequence;
+    const tries = db.collection('tutor_tries');
+    const uid = user.userId;
+
+    const saved = await tries.findOne({ tryId, claimedBy: uid, conversationId: { $type: 'number' } }, { projection: { conversationId: 1 } });
+    if (saved) return saved.conversationId;
+
+    const since = new Date(now.getTime() - CLAIM_HOURS * HOUR_MS);
+    const lock = crypto.randomBytes(8).toString('hex');
+    const locked = await tries.findOneAndUpdate(
+        {
+            tryId,
+            answer: { $type: 'string' },
+            createdAt: { $gte: since },
+            conversationId: null,
+            claimedBy: { $in: [null, uid] },
+            // A free account's own question can only go into that account.
+            userId: { $in: [null, uid] },
+            $or: [{ claimLock: null }, { claimLockAt: { $lt: new Date(now.getTime() - CLAIM_LOCK_MS) } }],
+        },
+        { $set: { claimedBy: uid, claimedAt: now, claimLock: lock, claimLockAt: now } },
         { returnDocument: 'after' }
     );
-    const tryDoc = marked?.value ?? marked;
-    if (!tryDoc?.tryId) return null;
+    const tryDoc = locked?.value ?? locked;
+    if (!tryDoc?.tryId) {
+        const busy = await tries.findOne({ tryId, conversationId: null, claimLock: { $type: 'string' }, claimLockAt: { $gte: new Date(now.getTime() - CLAIM_LOCK_MS) } }, { projection: { tryId: 1 } });
+        if (busy) throw new TryBusyError();
+        return null;
+    }
 
-    const conversationId = await getNextSequence('conversationId');
-    const userMessageId = await getNextSequence('messageId');
-    const aiMessageId = await getNextSequence('messageId');
-    const { conversation, messages } = claimedConversation({ tryDoc, user, conversationId, userMessageId, aiMessageId, now: new Date() });
-    await db.collection('conversations').insertOne(conversation);
-    await db.collection('conversation_messages').insertMany(messages);
-    await db.collection('tutor_tries').updateOne({ tryId }, { $set: { conversationId } });
+    const mine = { tryId, claimLock: lock };
+    let ids = tryDoc.claimIds;
+    try {
+        if (!ids) {
+            ids = {
+                conversationId: await getNextSequence('conversationId'),
+                userMessageId: await getNextSequence('messageId'),
+                aiMessageId: await getNextSequence('messageId'),
+            };
+            await tries.updateOne(mine, { $set: { claimIds: ids } });
+        }
+        const { conversation, messages } = claimedConversation({ tryDoc, user, ...ids, now });
+        await db.collection('conversations').updateOne(
+            { conversationId: ids.conversationId, userId: uid },
+            { $setOnInsert: withoutKey(withoutKey(conversation, 'conversationId'), 'userId') },
+            { upsert: true }
+        );
+        for (const message of messages) {
+            await db.collection('conversation_messages').updateOne(
+                { conversationId: ids.conversationId, messageId: message.messageId },
+                { $setOnInsert: withoutKey(withoutKey(message, 'conversationId'), 'messageId') },
+                { upsert: true }
+            );
+        }
+        await tries.updateOne(mine, {
+            $set: { conversationId: ids.conversationId },
+            $unset: { claimLock: '', claimLockAt: '', question: '', answer: '' },
+        });
+    } catch (error) {
+        await tries.updateOne(mine, { $unset: { claimLock: '', claimLockAt: '' } }).catch(() => {});
+        throw error;
+    }
     const from = tryDoc.userId ? 'account_try' : 'public_try';
-    logTutorEvent(db, { type: 'chat_start', conversationId, userId: user.userId, tier: user.tier || 0, meta: { from, on: conversation.targetLanguage } });
-    return conversationId;
+    logTutorEvent(db, { type: 'chat_start', conversationId: ids.conversationId, userId: uid, tier: user.tier || 0, meta: { from, on: tryDoc.language } });
+    return ids.conversationId;
+}
+
+// Deletes the question and answer text of tries whose claim window has ended
+// (with an hour to spare for a save in flight). Resolves how many it cleared.
+async function scrubUnclaimedTries(db, now = new Date()) {
+    const result = await db.collection('tutor_tries').updateMany(
+        {
+            createdAt: { $lt: new Date(now.getTime() - (CLAIM_HOURS + 1) * HOUR_MS) },
+            $or: [{ question: { $exists: true } }, { answer: { $exists: true } }],
+        },
+        { $unset: { question: '', answer: '' } }
+    );
+    return result?.modifiedCount || 0;
 }
 
 // POST /api/tutor/try/claim { tryId } (signed in): the free question and its
@@ -260,9 +355,11 @@ async function claimTry(req, res) {
         const conversationId = await saveTryAsConversation(db, tryId, user);
         res.json({ conversationId });
     } catch (error) {
+        // The browser keeps the question and asks again on anything but a 200.
+        if (error.code === 'TRY_BUSY') return res.status(409).json({ conversationId: null, busy: true });
         console.error('tutor try claim', error);
         res.status(500).json({ conversationId: null });
     }
 }
 
-module.exports = { askTry, tryStatus, claimTry, cleanQuestion, tryLanguage, tryConfig, blockReason, canUseTry, claimedConversation, startOfUtcDay, MAX_QUESTION };
+module.exports = { askTry, tryStatus, claimTry, cleanQuestion, tryLanguage, tryConfig, blockReason, canUseTry, claimedConversation, saveTryAsConversation, scrubUnclaimedTries, startOfUtcDay, MAX_QUESTION, CLAIM_HOURS, TRY_TTL_DAYS };
