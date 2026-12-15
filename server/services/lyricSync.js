@@ -174,19 +174,36 @@ const syncLyric = async (db, lyric, { search = searchRecords, now = new Date() }
 };
 
 // Times the next few published songs that have no timings yet.
+// Which songs to time first: ones with a video (only those can show the
+// player), then the most viewed, then the newest.
+const backfillOrder = (songs, views = {}) => songs.slice().sort((a, b) =>
+    (b.youtubeUrl ? 1 : 0) - (a.youtubeUrl ? 1 : 0)
+    || (views[b.lyricId] || 0) - (views[a.lyricId] || 0)
+    || new Date(b.dateCreated || 0) - new Date(a.dateCreated || 0));
+
 const backfillSync = async (db, limit, deps = {}) => {
     const now = deps.now || new Date();
-    const songs = await db.collection('lyrics')
+    const candidates = await db.collection('lyrics')
         .find({
             published: true,
             synced: { $exists: false },
             syncTries: { $not: { $gte: MAX_TRIES } },
             $or: [{ syncCheckedAt: { $exists: false } }, { syncCheckedAt: { $lt: new Date(now.getTime() - RETRY_MS) } }],
         })
-        .project({ _id: 1, lyricId: 1, title: 1, artist: 1, lyricsText: 1, synced: 1 })
-        .sort({ dateCreated: -1 })
-        .limit(limit)
+        .project({ _id: 1, lyricId: 1, youtubeUrl: 1, dateCreated: 1 })
         .toArray();
+    if (!candidates.length) return { timed: 0, tried: 0 };
+    const viewDocs = await db.collection('lyric_views')
+        .find({ lyricId: { $in: candidates.map((c) => c.lyricId) } })
+        .project({ lyricId: 1, viewCount: 1 })
+        .toArray();
+    const views = Object.fromEntries(viewDocs.map((v) => [v.lyricId, v.viewCount || 0]));
+    const picked = backfillOrder(candidates, views).slice(0, limit).map((c) => c._id);
+    const docs = await db.collection('lyrics')
+        .find({ _id: { $in: picked } })
+        .project({ _id: 1, lyricId: 1, title: 1, artist: 1, lyricsText: 1, synced: 1 })
+        .toArray();
+    const songs = picked.map((id) => docs.find((d) => String(d._id) === String(id))).filter(Boolean);
     let timed = 0;
     for (const lyric of songs) {
         try {
@@ -227,6 +244,7 @@ module.exports = {
     parseLrc,
     similarity,
     pageLines,
+    backfillOrder,
     alignLines,
     pickSynced,
 };

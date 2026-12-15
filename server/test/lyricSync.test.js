@@ -105,3 +105,14 @@ test('flags', () => {
     assert.equal(sync.perRun({}), 5);
     assert.equal(sync.perRun({ LYRIC_SYNC_PER_RUN: '500' }), 50);
 });
+
+test('times songs with a video first, then the most viewed, then the newest', () => {
+    const songs = [
+        { lyricId: 'new-no-video', dateCreated: '2026-12-15' },
+        { lyricId: 'old-popular', youtubeUrl: 'a', dateCreated: '2025-05-11' },
+        { lyricId: 'old-quiet', youtubeUrl: 'b', dateCreated: '2025-01-01' },
+        { lyricId: 'newer-quiet', youtubeUrl: 'c', dateCreated: '2026-06-01' },
+    ];
+    const order = sync.backfillOrder(songs, { 'old-popular': 900, 'new-no-video': 5000 }).map((s) => s.lyricId);
+    assert.deepEqual(order, ['old-popular', 'newer-quiet', 'old-quiet', 'new-no-video']);
+});
