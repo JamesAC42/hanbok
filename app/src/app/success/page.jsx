@@ -9,18 +9,18 @@ import { track } from '@/lib/analytics';
 import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
 import Confetti from '@/components/celebrate/Confetti';
-import { readWaitingSentence, queueWaitingSentence } from '@/lib/waitingSentence';
+import { readWaitingSentence, waitingSentenceHref } from '@/lib/waitingSentence';
 
 const SuccessContent = () => {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const { isAuthenticated, loading, fetchSession } = useAuth();
+    const { isAuthenticated, loading, fetchSession, user } = useAuth();
     const { t } = useLanguage();
     const [processingPayment, setProcessingPayment] = useState(true);
     const [waiting, setWaiting] = useState(null);
 
     // A sentence they typed at the weekly limit: offer to run it first.
-    useEffect(() => { setWaiting(readWaitingSentence()); }, []);
+    useEffect(() => { setWaiting(readWaitingSentence(user?.userId)); }, [user?.userId]);
     useEffect(() => {
         if (!processingPayment && waiting) track('success_waiting_view');
     }, [processingPayment, waiting]);
@@ -93,17 +93,14 @@ const SuccessContent = () => {
                                 <div className={successStyles.waiting}>
                                     <span>Your sentence is ready</span>
                                     <p lang={waiting.language || undefined}>{waiting.text}</p>
-                                    <button
-                                        type="button"
+                                    {/* A full page load, so ?lang sets the language (LanguageContext reads it on load) */}
+                                    <a
+                                        href={waitingSentenceHref(waiting)}
                                         className={successStyles.primaryButton}
-                                        onClick={() => {
-                                            track('success_waiting_click');
-                                            queueWaitingSentence(waiting);
-                                            router.push('/analyze');
-                                        }}
+                                        onClick={() => track('success_waiting_click')}
                                     >
                                         Break it down
-                                    </button>
+                                    </a>
                                 </div>
                             )}
                             <div className={successStyles.buttons}>

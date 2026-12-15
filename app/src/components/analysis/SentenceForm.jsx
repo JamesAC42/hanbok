@@ -27,7 +27,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import TranslationSwitcher from '@/components/TranslationSwitcher';
 import { sentenceHref } from '@/lib/sentenceLink';
 import { rememberAnonSentence } from '@/lib/anonSentences';
-import { saveWaitingSentence } from '@/lib/waitingSentence';
+import { saveWaitingSentence, clearWaitingSentenceIf } from '@/lib/waitingSentence';
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2MB
 
@@ -422,7 +422,7 @@ const SentenceForm = ({
                 });
                 
                 // Keep what they typed: the popup shows it, and checkout success runs it
-                if (!imagePreview) saveWaitingSentence(text, language);
+                if (!imagePreview) saveWaitingSentence(text, language, user?.userId);
                 showLimitReachedPopup('sentence-analyses');
                 setLoading(false);
                 return;
@@ -514,6 +514,7 @@ const SentenceForm = ({
                 // one: turning it off here made the form look finished while the
                 // navigation was still under way.
                 if (data.originalLanguage && data.sentenceId) {
+                    if (!imagePreview) clearWaitingSentenceIf(text);
                     // The chime plays on the result page once the breakdown shows.
                     setOpening(true);
                     rememberSentence({
