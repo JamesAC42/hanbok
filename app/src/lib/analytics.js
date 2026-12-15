@@ -55,7 +55,8 @@ const sendReddit = (event) => {
 // try source, which Umami can't join on its own.
 const LAST_TRY_KEY = 'hanbokLastTry';
 const LAST_TRY_MAX_AGE = 24 * 60 * 60 * 1000;
-const TRY_EVENTS = ['seo_try', 'landing_try'];
+// song_quiz_save counts too: saving quiz words is a try of the flashcards.
+const TRY_EVENTS = ['seo_try', 'landing_try', 'song_quiz_save'];
 const FOLLOW_EVENTS = ['signup', 'signup_wall', 'checkout_start'];
 
 const withTrySource = (event, data) => {

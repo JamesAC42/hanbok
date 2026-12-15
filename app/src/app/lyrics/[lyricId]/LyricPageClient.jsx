@@ -50,7 +50,8 @@ const langLabel = (code) => {
 
 // publicExtras: server-rendered reviews + closing call to action, shown to signed-out visitors.
 // about / moreSongs: server-rendered "About the song" and "More songs" blocks.
-const LyricPageClient = ({ initialLyric = null, studyNotes = null, about = null, moreSongs = null, publicExtras = null }) => {
+// quiz: the five-question song quiz (components/lyrics/SongQuiz), right after the lyrics.
+const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, about = null, moreSongs = null, publicExtras = null }) => {
     const { t } = useLanguage();
     const { user } = useAuth();
     const isPublic = !user;
@@ -641,6 +642,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, about = null,
                             <LyricTryCard lang={lyric.language} source="lyrics_mid" id="lyrics-try-mid" />
                         </div>
 
+                        {quiz}
                         {about}
                         {studyNotes}
                         {moreSongs}
@@ -729,6 +731,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, about = null,
 
                 {sheet}
                 {panel}
+                {quiz}
                 {about}
                 {studyNotes}
                 {moreSongs}
