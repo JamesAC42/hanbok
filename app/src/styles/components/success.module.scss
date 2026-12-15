@@ -130,3 +130,34 @@
         text-decoration: underline;
     }
 }
+
+// A sentence they typed at the weekly limit, ready to run.
+.waiting {
+    position: relative;
+    z-index: 6;
+    width: 100%;
+    max-width: 26rem;
+    margin-top: 1.5rem;
+    padding: 1rem 1.1rem 1.2rem;
+    border: 2px solid var(--bp-line);
+    border-radius: 16px;
+    background: var(--background);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+
+    span {
+        font-size: 0.8rem;
+        font-weight: 800;
+        color: var(--bp-ink2);
+    }
+
+    p {
+        margin: 0;
+        font-size: 1.2rem;
+        font-weight: 700;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+}

@@ -396,3 +396,46 @@
     .planPrice { font-size: 1.3rem; small { font-size: .7rem; } }
     .planBilled { font-size: .72rem; }
 }
+
+// The sentence they typed when they hit the limit.
+.waiting {
+    margin: 0.25rem 0 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 2px dashed var(--bp-purple);
+    border-radius: 14px;
+    background: var(--bp-purple-soft);
+    text-align: left;
+}
+
+.waitingLabel {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    color: var(--bp-purple-d);
+}
+
+.waitingText {
+    margin: 0.3rem 0 0.35rem !important;
+    font-size: 1.15rem !important;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--foreground) !important;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.waitingNote {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--bp-ink2);
+}
+
+// Phones: keep the buy button on the first screen.
+@media (max-width: 30rem) {
+    .waiting { padding: 0.55rem 0.8rem; margin-bottom: 0.4rem; }
+    .waitingText { font-size: 1rem !important; -webkit-line-clamp: 1; margin: 0.15rem 0 0 !important; }
+    .waitingNote { display: none; }
+}

@@ -9,6 +9,7 @@ import { PRICE_IDS, startCheckout } from '@/lib/checkout';
 import { PLAN_PRICES, dealYearlyPrice, formatPrice, dealAmountLabel, dealEndsLabel } from '@/lib/plans';
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
+import { readWaitingSentence } from '@/lib/waitingSentence';
 
 // The server resets the free week on Sunday at midnight (server time, UTC).
 const resetLabel = (now = new Date()) => {
@@ -46,6 +47,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
     const [plan, setPlan] = useState(trialDays ? 'plus' : 'basic');
     const [billing, setBilling] = useState('yearly');
     const [touched, setTouched] = useState(false);
+    const [waiting, setWaiting] = useState(null);
 
     // The session can load after the popup opens: preselect Plus once we know
     // they can trial, unless they already picked.
@@ -54,7 +56,9 @@ const WeeklyLimitPopup = ({ onClose }) => {
     }, [trialDays, touched]);
 
     useEffect(() => {
-        track('limit_hit', { type: 'sentence-analyses', trialOffered: trialDays ? 1 : 0 });
+        const saved = readWaitingSentence();
+        setWaiting(saved);
+        track('limit_hit', { type: 'sentence-analyses', trialOffered: trialDays ? 1 : 0, waiting: saved ? 1 : 0 });
         let cancelled = false;
         fetch('/api/pricing/offer', { credentials: 'include' })
             .then((res) => (res.ok ? res.json() : null))
@@ -78,7 +82,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
     const buy = async (option, priceId, extra = {}) => {
         if (busy) return;
         setBusy(option);
-        track('limit_upgrade_click', { type: 'sentence-analyses', option, trialOffered: trialDays ? 1 : 0 });
+        track('limit_upgrade_click', { type: 'sentence-analyses', option, trialOffered: trialDays ? 1 : 0, waiting: waiting ? 1 : 0 });
         const ok = await startCheckout(priceId, { from: 'weekly_limit', ...extra });
         if (!ok) window.location.href = '/pricing';
     };
@@ -111,6 +115,13 @@ const WeeklyLimitPopup = ({ onClose }) => {
                     <Mascot pose="think" size={84} />
                 </div>
                 <h2 id="limit-popup-title">You&apos;ve used this week&apos;s {FREE_WEEKLY} free breakdowns</h2>
+                {waiting && (
+                    <div className={styles.waiting}>
+                        <span className={styles.waitingLabel}>Your sentence is waiting</span>
+                        <p className={styles.waitingText} lang={waiting.language || undefined}>{waiting.text}</p>
+                        <span className={styles.waitingNote}>Upgrade and we&apos;ll break it down as soon as you&apos;re back.</span>
+                    </div>
+                )}
                 <p className={styles.subText}>
                     They come back {resetLabel()}. Or keep going now, with no limit.
                     {deal && <> <strong className={styles.dealLine}>{dealAmountLabel(deal)} yearly plans{ends(deal)}.</strong></>}
