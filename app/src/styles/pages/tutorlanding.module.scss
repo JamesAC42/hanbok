@@ -338,9 +338,14 @@ $wide: 62rem;
     max-width: 92%;
 
     // markdown.module.scss styles `.markdown .h1`; [class] outweighs it.
-    h1[class], h2[class], h3[class] { font-size: 1.1rem; margin: .2rem 0 .45rem; }
+    h1[class], h2[class], h3[class] { font-size: 1.1rem; margin: .9rem 0 .4rem; }
     h1[class] { font-size: 1.25rem; }
     h4 { font-size: 1rem; }
+
+    // Short answers are mostly paragraphs; give them room to breathe.
+    p { margin: 0 0 .65rem; }
+    p:last-child { margin-bottom: 0; }
+    :global(div) > :first-child { margin-top: 0; }
 }
 
 .typing {
