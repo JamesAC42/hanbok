@@ -61,7 +61,11 @@ function Sidebar() {
     const { isAuthenticated, user } = useAuth();
     const { isAdmin } = useAdmin();
 
-    const [collapsed, setCollapsed] = useState(false);
+    // null until the effect below knows the screen size. Server-drawn pages
+    // (breakdowns, the analyzer) used to arrive with the menu open over the
+    // whole page on phones until the scripts ran; now CSS keeps it shut on
+    // small screens and open on large ones until then.
+    const [collapsed, setCollapsed] = useState(null);
 
     const [expanding, setExpanding] = useState(false);
     const [collapsing, setCollapsing] = useState(false);
@@ -218,7 +222,7 @@ function Sidebar() {
         <>
             {/* Mobile Menu Button */}
             <div 
-                className={`${styles.mobileMenuButton} ${isMobile && collapsed ? "" : styles.hidden}`}
+                className={`${styles.mobileMenuButton} ${collapsed === null || (isMobile && collapsed) ? "" : styles.hidden}`}
                 onClick={toggleCollapse}
             >
                 <HamburgerMenuIcon />
@@ -230,7 +234,7 @@ function Sidebar() {
                 onClick={handleBackdropClick}
             />
             
-            <div className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""} ${expanding ? styles.expanding : ""} ${collapsing ? styles.animateCollapse : ""}`}>
+            <div className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""} ${collapsed === null ? styles.sizePending : ""} ${expanding ? styles.expanding : ""} ${collapsing ? styles.animateCollapse : ""}`}>
                 <div className={styles.sidebarInner}>
                     <div className={styles.sidebarHeader}>
                         <Link

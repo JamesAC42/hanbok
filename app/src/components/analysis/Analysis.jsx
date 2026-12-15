@@ -44,7 +44,7 @@ const Analysis = ({
     inParagraph = false
 }) => {
     const { t, language } = useLanguage();
-    const { user } = useAuth();
+    const { user, loading: authLoading } = useAuth();
     const { isAdmin } = useAdmin();
     const [prevWord, setPrevWord] = useState(null);
     const [wordInfo, setWordInfo] = useState(false);
@@ -64,8 +64,10 @@ const Analysis = ({
     });
 
     // Signed out and came here from a phrase page: ask to keep that word right under the breakdown.
-    const phrase = usePhraseBehindTry(!user && !isLyric);
-    const phraseKeep = !user && !isLyric && !!phrase;
+    // (Signed out means the session has loaded and has no user.)
+    const signedOut = !authLoading && !user;
+    const phrase = usePhraseBehindTry(signedOut && !isLyric);
+    const phraseKeep = signedOut && !isLyric && !!phrase;
 
     const nextStepsProps = {
         sentenceId: isLyric ? null : sentenceId,

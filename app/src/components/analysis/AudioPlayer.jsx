@@ -1,9 +1,8 @@
 'use client';
-import { useState, useEffect, Suspense } from 'react';
+import { useState, useEffect } from 'react';
 
 import { MaterialSymbolsPlayArrowRounded } from '@/components/icons/Play';
 import { MaterialSymbolsPause } from '@/components/icons/Pause';
-import {useSearchParams} from 'next/navigation';
 import { MaterialSymbolsArrowCircleRightRounded } from '@/components/icons/RightArrow';
 import Image from 'next/image';
 import { SvgSpinnersRingResize } from '@/components/icons/RingSpin';
@@ -16,7 +15,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import Mascot from '@/components/Mascot';
 
-const AudioPlayer = ({ sentenceId: propSentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyric }) => {
+const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyric }) => {
 
     const { t } = useLanguage();
     const [activeSpeaker, setActiveSpeaker] = useState(1);
@@ -33,7 +32,6 @@ const AudioPlayer = ({ sentenceId: propSentenceId, voice1, voice2, voice1Slow, v
     // Set when the server says this sentence's audio files are gone; we then make them again.
     const [audioGone, setAudioGone] = useState(false);
     const [popupType, setPopupType] = useState(null);
-    const searchParams = useSearchParams();
 
     const { user, decrementRemainingAudioGenerations } = useAuth();
 
@@ -43,7 +41,6 @@ const AudioPlayer = ({ sentenceId: propSentenceId, voice1, voice2, voice1Slow, v
       voice1: typeof Audio !== 'undefined' ? new Audio() : null,
       voice2: typeof Audio !== 'undefined' ? new Audio() : null
     });
-    const sentenceId = propSentenceId || searchParams.get('id');
 
     useEffect(() => {
       setVoices(prev => ({
@@ -523,13 +520,8 @@ const AudioPlayer = ({ sentenceId: propSentenceId, voice1, voice2, voice1Slow, v
     )
 }
 
-// useSearchParams needs a Suspense boundary of its own; the root layout no
-// longer wraps every page in one (it hid each page behind a loading screen
-// for the first paint, see app/layout.jsx).
-export default function AudioPlayerWithParams(props) {
-    return (
-        <Suspense fallback={null}>
-            <AudioPlayer {...props} />
-        </Suspense>
-    );
-}
+// Every caller passes sentenceId, so this no longer reads ?id= from the URL.
+// That also drops the Suspense boundary useSearchParams needed: on a
+// server-drawn breakdown React sent the player after the page and showed it
+// 300 ms later, pushing the words down.
+export default AudioPlayer;

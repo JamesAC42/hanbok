@@ -1,5 +1,5 @@
 'use client';
-import {useState, useEffect, Suspense} from 'react';
+import {useState, useEffect, useRef, Suspense} from 'react';
 import { LoadingScreen } from '@/components/StatusScreen';
 import {useSearchParams} from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -19,18 +19,23 @@ import { rememberTutorSentence } from '@/lib/tutorSentence';
 import { playFinishedSound } from '@/lib/finishedSound';
 
 
-const SentenceAnalyzer = ({ sentenceId: propSentenceId }) => {    
+// initialSentence: { analysis, originalLanguage, translationLanguage } that the
+// /sentence/<id> page fetched on the server, so the breakdown is in the HTML.
+const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }) => {    
     const searchParams = useSearchParams();
-    const { loadSentence, isAuthenticated } = useAuth();
+    const { loadSentence, isAuthenticated, loading: authLoading } = useAuth();
     const { t, language, nativeLanguage, supportedLanguages } = useLanguage();
 
     // Coming straight from the analyze form: it already has the analysis, so
     // draw it now and fetch the stored copy (audio keys etc.) in the background.
     const [handoff] = useState(() => takeSentence(propSentenceId));
+    // Already on screen (handed over, or drawn by the server): the fetch below
+    // only adds what depends on who is looking (audio, ids, cache flag).
+    const shown = handoff || initialSentence;
     
-    const [analysis, setAnalysis] = useState(handoff?.analysis || null);
-    const [originalLanguage, setOriginalLanguage] = useState(handoff?.originalLanguage || null);
-    const [translationLanguage, setTranslationLanguage] = useState(handoff?.translationLanguage || null);
+    const [analysis, setAnalysis] = useState(shown?.analysis || null);
+    const [originalLanguage, setOriginalLanguage] = useState(shown?.originalLanguage || null);
+    const [translationLanguage, setTranslationLanguage] = useState(shown?.translationLanguage || null);
     const [voice1, setVoice1] = useState(handoff?.voice1Key || null);
     const [voice2, setVoice2] = useState(handoff?.voice2Key || null);
     const [voice1Slow, setVoice1Slow] = useState(handoff?.voice1SlowKey || null);
@@ -44,7 +49,7 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId }) => {
     const [error, setError] = useState(null);
     // A /sentence/<id> link whose analysis hasn't arrived yet: show a loader,
     // not the empty analyze form (which looked like nothing had happened).
-    const [loadingSentence, setLoadingSentence] = useState(!!propSentenceId && !handoff);
+    const [loadingSentence, setLoadingSentence] = useState(!!propSentenceId && !shown);
 
     const [translationMode, setTranslationMode] = useState(false);
 
@@ -106,7 +111,20 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId }) => {
             }
         }
 
-    }, [searchParams, isAuthenticated, propSentenceId]);
+    }, [searchParams, propSentenceId]);
+
+    // Fetch again when someone signs in or out on this page. The first session
+    // answer after a page load is not a change: the fetch above already went
+    // out with the session cookie, so it got the same answer.
+    const settledAuth = useRef(null);
+    useEffect(() => {
+        if (authLoading) return;
+        const before = settledAuth.current;
+        settledAuth.current = isAuthenticated;
+        if (before === null || before === isAuthenticated) return;
+        const idToLoad = propSentenceId || searchParams.get('id');
+        if (idToLoad) loadSavedSentence(idToLoad);
+    }, [authLoading, isAuthenticated]);
     
 
     useEffect(() => {
@@ -126,9 +144,9 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId }) => {
         const result = await loadSentence(id);
         setLoadingSentence(false);
         if (result.success) {
-            // The handed-over analysis is the same one; replacing it would only
+            // The analysis on screen is the same one; replacing it would only
             // re-render the page under someone who already started reading.
-            if (!handoff) {
+            if (!shown) {
                 setAnalysis(result.sentence.analysis);
                 setOriginalLanguage(result.sentence.originalLanguage);
                 setTranslationLanguage(result.sentence.translationLanguage);
@@ -142,7 +160,7 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId }) => {
             // Reset transition when loading saved sentence (but let a fresh result
             // that was handed over finish its entrance).
             if (!handoff) setShowTransition(false);
-        } else if (!handoff) {
+        } else if (!shown) {
             setError(result.error);
         }
     };
@@ -273,3 +291,9 @@ export default function SentenceAnalyzerWithParams(props) {
         </Suspense>
     );
 }
+
+// Without the Suspense boundary, for pages rendered per request (they never
+// suspend on the query string). A server-rendered breakdown is large, and
+// React sends a large Suspense boundary after its fallback and reveals it at
+// least 300 ms later, so the loading screen would flash before every breakdown.
+export { SentenceAnalyzer as SentenceAnalyzerInline };
