@@ -43819,8 +43819,8 @@
  {
   "slug": "ni-yotte",
   "form": "によって / により",
-  "roman": "ni yotte / ni yori / ni yoru",
-  "meaning": "by (someone); depending on; due to; by means of",
+  "roman": "ni yotte / ni yori",
+  "meaning": "by (someone); depending on; due to",
   "category": "particles",
   "level": "N3",
   "intro": "によって (ni yotte) has four common meanings: \"by\" (the person who did something in a passive sentence), \"depending on\", \"due to\" (a cause), and \"by means of\". It goes directly after a noun. により is the more formal version, and による connects two nouns.",
@@ -53732,7 +53732,7 @@
  {
   "slug": "sei-de",
   "form": "せいで / せいだ",
-  "roman": "sei de / sei da / sei ka",
+  "roman": "sei de / sei da",
   "meaning": "because of (something bad); due to; maybe because",
   "category": "linking",
   "level": "N3",
@@ -54054,7 +54054,7 @@
  {
   "slug": "sae",
   "form": "さえ / でさえ",
-  "roman": "sae / de sae / sae ... ba",
+  "roman": "sae / de sae",
   "meaning": "even; if only, as long as",
   "category": "particles",
   "level": "N3",
@@ -54940,7 +54940,7 @@
  {
   "slug": "beki",
   "form": "べき / べきだ",
-  "roman": "beki / beki da / beki de wa nai",
+  "roman": "beki / beki da",
   "meaning": "should, ought to",
   "category": "expressing",
   "level": "N3",
