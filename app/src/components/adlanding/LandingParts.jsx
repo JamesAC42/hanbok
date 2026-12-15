@@ -5,6 +5,7 @@ import { FEATURED_REVIEW, MORE_REVIEWS, redditProfile } from '@/lib/reviews';
 import SignUpLine from '@/components/adlanding/SignUpLine';
 import styles from '@/styles/pages/adlanding.module.scss';
 import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
+import { FREE_WEEKLY } from '@/lib/freePlan';
 
 // Building blocks shared by the ad landing pages (the sentence analyzer pages
 // and the phrase pages). Server components: everything here is in the HTML.
@@ -218,7 +219,7 @@ export function Plans() {
                     <span className={styles.planName}>Free</span>
                     <strong>$0</strong>
                     <ul>
-                        <li>5 breakdowns a week</li>
+                        <li>{FREE_WEEKLY} breakdowns a week</li>
                         <li>Flashcards and song breakdowns</li>
                         <li>5 minutes of Speak a week</li>
                     </ul>

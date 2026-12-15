@@ -1285,6 +1285,20 @@
     }
 }
 
+.hubHeader.hubZh {
+    background:
+        linear-gradient(100deg, rgba(25, 45, 150, .82) 0%, rgba(25, 45, 150, .55) 60%, rgba(25, 45, 150, .25) 100%),
+        url('/images/hero/zh-desk.webp') center 70% / cover,
+        #2B4FD0;
+
+    @media screen and (max-width: 725px) {
+        background:
+            linear-gradient(rgba(25, 45, 150, .78), rgba(25, 45, 150, .6)),
+            url('/images/hero/zh-phone.webp') center 75% / cover,
+            #2B4FD0;
+    }
+}
+
 // Topic art on the "Keep going" cards at the end of a guide.
 .moreArt {
     display: block;

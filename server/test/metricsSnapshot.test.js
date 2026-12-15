@@ -132,3 +132,26 @@ test('likely bots are US and Singapore laptop visitors with no referrer', async 
         }
     }
 });
+
+test('emails: counts people sent each lifecycle email in the last day and week', async () => {
+    const { buildEmails } = require('../controllers/admin/snapshot');
+    const now = new Date('2026-12-16T12:00:00Z');
+    const hoursAgo = (h) => new Date(now.getTime() - h * 3600 * 1000);
+    const users = [
+        { lifecycleEmails: { next: hoursAgo(2) } },
+        { lifecycleEmails: { next: hoursAgo(30), limit: hoursAgo(5) } },
+        { lifecycleEmails: { winback: hoursAgo(24 * 9) } },
+        {},
+    ];
+    const db = { collection: () => ({
+        countDocuments: async (query) => {
+            const [field, cond] = Object.entries(query)[0];
+            const type = field.split('.')[1];
+            return users.filter((u) => u.lifecycleEmails?.[type] >= cond.$gte).length;
+        },
+    }) };
+    const { enabled, sent } = await buildEmails(db, now);
+    assert.strictEqual(enabled, false);
+    assert.deepStrictEqual(sent['24h'], { limit: 1, next: 1, day3: 0, winback: 0 });
+    assert.deepStrictEqual(sent['7d'], { limit: 1, next: 2, day3: 0, winback: 0 });
+});

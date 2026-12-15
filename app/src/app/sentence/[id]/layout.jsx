@@ -1,11 +1,12 @@
-import { getSharedSentence, clip } from '@/lib/share';
+import { getSentenceSummary, clip } from '@/lib/share';
 import { languageName, SITE_NAME } from '@/lib/seo';
 
 // Gives each breakdown a real title and description so a shared link unfurls
 // with the sentence itself. The preview image is opengraph-image.jsx next door.
+// Same API call as the page (getPublicSentence is cached per request).
 export async function generateMetadata({ params }) {
     const { id } = await params;
-    const sentence = await getSharedSentence(id);
+    const sentence = await getSentenceSummary(id);
     if (!sentence) return {};
 
     const language = languageName(sentence.originalLanguage) || 'the sentence';

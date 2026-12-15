@@ -5,6 +5,8 @@ const { sendCardTrialReminder } = require('../services/cardTrialReminder');
 const { sendCheckoutRecovery } = require('../services/checkoutRecovery');
 
 // Events we care about and want to log
+const { failedInvoiceSubscription } = require('../utils/stripeInvoice');
+
 const IMPORTANT_EVENTS = [
     'checkout.session.completed',
     'customer.subscription.updated',
@@ -35,7 +37,7 @@ const handleWebhook = async (req, res) => {
         const db = getDb();
         
         // Helper function to downgrade user
-        const downgradeUser = async (subscriptionId) => {
+        const downgradeUser = async (subscriptionId, status = 'cancelled') => {
             const user = await db.collection('users').findOne({ 
                 'subscription.stripeSubscriptionId': subscriptionId 
             });
@@ -60,7 +62,7 @@ const handleWebhook = async (req, res) => {
                             maxSavedSentences: 30,
                             maxSavedWords: 60,
                             remainingAudioGenerations: 10,
-                            'subscription.status': 'cancelled',
+                            'subscription.status': status,
                             'subscription.endDate': new Date()
                         }
                     }
@@ -206,31 +208,29 @@ const handleWebhook = async (req, res) => {
                 }
                 break;
 
-            case 'invoice.payment_failed':
+            case 'invoice.payment_failed': {
+                // A renewal or a card trial's first charge failed. Plus is for paid
+                // periods only, so access stops now (status past_due) while Stripe
+                // retries. If a retry succeeds, customer.subscription.updated comes
+                // in as active and handleSubscriptionUpdate restores the plan. If
+                // every retry fails, Stripe cancels the subscription (or marks it
+                // unpaid) per Billing > Revenue recovery settings, and the
+                // subscription.deleted / unpaid branch above keeps them on Free.
                 const invoice = event.data.object;
+                const subId = failedInvoiceSubscription(invoice);
                 console.log('\n=== Invoice Payment Failed ===');
                 console.log('Invoice ID:', invoice.id);
-                console.log('Subscription ID:', invoice.subscription);
+                console.log('Subscription ID:', subId);
                 console.log('Amount:', invoice.amount_due);
-                console.log('Attempt count:', invoice.attempt_count);
-                console.log('Max attempts:', invoice.next_payment_attempt ? 'TBD' : 'Final attempt');
+                console.log('Attempt:', invoice.attempt_count);
+                console.log('Next retry:', invoice.next_payment_attempt ? new Date(invoice.next_payment_attempt * 1000) : 'none (final)');
                 console.log('===============================\n');
-                
-                // Only downgrade if all retry attempts are exhausted
-                if (invoice.subscription) {
-                    const maxRetry = invoice.next_payment_attempt ? (invoice.attempt_count || 1) : 1;
-                    const currentAttempt = invoice.attempt_count || 1;
-                    
-                    console.log(`Payment attempt ${currentAttempt}/${maxRetry}`);
-                    
-                    if (currentAttempt >= maxRetry) {
-                        console.log('All payment attempts exhausted, downgrading user');
-                        await downgradeUser(invoice.subscription);
-                    } else {
-                        console.log('Payment will be retried, not downgrading yet');
-                    }
+                if (subId) {
+                    const user = await downgradeUser(subId, 'past_due');
+                    console.log(user ? `Plus paused for user ${user.userId} until payment succeeds` : `No user for subscription ${subId}`);
                 }
                 break;
+            }
 
             case 'payment_intent.payment_failed':
                 const paymentIntent = event.data.object;

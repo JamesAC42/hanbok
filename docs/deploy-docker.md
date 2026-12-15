@@ -114,6 +114,28 @@ curl -s localhost:5666/api/health # {"ok":true,"mongo":true,"redis":true}
 tail deploy.log
 ```
 
+## Disk space
+
+Every deploy (production or staging) pulls two images of a few hundred MB.
+`compose-entry.sh` deletes Hanbok images except the ones production and
+staging run or would roll back to (`.tag`, `.tag-prev` in each folder), before
+pulling and after a deploy. Until Dec 15 2026 it kept every build for 7 days,
+which filled the disk and failed a deploy with "no space left on device".
+
+```
+df -h /
+sudo -u deploy docker system df
+sudo -u deploy docker image prune -af --filter "until=24h"   # by hand, if it fills up again
+```
+
+The server runs its own copy of `compose-entry.sh` (the deploy key is pinned to
+it), so after a change to the file, update the copy:
+
+```
+sudo curl -fsSL https://raw.githubusercontent.com/JamesAC42/hanbok/main/deploy/compose-entry.sh -o /home/deploy/hanbok-deploy-entry.sh
+sudo chown root:root /home/deploy/hanbok-deploy-entry.sh && sudo chmod 755 /home/deploy/hanbok-deploy-entry.sh
+```
+
 ## Adding a second server later
 
 Both images are stateless: sessions, rate limits and queues live in Redis, data

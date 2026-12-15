@@ -4,6 +4,7 @@
 import { articlesForGrammar } from '@/content/learn';
 import { phraseForWord, phraseHref } from '@/content/phrases';
 import { patternForForm, patternHref } from '@/content/grammar';
+import { romanizeLine } from '@/lib/lyricRomanize';
 
 const SKIP_TYPES = /particle|punctuation|symbol|interjection|onomatopoeia|suffix|ending/i;
 const HANGUL = /[가-힣ㄱ-ㅎ]/;
@@ -46,7 +47,7 @@ export function buildStudyNotes(lyric, { maxWords = 12, maxGrammar = 8 } = {}) {
             const base = (c.dictionary_form || c.text || '').trim();
             const meaning = c.meaning?.description?.trim();
             if (!base || !meaning || SKIP_TYPES.test(c.type || '')) continue;
-            const word = words.get(base) || { ko: base, rom: c.reading || c.transliteration || '', en: meaning, count: 0, seen: c.text };
+            const word = words.get(base) || { ko: base, rom: c.reading || c.transliteration || (isKorean && romanizeLine(base)) || '', en: meaning, count: 0, seen: c.text, line: line.text, lineEn: line.translation || '' };
             word.count += 1;
             words.set(base, word);
         }
@@ -64,10 +65,14 @@ export function buildStudyNotes(lyric, { maxWords = 12, maxGrammar = 8 } = {}) {
 
     // Most repeated first; ties keep song order.
     const byCount = (a, b) => b.count - a.count;
-    const vocab = [...words.values()].sort(byCount).slice(0, maxWords).map(({ ko, rom, en, count, seen }) => ({
+    const vocab = [...words.values()].sort(byCount).slice(0, maxWords).map(({ ko, rom, en, count, seen, line, lineEn }) => ({
         ko,
         rom,
         en,
+        // where the word first shows up in the song, for the quiz's fill-the-gap questions
+        seen: seen || ko,
+        line: (line || '').trim(),
+        lineEn,
         note: [seen && seen !== ko ? `In the song: ${seen}` : '', count > 1 ? `Appears ${count} times` : ''].filter(Boolean).join(' · '),
         ...(isKorean && phraseForWord(ko) && { href: phraseHref(phraseForWord(ko)) }),
     }));

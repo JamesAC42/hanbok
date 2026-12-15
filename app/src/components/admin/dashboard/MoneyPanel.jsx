@@ -184,7 +184,7 @@ export default function MoneyPanel({ days, tz, refreshKey, onForbidden, onLoaded
                             <li key={p.id}>
                                 <PersonRow person={p} onOpenUser={onOpenUser}
                                     side={<>
-                                        <span className={styles.chip}>{p.kind === 'subscription' ? 'Subscription' : 'Pack'}</span>
+                                        <span className={styles.chip}>{p.kind === 'subscription' ? 'Subscription' : p.kind === 'lifetime' ? 'Lifetime' : 'Pack'}</span>
                                         <strong className={styles.amount}>{p.refunded ? 'Refunded' : fmtMoney(p.amount, p.currency, { exact: true })}</strong>
                                         <time dateTime={p.date}>{timeAgo(p.date)}</time>
                                     </>}
@@ -192,6 +192,24 @@ export default function MoneyPanel({ days, tz, refreshKey, onForbidden, onLoaded
                             </li>
                         )) : <p className={styles.empty}>No payments in the last 60 days.</p>}
                     </ul>
+                    {r.failedPayments?.length > 0 && (
+                        <>
+                            <header className={styles.cardHead}><div><h2>Failed payments</h2><p>Plus is paused for these until a retry succeeds.</p></div></header>
+                            <ul className={styles.feed}>
+                                {r.failedPayments.map((p) => (
+                                    <li key={p.id}>
+                                        <PersonRow person={p} onOpenUser={onOpenUser}
+                                            side={<>
+                                                <span className={`${styles.chip} ${styles.chipBad}`}>{p.reason ? p.reason.replace(/_/g, ' ') : 'Failed'}</span>
+                                                <strong className={styles.amount}>{fmtMoney(p.amount, p.currency, { exact: true })}</strong>
+                                                <time dateTime={p.date}>{timeAgo(p.date)}</time>
+                                            </>}
+                                        />
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
+                    )}
                 </section>
             </div>
 
@@ -354,6 +372,7 @@ const EVENT_TEXT = {
     trial: { icon: '◷', label: 'Started a trial' },
     cancelling: { icon: '!', label: 'Set to cancel' },
     cancelled: { icon: '−', label: 'Cancelled' },
+    saved: { icon: '♥', label: 'Kept after the cancel offer' },
 };
 
 const dayHeading = (date) => {
@@ -425,6 +444,9 @@ function EventRow({ event: e, exact, onOpenUser }) {
     } else if (e.type === 'trial') {
         amount = 'Free trial';
         note = `${exact(e.listMonthly, e.currency)}/mo after`;
+    } else if (e.type === 'saved') {
+        amount = 'Saved';
+        note = `${exact(e.listMonthly, e.currency)}/mo kept`;
     } else {
         amount = `−${exact(e.monthly, e.currency)}`;
         note = 'MRR';
@@ -439,6 +461,11 @@ function EventRow({ event: e, exact, onOpenUser }) {
             <span className={styles.eventMain}>
                 <strong>{person}</strong>
                 <span>{details.join(' · ')}</span>
+                {e.why && (
+                    <span className={styles.eventWhy}>
+                        Why: {[e.why.feedback, e.why.comment && `"${e.why.comment}"`].filter(Boolean).join(' · ')}
+                    </span>
+                )}
                 {(e.coupon || (e.type === 'new' && e.status !== 'active')) && (
                     <span className={styles.chips}>
                         {e.coupon && <span className={`${styles.chip} ${styles.chipWarn}`}>{couponText(e.coupon, exact, e.currency)}</span>}

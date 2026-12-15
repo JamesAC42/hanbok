@@ -21,6 +21,33 @@ import styles from '@/styles/components/sentenceanalyzer/nextsteps.module.scss';
 
 const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
 
+// The Keep box before we know who is looking (a server-drawn breakdown shows
+// before the session loads) or which words they already keep: the same box
+// without its buttons, so it doesn't jump when it fills in, and no sign-up
+// prompt flashes at people who are signed in.
+const KeepBoxPending = ({ words }) => (
+    <section className={styles.keep} aria-busy="true">
+        <h3 className={styles.keepTitle}>
+            {words.length ? `Keep ${plural(words.length, 'new word')}` : 'Save this breakdown'}
+        </h3>
+        <p className={styles.keepText}>They become flashcards. Untick any you already know.</p>
+        {words.length > 0 && (
+            <ul className={styles.checklist}>
+                {words.map(word => (
+                    <li key={word.originalWord}>
+                        <label className={styles.check}>
+                            <input type="checkbox" checked readOnly disabled />
+                            <span className={styles.checkWord}>{word.originalWord}</span>
+                            <span className={styles.checkGloss}>{word.translatedWord}</span>
+                        </label>
+                    </li>
+                ))}
+            </ul>
+        )}
+        <span className={`${styles.keepButton} ${styles.keepButtonPending}`} aria-hidden="true">Keep</span>
+    </section>
+);
+
 // The Keep step: pick the new words from this sentence and turn them into
 // flashcards in one press.
 const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, cardsToday, onKept }) => {
@@ -81,9 +108,7 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
         );
     }
 
-    if (savedLoading) {
-        return <section className={styles.keep}><p className={styles.keepText}>Checking your flashcards…</p></section>;
-    }
+    if (savedLoading) return <KeepBoxPending words={words} />;
 
     if (unsavedWords.length === 0) {
         return (
@@ -138,8 +163,8 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
     );
 };
 
-const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, saveAll, className = '', compact = false, showParagraphLink = true }) => {
-    const { user } = useAuth();
+const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, saveAll, className = '', compact = false, showParagraphLink = true, hideAnonKeep = false }) => {
+    const { user, loading } = useAuth();
     const savedCount = words.length - unsavedWords.length;
     // Refetch after saving words, since new cards change today's count.
     const cardsToday = useCardsToday(!!user && !addingAll, savedCount);
@@ -163,7 +188,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                 </div>
             )}
 
-            <KeepBox
+            {loading ? <KeepBoxPending words={words} /> : !(hideAnonKeep && !user) && <KeepBox
                 user={user}
                 words={words}
                 unsavedWords={unsavedWords}
@@ -172,7 +197,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                 saveAll={saveAll}
                 cardsToday={cardsToday}
                 onKept={(count) => count && setToast(`${plural(count, 'word')} added to your flashcards!`)}
-            />
+            />}
 
             <TrialCard where={compact ? 'inline' : 'sidebar'} />
 

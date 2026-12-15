@@ -8,6 +8,8 @@ const {
     verifyUnsubscribeToken,
     skipReason,
     isEligibleForLimit,
+    isEligibleForNext,
+    nextSentenceFor,
     isEligibleForDay3,
     isEligibleForWinback,
     renderEmail,
@@ -215,4 +217,47 @@ test('run claims before sending, caps, and releases the claim on failure', async
     const again = [];
     await runLifecycleEmails({ db, now: NOW, delayMs: 0, secret: SECRET, send: async (m) => again.push(m.to) });
     assert.deepEqual(again.sort(), ['u2@example.com', 'u3@example.com']);
+});
+
+test('next: 20-72 hours old with 0-2 analyses, once', () => {
+    const hoursAgo = (h) => new Date(NOW.getTime() - h * 60 * 60 * 1000);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30) }), 1, NOW), true);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30) }), 0, NOW), true);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30) }), 3, NOW), false);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(10) }), 1, NOW), false);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(80) }), 1, NOW), false);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30), lifecycleEmails: { next: daysAgo(1) } }), 1, NOW), false);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30), tier: 2 }), 1, NOW), false);
+});
+
+test('next: a sentence in their language, linked into the analyzer', () => {
+    assert.equal(nextSentenceFor(3, 'ja').lang, 'ja');
+    assert.equal(nextSentenceFor(3, 'es').lang, 'ko');
+    const sentence = nextSentenceFor(1, 'ko');
+    const mail = renderEmail('next', { name: 'Mina Park', userId: 1, secret: SECRET, data: { count: 1, sentence } });
+    assert.ok(mail.subject.includes(sentence.text));
+    assert.ok(mail.text.includes(`${sentence.text} (${sentence.en})`));
+    assert.ok(mail.text.includes('https://hanbokstudy.com/analyze?text='));
+    assert.equal(new URL(mail.text.match(/Break it down: (\S+)/)[1]).searchParams.get('text'), sentence.text);
+    assert.ok(mail.text.includes('Korean sentence to break down next'));
+    const first = renderEmail('next', { name: 'x', userId: 1, secret: SECRET, data: { count: 0, sentence } });
+    assert.ok(first.text.includes('to start with'));
+});
+
+test('enabledTypes: LIFECYCLE_EMAIL_TYPES picks which emails send', () => {
+    const { enabledTypes } = require('../services/lifecycleEmails');
+    assert.deepStrictEqual(enabledTypes({}), ['limit', 'next', 'day3', 'winback']);
+    assert.deepStrictEqual(enabledTypes({ LIFECYCLE_EMAIL_TYPES: '' }), ['limit', 'next', 'day3', 'winback']);
+    assert.deepStrictEqual(enabledTypes({ LIFECYCLE_EMAIL_TYPES: 'next, day3,limit' }), ['limit', 'next', 'day3']);
+    assert.deepStrictEqual(enabledTypes({ LIFECYCLE_EMAIL_TYPES: 'next,bogus' }), ['next']);
+});
+
+test('run sends only the enabled types', async () => {
+    const users = [freeUser({ userId: 1, email: 'u1@example.com', dateCreated: daysAgo(4) })];
+    const db = fakeDb({ users, sentences: [{ userId: 1, dateCreated: daysAgo(1) }] });
+    const sent = [];
+    const summary = await runLifecycleEmails({ db, now: NOW, delayMs: 0, secret: SECRET, types: ['next', 'limit'], send: async (m) => sent.push(m.to) });
+    assert.deepEqual(sent, []);
+    assert.equal(summary.day3, 0);
+    assert.equal(users[0].lifecycleEmails, undefined, 'nothing claimed for a paused type');
 });

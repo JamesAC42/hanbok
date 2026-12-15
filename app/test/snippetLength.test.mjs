@@ -16,9 +16,9 @@ function quotedConst(source, name) {
     return match[1].replace(/\\'/g, "'");
 }
 
-test('all 106 Japanese grammar descriptions fit a snippet and match Article JSON-LD', () => {
+test('every Japanese grammar description fit a snippet and match Article JSON-LD', () => {
     const patterns = JSON.parse(read('src/content/japanese-grammar/patterns.json'));
-    assert.equal(patterns.length, 106);
+    assert.ok(patterns.length >= 179, `${patterns.length} patterns`);
     const page = read('src/app/japanese/grammar/[slug]/page.jsx');
     assert.equal(page.match(/japaneseGrammarDescription\(g\)/g).length, 2);
     assert.match(page, /@type': 'Article',\n\s*headline:.*\n\s*description,/);
@@ -142,9 +142,15 @@ test('default phrase titles drop the filler and keep hand-written overrides', ()
         assert.ok(title.length <= 55, `${phrase.slug} is ${title.length}: ${title}`);
         assert.ok(title.length + SUFFIX.length <= 60, phrase.slug);
     }
-    assert.equal(phrases.length, 304);
-    assert.equal(phrases.filter((phrase) => phrase.seo?.title).length, 30);
-    assert.equal(fallbacks, 274);
+    assert.ok(phrases.length >= 358, `${phrases.length} phrases`);
+    const written = phrases.filter((phrase) => phrase.seo?.title);
+    assert.equal(written.length, 80);
+    assert.equal(fallbacks, phrases.length - 80);
+    for (const phrase of written) {
+        assert.ok(phrase.seo.title.length + SUFFIX.length <= 60, `${phrase.slug} title is ${phrase.seo.title.length}`);
+        assert.ok(phrase.seo.description && phrase.seo.description.length <= 160, `${phrase.slug} description is ${phrase.seo.description?.length}`);
+        assert.ok(phrase.seo.description.includes(phrase.ko), `${phrase.slug} description names ${phrase.ko}`);
+    }
 });
 
 test('analyzer and K-drama descriptions fit a snippet', () => {

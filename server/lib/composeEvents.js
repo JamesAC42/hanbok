@@ -6,7 +6,7 @@
 // type -> where it happens. Anything else sent to /api/compose/event is dropped.
 const EVENT_TYPES = {
     // Finding Compose
-    promo_view: 'page', // meta.where: home_promo, home_try, home_try_top. Counted when half the card is on screen.
+    promo_view: 'page', // meta.where: home_promo, home_try, home_try_top, home_daily. Counted when half the card is on screen.
     promo_click: 'page', // meta.where: sidebar, analysis, home_promo, home_card, announcement
     announcement_view: 'page', // the one-time popup
     announcement_dismiss: 'page',

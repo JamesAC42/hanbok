@@ -9,7 +9,11 @@ import { wordLists, wordListHref } from '@/content/korean-words';
 import { patterns, patternHref } from '@/content/grammar';
 import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
+import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
+import { jaWordLists, jaWordListHref } from '@/content/japanese-words';
+import { zhSayings, zhSayingHref } from '@/content/chinese-how-to-say';
 import { updates } from '@/content/updates';
+import { competitors, compareHref, CHECKED } from '@/content/compare';
 
 // Generated on each request. The API hostname does not resolve during
 // `docker build`, and a prerender or ISR refresh that swallowed that failure
@@ -29,8 +33,11 @@ const STATIC_PAGES = [
     { path: '/grammar', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/japanese/grammar', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/japanese/phrases', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/japanese/how-to-say', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/japanese-words', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/hangeul', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/pricing', changeFrequency: 'monthly', priority: 0.7 },
+    { path: '/alternatives', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/about', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/extension', changeFrequency: 'monthly', priority: 0.6 },
     { path: '/speak', changeFrequency: 'monthly', priority: 0.7 },
@@ -110,6 +117,31 @@ export default async function sitemap() {
         priority: 0.7,
     }));
 
+    const jaSayingPages = jaSayings.map((s) => ({
+        url: `${SITE_URL}${jaSayingHref(s)}`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+    }));
+
+    const zhSayingPages = zhSayings.map((s) => ({
+        url: `${SITE_URL}${zhSayingHref(s)}`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+    }));
+
+    const jaWordListPages = jaWordLists.map((l) => ({
+        url: `${SITE_URL}${jaWordListHref(l)}`,
+        changeFrequency: 'monthly',
+        priority: 0.8,
+    }));
+
+    const comparePages = competitors.map((c) => ({
+        url: `${SITE_URL}${compareHref(c)}`,
+        lastModified: new Date(CHECKED),
+        changeFrequency: 'monthly',
+        priority: 0.7,
+    }));
+
     const posts = updates.map((post) => ({
         url: `${SITE_URL}/updates/${post.slug}`,
         lastModified: new Date(post.published),
@@ -117,5 +149,5 @@ export default async function sitemap() {
         priority: 0.4,
     }));
 
-    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...posts, ...songs];
+    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...jaSayingPages, ...jaWordListPages, ...zhSayingPages, ...comparePages, ...posts, ...songs];
 }

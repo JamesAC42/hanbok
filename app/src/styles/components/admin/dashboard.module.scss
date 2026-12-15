@@ -1382,6 +1382,7 @@ button.event {
 .eventIcon_trial { background: var(--bp-purple-soft); color: var(--bp-purple-d); }
 .eventIcon_cancelling { background: var(--bp-keep-soft); color: var(--bp-keep-d); }
 .eventIcon_cancelled { background: var(--bp-rev-soft); color: var(--bp-rev-d); }
+.eventIcon_saved { background: var(--bp-und-soft); color: var(--bp-und-d); }
 
 .eventMain {
   flex: 1;
@@ -1392,6 +1393,7 @@ button.event {
   > strong { font-size: .95rem; }
   > span { font-size: .8rem; font-weight: 600; color: var(--bp-ink2); overflow-wrap: anywhere; }
   .chips { margin-top: .2rem; }
+  > .eventWhy { color: var(--bp-ink); font-weight: 700; }
 }
 
 .eventSide {

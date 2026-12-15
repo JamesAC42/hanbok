@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LyricPageClient from './LyricPageClient';
 import StudyNotes from '@/components/lyrics/StudyNotes';
+import SongQuiz from '@/components/lyrics/SongQuiz';
 import AboutSong from '@/components/lyrics/AboutSong';
 import MoreSongs from '@/components/lyrics/MoreSongs';
 import PasteBox from '@/components/adlanding/PasteBox';
@@ -12,6 +13,8 @@ import { classifyLyricPage } from '@/lib/lyricMetadata';
 import { getPublicLyric, languageName, songLabel, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import { buildVideoObject } from '@/lib/lyricVideo';
 import { songFaqPage } from '@/lib/structuredData';
+import { buildStudyNotes } from '@/lib/lyricStudy';
+import { romanizeLyrics } from '@/lib/lyricRomanize';
 
 // Share cards are the sibling opengraph-image and twitter-image modules.
 // classifyLyricPage leaves those image fields unset, so Next keeps the files.
@@ -40,6 +43,8 @@ export default async function LyricPage({ params }) {
         dateCreated: lyric.dateCreated,
     });
     const faqPage = songFaqPage(lyric);
+    // The song's key words, most repeated first, for the quiz under the lyrics.
+    const quizWords = buildStudyNotes(lyric).vocab;
 
     // Shown under the comments to signed-out visitors (most arrive from Google).
     const publicExtras = (
@@ -88,6 +93,7 @@ export default async function LyricPage({ params }) {
             <JsonLd data={structuredData} />
             <LyricPageClient
                 initialLyric={lyric}
+                quiz={<SongQuiz words={quizWords} lang={lyric.language} lyricId={lyric.lyricId} title={lyric.title} />}
                 about={<AboutSong lyric={lyric} />}
                 studyNotes={<StudyNotes lyric={lyric} />}
                 moreSongs={(
@@ -96,6 +102,7 @@ export default async function LyricPage({ params }) {
                     </Suspense>
                 )}
                 publicExtras={publicExtras}
+                romanized={romanizeLyrics(lyric.lyricsText, lyric.language)}
             />
         </>
     );

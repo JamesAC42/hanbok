@@ -12,14 +12,18 @@ import Tiger from '@/components/Tiger';
 import { MaterialSymbolsDelete } from '@/components/icons/Delete';
 import { MaterialSymbolsHistory } from '@/components/icons/History';
 import { track } from '@/lib/analytics';
-import { loginHref, rememberNext } from '@/lib/anonSentences';
+import { startCheckout, PRICE_IDS } from '@/lib/checkout';
+import { isPlayStoreApp } from '@/lib/pwa';
 import { sentenceHref } from '@/lib/sentenceLink';
 import { tutorEvent } from '@/lib/tutorEvents';
 import { forgetTutorSentence, holdTutorSentence, peekTutorSentence, releaseTutorSentence } from '@/lib/tutorSentence';
 import ReplyFeedback from '@/components/tutor/ReplyFeedback';
 import TutorRating from '@/components/tutor/TutorRating';
+import TutorLanding from '@/components/tutor/public/TutorLanding';
+import { claimTutorTry, hasTutorTry } from '@/lib/tutorTry';
+import { TUTOR_APP_CLASS } from '@/lib/accountHint';
 
-// One question per language, shared by the public page and the signed-in empty state.
+// One question per language for the signed-in empty state.
 const exampleQuestions = {
   ko: "How do I use the particle 이/가?",
   ja: "What's the difference between は and が?",
@@ -27,60 +31,15 @@ const exampleQuestions = {
   fr: "How do subjunctive verbs work?"
 };
 
-const EXAMPLE_LANGUAGE = {
-  ko: 'Korean',
-  ja: 'Japanese',
-  es: 'Spanish',
-  fr: 'French',
-};
-
-// First byte for a signed-out visitor. Auth starts with user === null, so this
-// is the server HTML. The chat stays the signed-in view below.
-function PublicTutor({ getIcon }) {
-  return (
-    <ContentPage>
-      <div className={styles.publicPage}>
-        <header className={styles.publicHero}>
-          <div className={styles.tutorCharacter}>
-            <Tiger pose="wave" size={124} motion="bob" label="Horangi the tutor tiger" />
-          </div>
-          <div className={styles.publicCopy}>
-            <h1 className={styles.publicTitle}>AI Korean, Japanese and Chinese tutor</h1>
-            <p className={styles.publicLead}>
-              Ask about grammar, what a word means, pronunciation, or a sentence you already broke down.
-              Horang answers in a chat for Korean, Japanese, and Chinese.
-            </p>
-            <Link
-              href={loginHref(true)}
-              className={styles.publicCta}
-              onClick={() => rememberNext('/tutor')}
-            >
-              Sign in to start
-            </Link>
-          </div>
-        </header>
-        <div className={styles.exampleQuestions}>
-          <strong>Try asking:</strong>
-          <ul className={styles.exampleList}>
-            {Object.entries(exampleQuestions).map(([lang, question]) => (
-              <li key={lang} className={styles.exampleItem}>
-                <span className={styles.exampleIcon} aria-hidden="true">{getIcon(lang)}</span>
-                <span><span className={styles.exampleLang}>{EXAMPLE_LANGUAGE[lang]}: </span>{question}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-      <Footer />
-    </ContentPage>
-  );
-}
-
 export default function TutorPage() {
   const { user, isAuthenticated, loading } = useAuth();
-  // Public shell on the server and while auth is still loading (user is null).
-  // The signed-in chat renders only after a user is known.
-  const isPublic = !user;
+  // The sales page (components/tutor/public) on the server and while auth is
+  // still loading (user is null). Free accounts get it too, with their own free
+  // question, unless they came to open a chat (appEntry, read after mount).
+  // Paid plans get the chat app.
+  const [appEntry, setAppEntry] = useState(null);
+  const isFreeAccount = !!user && (user.tier || 0) === 0;
+  const isPublic = !user || (isFreeAccount && appEntry === false);
   const [conversations, setConversations] = useState([]);
   const [currentConversation, setCurrentConversation] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -112,6 +71,19 @@ export default function TutorPage() {
     return () => releaseTutorSentence();
   }, []);
 
+  // A chat, a sentence from a breakdown, a free question to claim, or the
+  // "Your chats" link: open the app rather than the sales page.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setAppEntry(!!(params.get('conversation') || params.get('view') === 'chats' || currentSentenceId() || hasTutorTry()));
+  }, []);
+
+  // The session is known, so whichever view is right is now on screen: undo
+  // the first-paint hide from app/tutor/layout.jsx.
+  useEffect(() => {
+    if (!loading) document.documentElement.classList.remove(TUTOR_APP_CLASS);
+  }, [loading]);
+
   // Scroll to bottom of messages
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -132,6 +104,23 @@ export default function TutorPage() {
     loadConversations();
     loadConversationLimits();
   }, []);
+
+  // The free question asked on the signed-out page becomes this account's
+  // first chat, opened so the follow-up box is right there.
+  useEffect(() => {
+    if (!user?.userId || !hasTutorTry()) return;
+    claimTutorTry().then((conversationId) => {
+      // kept: it failed and stays saved in this browser for the next visit.
+      track('tutor_try_claim', { ok: !!conversationId, kept: !conversationId && hasTutorTry() });
+      if (!conversationId) return;
+      const url = new URL(window.location);
+      url.searchParams.set('conversation', String(conversationId));
+      window.history.replaceState({}, '', url);
+      // The URL effect below opens it once the list has loaded.
+      loadConversations();
+      loadConversationLimits();
+    });
+  }, [user?.userId]);
 
   useEffect(() => {
     if (loading || !isAuthenticated) return;
@@ -723,7 +712,40 @@ export default function TutorPage() {
     return null;
   };
 
-  if (isPublic) return <PublicTutor getIcon={getIcon} />;
+  // A free account on a bare /tutor visit can't start a blank chat: show how
+  // to start one from a breakdown instead of a dead input box.
+  const freeNeedsSentence = !currentConversation
+    && !linkedSentence
+    && !!conversationLimits
+    && conversationLimits.canCreateBlankConversation === false
+    && !currentSentenceId()
+    && !(typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('conversation'));
+  // With no chats yet the history panel is empty; on phones it would cover the card.
+  useEffect(() => {
+    if (freeNeedsSentence && !isLoadingConversations && conversations.length === 0) setSidebarCollapsed(true);
+  }, [freeNeedsSentence, isLoadingConversations, conversations.length]);
+  const freeTrialDays = (typeof window !== 'undefined' && isPlayStoreApp()) ? 0 : (user?.plusCardTrialDays || 0);
+  const startPlusTrial = async () => {
+    track('tutor_free_start', { pick: 'trial' });
+    const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, { offer: 'tutorFree' });
+    if (!ok) window.location.href = '/pricing';
+  };
+
+  // Signed out (and the server HTML), or a free account on a bare visit: the
+  // page that sells Horang, with one free question (components/tutor/public).
+  if (isPublic) {
+    return (
+      <ContentPage>
+        <TutorLanding
+          account={isFreeAccount ? {
+            trialDays: freeTrialDays,
+            chats: isLoadingConversations ? null : conversations.length,
+          } : null}
+        />
+        <Footer />
+      </ContentPage>
+    );
+  }
 
   return (
     <Dashboard noScroll>
@@ -986,6 +1008,34 @@ export default function TutorPage() {
                 <div ref={messagesEndRef} />
               </div>
             </>
+          ) : freeNeedsSentence ? (
+            <div className={styles.emptyState}>
+              <div className={styles.freeStart}>
+                <Tiger pose="teach" size={120} label="" />
+                <h1>Ask Horang about a sentence</h1>
+                <p>
+                  On the free plan, chats start from a breakdown. Break down a sentence, then tap
+                  Ask Horangi under it. Your chats show up here.
+                </p>
+                <div className={styles.freeStartButtons}>
+                  <Link href="/analyze" className={styles.freeStartMain} onClick={() => track('tutor_free_start', { pick: 'analyze' })}>
+                    Break down a sentence
+                  </Link>
+                  {freeTrialDays > 0 ? (
+                    <button type="button" className={styles.freeStartPlus} onClick={startPlusTrial}>
+                      Try Plus free for {freeTrialDays} days
+                    </button>
+                  ) : (
+                    <Link href="/pricing" className={styles.freeStartPlus} onClick={() => track('tutor_free_start', { pick: 'pricing' })}>
+                      Ask about anything with Plus
+                    </Link>
+                  )}
+                </div>
+                {freeTrialDays > 0 && (
+                  <p className={styles.freeStartFine}>Plus lets you start a blank chat about anything. Cancel before the {freeTrialDays} days are up and you pay nothing.</p>
+                )}
+              </div>
+            </div>
           ) : (
             <div className={styles.emptyState}>
               <div className={styles.tutorIntro}>
@@ -1041,7 +1091,7 @@ export default function TutorPage() {
             </div>
           )}
           
-          <div className={styles.chatInput}>
+          {!freeNeedsSentence && <div className={styles.chatInput}>
             {/* Show disable reason if input is disabled */}
             {getInputDisableReason() && (
               <div className={styles.inputDisableMessage}>
@@ -1073,7 +1123,7 @@ export default function TutorPage() {
                 {t('tutor.messages.send')}
               </button>
             </form>
-          </div>
+          </div>}
         </div>
       </div>
     </Dashboard>

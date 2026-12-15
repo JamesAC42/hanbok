@@ -7,11 +7,13 @@ import { apiInternalUrl } from '@/lib/apiInternalUrl';
 export const SITE_URL = 'https://hanbokstudy.com';
 export const SITE_NAME = 'Hanbok';
 
-export async function apiGet(path, { revalidate = 0 } = {}) {
+// timeoutMs: give up (and return null) after this long, for pages that can
+// fall back to fetching in the browser instead of waiting on a slow API.
+export async function apiGet(path, { revalidate = 0, timeoutMs = 0 } = {}) {
     try {
-        const res = await fetch(`${apiInternalUrl()}${path}`, revalidate
-            ? { next: { revalidate } }
-            : { cache: 'no-store' });
+        const init = revalidate ? { next: { revalidate } } : { cache: 'no-store' };
+        if (timeoutMs) init.signal = AbortSignal.timeout(timeoutMs);
+        const res = await fetch(`${apiInternalUrl()}${path}`, init);
         if (!res.ok) return null;
         return await res.json();
     } catch (err) {

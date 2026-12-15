@@ -115,6 +115,13 @@ li:last-child .check {
     width: 100%;
 }
 
+// Holds the button's place while the box waits for the session.
+.keepButtonPending {
+    display: block;
+    text-align: center;
+    visibility: hidden;
+}
+
 // Signed-out: Google's button, then a quieter email link.
 .keepGoogle {
     margin-bottom: .6rem;

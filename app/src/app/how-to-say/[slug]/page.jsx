@@ -3,18 +3,24 @@ import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Example from '@/components/learn/Example';
-import LiveDemo from '@/components/adlanding/LiveDemo';
+import Mascot from '@/components/Mascot';
+import TryCard from '@/components/phrases/TryCard';
+import SayIt from '@/components/phrases/SayIt';
+import DeckCard from '@/components/phrases/DeckCard';
+import RememberPhrase from '@/components/phrases/RememberPhrase';
+import { phrasePresets, richest, shortest, whyFor, deckWords } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
 import StickyTry from '@/components/adlanding/StickyTry';
 import SaveWord from '@/components/adlanding/SaveWord';
-import { Hero, FinalCta } from '@/components/adlanding/LandingParts';
+import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
+import { AfterBreakdown, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { ProofReviews } from '@/components/adlanding/ProofReviews';
-import { demoFromExamples } from '@/lib/demo';
 import { sayings, getSaying, sayingHref, CATEGORIES } from '@/content/how-to-say';
 import { phraseHref } from '@/content/phrases';
+import { getJaSaying, jaSayingHref } from '@/content/japanese-how-to-say';
+import { getZhSaying, zhSayingHref } from '@/content/chinese-how-to-say';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import styles from '@/styles/pages/learn.module.scss';
-import own from '@/styles/pages/phrases.module.scss';
 import al from '@/styles/pages/adlanding.module.scss';
 
 export const dynamicParams = false;
@@ -28,6 +34,21 @@ const REGISTER = {
     polite: 'Polite',
     formal: 'Formal',
     any: 'Any',
+};
+// The pill under the answer, as on phrase pages.
+const REGISTER_PILL = {
+    casual: 'Casual: friends and people younger than you',
+    polite: 'Polite: safe with most people',
+    formal: 'Formal: strangers, work, customers',
+    any: 'Fine in most situations',
+};
+// The answer's register: from the matching row of the ways table (잘 자요 matches 잘 자).
+const answerRegister = (s) => {
+    const ko = s.answer.ko.replace(/[?!.]+$/, '');
+    const way = s.ways.find((w) => w.ko === ko) || s.ways.find((w) => ko.startsWith(w.ko) || w.ko.startsWith(ko));
+    if (!way) return 'any';
+    if (way.ko !== ko && ko.endsWith('요')) return 'polite';
+    return way.register;
 };
 
 export async function generateMetadata({ params }) {
@@ -55,8 +76,11 @@ export default async function SayingPage({ params }) {
     const url = `${SITE_URL}${sayingHref(s)}`;
     const category = CATEGORIES.find((c) => c.key === s.category);
     const related = (s.related || []).map(getSaying).filter(Boolean);
-    const presets = demoFromExamples(s.examples, { lang: 'ko' });
     const phraseLinks = s.ways.filter((w) => w.phrase);
+    const japanese = getJaSaying(s.slug);
+    const chinese = getZhSaying(s.slug);
+    const { ko } = s.answer;
+    const register = answerRegister(s);
 
     const structuredData = [
         {
@@ -74,40 +98,63 @@ export default async function SayingPage({ params }) {
         },
     ].filter(Boolean);
 
+    const presets = phrasePresets(s.examples);
+    const start = presets.length ? richest(presets) : 0;
+    const why = whyFor(ko, register);
+    const deck = deckWords(
+        { w: ko, en: s.answer.en },
+        [],
+        related.map((r) => ({ w: r.answer.ko, en: r.answer.en })),
+    );
+    const deckCard = (spot) => deck.length > 2 && <DeckCard word={ko} words={deck} source="how_to_say" spot={spot} />;
+    const tryOwn = (id) => (
+        <div className={al.railCard}>
+            <h2 className={al.railTitle}>Saw <span lang="ko">{ko}</span> somewhere?</h2>
+            <p className={al.railText}>Paste the whole line from the show, song or chat. Hanbok explains every word and the grammar in it.</p>
+            <PasteBox lang="ko" source="how_to_say_rail" id={id} placeholder="Paste a Korean line" />
+            <p className={al.railFine}>Free, no sign-up for your first breakdowns.</p>
+        </div>
+    );
+
     return (
         <LearnShell bleed>
             <JsonLd data={structuredData} />
             <div className={al.page}>
-                <Hero
-                    title={(
-                        <>
+                <section className={`${al.phraseHero} ${al.sceneKo}`}>
+                    <HeroArtPreload scene="ko" />
+                    <RememberPhrase ko={ko} en={s.answer.en} lang="ko" />
+                    <div className={al.phraseHeroInner}>
+                        <div className={al.phraseAnswer}>
                             <nav className={al.crumbs} aria-label="Breadcrumb">
                                 <Link href="/how-to-say">How to say it in Korean</Link> <span aria-hidden="true">›</span>{' '}
                                 {category && <><Link href={`/how-to-say#${category.key}`}>{category.title}</Link> <span aria-hidden="true">›</span> </>}
                                 <span>{s.english}</span>
                             </nav>
                             <h1 className={al.phraseQ}>How to say &ldquo;{s.english}&rdquo; in Korean</h1>
-                            <p className={al.phraseWord}><b lang="ko">{s.answer.ko}</b><span>{s.answer.roman}</span></p>
+                            <p className={al.phraseWord}><b lang="ko">{ko}</b><span>{s.answer.roman}</span></p>
                             <p className={al.phraseMeaning}>{s.answer.en}</p>
                             <div className={al.phraseMeta}>
-                                <SaveWord ko={s.answer.ko} en={s.answer.en} />
+                                <SayIt text={ko} sentence={shortest(presets)} source="how_to_say" />
+                                <SaveWord ko={ko} en={s.answer.en} />
+                                <span className={al.register}>{REGISTER_PILL[register] || REGISTER_PILL.any}</span>
                             </div>
-                        </>
-                    )}
-                >
-                    {presets.length > 0
-                        ? <LiveDemo presets={presets} lang="ko" source="how_to_say_top" />
-                        : <PasteBox lang="ko" source="how_to_say_top" id="live-demo" placeholder="Paste a Korean sentence" />}
-                </Hero>
+                        </div>
+                        {presets.length > 0 && (
+                            <div className={al.phraseCard}>
+                                <Mascot pose="teach" size={86} label="" className={al.heroMascot} />
+                                <p className={al.phraseCardLabel}>See it in a real sentence</p>
+                                <TryCard word={ko} register={register} why={why} presets={presets} start={start} source="how_to_say_top" />
+                            </div>
+                        )}
+                    </div>
+                </section>
 
-                <div className={al.answer}><p>{s.intro}</p></div>
+                <div className={al.phraseBody}>
+                    <div className={al.phraseMain}>
+                        <div className={al.answer}><p>{s.intro}</p></div>
 
-                <div className={al.articleBody}>
-                    <article className={styles.article}>
-
-                        <div className={styles.prose}>
-
-                            <h2 id="ways">Ways to say it</h2>
+                        <section className={al.phraseSection}>
+                            <h2 className={al.phraseH2} id="ways">Ways to say it</h2>
                             <div className={styles.tableWrap}>
                                 <table className={styles.table}>
                                     <thead><tr><th>Korean</th><th>Level</th><th>When to use it</th></tr></thead>
@@ -125,19 +172,30 @@ export default async function SayingPage({ params }) {
                                     </tbody>
                                 </table>
                             </div>
+                        </section>
 
-                            <h2 id="examples">Examples</h2>
-                            <p>Tap a word to see what it means and save it to your flashcards.</p>
+                        <section className={al.phraseSection}>
+                            <h2 className={al.phraseH2} id="examples">Examples</h2>
+                            <p className={al.phraseDek}>Tap a word to see what it means. Break down a line to get the grammar too.</p>
                             {s.examples.map((ex) => (
-                                <div key={ex.en} className={own.example}>
-                                    {ex.context && <p className={own.context}>{ex.context}</p>}
-                                    <Example words={ex.words} translation={ex.en} />
+                                <div key={ex.en} className={al.phraseExample}>
+                                    {ex.context && <p className={al.phraseContext}>{ex.context}</p>}
+                                    <Example words={ex.words} translation={ex.en} source="how_to_say_example" cta="Break this down" />
                                 </div>
                             ))}
-                            <h2 id="tips">Tips</h2>
-                            {s.tips.map((para) => <p key={para}>{para}</p>)}
+                        </section>
+
+                        <div className={al.railInline}>{deckCard('inline')}</div>
+
+                        <div className={al.railInline}>{tryOwn('how-to-say-try-mid')}</div>
+
+                        <section className={al.phraseSection}>
+                            <h2 className={al.phraseH2} id="tips">Tips</h2>
+                            <ol className={al.usage}>
+                                {s.tips.map((para) => <li key={para}>{para}</li>)}
+                            </ol>
                             {phraseLinks.length > 0 && (
-                                <p>
+                                <p className={al.phraseDek}>
                                     More on {phraseLinks.map((w, i) => (
                                         <span key={w.ko}>
                                             {i > 0 && (i === phraseLinks.length - 1 ? ' and ' : ', ')}
@@ -146,49 +204,58 @@ export default async function SayingPage({ params }) {
                                     ))}{' '}in our Korean phrase guides.
                                 </p>
                             )}
-                        </div>
+                            {japanese && (
+                                <p className={al.phraseDek}>
+                                    Learning Japanese too? Here is <Link href={jaSayingHref(japanese)}>how to say &ldquo;{japanese.english}&rdquo; in Japanese</Link>.
+                                </p>
+                            )}
+                            {chinese && (
+                                <p className={al.phraseDek}>
+                                    Learning Chinese too? Here is <Link href={zhSayingHref(chinese)}>how to say &ldquo;{chinese.english}&rdquo; in Chinese</Link>.
+                                </p>
+                            )}
+                        </section>
 
-                        {s.faq?.length > 0 && (
-                            <section className={styles.faq}>
-                                <h2 className={styles.sectionTitle} id="faq">Questions learners ask</h2>
-                                {s.faq.map(({ q, a }) => (
-                                    <details key={q} className={styles.faqItem}>
-                                        <summary>{q}</summary>
-                                        <p>{a}</p>
-                                    </details>
-                                ))}
-                            </section>
-                        )}
-
+                        {s.faq?.length > 0 && <Faq items={s.faq} title="Questions learners ask" inColumn />}
 
                         {related.length > 0 && (
-                            <section>
-                                <h2 className={styles.sectionTitle}>Say more in Korean</h2>
-                                <ul className={styles.cards}>
+                            <section className={al.phraseSection}>
+                                <h2 className={al.phraseH2}>Say more in Korean</h2>
+                                <ul className={al.related}>
                                     {related.map((r) => (
                                         <li key={r.slug}>
-                                            <Link href={sayingHref(r)} className={styles.card}>
-                                                <span className={styles.cardTitle}>{r.english}</span>
-                                                <span className={styles.cardDek} lang="ko">{r.answer.ko} ({r.answer.roman})</span>
+                                            <Link href={sayingHref(r)}>
+                                                <b lang="ko">{r.answer.ko}</b>
+                                                <small>{r.answer.roman}</small>
+                                                <span>{r.english}</span>
                                             </Link>
                                         </li>
                                     ))}
                                 </ul>
                             </section>
                         )}
-                    </article>
+                    </div>
+
+                    <aside className={al.phraseRail}>
+                        <div className={al.railSticky}>
+                            {tryOwn('how-to-say-try-rail')}
+                            {deckCard('rail')}
+                        </div>
+                    </aside>
                 </div>
+
+                <AfterBreakdown word={ko} wordEn={s.answer.en} sentence={presets[start]?.sentence || ko} />
 
                 <Suspense fallback={null}>
                     <ProofReviews />
                 </Suspense>
 
-                <FinalCta source="how_to_say" title={`Want to say more than ${s.answer.ko}?`}>
+                <FinalCta source="how_to_say" title={`Want to say more than ${ko}?`}>
                     <p className={al.finalSub}>Paste any Korean line you saw. Hanbok explains every word in it.</p>
                     <PasteBox lang="ko" source="how_to_say" id="how-to-say-try-bottom" tone="dark" placeholder="Paste the line here" />
                 </FinalCta>
             </div>
-            <StickyTry source="how_to_say" title={`See ${s.answer.ko} in your own line`} />
+            <StickyTry source="how_to_say" title={`See ${ko} in your own line`} />
         </LearnShell>
     );
 }

@@ -7,7 +7,7 @@ import LiveDemo from '@/components/adlanding/LiveDemo';
 import { isPunct } from '@/components/learn/Example';
 import styles from '@/styles/pages/adlanding.module.scss';
 
-// The card under the answer on a phrase page. Three designs, split evenly at random
+// The card under the answer on a phrase page. Four designs, split evenly at random
 // per visitor (kept in localStorage), or forced with ?v=:
 //   scenes (default): the page's example lines as tabs, already broken down,
 //                     one tap to the full breakdown.
@@ -78,7 +78,7 @@ function PasteFirst({ word, lang, picks, source }) {
         <div className={styles.pasteFirst}>
             <p className={styles.pasteFirstQ}>Heard <b lang={lang}>{word}</b> in a show or a song? Paste the whole line.</p>
             <form className={styles.demoForm} onSubmit={submit}>
-                <label htmlFor="live-demo" className={styles.srOnly}>{lang === 'ja' ? 'Japanese' : 'Korean'} sentence to break down</label>
+                <label htmlFor="live-demo" className={styles.srOnly}>{{ ja: 'Japanese', zh: 'Chinese' }[lang] || 'Korean'} sentence to break down</label>
                 <input id="live-demo" lang={lang} className={styles.demoInput} value={text}
                     onChange={(e) => setText(e.target.value)} placeholder="Paste the line here" autoComplete="off" enterKeyHint="go" />
                 <button type="submit" className={styles.demoButton} disabled={!text.trim()}>Break it down</button>
@@ -127,7 +127,7 @@ function OneTap({ preset, lang, source }) {
 }
 
 export default function TryCard({ word, register, why, presets, start = 0, lines = [], lang = 'ko', source = 'phrase_page_top' }) {
-    // null until the visitor's design is picked, so 2 in 3 visitors don't see the scenes card flash first.
+    // null until the visitor's design is picked, so most visitors don't see the scenes card flash first.
     const [variant, setVariant] = useState(null);
     const [checked, setChecked] = useState(false);
     const seen = useRef(false);

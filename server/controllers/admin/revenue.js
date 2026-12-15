@@ -55,7 +55,9 @@ const subscriptionMonthly = (sub) => (sub.items?.data || []).reduce((sum, item) 
 // trial, and had not been cancelled. Like Stripe, a subscription set to cancel
 // at the end of its period leaves MRR when the cancellation is made, not when
 // access ends. Unpaid, paused and never-completed subscriptions don't count.
-const NEVER_PAYING = new Set(['incomplete', 'incomplete_expired', 'paused', 'unpaid']);
+// past_due: the latest charge failed and Stripe is retrying. Not counted as
+// paying until a retry succeeds (reported separately as pastDue).
+const NEVER_PAYING = new Set(['incomplete', 'incomplete_expired', 'paused', 'unpaid', 'past_due']);
 const payingAt = (sub, t) => {
     if (NEVER_PAYING.has(sub.status)) return false;
     const start = (sub.start_date || sub.created) * 1000;
@@ -189,7 +191,7 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
     const sec = (ms) => ms / 1000;
 
     const live = subs.filter((sub) => ['active', 'past_due', 'trialing'].includes(sub.status));
-    const paying = live.filter((sub) => sub.status !== 'trialing');
+    const paying = live.filter((sub) => sub.status === 'active');
     const currency = (paying[0] || live[0] || charges[0])?.currency || 'usd';
 
     const value = new Map(subs.map((sub) => [sub, netMonthly(sub, now)]));
@@ -350,11 +352,15 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
             });
         }
         if (canceledIn(sub, from, now + 1)) {
-            events.push({ type: 'cancelled', at: new Date(sub.ended_at * 1000), ...describe(sub) });
+            events.push({ type: 'cancelled', at: new Date(sub.ended_at * 1000), why: cancelWhy(sub), ...describe(sub) });
         } else if (sub.cancel_at_period_end && sub.status !== 'canceled' && sub.canceled_at && sub.canceled_at * 1000 >= from) {
             const ends = sub.cancel_at || sub.current_period_end || sub.items?.data?.[0]?.current_period_end;
-            events.push({ type: 'cancelling', at: new Date(sub.canceled_at * 1000), endsAt: ends ? new Date(ends * 1000) : null, ...describe(sub) });
+            events.push({ type: 'cancelling', at: new Date(sub.canceled_at * 1000), endsAt: ends ? new Date(ends * 1000) : null, why: cancelWhy(sub), ...describe(sub) });
         }
+    }
+    for (const sub of subs) {
+        const saved = savedWith(sub, from);
+        if (saved) events.push({ type: 'saved', at: saved.at, ...describe(sub), coupon: couponFor(sub) });
     }
     events.sort((a, b) => b.at - a.at);
 
@@ -384,7 +390,7 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
         subscribers: {
             paying: paying.length,
             inMrr: counted.length,
-            trialing: live.length - paying.length,
+            trialing: live.filter((sub) => sub.status === 'trialing').length,
             pastDue: live.filter((sub) => sub.status === 'past_due').length,
             cancelling: live.filter((sub) => sub.cancel_at_period_end).length,
             discounted: counted.filter((sub) => value.get(sub) < subscriptionMonthly(sub) - 0.5).length,
@@ -396,17 +402,38 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
         plans: [...plans.values()].sort((a, b) => b.mrr - a.mrr),
         mrrHistory,
         revenue: { current: revenue(from, now), prev: revenue(prevFrom, from), gross: gross(from, now), grossPrev: gross(prevFrom, from) },
+        failedPayments: charges
+            .filter((c) => c.status === 'failed' && inWindow(c, from, now))
+            .map((c) => ({
+                id: c.id,
+                amount: c.amount,
+                currency: c.currency,
+                date: new Date(c.created * 1000),
+                reason: c.outcome?.reason || c.failure_code || null,
+                message: c.failure_message || null,
+                ...who(c.customer, c.billing_details?.email || c.receipt_email),
+            })),
         recentPayments: paid.slice(0, 12).map((c) => ({
             id: c.id,
             amount: net(c),
             currency: c.currency,
             date: new Date(c.created * 1000),
-            kind: c.invoice ? 'subscription' : 'one-time',
+            kind: chargeKind(c),
             description: c.description || null,
             refunded: !!c.refunded,
             ...who(c.customer, c.billing_details?.email || c.receipt_email),
         })),
     };
+};
+
+// One-time charges are $1 sentence packs or Lifetime Plus. Lifetime charges carry
+// metadata.lifetime since the checkout sets it; older ones are told apart by
+// size (packs are a few dollars, lifetime is $149+).
+const LIFETIME_MIN_CENTS = 5000;
+const chargeKind = (c) => {
+    if (c.invoice) return 'subscription';
+    if (c.metadata?.lifetime === 'true' || (c.amount || 0) >= LIFETIME_MIN_CENTS) return 'lifetime';
+    return 'one-time';
 };
 
 const buildRevenue = async (db, { days, tz = 'UTC' }) => {
@@ -447,4 +474,35 @@ const getRevenue = async (req, res) => {
     }
 };
 
-module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf };
+
+// What the customer told Stripe's billing page when they cancelled.
+// Only filled in when the portal's "Ask for cancellation reason" is on.
+const FEEDBACK_LABELS = {
+    too_expensive: 'Too expensive',
+    missing_features: 'Missing features',
+    switched_service: 'Switched to another service',
+    unused: "Doesn't use it enough",
+    customer_service: 'Customer service',
+    too_complex: 'Too complicated',
+    low_quality: 'Quality',
+    other: 'Other',
+};
+const cancelWhy = (sub) => {
+    const d = sub?.cancellation_details || {};
+    const feedback = d.feedback ? (FEEDBACK_LABELS[d.feedback] || d.feedback) : null;
+    const comment = d.comment ? String(d.comment).slice(0, 300) : null;
+    if (!feedback && !comment) return null;
+    return { feedback, comment };
+};
+
+
+// A discount added to a live subscription after it started, and not set to
+// cancel: almost always someone who took the cancel-page retention offer.
+const savedWith = (sub, from) => {
+    if (!sub || sub.status === 'canceled' || sub.cancel_at_period_end) return null;
+    const hour = 3600;
+    const d = attachedDiscounts(sub).find((x) => x.start && x.start * 1000 >= from && x.start > sub.created + hour);
+    return d ? { at: new Date(d.start * 1000), coupon: couponOf(d) } : null;
+};
+
+module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy, savedWith };

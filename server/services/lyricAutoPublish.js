@@ -508,6 +508,8 @@ const runOnce = async (env = process.env, now = new Date()) => {
             console.log(`[lyric-autopublish] run: ${JSON.stringify(result.publish)}`);
         }
         if (backfillEnabled(env)) result.about = await backfillAbout(db);
+        const sync = require('./lyricSync');
+        if (sync.backfillEnabled(env)) result.sync = await sync.backfillSync(db, sync.perRun(env));
         return result;
     } catch (err) {
         console.error('[lyric-autopublish] run failed:', err);
@@ -518,8 +520,9 @@ const runOnce = async (env = process.env, now = new Date()) => {
 };
 
 const startLyricAutoPublishScheduler = (env = process.env) => {
-    console.log(`[lyric-autopublish] ${isEnabled(env) ? `ON, ${perDay(env)}/day, min ${minVotes(env)} votes, review ${reviewMode(env)}` : 'off'}; about backfill ${backfillEnabled(env) ? 'on' : 'off'}`);
-    if (!isEnabled(env) && !backfillEnabled(env)) return null;
+    const sync = require('./lyricSync');
+    console.log(`[lyric-autopublish] ${isEnabled(env) ? `ON, ${perDay(env)}/day, min ${minVotes(env)} votes, review ${reviewMode(env)}` : 'off'}; about backfill ${backfillEnabled(env) ? 'on' : 'off'}; line timings ${sync.backfillEnabled(env) ? `on, ${sync.perRun(env)}/run` : 'off'}`);
+    if (!isEnabled(env) && !backfillEnabled(env) && !sync.backfillEnabled(env)) return null;
     setTimeout(() => runOnce(env), FIRST_RUN_DELAY_MS).unref?.();
     const timer = setInterval(() => runOnce(env), RUN_INTERVAL_MS);
     timer.unref?.();

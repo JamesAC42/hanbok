@@ -6,9 +6,8 @@ const { logTutorEvent } = require('../../lib/tutorEvents');
 const { TIER_LIMITS } = require('../../lib/tutorLimits');
 const { shouldAskRating } = require('./tutorFeedback');
 const { resolveTutorLanguage } = require('../../lib/tutorLanguage');
-
-// The server picks the tutor model; clients can't choose a provider.
-const TUTOR_MODEL = 'openai';
+// The server picks the tutor model (TUTOR_MODEL flag); clients can't choose.
+const { tutorModelConfig } = require('../../llm/tutorModel');
 
 // Helper function to get next sequence value
 async function getNextSequence(name) {
@@ -267,7 +266,6 @@ async function getConversationCount(req, res) {
 async function createConversation(req, res) {
   try {
     const { sentenceId, initialMessage, targetLanguage = 'ko', responseLanguage = 'en', skipAiResponse = false } = req.body;
-    const model = TUTOR_MODEL;
     const userId = req.session.user ? req.session.user.userId : null;
     const db = getDb();
 
@@ -387,7 +385,6 @@ async function createConversation(req, res) {
           tutorLanguage,
           responseLanguage,
           context,
-          model,
           [] // No conversation history for first message
         );
 
@@ -400,7 +397,8 @@ async function createConversation(req, res) {
           conversationId,
           role: 'assistant',
           content: aiContent,
-          timestamp: aiTimestamp
+          timestamp: aiTimestamp,
+          model: tutorModelConfig().model
         };
 
         // Insert AI response and update conversation stats
@@ -465,7 +463,6 @@ async function addMessage(req, res) {
   try {
     const { conversationId } = req.params;
     const { role, content, targetLanguage = 'ko', responseLanguage = 'en' } = req.body;
-    const model = TUTOR_MODEL;
     const userId = req.session.user.userId;
     const db = getDb();
 
@@ -561,7 +558,6 @@ async function addMessage(req, res) {
           resolveTutorLanguage({ sentence: linkedSentence, conversation, requested: targetLanguage }),
           responseLanguage,
           context,
-          model,
           conversationHistory.slice(0, -1) // Exclude the message we just added
         );
 
@@ -574,7 +570,8 @@ async function addMessage(req, res) {
           conversationId: parseInt(conversationId),
           role: 'assistant',
           content: aiContent,
-          timestamp: aiTimestamp
+          timestamp: aiTimestamp,
+          model: tutorModelConfig().model
         };
 
         // Insert AI response and update conversation stats
@@ -866,7 +863,6 @@ async function addMessageStream(req, res) {
   try {
     const { conversationId } = req.params;
     const { role, content, targetLanguage = 'ko', responseLanguage = 'en', isFirstMessage = false } = req.body;
-    const model = TUTOR_MODEL;
     const userId = req.session.user.userId;
     const db = getDb();
 
@@ -1040,7 +1036,6 @@ async function addMessageStream(req, res) {
           resolveTutorLanguage({ sentence: linkedSentence, conversation, requested: targetLanguage }),
           responseLanguage,
           context,
-          model,
           historyForAI, // Use the prepared history
           // onChunk callback
           (chunk) => {
@@ -1069,7 +1064,8 @@ async function addMessageStream(req, res) {
               timestamp: aiTimestamp,
               // How long the learner waited, for the admin Tutor tab
               replyMs: aiTimestamp.getTime() - replyStarted,
-              firstChunkMs
+              firstChunkMs,
+              model: tutorModelConfig().model
             };
 
             // Insert AI response and update conversation stats
@@ -1137,6 +1133,7 @@ async function addMessageStream(req, res) {
 }
 
 module.exports = {
+  getNextSequence,
   createConversation,
   addMessage,
   addMessageStream,

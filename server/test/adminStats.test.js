@@ -40,10 +40,11 @@ test('MRR counts paying subscriptions only and keeps trials separate', () => {
     ];
     const result = summarize(subs, [], { days: 30, now: NOW, users: new Map() });
 
-    assert.strictEqual(result.mrr, 400 + 825 + 400);
+    // b is past_due (its last charge failed): out of MRR until a retry succeeds.
+    assert.strictEqual(result.mrr, 400 + 400);
     assert.deepStrictEqual(
         { paying: result.subscribers.paying, trialing: result.subscribers.trialing, pastDue: result.subscribers.pastDue, cancelling: result.subscribers.cancelling },
-        { paying: 3, trialing: 1, pastDue: 1, cancelling: 1 },
+        { paying: 2, trialing: 1, pastDue: 1, cancelling: 1 },
     );
     assert.strictEqual(result.subscribers.newInRange, 2); // c and e
     assert.strictEqual(result.subscribers.cancelledInRange, 1); // d
@@ -65,6 +66,7 @@ test('revenue splits subscriptions from one-time packs and subtracts refunds', (
     const result = summarize([], charges, { days: 30, now: NOW, users: new Map() });
     assert.deepStrictEqual(result.revenue.current, { total: 500, subscriptions: 400, oneTime: 100, count: 3 });
     assert.strictEqual(result.revenue.prev.total, 400);
+    assert.deepStrictEqual(result.failedPayments.map((p) => [p.id, p.amount]), [['5', 999]]);
 });
 
 test('payments are matched to learners by Stripe customer id', () => {

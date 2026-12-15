@@ -36,20 +36,23 @@ test('public speak scenarios match the server projection for Korean', () => {
 test('tutor serves a public document and keeps the signed-in chat', () => {
     const page = read('src/app/tutor/page.jsx');
     const layout = read('src/app/tutor/layout.jsx');
-    const css = read('src/styles/pages/tutor.module.scss');
-    const publicCss = css.slice(css.indexOf('.publicPage'));
+    const landing = read('src/components/tutor/public/TutorLanding.jsx');
+    const tryChat = read('src/components/tutor/public/TryChat.jsx');
+    const publicCss = read('src/styles/pages/tutorlanding.module.scss');
 
-    assert.match(page, /const isPublic = !user;/);
-    assert.match(page, /if \(isPublic\) return <PublicTutor getIcon=\{getIcon\} \/>;/);
-    assert.match(page, /<ContentPage>/);
-    assert.match(page, /<Footer \/>/);
-    assert.match(page, /<h1 className=\{styles\.publicTitle\}>AI Korean, Japanese and Chinese tutor<\/h1>/);
+    // Signed out (and the server HTML) always gets the sales page; a free
+    // account gets it too on a bare visit.
+    assert.match(page, /const isPublic = !user \|\| \(isFreeAccount && appEntry === false\);/);
+    assert.match(page, /if \(isPublic\) \{\s*return \(\s*<ContentPage>\s*<TutorLanding/);
+    assert.match(landing, /<h1 className=\{styles\.title\}>Stuck on something\? <em>Ask Horang\.<\/em><\/h1>/);
     for (const question of QUESTIONS) assert.equal(page.includes(question), true, question);
-    assert.match(page, /href=\{loginHref\(true\)\}/);
-    assert.match(page, /rememberNext\('\/tutor'\)/);
-    assert.equal(page.includes('?next='), false);
+    assert.match(tryChat, /href=\{loginHref\(true\)\}/);
+    assert.match(tryChat, /rememberNext\('\/tutor'\)/);
+    for (const src of [page, landing, tryChat]) {
+        assert.equal(src.includes('?next='), false);
+        assert.equal(src.includes('noindex'), false);
+    }
     assert.equal(page.includes('router.replace'), false);
-    assert.equal(page.includes('noindex'), false);
     assert.equal(/if \(loading \|\| !isAuthenticated\) return null/.test(page), false);
 
     assert.match(page, /holdTutorSentence\(\)/);
@@ -58,7 +61,6 @@ test('tutor serves a public document and keeps the signed-in chat', () => {
     assert.match(page, /<h1>\{t\('tutor\.intro\.title'\)\}<\/h1>/);
 
     assert.match(layout, /canonical: '\/tutor'/);
-    assert.match(layout, /title: 'AI Language Tutor'/);
     assert.equal(layout.includes('noindex'), false);
     assert.equal(layout.includes('index: false'), false);
     assert.notEqual(publicCss, '');

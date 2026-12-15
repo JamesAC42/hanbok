@@ -205,6 +205,14 @@
     svg { width:1rem; height:1rem; }
 }
 
+// Before the scripts run (see Sidebar.jsx): shut on phones, open on desktop.
+.sidebar.sizePending {
+    @media (max-width: 1000px) {
+        transform:translateX(-100%);
+        transition:none;
+    }
+}
+
 // Collapsed: only the colored tiles stay.
 .sidebar.collapsed {
     @media (min-width: 1001px) {

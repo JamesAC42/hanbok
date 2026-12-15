@@ -81,4 +81,14 @@ test('starters: one a day per language, answers kept off the Home card', () => {
     assert.strictEqual(starterOfDay('fr', 'en'), null);
     assert.strictEqual(starterItem('ko', 'en', 'nope'), null);
     assert.strictEqual(starterItem('ko', 'en', 'toString'), null);
+
+    // For people who wrote before: today's starter unless they have had it, then the next one, then nothing.
+    const { starterNotSeen } = require('../compose/seeds');
+    const today = starterOfDay('ko', 'en', 0);
+    assert.strictEqual(starterNotSeen('ko', 'en', [], 0).key, today.key);
+    const other = starterNotSeen('ko', 'en', [today.native], 0);
+    assert.ok(other && other.key !== today.key);
+    assert.deepStrictEqual(Object.keys(other).sort(), ['hints', 'key', 'native']);
+    assert.strictEqual(starterNotSeen('ko', 'en', STARTERS.ko.map((s) => s.native), 0), null);
+    assert.strictEqual(starterNotSeen('fr', 'en', [], 0), null);
 });

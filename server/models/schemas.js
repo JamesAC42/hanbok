@@ -115,9 +115,10 @@ const collections = {
           },
           lifecycleEmails: {
             bsonType: ["object", "null"],
-            description: "When each lifecycle email (limit, day3, winback) was last sent",
+            description: "When each lifecycle email (limit, next, day3, winback) was last sent",
             properties: {
               limit: { bsonType: ["date", "null"] },
+              next: { bsonType: ["date", "null"] },
               day3: { bsonType: ["date", "null"] },
               winback: { bsonType: ["date", "null"] }
             }

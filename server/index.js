@@ -501,6 +501,7 @@ app.get('/api/progress', isAuthenticated, async (req, res) => {
 
 // Stripe endpoints
 app.post('/api/create-checkout-session', isAuthenticated, createCheckoutSession);
+app.get('/api/checkout-result', isAuthenticated, (req, res) => require('./controllers/checkoutResultRoute')(req, res));
 app.get('/api/pricing/offer', require('./controllers/pricingOffer'));
 app.get('/api/daily-sentence', (req, res) => {
     const { text, gist, date } = require('./utils/dailySentence').dailySentence();
@@ -663,6 +664,16 @@ app.post('/api/lyrics/admin/autopublish/run', isAuthenticated, async (req, res) 
     if (!await isAdmin(req)) return res.status(403).json({ success: false, message: 'Admin access required' });
     const result = await require('./services/lyricAutoPublish').runOnce();
     res.json({ success: true, result });
+});
+
+// Line timings (admin): time one song from LRCLIB now, or set its offset in seconds
+// ({ offset: 2.5 } makes every line 2.5 s later, for a video with a longer intro).
+app.post('/api/lyrics/admin/sync/:lyricId', isAuthenticated, async (req, res) => {
+    const { isAdmin } = require('./controllers/lyrics/adminLyrics');
+    if (!await isAdmin(req)) return res.status(403).json({ success: false, message: 'Admin access required' });
+    const result = await require('./services/lyricSync').adminSync(req.params.lyricId, { offset: req.body?.offset });
+    if (!result.ok) return res.status(result.status).json({ success: false, message: result.message });
+    res.json({ success: true, ...result });
 });
 
 // Review queue (admin): publish or reject a song the pipeline made.
@@ -853,6 +864,12 @@ app.post('/api/conversations/:conversationId/messages/stream', isAuthenticated, 
 });
 
 // Tutor feedback: 👍/👎 on replies, the occasional rating, and the event log (admin Tutor tab)
+// One free question to Horang from the signed-out /tutor page (tutorTry.js).
+const tutorTry = require('./controllers/conversations/tutorTry');
+app.get('/api/tutor/try', tutorTry.tryStatus);
+app.post('/api/tutor/try', tutorTry.askTry);
+app.post('/api/tutor/try/claim', isAuthenticated, tutorTry.claimTry);
+
 const tutorFeedback = require('./controllers/conversations/tutorFeedback');
 app.post('/api/conversations/:conversationId/messages/:messageId/feedback', isAuthenticated, tutorFeedback.messageFeedback);
 app.post('/api/conversations/:conversationId/feedback', isAuthenticated, tutorFeedback.conversationFeedback);
@@ -1067,6 +1084,8 @@ async function startServer() {
     require('./services/lyricAutoPublish').startLyricAutoPublishScheduler();
     // Ends no-card Plus trials that have run out (AUTO_TRIAL_ENABLED grants them)
     startAutoTrialExpiry(getDb);
+    // Hourly: deletes the text of free tutor questions nobody claimed in a day
+    require('./services/tutorTryCleanup').startTutorTryCleanup();
     
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);

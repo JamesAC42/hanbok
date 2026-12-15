@@ -140,7 +140,8 @@ export default async function JapaneseSentenceAnalyzer() {
                             The particles people mix up most are <Link href="/japanese/grammar/wa-vs-ga" lang="ja">は and が</Link>, and
                             {' '}<Link href="/japanese/grammar/ni-vs-de" lang="ja">に and で</Link>. The{' '}
                             <Link href="/japanese/grammar">Japanese grammar list</Link> covers these and 100 more points from JLPT N5 to N3,
-                            and <Link href="/japanese/phrases">Japanese words explained</Link> covers words like senpai and daijoubu.
+                            <Link href="/japanese/phrases">Japanese words explained</Link> covers words like senpai and daijoubu,
+                            and <Link href="/japanese/how-to-say">how to say it in Japanese</Link> covers hello, thank you, I love you and more.
                         </p>
                     </div>
                 </section>

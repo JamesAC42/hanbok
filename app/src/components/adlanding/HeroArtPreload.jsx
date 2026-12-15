@@ -11,7 +11,7 @@ const PHONE_MAX = '(max-width: 43.749rem)';
 const DESK_MIN = '(min-width: 43.75rem)';
 
 export default function HeroArtPreload({ scene = 'ko' }) {
-    const name = scene === 'ja' ? 'ja' : 'ko';
+    const name = scene === 'ja' || scene === 'zh' ? scene : 'ko';
     const phone = `/images/hero/${name}-phone-sm.webp`;
     preload(phone, { as: 'image', fetchPriority: 'high', media: PHONE_MAX });
     preload(`/images/hero/${name}-desk.webp`, { as: 'image', fetchPriority: 'high', media: DESK_MIN });
