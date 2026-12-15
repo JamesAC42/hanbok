@@ -13,6 +13,7 @@ const { buildCompose, snapshotFrom: composeFrom, planTable: composePlans } = req
 const { summarizeAppInstalls } = require('./appInstallStats');
 const { PAYING_EXPR } = require('../../utils/autoTrial');
 const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = require('./traffic');
+const lifecycleEmails = require('../../services/lifecycleEmails');
 
 const DAY = 24 * 60 * 60 * 1000;
 const SCHEMA_VERSION = 1;
@@ -209,6 +210,22 @@ const buildUsageDepth = async (db, now) => {
 
 // Each section is computed on its own so one failing source (Stripe, Umami)
 // leaves the rest of the snapshot intact and is listed under `errors`.
+// People sent each lifecycle email in the last day and week (users.lifecycleEmails.<type>
+// holds when that email last went to them). `enabled` says whether the hourly sender can run at all.
+const buildEmails = async (db, now = new Date()) => {
+    const types = lifecycleEmails.EMAIL_TYPES;
+    const since = (days) => new Date(now.getTime() - days * DAY);
+    const users = db.collection('users');
+    const counts = await Promise.all(types.flatMap((type) => [1, 7].map((days) =>
+        users.countDocuments({ [`lifecycleEmails.${type}`]: { $gte: since(days) } }))));
+    const sent = { '24h': {}, '7d': {} };
+    types.forEach((type, i) => {
+        sent['24h'][type] = counts[i * 2];
+        sent['7d'][type] = counts[i * 2 + 1];
+    });
+    return { enabled: lifecycleEmails.isEnabled(), sent };
+};
+
 const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
     const errors = [];
     const section = (name, promise) => promise.catch((error) => {
@@ -243,6 +260,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         section('app', appRows()),
         section('lifetime', buildLifetime(db)),
     ]);
+    const emails = await section('emails', buildEmails(db, now));
     const appFrom = (days) => {
         const a = summarizeAppInstalls(appInstallRows, { now, days });
         return { installs: a.installs, card: a.card, appUse: a.appUse };
@@ -278,6 +296,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         payers,
         // Lifetime Plus buyers, and any whose old subscription still needs stopping by hand.
         lifetime,
+        // Lifecycle emails: whether the hourly sender is on, and how many of each went out.
+        emails,
         // Compose (writing practice): use, the plan limits in force, and what happens at the limit.
         compose: {
             limits: composePlans(),
@@ -335,4 +355,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, seoFrom, revenueFrom, usageDepthFrom, trafficFrom };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails };
