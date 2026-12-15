@@ -1,0 +1,944 @@
+@import '../variables.module.scss';
+
+// Signed-out /tutor page (components/tutor/public), Bright Path. Mobile first;
+// rem only (test/tutorLanding.test.mjs checks for px).
+
+$desk: 43.75rem;
+$wide: 62rem;
+
+@mixin heading {
+    @include bp-title;
+    font-family: 'Lilita One', var(--font-kr-sans);
+    word-break: keep-all;
+}
+
+.srOnly {
+    position: absolute;
+    width: 0.0625rem;
+    height: 0.0625rem;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.page {
+    font-family: var(--font-display);
+    color: var(--foreground);
+    padding-bottom: 4.5rem;
+}
+
+// ===== Hero =====
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background-color: #1E2C7A;
+
+    @media (min-width: $desk) {
+        background-image:
+            linear-gradient(90deg, rgba(14, 22, 74, .9) 0%, rgba(14, 22, 74, .66) 38%, rgba(14, 22, 74, .1) 72%),
+            url('/images/hero/tutor-desk.webp');
+        background-size: cover;
+        background-position: center 70%;
+    }
+}
+
+// Phone art: an <img> in the HTML so it is found with the first bytes.
+.heroPhoneArt {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    pointer-events: none;
+
+    @media (min-width: $desk) {
+        display: none;
+    }
+}
+
+.heroInner {
+    position: relative;
+    z-index: 1;
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 1.6rem 1rem 2.2rem;
+    display: grid;
+    gap: 1.4rem;
+    // The phone art is bright at the bottom: a scrim keeps the copy readable.
+    background: linear-gradient(180deg, rgba(14, 22, 74, .78) 0%, rgba(14, 22, 74, .5) 34%, rgba(14, 22, 74, .15) 100%);
+
+    @media (min-width: $desk) {
+        background: none;
+        padding: 3rem 1.5rem 3.4rem;
+    }
+
+    @media (min-width: $wide) {
+        grid-template-columns: minmax(0, 1fr) 34rem;
+        gap: 3rem;
+        align-items: center;
+        padding: 5.2rem 1.5rem 4.4rem;
+    }
+}
+
+.heroCopy {
+    color: #fff;
+    text-shadow: 0 0.125rem 0.9rem rgba(10, 16, 60, .5);
+}
+
+.eyebrow {
+    display: inline-block;
+    margin: 0;
+    padding: .38rem .85rem;
+    border-radius: 99rem;
+    background: rgba(255, 255, 255, .16);
+    font-size: .72rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-shadow: none;
+}
+
+.title {
+    @include heading;
+    color: #fff;
+    font-size: 2.6rem;
+    line-height: 1.02;
+    margin: .9rem 0 .8rem;
+    text-wrap: balance;
+
+    em {
+        font-style: normal;
+        color: var(--bp-keep);
+    }
+
+    @media (min-width: $desk) {
+        font-size: 3.6rem;
+    }
+
+    @media (min-width: $wide) {
+        font-size: 4.1rem;
+    }
+}
+
+.lead {
+    margin: 0;
+    max-width: 30rem;
+    font-size: 1.02rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #E6EAFF;
+
+    @media (min-width: $wide) {
+        font-size: 1.18rem;
+    }
+}
+
+.facts {
+    display: none;
+    list-style: none;
+    margin: 1.8rem 0 0;
+    padding: 0;
+    gap: 1.6rem;
+    font-size: .85rem;
+    font-weight: 700;
+    color: #CFD6FF;
+
+    strong {
+        display: block;
+        font-family: var(--font-lilita);
+        font-weight: 400;
+        font-size: 1.6rem;
+        color: #fff;
+    }
+
+    @media (min-width: $wide) {
+        display: flex;
+    }
+}
+
+.heroChat {
+    position: relative;
+    margin-top: 3.8rem;
+
+    @media (min-width: $wide) {
+        margin-top: 0;
+    }
+}
+
+.heroTiger {
+    position: absolute;
+    z-index: 3;
+    right: .4rem;
+    top: -4.2rem;
+    width: auto;
+    height: 6rem;
+    filter: drop-shadow(0 0.5rem 0.7rem rgba(0, 0, 0, .28));
+    pointer-events: none;
+
+    @media (min-width: $wide) {
+        right: -1.6rem;
+        top: -5.4rem;
+        height: 8.4rem;
+    }
+}
+
+// ===== Chat (hero and examples) =====
+
+.chat {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 33rem;
+    background: var(--bp-card);
+    border: 0.125rem solid var(--bp-line);
+    border-radius: 1.5rem;
+    box-shadow: 0 0.375rem 0 var(--bp-line-strong), 0 1.8rem 3.6rem rgba(16, 22, 70, .28);
+    overflow: hidden;
+    color: var(--foreground);
+
+    @media (min-width: $wide) {
+        height: 37rem;
+    }
+}
+
+// Once Horang is answering, give the answer more room on phones.
+.chatTall {
+    height: min(40rem, calc(100svh - 5rem));
+
+    @media (min-width: $wide) {
+        height: 37rem;
+    }
+}
+
+.chatHead {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    padding: .75rem 1rem;
+    border-bottom: 0.0625rem solid var(--bp-line);
+}
+
+.chatAvatar {
+    border-radius: 50%;
+    background: var(--bp-flame-soft);
+}
+
+.chatWho {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+
+    strong { font-size: 1rem; }
+    span { font-size: .78rem; font-weight: 600; color: var(--bp-ink2); }
+}
+
+.langRow {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .55rem 1rem;
+    border-bottom: 0.0625rem solid var(--bp-line);
+    background: var(--bp-card);
+
+    > span {
+        @include bp-label;
+        flex: none;
+    }
+}
+
+.langTabs {
+    display: flex;
+    gap: .35rem;
+    flex: 1;
+
+    button {
+        font-family: var(--font-display);
+        font-size: .78rem;
+        font-weight: 800;
+        padding: .42rem .75rem;
+        border-radius: 99rem;
+        border: 0.125rem solid var(--bp-line);
+        background: var(--bp-card);
+        color: var(--bp-ink2);
+        cursor: pointer;
+
+        &:disabled { cursor: default; opacity: .6; }
+    }
+
+    .langOn,
+    .langOn:disabled {
+        background: var(--bp-flame);
+        border-color: var(--bp-flame);
+        color: #fff;
+        opacity: 1;
+    }
+
+    @media (max-width: 30rem) {
+        button { flex: 1; padding: .42rem .4rem; }
+    }
+}
+
+.chatBody {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+    background: var(--bp-soft);
+    // offsetTop of a message is measured from here (TryChat keeps the question in view).
+    position: relative;
+}
+
+.msgRow {
+    display: flex;
+    align-items: flex-end;
+    gap: .55rem;
+}
+
+.msgMe {
+    justify-content: flex-end;
+}
+
+.msgAvatar {
+    flex: none;
+    border-radius: 50%;
+    background: var(--bp-flame-soft);
+}
+
+.bubble {
+    max-width: 88%;
+    padding: .75rem .95rem;
+    border-radius: 1.1rem;
+    font-size: .95rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+
+    p { margin: 0; }
+}
+
+.bubbleMe {
+    background: var(--bp-read);
+    color: #fff;
+    font-weight: 600;
+    border-bottom-right-radius: .35rem;
+    font-family: var(--font-display), var(--font-kr-sans);
+}
+
+.bubbleHo {
+    background: var(--bp-card);
+    border: 0.125rem solid var(--bp-line);
+    border-bottom-left-radius: .35rem;
+}
+
+// Horang's answers come through MarkdownRenderer; tighten its spacing for a bubble.
+.answer {
+    max-width: 92%;
+
+    // markdown.module.scss styles `.markdown .h1`; [class] outweighs it.
+    h1[class], h2[class], h3[class] { font-size: 1.1rem; margin: .2rem 0 .45rem; }
+    h1[class] { font-size: 1.25rem; }
+    h4 { font-size: 1rem; }
+}
+
+.typing {
+    display: inline-flex;
+    gap: .25rem;
+    padding: .3rem 0 .1rem;
+
+    i {
+        width: .45rem;
+        height: .45rem;
+        border-radius: 50%;
+        background: var(--bp-flame);
+        animation: blink 1s infinite ease-in-out;
+
+        &:nth-child(2) { animation-delay: .15s; }
+        &:nth-child(3) { animation-delay: .3s; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        i { animation: none; opacity: .7; }
+    }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: .25; transform: translateY(0); }
+    50% { opacity: 1; transform: translateY(-0.15rem); }
+}
+
+.starters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding-left: 2.7rem;
+}
+
+.starter {
+    @include bp-press-card(var(--bp-line), 0.1875rem);
+    font-family: var(--font-display), var(--font-kr-sans);
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--foreground);
+    padding: .55rem .8rem;
+    text-align: left;
+    border-radius: .85rem;
+}
+
+.askForm {
+    display: flex;
+    gap: .55rem;
+    padding: .75rem;
+    border-top: 0.0625rem solid var(--bp-line);
+    background: var(--bp-card);
+
+    textarea {
+        @include bp-input;
+        flex: 1;
+        min-width: 0;
+        resize: none;
+        font-family: var(--font-display), var(--font-kr-sans);
+        font-size: 1rem;
+        line-height: 1.4;
+        padding: .75rem .9rem;
+    }
+
+    button {
+        @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, 0.25rem);
+        padding: .75rem 1.2rem;
+    }
+}
+
+.askNote {
+    padding: .9rem 1rem;
+    border-top: 0.0625rem solid var(--bp-line);
+    background: var(--bp-card);
+    font-size: .82rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+    text-align: center;
+}
+
+.keepGoing {
+    padding: .85rem 1rem 1rem;
+    border-top: 0.0625rem solid var(--bp-line);
+    background: var(--bp-card);
+    text-align: center;
+
+    p {
+        margin: .65rem 0 0;
+        font-size: .8rem;
+        font-weight: 600;
+        color: var(--bp-ink2);
+        line-height: 1.45;
+    }
+}
+
+.keepBtn {
+    @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, 0.25rem);
+    width: 100%;
+    white-space: normal;
+}
+
+// ===== Sections =====
+
+.section {
+    padding: 3rem 1rem 0;
+    max-width: 74rem;
+    margin: 0 auto;
+
+    @media (min-width: $wide) {
+        padding: 5rem 1.5rem 0;
+    }
+}
+
+.sectionPaper,
+.sectionSoft {
+    max-width: none;
+    margin-top: 3rem;
+    padding-bottom: 3rem;
+    background: color-mix(in srgb, #F3EEE4 70%, var(--background));
+
+    @media (min-width: $wide) {
+        margin-top: 5rem;
+        padding-bottom: 5rem;
+    }
+}
+
+.sectionSoft {
+    background: var(--bp-soft);
+}
+
+.sectionIn {
+    max-width: 71rem;
+    margin: 0 auto;
+}
+
+.h2 {
+    @include heading;
+    font-size: 2rem;
+    margin: 0 0 .6rem;
+    text-align: center;
+    text-wrap: balance;
+
+    @media (min-width: $wide) {
+        font-size: 2.75rem;
+    }
+}
+
+.dek {
+    margin: 0 auto 1.8rem;
+    max-width: 38rem;
+    text-align: center;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bp-ink2);
+
+    @media (min-width: $wide) {
+        font-size: 1.08rem;
+        margin-bottom: 2.4rem;
+    }
+}
+
+.left {
+    @media (min-width: $wide) {
+        text-align: left;
+        margin-left: 0;
+    }
+}
+
+// ===== What people ask =====
+
+.uses {
+    display: grid;
+    gap: .9rem;
+
+    @media (min-width: 34rem) {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    @media (min-width: $wide) {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.1rem;
+    }
+}
+
+.use {
+    @include bp-press-card(var(--bp-line), 0.25rem);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .4rem;
+    padding: 1.1rem;
+    border-radius: 1.25rem;
+    font-family: var(--font-display);
+    color: var(--foreground);
+    text-align: left;
+
+    img {
+        width: 100%;
+        height: 5.5rem;
+        object-fit: contain;
+        margin-bottom: .3rem;
+
+        @media (min-width: $wide) {
+            height: 7.5rem;
+        }
+    }
+
+    strong {
+        font-family: var(--font-lilita);
+        font-weight: 400;
+        font-size: 1.35rem;
+        line-height: 1.1;
+    }
+}
+
+.useText {
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bp-ink2);
+}
+
+.useAsk {
+    margin-top: auto;
+    width: 100%;
+    padding: .6rem .75rem;
+    border-radius: .8rem;
+    background: var(--bp-flame-soft);
+    font-family: var(--font-display), var(--font-kr-sans);
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--foreground);
+}
+
+// ===== Example chats =====
+
+.examples {
+    display: grid;
+    gap: 1rem;
+
+    @media (min-width: $wide) {
+        grid-template-columns: 20rem minmax(0, 1fr);
+        gap: 2rem;
+        align-items: start;
+    }
+}
+
+.exampleTabs {
+    display: flex;
+    gap: .6rem;
+    overflow-x: auto;
+    padding: .2rem .1rem .5rem;
+    scroll-snap-type: x mandatory;
+
+    @media (min-width: $wide) {
+        flex-direction: column;
+        overflow: visible;
+        padding: 0;
+    }
+}
+
+.exampleTab {
+    @include bp-press-card(var(--bp-line), 0.25rem);
+    flex: none;
+    width: 15rem;
+    padding: .85rem 1rem;
+    text-align: left;
+    font-family: var(--font-display), var(--font-kr-sans);
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--foreground);
+    scroll-snap-align: start;
+
+    small {
+        display: block;
+        margin-bottom: .2rem;
+        font-size: .7rem;
+        font-weight: 800;
+        letter-spacing: .08em;
+        text-transform: uppercase;
+        color: var(--bp-ink2);
+    }
+
+    @media (min-width: $wide) {
+        width: auto;
+    }
+}
+
+.exampleTabOn {
+    border-color: var(--bp-flame);
+    box-shadow: 0 0.25rem 0 var(--bp-flame-d);
+
+    small { color: var(--bp-flame-d); }
+}
+
+.exampleChat {
+    height: 36rem;
+    box-shadow: 0 0.375rem 0 var(--bp-line-strong);
+
+    @media (min-width: $wide) {
+        height: 40rem;
+    }
+}
+
+.turn {
+    display: flex;
+    flex-direction: column;
+    gap: .85rem;
+}
+
+// ===== Ask from a breakdown =====
+
+.split {
+    display: grid;
+    gap: 1.8rem;
+    align-items: center;
+
+    @media (min-width: $wide) {
+        grid-template-columns: 1fr 1fr;
+        gap: 3.5rem;
+    }
+}
+
+.blueBtn {
+    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 0.25rem);
+}
+
+.split > div:first-child {
+    text-align: center;
+
+    @media (min-width: $wide) {
+        text-align: left;
+    }
+}
+
+.bdCard {
+    @include bp-card;
+    padding: 1.2rem;
+    box-shadow: 0 0.3rem 0 var(--bp-line);
+}
+
+.bdTranslation {
+    margin: 0 0 .8rem;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+}
+
+.bdChunks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    margin-bottom: 1rem;
+
+    span {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: .45rem .6rem;
+        border-radius: .8rem;
+        border: 0.125rem solid var(--bp-keep-line);
+        font-weight: 700;
+    }
+
+    b {
+        font-family: var(--font-kr-sans);
+        font-size: 1.35rem;
+        color: var(--bp-read);
+    }
+
+    small {
+        font-size: .66rem;
+        color: var(--bp-ink2);
+    }
+}
+
+.bdAsk {
+    border: 0.125rem solid var(--bp-flame-line);
+    background: var(--bp-flame-soft);
+    border-radius: 1rem;
+    padding: .9rem;
+}
+
+.bdAskHead {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: var(--font-lilita);
+    font-size: 1.2rem;
+}
+
+.bdAskQ {
+    margin: .7rem 0 .6rem auto;
+    width: fit-content;
+    max-width: 90%;
+    padding: .55rem .8rem;
+    border-radius: .9rem .9rem .3rem .9rem;
+    background: var(--bp-read);
+    color: #fff;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.bdAskA {
+    padding: .7rem .85rem;
+    border-radius: .9rem .9rem .9rem .3rem;
+    background: var(--bp-card);
+    font-size: .9rem;
+    line-height: 1.5;
+
+    p { margin: 0 0 .4rem; }
+}
+
+.bdEx {
+    padding: .45rem .7rem;
+    border-left: 0.25rem solid var(--bp-flame);
+    border-radius: .5rem;
+    background: var(--bp-flame-soft);
+    font-family: var(--font-kr-sans);
+    font-weight: 700;
+}
+
+// ===== Plans =====
+
+.plans {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 1rem;
+
+    @media (min-width: $wide) {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+        align-items: stretch;
+    }
+}
+
+.plan {
+    @include bp-card;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: .7rem;
+    padding: 1.4rem;
+    box-shadow: 0 0.3rem 0 var(--bp-line);
+
+    h3 {
+        @include heading;
+        margin: 0;
+        font-size: 1.7rem;
+    }
+
+    ul {
+        list-style: none;
+        margin: .2rem 0 .6rem;
+        padding: 0;
+        display: grid;
+        gap: .55rem;
+        font-size: .95rem;
+        line-height: 1.4;
+    }
+
+    li {
+        position: relative;
+        padding-left: 1.7rem;
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: .1rem;
+            width: 1.1rem;
+            height: 1.1rem;
+            border-radius: 50%;
+            background: var(--bp-und) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='white' stroke-width='4' d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center / .7rem no-repeat;
+        }
+    }
+
+    .planNo {
+        color: var(--bp-ink2);
+
+        &::before {
+            background: var(--bp-line-strong) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath stroke='white' stroke-width='4' d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E") center / .6rem no-repeat;
+        }
+    }
+}
+
+.planHot {
+    border-color: var(--bp-flame);
+    box-shadow: 0 0.3rem 0 var(--bp-flame-d);
+
+    @media (min-width: $wide) {
+        order: 0;
+    }
+}
+
+.planBadge {
+    position: absolute;
+    top: -.85rem;
+    right: 1.2rem;
+    padding: .3rem .7rem;
+    border-radius: 99rem;
+    background: var(--bp-flame);
+    color: #fff;
+    font-size: .7rem;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.price {
+    font-family: var(--font-lilita);
+    font-size: 2.4rem;
+    line-height: 1;
+
+    small {
+        font-family: var(--font-display);
+        font-size: .9rem;
+        font-weight: 700;
+        color: var(--bp-ink2);
+    }
+}
+
+.planWho {
+    margin: 0;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
+
+.planHotBtn {
+    @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, 0.25rem);
+    margin-top: auto;
+    white-space: normal;
+}
+
+.planGhost {
+    @include bp-press-ghost(var(--bp-read), 0.1875rem);
+    margin-top: auto;
+}
+
+.planFine {
+    margin: 0;
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+    text-align: center;
+    line-height: 1.45;
+}
+
+.plansMore {
+    margin: 1.6rem 0 0;
+    text-align: center;
+    font-weight: 600;
+    color: var(--bp-ink2);
+
+    a { color: var(--bp-read); font-weight: 800; }
+}
+
+// ===== Final call =====
+
+.final {
+    position: relative;
+    margin: 5rem .75rem 0;
+    padding: 2.2rem 1.1rem 2.4rem;
+    border-radius: 1.75rem;
+    background: var(--bp-read);
+    color: #fff;
+    text-align: center;
+
+    h2 {
+        @include heading;
+        color: #fff;
+        font-size: 2rem;
+        margin: .2rem 0 .5rem;
+    }
+
+    p {
+        margin: 0 0 1.3rem;
+        font-weight: 600;
+        color: #DFE5FF;
+    }
+
+    @media (min-width: $wide) {
+        max-width: 66rem;
+        margin: 6rem auto 0;
+        padding: 3rem 2rem;
+
+        h2 { font-size: 2.75rem; }
+    }
+}
+
+.finalTiger {
+    display: block;
+    margin: -5.2rem auto 0;
+    height: 7.2rem;
+    width: auto;
+}
+
+.yellowBtn {
+    @include bp-press(var(--bp-keep), var(--bp-keep-d), var(--bp-keep-ink), 0.25rem);
+}
