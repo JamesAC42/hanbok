@@ -6,6 +6,7 @@ import { competitors, compareHref, KINDS, LANG_LABEL, CHECKED_LABEL } from '@/co
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import al from '@/styles/pages/adlanding.module.scss';
 import s from '@/styles/pages/compare.module.scss';
+import { FREE_WEEKLY } from '@/lib/freePlan';
 
 // The comparison hub: every tool learners weigh against Hanbok, grouped by the
 // job it does, with an honest note on where Hanbok fits and where it doesn't.
@@ -36,7 +37,7 @@ const HANBOK = {
     name: 'Hanbok',
     bestFor: 'Understanding the sentences you meet in songs, shows and messages',
     languagesShort: 'Korean, Japanese, Chinese',
-    freeShort: '5 breakdowns a week',
+    freeShort: `${FREE_WEEKLY} breakdowns a week`,
     priceShort: '$4/mo (Basic)',
 };
 
@@ -47,7 +48,7 @@ const faq = [
     },
     {
         q: 'What is the best free tool to understand Japanese sentences?',
-        a: 'For a free word split, ichi.moe. For fast lookups while reading on a computer, Yomitan, which is free and open source. Neither translates the sentence or explains the grammar of the whole line. Hanbok does, with 5 free breakdowns a week.',
+        a: `For a free word split, ichi.moe. For fast lookups while reading on a computer, Yomitan, which is free and open source. Neither translates the sentence or explains the grammar of the whole line. Hanbok does, with ${FREE_WEEKLY} free breakdowns a week.`,
     },
     {
         q: 'What is the difference between a translator and a sentence analyzer?',

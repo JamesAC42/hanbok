@@ -1,7 +1,12 @@
 // Weekly free sentence analyses. Signed-out visitors get a smaller taste
 // (tracked by IP) so that a free account, which unlocks the full allowance
 // plus saving, is worth making.
-const FREE_WEEKLY_SENTENCES = 5;
+// FREE_WEEKLY_SENTENCES is set in config/flags.production.env (5 until Dec 2026).
+// The site's copy reads FREE_WEEKLY from app/src/lib/freePlan.js: change both.
+const FREE_WEEKLY_SENTENCES = (() => {
+    const value = parseInt(process.env.FREE_WEEKLY_SENTENCES, 10);
+    return Number.isNaN(value) || value < 1 ? 5 : value;
+})();
 
 const anonWeeklySentences = () => {
     const value = parseInt(process.env.ANON_WEEKLY_SENTENCES, 10);

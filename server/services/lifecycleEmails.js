@@ -2,7 +2,7 @@
 // LIFECYCLE_EMAILS_ENABLED=true and EMAIL_ENABLED=true are set.
 //
 // Three emails:
-//   limit   - used all 5 free analyses this week (at most once per 30 days)
+//   limit   - used all their free analyses this week (at most once per 30 days)
 //   day3    - verified account 3-7 days old with at least 1 analysis (once ever)
 //   winback - 3+ analyses, last one 14-60 days ago (once ever)
 //
@@ -135,7 +135,7 @@ const offerDeadline = (offer) => new Date(offer.endsAt).toLocaleDateString('en-U
 // paragraphs are plain strings; links inside paragraphs use { text, path } items.
 const COPY = {
     limit: (name) => ({
-        subject: "You've used this week's 5 free analyses",
+        subject: `You've used this week's ${WEEKLY_FREE_LIMIT} free analyses`,
         intro: `Hi ${name},`,
         paragraphs: [
             "You've used all 10 of your free sentence analyses this week. That's a good sign you're studying regularly.",
@@ -157,7 +157,7 @@ const COPY = {
             { title: 'Add the Chrome extension.', body: 'Analyze Korean text on any web page without copying and pasting.', link: { label: 'Get the extension', path: '/extension' } },
         ],
         after: [
-            'If you find yourself wanting more than 5 analyses a week, Basic is $40 a year (about $3.33 a month) for unlimited analyses. No pressure; the free plan is yours to keep.',
+            `If you find yourself wanting more than ${WEEKLY_FREE_LIMIT} analyses a week, Basic is $40 a year (about $3.33 a month) for unlimited analyses. No pressure; the free plan is yours to keep.`,
         ],
         button: { label: 'Open Hanbok', path: '/' },
     }),
@@ -261,8 +261,8 @@ const COPY = {
             "Hanbok now installs on your phone like an app. It opens full screen from your home screen, with the same account and everything you saved. There's no app store involved. It takes about 20 seconds on iPhone or Android, and the link below shows you how.",
             "You can also take a photo of Korean or Japanese text, like a menu or a page of your textbook, and get it broken down. It's the camera button on the Analyze page.",
             trialEligible
-                ? "If 5 breakdowns a week isn't enough for you, you can try Plus free for 7 days. You add a card, we email you 3 days before the trial ends, and you can cancel from your profile."
-                : "If 5 breakdowns a week isn't enough for you, Basic is $40 a year for unlimited breakdowns.",
+                ? `If ${WEEKLY_FREE_LIMIT} breakdowns a week isn't enough for you, you can try Plus free for 7 days. You add a card, we email you 3 days before the trial ends, and you can cancel from your profile.`
+                : `If ${WEEKLY_FREE_LIMIT} breakdowns a week isn't enough for you, Basic is $40 a year for unlimited breakdowns.`,
             "And one question, if you have a minute: what would make Hanbok worth paying for? Just reply. One line is plenty, and I read every reply myself.",
         ],
         button: { label: 'Install the app', path: '/app' },

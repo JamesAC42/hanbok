@@ -1,3 +1,5 @@
+import { FREE_WEEKLY } from '../lib/freePlan.js';
+
 export const en = {
     languagePicker: {
         language: 'Language',
@@ -532,7 +534,7 @@ export const en = {
             },
             'sentence-analyses': {
                 title: 'Keep going with a free account',
-                main: "You've used this week's free tries. A free account gets 5 breakdowns a week and keeps every one in your Library.",
+                main: `You've used this week's free tries. A free account gets ${FREE_WEEKLY} breakdowns a week and keeps every one in your Library.`,
                 sub: 'No card needed. The sentences you just broke down come with you.'
             },
             'image-extracts': {
