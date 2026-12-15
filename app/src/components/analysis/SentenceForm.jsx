@@ -27,6 +27,7 @@ import LanguageSwitcher from '@/components/LanguageSwitcher';
 import TranslationSwitcher from '@/components/TranslationSwitcher';
 import { sentenceHref } from '@/lib/sentenceLink';
 import { rememberAnonSentence } from '@/lib/anonSentences';
+import { saveWaitingSentence } from '@/lib/waitingSentence';
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2MB
 
@@ -420,7 +421,8 @@ const SentenceForm = ({
                     message: data.message.error.message
                 });
                 
-                // Show the limit reached popup 
+                // Keep what they typed: the popup shows it, and checkout success runs it
+                if (!imagePreview) saveWaitingSentence(text, language);
                 showLimitReachedPopup('sentence-analyses');
                 setLoading(false);
                 return;

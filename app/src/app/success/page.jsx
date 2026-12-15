@@ -9,6 +9,7 @@ import { track } from '@/lib/analytics';
 import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
 import Confetti from '@/components/celebrate/Confetti';
+import { readWaitingSentence, queueWaitingSentence } from '@/lib/waitingSentence';
 
 const SuccessContent = () => {
     const router = useRouter();
@@ -16,6 +17,13 @@ const SuccessContent = () => {
     const { isAuthenticated, loading, fetchSession } = useAuth();
     const { t } = useLanguage();
     const [processingPayment, setProcessingPayment] = useState(true);
+    const [waiting, setWaiting] = useState(null);
+
+    // A sentence they typed at the weekly limit: offer to run it first.
+    useEffect(() => { setWaiting(readWaitingSentence()); }, []);
+    useEffect(() => {
+        if (!processingPayment && waiting) track('success_waiting_view');
+    }, [processingPayment, waiting]);
 
     // Handle initial redirect checks
     useEffect(() => {
@@ -81,8 +89,25 @@ const SuccessContent = () => {
                             <Mascot pose="celebrate" size={150} motion="hop" className={successStyles.mascot} />
                             <h1>{t('success.completed.title')}</h1>
                             <p>{t('success.completed.description')}</p>
+                            {waiting && (
+                                <div className={successStyles.waiting}>
+                                    <span>Your sentence is ready</span>
+                                    <p lang={waiting.language || undefined}>{waiting.text}</p>
+                                    <button
+                                        type="button"
+                                        className={successStyles.primaryButton}
+                                        onClick={() => {
+                                            track('success_waiting_click');
+                                            queueWaitingSentence(waiting);
+                                            router.push('/analyze');
+                                        }}
+                                    >
+                                        Break it down
+                                    </button>
+                                </div>
+                            )}
                             <div className={successStyles.buttons}>
-                                <Link href="/" className={successStyles.primaryButton}>
+                                <Link href="/" className={waiting ? successStyles.secondaryLink : successStyles.primaryButton}>
                                     {t('success.completed.startLearning')}
                                 </Link>
                                 <Link href="/profile" className={successStyles.secondaryLink}>
