@@ -7,6 +7,8 @@ import { track } from '@/lib/analytics';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { streamTutorTry } from '@/lib/tutorStream';
 import { rememberTutorTry } from '@/lib/tutorTry';
+import { PRICE_IDS, startCheckout } from '@/lib/checkout';
+import { TUTOR_PLAN_LIMITS } from '@/lib/tutorPlans';
 import styles from '@/styles/pages/tutorlanding.module.scss';
 
 export const TRY_LANGUAGES = [
@@ -27,14 +29,17 @@ const MAX = 300;
 
 // The hero chat: one free question to Horang, streamed live from the real
 // Tutor, then a sign-up that keeps the chat (the answer is claimed into the
-// new account on /tutor, see lib/tutorTry).
-export default function TryChat({ prefill, onLanguage }) {
+// new account on /tutor, see lib/tutorTry). For a signed-in free account
+// (`account`) the server saves the answer as a chat right away, and the next
+// step is to keep going in it.
+export default function TryChat({ prefill, onLanguage, account = null }) {
     const [lang, setLang] = useState('ko');
     const [text, setText] = useState('');
     const [asked, setAsked] = useState(null);
     const [answer, setAnswer] = useState('');
     const [state, setState] = useState('idle'); // idle | asking | done | blocked | error
     const [note, setNote] = useState('');
+    const [chatId, setChatId] = useState(null);
     const inputRef = useRef(null);
     const bodyRef = useRef(null);
     const followRef = useRef(true);
@@ -76,13 +81,16 @@ export default function TryChat({ prefill, onLanguage }) {
         setNote('');
         setState('asking');
         const started = Date.now();
-        track('tutor_try_ask', { lang, starter: STARTERS[lang].includes(question) });
+        track('tutor_try_ask', { lang, starter: STARTERS[lang].includes(question), account: account ? 'free' : 'none' });
         try {
             const done = await streamTutorTry({ question, language: lang }, { onText: setAnswer });
             setAnswer(done.content);
-            rememberTutorTry(done.tryId);
+            // Signed out: kept for the claim after sign-up. A free account's
+            // answer is already a chat in that account.
+            if (account) setChatId(done.conversationId || null);
+            else rememberTutorTry(done.tryId);
             setState('done');
-            track('tutor_try_answer', { lang, seconds: Math.round((Date.now() - started) / 1000) });
+            track('tutor_try_answer', { lang, seconds: Math.round((Date.now() - started) / 1000), account: account ? 'free' : 'none' });
         } catch (e) {
             if (e.reason) {
                 setState('blocked');
@@ -108,6 +116,12 @@ export default function TryChat({ prefill, onLanguage }) {
     const signUp = (where) => {
         track('tutor_try_signup', { where, state });
         rememberNext('/tutor');
+    };
+
+    const tryPlus = async () => {
+        track('tutor_free_start', { pick: 'trial', where: 'tryChat' });
+        const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, { where: 'tutorPage', offer: 'tutorTry' });
+        if (!ok) window.location.href = '/pricing';
     };
 
     const current = TRY_LANGUAGES.find((l) => l.code === lang);
@@ -151,7 +165,11 @@ export default function TryChat({ prefill, onLanguage }) {
                 <div className={styles.msgRow}>
                     <Tiger pose="happy" size={34} label="" className={styles.msgAvatar} />
                     <div className={`${styles.bubble} ${styles.bubbleHo}`}>
-                        <p><span lang={lang}>{current.hello}</span> I&apos;m Horang. Ask me one question about {current.name} and I&apos;ll answer it right here. You don&apos;t need an account.</p>
+                        {account ? (
+                            <p><span lang={lang}>{current.hello}</span> I&apos;m Horang. Ask me anything about {current.name}. Your free question this week gets saved to your chats, so you can ask follow-ups.</p>
+                        ) : (
+                            <p><span lang={lang}>{current.hello}</span> I&apos;m Horang. Ask me one question about {current.name} and I&apos;ll answer it right here. You don&apos;t need an account.</p>
+                        )}
                     </div>
                 </div>
 
@@ -210,6 +228,32 @@ export default function TryChat({ prefill, onLanguage }) {
                 </form>
             ) : state === 'asking' ? (
                 <div className={styles.askNote}>Horang is writing. Tap any example to break it down word by word.</div>
+            ) : account && state === 'done' ? (
+                <div className={styles.keepGoing}>
+                    {/* A full load, so /tutor opens the chat app on this conversation. */}
+                    <a
+                        href={chatId ? `/tutor?conversation=${chatId}` : '/tutor?view=chats'}
+                        className={styles.keepBtn}
+                        onClick={() => track('tutor_try_continue', { saved: !!chatId })}
+                    >
+                        Keep going in this chat
+                    </a>
+                    <p>It&apos;s saved in your chats. You can ask {TUTOR_PLAN_LIMITS.free.maxUserMessages - 1} more questions in it.</p>
+                </div>
+            ) : account ? (
+                <div className={styles.keepGoing}>
+                    <div className={styles.keepRow}>
+                        <Link href="/analyze" className={styles.keepBtnBlue} onClick={() => track('tutor_free_start', { pick: 'breakdown', where: 'tryChat' })}>
+                            Break down a sentence
+                        </Link>
+                        {account.trialDays > 0 && (
+                            <button type="button" className={styles.keepBtn} onClick={tryPlus}>
+                                Try Plus free for {account.trialDays} days
+                            </button>
+                        )}
+                    </div>
+                    <p>Ask Horangi under any breakdown, or start blank chats about anything with Plus.</p>
+                </div>
             ) : (
                 <div className={styles.keepGoing}>
                     <Link href={loginHref(true)} className={styles.keepBtn} onClick={() => signUp('chat')}>

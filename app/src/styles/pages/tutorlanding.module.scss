@@ -27,6 +27,12 @@ $wide: 62rem;
     padding-bottom: 4.5rem;
 }
 
+// Paid accounts get the chat app: lib/accountHint hides this page before it
+// paints so it doesn't flash while the session loads.
+:global(html.hb-tutor-app) .page {
+    visibility: hidden;
+}
+
 // ===== Hero =====
 
 .hero {
@@ -156,6 +162,22 @@ $wide: 62rem;
     @media (min-width: $wide) {
         display: flex;
     }
+}
+
+.myChats {
+    display: inline-block;
+    margin-top: 1.3rem;
+    padding: .55rem 1rem;
+    border-radius: 99rem;
+    background: rgba(255, 255, 255, .14);
+    border: 0.125rem solid rgba(255, 255, 255, .35);
+    color: #fff;
+    font-weight: 800;
+    font-size: .9rem;
+    text-decoration: none;
+
+    &::after { content: ' \2192'; }
+    &:hover { background: rgba(255, 255, 255, .24); }
 }
 
 .heroChat {
@@ -338,9 +360,14 @@ $wide: 62rem;
     max-width: 92%;
 
     // markdown.module.scss styles `.markdown .h1`; [class] outweighs it.
-    h1[class], h2[class], h3[class] { font-size: 1.1rem; margin: .2rem 0 .45rem; }
+    h1[class], h2[class], h3[class] { font-size: 1.1rem; margin: .9rem 0 .4rem; }
     h1[class] { font-size: 1.25rem; }
     h4 { font-size: 1rem; }
+
+    // Short answers are mostly paragraphs; give them room to breathe.
+    p { margin: 0 0 .65rem; }
+    p:last-child { margin-bottom: 0; }
+    :global(div) > :first-child { margin-top: 0; }
 }
 
 .typing {
@@ -440,6 +467,20 @@ $wide: 62rem;
     @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, 0.25rem);
     width: 100%;
     white-space: normal;
+}
+
+.keepBtnBlue {
+    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 0.25rem);
+    width: 100%;
+    white-space: normal;
+}
+
+.keepRow {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+
+    > * { flex: 1 1 12rem; }
 }
 
 // ===== Sections =====
@@ -848,6 +889,10 @@ $wide: 62rem;
     font-weight: 800;
     letter-spacing: .08em;
     text-transform: uppercase;
+}
+
+.planBadgeMine {
+    background: var(--bp-read);
 }
 
 .price {

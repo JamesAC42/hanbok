@@ -4,6 +4,7 @@ import { track, getAttribution, identifyUser } from '@/lib/analytics';
 import { claimAnonSentences } from '@/lib/anonSentences';
 import { markNewSignup } from '@/lib/firstBreakdown';
 import { reportExtensionInstalled } from '@/lib/extension';
+import { saveAccountHint } from '@/lib/accountHint';
 
 const AuthContext = createContext();
 
@@ -29,6 +30,11 @@ export function AuthProvider({ children }) {
     useEffect(() => {
         fetchSession();
     }, []);
+
+    // Lets /tutor pick the right first paint next time (lib/accountHint).
+    useEffect(() => {
+        if (!loading) saveAccountHint(user);
+    }, [loading, user?.userId, user?.tier]);
 
     const fetchSession = useCallback(async () => {
         try {

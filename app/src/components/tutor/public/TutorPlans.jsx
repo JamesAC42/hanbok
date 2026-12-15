@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { track } from '@/lib/analytics';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
-import { PRICE_IDS, rememberCheckout } from '@/lib/checkout';
+import { PRICE_IDS, rememberCheckout, startCheckout } from '@/lib/checkout';
 import { PLAN_PRICES } from '@/lib/plans';
 import { TUTOR_PLAN_LIMITS } from '@/lib/tutorPlans';
 import styles from '@/styles/pages/tutorlanding.module.scss';
@@ -13,7 +13,8 @@ const L = TUTOR_PLAN_LIMITS;
 
 // The three plans, told in Tutor terms. A paid button signs the visitor up and
 // then goes straight to checkout (components/ResumeCheckout), tagged tutorPage.
-export default function TutorPlans() {
+// A signed-in free account (`account`) goes to checkout directly.
+export default function TutorPlans({ account = null }) {
     const router = useRouter();
     const [trialDays, setTrialDays] = useState(7);
 
@@ -29,8 +30,13 @@ export default function TutorPlans() {
         return () => { gone = true; };
     }, []);
 
-    const buy = (plan, priceId) => {
-        track('tutor_plan_click', { plan, trial: plan === 'plus' && trialDays > 0 });
+    const buy = async (plan, priceId) => {
+        track('tutor_plan_click', { plan, trial: plan === 'plus' && trialDays > 0, account: account ? 'free' : 'none' });
+        if (account) {
+            const ok = await startCheckout(priceId, { where: 'tutorPage', trial: plan === 'plus' && trialDays > 0 });
+            if (!ok) router.push('/pricing');
+            return;
+        }
         track('checkout_start', { plan: plan === 'plus' ? 'PLUS_SUBSCRIPTION' : 'BASIC_SUBSCRIPTION', loggedIn: false, trial: plan === 'plus' && trialDays > 0, where: 'tutorPage' });
         rememberCheckout(priceId, { where: 'tutorPage' });
         rememberNext('/tutor');
@@ -40,6 +46,7 @@ export default function TutorPlans() {
     return (
         <div className={styles.plans}>
             <div className={styles.plan}>
+                {account && <span className={`${styles.planBadge} ${styles.planBadgeMine}`}>Your plan</span>}
                 <h3>Free</h3>
                 <div className={styles.price}>$0</div>
                 <p className={styles.planWho}>Ask about the sentences you break down.</p>

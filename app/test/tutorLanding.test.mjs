@@ -59,3 +59,50 @@ test('tutor hero art is small enough for a first screen', () => {
         assert.ok(buf.length < maxKb * 1024, `${rel} is ${Math.round(buf.length / 1024)} KB`);
     }
 });
+
+test('paid accounts skip the sales page without a flash; free accounts get it', async () => {
+    const hint = await import('../src/lib/accountHint.js');
+    const layout = read('src/app/tutor/layout.jsx');
+    const page = read('src/app/tutor/page.jsx');
+    const auth = read('src/contexts/AuthContext.jsx');
+    const css = read('src/styles/pages/tutorlanding.module.scss');
+
+    assert.equal(hint.accountHint(null), null);
+    assert.equal(hint.accountHint({ userId: 1, tier: 0 }), 'free');
+    assert.equal(hint.accountHint({ userId: 1, tier: 2 }), 'paid');
+    // The inline script is valid JS and uses the shared names.
+    assert.doesNotThrow(() => new Function(hint.TUTOR_HINT_SCRIPT));
+    assert.ok(hint.TUTOR_HINT_SCRIPT.includes(JSON.stringify(hint.ACCOUNT_HINT_KEY)));
+    assert.ok(hint.TUTOR_HINT_SCRIPT.includes(JSON.stringify(hint.TUTOR_APP_CLASS)));
+    assert.match(layout, /dangerouslySetInnerHTML=\{\{ __html: TUTOR_HINT_SCRIPT \}\}/);
+    assert.match(auth, /saveAccountHint\(user\)/);
+    assert.match(page, /classList\.remove\(TUTOR_APP_CLASS\)/);
+    assert.ok(css.includes(`:global(html.${hint.TUTOR_APP_CLASS}) .page`));
+    // Opening a chat or a sentence still goes to the app for free accounts.
+    assert.match(page, /params\.get\('conversation'\) \|\| params\.get\('view'\) === 'chats' \|\| currentSentenceId\(\) \|\| hasTutorTry\(\)/);
+});
+
+test('the hint script hides the page only for people who get the app', async () => {
+    const { TUTOR_HINT_SCRIPT, TUTOR_APP_CLASS } = await import('../src/lib/accountHint.js');
+    const run = ({ hint, search = '', sentence = null, tryStash = null }) => {
+        const classes = new Set();
+        const local = { hanbok_account_hint: hint, hanbok_tutor_try: tryStash };
+        const env = {
+            localStorage: { getItem: (k) => local[k] ?? null },
+            sessionStorage: { getItem: (k) => (k === 'hanbok_tutor_sentence' ? sentence : null) },
+            location: { search },
+            document: { documentElement: { classList: { add: (c) => classes.add(c) } } },
+        };
+        new Function('localStorage', 'sessionStorage', 'location', 'document', TUTOR_HINT_SCRIPT)(
+            env.localStorage, env.sessionStorage, env.location, env.document);
+        return classes.has(TUTOR_APP_CLASS);
+    };
+    assert.equal(run({ hint: null }), false, 'signed out');
+    assert.equal(run({ hint: 'paid' }), true);
+    assert.equal(run({ hint: 'free' }), false, 'free account, bare visit');
+    assert.equal(run({ hint: 'free', search: '?conversation=12' }), true);
+    assert.equal(run({ hint: 'free', search: '?view=chats' }), true);
+    assert.equal(run({ hint: 'free', sentence: '99' }), true);
+    assert.equal(run({ hint: 'free', tryStash: '{}' }), true);
+});
+
