@@ -40,8 +40,10 @@ test('tutor serves a public document and keeps the signed-in chat', () => {
     const tryChat = read('src/components/tutor/public/TryChat.jsx');
     const publicCss = read('src/styles/pages/tutorlanding.module.scss');
 
-    assert.match(page, /const isPublic = !user;/);
-    assert.match(page, /if \(isPublic\) \{\s*return \(\s*<ContentPage>\s*<TutorLanding \/>\s*<Footer \/>\s*<\/ContentPage>/);
+    // Signed out (and the server HTML) always gets the sales page; a free
+    // account gets it too on a bare visit.
+    assert.match(page, /const isPublic = !user \|\| \(isFreeAccount && appEntry === false\);/);
+    assert.match(page, /if \(isPublic\) \{\s*return \(\s*<ContentPage>\s*<TutorLanding/);
     assert.match(landing, /<h1 className=\{styles\.title\}>Stuck on something\? <em>Ask Horang\.<\/em><\/h1>/);
     for (const question of QUESTIONS) assert.equal(page.includes(question), true, question);
     assert.match(tryChat, /href=\{loginHref\(true\)\}/);

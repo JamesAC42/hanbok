@@ -21,6 +21,7 @@ import ReplyFeedback from '@/components/tutor/ReplyFeedback';
 import TutorRating from '@/components/tutor/TutorRating';
 import TutorLanding from '@/components/tutor/public/TutorLanding';
 import { claimTutorTry, hasTutorTry } from '@/lib/tutorTry';
+import { TUTOR_APP_CLASS } from '@/lib/accountHint';
 
 // One question per language for the signed-in empty state.
 const exampleQuestions = {
@@ -32,9 +33,13 @@ const exampleQuestions = {
 
 export default function TutorPage() {
   const { user, isAuthenticated, loading } = useAuth();
-  // Public shell on the server and while auth is still loading (user is null).
-  // The signed-in chat renders only after a user is known.
-  const isPublic = !user;
+  // The sales page (components/tutor/public) on the server and while auth is
+  // still loading (user is null). Free accounts get it too, with their own free
+  // question, unless they came to open a chat (appEntry, read after mount).
+  // Paid plans get the chat app.
+  const [appEntry, setAppEntry] = useState(null);
+  const isFreeAccount = !!user && (user.tier || 0) === 0;
+  const isPublic = !user || (isFreeAccount && appEntry === false);
   const [conversations, setConversations] = useState([]);
   const [currentConversation, setCurrentConversation] = useState(null);
   const [messages, setMessages] = useState([]);
@@ -65,6 +70,19 @@ export default function TutorPage() {
     if (typeof window !== 'undefined') peekTutorSentence(window.location.search);
     return () => releaseTutorSentence();
   }, []);
+
+  // A chat, a sentence from a breakdown, a free question to claim, or the
+  // "Your chats" link: open the app rather than the sales page.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    setAppEntry(!!(params.get('conversation') || params.get('view') === 'chats' || currentSentenceId() || hasTutorTry()));
+  }, []);
+
+  // The session is known, so whichever view is right is now on screen: undo
+  // the first-paint hide from app/tutor/layout.jsx.
+  useEffect(() => {
+    if (!loading) document.documentElement.classList.remove(TUTOR_APP_CLASS);
+  }, [loading]);
 
   // Scroll to bottom of messages
   const scrollToBottom = () => {
@@ -712,12 +730,17 @@ export default function TutorPage() {
     if (!ok) window.location.href = '/pricing';
   };
 
-  // Signed out (and the server HTML): the page that sells Horang, with one
-  // free question (components/tutor/public).
+  // Signed out (and the server HTML), or a free account on a bare visit: the
+  // page that sells Horang, with one free question (components/tutor/public).
   if (isPublic) {
     return (
       <ContentPage>
-        <TutorLanding />
+        <TutorLanding
+          account={isFreeAccount ? {
+            trialDays: freeTrialDays,
+            chats: isLoadingConversations ? null : conversations.length,
+          } : null}
+        />
         <Footer />
       </ContentPage>
     );

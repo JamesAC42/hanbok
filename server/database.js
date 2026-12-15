@@ -146,6 +146,7 @@ async function connectToDatabase() {
     // Free questions from the signed-out Tutor page: limit by IP, daily cap, claim by id.
     await safeCreateIndex('tutor_tries', { ip: 1, createdAt: -1 });
     await safeCreateIndex('tutor_tries', { createdAt: -1 });
+    await safeCreateIndex('tutor_tries', { userId: 1, createdAt: -1 });
     await safeCreateIndex('tutor_tries', { tryId: 1 }, { unique: true });
     // "Would you use a phone app?" card: one row per person.
     await safeCreateIndex('app_survey', { userId: 1 });

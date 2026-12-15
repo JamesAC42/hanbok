@@ -10,9 +10,12 @@ import ExampleChats from './ExampleChats';
 import TutorPlans from './TutorPlans';
 import styles from '@/styles/pages/tutorlanding.module.scss';
 
-// The signed-out /tutor page: ask Horang one question for free, read full
-// answers, see what each plan gets you. Everything renders in the server HTML
-// (auth starts with user === null); the chat and plan buttons hydrate after.
+// The /tutor sales page: ask Horang one question for free, read full answers,
+// see what each plan gets you. Everything renders in the server HTML (auth
+// starts with user === null); the chat and plan buttons hydrate after.
+// `account` is set for a signed-in free account ({ trialDays, chats }): its
+// free question is saved into its chats, and the plan buttons go straight to
+// checkout.
 
 const USES = [
     {
@@ -64,7 +67,7 @@ const FAQ = [
     },
     {
         q: 'What do I get for free?',
-        a: 'One question on this page with no account. A free account can ask Horang about any sentence it breaks down: 5 chats a month, 5 questions in each. Basic and Plus add blank chats about anything, with more chats and longer ones.',
+        a: 'One question on this page with no account. A free account gets one question a week here, and can ask Horang about any sentence it breaks down: 5 chats a month, 5 questions in each. Basic and Plus add blank chats about anything, with more chats and longer ones.',
     },
     {
         q: 'How is this different from asking ChatGPT?',
@@ -72,7 +75,7 @@ const FAQ = [
     },
 ];
 
-export default function TutorLanding() {
+export default function TutorLanding({ account = null }) {
     const [prefill, setPrefill] = useState(null);
     preload('/images/hero/tutor-desk.webp', { as: 'image', fetchPriority: 'high', media: '(min-width: 43.75rem)' });
     preload('/images/hero/tutor-phone-sm.webp', { as: 'image', fetchPriority: 'high', media: '(max-width: 43.749rem)' });
@@ -106,12 +109,20 @@ export default function TutorLanding() {
                         <ul className={styles.facts}>
                             <li><strong>Seconds</strong>to start answering</li>
                             <li><strong>Any hour</strong>nothing to book</li>
-                            <li><strong>1 free</strong>question, no account</li>
+                            {account
+                                ? <li><strong>1 free</strong>question a week</li>
+                                : <li><strong>1 free</strong>question, no account</li>}
                         </ul>
+                        {account && (
+                            // A full load, so the page opens straight into the chat app.
+                            <a href="/tutor?view=chats" className={styles.myChats} onClick={() => track('tutor_cta', { where: 'myChats' })}>
+                                {account.chats ? `Your chats with Horang (${account.chats})` : 'Your chats with Horang'}
+                            </a>
+                        )}
                     </div>
                     <div className={styles.heroChat}>
                         <Tiger pose="wave" size={150} label="" className={styles.heroTiger} />
-                        <TryChat prefill={prefill} />
+                        <TryChat prefill={prefill} account={account} />
                     </div>
                 </div>
             </section>
@@ -176,7 +187,7 @@ export default function TutorLanding() {
                 <div className={styles.sectionIn}>
                     <h2 className={styles.h2}>What you get on each plan</h2>
                     <p className={styles.dek}>Every plan includes Horang. The difference is how much you can ask.</p>
-                    <TutorPlans />
+                    <TutorPlans account={account} />
                     <p className={styles.plansMore}>
                         Or pay yearly: $99 for Plus, $40 for Basic. <Link href="/pricing">See every plan</Link>
                     </p>
@@ -189,8 +200,8 @@ export default function TutorLanding() {
 
             <section className={styles.final}>
                 <Tiger pose="celebrate" size={120} label="" className={styles.finalTiger} />
-                <h2>Ask your first question</h2>
-                <p>One question is free, no account needed.</p>
+                <h2>{account ? 'Ask your free question' : 'Ask your first question'}</h2>
+                <p>{account ? 'One question a week is on us, and it stays in your chats.' : 'One question is free, no account needed.'}</p>
                 <button type="button" className={styles.yellowBtn} onClick={() => toChat('final')}>Ask Horang now</button>
             </section>
         </div>
