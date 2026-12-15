@@ -10,35 +10,70 @@ import { PLAN_PRICES, dealYearlyPrice, formatPrice, dealAmountLabel, dealEndsLab
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 
-const perMonth = (yearly) => formatPrice(Math.round(yearly / 12 * 100) / 100);
-
 // The server resets the free week on Sunday at midnight (server time, UTC).
 const resetLabel = (now = new Date()) => {
     const days = (7 - now.getUTCDay()) % 7 || 7;
     return days === 1 ? 'tomorrow' : 'on Sunday';
 };
 
-// Free accounts that used all their breakdowns this week. The one moment someone
-// is already asking for more, so each option goes straight to Stripe Checkout
-// instead of through the pricing page. Prices come from lib/plans and, when a
-// deal or trial-end offer is running, from /api/pricing/offer.
-// Accounts that can still start the card trial get it as the first option:
-// at the limit is when people want more, and "$0 today" is the easiest yes.
+// Free accounts that used all their breakdowns this week: the one moment
+// someone is already asking for more, and the only ask that has sold (Dec 2026).
+// Pick a plan (Basic or Plus) and billing (yearly by default), then one button
+// straight to Stripe Checkout. Accounts that can still trial get Plus
+// preselected with "$0 today" (the server adds the trial to monthly and yearly
+// Plus). Yearly prices follow a running deal from /api/pricing/offer.
+const PLANS = {
+    basic: {
+        name: 'Basic',
+        lines: ['Unlimited breakdowns', 'Unlimited saved words', 'Longer texts, up to 5,000 characters'],
+        price: { yearly: PRICE_IDS.BASIC_SUBSCRIPTION_YEARLY, monthly: PRICE_IDS.BASIC_SUBSCRIPTION },
+    },
+    plus: {
+        name: 'Plus',
+        lines: ['Everything in Basic', 'Audio, sentence map and other ways to say it', '120 Speak minutes a month'],
+        price: { yearly: PRICE_IDS.PLUS_SUBSCRIPTION_YEARLY, monthly: PRICE_IDS.PLUS_SUBSCRIPTION },
+    },
+};
+
+const chargeDate = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000)
+    .toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+
 const WeeklyLimitPopup = ({ onClose }) => {
     const { user } = useAuth();
     const trialDays = (typeof window !== 'undefined' && isPlayStoreApp()) ? 0 : (user?.plusCardTrialDays || 0);
     const [deal, setDeal] = useState(null);
-    const [busy, setBusy] = useState(null);
+    const [busy, setBusy] = useState(false);
+    const [plan, setPlan] = useState(trialDays ? 'plus' : 'basic');
+    const [billing, setBilling] = useState('yearly');
+    const [touched, setTouched] = useState(false);
+
+    // The session can load after the popup opens: preselect Plus once we know
+    // they can trial, unless they already picked.
+    useEffect(() => {
+        if (!touched) setPlan(trialDays ? 'plus' : 'basic');
+    }, [trialDays, touched]);
 
     useEffect(() => {
-        track('limit_hit', { type: 'sentence-analyses' });
+        track('limit_hit', { type: 'sentence-analyses', trialOffered: trialDays ? 1 : 0 });
         let cancelled = false;
         fetch('/api/pricing/offer', { credentials: 'include' })
             .then((res) => (res.ok ? res.json() : null))
             .then((data) => { if (!cancelled && data?.deal?.eligible) setDeal(data.deal); })
             .catch(() => {});
         return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
+
+    const yearly = (key) => (deal ? dealYearlyPrice(key, deal) : PLAN_PRICES[key].yearly);
+    const saving = (key) => Math.round((1 - yearly(key) / (PLAN_PRICES[key].monthly * 12)) * 100);
+    const trial = plan === 'plus' && trialDays > 0;
+
+    const pick = (next, nextBilling = billing) => {
+        setTouched(true);
+        setPlan(next);
+        setBilling(nextBilling);
+        track('limit_plan_pick', { plan: next, billing: nextBilling });
+    };
 
     const buy = async (option, priceId, extra = {}) => {
         if (busy) return;
@@ -48,45 +83,19 @@ const WeeklyLimitPopup = ({ onClose }) => {
         if (!ok) window.location.href = '/pricing';
     };
 
-    const basic = deal ? dealYearlyPrice('basic', deal) : PLAN_PRICES.basic.yearly;
-    const plus = deal ? dealYearlyPrice('plus', deal) : PLAN_PRICES.plus.yearly;
-    const ends = dealEndsLabel(deal);
+    const go = () => buy(`${plan}_${billing}${trial ? '_trial' : ''}`, PLANS[plan].price[billing], {
+        offer: trial ? 'limitTrial' : 'weeklyLimit',
+        where: `${plan}_${billing}`,
+    });
 
-    const trialOption = trialDays ? [{
-        key: 'plus_trial',
-        priceId: PRICE_IDS.PLUS_SUBSCRIPTION,
-        extra: { offer: 'cardTrial' },
-        title: `Plus free for ${trialDays} days`,
-        price: <>$0 today</>,
-        note: `Unlimited breakdowns right now. Then $10 a month, unless you cancel before day ${trialDays}. We email you 3 days before.`,
-        featured: true,
-    }] : [];
-
-    const options = [
-        ...trialOption,
-        {
-            key: 'basic_yearly',
-            priceId: PRICE_IDS.BASIC_SUBSCRIPTION_YEARLY,
-            title: 'Basic',
-            price: <>{deal && <s>{formatPrice(PLAN_PRICES.basic.yearly)}</s>} {formatPrice(basic)} a year</>,
-            note: `Unlimited breakdowns. That's ${perMonth(basic)} a month.`,
-        },
-        {
-            key: 'plus_yearly',
-            priceId: PRICE_IDS.PLUS_SUBSCRIPTION_YEARLY,
-            title: 'Plus',
-            price: <>{deal && <s>{formatPrice(PLAN_PRICES.plus.yearly)}</s>} {formatPrice(plus)} a year</>,
-            note: 'Everything: audio, practice, the full sentence layers and 120 Speak minutes a month.',
-            featured: !trialDays,
-        },
-        {
-            key: 'more_sentences',
-            priceId: PRICE_IDS.MORE_SENTENCES,
-            title: 'Not ready for a plan?',
-            price: <>$1 once</>,
-            note: '100 extra breakdowns, no subscription.',
-        },
-    ];
+    const amount = billing === 'yearly' ? yearly(plan) : PLAN_PRICES[plan].monthly;
+    const period = billing === 'yearly' ? 'a year' : 'a month';
+    const cta = busy && busy !== 'more_sentences'
+        ? 'Opening checkout…'
+        : trial ? `Start ${trialDays} days free` : `Get ${PLANS[plan].name} for ${formatPrice(amount)} ${period}`;
+    const ctaNote = trial
+        ? `$0 today. Then ${formatPrice(amount)} ${period} from ${chargeDate(trialDays)}, unless you cancel. We email you 3 days before.`
+        : 'Cancel anytime. 30-day money-back guarantee.';
 
     return (
         <div className={styles.overlay} onClick={onClose}>
@@ -99,42 +108,96 @@ const WeeklyLimitPopup = ({ onClose }) => {
             >
                 <button className={styles.closeButton} onClick={onClose} aria-label="Close">×</button>
                 <div className={styles.art}>
-                    <Mascot pose="think" size={96} />
+                    <Mascot pose="think" size={84} />
                 </div>
-                <h2 id="limit-popup-title">You've used this week's {FREE_WEEKLY} free breakdowns</h2>
+                <h2 id="limit-popup-title">You&apos;ve used this week&apos;s {FREE_WEEKLY} free breakdowns</h2>
                 <p className={styles.subText}>
-                    They come back {resetLabel()}. Want to keep going now?
-                    {deal && <> <strong className={styles.dealLine}>{dealAmountLabel(deal)} yearly plans{ends ? `, ${ends.replace(/^Ends/, 'ends')}` : ''}.</strong></>}
+                    They come back {resetLabel()}. Or keep going now, with no limit.
+                    {deal && <> <strong className={styles.dealLine}>{dealAmountLabel(deal)} yearly plans{ends(deal)}.</strong></>}
                 </p>
-                <div className={styles.options}>
-                    {options.map((o) => (
+
+                <div className={styles.billing} role="radiogroup" aria-label="Billing">
+                    {['yearly', 'monthly'].map((b) => (
                         <button
-                            key={o.key}
+                            key={b}
                             type="button"
-                            className={`${styles.option} ${o.featured ? styles.optionFeatured : ''}`}
-                            onClick={() => buy(o.key, o.priceId, o.extra)}
-                            disabled={!!busy}
+                            role="radio"
+                            aria-checked={billing === b}
+                            className={billing === b ? styles.billingOn : undefined}
+                            onClick={() => pick(plan, b)}
                         >
-                            <span className={styles.optionHead}>
-                                <b>{o.title}</b>
-                                <span>{busy === o.key ? 'Opening checkout…' : o.price}</span>
-                            </span>
-                            <span className={styles.optionNote}>{o.note}</span>
+                            {b === 'yearly' ? 'Yearly' : 'Monthly'}
+                            {b === 'yearly' && <span className={styles.save}>Save up to {Math.max(saving('basic'), saving('plus'))}%</span>}
                         </button>
                     ))}
                 </div>
+
+                <div className={styles.plans} role="radiogroup" aria-label="Plan">
+                    {['basic', 'plus'].map((key) => {
+                        const p = PLANS[key];
+                        const y = yearly(key);
+                        const on = plan === key;
+                        return (
+                            <button
+                                key={key}
+                                type="button"
+                                role="radio"
+                                aria-checked={on}
+                                className={`${styles.plan} ${on ? styles.planOn : ''}`}
+                                onClick={() => pick(key)}
+                            >
+                                <span className={styles.planTop}>
+                                    <b>{p.name}</b>
+                                    {key === 'plus' && trialDays > 0 && <span className={styles.planTag}>{trialDays} days free</span>}
+                                </span>
+                                <span className={styles.planPrice}>
+                                    {billing === 'yearly'
+                                        ? <>{formatPrice(Math.round(y / 12 * 100) / 100)}<small>/month</small></>
+                                        : <>{formatPrice(PLAN_PRICES[key].monthly)}<small>/month</small></>}
+                                </span>
+                                <span className={styles.planBilled}>
+                                    {billing === 'yearly'
+                                        ? <>{deal && <s>{formatPrice(PLAN_PRICES[key].yearly)}</s>} {formatPrice(y)} billed yearly</>
+                                        : 'billed monthly'}
+                                </span>
+                                <ul>
+                                    {p.lines.map((l) => <li key={l}>{l}</li>)}
+                                </ul>
+                            </button>
+                        );
+                    })}
+                </div>
+
+                <button type="button" className={styles.buyButton} onClick={go} disabled={!!busy}>
+                    {cta}
+                </button>
+                <p className={`${styles.fine} ${styles.ctaNote}`}>{ctaNote}</p>
+
                 <p className={styles.fine}>
-                    Cancel anytime. 30-day money-back guarantee.{' '}
+                    <button
+                        type="button"
+                        className={styles.linkButton}
+                        onClick={() => buy('more_sentences', PRICE_IDS.MORE_SENTENCES)}
+                        disabled={!!busy}
+                    >
+                        {busy === 'more_sentences' ? 'Opening checkout…' : 'Or 100 extra breakdowns for $1, once'}
+                    </button>
+                    {' · '}
                     <Link href="/pricing" onClick={() => { track('limit_upgrade_click', { type: 'sentence-analyses', option: 'pricing' }); onClose(); }}>
                         Compare plans
                     </Link>
                 </p>
                 <button type="button" className={styles.cancelButton} onClick={onClose}>
-                    I'll wait
+                    I&apos;ll wait
                 </button>
             </div>
         </div>
     );
+};
+
+const ends = (deal) => {
+    const label = dealEndsLabel(deal);
+    return label ? `, ${label.replace(/^Ends/, 'ends')}` : '';
 };
 
 export default WeeklyLimitPopup;
