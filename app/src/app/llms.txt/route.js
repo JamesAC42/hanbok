@@ -7,6 +7,7 @@ import { patterns, patternHref } from '@/content/grammar';
 import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
 import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
+import { zhSayings, zhSayingHref } from '@/content/chinese-how-to-say';
 import { jaWordLists, jaWordListHref } from '@/content/japanese-words';
 import { competitors, compareHref, ONE_LINER } from '@/content/compare';
 
@@ -81,6 +82,11 @@ export function GET() {
         'Everyday things to say in Japanese, each with the casual, polite and formal versions and examples with furigana.',
         link('All "How to say it in Japanese" pages', '/japanese/how-to-say'),
         ...jaSayings.map((s) => link(`How to say "${s.english}" in Japanese: ${s.answer.ja} (${s.answer.roman})`, jaSayingHref(s))),
+        '',
+        `## How to say it in Chinese (${zhSayings.length} pages)`,
+        'Everyday things to say in Mandarin Chinese, each with the casual and polite versions and examples with pinyin.',
+        link('All "How to say it in Chinese" pages', '/chinese/how-to-say'),
+        ...zhSayings.map((s) => link(`How to say "${s.english}" in Chinese: ${s.answer.zh} (${s.answer.pinyin})`, zhSayingHref(s))),
         '',
         `## Japanese word lists (${jaWordLists.length} pages)`,
         'Japanese words by topic with readings and romaji: numbers, counters, dates, time, colors, family, honorifics, slang, and the hiragana and katakana charts.',

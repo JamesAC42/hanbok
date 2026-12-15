@@ -11,6 +11,7 @@ import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
 import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
 import { jaWordLists, jaWordListHref } from '@/content/japanese-words';
+import { zhSayings, zhSayingHref } from '@/content/chinese-how-to-say';
 import { updates } from '@/content/updates';
 import { competitors, compareHref, CHECKED } from '@/content/compare';
 
@@ -122,6 +123,12 @@ export default async function sitemap() {
         priority: 0.7,
     }));
 
+    const zhSayingPages = zhSayings.map((s) => ({
+        url: `${SITE_URL}${zhSayingHref(s)}`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+    }));
+
     const jaWordListPages = jaWordLists.map((l) => ({
         url: `${SITE_URL}${jaWordListHref(l)}`,
         changeFrequency: 'monthly',
@@ -142,5 +149,5 @@ export default async function sitemap() {
         priority: 0.4,
     }));
 
-    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...jaSayingPages, ...jaWordListPages, ...comparePages, ...posts, ...songs];
+    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...jaSayingPages, ...jaWordListPages, ...zhSayingPages, ...comparePages, ...posts, ...songs];
 }
