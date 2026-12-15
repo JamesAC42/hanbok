@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "chart.js": "^4.4.8",
+    "es-hangul": "^2.4.0",
     "kpop": "^0.1.2",
     "next": "^15.5.27",
     "react": "^19.0.0",

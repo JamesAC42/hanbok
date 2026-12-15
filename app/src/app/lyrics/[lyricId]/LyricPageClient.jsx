@@ -29,6 +29,8 @@ import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
 import PasteBox from '@/components/adlanding/PasteBox';
 import SignUpLine from '@/components/adlanding/SignUpLine';
 import VideoFacade from '@/components/lyrics/VideoFacade';
+import SyncedPlayer from '@/components/lyrics/SyncedPlayer';
+import { lineAt, timeOfLine, canFollow } from '@/lib/lyricSyncTime';
 import { youtubeVideoId } from '@/lib/lyricVideo';
 import LyricTryCard from '@/components/lyrics/LyricTryCard';
 import { track } from '@/lib/analytics';
@@ -51,7 +53,8 @@ const langLabel = (code) => {
 // publicExtras: server-rendered reviews + closing call to action, shown to signed-out visitors.
 // about / moreSongs: server-rendered "About the song" and "More songs" blocks.
 // quiz: the five-question song quiz (components/lyrics/SongQuiz), right after the lyrics.
-const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, about = null, moreSongs = null, publicExtras = null }) => {
+// romanized: each lyric line romanized, by line index (lib/lyricRomanize), or null.
+const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, about = null, moreSongs = null, publicExtras = null, romanized = null }) => {
     const { t } = useLanguage();
     const { user } = useAuth();
     const isPublic = !user;
@@ -74,6 +77,15 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
 
     const [activeView, setActiveView] = useState('original');
     const [isFavorited, setIsFavorited] = useState(false);
+    // Romanization under each Korean line; on unless this browser turned it off.
+    const [showRoman, setShowRoman] = useState(true);
+    // Synced player: the line being sung, this visitor's timing nudge, and the
+    // player's seek function (set by SyncedPlayer).
+    const [nowLine, setNowLine] = useState(null);
+    const [nudge, setNudge] = useState(0);
+    const [songOver, setSongOver] = useState(false);
+    const playerRef = useRef(null);
+    const lastScrollByHand = useRef(0);
     const [favoritesLoading, setFavoritesLoading] = useState(false);
 
     useEffect(() => {
@@ -165,6 +177,70 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
             return () => clearTimeout(timer);
         }
     }, [shareTooltipVisible]);
+
+    useEffect(() => {
+        try {
+            if (localStorage.getItem('lyricsRoman') === 'off') setShowRoman(false);
+            const saved = Number(localStorage.getItem(`lyricNudge:${lyricId}`));
+            if (saved) setNudge(saved);
+        } catch { /* private mode */ }
+    }, [lyricId]);
+
+    // While the song plays, keep the sung line in view, unless the reader
+    // scrolled by hand in the last few seconds.
+    useEffect(() => {
+        const mark = () => { lastScrollByHand.current = Date.now(); };
+        window.addEventListener('wheel', mark, { passive: true });
+        window.addEventListener('touchmove', mark, { passive: true });
+        return () => {
+            window.removeEventListener('wheel', mark);
+            window.removeEventListener('touchmove', mark);
+        };
+    }, []);
+    useEffect(() => {
+        if (nowLine == null || Date.now() - lastScrollByHand.current < 4000) return;
+        const sheetEl = lyricsTextRef.current;
+        const el = sheetEl?.querySelector(`[data-line="${nowLine}"]`);
+        if (!el) return;
+        // What is covered at the top: the site header, and on phones the player.
+        const stuck = sheetEl.querySelector(`.${styles.sheetPlayer}`);
+        const covered = Math.max(80, stuck && stuck.offsetParent ? stuck.getBoundingClientRect().bottom : 0);
+        const free = window.innerHeight - covered;
+        const r = el.getBoundingClientRect();
+        if (r.top < covered + free * 0.1 || r.bottom > covered + free * 0.75) {
+            window.scrollBy({ top: r.top - (covered + free * 0.3), behavior: 'smooth' });
+        }
+    }, [nowLine]);
+
+    const synced = canFollow(lyric?.synced) ? lyric.synced : null;
+    const onSongTime = (t) => setNowLine(t == null ? null : lineAt(synced, t, nudge));
+    const onSongEnded = () => {
+        setSongOver(true);
+        track('lyric_sync_ended', { lang: lyric?.language });
+        if (Date.now() - lastScrollByHand.current > 4000) {
+            setTimeout(() => {
+                lyricsTextRef.current?.querySelector(`.${styles.songOver}`)?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            }, 50);
+        }
+    };
+    const changeNudge = (step) => {
+        const next = Math.round((nudge + step) * 10) / 10;
+        setNudge(next);
+        try { localStorage.setItem(`lyricNudge:${lyricId}`, String(next)); } catch { /* private mode */ }
+        track('lyric_sync_nudge', { step });
+    };
+    const playFromLine = (lineNumber) => {
+        const t = timeOfLine(synced, lineNumber, nudge);
+        if (t == null || !playerRef.current) return;
+        playerRef.current.seek(t);
+        track('lyric_sync_seek', { line: lineNumber });
+    };
+    const toggleRoman = () => {
+        const next = !showRoman;
+        setShowRoman(next);
+        try { localStorage.setItem('lyricsRoman', next ? 'on' : 'off'); } catch { /* private mode */ }
+        track('lyric_roman_toggle', { on: next ? 1 : 0 });
+    };
 
     const handleLanguageChange = (language) => {
         setSelectedLanguage(language);
@@ -415,8 +491,10 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
                     const isActive = group.groupIndex !== undefined && activeAnalysisIndex === group.groupIndex;
                     
                     // For lines without analysis, don't apply highlights or interactions
+                    const rowSung = nowLine != null && group.lines.some((l) => l.actualLineNumber === nowLine);
                     const rowClasses = `
                         ${styles.lyricsRow} 
+                        ${rowSung ? styles.rowSung : ''}
                         ${group.isBlankLine ? styles.blankRow : ''}
                         ${group.hasNoAnalysis ? styles.noAnalysisRow : ''}
                         ${!group.hasNoAnalysis && isHighlighted ? styles.highlighted : ''}
@@ -447,16 +525,33 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
                         >
                             {/* Left column: line numbers and original text */}
                             <div className={`${styles.originalColumn} ${activeView === 'original' ? styles.activeView : ''}`}>
-                                {group.lines.map(line => (
-                                    <div key={line.index} className={styles.lineWrapper}>
-                                        <span className={styles.lineNumber}>
-                                            {line.actualLineNumber || ''}
-                                        </span>
-                                        <span className={styles.lineContent}>
-                                            {line.text}
-                                        </span>
-                                    </div>
-                                ))}
+                                {group.lines.map(line => {
+                                    const roman = showRoman && romanized ? romanized[line.index] : null;
+                                    const sung = nowLine != null && line.actualLineNumber === nowLine;
+                                    const canJump = playing && line.actualLineNumber && timeOfLine(synced, line.actualLineNumber, nudge) != null;
+                                    return (
+                                        <div key={line.index} className={`${styles.lineWrapper} ${sung ? styles.lineSung : ''}`} data-line={line.actualLineNumber || undefined}>
+                                            {canJump ? (
+                                                <button
+                                                    type="button"
+                                                    className={`${styles.lineNumber} ${styles.lineJump}`}
+                                                    onClick={(e) => { e.stopPropagation(); playFromLine(line.actualLineNumber); }}
+                                                    aria-label={`Play from line ${line.actualLineNumber}`}
+                                                >
+                                                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z" /></svg>
+                                                </button>
+                                            ) : (
+                                                <span className={styles.lineNumber}>
+                                                    {line.actualLineNumber || ''}
+                                                </span>
+                                            )}
+                                            <span className={styles.lineContent}>
+                                                {line.text}
+                                                {roman && <span className={styles.lineRoman} lang="ko-Latn">{roman}</span>}
+                                            </span>
+                                        </div>
+                                    );
+                                })}
                             </div>
                             
                             {/* Right column: translation or duplicated original text */}
@@ -507,6 +602,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
 
     // Determine if we have analysis data
     const hasAnalysis = lyric.analysis && lyric.analysis.analysisData && lyric.analysis.analysisData.length > 0;
+    const playing = nowLine != null || songOver;
     const activeAnalysis = hasAnalysis && activeAnalysisIndex !== null 
         ? lyric.analysis.analysisData[activeAnalysisIndex] 
         : null;
@@ -543,16 +639,46 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
     );
 
     // The lyric sheet. Phones show each line with its English under it.
+    const player = (where) => videoId && synced && (
+        <SyncedPlayer
+            id={videoId}
+            title={lyric.title}
+            source={where}
+            onTime={onSongTime}
+            onEnded={onSongEnded}
+            playerRef={playerRef}
+            nudge={nudge}
+            onNudge={changeNudge}
+        />
+    );
+
     const sheet = (
-        <div className={`${styles.lyricsText} ${styles.interleaved} ${activeAnalysisIndex !== null ? styles.lyricsTextActive : ''}`}>
-            {hasAnalysis && (
-                <p className={styles.sheetHint}><b>Tap any line</b> to see every word and the grammar.</p>
+        <div ref={lyricsTextRef} className={`${styles.lyricsText} ${styles.interleaved} ${activeAnalysisIndex !== null ? styles.lyricsTextActive : ''} ${playing ? styles.sheetPlaying : ''}`}>
+            {synced && videoId && isPublic && (
+                // Phones and tablets: the player sits on top of the lyrics and stays
+                // there while they scroll. Wide screens use the one in the side rail.
+                <div className={styles.sheetPlayer}>{player('lyrics_sheet')}</div>
             )}
+            <div className={styles.sheetTools}>
+                {hasAnalysis && (
+                    <p className={styles.sheetHint}><b>Tap any line</b> to see every word and the grammar.</p>
+                )}
+                {romanized && (
+                    <button type="button" className={`${styles.sheetToggle} ${showRoman ? styles.sheetToggleOn : ''}`} aria-pressed={showRoman} onClick={toggleRoman}>
+                        Romanization
+                    </button>
+                )}
+            </div>
             <div className={styles.columnHeaders}>
                 <div className={styles.originalHeader}>{t('lyrics.detail.columns.original')}</div>
                 <div className={styles.translationHeader}>{t('lyrics.detail.columns.translation')}</div>
             </div>
             {renderLyricsWithHighlighting()}
+            {songOver && quiz && (
+                <a className={styles.songOver} href="#song-quiz" onClick={() => track('lyric_sync_quiz_jump', {})}>
+                    Song&rsquo;s over. How many words did you catch? <b>Take the quiz</b>
+                </a>
+            )}
         </div>
     );
 
@@ -638,7 +764,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
                         {sheet}
 
                         <div className={styles.inlineExtras}>
-                            {videoId && <VideoFacade id={videoId} title={lyric.title} source="lyrics_inline" />}
+                            {videoId && !synced && <VideoFacade id={videoId} title={lyric.title} source="lyrics_inline" />}
                             <LyricTryCard lang={lyric.language} source="lyrics_mid" id="lyrics-try-mid" />
                         </div>
 
@@ -657,7 +783,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
 
                     <aside className={al.phraseRail}>
                         <div className={al.railSticky}>
-                            {videoId && <VideoFacade id={videoId} title={lyric.title} source="lyrics_rail" />}
+                            {videoId && (synced ? player('lyrics_rail') : <VideoFacade id={videoId} title={lyric.title} source="lyrics_rail" />)}
                             <LyricTryCard lang={lyric.language} source="lyrics_rail" id="lyrics-try-rail" />
                         </div>
                     </aside>
@@ -722,7 +848,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
 
                     {videoId && (
                         <div className={styles.youtubeContainer}>
-                            <VideoFacade id={videoId} title={lyric.title} source="lyrics_app" />
+                            {synced ? player('lyrics_app') : <VideoFacade id={videoId} title={lyric.title} source="lyrics_app" />}
                         </div>
                     )}
 
