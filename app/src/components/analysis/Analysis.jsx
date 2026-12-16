@@ -22,6 +22,7 @@ import RecentlyAnalyzed from '@/components/analysis/RecentlyAnalyzed';
 import NextSteps from '@/components/analysis/NextSteps';
 import PhraseKeep from '@/components/analysis/PhraseKeep';
 import { usePhraseBehindTry } from '@/lib/lastPhrase';
+import { usePastLimit } from '@/lib/pastLimit';
 import FitLine from '@/components/analysis/FitLine';
 import AnalysisLayers from '@/components/analysis/layers/AnalysisLayers';
 import useSavedWords from '@/hooks/useSavedWords';
@@ -68,6 +69,8 @@ const Analysis = ({
     const signedOut = !authLoading && !user;
     const phrase = usePhraseBehindTry(signedOut && !isLyric);
     const phraseKeep = signedOut && !isLyric && !!phrase;
+    // A page try past the free tries: say it was on us, next to the sign-up ask.
+    const pastLimit = usePastLimit(sentenceId, signedOut && !isLyric);
 
     const nextStepsProps = {
         sentenceId: isLyric ? null : sentenceId,
@@ -78,6 +81,7 @@ const Analysis = ({
         saveAll: savedWordsState.saveAll,
         showParagraphLink: !inParagraph,
         hideAnonKeep: phraseKeep,
+        pastLimit,
     };
 
     const sectionRefs = {
@@ -288,7 +292,7 @@ const Analysis = ({
                             )}
                             <span className={styles.legendHint}>Tap a word for details</span>
                         </div>
-                        {phraseKeep && <PhraseKeep phrase={phrase} words={savedWordsState.words} />}
+                        {phraseKeep && <PhraseKeep phrase={phrase} words={savedWordsState.words} pastLimit={pastLimit} />}
                         {!isLyric && <FitLine sentenceId={sentenceId} />}
                         <AnalysisLayers
                             analysis={analysis}

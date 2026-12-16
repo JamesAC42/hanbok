@@ -14,7 +14,7 @@ const { getDb } = require('../../database');
 const { isLongSentenceAudioRestricted } = require('../../utils/audioAccess');
 const SupportedLanguages = require('../../supported_languages');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
-const { weeklySentenceQuota, quotaExceededMessage } = require('../../utils/sentenceQuota');
+const { weeklySentenceQuota, quotaExceededMessage, anonWeeklySentences, carriedWeekSentences } = require('../../utils/sentenceQuota');
 const { isDailySentence } = require('../../utils/dailySentence');
 const { startTrialAtFirstBreakdown } = require('../../utils/autoTrial');
 
@@ -44,7 +44,7 @@ const isBase64Image = (str) => {
 };
 
 // Check if user has exceeded their rate limit quota
-const checkRateLimits = async (req, db) => {
+const checkRateLimits = async (req, db, { fromPage = false } = {}) => {
     const userId = req.session.user ? req.session.user.userId : null;
     const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
     const weekStartDate = getPreviousSunday();
@@ -114,7 +114,7 @@ const checkRateLimits = async (req, db) => {
                 identifier,
                 identifierType,
                 totalSentences: ipRecord.totalSentences,
-                weekSentences: ipRecord.weekSentences,
+                weekSentences: carriedWeekSentences(ipRecord.weekSentences),
                 weekStartDate: ipRecord.weekStartDate,
                 lastUpdated: new Date()
             };
@@ -151,14 +151,19 @@ const checkRateLimits = async (req, db) => {
     }
     
     // Check if user has exceeded the weekly quota
-    const hasQuota = rateLimitRecord.weekSentences < weeklySentenceQuota(identifierType);
+    const hasQuota = rateLimitRecord.weekSentences < weeklySentenceQuota(identifierType, { fromPage });
     
     // Signed-out visitors are asked to make a free account; free accounts to upgrade
     const message = hasQuota ? null : quotaExceededMessage(identifierType);
+
+    // A page try that only went through because of ANON_PAGE_EXTRA
+    const pastLimit = hasQuota && identifierType === 'ipAddress'
+        && rateLimitRecord.weekSentences >= anonWeeklySentences();
     
     return {
         hasQuota,
         message,
+        pastLimit,
         rateLimitRecord
     };
 };
@@ -345,7 +350,9 @@ const submitSentence = async (req, res) => {
 
     // Check rate limits for free users and non-logged in users
     if((!user || user.tier === 0) && !freeDailySentence) {
-        rateLimitCheck = await checkRateLimits(req, db);
+        // Signed-out tries started from one of our pages get a few more (utils/sentenceQuota)
+        const fromPage = req.body?.fromPage === true && userId === null && translate !== true;
+        rateLimitCheck = await checkRateLimits(req, db, { fromPage });
         if (!rateLimitCheck.hasQuota) {
             return res.json({
                 message: {
@@ -647,7 +654,7 @@ const submitSentence = async (req, res) => {
             
             if (currentRecord) {
                 const WEEKLY_QUOTA = weeklySentenceQuota(identifierType);
-                const remaining = WEEKLY_QUOTA - currentRecord.weekSentences;
+                const remaining = Math.max(0, WEEKLY_QUOTA - currentRecord.weekSentences);
                 
                 weeklyQuotaInfo = {
                     weeklyQuota: {
@@ -681,6 +688,8 @@ const submitSentence = async (req, res) => {
             ...analysisUsage,
             ...weeklyQuotaInfo,
             ...translationInfo,
+            // Signed-out and past the usual tries: the result page asks for an account
+            ...(rateLimitCheck.pastLimit ? { pageTryPastLimit: true } : {}),
             ...(plusTrialStarted ? { plusTrialStarted: { endsAt: plusTrialStarted.endsAt } } : {})
         });
     } catch (error) {

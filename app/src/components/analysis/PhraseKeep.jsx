@@ -5,6 +5,7 @@ import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { queuePendingSave } from '@/lib/pendingSaves';
 import { track } from '@/lib/analytics';
+import PastLimitNote from '@/components/analysis/PastLimitNote';
 import styles from '@/styles/components/sentenceanalyzer/analysis.module.scss';
 
 const MAX = 8;
@@ -22,7 +23,7 @@ const samePhrase = (phrase, word) => {
 // page: keep that phrase and this sentence's words as flashcards, in one tap.
 // The words are queued and saved once the account exists (PendingSaves).
 // phrase: { ko, en, lang, source } from lib/lastPhrase; words: the analysis's words.
-export default function PhraseKeep({ phrase, words }) {
+export default function PhraseKeep({ phrase, words, pastLimit = false }) {
     const ref = useRef(null);
     const seen = useRef(false);
 
@@ -42,22 +43,23 @@ export default function PhraseKeep({ phrase, words }) {
         const io = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !seen.current) {
                 seen.current = true;
-                track('phrase_keep_view', { source: phrase.source, count: deck.length });
+                track('phrase_keep_view', { source: phrase.source, count: deck.length, ...(pastLimit && { pastLimit: 1 }) });
                 io.disconnect();
             }
         }, { threshold: 0.5 });
         io.observe(el);
         return () => io.disconnect();
-    }, [phrase.source, deck.length]);
+    }, [phrase.source, deck.length, pastLimit]);
 
     const queue = (method) => {
         [...deck].reverse().forEach((d) => queuePendingSave({ ko: d.w, en: d.en, lang: d.lang, to: d.to }));
-        track('phrase_keep_click', { source: phrase.source, method, count: deck.length });
+        track('phrase_keep_click', { source: phrase.source, method, count: deck.length, ...(pastLimit && { pastLimit: 1 }) });
     };
 
     return (
         <section ref={ref} className={styles.phraseKeep} aria-label="Keep these words">
             <div className={styles.phraseKeepText}>
+                {pastLimit && <PastLimitNote />}
                 <h3>
                     Keep <b lang={phrase.lang}>{phrase.ko}</b>
                     {more > 0 ? ` and ${more} word${more === 1 ? '' : 's'} from this sentence` : ''}

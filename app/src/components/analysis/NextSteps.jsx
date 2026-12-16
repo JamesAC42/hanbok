@@ -17,6 +17,7 @@ import { composeEvent } from '@/lib/composeEvents';
 import { useComposeNew } from '@/lib/composeNew';
 import { MaterialSymbolsEditNoteRounded } from '@/components/icons/EditNote';
 import TrialCard from '@/components/analysis/TrialCard';
+import PastLimitNote from '@/components/analysis/PastLimitNote';
 import styles from '@/styles/components/sentenceanalyzer/nextsteps.module.scss';
 
 const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
@@ -50,7 +51,7 @@ const KeepBoxPending = ({ words }) => (
 
 // The Keep step: pick the new words from this sentence and turn them into
 // flashcards in one press.
-const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, cardsToday, onKept }) => {
+const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, cardsToday, onKept, pastLimit = false }) => {
     const [unchecked, setUnchecked] = useState(() => new Set());
     const savedCount = words.length - unsavedWords.length;
     const chosen = useMemo(
@@ -77,10 +78,11 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
         // saved once the account exists (components/PendingSaves).
         const queue = (method) => {
             chosen.forEach((w) => queuePendingSave({ ko: w.originalWord, en: w.translatedWord, lang: w.originalLanguage || 'ko', to: w.translationLanguage || 'en' }));
-            track('anon_keep_click', { method, count: chosen.length });
+            track('anon_keep_click', { method, count: chosen.length, ...(pastLimit && { pastLimit: 1 }) });
         };
         return (
             <section className={styles.keep}>
+                {pastLimit && <PastLimitNote />}
                 <h3 className={styles.keepTitle}>
                     {words.length ? `Keep ${plural(words.length, 'new word')}` : 'Save this breakdown'}
                 </h3>
@@ -163,7 +165,7 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
     );
 };
 
-const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, saveAll, className = '', compact = false, showParagraphLink = true, hideAnonKeep = false }) => {
+const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, saveAll, className = '', compact = false, showParagraphLink = true, hideAnonKeep = false, pastLimit = false }) => {
     const { user, loading } = useAuth();
     const savedCount = words.length - unsavedWords.length;
     // Refetch after saving words, since new cards change today's count.
@@ -196,6 +198,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                 addingAll={addingAll}
                 saveAll={saveAll}
                 cardsToday={cardsToday}
+                pastLimit={pastLimit}
                 onKept={(count) => count && setToast(`${plural(count, 'word')} added to your flashcards!`)}
             />}
 

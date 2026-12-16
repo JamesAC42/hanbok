@@ -403,3 +403,19 @@
     color: var(--bp-read);
     text-decoration: underline;
 }
+
+// A signed-out page try past the free tries (components/analysis/PastLimitNote)
+.pastLimit {
+    grid-column: 1 / -1;
+    margin: 0 0 .6rem;
+    padding: .55rem .8rem;
+    border-radius: 12px;
+    border: 2px solid var(--bp-keep-line);
+    background: color-mix(in srgb, var(--bp-keep) 28%, var(--background));
+    color: var(--foreground) !important;
+    font-size: .88rem !important;
+    line-height: 1.4;
+    text-align: left;
+
+    b { font-weight: 800; color: inherit; }
+}
