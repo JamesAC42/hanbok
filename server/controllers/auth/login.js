@@ -1,7 +1,7 @@
 require('dotenv').config();
 const { OAuth2Client } = require('google-auth-library');
 const { getDb } = require('../../database');
-const { FREE_WEEKLY_SENTENCES } = require('../../utils/sentenceQuota');
+const { FREE_WEEKLY_SENTENCES, carriedWeekSentences } = require('../../utils/sentenceQuota');
 const polyfillData = require('../../migrations/user_polyfill');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
@@ -149,7 +149,7 @@ const login = async (req, res, redisClient) => {
                     identifier: user.userId.toString(),
                     identifierType: 'userId',
                     totalSentences: existingIpRateLimit.totalSentences,
-                    weekSentences: existingIpRateLimit.weekSentences,
+                    weekSentences: carriedWeekSentences(existingIpRateLimit.weekSentences),
                     weekStartDate: existingIpRateLimit.weekStartDate,
                     lastUpdated: new Date()
                 };

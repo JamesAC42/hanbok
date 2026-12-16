@@ -29,3 +29,25 @@ test('signed-out visitors are asked to sign up, accounts to upgrade', () => with
     assert.match(quotaExceededMessage('ipAddress').message, /3 free tries/);
     assert.strictEqual(quotaExceededMessage('userId').type, 'rate_limit_exceeded');
 }));
+
+test('page tries get ANON_PAGE_EXTRA more before the wall, accounts do not', () => withEnv('2', () => {
+    const before = process.env.ANON_PAGE_EXTRA;
+    try {
+        delete process.env.ANON_PAGE_EXTRA;
+        assert.strictEqual(weeklySentenceQuota('ipAddress', { fromPage: true }), 5);
+        assert.strictEqual(weeklySentenceQuota('ipAddress'), 2);
+        assert.strictEqual(weeklySentenceQuota('userId', { fromPage: true }), FREE_WEEKLY_SENTENCES);
+        process.env.ANON_PAGE_EXTRA = '0';
+        assert.strictEqual(weeklySentenceQuota('ipAddress', { fromPage: true }), 2);
+    } finally {
+        if (before === undefined) delete process.env.ANON_PAGE_EXTRA;
+        else process.env.ANON_PAGE_EXTRA = before;
+    }
+}));
+
+test('a new account carries at most the signed-out allowance from its IP', () => withEnv('2', () => {
+    const { carriedWeekSentences } = require('../utils/sentenceQuota');
+    assert.strictEqual(carriedWeekSentences(5), 2);
+    assert.strictEqual(carriedWeekSentences(1), 1);
+    assert.strictEqual(carriedWeekSentences(undefined), 0);
+}));
