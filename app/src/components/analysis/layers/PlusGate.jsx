@@ -20,7 +20,7 @@ const chargeDate = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000)
 // - Otherwise: plans.
 // `auto` marks a layer that opened by itself under the breakdown, so its
 // views and clicks can be told apart from layers someone opened.
-const PlusGate = ({ layer, title, children, auto = false }) => {
+const PlusGate = ({ layer, title, children, auto = false, variant = 'lock' }) => {
     const { user } = useAuth();
     const signedOut = !user;
     const plan = PLAN_NAMES[user?.tier || 0] || 'free';
@@ -36,23 +36,23 @@ const PlusGate = ({ layer, title, children, auto = false }) => {
         if (!el || typeof IntersectionObserver === 'undefined') return;
         const observer = new IntersectionObserver((entries) => {
             if (entries.some(e => e.isIntersecting)) {
-                track('layer_gate_view', { layer, plan, action, auto });
+                track('layer_gate_view', { layer, plan, action, auto, variant });
                 observer.disconnect();
             }
         }, { threshold: 0.5 });
         observer.observe(el);
         return () => observer.disconnect();
-    }, [layer, plan, action, auto]);
+    }, [layer, plan, action, auto, variant]);
 
     const onClick = () => {
         if (signedOut) rememberNext();
-        track('layer_upgrade_click', { layer, plan, action, auto });
+        track('layer_upgrade_click', { layer, plan, action, auto, variant });
     };
 
     const startTrial = async () => {
         onClick();
         setBusy(true);
-        const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, { offer: 'layerGate', layer, auto });
+        const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, { offer: variant === 'freeLook' ? 'freeLook' : 'layerGate', layer, auto });
         if (!ok) window.location.href = '/pricing';
     };
 

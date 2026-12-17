@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useMemo, useState } from 'react';
+import PlusGate from '@/components/analysis/layers/PlusGate';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
 import SoundLayer from '@/components/analysis/layers/SoundLayer';
@@ -37,6 +38,18 @@ const usePreviewBucket = () => {
 // map, else how it's said), so they see what Plus adds without hunting for a
 // tab: in Nov-Dec 2026 tabs were opened on ~2% of breakdowns. `autoPreview`
 // is off on lyric pages.
+// One free look per day, kept on the same sentence if they come back to it.
+const LOOK_KEY = 'hanbok_free_look';
+const claimFreeLook = (key) => {
+    try {
+        const day = new Date().toISOString().slice(0, 10);
+        const saved = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null');
+        if (saved?.day === day) return saved.key === key;
+        localStorage.setItem(LOOK_KEY, JSON.stringify({ day, key }));
+        return true;
+    } catch { return false; }
+};
+
 const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, autoPreview = false }) => {
     const { user, loading } = useAuth();
     // Analyses made before sentence maps existed (all Japanese ones before
@@ -81,6 +94,19 @@ const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, au
     const open = picked === undefined ? autoId : picked;
     const auto = picked === undefined && open !== null;
 
+    // Free look: once a day, a signed-in free account sees the layer that
+    // opened by itself in full, then gets the trial ask under it. The locked
+    // preview got 0 clicks in 100+ views (Dec 2026); this tests whether
+    // seeing the whole thing first does better.
+    const [freeLookKey, setFreeLookKey] = useState(null);
+    const lookKey = `${sentenceKey || savedId || ''}`;
+    useEffect(() => {
+        if (!user || hasPlus || !autoId || !['map', 'registers'].includes(autoId) || !lookKey) { setFreeLookKey(null); return; }
+        setFreeLookKey(claimFreeLook(lookKey) ? lookKey : null);
+    }, [user, hasPlus, autoId, lookKey]);
+    const freeLook = freeLookKey === lookKey && open === autoId;
+    const layerPlus = (id) => hasPlus || (freeLook && open === id);
+
     const toggle = (id) => {
         const next = open === id ? null : id;
         setPicked(next);
@@ -106,9 +132,14 @@ const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, au
                 ))}
             </div>
             {open === 'sound' && <SoundLayer analysis={analysis} hasPlus={hasPlus} sentenceId={sentenceId} auto={auto} />}
-            {open === 'map' && <MapLayer analysis={analysis} language={language} hasPlus={hasPlus} auto={auto} />}
+            {open === 'map' && <MapLayer analysis={analysis} language={language} hasPlus={layerPlus('map')} auto={auto} />}
             {open === 'registers' && (
-                <RegistersLayer language={language} sentenceKey={sentenceKey || savedId} hasPlus={hasPlus} auto={auto} />
+                <RegistersLayer language={language} sentenceKey={sentenceKey || savedId} hasPlus={layerPlus('registers')} auto={auto} />
+            )}
+            {freeLook && (
+                <PlusGate layer={open} auto={auto} variant="freeLook" title="That was today's free look at Plus">
+                    Plus opens this on every sentence you break down, plus audio and no weekly limit.
+                </PlusGate>
             )}
             {open === 'ask' && <AskLayer analysis={analysis} language={language} sentenceId={sentenceId} />}
             {open === 'practice' && (
