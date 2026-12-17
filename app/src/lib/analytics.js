@@ -93,6 +93,26 @@ const sendMeta = (event, data) => {
     } catch (e) { /* never break the app */ }
 };
 
+// Which ad (or other tagged link) first brought this visitor, on the sign-up
+// wall, sign-up and checkout events: per-ad visit-to-sign-up in Umami. Meta
+// only counts its own registrations, and the snapshot only counts finished
+// sign-ups. First touch, from captureAttribution.
+const withAdTags = (event, data) => {
+    if (typeof window === 'undefined' || !FOLLOW_EVENTS.includes(event)) return data;
+    try {
+        const a = JSON.parse(localStorage.getItem(ATTRIBUTION_KEY) || 'null');
+        if (!a?.utm_source) return data;
+        return {
+            ...(data || {}),
+            utmSource: String(a.utm_source).slice(0, 40),
+            ...(a.utm_campaign && { utmCampaign: String(a.utm_campaign).slice(0, 60) }),
+            ...(a.utm_content && { utmContent: String(a.utm_content).slice(0, 60) }),
+        };
+    } catch (e) {
+        return data;
+    }
+};
+
 export const track = (event, data) => {
     // Ad pixels report the page URL, so they stay silent on pages whose URL
     // holds a token (see lib/privatePages.js).
@@ -100,7 +120,7 @@ export const track = (event, data) => {
         sendReddit(event);
         sendMeta(event, data);
     }
-    const props = withTrySource(event, data);
+    const props = withAdTags(event, withTrySource(event, data));
     send('track', props ? [event, props] : [event]);
 };
 

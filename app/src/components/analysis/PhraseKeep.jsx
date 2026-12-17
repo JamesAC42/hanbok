@@ -1,41 +1,58 @@
 'use client';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { queuePendingSave } from '@/lib/pendingSaves';
 import { track } from '@/lib/analytics';
+import getFontClass from '@/lib/fontClass';
 import PastLimitNote from '@/components/analysis/PastLimitNote';
 import styles from '@/styles/components/sentenceanalyzer/analysis.module.scss';
 
 const MAX = 8;
+const QUIZ_MAX = 5;
 
 // 감사하다 on a 감사합니다 page is the same word: skip a Korean dictionary form
 // whose stem (2+ syllables) starts the phrase.
 const samePhrase = (phrase, word) => {
+    if (!phrase) return false;
     if (word === phrase.ko) return true;
     if (phrase.lang !== 'ko') return false;
     const stem = word.replace(/다$/, '');
     return stem.length >= 2 && phrase.ko.includes(stem.slice(0, 2));
 };
 
-// Right under the breakdown, for a signed-out visitor who came from a phrase
-// page: keep that phrase and this sentence's words as flashcards, in one tap.
-// The words are queued and saved once the account exists (PendingSaves).
-// phrase: { ko, en, lang, source } from lib/lastPhrase; words: the analysis's words.
-export default function PhraseKeep({ phrase, words, pastLimit = false }) {
+const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+
+// Right under the breakdown, for a signed-out visitor. A bare "sign up to keep
+// these words" ask got 1 click in 26 views (Dec 13-16), so the card now opens
+// with a short self-test on the sentence's words: a few taps of "knew it" /
+// "missed it", then the ask, with their score and the words they missed.
+// Signing up keeps the words as flashcards (queued now, saved once the account
+// exists: PendingSaves).
+// phrase: { ko, en, lang, source } from lib/lastPhrase when they came from a
+// phrase page, else null; words: the analysis's words.
+export default function PhraseKeep({ phrase = null, words, language = 'ko', pastLimit = false }) {
     const ref = useRef(null);
     const seen = useRef(false);
+    const [stage, setStage] = useState('intro'); // intro | quiz | done
+    const [index, setIndex] = useState(0);
+    const [shown, setShown] = useState(false);
+    const [missed, setMissed] = useState(() => new Set());
+    const [quizzed, setQuizzed] = useState(0);
+    const source = phrase?.source || 'breakdown';
 
     const deck = useMemo(() => {
-        const list = [{ w: phrase.ko, en: phrase.en, lang: phrase.lang, to: 'en' }];
+        const list = phrase ? [{ w: phrase.ko, en: phrase.en, lang: phrase.lang, to: 'en' }] : [];
         words.forEach((x) => {
-            if (!x?.originalWord || samePhrase(phrase, x.originalWord) || list.some((d) => d.w === x.originalWord)) return;
-            list.push({ w: x.originalWord, en: x.translatedWord, lang: x.originalLanguage || phrase.lang, to: x.translationLanguage || 'en' });
+            if (!x?.originalWord || !x?.translatedWord || samePhrase(phrase, x.originalWord) || list.some((d) => d.w === x.originalWord)) return;
+            list.push({ w: x.originalWord, en: x.translatedWord, lang: x.originalLanguage || phrase?.lang || language, to: x.translationLanguage || 'en' });
         });
         return list.slice(0, MAX);
-    }, [phrase, words]);
-    const more = deck.length - 1;
+    }, [phrase, words, language]);
+    const quiz = deck.slice(0, QUIZ_MAX);
+    const lang = phrase?.lang || deck[0]?.lang || language;
+    const font = getFontClass(lang);
 
     useEffect(() => {
         const el = ref.current;
@@ -43,37 +60,146 @@ export default function PhraseKeep({ phrase, words, pastLimit = false }) {
         const io = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !seen.current) {
                 seen.current = true;
-                track('phrase_keep_view', { source: phrase.source, count: deck.length, ...(pastLimit && { pastLimit: 1 }) });
+                track('phrase_keep_view', { source, count: deck.length, v: 'quiz', ...(pastLimit && { pastLimit: 1 }) });
                 io.disconnect();
             }
         }, { threshold: 0.5 });
         io.observe(el);
         return () => io.disconnect();
-    }, [phrase.source, deck.length, pastLimit]);
+    }, [source, deck.length, pastLimit]);
 
-    const queue = (method) => {
-        [...deck].reverse().forEach((d) => queuePendingSave({ ko: d.w, en: d.en, lang: d.lang, to: d.to }));
-        track('phrase_keep_click', { source: phrase.source, method, count: deck.length, ...(pastLimit && { pastLimit: 1 }) });
+    if (deck.length === 0) return null;
+
+    const start = () => {
+        setStage('quiz');
+        setIndex(0);
+        setShown(false);
+        setMissed(new Set());
+        track('keep_quiz_start', { source, count: quiz.length });
     };
 
+    const skip = () => {
+        track('keep_quiz_skip', { source, at: stage === 'quiz' ? index : -1 });
+        setQuizzed(stage === 'quiz' ? index : 0);
+        setStage('done');
+    };
+
+    const answer = (knew) => {
+        const word = quiz[index].w;
+        const nextMissed = new Set(missed);
+        if (!knew) nextMissed.add(word);
+        setMissed(nextMissed);
+        if (index + 1 >= quiz.length) {
+            setQuizzed(quiz.length);
+            track('keep_quiz_done', { source, total: quiz.length, missed: nextMissed.size });
+            setStage('done');
+            return;
+        }
+        setIndex(index + 1);
+        setShown(false);
+    };
+
+    // Missed words are queued last, which puts them at the top of the pending list.
+    const queue = (method) => {
+        const ordered = [...deck.filter((d) => !missed.has(d.w)), ...deck.filter((d) => missed.has(d.w))];
+        ordered.forEach((d) => queuePendingSave({ ko: d.w, en: d.en, lang: d.lang, to: d.to }));
+        track('phrase_keep_click', { source, method, count: deck.length, v: 'quiz', quizzed, missed: missed.size, ...(pastLimit && { pastLimit: 1 }) });
+    };
+
+    const known = quizzed - missed.size;
+
+    if (stage === 'quiz') {
+        const card = quiz[index];
+        return (
+            <section ref={ref} className={`${styles.phraseKeep} ${styles.keepQuiz}`} aria-label="Quick check on this sentence's words">
+                <div className={styles.keepQuizTop}>
+                    <span>Do you know it?</span>
+                    <span className={styles.keepQuizDots} aria-label={`Word ${index + 1} of ${quiz.length}`}>
+                        {quiz.map((d, i) => (
+                            <i key={d.w} className={i < index ? (missed.has(d.w) ? styles.dotMissed : styles.dotKnown) : i === index ? styles.dotNow : undefined} />
+                        ))}
+                    </span>
+                </div>
+                <button
+                    type="button"
+                    className={`${styles.keepQuizCard} ${shown ? styles.keepQuizShown : ''}`}
+                    onClick={() => setShown(true)}
+                    aria-live="polite"
+                >
+                    <span className={`${styles.keepQuizWord} ${font}`} lang={card.lang}>{card.w}</span>
+                    <span className={styles.keepQuizMeaning}>{shown ? card.en : 'Tap to see the meaning'}</span>
+                </button>
+                {shown ? (
+                    <div className={styles.keepQuizAnswers}>
+                        <button type="button" className={styles.keepQuizMiss} onClick={() => answer(false)}>Missed it</button>
+                        <button type="button" className={styles.keepQuizKnew} onClick={() => answer(true)}>Knew it</button>
+                    </div>
+                ) : (
+                    <div className={styles.keepQuizAnswers}>
+                        <button type="button" className={styles.keepQuizReveal} onClick={() => setShown(true)}>Show meaning</button>
+                    </div>
+                )}
+                <button type="button" className={styles.keepQuizSkip} onClick={skip}>Skip, just keep them</button>
+            </section>
+        );
+    }
+
+    if (stage === 'done') {
+        const missedList = deck.filter((d) => missed.has(d.w));
+        return (
+            <section ref={ref} className={styles.phraseKeep} aria-label="Keep these words">
+                <div className={styles.phraseKeepText}>
+                    {pastLimit && <PastLimitNote />}
+                    <h3>
+                        {quizzed > 0
+                            ? missed.size > 0
+                                ? `You knew ${known} of ${quizzed}. Keep the ${plural(missed.size, 'word')} you missed`
+                                : `All ${quizzed} right. Keep them so they stick`
+                            : `Keep ${plural(deck.length, 'word')} from this sentence`}
+                    </h3>
+                    <p>
+                        {missed.size > 0
+                            ? `Free account, no card. All ${deck.length} words become flashcards, and this breakdown stays in your Library.`
+                            : 'Free account, no card. They become flashcards, and this breakdown stays in your Library.'}
+                    </p>
+                    <ul className={styles.phraseKeepWords} lang={lang}>
+                        {(missedList.length ? missedList : deck).map((d) => (
+                            <li key={d.w} className={missed.has(d.w) ? styles.phraseKeepMissed : undefined}>
+                                {d.w}{missed.has(d.w) && <small lang="en">{d.en}</small>}
+                            </li>
+                        ))}
+                        {missedList.length > 0 && deck.length > missedList.length && (
+                            <li className={styles.phraseKeepMore} lang="en">+{deck.length - missedList.length} more</li>
+                        )}
+                    </ul>
+                </div>
+                <div className={styles.phraseKeepActions}>
+                    <GoogleSignInButton text="signup_with" prompt={false} onSignIn={() => queue('google')} />
+                    <Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
+                        Sign up with email
+                    </Link>
+                </div>
+            </section>
+        );
+    }
+
     return (
-        <section ref={ref} className={styles.phraseKeep} aria-label="Keep these words">
+        <section ref={ref} className={styles.phraseKeep} aria-label="Quick check on this sentence's words">
             <div className={styles.phraseKeepText}>
                 {pastLimit && <PastLimitNote />}
                 <h3>
-                    Keep <b lang={phrase.lang}>{phrase.ko}</b>
-                    {more > 0 ? ` and ${more} word${more === 1 ? '' : 's'} from this sentence` : ''}
+                    {phrase
+                        ? <>Do you remember <b lang={phrase.lang}>{phrase.ko}</b>{quiz.length > 1 ? ` and ${quiz.length - 1} more from this sentence?` : '?'}</>
+                        : `Do you remember these ${quiz.length} words?`}
                 </h3>
-                <p>Free account, no card. They become flashcards, and this breakdown stays in your Library.</p>
-                <ul className={styles.phraseKeepWords} lang={phrase.lang}>
-                    {deck.map((d, i) => <li key={d.w} className={i === 0 ? styles.phraseKeepMain : undefined}>{d.w}</li>)}
+                <p>A quick check, about 20 seconds. Then keep the ones you missed as flashcards.</p>
+                <ul className={styles.phraseKeepWords} lang={lang}>
+                    {quiz.map((d, i) => <li key={d.w} className={phrase && i === 0 ? styles.phraseKeepMain : undefined}>{d.w}</li>)}
                 </ul>
             </div>
             <div className={styles.phraseKeepActions}>
-                <GoogleSignInButton text="signup_with" prompt={false} onSignIn={() => queue('google')} />
-                <Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
-                    Sign up with email
-                </Link>
+                <button type="button" className={styles.keepQuizGo} onClick={start}>Test me</button>
+                <button type="button" className={styles.phraseKeepEmail} onClick={skip}>Skip, just keep them</button>
             </div>
         </section>
     );
