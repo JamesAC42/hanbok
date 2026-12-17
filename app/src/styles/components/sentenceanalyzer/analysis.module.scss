@@ -404,6 +404,155 @@
     text-decoration: underline;
 }
 
+.phraseKeepWords li small {
+    margin-left: .35rem;
+    font-weight: 600;
+    font-size: .8rem;
+    color: var(--bp-ink2);
+}
+
+.phraseKeepMissed {
+    border-color: var(--bp-rev-line) !important;
+    background: var(--bp-rev-soft) !important;
+}
+
+.phraseKeepMore {
+    font-weight: 700 !important;
+    color: var(--bp-ink2) !important;
+    border-style: dashed !important;
+}
+
+// Primary button on the intro (PhraseKeep): start the self-test.
+.keepQuizGo {
+    min-width: 220px;
+    padding: .75rem 1.6rem;
+    border: none;
+    border-radius: 14px;
+    background: var(--bp-keep);
+    box-shadow: 0 4px 0 var(--bp-keep-d);
+    color: var(--bp-keep-ink);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform .08s, box-shadow .08s;
+
+    &:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bp-keep-d); }
+}
+
+button.phraseKeepEmail {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: .2rem;
+    font-family: inherit;
+}
+
+// The self-test itself: one word at a time.
+.keepQuiz {
+    @media (min-width: 760px) {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: .9rem;
+    }
+}
+
+.keepQuizTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--foreground);
+}
+
+.keepQuizDots {
+    display: flex;
+    gap: .3rem;
+
+    i {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--bp-line-strong);
+    }
+
+    .dotNow { background: var(--bp-keep); box-shadow: 0 0 0 3px var(--bp-keep-soft); }
+    .dotKnown { background: var(--bp-und); }
+    .dotMissed { background: var(--bp-rev); }
+}
+
+.keepQuizCard {
+    display: grid;
+    justify-items: center;
+    gap: .45rem;
+    width: 100%;
+    max-width: 460px;
+    padding: 1.4rem 1rem;
+    border: 2px solid var(--bp-line-strong);
+    border-radius: 16px;
+    box-shadow: 0 4px 0 var(--bp-line-strong);
+    background: var(--bp-card);
+    color: var(--foreground);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.keepQuizShown { cursor: default; border-color: var(--bp-keep-line); box-shadow: 0 4px 0 var(--bp-keep-line); }
+
+.keepQuizWord {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.keepQuizMeaning {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+
+    .keepQuizShown & { color: var(--foreground); font-size: 1.1rem; }
+}
+
+.keepQuizAnswers {
+    display: flex;
+    gap: .6rem;
+    width: 100%;
+    max-width: 460px;
+
+    button {
+        flex: 1;
+        padding: .7rem 1rem;
+        border-radius: 14px;
+        border: none;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 800;
+        cursor: pointer;
+        transition: transform .08s, box-shadow .08s;
+
+        &:active { transform: translateY(3px); }
+    }
+}
+
+.keepQuizReveal { background: var(--bp-read); box-shadow: 0 4px 0 var(--bp-read-d); color: #fff; }
+.keepQuizKnew { background: var(--bp-und); box-shadow: 0 4px 0 var(--bp-und-d); color: #fff; }
+.keepQuizMiss { background: var(--bp-rev); box-shadow: 0 4px 0 var(--bp-rev-d); color: #fff; }
+
+.keepQuizSkip {
+    background: none;
+    border: none;
+    padding: .2rem;
+    font-family: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+    text-decoration: underline;
+    cursor: pointer;
+}
+
 // A signed-out page try past the free tries (components/analysis/PastLimitNote)
 .pastLimit {
     grid-column: 1 / -1;

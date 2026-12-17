@@ -64,11 +64,12 @@ const Analysis = ({
         sentenceId,
     });
 
-    // Signed out and came here from a phrase page: ask to keep that word right under the breakdown.
-    // (Signed out means the session has loaded and has no user.)
+    // Signed out: a quick self-test on this sentence's words right under the
+    // breakdown, then the ask to keep them (with the phrase page's word first
+    // when they came from one). Signed out means the session has loaded and has no user.
     const signedOut = !authLoading && !user;
     const phrase = usePhraseBehindTry(signedOut && !isLyric);
-    const phraseKeep = signedOut && !isLyric && !!phrase;
+    const phraseKeep = signedOut && !isLyric && (!!phrase || savedWordsState.words.filter((w) => w?.originalWord && w?.translatedWord).length >= 2);
     // A page try past the free tries: say it was on us, next to the sign-up ask.
     const pastLimit = usePastLimit(sentenceId, signedOut && !isLyric);
 
@@ -292,7 +293,7 @@ const Analysis = ({
                             )}
                             <span className={styles.legendHint}>Tap a word for details</span>
                         </div>
-                        {phraseKeep && <PhraseKeep phrase={phrase} words={savedWordsState.words} pastLimit={pastLimit} />}
+                        {phraseKeep && <PhraseKeep phrase={phrase} words={savedWordsState.words} language={originalLanguage} pastLimit={pastLimit} />}
                         {!isLyric && <FitLine sentenceId={sentenceId} />}
                         <AnalysisLayers
                             analysis={analysis}
