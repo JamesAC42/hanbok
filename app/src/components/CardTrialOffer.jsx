@@ -7,6 +7,7 @@ import { startCheckout, PRICE_IDS } from '@/lib/checkout';
 import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/components/interstitials.module.scss';
+import { FREE_WEEKLY } from '@/lib/freePlan';
 
 // Card-required trial (no-card trial off): a few seconds after a breakdown
 // that leaves 1 or 2 free breakdowns this week, or right after sign-up from a
@@ -16,6 +17,7 @@ const KEY = 'hanbok_card_trial_offer';
 const MAX_SHOWS = 3;
 const GAP_MS = 3 * 24 * 60 * 60 * 1000;
 const DELAY_MS = 6000;
+export const WELCOME_KEY = 'hanbok_trial_after_welcome';
 const RETRY_MS = 3000;
 const MAX_WAIT_MS = 120000;
 
@@ -40,8 +42,10 @@ export default function CardTrialOffer() {
     const [busy, setBusy] = useState(false);
     const [trigger, setTrigger] = useState('breakdown');
     const [left, setLeft] = useState(null);
-    const signup = trigger === 'signup';
-    const freeWeek = user?.weekSentencesTotal || 5;
+    // Same sign-up copy right after sign-up, or after the first breakdown of a
+    // new account that signed up anywhere else (trigger 'welcome').
+    const signup = trigger === 'signup' || trigger === 'welcome';
+    const freeWeek = user?.weekSentencesTotal || FREE_WEEKLY;
 
     useEffect(() => {
         if (!days || isPlayStoreApp()) return;
@@ -72,6 +76,11 @@ export default function CardTrialOffer() {
         // After a breakdown, only when the free week is nearly used up
         // (1 or 2 left): shown cold after any breakdown, 18 of 19 closed it.
         const onDone = async () => {
+            // A new account's first breakdown, from the welcome sheet: ask now.
+            // Sign-ups from a breakdown said yes to this 2 times in 3 (Dec 15-17).
+            let welcome = false;
+            try { welcome = sessionStorage.getItem(WELCOME_KEY) === '1'; sessionStorage.removeItem(WELCOME_KEY); } catch {}
+            if (welcome) { show('welcome', DELAY_MS); return; }
             try {
                 const res = await fetch('/api/quota', { credentials: 'include' });
                 const q = res.ok ? await res.json() : null;
@@ -98,7 +107,7 @@ export default function CardTrialOffer() {
     const start = async () => {
         setBusy(true);
         track('card_trial_click', { days, trigger });
-        const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, { offer: signup ? 'signupTrial' : 'cardTrial' });
+        const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, { offer: trigger === 'welcome' ? 'welcomeTrial' : signup ? 'signupTrial' : 'cardTrial' });
         if (!ok) window.location.href = '/pricing';
     };
     const close = () => {
