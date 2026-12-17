@@ -7,9 +7,9 @@ import LiveDemo from '@/components/adlanding/LiveDemo';
 import { isPunct } from '@/components/learn/Example';
 import styles from '@/styles/pages/adlanding.module.scss';
 
-// The card under the answer on a phrase page. Four designs, split evenly at random
+// The card under the answer on a phrase page. Four designs; one and paste split at random
 // per visitor (kept in localStorage), or forced with ?v=:
-//   scenes (default): the page's example lines as tabs, already broken down,
+//   scenes:           the page's example lines as tabs, already broken down,
 //                     one tap to the full breakdown.
 //   check:            one quick question about who you can say it to, then the demo.
 //   paste:            an empty box for the line the visitor heard, with real song
@@ -18,7 +18,10 @@ import styles from '@/styles/pages/adlanding.module.scss';
 //                     hidden, and a single "Break this down" button. Nothing to
 //                     type or choose; sign-up is asked for under the result.
 // Every try is counted as seo_try { source, variant }.
+// Dec 13-17 read (try per card view): one 3.3%, paste 3.2%, scenes 2.4%,
+// check 1.1%. Only one and paste stay in the random split; ?v= still forces any.
 const VARIANTS = ['scenes', 'check', 'paste', 'one'];
+const SPLIT = ['one', 'paste'];
 const VARIANT_KEY = 'phraseCardVariant';
 
 const REGISTER_CHOICES = [
@@ -133,14 +136,14 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
     const seen = useRef(false);
 
     useEffect(() => {
-        let v = 'scenes';
+        let v = 'one';
         try {
             const want = new URLSearchParams(window.location.search).get('v');
             if (VARIANTS.includes(want)) v = want;
             else {
-                // Even three-way split, kept per visitor so every phrase page shows them the same card.
+                // Even split, kept per visitor so every phrase page shows them the same card.
                 const kept = localStorage.getItem(VARIANT_KEY);
-                v = VARIANTS.includes(kept) ? kept : VARIANTS[Math.floor(Math.random() * VARIANTS.length)];
+                v = SPLIT.includes(kept) ? kept : SPLIT[Math.floor(Math.random() * SPLIT.length)];
                 localStorage.setItem(VARIANT_KEY, v);
             }
         } catch { /* private mode: keep the default */ }
