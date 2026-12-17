@@ -60,7 +60,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
         const io = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !seen.current) {
                 seen.current = true;
-                track('phrase_keep_view', { source, count: deck.length, v: 'quiz', ...(pastLimit && { pastLimit: 1 }) });
+                track('phrase_keep_view', { source, count: deck.length, v: 'ask1', ...(pastLimit && { pastLimit: 1 }) });
                 io.disconnect();
             }
         }, { threshold: 0.5 });
@@ -103,7 +103,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
     const queue = (method) => {
         const ordered = [...deck.filter((d) => !missed.has(d.w)), ...deck.filter((d) => missed.has(d.w))];
         ordered.forEach((d) => queuePendingSave({ ko: d.w, en: d.en, lang: d.lang, to: d.to }));
-        track('phrase_keep_click', { source, method, count: deck.length, v: 'quiz', quizzed, missed: missed.size, ...(pastLimit && { pastLimit: 1 }) });
+        track('phrase_keep_click', { source, method, count: deck.length, v: 'ask1', quizzed, missed: missed.size, ...(pastLimit && { pastLimit: 1 }) });
     };
 
     const known = quizzed - missed.size;
@@ -183,23 +183,30 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
         );
     }
 
+    // First view: the sign-up buttons right away, as before Dec 17 (the
+    // quiz-first version got 0 taps in 13 views), with the self-test offered
+    // as the second option. The Google button also brings up One Tap here,
+    // like the side column's Keep box did, except after a phrase-page try.
     return (
-        <section ref={ref} className={styles.phraseKeep} aria-label="Quick check on this sentence's words">
+        <section ref={ref} className={styles.phraseKeep} aria-label="Keep these words">
             <div className={styles.phraseKeepText}>
                 {pastLimit && <PastLimitNote />}
                 <h3>
                     {phrase
-                        ? <>Do you remember <b lang={phrase.lang}>{phrase.ko}</b>{quiz.length > 1 ? ` and ${quiz.length - 1} more from this sentence?` : '?'}</>
-                        : `Do you remember these ${quiz.length} words?`}
+                        ? <>Keep <b lang={phrase.lang}>{phrase.ko}</b>{deck.length > 1 ? ` and ${plural(deck.length - 1, 'word')} from this sentence` : ''}</>
+                        : `Keep ${plural(deck.length, 'word')} from this sentence`}
                 </h3>
-                <p>A quick check, about 20 seconds. Then keep the ones you missed as flashcards.</p>
+                <p>Free account, no card. They become flashcards, and this breakdown stays in your Library.</p>
                 <ul className={styles.phraseKeepWords} lang={lang}>
-                    {quiz.map((d, i) => <li key={d.w} className={phrase && i === 0 ? styles.phraseKeepMain : undefined}>{d.w}</li>)}
+                    {deck.map((d, i) => <li key={d.w} className={phrase && i === 0 ? styles.phraseKeepMain : undefined}>{d.w}</li>)}
                 </ul>
             </div>
             <div className={styles.phraseKeepActions}>
-                <button type="button" className={styles.keepQuizGo} onClick={start}>Test me</button>
-                <button type="button" className={styles.phraseKeepEmail} onClick={skip}>Skip, just keep them</button>
+                <GoogleSignInButton text="signup_with" prompt={!phrase} onSignIn={() => queue('google')} />
+                <Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
+                    Sign up with email
+                </Link>
+                <button type="button" className={styles.keepQuizSkip} onClick={start}>Or test yourself first (20 sec)</button>
             </div>
         </section>
     );
