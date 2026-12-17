@@ -1,4 +1,5 @@
 'use client';
+import { WELCOME_KEY } from '@/components/CardTrialOffer';
 import { useEffect, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -80,6 +81,8 @@ export default function WelcomeFirstBreakdown() {
         try {
             localStorage.setItem('pendingAnalysis', offer.text);
             localStorage.setItem('pendingAnalysisRun', '1');
+            // CardTrialOffer asks about the trial once this breakdown is done.
+            sessionStorage.setItem(WELCOME_KEY, '1');
         } catch { /* private mode: the analyzer just opens empty */ }
         setOffer(null);
         router.push('/analyze');
