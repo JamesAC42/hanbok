@@ -51,3 +51,10 @@ test('a new account carries at most the signed-out allowance from its IP', () =>
     assert.strictEqual(carriedWeekSentences(1), 1);
     assert.strictEqual(carriedWeekSentences(undefined), 0);
 }));
+
+test('email-only sign-up names the account from the address', () => {
+    const nameFromEmail = require('../utils/nameFromEmail');
+    assert.strictEqual(nameFromEmail('jamie.lee+kr@example.com'), 'Jamie Lee');
+    assert.strictEqual(nameFromEmail('x@example.com'), 'Learner');
+    assert.ok(nameFromEmail(`${'a'.repeat(80)}@example.com`).length <= 50);
+});

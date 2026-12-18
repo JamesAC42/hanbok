@@ -51,7 +51,8 @@ const resetPassword = async (req, res, redisClient) => {
             userId: userId,
             email: email,
             googleId: null, // Must be email/password user
-            password: { $ne: null } // Must have password set
+            // A password, or an email-only sign-up setting its first one (startEmail.js)
+            $or: [{ password: { $ne: null } }, { signupMethod: 'emailLink' }]
         });
 
         if (!user) {
