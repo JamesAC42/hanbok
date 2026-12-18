@@ -10,6 +10,10 @@ export const REVIEWS = [
     { quote: 'This is such an insanely useful tool. Especially that you can see the vocabulary listed at the end.', name: '/u/tatamigalaxy_', source: 'reddit' },
 ];
 
+// The one quote on the Plus trial sheet (components/CardTrialOffer): short, and
+// about using Hanbok every day, which is what Plus is for.
+export const PAYWALL_REVIEW = REVIEWS.find((r) => r.name === '/u/Alternative-Part-436');
+
 // The strongest one gets the big card on the landing pages.
 export const FEATURED_REVIEW = {
     quote: "I don't usually write post or reply on reddit but I just had to tell you that this is such an amazing website and by far the korean best translation tool I ever came across. Thank you so much for your work.",

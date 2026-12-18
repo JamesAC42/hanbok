@@ -8,6 +8,8 @@ import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/components/interstitials.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
+import { PLAN_PRICES, formatPrice } from '@/lib/plans';
+import { PAYWALL_REVIEW } from '@/lib/reviews';
 
 // Card-required trial (no-card trial off): a few seconds after a breakdown
 // that leaves 1 or 2 free breakdowns this week, or right after sign-up from a
@@ -20,6 +22,32 @@ const DELAY_MS = 6000;
 export const WELCOME_KEY = 'hanbok_trial_after_welcome';
 const RETRY_MS = 3000;
 const MAX_WAIT_MS = 120000;
+
+// Two designs of the sheet (Dec 18, ideas from app paywalls that sell trials):
+// 'timeline' spells out the trial as three dated steps (today / reminder email /
+// first charge), puts one real review above the price and "Due today $0.00"
+// above the button. 'list' is the older feature list. After a breakdown
+// everyone gets 'timeline' (the list got 0 taps in 21 views, Dec 8-15). Right
+// after sign-up the list works (2 checkouts in 3 views, Dec 15-17), so new
+// accounts are split 50/50, kept per browser. Events carry v=timeline|list.
+const VARIANT_KEY = 'hanbok_trial_sheet_v';
+const pickVariant = (why) => {
+    if (why === 'breakdown') return 'timeline';
+    try {
+        let v = localStorage.getItem(VARIANT_KEY);
+        if (v !== 'timeline' && v !== 'list') {
+            v = Math.random() < 0.5 ? 'timeline' : 'list';
+            localStorage.setItem(VARIANT_KEY, v);
+        }
+        return v;
+    } catch {
+        return 'timeline';
+    }
+};
+
+// Stripe sends trial_will_end (our reminder email) 3 days before the trial ends,
+// same as server/services/cardTrialReminder REMINDER_DAYS.
+const REMINDER_DAYS = 3;
 
 const PERKS = [
     'Unlimited sentence breakdowns',
@@ -35,6 +63,14 @@ const readState = () => {
 const chargeDate = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000)
     .toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
 
+const Icon = ({ name }) => (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        {name === 'unlock' && <><rect x="4" y="11" width="16" height="10" rx="2.5" /><path d="M8 11V7.5a4 4 0 0 1 7.6-1.7" /></>}
+        {name === 'bell' && <><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z" /><path d="M10 20.5a2 2 0 0 0 4 0" /></>}
+        {name === 'card' && <><rect x="3" y="5.5" width="18" height="13" rx="2.5" /><path d="M3 10h18M7 15h4" /></>}
+    </svg>
+);
+
 export default function CardTrialOffer() {
     const { user } = useAuth();
     const days = user?.plusCardTrialDays || 0;
@@ -42,6 +78,7 @@ export default function CardTrialOffer() {
     const [busy, setBusy] = useState(false);
     const [trigger, setTrigger] = useState('breakdown');
     const [left, setLeft] = useState(null);
+    const [variant, setVariant] = useState('timeline');
     // Same sign-up copy right after sign-up, or after the first breakdown of a
     // new account that signed up anywhere else (trigger 'welcome').
     const signup = trigger === 'signup' || trigger === 'welcome';
@@ -67,7 +104,9 @@ export default function CardTrialOffer() {
                     return;
                 }
                 try { localStorage.setItem(KEY, JSON.stringify({ count: state.count + 1, last: Date.now() })); } catch {}
-                track('card_trial_view', { shown: state.count + 1, trigger: why, left: why === 'breakdown' ? lastLeft : undefined });
+                const v = pickVariant(why);
+                track('card_trial_view', { shown: state.count + 1, trigger: why, left: why === 'breakdown' ? lastLeft : undefined, v });
+                setVariant(v);
                 setTrigger(why);
                 setOpen(true);
             };
@@ -106,14 +145,74 @@ export default function CardTrialOffer() {
 
     const start = async () => {
         setBusy(true);
-        track('card_trial_click', { days, trigger });
-        const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, { offer: trigger === 'welcome' ? 'welcomeTrial' : signup ? 'signupTrial' : 'cardTrial' });
+        track('card_trial_click', { days, trigger, v: variant });
+        const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, {
+            offer: trigger === 'welcome' ? 'welcomeTrial' : signup ? 'signupTrial' : 'cardTrial',
+            where: variant === 'timeline' ? 'sheetTimeline' : 'sheetList',
+        });
         if (!ok) window.location.href = '/pricing';
     };
     const close = () => {
-        track('card_trial_dismiss', { days, trigger });
+        track('card_trial_dismiss', { days, trigger, v: variant });
         setOpen(false);
     };
+
+    const price = `${formatPrice(PLAN_PRICES.plus.monthly)} a month`;
+
+    if (variant === 'timeline') {
+        const steps = [
+            { icon: 'unlock', when: 'Today', what: 'Plus unlocks: unlimited breakdowns, audio and sentence maps.' },
+            ...(days > REMINDER_DAYS ? [{ icon: 'bell', when: chargeDate(days - REMINDER_DAYS), what: 'We email you a reminder.' }] : []),
+            { icon: 'card', when: chargeDate(days), what: `Plus becomes ${price}. Cancel before then and you pay nothing.` },
+        ];
+        return (
+            <InterstitialFrame labelledBy="card-trial-title" onClose={close}>
+                <div className={`${styles.welcome} ${styles.trialSheet}`}>
+                    <Mascot pose="point" size={72} className={styles.trialArt} />
+                    <span className={styles.pill}>{signup ? "You're in" : `${days} days free`}</span>
+                    <h2 id="card-trial-title" className={styles.title}>
+                        {!signup && left
+                            ? `${left} free breakdown${left === 1 ? '' : 's'} left this week`
+                            : `Try Plus free for ${days} days`}
+                    </h2>
+                    <p className={styles.subtitle}>
+                        {signup
+                            ? `Your free account gets ${freeWeek} breakdowns a week. Plus has no limit.`
+                            : left ? `Try Plus free for ${days} days and stop counting.` : 'Everything Hanbok can do, on every sentence you read.'}
+                    </p>
+                    <ol className={styles.trialSteps} aria-label="How your free trial works">
+                        {steps.map((step) => (
+                            <li key={step.icon}>
+                                <span className={`${styles.trialDot} ${styles[`trialDot_${step.icon}`]}`}><Icon name={step.icon} /></span>
+                                <b>{step.when}</b>
+                                <span>{step.what}</span>
+                            </li>
+                        ))}
+                    </ol>
+                    {PAYWALL_REVIEW && (
+                        <figure className={styles.trialReview}>
+                            <blockquote>&ldquo;{PAYWALL_REVIEW.quote}&rdquo;</blockquote>
+                            <figcaption>{PAYWALL_REVIEW.name}{PAYWALL_REVIEW.source === 'reddit' ? ', on Reddit' : ''}</figcaption>
+                        </figure>
+                    )}
+                    {/* Pinned to the bottom on phones while the steps scroll. */}
+                    <div className={styles.trialFoot}>
+                        <div className={styles.trialDue}>
+                            <span>Due today</span>
+                            <b>$0.00</b>
+                        </div>
+                        <div className={styles.actions}>
+                            <button type="button" className={styles.primary} onClick={start} disabled={busy}>
+                                {busy ? 'Opening checkout…' : `Start my ${days} free days`}
+                            </button>
+                            <button type="button" className={styles.secondary} onClick={close}>{signup ? 'Keep the free plan' : 'Not now'}</button>
+                        </div>
+                        <p className={styles.cardTrialFine}>Cancel anytime from your profile.</p>
+                    </div>
+                </div>
+            </InterstitialFrame>
+        );
+    }
 
     return (
         <InterstitialFrame labelledBy="card-trial-title" onClose={close}>
@@ -134,7 +233,7 @@ export default function CardTrialOffer() {
                     {PERKS.map((perk) => <li key={perk}><span aria-hidden="true">✓</span>{perk}</li>)}
                 </ul>
                 <p className={styles.welcomeTrial}>
-                    $0 today. Then $10 a month from {chargeDate(days)}, unless you cancel before then.
+                    $0 today. Then {price} from {chargeDate(days)}, unless you cancel before then.
                 </p>
                 <div className={styles.actions}>
                     <button type="button" className={styles.primary} onClick={start} disabled={busy} autoFocus>
