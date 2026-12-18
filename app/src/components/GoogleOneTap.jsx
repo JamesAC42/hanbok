@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { ensureGoogleIdentity } from '@/lib/googleIdentity';
 import { isGoogleBlocked } from '@/lib/inAppBrowser';
+import { track } from '@/lib/analytics';
 
 // Google's one-tap "Continue as …" prompt for signed-out visitors, on every
 // page except the ones that already ask (login, sign-up) or where it would get
@@ -13,13 +14,17 @@ import { isGoogleBlocked } from '@/lib/inAppBrowser';
 // itself after someone closes it, so it won't nag.
 const CLIENT_ID = '404846185478-rg9vrit25ke3kbkfbntcadb69c79mv2q.apps.googleusercontent.com';
 const SKIP = /^\/(login|register|forgot|reset|verify|admin|pricing|success|cancel|unsubscribe)(\/|$)/;
-// Phrase, grammar, learn and lyric pages are the mobile LCP templates. They
-// do not render a Google button on first paint, so they never load gsi/client.
-const CONTENT = /^\/(?:phrases|how-to-say|grammar|learn|lyrics)(?:\/|$)|^\/japanese\/(?:grammar|phrases)(?:\/|$)/;
+// Phrase, grammar, learn and lyric pages are the mobile LCP templates, and
+// most search visitors land on one. From Dec 10 they skipped the prompt to
+// keep gsi/client off first paint; since then most visitors were never asked
+// to sign up at all. They get it again, late enough to stay clear of LCP.
+const CONTENT = /^\/(?:phrases|how-to-say|grammar|learn|lyrics)(?:\/|$)|^\/japanese\/(?:grammar|phrases|how-to-say)(?:\/|$)/;
 const DELAY_MS = 6000;
-// Paid visitors (Reddit ads) land on these pages cold. A Google sheet sliding
-// over the demo before they've tried it reads as spam, so on an ad visit the
-// landing pages stay clear; the prompt can still show on later pages.
+const CONTENT_DELAY_MS = 12000;
+// Paid visitors land on these pages cold. A Google sheet sliding over the
+// demo before they've tried it reads as spam, so on an ad visit the prompt
+// waits longer instead of showing at 6 seconds.
+const AD_DELAY_MS = 20000;
 const AD_LANDINGS = /^\/(korean-sentence-analyzer|japanese-sentence-analyzer|phrases\/)/;
 const fromAd = () => {
     try {
@@ -37,8 +42,9 @@ export default function GoogleOneTap() {
     const pathname = usePathname();
 
     useEffect(() => {
-        if (loading || isAuthenticated || SKIP.test(pathname || '') || CONTENT.test(pathname || '')) return;
-        if (AD_LANDINGS.test(pathname || '') && fromAd()) return;
+        if (loading || isAuthenticated || SKIP.test(pathname || '')) return;
+        const page = AD_LANDINGS.test(pathname || '') && fromAd() ? 'ad' : CONTENT.test(pathname || '') ? 'content' : 'other';
+        const delay = page === 'ad' ? AD_DELAY_MS : page === 'content' ? CONTENT_DELAY_MS : DELAY_MS;
         // Google refuses sign-in inside iPhone Instagram/Facebook webviews (lib/inAppBrowser).
         if (isGoogleBlocked()) return;
         let cancelled = false;
@@ -54,8 +60,9 @@ export default function GoogleOneTap() {
                     cancel_on_tap_outside: false,
                 });
                 window.google.accounts.id.prompt();
+                track('onetap_prompt', { page });
             });
-        }, DELAY_MS);
+        }, delay);
         return () => {
             cancelled = true;
             clearTimeout(timer);
