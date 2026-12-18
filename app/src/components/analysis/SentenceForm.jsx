@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { usePopup } from '@/contexts/PopupContext';
-import { track } from '@/lib/analytics';
+import { track, getAttribution } from '@/lib/analytics';
 import { rememberSentence } from '@/lib/pendingSentence';
 import { playFinishedSound } from '@/lib/finishedSound';
 import { readAnalysisResponse } from '@/lib/analysisStream';
@@ -388,7 +388,11 @@ const SentenceForm = ({
             // Send either the text or the image data
             const dataToSend = imagePreview ? imagePreview : text;
             const source = imagePreview ? 'image' : 'text';
-            const fromPage = !isAuthenticated && !imagePreview && !translationMode && pageTryRef.current === text;
+            // Visitors from a paid ad don't get the extra page tries (#288): Meta ad
+            // visitors used to sign up at the wall on their third try, and their
+            // sign-ups nearly stopped once the wall moved back.
+            const paidVisit = /^(paid|paid_social|cpc|ads)$/i.test(getAttribution()?.utm_medium || '');
+            const fromPage = !isAuthenticated && !imagePreview && !translationMode && pageTryRef.current === text && !paidVisit;
             pageTryRef.current = null;
 
             playStartSound();
