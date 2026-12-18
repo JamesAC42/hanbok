@@ -30,7 +30,8 @@ const requestPasswordReset = async (req, res, redisClient) => {
         const user = await db.collection('users').findOne({ 
             email: normalizedEmail,
             googleId: null, // Only allow password reset for email/password users
-            password: { $ne: null } // Must have a password set
+            // A password, or an email-only sign-up setting its first one (startEmail.js)
+            $or: [{ password: { $ne: null } }, { signupMethod: 'emailLink' }]
         });
 
         // Always return the same message for security (don't reveal if email exists)

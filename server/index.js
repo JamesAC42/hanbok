@@ -233,6 +233,11 @@ app.post('/api/login-email', loginEmailLimit, (req, res) => {
     loginEmail(req, res, redisClient);
 });
 
+// Email-only sign-up under a free breakdown (controllers/auth/startEmail.js)
+app.post('/api/email-start', registerLimit, (req, res) => {
+    require('./controllers/auth/startEmail').startEmail(req, res, redisClient);
+});
+
 app.post('/api/register', registerLimit, (req, res) => {
     register(req, res, redisClient);
 });

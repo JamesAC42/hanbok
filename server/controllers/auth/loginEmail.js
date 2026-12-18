@@ -35,6 +35,12 @@ const loginEmail = async (req, res, redisClient) => {
         }
 
         // Check if this is an email/password user (not OAuth)
+        if (!user.password && user.signupMethod === 'emailLink' && !user.googleId) {
+            return res.status(401).json({
+                success: false,
+                message: 'This account has no password yet. Use "Forgot password" to set one, or sign in with Google.'
+            });
+        }
         if (!user.password) {
             return res.status(401).json({
                 success: false,
