@@ -99,3 +99,12 @@ export async function shot(page, testInfo, name = 'page') {
         await page.screenshot({ path: `${process.env.SMOKE_SHOTS_DIR}/${file}`, type: 'jpeg', quality: 80, animations: 'disabled' });
     }
 }
+
+// Clicks until the page moves on to the analyzer or a breakdown. A click that
+// lands before React has hydrated the button does nothing, so try again.
+export async function clickThrough(page, locator, what) {
+    await expect(async () => {
+        if (!/\/(analyze|sentence\/)/.test(page.url())) await locator.click({ timeout: 5_000 });
+        await expect(page).toHaveURL(/\/(analyze|sentence\/)/, { timeout: 5_000 });
+    }, { message: `${what}: opens the analyzer` }).toPass({ timeout: 45_000 });
+}

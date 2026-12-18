@@ -1,5 +1,5 @@
 import { test, expect } from './lib/fixtures.mjs';
-import { signupCard } from './lib/checks.mjs';
+import { signupCard, clickThrough } from './lib/checks.mjs';
 import { UTM, ON_STAGING } from './lib/target.mjs';
 
 // Email sign-up, start to finish, on staging only (its own database and test
@@ -61,7 +61,7 @@ test('email sign-up under a breakdown', async ({ page, profile }, testInfo) => {
         try { localStorage.setItem('hanbokKeepVariant', 'email1'); } catch { /* ignore */ }
     });
     await page.goto(`/phrases/kamsahamnida?v=one&${UTM}`);
-    await page.getByRole('button', { name: 'Break this down' }).first().click();
+    await clickThrough(page, page.getByRole('button', { name: 'Break this down' }).first(), 'Phrase page "Break this down"');
     await expect(signupCard(page, ['phrase-keep', 'keep', 'wall']), 'breakdown Keep card or sign-up wall shows').toBeVisible({ timeout: 90_000 });
     // The breakdown page has both the phrase Keep card and the side Keep box: use the phrase one.
     const phraseKeep = signupCard(page, ['phrase-keep']);

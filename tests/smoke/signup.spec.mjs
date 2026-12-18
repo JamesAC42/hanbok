@@ -1,6 +1,6 @@
 import { test, expect } from './lib/fixtures.mjs';
 import {
-    signupCard, expectSignupCard, expectOneTap, stubBreakdownsOnProduction, expectBreakdownOrWall, shot,
+    signupCard, expectSignupCard, expectOneTap, stubBreakdownsOnProduction, expectBreakdownOrWall, shot, clickThrough,
 } from './lib/checks.mjs';
 import { UTM, AD_UTM, ON_STAGING } from './lib/target.mjs';
 import { findLyricPath, findSentencePath } from './lib/discover.mjs';
@@ -64,8 +64,7 @@ test('ad landing ?ex=slang: demo try leads to sign-up', async ({ page, profile }
     await page.goto(`/korean-sentence-analyzer?ex=slang&${AD_UTM}`);
     const demo = page.locator('form').filter({ has: page.locator('input[lang="ko"]') }).first();
     await expect(demo, 'Ad landing ?ex=slang: demo box shows').toBeVisible({ timeout: 30_000 });
-    await demo.locator('button[type="submit"]').click();
-    await expect(page).toHaveURL(/\/(analyze|sentence\/)/, { timeout: 30_000 });
+    await clickThrough(page, demo.locator('button[type="submit"]'), 'Ad landing ?ex=slang demo');
     const kind = await expectBreakdownOrWall(page, profile, 'Ad landing ?ex=slang try');
     testInfo.annotations.push({ type: 'result', description: kind });
     await shot(page, testInfo);
