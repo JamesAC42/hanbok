@@ -84,6 +84,9 @@
 
 .heardFrom {
   margin-top: 1.25rem;
+  // In Instagram/Facebook's browser the Google button and divider are hidden,
+  // so the email form follows straight after: keep a gap above its first label.
+  margin-bottom: 1.4rem;
   // Reuses the email form's field styles.
   > div { display: flex; flex-direction: column; gap: .5rem; }
 }
