@@ -63,6 +63,12 @@ const table = () => {
 
 const failures = () => failed.map((c) => `- **${c.title}** in ${label(c.project)}: ${c.error || 'failed'}`).join('\n');
 
+// Annotations: what a try led to (breakdown or wall), skips, page errors.
+const notes = () => {
+    const lines = checks.filter((c) => c.notes.length).map((c) => `- ${c.title}, ${label(c.project)}: ${c.notes.join('; ')}`);
+    return lines.length ? `\n<details><summary>Notes (${lines.length})</summary>\n\n${lines.join('\n')}\n</details>` : '';
+};
+
 const body = () => [
     ok ? `**Sign-up smoke test passed on ${TARGET}** (${SITE}).` : `**Sign-up smoke test FAILED on ${TARGET}** (${SITE}).`,
     CONTEXT && `Tested: ${CONTEXT}`,
@@ -71,6 +77,7 @@ const body = () => [
     failed.length ? `\n### What failed\n${failures()}` : '',
     flaky.length ? `\nPassed only on a retry: ${flaky.map((c) => `${c.title} (${label(c.project)})`).join(', ')}` : '',
     `\n${table()}`,
+    notes(),
     '\n✅ passed · ❌ failed 3 times in a row · ⚠️ passed on a retry · `·` not run for this browser',
 ].filter(Boolean).join('\n');
 

@@ -19,7 +19,8 @@ export const signupCard = (page, kinds) => page
 // where Google sign-in can work.
 export async function expectSignupCard(card, profile, what) {
     await expect(card, `${what}: sign-up card shows`).toBeVisible({ timeout: 30_000 });
-    await card.scrollIntoViewIfNeeded();
+    // Centre it, so the report's screenshot shows the whole card.
+    await card.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(card.locator(EMAIL).filter({ visible: true }).first(), `${what}: email sign-up option shows`).toBeVisible();
     if (profile.inApp && !(await card.locator('[data-signup="email-box"]').count())) {
         // In-app browsers get the full-width "Sign up with email" button
@@ -88,6 +89,13 @@ export async function expectBreakdownOrWall(page, profile, what) {
     return kind;
 }
 
+// Attached to the report; SMOKE_SHOTS_DIR also saves a JPEG per check (for PRs).
 export async function shot(page, testInfo, name = 'page') {
     await testInfo.attach(name, { body: await page.screenshot({ animations: 'disabled' }), contentType: 'image/png' });
+    if (process.env.SMOKE_SHOTS_DIR) {
+        // Local runs against `next dev`: hide its overlay badge.
+        await page.addStyleTag({ content: 'nextjs-portal { display: none !important; }' }).catch(() => {});
+        const file = `${testInfo.title}-${testInfo.project.name}.jpg`.replace(/[^a-z0-9.-]+/gi, '-').toLowerCase();
+        await page.screenshot({ path: `${process.env.SMOKE_SHOTS_DIR}/${file}`, type: 'jpeg', quality: 80, animations: 'disabled' });
+    }
 }

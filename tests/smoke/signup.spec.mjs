@@ -25,7 +25,8 @@ test('how-to-say page', async ({ page, profile }, testInfo) => {
 
 test('lyric page', async ({ page, profile }, testInfo) => {
     const path = await findLyricPath();
-    expect(path, 'a lyric page to test (none found in the sitemap)').toBeTruthy();
+    test.skip(!path && ON_STAGING, 'No published lyric page in the staging database.');
+    expect(path, 'a lyric page to test (none published)').toBeTruthy();
     await page.goto(`${path}?${UTM}`);
     await expectSignupCard(signupCard(page, ['cta']), profile, `Lyric page ${path}`);
     await shot(page, testInfo);
@@ -65,7 +66,8 @@ test('ad landing ?ex=slang: demo try leads to sign-up', async ({ page, profile }
     await expect(demo, 'Ad landing ?ex=slang: demo box shows').toBeVisible({ timeout: 30_000 });
     await demo.locator('button[type="submit"]').click();
     await expect(page).toHaveURL(/\/(analyze|sentence\/)/, { timeout: 30_000 });
-    await expectBreakdownOrWall(page, profile, 'Ad landing ?ex=slang try');
+    const kind = await expectBreakdownOrWall(page, profile, 'Ad landing ?ex=slang try');
+    testInfo.annotations.push({ type: 'result', description: kind });
     await shot(page, testInfo);
 });
 
@@ -77,7 +79,8 @@ test('analyzer', async ({ page, profile }, testInfo) => {
     const form = page.locator('form').filter({ has: page.locator('input[type="file"]') }).first();
     await expect(form.locator('textarea, input[type="text"]').first(), 'Analyzer: sentence box is filled').toHaveValue(sentence, { timeout: 30_000 });
     await form.locator('button[type="submit"]').click();
-    await expectBreakdownOrWall(page, profile, 'Analyzer');
+    const kind = await expectBreakdownOrWall(page, profile, 'Analyzer');
+    testInfo.annotations.push({ type: 'result', description: kind });
     await shot(page, testInfo);
 });
 

@@ -13,14 +13,15 @@ const get = async (path) => {
 };
 
 let lyric = null;
-// One of the most-read lyric pages, else the first song in the sitemap.
+// One of the most-read lyric pages, else the first published song (the list
+// the sitemap is built from). Staging's database may have none.
 export const findLyricPath = () => {
     lyric ??= (async () => {
         const preferred = process.env.SMOKE_LYRIC_PATH || '/lyrics/woodz-drowning';
         if ((await get(preferred)).ok) return preferred;
-        const xml = await (await get('/sitemap.xml')).text();
-        const m = [...xml.matchAll(/\/lyrics\/([^<\s/"]+)</g)].map((x) => x[1]).find((id) => id !== 'suggestions');
-        return m ? `/lyrics/${m}` : null;
+        const list = await (await get('/api/lyrics/sitemap')).json().catch(() => null);
+        const id = (list?.lyrics || []).map((l) => l?.lyricId).find(Boolean);
+        return id ? `/lyrics/${id}` : null;
     })();
     return lyric;
 };
