@@ -8,7 +8,7 @@ import styles from '@/styles/components/login.module.scss';
 import emailAuthStyles from '@/styles/components/emailauth.module.scss';
 import Mascot from '@/components/Mascot';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
-import { useInAppBrowser } from '@/lib/inAppBrowser';
+import { useGoogleBlocked } from '@/lib/inAppBrowser';
 import EmailLoginForm from '@/components/EmailLoginForm';
 import RegisterForm from '@/components/RegisterForm';
 import HeardFromSelect from '@/components/HeardFromSelect';
@@ -25,7 +25,7 @@ const PERKS = [
 const Login = () => {
     const router = useRouter();
     const { isAuthenticated, loading } = useAuth();
-    const inApp = useInAppBrowser();
+    const inApp = useGoogleBlocked();
     const { t } = useLanguage();
     const [mode, setMode] = useState('login');
     // Locked once, so a second effect run cannot send them home after the
@@ -83,7 +83,7 @@ const Login = () => {
                         </div>
                     )}
 
-                    {/* Google can't sign anyone in inside Instagram/Facebook's browser: email only there. */}
+                    {/* Google can't sign anyone in inside iPhone Instagram/Facebook browsers: email only there. */}
                     {!inApp && (
                         <>
                             <div className={styles.google}>

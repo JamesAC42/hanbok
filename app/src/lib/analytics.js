@@ -1,4 +1,5 @@
 import { onPrivatePage } from '@/lib/privatePages';
+import { inAppKind } from '@/lib/inAppBrowser';
 // Thin wrapper around Umami custom events plus first-touch attribution capture.
 // Every call is a no-op when Umami hasn't loaded (ad blockers, local dev).
 
@@ -100,6 +101,8 @@ const sendMeta = (event, data) => {
 const withAdTags = (event, data) => {
     if (typeof window === 'undefined' || !FOLLOW_EVENTS.includes(event)) return data;
     try {
+        const kind = inAppKind();
+        if (kind) data = { ...(data || {}), inApp: kind };
         const a = JSON.parse(localStorage.getItem(ATTRIBUTION_KEY) || 'null');
         if (!a?.utm_source) return data;
         return {

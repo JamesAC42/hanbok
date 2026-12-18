@@ -2,14 +2,15 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { ensureGoogleIdentity } from '@/lib/googleIdentity';
-import { useInAppBrowser } from '@/lib/inAppBrowser';
+import { useInAppBrowser, useGoogleBlocked } from '@/lib/inAppBrowser';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { track } from '@/lib/analytics';
 
 const EMAIL_LABEL = { signup_with: 'Sign up with email', signin_with: 'Sign in with email', continue_with: 'Continue with email' };
 
-// In Instagram, Facebook and other in-app browsers Google refuses to sign
-// anyone in, so the button is swapped for an email sign-up button there.
+// In Instagram, Facebook and other in-app browsers an email sign-up button
+// comes first. On iPhone, Google refuses to sign anyone in there, so it is the
+// only button; on Android the Google button stays under it (see lib/inAppBrowser).
 // emailFallback={false} where the email option is already the next thing on
 // screen (the login page's form, the sign-up wall's email button).
 const EmailInstead = ({ text, onSignIn }) => (
@@ -39,7 +40,14 @@ const EmailInstead = ({ text, onSignIn }) => (
 // prompt: also show Google One Tap. Off where the page decides that itself (phrase pages).
 export default function GoogleSignInButton({ text = 'signin_with', onSignIn, prompt = true, emailFallback = true }) {
     const inApp = useInAppBrowser();
-    if (inApp) return emailFallback ? <EmailInstead text={text} onSignIn={onSignIn} /> : null;
+    const googleBlocked = useGoogleBlocked();
+    if (inApp && googleBlocked) return emailFallback ? <EmailInstead text={text} onSignIn={onSignIn} /> : null;
+    if (inApp && emailFallback) return (
+        <div style={{ width: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '.6rem' }}>
+            <EmailInstead text={text} onSignIn={onSignIn} />
+            <GoogleButton text={text} onSignIn={onSignIn} prompt={prompt} />
+        </div>
+    );
     return <GoogleButton text={text} onSignIn={onSignIn} prompt={prompt} />;
 }
 
