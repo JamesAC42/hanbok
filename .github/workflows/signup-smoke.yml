@@ -13,12 +13,16 @@ name: Sign-up smoke test
 
 run-name: >-
   Sign-up smoke: ${{
-    github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Deploy to staging' && 'staging' || 'production') ||
+    github.event_name == 'workflow_run' && (contains(github.event.workflow_run.path, 'deploy-staging.yml') && 'staging' || 'production') ||
     github.event_name == 'workflow_dispatch' && inputs.target ||
     github.event_name == 'pull_request' && 'staging' ||
     'production' }}${{
     github.event_name == 'workflow_run' && format(' after {0}', github.event.workflow_run.display_title) ||
     github.event_name == 'schedule' && ' (hourly)' || '' }}
+
+# Which deploy finished is read from workflow_run.path: once a workflow sets
+# run-name (Deploy to staging does), workflow_run.name is that run's title,
+# not the workflow's name.
 
 on:
   workflow_run:
@@ -48,7 +52,7 @@ permissions:
   issues: write
 
 concurrency:
-  group: signup-smoke-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Deploy to staging' && 'staging' || 'production') || github.event_name == 'workflow_dispatch' && inputs.target || github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'production' }}
+  group: signup-smoke-${{ github.event_name == 'workflow_run' && (contains(github.event.workflow_run.path, 'deploy-staging.yml') && 'staging' || 'production') || github.event_name == 'workflow_dispatch' && inputs.target || github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'production' }}
   cancel-in-progress: false
 
 jobs:
@@ -64,7 +68,7 @@ jobs:
     container:
       image: mcr.microsoft.com/playwright:v1.63.0-noble
     env:
-      SMOKE_TARGET: ${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Deploy to staging' && 'staging' || 'production') || github.event_name == 'workflow_dispatch' && inputs.target || github.event_name == 'pull_request' && 'staging' || 'production' }}
+      SMOKE_TARGET: ${{ github.event_name == 'workflow_run' && (contains(github.event.workflow_run.path, 'deploy-staging.yml') && 'staging' || 'production') || github.event_name == 'workflow_dispatch' && inputs.target || github.event_name == 'pull_request' && 'staging' || 'production' }}
       SMOKE_REPORT_ISSUE: ${{ github.event_name == 'pull_request' && 'false' || github.event_name == 'workflow_dispatch' && (inputs.report && 'true' || 'false') || 'true' }}
       SMOKE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       SMOKE_CONTEXT: ${{ github.event_name == 'workflow_run' && format('{0} ({1}), commit {2}', github.event.workflow_run.display_title, github.event.workflow_run.html_url, github.event.workflow_run.head_sha) || github.event_name == 'schedule' && 'hourly check' || github.event_name == 'pull_request' && format('pull request {0}', github.event.pull_request.number) || 'manual run' }}
@@ -100,12 +104,13 @@ jobs:
         continue-on-error: true
         run: npx playwright test
 
+      # Not on a cancelled run: it has no results, and would report the test as broken.
       - name: Report
-        if: always()
+        if: ${{ !cancelled() }}
         run: node report.mjs
 
       - name: Keep screenshots and traces
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: signup-smoke-results
