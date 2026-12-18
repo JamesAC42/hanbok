@@ -83,7 +83,7 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
             track('anon_keep_click', { method, count: chosen.length, ...(pastLimit && { pastLimit: 1 }) });
         };
         return (
-            <section className={styles.keep}>
+            <section className={styles.keep} data-signup-card="keep">
                 {pastLimit && <PastLimitNote />}
                 <h3 className={styles.keepTitle}>
                     {words.length ? `Keep ${plural(words.length, 'new word')}` : 'Save this breakdown'}
@@ -107,7 +107,7 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
                 <div className={styles.keepGoogle}>
                     <GoogleSignInButton text="signup_with" onSignIn={() => queue('google')} />
                 </div>
-                {!inApp && (<Link href={loginHref(true)} className={styles.keepEmail} onClick={() => { rememberNext(); queue('email'); }}>Sign up with email</Link>)}
+                {!inApp && (<Link href={loginHref(true)} className={styles.keepEmail} data-signup="email" onClick={() => { rememberNext(); queue('email'); }}>Sign up with email</Link>)}
             </section>
         );
     }

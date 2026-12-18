@@ -14,7 +14,7 @@ export default function SignUpCta({ title, source }) {
     const { user, loading } = useAuth();
     if (loading || user) return null;
     return (
-        <section className={styles.signUp} aria-labelledby={`signup-${source}`}>
+        <section className={styles.signUp} aria-labelledby={`signup-${source}`} data-signup-card="cta">
             <Tiger pose="celebrate" size={92} />
             <div className={styles.signUpBody}>
                 <h2 className={styles.signUpTitle} id={`signup-${source}`}>{title || 'Learn Korean from the things you love'}</h2>
@@ -26,7 +26,7 @@ export default function SignUpCta({ title, source }) {
                     <div className={styles.signUpGoogle}>
                         <GoogleSignInButton text="signup_with" onSignIn={() => track('seo_signup_click', { source, method: 'google' })} />
                     </div>
-                    {!inApp && (<Link href={loginHref(true)} className={styles.signUpEmail} onClick={() => { rememberNext(); track('seo_signup_click', { source, method: 'email' }); }}>
+                    {!inApp && (<Link href={loginHref(true)} className={styles.signUpEmail} data-signup="email" onClick={() => { rememberNext(); track('seo_signup_click', { source, method: 'email' }); }}>
                         Sign up with email
                     </Link>)}
                 </div>

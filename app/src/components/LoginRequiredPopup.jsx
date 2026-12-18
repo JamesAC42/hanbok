@@ -81,6 +81,7 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                 role="dialog"
                 aria-modal="true"
                 aria-labelledby="login-popup-title"
+                data-signup-card="wall"
             >
                 <button className={styles.closeButton} onClick={onClose} aria-label={t('common.close')}>×</button>
                 <div className={`${styles.art} ${styles.read}`}>
@@ -98,6 +99,7 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                     <button 
                         className={inlineSignup ? styles.cancelButton : styles.primaryButton}
                         onClick={handleLoginClick}
+                        data-signup="email"
                     >
                         {inlineSignup ? t('loginRequired.signUpWithEmail') : t('loginRequired.createAccount')}
                     </button>

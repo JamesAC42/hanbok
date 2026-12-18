@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { ensureGoogleIdentity } from '@/lib/googleIdentity';
-import { useInAppBrowser, useGoogleBlocked } from '@/lib/inAppBrowser';
+import { useInAppBrowser, useGoogleBlocked, isGoogleBlocked } from '@/lib/inAppBrowser';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { track } from '@/lib/analytics';
 
@@ -16,6 +16,7 @@ const EMAIL_LABEL = { signup_with: 'Sign up with email', signin_with: 'Sign in w
 const EmailInstead = ({ text, onSignIn }) => (
     <Link
         href={loginHref(text !== 'signin_with')}
+        data-signup="email-inapp"
         onClick={() => {
             try { onSignIn?.(); } catch { /* never block sign-up */ }
             rememberNext();
@@ -73,6 +74,10 @@ function GoogleButton({ text, onSignIn, prompt }) {
             }
         };
 
+        // The first render can't know it's an iPhone in-app browser yet (that's
+        // read after mount), so this button mounts there for a moment. Don't
+        // fetch Google's script for it: it can't sign anyone in there.
+        if (isGoogleBlocked()) return undefined;
         let cancelled = false;
         ensureGoogleIdentity().then((ok) => {
             if (!cancelled && ok) initializeGoogleSignIn();
@@ -81,5 +86,6 @@ function GoogleButton({ text, onSignIn, prompt }) {
         return () => { cancelled = true; };
     }, [login, text, prompt]);
 
-    return <div ref={buttonRef} style={{ width: '100%', display: 'flex', justifyContent: 'center', minHeight: 44 }}></div>;
+    // data-signup marks sign-up controls for the sign-up smoke test (tests/smoke).
+    return <div ref={buttonRef} data-signup="google" style={{ width: '100%', display: 'flex', justifyContent: 'center', minHeight: 44 }}></div>;
 }

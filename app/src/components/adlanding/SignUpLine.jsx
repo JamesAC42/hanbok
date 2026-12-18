@@ -11,8 +11,8 @@ export default function SignUpLine({ source }) {
     const { user, loading } = useAuth();
     if (loading || user) return null;
     return (
-        <p className={styles.finalAlt}>
-            Or <Link href={loginHref(true)} onClick={() => { rememberNext(); track('seo_signup_click', { source, method: 'final_link' }); }}>make a free account</Link> and save words as you go.
+        <p className={styles.finalAlt} data-signup-card="line">
+            Or <Link href={loginHref(true)} data-signup="email" onClick={() => { rememberNext(); track('seo_signup_click', { source, method: 'final_link' }); }}>make a free account</Link> and save words as you go.
         </p>
     );
 }
