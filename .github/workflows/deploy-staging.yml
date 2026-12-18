@@ -1,4 +1,7 @@
 name: Deploy to staging
+# Shows what went to staging in the Actions list, and tells the sign-up smoke
+# test (signup-smoke.yml, which runs after this) what it is testing.
+run-name: ${{ inputs.action == 'rollback' && 'Roll back staging' || format('Deploy {0} to staging', inputs.ref) }}
 
 # Puts any PR, branch or commit on staging.hanbokstudy.com so it can be tried
 # before merging. Manual only. Builds the same images as production (tagged by
