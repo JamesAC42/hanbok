@@ -6,6 +6,7 @@ import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import Mascot from '@/components/Mascot';
+import { useGoogleBlocked } from '@/lib/inAppBrowser';
 
 const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
     const router = useRouter();
@@ -72,6 +73,10 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
     };
 
     const { title, message, subMessage } = getMessage();
+    // iPhone Instagram/Facebook browsers can't do Google sign-in, so email is
+    // the only way in there: show it as the main button, not a grey one.
+    const googleBlocked = useGoogleBlocked();
+    const googleShown = inlineSignup && !googleBlocked;
 
     return (
         <div className={styles.overlay} onClick={onClose}>
@@ -89,14 +94,14 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                 <h2 id="login-popup-title">{title}</h2>
                 <p>{message}</p>
                 <p className={styles.subText}>{subMessage}</p>
-                {inlineSignup && (
+                {googleShown && (
                     <div className={styles.google}>
                         <GoogleSignInButton text="signup_with" emailFallback={false} />
                     </div>
                 )}
                 <div className={styles.buttons}>
                     <button 
-                        className={inlineSignup ? styles.cancelButton : styles.primaryButton}
+                        className={googleShown ? styles.cancelButton : styles.primaryButton}
                         onClick={handleLoginClick}
                     >
                         {inlineSignup ? t('loginRequired.signUpWithEmail') : t('loginRequired.createAccount')}
