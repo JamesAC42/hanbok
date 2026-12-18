@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import useCardsToday from '@/hooks/useCardsToday';
 import Mascot from '@/components/Mascot';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
+import { useInAppBrowser } from '@/lib/inAppBrowser';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { rememberTutorSentence } from '@/lib/tutorSentence';
 import { queuePendingSave } from '@/lib/pendingSaves';
@@ -52,6 +53,7 @@ const KeepBoxPending = ({ words }) => (
 // The Keep step: pick the new words from this sentence and turn them into
 // flashcards in one press.
 const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, cardsToday, onKept, pastLimit = false }) => {
+    const inApp = useInAppBrowser();
     const [unchecked, setUnchecked] = useState(() => new Set());
     const savedCount = words.length - unsavedWords.length;
     const chosen = useMemo(
@@ -105,7 +107,7 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
                 <div className={styles.keepGoogle}>
                     <GoogleSignInButton text="signup_with" onSignIn={() => queue('google')} />
                 </div>
-                <Link href={loginHref(true)} className={styles.keepEmail} onClick={() => { rememberNext(); queue('email'); }}>Sign up with email</Link>
+                {!inApp && (<Link href={loginHref(true)} className={styles.keepEmail} onClick={() => { rememberNext(); queue('email'); }}>Sign up with email</Link>)}
             </section>
         );
     }

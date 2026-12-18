@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
+import { useInAppBrowser } from '@/lib/inAppBrowser';
 import Tiger from '@/components/Tiger';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { track } from '@/lib/analytics';
@@ -9,6 +10,7 @@ import styles from '@/styles/pages/learn.module.scss';
 
 // Sign-up nudge for visitors who land on a search page. Hidden once signed in.
 export default function SignUpCta({ title, source }) {
+    const inApp = useInAppBrowser();
     const { user, loading } = useAuth();
     if (loading || user) return null;
     return (
@@ -24,9 +26,9 @@ export default function SignUpCta({ title, source }) {
                     <div className={styles.signUpGoogle}>
                         <GoogleSignInButton text="signup_with" onSignIn={() => track('seo_signup_click', { source, method: 'google' })} />
                     </div>
-                    <Link href={loginHref(true)} className={styles.signUpEmail} onClick={() => { rememberNext(); track('seo_signup_click', { source, method: 'email' }); }}>
+                    {!inApp && (<Link href={loginHref(true)} className={styles.signUpEmail} onClick={() => { rememberNext(); track('seo_signup_click', { source, method: 'email' }); }}>
                         Sign up with email
-                    </Link>
+                    </Link>)}
                 </div>
             </div>
         </section>

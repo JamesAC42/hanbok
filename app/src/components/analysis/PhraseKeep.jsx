@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
+import { useInAppBrowser } from '@/lib/inAppBrowser';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { queuePendingSave } from '@/lib/pendingSaves';
 import { track } from '@/lib/analytics';
@@ -33,6 +34,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 // phrase: { ko, en, lang, source } from lib/lastPhrase when they came from a
 // phrase page, else null; words: the analysis's words.
 export default function PhraseKeep({ phrase = null, words, language = 'ko', pastLimit = false }) {
+    const inApp = useInAppBrowser();
     const ref = useRef(null);
     const seen = useRef(false);
     const [stage, setStage] = useState('intro'); // intro | quiz | done
@@ -175,9 +177,9 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
                 </div>
                 <div className={styles.phraseKeepActions}>
                     <GoogleSignInButton text="signup_with" prompt={false} onSignIn={() => queue('google')} />
-                    <Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
+                    {!inApp && (<Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
                         Sign up with email
-                    </Link>
+                    </Link>)}
                 </div>
             </section>
         );
@@ -203,9 +205,9 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
             </div>
             <div className={styles.phraseKeepActions}>
                 <GoogleSignInButton text="signup_with" prompt={!phrase} onSignIn={() => queue('google')} />
-                <Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
+                {!inApp && (<Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
                     Sign up with email
-                </Link>
+                </Link>)}
                 <button type="button" className={styles.keepQuizSkip} onClick={start}>Or test yourself first (20 sec)</button>
             </div>
         </section>

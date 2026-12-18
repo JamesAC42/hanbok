@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { ensureGoogleIdentity } from '@/lib/googleIdentity';
+import { isInAppBrowser } from '@/lib/inAppBrowser';
 
 // Google's one-tap "Continue as …" prompt for signed-out visitors, on every
 // page except the ones that already ask (login, sign-up) or where it would get
@@ -38,6 +39,8 @@ export default function GoogleOneTap() {
     useEffect(() => {
         if (loading || isAuthenticated || SKIP.test(pathname || '') || CONTENT.test(pathname || '')) return;
         if (AD_LANDINGS.test(pathname || '') && fromAd()) return;
+        // Google refuses sign-in inside Instagram/Facebook webviews (lib/inAppBrowser).
+        if (isInAppBrowser()) return;
         let cancelled = false;
         const timer = setTimeout(() => {
             ensureGoogleIdentity().then((ok) => {

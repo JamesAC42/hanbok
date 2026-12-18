@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
+import { useInAppBrowser } from '@/lib/inAppBrowser';
 import { addWord } from '@/api/words';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { queuePendingSave } from '@/lib/pendingSaves';
@@ -14,6 +15,7 @@ import styles from '@/styles/pages/adlanding.module.scss';
 // in one tap and the deck is saved once the account exists (PendingSaves).
 // words: [{ w, en }], first one is the page's word.
 export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_page', spot }) {
+    const inApp = useInAppBrowser();
     const { user } = useAuth();
     const ref = useRef(null);
     const seen = useRef(false);
@@ -81,9 +83,9 @@ export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_pa
                     <div className={styles.deckGoogle}>
                         <GoogleSignInButton text="signup_with" prompt={false} onSignIn={() => queue('google')} />
                     </div>
-                    <Link href={loginHref(true)} className={styles.deckEmail} onClick={() => { rememberNext(); queue('email'); }}>
+                    {!inApp && (<Link href={loginHref(true)} className={styles.deckEmail} onClick={() => { rememberNext(); queue('email'); }}>
                         Sign up with email
-                    </Link>
+                    </Link>)}
                 </>
             )}
         </div>
