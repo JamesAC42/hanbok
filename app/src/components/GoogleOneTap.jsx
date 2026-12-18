@@ -60,6 +60,7 @@ export default function GoogleOneTap() {
                     cancel_on_tap_outside: false,
                 });
                 window.google.accounts.id.prompt();
+                // The sign-up smoke test (tests/smoke) checks for this event.
                 track('onetap_prompt', { page });
             });
         }, delay);

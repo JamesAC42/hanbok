@@ -1,0 +1,113 @@
+name: Sign-up smoke test
+
+# Opens the pages people sign up from (phrase, how-to-say, lyric, breakdown,
+# Meta ad landings, analyzer, sign-up page) signed out, as desktop Chrome,
+# Android Chrome and the Instagram/Facebook in-app browsers on Android and
+# iPhone, and checks the sign-up card or wall shows, Google's button and One
+# Tap appear only where Google sign-in works, and (staging only) that email
+# sign-up makes an account end to end. Tests live in tests/smoke/.
+#
+# When: after every staging or production deploy, and hourly on production.
+# On failure (deploys, hourly, manual runs): opens or updates a GitHub issue
+# labelled signup-smoke + the target, and closes it once everything passes.
+
+run-name: >-
+  Sign-up smoke: ${{
+    github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Deploy to staging' && 'staging' || 'production') ||
+    github.event_name == 'workflow_dispatch' && inputs.target ||
+    github.event_name == 'pull_request' && 'staging' ||
+    'production' }}${{
+    github.event_name == 'workflow_run' && format(' after {0}', github.event.workflow_run.display_title) ||
+    github.event_name == 'schedule' && ' (hourly)' || '' }}
+
+on:
+  workflow_run:
+    workflows: ['Deploy to staging', 'Deploy (Docker)']
+    types: [completed]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Site to test
+        type: choice
+        options: [production, staging]
+        default: production
+      report:
+        description: Open or update the signup-smoke issue on failure
+        type: boolean
+        default: true
+  # Changes to the test itself run against staging (no issue is opened).
+  pull_request:
+    paths:
+      - tests/smoke/**
+      - .github/workflows/signup-smoke.yml
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: signup-smoke-${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Deploy to staging' && 'staging' || 'production') || github.event_name == 'workflow_dispatch' && inputs.target || github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  smoke:
+    # Deploys that failed or were skipped (DEPLOY_MODE off) have nothing new to test.
+    if: >-
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
+      (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # Browsers (Chromium for desktop/Android, WebKit for iPhone) come with the
+    # image; keep its version equal to @playwright/test in tests/smoke/package.json.
+    container:
+      image: mcr.microsoft.com/playwright:v1.63.0-noble
+    env:
+      SMOKE_TARGET: ${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Deploy to staging' && 'staging' || 'production') || github.event_name == 'workflow_dispatch' && inputs.target || github.event_name == 'pull_request' && 'staging' || 'production' }}
+      SMOKE_REPORT_ISSUE: ${{ github.event_name == 'pull_request' && 'false' || github.event_name == 'workflow_dispatch' && (inputs.report && 'true' || 'false') || 'true' }}
+      SMOKE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      SMOKE_CONTEXT: ${{ github.event_name == 'workflow_run' && format('{0} ({1}), commit {2}', github.event.workflow_run.display_title, github.event.workflow_run.html_url, github.event.workflow_run.head_sha) || github.event_name == 'schedule' && 'hourly check' || github.event_name == 'pull_request' && format('PR #{0}', github.event.pull_request.number) || 'manual run' }}
+      SMOKE_ASSIGNEE: JamesAC42
+      SMOKE_SENTENCE_ID: ${{ vars.SMOKE_SENTENCE_ID }}
+      SMOKE_LYRIC_PATH: ${{ vars.SMOKE_LYRIC_PATH }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    defaults:
+      run:
+        working-directory: tests/smoke
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install
+        run: npm install --no-audit --no-fund
+
+      # A deploy has just swapped containers: give the site a moment to answer.
+      - name: Wait for the site
+        run: |
+          node -e '
+            const url = process.env.SMOKE_TARGET === "staging" ? "https://staging.hanbokstudy.com" : "https://hanbokstudy.com";
+            const until = Date.now() + 180000;
+            (async () => {
+              for (;;) {
+                try { const r = await fetch(url + "/phrases/kamsahamnida", { signal: AbortSignal.timeout(15000) }); if (r.ok) { console.log(url, "answers", r.status); return; } console.log(url, r.status); } catch (e) { console.log(url, e.message); }
+                if (Date.now() > until) { console.log("still not answering; testing anyway"); return; }
+                await new Promise((r) => setTimeout(r, 10000));
+              }
+            })();'
+
+      - name: Run the sign-up checks
+        id: test
+        continue-on-error: true
+        run: npx playwright test
+
+      - name: Report
+        if: always()
+        run: node report.mjs
+
+      - name: Keep screenshots and traces
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: signup-smoke-results
+          path: tests/smoke/results/
+          retention-days: 14

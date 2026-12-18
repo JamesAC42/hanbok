@@ -1,20 +1,49 @@
 const nodemailer = require('nodemailer');
 
+// Domains reserved for tests and examples (RFC 2606, RFC 6761): no mail can
+// ever reach them. The sign-up smoke test (tests/smoke) makes its staging
+// accounts on example.com, so mail to them is dropped here instead of
+// bouncing back into the admin inbox.
+const RESERVED_DOMAIN = /@(?:[^@\s]+\.)?(?:example\.(?:com|net|org)|[^@\s]+\.(?:test|example|invalid|localhost))$/i;
+
+const recipients = (to) => (Array.isArray(to) ? to : [to])
+    .flatMap((r) => (r && typeof r === 'object' ? [r.address] : String(r || '').split(',')))
+    .map((r) => String(r || '').trim().replace(/^.*<([^>]+)>$/, '$1'))
+    .filter(Boolean);
+
+const isReservedAddress = (address) => RESERVED_DOMAIN.test(String(address || '').trim());
+
+// True when every recipient is on a reserved domain (and there is at least one).
+const onlyReservedRecipients = (mail) => {
+    const list = recipients(mail?.to);
+    return list.length > 0 && list.every(isReservedAddress);
+};
+
 // Create transporter for privateemail (Namecheap). Shared by the account
 // emails below and the lifecycle emails (services/lifecycleEmails.js).
-const createTransporter = () => nodemailer.createTransport({
-    host: process.env.EMAIL_HOST, // Usually mail.privateemail.com
-    port: parseInt(process.env.EMAIL_PORT) || 587, // 587 for TLS, 465 for SSL
-    secure: process.env.EMAIL_SECURE === 'true', // true for SSL (port 465), false for TLS (port 587)
-    auth: {
-        user: process.env.EMAIL_USER, // Your full email: admin@hanbokstudy.com
-        pass: process.env.EMAIL_PASS  // Your email password
-    },
-    tls: {
-        // Don't fail on invalid certs for privateemail
-        rejectUnauthorized: false
-    }
-});
+const createTransporter = () => {
+    const transporter = nodemailer.createTransport({
+        host: process.env.EMAIL_HOST, // Usually mail.privateemail.com
+        port: parseInt(process.env.EMAIL_PORT) || 587, // 587 for TLS, 465 for SSL
+        secure: process.env.EMAIL_SECURE === 'true', // true for SSL (port 465), false for TLS (port 587)
+        auth: {
+            user: process.env.EMAIL_USER, // Your full email: admin@hanbokstudy.com
+            pass: process.env.EMAIL_PASS  // Your email password
+        },
+        tls: {
+            // Don't fail on invalid certs for privateemail
+            rejectUnauthorized: false
+        }
+    });
+    const send = transporter.sendMail.bind(transporter);
+    transporter.sendMail = (mail, callback) => {
+        if (!onlyReservedRecipients(mail)) return send(mail, callback);
+        const info = { messageId: 'skipped-reserved-domain', accepted: [], rejected: [], skipped: true };
+        if (typeof callback === 'function') { callback(null, info); return undefined; }
+        return Promise.resolve(info);
+    };
+    return transporter;
+};
 
 const sendVerificationEmail = async (email, verificationUrl, username) => {
     try {
@@ -207,6 +236,8 @@ const sendTeamAlert = async ({ to, subject, text }) => {
 
 module.exports = {
     createTransporter,
+    isReservedAddress,
+    onlyReservedRecipients,
     sendTeamAlert,
     sendVerificationEmail,
     sendPasswordResetEmail

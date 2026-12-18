@@ -1,0 +1,12 @@
+{
+  "name": "hanbok-signup-smoke",
+  "private": true,
+  "type": "module",
+  "description": "Sign-up smoke test for hanbokstudy.com (see README.md)",
+  "scripts": {
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0"
+  }
+}

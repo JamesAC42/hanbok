@@ -55,7 +55,7 @@ export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_pa
     };
 
     return (
-        <div ref={ref} className={styles.deck}>
+        <div ref={ref} className={styles.deck} data-signup-card="deck">
             <div className={styles.deckStack} aria-hidden="true">
                 <span className={styles.deckBack2} />
                 <span className={styles.deckBack1} />
@@ -83,7 +83,7 @@ export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_pa
                     <div className={styles.deckGoogle}>
                         <GoogleSignInButton text="signup_with" prompt={false} onSignIn={() => queue('google')} />
                     </div>
-                    {!inApp && (<Link href={loginHref(true)} className={styles.deckEmail} onClick={() => { rememberNext(); queue('email'); }}>
+                    {!inApp && (<Link href={loginHref(true)} className={styles.deckEmail} data-signup="email" onClick={() => { rememberNext(); queue('email'); }}>
                         Sign up with email
                     </Link>)}
                 </>

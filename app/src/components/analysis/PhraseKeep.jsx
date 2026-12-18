@@ -87,7 +87,7 @@ function EmailKeep({ onQueue, google, source, count }) {
 
     return (
         <div className={styles.keepEmailForm}>
-            <form onSubmit={submit}>
+            <form onSubmit={submit} data-signup="email-box">
                 <input
                     type="email"
                     required
@@ -239,7 +239,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
     if (stage === 'done') {
         const missedList = deck.filter((d) => missed.has(d.w));
         return (
-            <section ref={ref} className={styles.phraseKeep} aria-label="Keep these words">
+            <section ref={ref} className={styles.phraseKeep} aria-label="Keep these words" data-signup-card="phrase-keep">
                 <div className={styles.phraseKeepText}>
                     {pastLimit && <PastLimitNote />}
                     <h3>
@@ -271,7 +271,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
                             google={!googleBlocked && <GoogleSignInButton text="continue_with" prompt={false} emailFallback={false} onSignIn={() => queue('google')} />} />
                     ) : (<>
                         <GoogleSignInButton text="signup_with" prompt={false} onSignIn={() => queue('google')} />
-                        {!inApp && (<Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
+                        {!inApp && (<Link href={loginHref(true)} className={styles.phraseKeepEmail} data-signup="email" onClick={() => { rememberNext(); queue('email'); }}>
                             Sign up with email
                         </Link>)}
                     </>)}
@@ -285,7 +285,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
     // as the second option. The Google button also brings up One Tap here,
     // like the side column's Keep box did, except after a phrase-page try.
     return (
-        <section ref={ref} className={styles.phraseKeep} aria-label="Keep these words">
+        <section ref={ref} className={styles.phraseKeep} aria-label="Keep these words" data-signup-card="phrase-keep">
             <div className={styles.phraseKeepText}>
                 {pastLimit && <PastLimitNote />}
                 <h3>
@@ -306,7 +306,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
                         google={!googleBlocked && <GoogleSignInButton text="continue_with" prompt={!phrase} emailFallback={false} onSignIn={() => queue('google')} />} />
                 ) : (<>
                     <GoogleSignInButton text="signup_with" prompt={!phrase} onSignIn={() => queue('google')} />
-                    {!inApp && (<Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
+                    {!inApp && (<Link href={loginHref(true)} className={styles.phraseKeepEmail} data-signup="email" onClick={() => { rememberNext(); queue('email'); }}>
                         Sign up with email
                     </Link>)}
                 </>)}
