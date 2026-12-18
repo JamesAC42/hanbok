@@ -91,7 +91,7 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                 <p className={styles.subText}>{subMessage}</p>
                 {inlineSignup && (
                     <div className={styles.google}>
-                        <GoogleSignInButton text="signup_with" />
+                        <GoogleSignInButton text="signup_with" emailFallback={false} />
                     </div>
                 )}
                 <div className={styles.buttons}>

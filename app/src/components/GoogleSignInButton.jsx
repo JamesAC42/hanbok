@@ -1,13 +1,49 @@
 import { useEffect, useRef } from 'react';
+import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { ensureGoogleIdentity } from '@/lib/googleIdentity';
+import { useInAppBrowser } from '@/lib/inAppBrowser';
+import { loginHref, rememberNext } from '@/lib/anonSentences';
+import { track } from '@/lib/analytics';
+
+const EMAIL_LABEL = { signup_with: 'Sign up with email', signin_with: 'Sign in with email', continue_with: 'Continue with email' };
+
+// In Instagram, Facebook and other in-app browsers Google refuses to sign
+// anyone in, so the button is swapped for an email sign-up button there.
+// emailFallback={false} where the email option is already the next thing on
+// screen (the login page's form, the sign-up wall's email button).
+const EmailInstead = ({ text, onSignIn }) => (
+    <Link
+        href={loginHref(text !== 'signin_with')}
+        onClick={() => {
+            try { onSignIn?.(); } catch { /* never block sign-up */ }
+            rememberNext();
+            track('inapp_email_click', { text });
+        }}
+        style={{
+            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '.5rem',
+            width: '100%', maxWidth: 400, minHeight: 44, padding: '.6rem 1.2rem', boxSizing: 'border-box',
+            borderRadius: 999, background: 'var(--bp-read, #3D64E8)', boxShadow: '0 3px 0 var(--bp-read-d, #2645B8)',
+            color: '#fff', fontWeight: 800, fontSize: '1rem', textDecoration: 'none',
+        }}
+    >
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm8 7.2L4.5 6.5v.9L12 12.6l7.5-5.2v-.9L12 11.2z" /></svg>
+        {EMAIL_LABEL[text] || EMAIL_LABEL.signup_with}
+    </Link>
+);
 
 // `text` is Google's button wording (signin_with, signup_with, continue_with).
 // The button fills its container, within Google's 200-400px limits.
 // onSignIn runs just before the login call: the button lives in Google's iframe,
 // so click handlers on a wrapper never see the click.
 // prompt: also show Google One Tap. Off where the page decides that itself (phrase pages).
-export default function GoogleSignInButton({ text = 'signin_with', onSignIn, prompt = true }) {
+export default function GoogleSignInButton({ text = 'signin_with', onSignIn, prompt = true, emailFallback = true }) {
+    const inApp = useInAppBrowser();
+    if (inApp) return emailFallback ? <EmailInstead text={text} onSignIn={onSignIn} /> : null;
+    return <GoogleButton text={text} onSignIn={onSignIn} prompt={prompt} />;
+}
+
+function GoogleButton({ text, onSignIn, prompt }) {
     const buttonRef = useRef(null);
     const onSignInRef = useRef(onSignIn);
     onSignInRef.current = onSignIn;

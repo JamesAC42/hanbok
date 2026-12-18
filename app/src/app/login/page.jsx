@@ -8,6 +8,7 @@ import styles from '@/styles/components/login.module.scss';
 import emailAuthStyles from '@/styles/components/emailauth.module.scss';
 import Mascot from '@/components/Mascot';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
+import { useInAppBrowser } from '@/lib/inAppBrowser';
 import EmailLoginForm from '@/components/EmailLoginForm';
 import RegisterForm from '@/components/RegisterForm';
 import HeardFromSelect from '@/components/HeardFromSelect';
@@ -24,6 +25,7 @@ const PERKS = [
 const Login = () => {
     const router = useRouter();
     const { isAuthenticated, loading } = useAuth();
+    const inApp = useInAppBrowser();
     const { t } = useLanguage();
     const [mode, setMode] = useState('login');
     // Locked once, so a second effect run cannot send them home after the
@@ -81,11 +83,16 @@ const Login = () => {
                         </div>
                     )}
 
-                    <div className={styles.google}>
-                        <GoogleSignInButton key={mode} text={signup ? 'signup_with' : 'signin_with'} />
-                    </div>
+                    {/* Google can't sign anyone in inside Instagram/Facebook's browser: email only there. */}
+                    {!inApp && (
+                        <>
+                            <div className={styles.google}>
+                                <GoogleSignInButton key={mode} text={signup ? 'signup_with' : 'signin_with'} emailFallback={false} />
+                            </div>
 
-                    <div className={styles.divider}><span>or with email</span></div>
+                            <div className={styles.divider}><span>or with email</span></div>
+                        </>
+                    )}
 
                     {signup ? <RegisterForm showHeardFrom={false} /> : <EmailLoginForm />}
 
