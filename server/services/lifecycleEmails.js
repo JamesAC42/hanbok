@@ -15,6 +15,7 @@
 
 const crypto = require('crypto');
 const getPreviousSunday = require('../utils/getPreviousSunday');
+const { lineFor } = require('../utils/onboarding');
 
 const SITE_URL = 'https://hanbokstudy.com';
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -237,6 +238,30 @@ const COPY = {
         button: { label: 'Break it down', path: `/analyze?text=${encodeURIComponent(sentence.text)}` },
         footer: "You're getting this because you have a Hanbok streak going.",
     }),
+    // Sent by services/morningEmails.js to learners who asked for it when they
+    // set up their plan (utils/onboarding). Plain, like `next`.
+    morning: (name, { line, more = [], words = [], due = 0, stopUrl }) => ({
+        plain: true,
+        subject: `Today's line: ${line.text}`,
+        intro: `Hi ${name},`,
+        paragraphs: [
+            `Here's your ${LANGUAGE_NAMES[line.lang]} line for today:`,
+            `${line.text} (${line.en})`,
+            ...(more.length > 0
+                ? [`And ${more.length === 1 ? 'one more' : `${more.length} more`} from your plan: ${more.map((l) => `${l.text} (${l.en})`).join(', ')}. They're on your Home page.`]
+                : []),
+            more.length > 0
+                ? "Breaking these down is free. They don't use your weekly breakdowns."
+                : "Breaking it down is free. It doesn't use one of your weekly breakdowns.",
+            ...(due > 0 && words.length > 0
+                ? [`You also have ${plural(due, 'word')} ready to review: ${words.map((w) => (w.meaning ? `${w.word} (${w.meaning})` : w.word)).join(', ')}.`]
+                : []),
+        ],
+        button: { label: 'Break it down', path: `/analyze?text=${encodeURIComponent(line.text)}` },
+        links: due > 0 && words.length > 0 ? [{ label: 'Review your words', path: '/cards' }] : [],
+        footer: "You're getting this because you asked for a line each morning when you set up Hanbok.",
+        stop: stopUrl ? { label: 'Stop morning emails', url: stopUrl } : null,
+    }),
     // Sent by services/trialEmails.js, not by the lifecycle run.
     // data: { sentences, words, endsAt, offer } (offer = trial-end deal or null)
     trialEnding: (name, { sentences = 0, words = 0 } = {}) => ({
@@ -385,6 +410,7 @@ const renderEmail = (type, { name, userId, secret, data }) => {
     // plain: looks like a personal email (no logo, no button, no colors), which
     // Gmail is more likely to put in Primary than in Promotions.
     if (copy.plain) {
+        const extraLinks = (copy.links || []).map((l) => ({ label: l.label, url: withUtm(l.path, type) }));
         const pp = 'margin:0 0 16px;';
         const html = `<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>${escapeHtml(copy.subject)}</title></head>
@@ -393,13 +419,18 @@ const renderEmail = (type, { name, userId, secret, data }) => {
 <p style="${pp}">${escapeHtml(copy.intro)}</p>
 ${copy.paragraphs.map((t) => `<p style="${pp}">${escapeHtml(t)}</p>`).join('\n')}
 <p style="${pp}">${escapeHtml(copy.button.label)}: <a href="${escapeHtml(buttonUrl)}">${escapeHtml(buttonUrl.split('?')[0])}</a></p>
+${extraLinks.map((l) => `<p style="${pp}">${escapeHtml(l.label)}: <a href="${escapeHtml(l.url)}">${escapeHtml(l.url.split('?')[0])}</a></p>`).join('\n')}
 <p style="${pp}">James</p>
-<p style="margin:24px 0 0;font-size:12px;color:#888;">${escapeHtml(footer)} <a href="${escapeHtml(unsub)}" style="color:#888;">Unsubscribe</a></p>
+<p style="margin:24px 0 0;font-size:12px;color:#888;">${escapeHtml(footer)} ${copy.stop
+    ? `<a href="${escapeHtml(copy.stop.url)}" style="color:#888;">${escapeHtml(copy.stop.label)}</a> or <a href="${escapeHtml(unsub)}" style="color:#888;">unsubscribe from all</a>`
+    : `<a href="${escapeHtml(unsub)}" style="color:#888;">Unsubscribe</a>`}</p>
 </div></body></html>`;
         const text = [
             copy.intro, ...copy.paragraphs,
             `${copy.button.label}: ${buttonUrl}`,
-            'James', '--', `${footer} Unsubscribe: ${unsub}`,
+            ...extraLinks.map((l) => `${l.label}: ${l.url}`),
+            'James', '--',
+            copy.stop ? `${footer} ${copy.stop.label}: ${copy.stop.url} Unsubscribe from all: ${unsub}` : `${footer} Unsubscribe: ${unsub}`,
         ].join('\n\n');
         return {
             subject: copy.subject, html, text,
@@ -465,7 +496,7 @@ const getDb = () => require('../database').getDb();
 
 const USER_PROJECTION = {
     userId: 1, name: 1, email: 1, verified: 1, googleId: 1, tier: 1,
-    dateCreated: 1, emailPrefs: 1, lifecycleEmails: 1,
+    dateCreated: 1, emailPrefs: 1, lifecycleEmails: 1, onboarding: 1, timeZone: 1,
 };
 
 // Base filter for users who could get any lifecycle email (refined by skipReason)
@@ -510,8 +541,17 @@ const findCandidates = async (db, now = new Date()) => {
         'lifecycleEmails.next': { $exists: false },
     }).project(USER_PROJECTION).toArray();
     const nextStats = await sentenceStats(db, nextUsers.map((u) => u.userId));
-    const next = nextUsers.filter((u) => isEligibleForNext(u, nextStats.get(u.userId)?.count || 0, now))
-        .map((u) => ({ ...u, emailData: { count: nextStats.get(u.userId)?.count || 0, sentence: nextSentenceFor(u.userId, nextStats.get(u.userId)?.lang) } }));
+    const next = nextUsers
+        // Asked for a line every morning (services/morningEmails.js): that email does this job
+        .filter((u) => !(u.onboarding?.state === 'done' && u.onboarding.morningEmail === true))
+        .filter((u) => isEligibleForNext(u, nextStats.get(u.userId)?.count || 0, now))
+        .map((u) => {
+            const count = nextStats.get(u.userId)?.count || 0;
+            // Their own line for today when they set up a plan, else a stock one
+            const planLine = lineFor(u, now);
+            const sentence = planLine ? { lang: planLine.lang, text: planLine.text, en: planLine.en } : nextSentenceFor(u.userId, nextStats.get(u.userId)?.lang);
+            return { ...u, emailData: { count, sentence } };
+        });
 
     // day3: accounts created 3-7 days ago that haven't had it
     const day3Users = await users.find({
@@ -726,5 +766,6 @@ module.exports = {
     runLifecycleEmails,
     previewLifecycleEmails,
     handleUnsubscribe,
+    unsubscribePage,
     startLifecycleEmailScheduler,
 };

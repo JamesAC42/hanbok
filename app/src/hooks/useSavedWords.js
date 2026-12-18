@@ -80,6 +80,12 @@ const useSavedWords = ({ analysis, originalLanguage, translationLanguage, senten
         });
         if (!result.reachedLimit) {
             setSavedWords(prev => new Set([...prev, word.originalWord]));
+            // The first-run nudge counts saves (components/onboarding/SaveNudge)
+            try {
+                window.dispatchEvent(new CustomEvent('hanbok:word-saved', {
+                    detail: { word: word.originalWord, meaning: word.translatedWord, lang: originalLanguage },
+                }));
+            } catch { /* old browsers */ }
         }
         return result;
     }, [originalLanguage, translationLanguage, sentenceId]);

@@ -13,6 +13,7 @@ import Mascot from '@/components/Mascot';
 import Tiger from '@/components/Tiger';
 import QuotaDisplay from '@/components/QuotaDisplay';
 import DailySentenceCard from '@/components/home/DailySentenceCard';
+import { PlanSetupCard, TodayLinesCard, usePlanCard } from '@/components/home/PlanCards';
 import { WeekStrip, ActivityHeatmap, TrendChart } from '@/components/home/ActivityCharts';
 import { Fa6SolidParagraph } from '@/components/icons/Paragraph';
 import { MaterialSymbolsEditNoteRounded } from '@/components/icons/EditNote';
@@ -855,6 +856,7 @@ const HomeView = () => {
     };
     const dailyOnTop = !!compose?.tried && !!compose.next && !dailyHiddenNow;
     const path = useTodayPath({ progress, cardsToday: cardsToday || 0, recent, grammarDue: grammar?.due || 0 });
+    const planCard = usePlanCard();
 
     const firstName = user?.name ? user.name.split(' ')[0] : '';
     const streak = progress?.streak;
@@ -886,7 +888,10 @@ const HomeView = () => {
             {tryOnTop && <ComposeTry stats={compose} language={language} top onHide={hideTry} />}
             {dailyOnTop && <ComposeTry stats={compose} language={language} top daily onHide={hideDaily} />}
 
-            {Array.isArray(recent) && recent.length === 0 && <FirstBreakdownCard onOwnSentence={focusInput} trialDays={user?.plusTrialWaitingDays || 0} />}
+            {/* First-run plan (components/onboarding): the questions until answered, then today's lines */}
+            {planCard === 'setup' && <PlanSetupCard />}
+            {planCard === 'today' && <TodayLinesCard recent={recent} />}
+            {!planCard && Array.isArray(recent) && recent.length === 0 && <FirstBreakdownCard onOwnSentence={focusInput} trialDays={user?.plusTrialWaitingDays || 0} />}
 
             {progress || !loading ? (
                 <DayPath path={path} streak={streak} onFocusInput={focusInput} />

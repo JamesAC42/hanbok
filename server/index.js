@@ -294,6 +294,10 @@ app.get('/api/sentences/:sentenceId', async (req, res) => {
 // Extended text routes
 // One-tap "How did you find Hanbok?" answer from new learners.
 app.post('/api/user/heard-from', isAuthenticated, setHeardFrom);
+// First-run questions, today's line from the plan, and the morning email switch
+app.post('/api/user/onboarding', isAuthenticated, (req, res) => require('./controllers/auth/onboarding').saveOnboarding(req, res));
+app.get('/api/onboarding/today', isAuthenticated, (req, res) => require('./controllers/auth/onboarding').getTodayLine(req, res));
+app.post('/api/user/morning-email', isAuthenticated, (req, res) => require('./controllers/auth/onboarding').setMorningEmail(req, res));
 
 app.post('/api/extended-text/submit', isAuthenticated, async (req, res) => {
     submitExtendedText(req, res);
@@ -638,6 +642,8 @@ app.get('/api/admin/founder-email/send-test', isAuthenticated, requireAdmin, asy
 // Unsubscribe link in lifecycle emails (GET) and one-click List-Unsubscribe (POST)
 app.get('/api/email/unsubscribe', lifecycleEmails.handleUnsubscribe);
 app.post('/api/email/unsubscribe', lifecycleEmails.handleUnsubscribe);
+// "Stop morning emails" link in the morning email (only turns that one off)
+app.get('/api/email/morning-off', (req, res) => require('./services/morningEmails').handleMorningOff(req, res));
 
 app.get('/api/admin/word-audio', isAuthenticated, async (req, res) => {
     searchWordAudio(req, res);
@@ -1074,6 +1080,8 @@ async function startServer() {
     lifecycleEmails.startLifecycleEmailScheduler();
     // Evening streak reminders; does nothing unless STREAK_EMAILS_ENABLED=true
     streakEmails.startStreakEmailScheduler();
+    // 8am line-of-the-day email for learners who asked for it; does nothing unless MORNING_EMAILS_ENABLED=true
+    require('./services/morningEmails').startMorningEmailScheduler();
     // Trial ending / trial ended emails; does nothing unless TRIAL_EMAILS_ENABLED=true
     trialEmails.startTrialEmailScheduler();
     // One-time 'free week of Plus' email; does nothing unless FREE_WEEK_EMAIL_ENABLED=true

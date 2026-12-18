@@ -1,0 +1,135 @@
+@import "../variables.module.scss";
+
+// Home cards for the first-run plan (components/home/PlanCards.jsx).
+
+.card {
+    @include bp-card;
+    padding: 1.25rem 1.35rem;
+    min-width: 0;
+    font-family: var(--font-display);
+}
+
+.title {
+    @include bp-title;
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.primary {
+    @include bp-press(var(--bp-read), var(--bp-read-d));
+    flex: none;
+    padding: .9rem 1.6rem;
+}
+
+.setup {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    border-color: var(--bp-read-line);
+    background: var(--bp-read-soft);
+
+    p {
+        margin: .3rem 0 0;
+        font-weight: 600;
+        line-height: 1.45;
+        color: var(--bp-ink2);
+    }
+
+    @media (max-width: 640px) {
+        flex-wrap: wrap;
+        .primary { width: 100%; }
+    }
+}
+
+.setupText { flex: 1; min-width: 12rem; }
+
+.today {
+    border-color: var(--bp-read-line);
+    box-shadow: 0 4px 0 var(--bp-read-line);
+}
+
+.todayHead {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: .8rem;
+}
+
+.day {
+    @include bp-label;
+    display: block;
+    margin-bottom: .2rem;
+    color: var(--bp-read);
+}
+
+.count {
+    @include bp-label;
+    white-space: nowrap;
+}
+
+.lines {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.line {
+    @include bp-press-card;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    padding: .75rem 1rem;
+    font-family: var(--font-display);
+    color: var(--foreground);
+    text-align: left;
+
+    @media (max-width: 640px) {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .55rem;
+    }
+}
+
+.lineText {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .15rem;
+
+    strong {
+        font-family: var(--font-display), var(--font-kr-sans);
+        font-size: 1.35rem;
+        font-weight: 700;
+        line-height: 1.3;
+    }
+    small { font-size: .9rem; font-weight: 600; color: var(--bp-ink2); }
+}
+
+.go {
+    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 3px);
+    flex: none;
+    padding: .6rem 1rem;
+    font-size: .8rem;
+    pointer-events: none;
+}
+
+.done {
+    background: var(--bp-und-soft);
+    border-color: var(--bp-und-line);
+    box-shadow: 0 4px 0 var(--bp-und-line);
+
+    .go { @include bp-press-ghost(var(--bp-und-d), 3px); padding: .55rem 1rem; font-size: .78rem; }
+}
+
+.note {
+    margin: .75rem 0 0;
+    font-size: .88rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
