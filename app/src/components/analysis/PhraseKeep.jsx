@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
-import { useInAppBrowser } from '@/lib/inAppBrowser';
+import { useInAppBrowser, useGoogleBlocked } from '@/lib/inAppBrowser';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { queuePendingSave } from '@/lib/pendingSaves';
 import { track, getAttribution } from '@/lib/analytics';
@@ -122,6 +122,8 @@ function EmailKeep({ onQueue, google, source, count }) {
 // phrase page, else null; words: the analysis's words.
 export default function PhraseKeep({ phrase = null, words, language = 'ko', pastLimit = false }) {
     const inApp = useInAppBrowser();
+    // Google works in Android in-app browsers but not iPhone ones (lib/inAppBrowser).
+    const googleBlocked = useGoogleBlocked();
     const v = useKeepVariant();
     const ref = useRef(null);
     const seen = useRef(false);
@@ -266,7 +268,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
                 <div className={styles.phraseKeepActions}>
                     {v === 'email1' ? (
                         <EmailKeep onQueue={queue} source={source} count={deck.length}
-                            google={!inApp && <GoogleSignInButton text="continue_with" prompt={false} onSignIn={() => queue('google')} />} />
+                            google={!googleBlocked && <GoogleSignInButton text="continue_with" prompt={false} emailFallback={false} onSignIn={() => queue('google')} />} />
                     ) : (<>
                         <GoogleSignInButton text="signup_with" prompt={false} onSignIn={() => queue('google')} />
                         {!inApp && (<Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
@@ -301,7 +303,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
             <div className={styles.phraseKeepActions}>
                 {v === 'email1' ? (
                     <EmailKeep onQueue={queue} source={source} count={deck.length}
-                        google={!inApp && <GoogleSignInButton text="continue_with" prompt={!phrase} onSignIn={() => queue('google')} />} />
+                        google={!googleBlocked && <GoogleSignInButton text="continue_with" prompt={!phrase} emailFallback={false} onSignIn={() => queue('google')} />} />
                 ) : (<>
                     <GoogleSignInButton text="signup_with" prompt={!phrase} onSignIn={() => queue('google')} />
                     {!inApp && (<Link href={loginHref(true)} className={styles.phraseKeepEmail} onClick={() => { rememberNext(); queue('email'); }}>
