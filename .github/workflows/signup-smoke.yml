@@ -67,7 +67,7 @@ jobs:
       SMOKE_TARGET: ${{ github.event_name == 'workflow_run' && (github.event.workflow_run.name == 'Deploy to staging' && 'staging' || 'production') || github.event_name == 'workflow_dispatch' && inputs.target || github.event_name == 'pull_request' && 'staging' || 'production' }}
       SMOKE_REPORT_ISSUE: ${{ github.event_name == 'pull_request' && 'false' || github.event_name == 'workflow_dispatch' && (inputs.report && 'true' || 'false') || 'true' }}
       SMOKE_RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      SMOKE_CONTEXT: ${{ github.event_name == 'workflow_run' && format('{0} ({1}), commit {2}', github.event.workflow_run.display_title, github.event.workflow_run.html_url, github.event.workflow_run.head_sha) || github.event_name == 'schedule' && 'hourly check' || github.event_name == 'pull_request' && format('PR #{0}', github.event.pull_request.number) || 'manual run' }}
+      SMOKE_CONTEXT: ${{ github.event_name == 'workflow_run' && format('{0} ({1}), commit {2}', github.event.workflow_run.display_title, github.event.workflow_run.html_url, github.event.workflow_run.head_sha) || github.event_name == 'schedule' && 'hourly check' || github.event_name == 'pull_request' && format('pull request {0}', github.event.pull_request.number) || 'manual run' }}
       SMOKE_ASSIGNEE: JamesAC42
       SMOKE_SENTENCE_ID: ${{ vars.SMOKE_SENTENCE_ID }}
       SMOKE_LYRIC_PATH: ${{ vars.SMOKE_LYRIC_PATH }}
