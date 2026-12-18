@@ -12,6 +12,7 @@ import PendingSaves from '@/components/PendingSaves';
 import ResumeCheckout from '@/components/ResumeCheckout';
 import WelcomeFirstBreakdown from '@/components/WelcomeFirstBreakdown';
 import CardTrialOffer from '@/components/CardTrialOffer';
+import OnboardingHost from '@/components/onboarding/OnboardingHost';
 
 function ClientLayoutWrapper({ children }) {
   const pathname = usePathname() || '';
@@ -42,6 +43,8 @@ function ClientLayoutWrapper({ children }) {
       <PendingSaves />
       {/* A plan picked before signing up goes on to checkout once signed in */}
       <WelcomeFirstBreakdown />
+      {/* First-run plan: three questions, today's lines, keep-a-word nudge, Day 1 */}
+      <OnboardingHost />
       <CardTrialOffer />
       <ResumeCheckout />
     </>

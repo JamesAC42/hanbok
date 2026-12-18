@@ -14,6 +14,7 @@ const { summarizeAppInstalls } = require('./appInstallStats');
 const { PAYING_EXPR } = require('../../utils/autoTrial');
 const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = require('./traffic');
 const lifecycleEmails = require('../../services/lifecycleEmails');
+const morningEmails = require('../../services/morningEmails');
 
 const DAY = 24 * 60 * 60 * 1000;
 const SCHEMA_VERSION = 1;
@@ -226,6 +227,58 @@ const buildEmails = async (db, now = new Date()) => {
     return { enabled: lifecycleEmails.isEnabled(), sent };
 };
 
+// First-run questions (utils/onboarding) for accounts made in the last 7 and
+// 30 days: how many answered or skipped, what they picked, the morning email,
+// and whether they came back on a later day (a breakdown or a saved word).
+const tally = (values) => values.reduce((acc, v) => { if (v != null) acc[v] = (acc[v] || 0) + 1; return acc; }, {});
+const utcDay = (d) => Math.floor(new Date(d).getTime() / DAY);
+const buildOnboarding = async (db, now = new Date()) => {
+    const since30 = new Date(now.getTime() - 30 * DAY);
+    const users = await db.collection('users').find(
+        { dateCreated: { $gte: since30 } },
+        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1 } },
+    ).toArray();
+    const ids = users.map((u) => u.userId);
+    const [sentences, words] = ids.length === 0 ? [[], []] : await Promise.all([
+        db.collection('sentences').find({ userId: { $in: ids }, dateCreated: { $gte: since30 } }, { projection: { userId: 1, dateCreated: 1 } }).toArray(),
+        db.collection('words').find({ userId: { $in: ids }, dateSaved: { $gte: since30 } }, { projection: { userId: 1, dateSaved: 1 } }).toArray(),
+    ]);
+    const activeDays = new Map();
+    for (const row of [...sentences.map((r) => [r.userId, r.dateCreated]), ...words.map((r) => [r.userId, r.dateSaved])]) {
+        if (!activeDays.has(row[0])) activeDays.set(row[0], new Set());
+        activeDays.get(row[0]).add(utcDay(row[1]));
+    }
+    const cameBack = (u) => [...(activeDays.get(u.userId) || [])].some((d) => d > utcDay(u.dateCreated) && d <= utcDay(u.dateCreated) + 7);
+    const stateOf = (u) => u.onboarding?.state || 'none';
+    const forDays = (days) => {
+        const list = users.filter((u) => new Date(u.dateCreated) >= new Date(now.getTime() - days * DAY));
+        const done = list.filter((u) => stateOf(u) === 'done');
+        // Only accounts at least a day old can have come back
+        const old = list.filter((u) => utcDay(u.dateCreated) < utcDay(now));
+        const returned = {};
+        for (const state of ['done', 'skipped', 'none']) {
+            const group = old.filter((u) => stateOf(u) === state);
+            returned[state] = { users: group.length, cameBack: group.filter(cameBack).length };
+        }
+        return {
+            signups: list.length,
+            states: tally(list.map(stateOf)),
+            reasons: tally(done.flatMap((u) => u.onboarding.reasons || [])),
+            levels: tally(done.map((u) => u.onboarding.level)),
+            goals: tally(done.map((u) => u.onboarding.goal)),
+            morningEmailOn: done.filter((u) => u.onboarding.morningEmail === true).length,
+            returned,
+        };
+    };
+    const morningSince = (ms) => users.filter((u) => u.morningEmail?.sentAt && new Date(u.morningEmail.sentAt) >= new Date(now.getTime() - ms)).length;
+    return {
+        '7d': forDays(7),
+        '30d': forDays(30),
+        // Learners (made in the last 30 days) whose latest morning email went out in the window
+        morningEmails: { enabled: morningEmails.isEnabled(), '24h': morningSince(DAY), '7d': morningSince(7 * DAY) },
+    };
+};
+
 const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
     const errors = [];
     const section = (name, promise) => promise.catch((error) => {
@@ -261,6 +314,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         section('lifetime', buildLifetime(db)),
     ]);
     const emails = await section('emails', buildEmails(db, now));
+    const onboarding = await section('onboarding', buildOnboarding(db, now));
     const appFrom = (days) => {
         const a = summarizeAppInstalls(appInstallRows, { now, days });
         return { installs: a.installs, card: a.card, appUse: a.appUse };
@@ -298,6 +352,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         lifetime,
         // Lifecycle emails: whether the hourly sender is on, and how many of each went out.
         emails,
+        // First-run questions: answered/skipped, picks, morning email, came back on a later day.
+        onboarding,
         // Compose (writing practice): use, the plan limits in force, and what happens at the limit.
         compose: {
             limits: composePlans(),
@@ -355,4 +411,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding };

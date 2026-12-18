@@ -8,6 +8,7 @@ import Mascot from '@/components/Mascot';
 import InterstitialFrame from '@/components/interstitials/InterstitialFrame';
 import { track } from '@/lib/analytics';
 import { readContextSentence, takeNewSignup } from '@/lib/firstBreakdown';
+import { isOnboardingLang, openOnboarding } from '@/lib/onboarding';
 import { isPlayStoreApp } from '@/lib/pwa';
 import styles from '@/styles/components/interstitials.module.scss';
 
@@ -66,6 +67,13 @@ export default function WelcomeFirstBreakdown() {
         // page they came from: check where they are by the time it would show.
         const timer = setTimeout(() => {
             if (onSkipPath(window.location.pathname)) return;
+            // Korean, Japanese and Chinese learners get three questions and a
+            // plan instead (components/onboarding); its first line runs the
+            // same way and the trial offer still follows it.
+            if (user.onboarding?.ask && isOnboardingLang(language)) {
+                openOnboarding('signup');
+                return;
+            }
             setOffer(next);
             track('welcome_breakdown_view', { source: next.source });
         }, 1200);

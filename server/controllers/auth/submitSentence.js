@@ -16,6 +16,7 @@ const SupportedLanguages = require('../../supported_languages');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { weeklySentenceQuota, quotaExceededMessage, anonWeeklySentences, carriedWeekSentences } = require('../../utils/sentenceQuota');
 const { isDailySentence } = require('../../utils/dailySentence');
+const { isStarterLine } = require('../../utils/onboarding');
 const { startTrialAtFirstBreakdown } = require('../../utils/autoTrial');
 
 const { extractTextFromImage } = require('../../llm/analyzeImage');
@@ -345,8 +346,12 @@ const submitSentence = async (req, res) => {
         notification: null
     };
     
-    // The sentence of the day is free for everyone
-    const freeDailySentence = !translate && originalLanguage === 'ko' && isDailySentence(text);
+    // The sentence of the day is free for everyone, and so are the lines in a
+    // new learner's own plan (utils/onboarding)
+    const freeDailySentence = !translate && (
+        (originalLanguage === 'ko' && isDailySentence(text)) ||
+        isStarterLine(user, text, originalLanguage)
+    );
 
     // Check rate limits for free users and non-logged in users
     if((!user || user.tier === 0) && !freeDailySentence) {

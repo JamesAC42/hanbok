@@ -5,6 +5,7 @@ const polyfillData = require('../../migrations/user_polyfill');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { expireIfDue, trialEndsAt, trialEndedAt, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
+const { onboardingStatus } = require('../../utils/onboarding');
 
 const loginEmail = async (req, res, redisClient) => {
     const { email, password } = req.body;
@@ -151,6 +152,8 @@ const loginEmail = async (req, res, redisClient) => {
                 maxSavedWords: user.maxSavedWords,
                 feedbackAudioCreditRedeemed: user.feedbackAudioCreditRedeemed || false,
                 heardFrom: user.attribution?.heardFrom || null,
+                // First-run questions and plan (utils/onboarding)
+                onboarding: onboardingStatus(user),
                 plusTrialEndsAt: trialEndsAt(user),
                 plusTrialEndedAt: trialEndedAt(user),
                 // Same as /api/session, so offers work right after signing in

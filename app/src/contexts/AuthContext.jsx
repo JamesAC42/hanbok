@@ -91,6 +91,11 @@ export function AuthProvider({ children }) {
         });
     }, []);
     
+    // First-run plan answers (components/onboarding), without a session refetch.
+    const updateOnboarding = useCallback((onboarding) => {
+        setUser(prevUser => (prevUser ? { ...prevUser, onboarding } : prevUser));
+    }, []);
+
     const login = useCallback(async (userDataOrGoogleResponse) => {
         // If the parameter has a 'credential' property, it's a Google OAuth response
         if (userDataOrGoogleResponse.credential) {
@@ -170,6 +175,7 @@ export function AuthProvider({ children }) {
         decrementRemainingSentenceAnalyses,
         updateWeeklySentenceQuota,
         updateExtendedTextQuota,
+        updateOnboarding,
         isAuthenticated: !!user
     };
 

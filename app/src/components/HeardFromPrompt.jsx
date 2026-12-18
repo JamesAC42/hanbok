@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
+import { onboardingBusy } from '@/lib/onboarding';
 import Mascot from '@/components/Mascot';
 import styles from '@/styles/components/heardfromprompt.module.scss';
 
@@ -50,8 +51,10 @@ const HeardFromPrompt = () => {
         const created = user.dateCreated ? new Date(user.dateCreated) : null;
         if (!created || Date.now() - created.getTime() > ASK_WITHIN_DAYS * 24 * 60 * 60 * 1000) return;
         if (alreadyAsked(user.userId)) return;
+        // The first-run plan is on screen (components/onboarding): ask later.
+        if (onboardingBusy()) return;
 
-        const timer = setTimeout(() => setState('asking'), DELAY_MS);
+        const timer = setTimeout(() => { if (!onboardingBusy()) setState('asking'); }, DELAY_MS);
         return () => clearTimeout(timer);
     }, [loading, user?.userId, user?.heardFrom, pathname, state]);
 

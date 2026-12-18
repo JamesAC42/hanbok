@@ -4,6 +4,7 @@ const polyfillData = require('../../migrations/user_polyfill');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { expireIfDue, trialEndsAt, trialEndedAt, startReturningTrialIfEligible, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
+const { onboardingStatus } = require('../../utils/onboarding');
 
 const getSession = async (req, res) => {
     
@@ -114,6 +115,8 @@ const getSession = async (req, res) => {
             maxSavedWords: user.maxSavedWords ? user.maxSavedWords : 0,
             feedbackAudioCreditRedeemed: user.feedbackAudioCreditRedeemed || false,
             heardFrom: user.attribution?.heardFrom || null,
+            // First-run questions and plan (utils/onboarding)
+            onboarding: onboardingStatus(user),
             plusTrialEndsAt: trialEndsAt(user),
             plusTrialEndedAt: trialEndedAt(user),
             plusTrialSource: trialEndsAt(user) ? (user.autoTrial.source || 'signup') : null,
