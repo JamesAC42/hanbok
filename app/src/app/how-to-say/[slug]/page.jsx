@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularWords from '@/components/phrases/PopularWords';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
@@ -259,6 +260,8 @@ export default async function SayingPage({ params }) {
                 <Suspense fallback={null}>
                     <ProofReviews />
                 </Suspense>
+
+                <PopularWords />
 
                 <FinalCta source="how_to_say" title={`Want to say more than ${ko}?`}>
                     <p className={al.finalSub}>Paste any Korean line you saw. Hanbok explains every word in it.</p>

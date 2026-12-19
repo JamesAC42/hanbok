@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularWords from '@/components/phrases/PopularWords';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
@@ -193,6 +194,8 @@ export default async function LearnArticle({ params }) {
                 <Suspense fallback={null}>
                     <ProofReviews />
                 </Suspense>
+
+                <PopularWords />
 
                 <FinalCta source="learn_article" title="Now try it on a real sentence">
                     <p className={al.finalSub}>Paste a line from a show, a song or a text. Hanbok explains every word in it.</p>

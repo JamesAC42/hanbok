@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularWords from '@/components/phrases/PopularWords';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
@@ -255,6 +256,8 @@ export default async function PhrasePage({ params }) {
                 <Suspense fallback={null}>
                     <ProofReviews revalidate={revalidate} />
                 </Suspense>
+
+                <PopularWords exclude={p.slug} />
 
                 <FinalCta source="phrase_page" title={`Heard ${p.ko} in a drama or a song?`}>
                     <p className={styles.finalSub}>Paste the whole line. Hanbok explains every word in it.</p>
