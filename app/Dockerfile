@@ -12,7 +12,10 @@ COPY app/ ./
 # environment variable that Compose or a host process can override.
 ARG API_INTERNAL_URL=http://api:5666
 ENV API_INTERNAL_URL=$API_INTERNAL_URL NEXT_TELEMETRY_DISABLED=1
-RUN npm run build && npm prune --omit=dev
+# .next/cache/webpack is the compiler's cache (about 420 MB). next start never
+# reads it, and shipping it in every image filled the staging server's disk
+# (Dec 19 2026), so it stays in the build stage.
+RUN npm run build && npm prune --omit=dev && rm -rf .next/cache/webpack
 
 FROM node:24-bookworm-slim
 # Runtime default for Compose: http://api:5666 (staging's compose file does

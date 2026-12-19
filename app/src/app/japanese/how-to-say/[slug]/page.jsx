@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularSongs from '@/components/lyrics/PopularSongs';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
@@ -239,6 +240,7 @@ export default async function JapaneseSayingPage({ params }) {
                     <ProofReviews />
                 </Suspense>
 
+                <PopularSongs lang="ja" />
                 <FinalCta source="ja_how_to_say" title={`Want to say more than ${ja}?`}>
                     <p className={al.finalSub}>Paste any Japanese line you saw. Hanbok explains every word in it, with furigana.</p>
                     <PasteBox lang="ja" source="ja_how_to_say" id="ja-how-to-say-try-bottom" tone="dark" placeholder="Paste the line here" />

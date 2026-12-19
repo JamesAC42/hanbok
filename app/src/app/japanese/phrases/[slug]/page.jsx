@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularSongs from '@/components/lyrics/PopularSongs';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
@@ -223,6 +224,7 @@ export default async function JapanesePhrasePage({ params }) {
                     <ProofReviews />
                 </Suspense>
 
+                <PopularSongs lang="ja" />
                 <FinalCta source="ja_phrase_page" title={`Heard ${p.ja} in an anime or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word in it, with furigana.</p>
                     <PasteBox lang="ja" source="ja_phrase_page" id="ja-phrase-page-try-bottom" tone="dark" placeholder="Paste the line here" />
