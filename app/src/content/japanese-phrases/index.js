@@ -26,3 +26,11 @@ const bySlug = new Map(jaPhrases.map((p) => [p.slug, p]));
 export const getJaPhrase = (slug) => bySlug.get(slug) || null;
 
 export const jaPhraseHref = (phrase) => `/japanese/phrases/${phrase.slug}`;
+
+// Lyric study notes link a song's key words to their page. Matches the kanji
+// spelling or the kana reading ("恋" or "こい").
+const byWord = new Map();
+for (const p of jaPhrases) {
+    for (const w of [p.ja, p.kana]) if (w && !byWord.has(w)) byWord.set(w, p);
+}
+export const jaPhraseForWord = (word) => byWord.get(word) || null;

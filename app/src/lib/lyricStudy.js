@@ -3,6 +3,7 @@
 // Runs on the server, so the notes are in the HTML search engines read.
 import { articlesForGrammar } from '@/content/learn';
 import { phraseForWord, phraseHref } from '@/content/phrases';
+import { jaPhraseForWord, jaPhraseHref } from '@/content/japanese-phrases';
 import { patternForForm, patternHref } from '@/content/grammar';
 import { romanizeLine } from '@/lib/lyricRomanize';
 
@@ -30,6 +31,19 @@ const guideFor = (pattern, language) => {
     for (const form of formsIn(pattern)) {
         const page = patternForForm(form);
         if (page) return { href: patternHref(page), title: `${page.form} (${page.meaning})` };
+    }
+    return null;
+};
+
+// The word's own page on the site, when there is one (Korean or Japanese).
+const wordPageHref = (word, language) => {
+    if (language === 'ko') {
+        const page = phraseForWord(word);
+        return page ? phraseHref(page) : null;
+    }
+    if (language === 'ja') {
+        const page = jaPhraseForWord(word);
+        return page ? jaPhraseHref(page) : null;
     }
     return null;
 };
@@ -74,7 +88,7 @@ export function buildStudyNotes(lyric, { maxWords = 12, maxGrammar = 8 } = {}) {
         line: (line || '').trim(),
         lineEn,
         note: [seen && seen !== ko ? `In the song: ${seen}` : '', count > 1 ? `Appears ${count} times` : ''].filter(Boolean).join(' · '),
-        ...(isKorean && phraseForWord(ko) && { href: phraseHref(phraseForWord(ko)) }),
+        ...(wordPageHref(ko, lyric.language) && { href: wordPageHref(ko, lyric.language) }),
     }));
     // Points with a Learn guide first, so readers can go deeper.
     const points = [...grammar.values()].sort((a, b) => (!!b.guide - !!a.guide) || byCount(a, b)).slice(0, maxGrammar);
