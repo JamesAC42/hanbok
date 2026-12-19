@@ -12,7 +12,9 @@
 # What it does: an admin user with sudo (your SSH key only), a `deploy` user
 # without sudo that can only run deploy/compose-entry.sh over SSH, SSH hardening
 # (no root, no passwords), a firewall, automatic security updates, fail2ban,
-# Docker, nginx and certbot, and /srv/hanbok with the compose file.
+# Docker (logs capped at 5 x 20 MB per container), nginx and certbot,
+# /srv/hanbok with the compose file, and an hourly Docker cleanup
+# (deploy/install-scripts.sh).
 set -euo pipefail
 
 ADMIN="${1:?usage: setup-server.sh <admin-user> \"<deploy public key>\"}"
@@ -58,19 +60,18 @@ usermod -aG docker deploy
 if [ "$ROLE" = hanbok ]; then
   install -d -m 755 -o deploy -g deploy /srv/hanbok /srv/hanbok/audio /srv/hanbok/certs
   curl -fsSL "$REPO_RAW/deploy/docker-compose.yml" -o /srv/hanbok/docker-compose.yml
-  curl -fsSL "$REPO_RAW/deploy/compose-entry.sh" -o /home/deploy/hanbok-deploy-entry.sh
   touch /srv/hanbok/api.env && chown deploy:deploy /srv/hanbok/api.env && chmod 600 /srv/hanbok/api.env
 else
   install -d -m 755 -o deploy -g deploy /srv/sites /srv/sites/blog /srv/sites/blog/content /srv/sites/kirakissu /srv/sites/kirakissu/content
   chown 1000:1000 /srv/sites/blog/content /srv/sites/kirakissu/content
   curl -fsSL "$REPO_RAW/deploy/sites/docker-compose.yml" -o /srv/sites/docker-compose.yml
-  curl -fsSL "$REPO_RAW/deploy/sites/sites-entry.sh" -o /home/deploy/hanbok-deploy-entry.sh
   for f in postgres blog kirakissu umami scraple; do
     touch "/srv/sites/$f.env" && chown deploy:deploy "/srv/sites/$f.env" && chmod 600 "/srv/sites/$f.env"
   done
 fi
-chown root:root /home/deploy/hanbok-deploy-entry.sh
-chmod 755 /home/deploy/hanbok-deploy-entry.sh
+# The deploy key's forced command (compose-entry.sh or sites-entry.sh), the
+# hourly Docker cleanup and a cap on the system journal
+curl -fsSL "$REPO_RAW/deploy/install-scripts.sh" | bash
 install -d -m 700 -o deploy -g deploy /home/deploy/.ssh
 echo "command=\"/home/deploy/hanbok-deploy-entry.sh\",restrict $DEPLOY_PUBKEY" > /home/deploy/.ssh/authorized_keys
 chown deploy:deploy /home/deploy/.ssh/authorized_keys && chmod 600 /home/deploy/.ssh/authorized_keys
