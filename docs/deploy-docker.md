@@ -12,7 +12,9 @@ Files in `deploy/`:
 |---|---|
 | `setup-server.sh` | One-time setup of a fresh Ubuntu 24.04 droplet |
 | `docker-compose.yml` | The two services, hardened: non-root, read-only filesystem, no capabilities, memory limits, log rotation |
-| `compose-entry.sh` | What the GitHub Actions key may run: `deploy <sha>` or `rollback` |
+| `compose-entry.sh` | What the GitHub Actions key may run: `deploy <sha>`, `rollback` or `tidy` |
+| `disk-guard.sh` | Hourly Docker cleanup, run by root on both servers (see "Disk space") |
+| `install-scripts.sh` | Installs or updates a server's copies of the two scripts above |
 | `nginx-hanbok.conf` | nginx site: `/api/` to the API, everything else to the app |
 
 ## Set up a new server
@@ -116,24 +118,57 @@ tail deploy.log
 
 ## Disk space
 
-Every deploy (production or staging) pulls two images of a few hundred MB.
-`compose-entry.sh` deletes Hanbok images except the ones production and
-staging run or would roll back to (`.tag`, `.tag-prev` in each folder), before
-pulling and after a deploy. Until Dec 15 2026 it kept every build for 7 days,
-which filled the disk and failed a deploy with "no space left on device".
+Every deploy (production or staging) pulls two images, about 600 MB
+compressed and more once unpacked. The disk filled and broke deploys on Dec 15
+and again on Dec 19 2026. The second time, the Dec 15 fix was in this repo but
+not on the server, which runs its own copies of the scripts. Four things now
+keep it clear:
+
+1. **Each deploy cleans up.** `compose-entry.sh` deletes Hanbok builds except
+   the ones production and staging run or would roll back to (`.tag`,
+   `.tag-prev` in each folder), before pulling and after a deploy, plus Docker
+   build cache. If less than 5 GB is free before a pull, it deletes every image
+   no container uses (a rollback then pulls its images from GHCR again). The
+   deploy log ends with a `disk N% used, X GB free` line. Production and
+   staging deploys wait for each other (a lock file, `/srv/hanbok/.deploy.lock`),
+   so one deploy's cleanup can't delete images the other has just pulled.
+   `sites/sites-entry.sh` does the same for each site on the sites server.
+2. **An hourly cleanup runs as root on both servers** (`disk-guard.sh`,
+   installed as `/usr/local/sbin/hanbok-disk-guard`, from
+   `/etc/cron.d/hanbok-disk-guard`). It doesn't depend on the deploy scripts.
+   Above 80% it also deletes every unused image and trims the system journal.
+   Its log: `journalctl -t hanbok-disk-guard`.
+3. **Logs are capped.** Docker keeps at most 5 x 20 MB of logs per container
+   (`/etc/docker/daemon.json` and the compose files), and the system journal
+   at most 500 MB.
+4. **A check opens an issue.** Actions → Server disk check runs every 6 hours
+   and after every deploy. It asks the server (deploy key, `tidy`) to clean up
+   and report, then opens a GitHub issue labelled `server-disk`, assigned to
+   James, if the disk is 80% full or more, or if the server's copies of
+   `compose-entry.sh` or `disk-guard.sh` differ from main. It closes the issue
+   once both are fine.
+
+### After changing compose-entry.sh, sites-entry.sh or disk-guard.sh
+
+The deploy key is pinned to the server's own copy of the deploy script, so a
+merged change does nothing until that copy is updated. On each server, a few
+minutes after the merge (GitHub serves the new files after a short delay):
+
+```
+curl -fsSL https://raw.githubusercontent.com/JamesAC42/hanbok/main/deploy/install-scripts.sh | sudo bash
+```
+
+It works out which server it's on, installs the deploy script and the hourly
+cleanup, caps the journal, runs the cleanup once and prints `df -h /`.
+
+### By hand
 
 ```
 df -h /
-sudo -u deploy docker system df
-sudo -u deploy docker image prune -af --filter "until=24h"   # by hand, if it fills up again
-```
-
-The server runs its own copy of `compose-entry.sh` (the deploy key is pinned to
-it), so after a change to the file, update the copy:
-
-```
-sudo curl -fsSL https://raw.githubusercontent.com/JamesAC42/hanbok/main/deploy/compose-entry.sh -o /home/deploy/hanbok-deploy-entry.sh
-sudo chown root:root /home/deploy/hanbok-deploy-entry.sh && sudo chmod 755 /home/deploy/hanbok-deploy-entry.sh
+sudo docker system df
+sudo /usr/local/sbin/hanbok-disk-guard          # the hourly cleanup, now
+sudo docker image prune -af                     # every image no container uses
+sudo du -xh -d 2 /var/lib /srv | sort -h | tail -15   # what else is big
 ```
 
 ## Adding a second server later

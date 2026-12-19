@@ -1,0 +1,70 @@
+name: Server disk check
+
+# Asks the Hanbok server, through the deploy key's `tidy` command
+# (deploy/compose-entry.sh), to delete old builds and say how full its disk is
+# and which versions of the deploy/ scripts it runs. Opens a GitHub issue
+# labelled server-disk, assigned to James, when the disk is 80% full or more or
+# the server's scripts are older than the ones in deploy/, and closes it once
+# both are fine (.github/scripts/server-disk-report.sh).
+#
+# Why: the disk filled and broke deploys on Dec 15 and again on Dec 19 2026.
+# The second time, the Dec 15 fix was in this repo but not on the server,
+# which runs its own copy of the deploy script.
+#
+# When: every 6 hours, after every production or staging deploy, and by hand.
+
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_run:
+    workflows: ['Deploy to staging', 'Deploy (Docker)']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: server-disk
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: vars.DEPLOY_MODE == 'docker'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # The default branch: the scripts the server should be running.
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          [ -n "$DEPLOY_SSH_KEY" ] || { echo "::error::DEPLOY_SSH_KEY isn't available to this workflow"; exit 1; }
+          mkdir -p ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/deploy_key ~/.ssh/known_hosts
+
+      # authorized_keys pins this key to deploy/compose-entry.sh on the server.
+      - name: Ask the server
+        id: ask
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+        run: |
+          set +e
+          ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=30 \
+            "$DEPLOY_USER@$DEPLOY_HOST" tidy > answer.txt 2>&1
+          echo "exit=$?" >> "$GITHUB_OUTPUT"
+          cat answer.txt
+
+      - name: Report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash .github/scripts/server-disk-report.sh answer.txt "${{ steps.ask.outputs.exit }}"
