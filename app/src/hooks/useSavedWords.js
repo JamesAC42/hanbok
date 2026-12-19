@@ -69,6 +69,18 @@ const useSavedWords = ({ analysis, originalLanguage, translationLanguage, senten
             .finally(() => setLoading(false));
     }, [analysis, user, words, originalLanguage]);
 
+    // A word kept somewhere else on the page (the first-run nudge) shows as saved here too.
+    useEffect(() => {
+        const onSaved = (e) => {
+            const w = e.detail;
+            if (!w?.word || w.lang !== originalLanguage) return;
+            if (!words.some((x) => x.originalWord === w.word)) return;
+            setSavedWords(prev => (prev.has(w.word) ? prev : new Set([...prev, w.word])));
+        };
+        window.addEventListener('hanbok:word-saved', onSaved);
+        return () => window.removeEventListener('hanbok:word-saved', onSaved);
+    }, [words, originalLanguage]);
+
     const saveWord = useCallback(async (word) => {
         const result = await addWord({
             originalWord: word.originalWord,

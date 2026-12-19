@@ -8,12 +8,24 @@ import { track } from '@/lib/analytics';
 import {
     FIRST_LINE_KEY, OPEN_EVENT, autoOpenKey, dayOneKey, isOnboardingLang, setOnboardingBusy,
 } from '@/lib/onboarding';
+import { addWord } from '@/api/words';
+import { getAnalysisWords } from '@/hooks/useSavedWords';
 import OnboardingFlow from '@/components/onboarding/OnboardingFlow';
 import DayOneDone from '@/components/onboarding/DayOneDone';
 import styles from '@/styles/components/savenudge.module.scss';
 
 const SAVE_GOAL = 2;
+const MAX_CHOICES = 3;
 const modalOpen = () => !!document.querySelector('[aria-modal="true"]');
+
+// Up to three words from the breakdown to keep with one tap: content words
+// first (no particles or punctuation), each with its meaning.
+const keepChoices = (detail) => {
+    if (!detail?.analysis) return [];
+    const words = getAnalysisWords(detail.analysis, detail.originalLanguage, detail.translationLanguage)
+        .filter((w) => w.translatedWord && !/particle|punctuation/i.test(w.type || ''));
+    return words.slice(0, MAX_CHOICES).map((w) => ({ ...w, sentenceId: detail.sentenceId }));
+};
 
 // Everything the first-run plan shows outside Home:
 // - the questions, opened by WelcomeFirstBreakdown right after sign-up, by the
@@ -26,6 +38,8 @@ export default function OnboardingHost() {
     const pathname = usePathname() || '';
     const [flow, setFlow] = useState(null); // source of the open flow
     const [nudge, setNudge] = useState(false);
+    const [choices, setChoices] = useState([]);
+    const [keeping, setKeeping] = useState(null);
     const [saved, setSaved] = useState([]);
     const [hiddenByModal, setHiddenByModal] = useState(false);
     const [dayOne, setDayOne] = useState(null);
@@ -68,17 +82,19 @@ export default function OnboardingHost() {
 
     // The plan's first breakdown is done: ask them to keep some words.
     useEffect(() => {
-        const onDone = () => {
+        const onDone = (e) => {
             let armed = false;
             try {
                 armed = sessionStorage.getItem(FIRST_LINE_KEY) === '1';
                 sessionStorage.removeItem(FIRST_LINE_KEY);
             } catch {}
             if (!armed) return;
+            const list = keepChoices(e?.detail);
             setTimeout(() => {
                 setSaved([]);
+                setChoices(list);
                 setNudge(true);
-                track('save_nudge_view');
+                track('save_nudge_view', { words: list.length });
             }, 1500);
         };
         window.addEventListener('hanbok:breakdown-done', onDone);
@@ -116,11 +132,37 @@ export default function OnboardingHost() {
         };
     }, [nudge]);
 
+    // One word in the line means one is enough.
+    const goal = choices.length > 0 ? Math.min(SAVE_GOAL, choices.length) : SAVE_GOAL;
+
     useEffect(() => {
-        if (!nudge || saved.length < SAVE_GOAL) return;
+        if (!nudge || saved.length < goal) return;
         const t = setTimeout(() => finishNudge('goal'), 900);
         return () => clearTimeout(t);
-    }, [nudge, saved.length, finishNudge]);
+    }, [nudge, saved.length, goal, finishNudge]);
+
+    const keep = async (w, i) => {
+        if (keeping || saved.some((x) => x.word === w.originalWord)) return;
+        setKeeping(w.originalWord);
+        track('save_nudge_keep', { index: i });
+        try {
+            const result = await addWord({
+                originalWord: w.originalWord,
+                translatedWord: w.translatedWord,
+                originalLanguage: w.originalLanguage,
+                translationLanguage: w.translationLanguage,
+                reading: w.reading,
+                sentenceId: w.sentenceId,
+            });
+            if (!result?.reachedLimit) {
+                // Counted by the listener above, and marks it saved in the word list
+                window.dispatchEvent(new CustomEvent('hanbok:word-saved', {
+                    detail: { word: w.originalWord, meaning: w.translatedWord, lang: w.originalLanguage },
+                }));
+            }
+        } catch { /* the word list's + still works */ }
+        setKeeping(null);
+    };
 
     // Left the breakdown page
     useEffect(() => {
@@ -137,11 +179,32 @@ export default function OnboardingHost() {
                 <aside className={styles.nudge} role="status" aria-live="polite" data-corner-card="">
                     <Mascot pose={saved.length > 0 ? 'celebrate' : 'teach'} size={56} />
                     <div className={styles.text}>
-                        <strong>{saved.length === 0 ? 'Keep the words you want' : saved.length < SAVE_GOAL ? 'One more' : 'Nice'}</strong>
-                        <span>Tap + next to a word. I&apos;ll bring it back tomorrow.</span>
-                        <span className={styles.meter} aria-label={`${Math.min(saved.length, SAVE_GOAL)} of ${SAVE_GOAL} words saved`}>
-                            {Array.from({ length: SAVE_GOAL }, (_, i) => <i key={i} className={i < saved.length ? styles.full : ''} />)}
-                            <small>{Math.min(saved.length, SAVE_GOAL)} of {SAVE_GOAL} saved</small>
+                        <strong>{saved.length === 0 ? 'Keep the words you want' : saved.length < goal ? 'One more' : 'Nice'}</strong>
+                        <span>{choices.length > 0 ? "Tap one and I'll bring it back tomorrow." : "Tap + next to a word. I'll bring it back tomorrow."}</span>
+                        {choices.length > 0 && (
+                            <span className={styles.choices}>
+                                {choices.map((w, i) => {
+                                    const done = saved.some((x) => x.word === w.originalWord);
+                                    return (
+                                        <button
+                                            key={w.originalWord}
+                                            type="button"
+                                            className={`${styles.choice} ${done ? styles.kept : ''}`}
+                                            onClick={() => keep(w, i)}
+                                            disabled={done || keeping === w.originalWord}
+                                            aria-pressed={done}
+                                        >
+                                            <b lang={w.originalLanguage}>{w.originalWord}</b>
+                                            <small>{w.translatedWord}</small>
+                                            <i aria-hidden="true">{done ? '✓' : '+'}</i>
+                                        </button>
+                                    );
+                                })}
+                            </span>
+                        )}
+                        <span className={styles.meter} aria-label={`${Math.min(saved.length, goal)} of ${goal} words saved`}>
+                            {Array.from({ length: goal }, (_, i) => <i key={i} className={i < saved.length ? styles.full : ''} />)}
+                            <small>{Math.min(saved.length, goal)} of {goal} saved</small>
                         </span>
                     </div>
                     <button type="button" className={styles.close} onClick={() => finishNudge('close')} aria-label="Close">×</button>

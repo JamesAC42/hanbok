@@ -479,8 +479,18 @@ const SentenceForm = ({
                 // Show transition animation
                 setTransition(true);
                 
-                // Tells components/CardTrialOffer a breakdown just finished.
-                try { window.dispatchEvent(new CustomEvent('hanbok:breakdown-done')); } catch {}
+                // Tells components/CardTrialOffer a breakdown just finished, and
+                // hands the first-run nudge (components/onboarding) its words.
+                try {
+                    window.dispatchEvent(new CustomEvent('hanbok:breakdown-done', {
+                        detail: {
+                            analysis: data.message.analysis,
+                            originalLanguage: data.originalLanguage,
+                            translationLanguage: data.translationLanguage,
+                            sentenceId: data.sentenceId,
+                        },
+                    }));
+                } catch {}
 
                 // The first breakdown started the Plus trial: reload the session so
                 // the trial banner and Plus features show up right away.
