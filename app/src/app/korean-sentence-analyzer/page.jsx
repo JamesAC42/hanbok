@@ -93,7 +93,7 @@ export default async function KoreanSentenceAnalyzer() {
                 >
                     <LiveDemo presets={KO_PRESETS} lang="ko" source="korean_analyzer" />
                     <ul className={styles.heroFine}>
-                        <li>3 free tries</li>
+                        <li>Free to try</li>
                         <li>No account</li>
                         <li>Works on your phone</li>
                     </ul>

@@ -36,7 +36,7 @@ const quotaExceededMessage = (identifierType) => {
     if (identifierType === 'ipAddress') {
         return {
             type: 'signup_required',
-            message: `You've used your ${anonWeeklySentences()} free tries this week. Create a free account to get ${FREE_WEEKLY_SENTENCES} analyses a week and save every breakdown.`,
+            message: `You've used your ${anonWeeklySentences() === 1 ? 'free try' : `${anonWeeklySentences()} free tries`} this week. Create a free account to get ${FREE_WEEKLY_SENTENCES} analyses a week and save every breakdown.`,
             remaining: 0
         };
     }
