@@ -17,6 +17,7 @@ import { AfterBreakdown, Faq, FinalCta } from '@/components/adlanding/LandingPar
 import { phrases, getPhrase, phraseHref, CATEGORIES } from '@/content/phrases';
 import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { apiGet, JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import WordCardFigure from '@/components/phrases/WordCardFigure';
 import styles from '@/styles/pages/adlanding.module.scss';
 
 // Song lines that contain this word. Fetched below the hero so the phone
@@ -99,6 +100,7 @@ export default async function PhrasePage({ params }) {
             url,
             inLanguage: 'ko',
             inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Hanbok Korean phrases', url: `${SITE_URL}/phrases` },
+            image: `${url}/opengraph-image`,
         },
         {
             '@context': 'https://schema.org',
@@ -170,6 +172,7 @@ export default async function PhrasePage({ params }) {
                     <div className={styles.phraseMain}>
                         <div className={styles.answer}><p>{p.intro}</p></div>
                         {alsoSpelled(p).length > 0 && <p className={styles.alsoSpelled}>Also spelled {alsoSpelled(p).join(', ')}</p>}
+                        <WordCardFigure src={`${phraseHref(p)}/opengraph-image`} alt={`${p.ko} (${p.roman}) means ${p.meaning.toLowerCase()} in Korean`} />
 
                         <section className={styles.phraseSection}>
                             <h2 className={styles.phraseH2} id="how-to-use">How to use <span lang="ko">{p.ko}</span></h2>

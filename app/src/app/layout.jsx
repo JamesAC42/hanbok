@@ -14,6 +14,8 @@ import PwaSetup from '@/components/pwa/PwaSetup';
 
 export const metadata = {
   metadataBase: new URL('https://hanbokstudy.com'),
+  // Let Google show large image previews (search thumbnails, Discover).
+  robots: { googleBot: { 'max-image-preview': 'large', 'max-snippet': -1 } },
   title: {
     default: "Hanbok - Learn Korean, Japanese & Chinese from Real Sentences",
     template: "%s | Hanbok",

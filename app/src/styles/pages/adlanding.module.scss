@@ -2274,3 +2274,18 @@ $split: 1080px;
     font-weight: 600;
     color: var(--bp-ink2);
 }
+
+// Word card image (the og:image) shown under the answer on phrase and how-to-say pages.
+.wordCard {
+    max-width: 46rem;
+    margin: 1.25rem auto 0;
+    padding: 0 1.1rem;
+
+    img {
+        display: block;
+        width: 100%;
+        max-width: 30rem;
+        height: auto;
+        border-radius: 14px;
+    }
+}

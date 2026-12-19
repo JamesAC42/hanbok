@@ -20,6 +20,7 @@ import { phraseHref } from '@/content/phrases';
 import { getJaSaying, jaSayingHref } from '@/content/japanese-how-to-say';
 import { getZhSaying, zhSayingHref } from '@/content/chinese-how-to-say';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
+import WordCardFigure from '@/components/phrases/WordCardFigure';
 import styles from '@/styles/pages/learn.module.scss';
 import al from '@/styles/pages/adlanding.module.scss';
 
@@ -83,6 +84,14 @@ export default async function SayingPage({ params }) {
     const register = answerRegister(s);
 
     const structuredData = [
+        {
+            '@context': 'https://schema.org',
+            '@type': 'WebPage',
+            name: `How to say "${s.english}" in Korean`,
+            url,
+            inLanguage: 'en',
+            primaryImageOfPage: { '@type': 'ImageObject', url: `${url}/opengraph-image`, width: 1200, height: 630 },
+        },
         {
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
@@ -152,6 +161,7 @@ export default async function SayingPage({ params }) {
                 <div className={al.phraseBody}>
                     <div className={al.phraseMain}>
                         <div className={al.answer}><p>{s.intro}</p></div>
+                        <WordCardFigure src={`${sayingHref(s)}/opengraph-image`} alt={`"${s.english}" in Korean is ${s.answer.ko} (${s.answer.roman})`} />
 
                         <section className={al.phraseSection}>
                             <h2 className={al.phraseH2} id="ways">Ways to say it</h2>
