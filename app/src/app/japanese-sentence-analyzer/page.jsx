@@ -104,7 +104,7 @@ export default async function JapaneseSentenceAnalyzer() {
                 >
                     <LiveDemo presets={JA_PRESETS} lang="ja" source="japanese_analyzer" />
                     <ul className={styles.heroFine}>
-                        <li>3 free tries</li>
+                        <li>Free to try</li>
                         <li>No account</li>
                         <li>Furigana included</li>
                     </ul>
