@@ -254,6 +254,9 @@ app.post('/api/logout', (req, res) => {
     logout(req, res);
 });
 
+// Staging only (404 on the live site): delete your test account to sign up again.
+app.post('/api/staging/delete-me', (req, res) => require('./controllers/stagingTools').deleteMe(req, res));
+
 // Password reset routes
 app.post('/api/request-password-reset', passwordResetLimit, (req, res) => {
     const requestPasswordReset = require('./controllers/auth/requestPasswordReset');

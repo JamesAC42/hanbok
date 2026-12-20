@@ -6,6 +6,7 @@ const { sendCheckoutRecovery } = require('../services/checkoutRecovery');
 
 // Events we care about and want to log
 const { failedInvoiceSubscription } = require('../utils/stripeInvoice');
+const { livePriceId } = require('../utils/stripeTestPrices');
 
 const IMPORTANT_EVENTS = [
     'checkout.session.completed',
@@ -76,7 +77,7 @@ const handleWebhook = async (req, res) => {
         const handleSubscriptionUpdate = async (subscription) => {
             try {
                 // Get the current price/plan from the subscription
-                const priceId = subscription.items?.data?.[0]?.price?.id;
+                const priceId = livePriceId(subscription.items?.data?.[0]?.price);
                 if (!priceId) {
                     console.log('No price ID found in subscription update');
                     return;
