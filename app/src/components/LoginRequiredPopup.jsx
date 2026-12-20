@@ -7,6 +7,7 @@ import { loginHref, rememberNext } from '@/lib/anonSentences';
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import Mascot from '@/components/Mascot';
 import { useGoogleBlocked } from '@/lib/inAppBrowser';
+import { track } from '@/lib/analytics';
 
 const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
     const router = useRouter();
@@ -66,7 +67,15 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
         }
     };
 
+    // How people leave the wall (Dec 20): wall_close {type, how} or wall_email_click {type}.
+    // Google sign-ups show up as signup with fromWall (lib/analytics).
+    const close = (how) => {
+        track('wall_close', { type, how });
+        onClose();
+    };
+
     const handleLoginClick = () => {
+        track('wall_email_click', { type });
         rememberNext();
         router.push(loginHref(true));
         onClose();
@@ -79,7 +88,7 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
     const googleShown = inlineSignup && !googleBlocked;
 
     return (
-        <div className={styles.overlay} onClick={onClose}>
+        <div className={styles.overlay} onClick={() => close('outside')}>
             <div 
                 className={styles.popup} 
                 onClick={e => e.stopPropagation()}
@@ -88,7 +97,7 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                 aria-labelledby="login-popup-title"
                 data-signup-card="wall"
             >
-                <button className={styles.closeButton} onClick={onClose} aria-label={t('common.close')}>×</button>
+                <button className={styles.closeButton} onClick={() => close('x')} aria-label={t('common.close')}>×</button>
                 <div className={`${styles.art} ${styles.read}`}>
                     <Mascot pose="wave" size={96} />
                 </div>
@@ -110,7 +119,7 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                     </button>
                     <button 
                         className={styles.cancelButton}
-                        onClick={onClose}
+                        onClick={() => close('later')}
                     >
                         {t('loginRequired.maybeLater')}
                     </button>
