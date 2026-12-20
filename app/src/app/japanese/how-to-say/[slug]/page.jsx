@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularJaWords from '@/components/phrases/PopularJaWords';
 import PopularSongs from '@/components/lyrics/PopularSongs';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
@@ -240,6 +241,7 @@ export default async function JapaneseSayingPage({ params }) {
                     <ProofReviews />
                 </Suspense>
 
+                <PopularJaWords />
                 <PopularSongs lang="ja" />
                 <FinalCta source="ja_how_to_say" title={`Want to say more than ${ja}?`}>
                     <p className={al.finalSub}>Paste any Japanese line you saw. Hanbok explains every word in it, with furigana.</p>

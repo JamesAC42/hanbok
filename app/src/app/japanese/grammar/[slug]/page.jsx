@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularJaWords from '@/components/phrases/PopularJaWords';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
@@ -191,6 +192,7 @@ export default async function JapaneseGrammarPage({ params }) {
                     <ProofReviews />
                 </Suspense>
 
+                <PopularJaWords />
                 <FinalCta source="ja_grammar_page" title={`Found ${g.form} in an anime or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word, particle and ending in it.</p>
                     <PasteBox lang="ja" source="ja_grammar_page" id="ja-grammar-page-try-bottom" tone="dark" placeholder="Paste the line here" />

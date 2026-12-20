@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularJaWords from '@/components/phrases/PopularJaWords';
 import PopularSongs from '@/components/lyrics/PopularSongs';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
@@ -224,6 +225,7 @@ export default async function JapanesePhrasePage({ params }) {
                     <ProofReviews />
                 </Suspense>
 
+                <PopularJaWords exclude={p.slug} />
                 <PopularSongs lang="ja" />
                 <FinalCta source="ja_phrase_page" title={`Heard ${p.ja} in an anime or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word in it, with furigana.</p>

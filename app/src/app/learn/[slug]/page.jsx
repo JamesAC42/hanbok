@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularSayings from '@/components/phrases/PopularSayings';
 import PopularWords from '@/components/phrases/PopularWords';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
@@ -196,6 +197,7 @@ export default async function LearnArticle({ params }) {
                 </Suspense>
 
                 <PopularWords />
+                <PopularSayings />
 
                 <FinalCta source="learn_article" title="Now try it on a real sentence">
                     <p className={al.finalSub}>Paste a line from a show, a song or a text. Hanbok explains every word in it.</p>
