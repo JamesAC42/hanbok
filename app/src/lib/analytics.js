@@ -76,6 +76,25 @@ const withTrySource = (event, data) => {
     }
 };
 
+// Sign-ups that came after the sign-up wall (Dec 20): the wall sets a mark,
+// and signup / checkout_start within a day carry fromWall + wallMinutes.
+const LAST_WALL_KEY = 'hanbok_last_wall';
+const withWall = (event, data) => {
+    if (typeof window === 'undefined') return data;
+    try {
+        if (event === 'signup_wall') {
+            localStorage.setItem(LAST_WALL_KEY, String(Date.now()));
+            return data;
+        }
+        if (event !== 'signup' && event !== 'checkout_start') return data;
+        const at = Number(localStorage.getItem(LAST_WALL_KEY));
+        if (!at || Date.now() - at > LAST_TRY_MAX_AGE) return data;
+        return { ...(data || {}), fromWall: true, wallMinutes: Math.round((Date.now() - at) / 60000) };
+    } catch (e) {
+        return data;
+    }
+};
+
 // Same idea for Meta ads (MetaPixel.jsx defines window.fbq once the pixel ID is set).
 const META_EVENTS = { signup: 'CompleteRegistration', checkout_start: 'InitiateCheckout', purchase: 'Purchase' };
 
@@ -123,7 +142,7 @@ export const track = (event, data) => {
         sendReddit(event);
         sendMeta(event, data);
     }
-    const props = withAdTags(event, withTrySource(event, data));
+    const props = withAdTags(event, withWall(event, withTrySource(event, data)));
     send('track', props ? [event, props] : [event]);
 };
 
