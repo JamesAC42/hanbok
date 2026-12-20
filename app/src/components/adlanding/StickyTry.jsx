@@ -11,14 +11,27 @@ export default function StickyTry({ target = 'live-demo', title = 'Try it on you
     const [show, setShow] = useState(false);
 
     useEffect(() => {
-        const el = document.getElementById(target);
-        if (!el || !('IntersectionObserver' in window)) return undefined;
-        const io = new IntersectionObserver(([entry]) => {
-            // Only after scrolling past it, not before it has come into view.
-            setShow(!entry.isIntersecting && entry.boundingClientRect.top < 0);
-        });
-        io.observe(el);
-        return () => io.disconnect();
+        if (!('IntersectionObserver' in window)) return undefined;
+        let io = null;
+        let watched = null;
+        // The target can be swapped after this mounts: the phrase try card
+        // renders a hidden placeholder with the same id, then its real design in
+        // an effect. Watching only the first element left the bar hidden on
+        // every phrase page, so re-check every second and follow the live one.
+        const watch = () => {
+            const el = document.getElementById(target);
+            if (!el || el === watched) return;
+            io?.disconnect();
+            watched = el;
+            io = new IntersectionObserver(([entry]) => {
+                // Only after scrolling past it, not before it has come into view.
+                setShow(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+            });
+            io.observe(el);
+        };
+        watch();
+        const timer = setInterval(watch, 1000);
+        return () => { clearInterval(timer); io?.disconnect(); };
     }, [target]);
 
     if (user) return null;
