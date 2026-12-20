@@ -7,7 +7,7 @@ import LiveDemo from '@/components/adlanding/LiveDemo';
 import { isPunct } from '@/components/learn/Example';
 import styles from '@/styles/pages/adlanding.module.scss';
 
-// The card under the answer on a phrase page. Four designs; one and paste split at random
+// The card under the answer on a phrase page. Four designs; paste for everyone
 // per visitor (kept in localStorage), or forced with ?v=:
 //   scenes:           the page's example lines as tabs, already broken down,
 //                     one tap to the full breakdown.
@@ -19,9 +19,10 @@ import styles from '@/styles/pages/adlanding.module.scss';
 //                     type or choose; sign-up is asked for under the result.
 // Every try is counted as seo_try { source, variant }.
 // Dec 13-17 read (try per card view): one 3.3%, paste 3.2%, scenes 2.4%,
-// check 1.1%. Only one and paste stay in the random split; ?v= still forces any.
+// check 1.1%. Dec 17-20, one vs paste head to head: paste 29/416 (7.0%),
+// one 12/390 (3.1%). Everyone gets paste now; ?v= still forces any design.
 const VARIANTS = ['scenes', 'check', 'paste', 'one'];
-const SPLIT = ['one', 'paste'];
+const SPLIT = ['paste'];
 const VARIANT_KEY = 'phraseCardVariant';
 
 const REGISTER_CHOICES = [
@@ -136,7 +137,7 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
     const seen = useRef(false);
 
     useEffect(() => {
-        let v = 'one';
+        let v = 'paste';
         try {
             const want = new URLSearchParams(window.location.search).get('v');
             if (VARIANTS.includes(want)) v = want;
