@@ -102,7 +102,13 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                     <Mascot pose="wave" size={96} />
                 </div>
                 <h2 id="login-popup-title">{title}</h2>
-                <p>{message}</p>
+                {type === 'sentence-analyses' && detail?.text ? (
+                    <div className={styles.waiting}>
+                        <span className={styles.waitingLabel}>Your sentence is waiting</span>
+                        <p className={styles.waitingText}>{detail.text}</p>
+                        <span className={styles.waitingNote}>Sign up free and we&apos;ll break it down right away.</span>
+                    </div>
+                ) : <p>{message}</p>}
                 <p className={styles.subText}>{subMessage}</p>
                 {googleShown && (
                     <div className={styles.google}>
