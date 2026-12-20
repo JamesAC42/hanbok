@@ -6,7 +6,10 @@ const { getYearlyDeal, isDealEligible, isYearlyPrice } = require('../utils/yearl
 const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEndOffer');
 const { isLifetimePrice, hasLifetime, getLifetimeOffer } = require('../utils/lifetime');
 const { paidTrialCents, paidTrialLineItem, paidTrialCheckoutMessage } = require('../utils/paidTrial');
+const { resolvePrice } = require('../utils/stripeTestPrices');
 
+// Staging sets FRONTEND_URL to its own address, so its checkouts come back there.
+const SITE = process.env.FRONTEND_URL || 'https://hanbokstudy.com';
 const PLUS_MONTHLY_PRICE_ID = 'price_1QtBf2Dv6kE7Gatasq6pq1Tc';
 const { carryOverTrialEnd } = require('../utils/autoTrial');
 const { REMINDER_DAYS } = require('../services/cardTrialReminder');
@@ -39,7 +42,9 @@ const createCheckoutSession = async (req, res) => {
 
     try {
         // Get the price details to check if it's recurring
-        const price = await stripe.prices.retrieve(priceId);
+        // Staging (Stripe test mode) swaps in a test price; live returns priceId as is.
+        const stripePriceId = await resolvePrice(stripe, priceId);
+        const price = await stripe.prices.retrieve(stripePriceId);
         const isSubscription = price.type === 'recurring';
 
         const db = getDb();
@@ -59,7 +64,7 @@ const createCheckoutSession = async (req, res) => {
             mode: isSubscription ? 'subscription' : 'payment',
             payment_method_types: ['card'],
             line_items: [{
-                price: priceId,
+                price: stripePriceId,
                 quantity: 1,
             }],
             metadata: {
@@ -67,8 +72,8 @@ const createCheckoutSession = async (req, res) => {
                 ...tags,
             },
             allow_promotion_codes: true,
-            success_url: 'https://hanbokstudy.com/success?session_id={CHECKOUT_SESSION_ID}',
-            cancel_url: 'https://hanbokstudy.com/pricing',
+            success_url: `${SITE}/success?session_id={CHECKOUT_SESSION_ID}`,
+            cancel_url: `${SITE}/pricing`,
             client_reference_id: userId.toString(),
         };
 
