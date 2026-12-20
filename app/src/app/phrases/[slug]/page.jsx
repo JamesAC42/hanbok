@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularSayings from '@/components/phrases/PopularSayings';
 import PopularSongs from '@/components/lyrics/PopularSongs';
 import PopularWords from '@/components/phrases/PopularWords';
 import { Suspense } from 'react';
@@ -259,6 +260,7 @@ export default async function PhrasePage({ params }) {
                 </Suspense>
 
                 <PopularWords exclude={p.slug} />
+                <PopularSayings />
                 <PopularSongs lang="ko" />
 
                 <FinalCta source="phrase_page" title={`Heard ${p.ko} in a drama or a song?`}>

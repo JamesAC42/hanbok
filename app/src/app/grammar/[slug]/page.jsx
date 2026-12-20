@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PopularSayings from '@/components/phrases/PopularSayings';
 import PopularWords from '@/components/phrases/PopularWords';
 import { Suspense } from 'react';
 import { notFound } from 'next/navigation';
@@ -191,6 +192,7 @@ export default async function GrammarPatternPage({ params }) {
                 </Suspense>
 
                 <PopularWords />
+                <PopularSayings />
 
                 <FinalCta source="grammar_page" title={`Found ${g.form} in a drama or a song?`}>
                     <p className={al.finalSub}>Paste the whole line. Hanbok explains every word and ending in it.</p>
