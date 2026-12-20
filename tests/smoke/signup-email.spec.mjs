@@ -37,6 +37,10 @@ async function expectSignedIn(page, email, what) {
 test('email sign-up from a phrase page', async ({ page, profile }, testInfo) => {
     test.skip(!['desktop-chrome', 'iphone-instagram'].includes(profile.name), 'Runs in Desktop Chrome and Instagram on iPhone');
     const email = newEmail(testInfo);
+    // The deck's button side of the email-box test (components/auth/EmailStart).
+    await page.addInitScript(() => {
+        try { localStorage.setItem('hanbokKeepVariant', 'ask1'); } catch { /* ignore */ }
+    });
     await page.goto(`/phrases/kamsahamnida?${UTM}`);
     const card = signupCard(page, ['deck']);
     await expect(card, 'deck card shows').toBeVisible({ timeout: 30_000 });
