@@ -232,7 +232,7 @@ export default async function ChineseSayingPage({ params }) {
                     <PasteBox lang="zh" source="zh_how_to_say" id="zh-how-to-say-try-bottom" tone="dark" placeholder="Paste the line here" />
                 </FinalCta>
             </div>
-            <StickyTry source="zh_how_to_say" title={`See ${zh} in your own line`} />
+            <StickyTry source="zh_how_to_say" paste="zh" title={`See ${zh} in your own line`} />
         </LearnShell>
     );
 }

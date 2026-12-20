@@ -25,7 +25,7 @@ export default function PasteBox({ lang = 'ko', source, id, placeholder = 'Paste
     };
 
     return (
-        <form className={`${styles.paste} ${tone === 'dark' ? styles.pasteDark : ''}`} onSubmit={submit}>
+        <form data-paste-box className={`${styles.paste} ${tone === 'dark' ? styles.pasteDark : ''}`} onSubmit={submit}>
             <label htmlFor={id} className={styles.srOnly}>{placeholder}</label>
             <input id={id} lang={lang} value={text} onChange={(e) => setText(e.target.value)}
                 placeholder={placeholder} autoComplete="off" enterKeyHint="go" />

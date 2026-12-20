@@ -232,7 +232,7 @@ export default async function JapanesePhrasePage({ params }) {
                     <PasteBox lang="ja" source="ja_phrase_page" id="ja-phrase-page-try-bottom" tone="dark" placeholder="Paste the line here" />
                 </FinalCta>
             </div>
-            <StickyTry source="ja_phrase_page" title={`See ${p.ja} in your own line`} />
+            <StickyTry source="ja_phrase_page" paste="ja" title={`See ${p.ja} in your own line`} />
         </LearnShell>
     );
 }

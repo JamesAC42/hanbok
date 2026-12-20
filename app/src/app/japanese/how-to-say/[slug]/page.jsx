@@ -248,7 +248,7 @@ export default async function JapaneseSayingPage({ params }) {
                     <PasteBox lang="ja" source="ja_how_to_say" id="ja-how-to-say-try-bottom" tone="dark" placeholder="Paste the line here" />
                 </FinalCta>
             </div>
-            <StickyTry source="ja_how_to_say" title={`See ${ja} in your own line`} />
+            <StickyTry source="ja_how_to_say" paste="ja" title={`See ${ja} in your own line`} />
         </LearnShell>
     );
 }

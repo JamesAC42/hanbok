@@ -272,7 +272,7 @@ export default async function SayingPage({ params }) {
                     <PasteBox lang="ko" source="how_to_say" id="how-to-say-try-bottom" tone="dark" placeholder="Paste the line here" />
                 </FinalCta>
             </div>
-            <StickyTry source="how_to_say" title={`See ${ko} in your own line`} />
+            <StickyTry source="how_to_say" paste="ko" title={`See ${ko} in your own line`} />
         </LearnShell>
     );
 }
