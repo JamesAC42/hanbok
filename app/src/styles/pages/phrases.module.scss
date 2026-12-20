@@ -214,3 +214,98 @@
     height: auto;
     margin: 0 auto .6rem;
 }
+
+// Japanese grammar hub: "Start here" list and the "How it works" guide.
+.basicsH2, .basicsH2Center {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    margin: 0 0 .6rem;
+}
+
+.basicsH2Center {
+    max-width: 60rem;
+    margin: 0 auto 1rem;
+}
+
+.startList {
+    counter-reset: start;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: .6rem;
+
+    li { counter-increment: start; }
+
+    a {
+        @include bp-press-card(var(--bp-line));
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: .6rem;
+        row-gap: .1rem;
+        align-items: baseline;
+        padding: .7rem .9rem;
+        color: var(--foreground);
+        text-decoration: none;
+        font-family: var(--font-display);
+        height: 100%;
+
+        &::before {
+            content: counter(start);
+            flex: none;
+            grid-row: span 2;
+            min-width: 1.4rem;
+            color: var(--bp-read);
+            font-weight: 800;
+        }
+    }
+
+    b { font-size: 1.15rem; grid-column: 2; }
+    span { color: var(--bp-ink2); font-size: .9rem; grid-column: 2; }
+}
+
+.basics {
+    line-height: 1.65;
+
+    h3 {
+        font-family: var(--font-display);
+        font-size: 1.1rem;
+        margin: 1.6rem 0 .35rem;
+    }
+
+    p { margin: 0 0 .6rem; }
+
+    a { font-weight: 700; }
+}
+
+.tableWrap {
+    overflow-x: auto;
+    margin: .8rem 0 1rem;
+    border: 2px solid var(--bp-line);
+    border-radius: 14px;
+}
+
+.conjTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .95rem;
+    white-space: nowrap;
+
+    th, td {
+        padding: .55rem .8rem;
+        text-align: left;
+        border-bottom: 1px solid var(--bp-line);
+    }
+
+    tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
+
+    thead th { font-family: var(--font-display); font-size: .85rem; }
+
+    tbody th small {
+        display: block;
+        color: var(--bp-ink2);
+        font-weight: 500;
+        font-size: .75rem;
+    }
+}
