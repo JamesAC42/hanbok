@@ -28,6 +28,7 @@ import TranslationSwitcher from '@/components/TranslationSwitcher';
 import { sentenceHref } from '@/lib/sentenceLink';
 import { rememberAnonSentence } from '@/lib/anonSentences';
 import { markPastLimit } from '@/lib/pastLimit';
+import { saveWallSentence, takeWallSentence } from '@/lib/wallSentence';
 import { saveWaitingSentence, clearWaitingSentenceIf } from '@/lib/waitingSentence';
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2MB
@@ -115,6 +116,19 @@ const SentenceForm = ({
     // The text a page handed over to run (phrase page, landing demo). Signed out,
     // that try still shows its breakdown past the free tries (server ANON_PAGE_EXTRA).
     const pageTryRef = useRef(null);
+
+    // Signed up from the wall (in place with Google, or via /login and back):
+    // run the sentence that was stopped, so the first thing they see is its breakdown.
+    useEffect(() => {
+        if (!isAuthenticated) return;
+        const saved = takeWallSentence();
+        if (!saved) return;
+        track('wall_sentence_run', { language });
+        pageTryRef.current = null;
+        setText(saved.text);
+        setAutoRun(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isAuthenticated]);
 
     useEffect(() => {
         // Expose setText function globally so it can be accessed by SentenceAnalyzer
@@ -447,7 +461,8 @@ const SentenceForm = ({
                     message: data.message.error.message
                 });
                 track('signup_wall', { language, source });
-                showLoginRequiredPopup('sentence-analyses');
+                if (!imagePreview) saveWallSentence(text, language);
+                showLoginRequiredPopup('sentence-analyses', imagePreview ? null : { text });
                 setLoading(false);
                 return;
             }
