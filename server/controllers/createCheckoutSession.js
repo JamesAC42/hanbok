@@ -5,6 +5,7 @@ const { plusTrialDays, isTrialEligible, isPlusPrice } = require('../utils/plusTr
 const { getYearlyDeal, isDealEligible, isYearlyPrice } = require('../utils/yearlyDeal');
 const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEndOffer');
 const { isLifetimePrice, hasLifetime, getLifetimeOffer } = require('../utils/lifetime');
+const { paidTrialCents, paidTrialLineItem, paidTrialCheckoutMessage } = require('../utils/paidTrial');
 
 const PLUS_MONTHLY_PRICE_ID = 'price_1QtBf2Dv6kE7Gatasq6pq1Tc';
 const { carryOverTrialEnd } = require('../utils/autoTrial');
@@ -116,6 +117,14 @@ const createCheckoutSession = async (req, res) => {
             };
             sessionConfig.metadata.trial = 'true';
             sessionConfig.custom_text = { submit: { message: trialCheckoutMessage(plusTrialDays()) } };
+            // The $1 version of the trial ask (CardTrialOffer price test): a
+            // one-time line item, charged today on the trial's first invoice.
+            const cents = req.body.paidTrial === true ? paidTrialCents() : 0;
+            if (cents > 0) {
+                sessionConfig.line_items.push(paidTrialLineItem(cents, plusTrialDays()));
+                sessionConfig.metadata.paidTrial = String(cents);
+                sessionConfig.custom_text = { submit: { message: paidTrialCheckoutMessage(cents, plusTrialDays()) } };
+            }
             // Expire unfinished trial checkouts early so the recovery email
             // (services/checkoutRecovery) goes out while they still remember us
             sessionConfig.expires_at = Math.floor(Date.now() / 1000) + RECOVERY_AFTER_MINUTES * 60;

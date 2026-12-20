@@ -18,6 +18,7 @@ import { PAYWALL_REVIEW } from '@/lib/reviews';
 const KEY = 'hanbok_card_trial_offer';
 const MAX_SHOWS = 3;
 const GAP_MS = 3 * 24 * 60 * 60 * 1000;
+const COLD_ASKS = false;
 const DELAY_MS = 6000;
 export const WELCOME_KEY = 'hanbok_trial_after_welcome';
 const RETRY_MS = 3000;
@@ -42,6 +43,24 @@ const pickVariant = (why) => {
         return v;
     } catch {
         return 'timeline';
+    }
+};
+
+// Price test (Dec 20): right after sign-up, half see "$1 today" instead of
+// "$0 today" for the same trial (server PAID_TRIAL_CENTS adds the $1 at
+// checkout). Kept per browser; events carry price=free|dollar.
+const PRICE_KEY = 'hanbok_trial_price_v';
+const PAID_TRIAL_LABEL = '$1';
+const pickPrice = () => {
+    try {
+        let p = localStorage.getItem(PRICE_KEY);
+        if (p !== 'free' && p !== 'dollar') {
+            p = Math.random() < 0.5 ? 'free' : 'dollar';
+            localStorage.setItem(PRICE_KEY, p);
+        }
+        return p;
+    } catch {
+        return 'free';
     }
 };
 
@@ -79,6 +98,8 @@ export default function CardTrialOffer() {
     const [trigger, setTrigger] = useState('breakdown');
     const [left, setLeft] = useState(null);
     const [variant, setVariant] = useState('timeline');
+    const [priceV, setPriceV] = useState('free');
+    const dollar = priceV === 'dollar';
     // Same sign-up copy right after sign-up, or after the first breakdown of a
     // new account that signed up anywhere else (trigger 'welcome').
     const signup = trigger === 'signup' || trigger === 'welcome';
@@ -105,16 +126,23 @@ export default function CardTrialOffer() {
                 }
                 try { localStorage.setItem(KEY, JSON.stringify({ count: state.count + 1, last: Date.now() })); } catch {}
                 const v = pickVariant(why);
-                track('card_trial_view', { shown: state.count + 1, trigger: why, left: why === 'breakdown' ? lastLeft : undefined, v });
+                const price = why === 'signup' ? pickPrice() : 'free';
+                track('card_trial_view', { shown: state.count + 1, trigger: why, left: why === 'breakdown' ? lastLeft : undefined, v, price });
                 setVariant(v);
+                setPriceV(price);
                 setTrigger(why);
                 setOpen(true);
             };
             timer = setTimeout(tryShow, delay);
         };
-        // After a breakdown, only when the free week is nearly used up
-        // (1 or 2 left): shown cold after any breakdown, 18 of 19 closed it.
+        // After a breakdown (1 or 2 free left, or a new account's first one):
+        // 0 taps in 17 views, Dec 13-20, so off for now. The ask stays right
+        // after sign-up and in the weekly-limit popup. COLD_ASKS = true brings it back.
         const onDone = async () => {
+            if (!COLD_ASKS) {
+                try { sessionStorage.removeItem(WELCOME_KEY); } catch {}
+                return;
+            }
             // A new account's first breakdown, from the welcome sheet: ask now.
             // Sign-ups from a breakdown said yes to this 2 times in 3 (Dec 15-17).
             let welcome = false;
@@ -145,15 +173,16 @@ export default function CardTrialOffer() {
 
     const start = async () => {
         setBusy(true);
-        track('card_trial_click', { days, trigger, v: variant });
+        track('card_trial_click', { days, trigger, v: variant, price: priceV });
         const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, {
-            offer: trigger === 'welcome' ? 'welcomeTrial' : signup ? 'signupTrial' : 'cardTrial',
+            offer: trigger === 'welcome' ? 'welcomeTrial' : signup ? (dollar ? 'signupTrial1' : 'signupTrial') : 'cardTrial',
             where: variant === 'timeline' ? 'sheetTimeline' : 'sheetList',
+            ...(dollar && { paidTrial: true }),
         });
         if (!ok) window.location.href = '/pricing';
     };
     const close = () => {
-        track('card_trial_dismiss', { days, trigger, v: variant });
+        track('card_trial_dismiss', { days, trigger, v: variant, price: priceV });
         setOpen(false);
     };
 
@@ -161,9 +190,9 @@ export default function CardTrialOffer() {
 
     if (variant === 'timeline') {
         const steps = [
-            { icon: 'unlock', when: 'Today', what: 'Plus unlocks: unlimited breakdowns, audio and sentence maps.' },
+            { icon: 'unlock', when: 'Today', what: dollar ? `${PAID_TRIAL_LABEL}, and Plus unlocks: unlimited breakdowns, audio and sentence maps.` : 'Plus unlocks: unlimited breakdowns, audio and sentence maps.' },
             ...(days > REMINDER_DAYS ? [{ icon: 'bell', when: chargeDate(days - REMINDER_DAYS), what: 'We email you a reminder.' }] : []),
-            { icon: 'card', when: chargeDate(days), what: `Plus becomes ${price}. Cancel before then and you pay nothing.` },
+            { icon: 'card', when: chargeDate(days), what: dollar ? `Plus becomes ${price}. Cancel before then and you pay nothing more.` : `Plus becomes ${price}. Cancel before then and you pay nothing.` },
         ];
         return (
             <InterstitialFrame labelledBy="card-trial-title" onClose={close}>
@@ -173,7 +202,7 @@ export default function CardTrialOffer() {
                     <h2 id="card-trial-title" className={styles.title}>
                         {!signup && left
                             ? `${left} free breakdown${left === 1 ? '' : 's'} left this week`
-                            : `Try Plus free for ${days} days`}
+                            : dollar ? `Try Plus for ${days} days for ${PAID_TRIAL_LABEL}` : `Try Plus free for ${days} days`}
                     </h2>
                     <p className={styles.subtitle}>
                         {signup
@@ -199,11 +228,11 @@ export default function CardTrialOffer() {
                     <div className={styles.trialFoot}>
                         <div className={styles.trialDue}>
                             <span>Due today</span>
-                            <b>$0.00</b>
+                            <b>{dollar ? `${PAID_TRIAL_LABEL}.00` : '$0.00'}</b>
                         </div>
                         <div className={styles.actions}>
                             <button type="button" className={styles.primary} onClick={start} disabled={busy}>
-                                {busy ? 'Opening checkout…' : `Start my ${days} free days`}
+                                {busy ? 'Opening checkout…' : dollar ? `Start my ${days} days for ${PAID_TRIAL_LABEL}` : `Start my ${days} free days`}
                             </button>
                             <button type="button" className={styles.secondary} onClick={close}>{signup ? 'Keep the free plan' : 'Not now'}</button>
                         </div>
@@ -221,7 +250,7 @@ export default function CardTrialOffer() {
                 <span className={styles.pill}>{signup ? "You're in" : `${days} days free`}</span>
                 <h2 id="card-trial-title" className={styles.title}>
                     {signup
-                        ? `Want no limit? Try Plus free for ${days} days`
+                        ? (dollar ? `Want no limit? Try Plus for ${days} days for ${PAID_TRIAL_LABEL}` : `Want no limit? Try Plus free for ${days} days`)
                         : left ? `${left} free breakdown${left === 1 ? '' : 's'} left this week` : `Try Plus free for ${days} days`}
                 </h2>
                 <p className={styles.subtitle}>
@@ -233,11 +262,11 @@ export default function CardTrialOffer() {
                     {PERKS.map((perk) => <li key={perk}><span aria-hidden="true">✓</span>{perk}</li>)}
                 </ul>
                 <p className={styles.welcomeTrial}>
-                    $0 today. Then {price} from {chargeDate(days)}, unless you cancel before then.
+                    {dollar ? PAID_TRIAL_LABEL : '$0'} today. Then {price} from {chargeDate(days)}, unless you cancel before then.
                 </p>
                 <div className={styles.actions}>
                     <button type="button" className={styles.primary} onClick={start} disabled={busy} autoFocus>
-                        {busy ? 'Opening checkout…' : `Start my ${days} free days`}
+                        {busy ? 'Opening checkout…' : dollar ? `Start my ${days} days for ${PAID_TRIAL_LABEL}` : `Start my ${days} free days`}
                     </button>
                     <button type="button" className={styles.secondary} onClick={close}>{signup ? 'Keep the free plan' : 'Not now'}</button>
                 </div>

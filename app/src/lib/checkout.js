@@ -72,6 +72,7 @@ export const startCheckout = async (priceId, extra = {}) => {
                 priceId,
                 source: extra.offer || extra.from || (extra.resumed ? 'resume' : undefined),
                 placement: extra.layer || extra.where || undefined,
+                ...(extra.paidTrial === true && { paidTrial: true }),
             }),
             credentials: 'include',
         });
