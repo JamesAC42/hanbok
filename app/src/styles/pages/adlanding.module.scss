@@ -2155,6 +2155,14 @@ $split: 1080px;
     span { display: none; }
 }
 
+.deckEmailStart {
+    display: flex;
+    justify-content: center;
+
+    // The deck sits in a narrow rail on desktop: let the email box fill it.
+    > div { width: 100%; max-width: 360px; }
+}
+
 .deckGoogle {
     min-height: 44px;
     margin-bottom: .6rem;

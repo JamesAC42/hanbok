@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import GoogleSignInButton from '@/components/GoogleSignInButton';
-import { useInAppBrowser } from '@/lib/inAppBrowser';
+import { useInAppBrowser, useGoogleBlocked } from '@/lib/inAppBrowser';
+import EmailStart, { useKeepVariant } from '@/components/auth/EmailStart';
 import { addWord } from '@/api/words';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { queuePendingSave } from '@/lib/pendingSaves';
@@ -16,6 +17,9 @@ import styles from '@/styles/pages/adlanding.module.scss';
 // words: [{ w, en }], first one is the page's word.
 export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_page', spot }) {
     const inApp = useInAppBrowser();
+    const googleBlocked = useGoogleBlocked();
+    // Same test as the Keep card under a breakdown: ask1 buttons, email1 one email box.
+    const v = useKeepVariant();
     const { user } = useAuth();
     const ref = useRef(null);
     const seen = useRef(false);
@@ -27,18 +31,18 @@ export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_pa
         const io = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !seen.current) {
                 seen.current = true;
-                track('phrase_deck_view', { source, spot, signedIn: user ? 1 : 0 });
+                track('phrase_deck_view', { source, spot, signedIn: user ? 1 : 0, v });
                 io.disconnect();
             }
         }, { threshold: 0.5 });
         io.observe(el);
         return () => io.disconnect();
-    }, [source, spot, user]);
+    }, [source, spot, user, v]);
 
     const queue = (method) => {
         // Queue in reverse so the page's word ends up first in the list.
         [...words].reverse().forEach((x) => queuePendingSave({ ko: x.w, en: x.en, lang }));
-        track('phrase_deck_click', { source, spot, method, count: words.length });
+        track('phrase_deck_click', { source, spot, method, count: words.length, v });
     };
 
     const saveAll = async () => {
@@ -78,6 +82,11 @@ export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_pa
                 <button type="button" className={styles.deckButton} onClick={saveAll} disabled={state !== null}>
                     {state === 'saved' ? 'Saved to your flashcards' : state === 'saving' ? 'Saving…' : `Save all ${words.length}`}
                 </button>
+            ) : v === 'email1' ? (
+                <div className={styles.deckEmailStart}>
+                    <EmailStart onQueue={queue} source={source} count={words.length} button={`Keep all ${words.length}`}
+                        google={!googleBlocked && <GoogleSignInButton text="continue_with" prompt={false} emailFallback={false} onSignIn={() => queue('google')} />} />
+                </div>
             ) : (
                 <>
                     <div className={styles.deckGoogle}>

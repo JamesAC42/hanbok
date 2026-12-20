@@ -5,9 +5,8 @@ import GoogleSignInButton from '@/components/GoogleSignInButton';
 import { useInAppBrowser, useGoogleBlocked } from '@/lib/inAppBrowser';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { queuePendingSave } from '@/lib/pendingSaves';
-import { track, getAttribution } from '@/lib/analytics';
-import { useAuth } from '@/contexts/AuthContext';
-import { markNewSignup } from '@/lib/firstBreakdown';
+import { track } from '@/lib/analytics';
+import EmailStart, { useKeepVariant } from '@/components/auth/EmailStart';
 import getFontClass from '@/lib/fontClass';
 import PastLimitNote from '@/components/analysis/PastLimitNote';
 import styles from '@/styles/components/sentenceanalyzer/analysis.module.scss';
@@ -26,91 +25,6 @@ const samePhrase = (phrase, word) => {
 };
 
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-
-// Dec 18 test, 50/50 per visitor: ask1 = Google button + "Sign up with email"
-// link; email1 = one email box that makes the account right there (no password,
-// server/controllers/auth/startEmail.js), Google under it. ?keep= forces one.
-const KEEP_VARIANTS = ['ask1', 'email1'];
-const KEEP_KEY = 'hanbokKeepVariant';
-const useKeepVariant = () => {
-    const [v, setV] = useState('ask1');
-    useEffect(() => {
-        try {
-            const want = new URLSearchParams(window.location.search).get('keep');
-            if (KEEP_VARIANTS.includes(want)) { setV(want); return; }
-            let kept = localStorage.getItem(KEEP_KEY);
-            if (!KEEP_VARIANTS.includes(kept)) {
-                kept = KEEP_VARIANTS[Math.floor(Math.random() * KEEP_VARIANTS.length)];
-                localStorage.setItem(KEEP_KEY, kept);
-            }
-            setV(kept);
-        } catch { /* private mode: the control */ }
-    }, []);
-    return v;
-};
-
-// email1: the account is made from the email alone and they're signed in, so
-// PendingSaves turns the queued words into flashcards straight away.
-function EmailKeep({ onQueue, google, source, count }) {
-    const { fetchSession } = useAuth();
-    const [email, setEmail] = useState('');
-    const [busy, setBusy] = useState(false);
-    const [error, setError] = useState(null); // { message, signIn }
-
-    const submit = async (e) => {
-        e.preventDefault();
-        if (busy) return;
-        setBusy(true);
-        setError(null);
-        onQueue('emailStart');
-        try {
-            const res = await fetch('/api/email-start', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                credentials: 'include',
-                body: JSON.stringify({ email: email.trim(), attribution: getAttribution() }),
-            });
-            const data = await res.json().catch(() => ({}));
-            if (data.success) {
-                track('signup', { method: 'emailLink', v: 'email1', source, count });
-                markNewSignup();
-                await fetchSession?.();
-                return;
-            }
-            track('keep_email_error', { exists: data.exists ? 1 : 0 });
-            setError({ message: data.message || 'Something went wrong. Please try again.', signIn: !!data.exists });
-        } catch {
-            setError({ message: 'Something went wrong. Please try again.' });
-        }
-        setBusy(false);
-    };
-
-    return (
-        <div className={styles.keepEmailForm}>
-            <form onSubmit={submit} data-signup="email-box">
-                <input
-                    type="email"
-                    required
-                    autoComplete="email"
-                    inputMode="email"
-                    placeholder="Your email"
-                    aria-label="Your email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                />
-                <button type="submit" disabled={busy}>{busy ? 'Saving…' : 'Keep my words'}</button>
-            </form>
-            {error && (
-                <p className={styles.keepEmailError} role="alert">
-                    {error.message}{' '}
-                    {error.signIn && <Link href={loginHref(true)} onClick={() => rememberNext()}>Sign in</Link>}
-                </p>
-            )}
-            <p className={styles.keepEmailNote}>No password needed. We&apos;ll send one email to confirm it&apos;s you.</p>
-            {google && <div className={styles.keepEmailOr}><span>or</span>{google}</div>}
-        </div>
-    );
-}
 
 // Right under the breakdown, for a signed-out visitor. A bare "sign up to keep
 // these words" ask got 1 click in 26 views (Dec 13-16), so the card now opens
@@ -267,7 +181,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
                 </div>
                 <div className={styles.phraseKeepActions}>
                     {v === 'email1' ? (
-                        <EmailKeep onQueue={queue} source={source} count={deck.length}
+                        <EmailStart onQueue={queue} source={source} count={deck.length}
                             google={!googleBlocked && <GoogleSignInButton text="continue_with" prompt={false} emailFallback={false} onSignIn={() => queue('google')} />} />
                     ) : (<>
                         <GoogleSignInButton text="signup_with" prompt={false} onSignIn={() => queue('google')} />
@@ -302,7 +216,7 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
             </div>
             <div className={styles.phraseKeepActions}>
                 {v === 'email1' ? (
-                    <EmailKeep onQueue={queue} source={source} count={deck.length}
+                    <EmailStart onQueue={queue} source={source} count={deck.length}
                         google={!googleBlocked && <GoogleSignInButton text="continue_with" prompt={!phrase} emailFallback={false} onSignIn={() => queue('google')} />} />
                 ) : (<>
                     <GoogleSignInButton text="signup_with" prompt={!phrase} onSignIn={() => queue('google')} />
