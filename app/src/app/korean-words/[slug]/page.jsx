@@ -8,6 +8,7 @@ import StickyTry from '@/components/adlanding/StickyTry';
 import { Hero, Reviews, FinalCta } from '@/components/adlanding/LandingParts';
 import { getProof } from '@/lib/proof';
 import { demoFromExamples } from '@/lib/demo';
+import WorkbookCard from '@/components/workbook/WorkbookCard';
 import { wordLists, getWordList, wordListHref } from '@/content/korean-words';
 import { phraseHref } from '@/content/phrases';
 import { sayingHref } from '@/content/how-to-say';
@@ -159,6 +160,7 @@ export default async function WordListPage({ params }) {
 
                             <h2 id="tips">Tips</h2>
                             {list.tips.map((para) => <p key={para}>{para}</p>)}
+                            <WorkbookCard page="korean_words" slug={list.slug} />
                             {japanese && (
                                 <p>Learning Japanese too? See <Link href={jaWordListHref(japanese)}>{japanese.topic.toLowerCase()}</Link>.</p>
                             )}

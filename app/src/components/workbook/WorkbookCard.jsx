@@ -1,0 +1,155 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { useAuth } from '@/contexts/AuthContext';
+import { track } from '@/lib/analytics';
+import styles from './WorkbookCard.module.scss';
+
+// Sale card for the printable K-Drama Korean bundle (four PDFs on Gumroad).
+// Shown on Korean word pages to signed-out visitors only, and only when the
+// server sets WORKBOOK_URL (/api/workbook-config). The countdown runs to the
+// real end of the launch price (WORKBOOK_SALE_END) and never restarts; after
+// it the card shows the full price with no clock.
+const LAUNCH = 9;
+const FULL = 19;
+const SEPARATELY = 42;
+const ITEMS = [
+    ['K-Drama Korean workbook (70 pages)', 19],
+    ['Hangul writing practice pack', 9],
+    ['90 printable flashcards', 9],
+    ["Who's who wall chart", 5],
+];
+
+let configPromise;
+const loadConfig = () => {
+    if (!configPromise) {
+        configPromise = fetch('/api/workbook-config')
+            .then((r) => (r.ok ? r.json() : null))
+            .catch(() => null);
+    }
+    return configPromise;
+};
+
+const left = (end, now) => {
+    const ms = Math.max(0, end - now);
+    const m = Math.floor(ms / 60000);
+    return { d: Math.floor(m / 1440), h: Math.floor(m / 60) % 24, m: m % 60, s: Math.floor(ms / 1000) % 60 };
+};
+
+const withUtm = (url, slug) => {
+    try {
+        const u = new URL(url);
+        u.searchParams.set('utm_source', 'hanbok');
+        u.searchParams.set('utm_medium', 'card');
+        u.searchParams.set('utm_campaign', 'kdrama_wb');
+        u.searchParams.set('utm_content', slug);
+        return u.toString();
+    } catch {
+        return url;
+    }
+};
+
+export default function WorkbookCard({ page, slug }) {
+    const { user, loading } = useAuth();
+    const [config, setConfig] = useState(null);
+    const [now, setNow] = useState(null);
+    const ref = useRef(null);
+    const seen = useRef(false);
+
+    useEffect(() => {
+        let alive = true;
+        loadConfig().then((c) => { if (alive) setConfig(c); });
+        return () => { alive = false; };
+    }, []);
+
+    const end = config?.saleEnd ? Date.parse(config.saleEnd) : 0;
+    const onSale = now != null && end > now;
+
+    useEffect(() => {
+        setNow(Date.now());
+        if (!end) return undefined;
+        const id = setInterval(() => setNow(Date.now()), 1000);
+        return () => clearInterval(id);
+    }, [end]);
+
+    const show = !loading && !user && config?.url && now != null;
+
+    useEffect(() => {
+        const el = ref.current;
+        if (!show || !el || !('IntersectionObserver' in window)) return undefined;
+        const io = new IntersectionObserver(([entry]) => {
+            if (entry.isIntersecting && !seen.current) {
+                seen.current = true;
+                track('workbook_card_view', { page, slug, sale: onSale ? 1 : 0 });
+                io.disconnect();
+            }
+        }, { threshold: 0.5 });
+        io.observe(el);
+        return () => io.disconnect();
+    }, [show, page, slug, onSale]);
+
+    if (!show) return null;
+
+    const price = onSale ? LAUNCH : FULL;
+    const t = onSale ? left(end, now) : null;
+    const href = withUtm(config.url, slug);
+    const off = Math.round((1 - LAUNCH / SEPARATELY) * 100);
+
+    return (
+        <aside ref={ref} className={styles.card} aria-label="Printable workbook">
+            <div className={styles.top}>
+                <span>{onSale ? 'New Year launch sale' : 'Printable workbook'}</span>
+                {onSale && (
+                    <span className={styles.clock} role="timer" aria-label={`Sale ends in ${t.d} days ${t.h} hours ${t.m} minutes`}>
+                        Ends in
+                        {t.d > 0 && <span>{t.d}d</span>}
+                        <span>{t.h}h</span>
+                        <span>{t.m}m</span>
+                        {t.d === 0 && <span>{t.s}s</span>}
+                    </span>
+                )}
+            </div>
+            <div className={styles.body}>
+                <div className={styles.stack} aria-hidden="true">
+                    <img src="/images/workbook/page-1.webp" alt="" width="360" height="466" loading="lazy" />
+                    <img src="/images/workbook/page-16.webp" alt="" width="360" height="466" loading="lazy" />
+                    <img src="/images/workbook/page-7.webp" alt="" width="360" height="466" loading="lazy" />
+                </div>
+                <div>
+                    <p className={styles.title}>
+                        Print the 90 K-drama words.{onSale && <> <em>{off}% off.</em></>}
+                    </p>
+                    <ul className={styles.items}>
+                        {ITEMS.map(([name, usd]) => (
+                            <li key={name}><span>{name}</span><s>${usd}</s></li>
+                        ))}
+                    </ul>
+                    <div className={styles.price}>
+                        <span className={styles.now}>${price}</span>
+                        {onSale ? (
+                            <>
+                                <span className={styles.was}>${SEPARATELY}</span>
+                                <span className={styles.save}>Save ${SEPARATELY - LAUNCH}</span>
+                            </>
+                        ) : (
+                            <span className={styles.separately}>Bought separately: <s>${SEPARATELY}</s></span>
+                        )}
+                    </div>
+                    <a
+                        className={styles.button}
+                        href={href}
+                        target="_blank"
+                        rel="noopener"
+                        onClick={() => track('workbook_card_click', { page, slug, sale: onSale ? 1 : 0 })}
+                    >
+                        Get all four for ${price}
+                    </a>
+                    <p className={styles.fine}>
+                        {onSale
+                            ? `$${SEPARATELY} is the price of the four PDFs bought one by one. The launch price ends Jan 5 at midnight ET, then the set is $${FULL}. Instant download.`
+                            : `$${SEPARATELY} is the price of the four PDFs bought one by one. Instant download.`}
+                    </p>
+                </div>
+            </div>
+        </aside>
+    );
+}
