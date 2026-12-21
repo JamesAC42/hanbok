@@ -12,6 +12,7 @@ import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
 import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
 import { jaWordLists, jaWordListHref } from '@/content/japanese-words';
 import { zhSayings, zhSayingHref } from '@/content/chinese-how-to-say';
+import { zhPhrases, zhPhraseHref } from '@/content/chinese-phrases';
 import { updates } from '@/content/updates';
 import { competitors, compareHref, CHECKED } from '@/content/compare';
 
@@ -34,6 +35,8 @@ const STATIC_PAGES = [
     { path: '/japanese/grammar', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/japanese/phrases', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/japanese/how-to-say', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/chinese/how-to-say', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/chinese/phrases', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/japanese-words', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/hangeul', changeFrequency: 'monthly', priority: 0.7 },
     { path: '/pricing', changeFrequency: 'monthly', priority: 0.7 },
@@ -129,6 +132,12 @@ export default async function sitemap() {
         priority: 0.7,
     }));
 
+    const zhPhrasePages = zhPhrases.map((p) => ({
+        url: `${SITE_URL}${zhPhraseHref(p)}`,
+        changeFrequency: 'monthly',
+        priority: 0.7,
+    }));
+
     const jaWordListPages = jaWordLists.map((l) => ({
         url: `${SITE_URL}${jaWordListHref(l)}`,
         changeFrequency: 'monthly',
@@ -149,5 +158,5 @@ export default async function sitemap() {
         priority: 0.4,
     }));
 
-    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...jaSayingPages, ...jaWordListPages, ...zhSayingPages, ...comparePages, ...posts, ...songs];
+    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...jaSayingPages, ...jaWordListPages, ...zhSayingPages, ...zhPhrasePages, ...comparePages, ...posts, ...songs];
 }

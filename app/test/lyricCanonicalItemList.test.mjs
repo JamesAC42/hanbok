@@ -133,6 +133,7 @@ test('hub indexes emit ItemList from the same hrefs they render', () => {
         ['src/app/grammar/page.jsx', 'patternHref', 'Korean grammar patterns', '/grammar'],
         ['src/app/japanese/grammar/page.jsx', 'jaPatternHref', 'Japanese grammar list', '/japanese/grammar'],
         ['src/app/japanese/phrases/page.jsx', 'jaPhraseHref', 'Hanbok Japanese words', '/japanese/phrases'],
+        ['src/app/chinese/phrases/page.jsx', 'zhPhraseHref', 'Hanbok Chinese words', '/chinese/phrases'],
         ['src/app/korean-words/page.jsx', 'wordListHref', 'Korean word lists', '/korean-words'],
         ['src/app/learn/page.jsx', '/learn/${item.slug}', 'Korean grammar guides', '/learn'],
     ];
