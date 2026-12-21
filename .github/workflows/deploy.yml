@@ -18,11 +18,6 @@ on:
         description: Branch, tag or commit SHA to deploy
         default: main
 
-# Deploys run one at a time, in order; a newer push waits for the current one.
-concurrency:
-  group: deploy-production
-  cancel-in-progress: false
-
 jobs:
   deploy:
     # Once DEPLOY_MODE is "docker", deploy-docker.yml deploys instead.
@@ -33,6 +28,14 @@ jobs:
     runs-on: ubuntu-latest
     environment: production
     timeout-minutes: 20
+    # Deploys run one at a time; a newer push waits for the current one. This
+    # sits on the job, not the workflow, so that while DEPLOY_MODE is "docker"
+    # this workflow's skipped runs don't hold a place in the deploy-production
+    # queue. GitHub keeps one pending run per group, so on Dec 21 2026 a
+    # skipped run here cancelled the queued Docker deploy of PR #334.
+    concurrency:
+      group: deploy-production
+      cancel-in-progress: false
     steps:
       - name: Resolve commit
         id: commit
