@@ -63,6 +63,10 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
         { type: 'promo_click', userId: 1, at: from, meta: { where: 'analysis' } },
         { type: 'promo_click', userId: 1, at: from, meta: { where: 'analysis' } },
         { type: 'announcement_view', userId: 5, at: from },
+        // Continue on a result: pressed twice by one person, once by another.
+        { type: 'next_click', userId: 1, setId: 'set-aaaa', at: from, meta: { n: 1, where: 'result' } },
+        { type: 'next_click', userId: 1, setId: 'set-aaaa', at: from, meta: { n: 2, where: 'result' } },
+        { type: 'next_click', userId: 2, setId: 'set-cccc', at: from, meta: { n: 1, where: 'revealed' } },
     ];
     const users = [{ userId: 1, name: 'Ana', tier: 2 }, { userId: 2, name: 'Bo', tier: 2 }, { userId: 3, name: 'Cy', tier: 0 }];
     const out = summarizeCompose({ answers, sets, events, users, firstTier: new Map([[1, 0], [2, 2]]), from, to });
@@ -122,6 +126,9 @@ test('summarizeCompose counts people, finished sets, drop-off and returning writ
     assert.strictEqual(snap.problems.startsInstant, 1);
     assert.deepStrictEqual(snap.problems.mic, { starts: 3, heard: 1, empty: 1, failed: 1, blocked: 0 });
     assert.strictEqual(snap.limitPeople, 1);
+    assert.deepStrictEqual(snap.dropOff.slice(0, 2), [{ key: '1', sets: 3 }, { key: '2', sets: 2 }]);
+    assert.deepStrictEqual(snap.nextClicks, { key: 'next_click', uses: 3, people: 2 });
+    assert.strictEqual(snapshotFrom(summarizeCompose({ answers: [], sets: [], events: [], from, to })).nextClicks.uses, 0);
     assert.strictEqual(snap.upgradeClicks, 1);
     assert.deepStrictEqual(snap.byPlan.find((r) => r.plan === 'Free'), { plan: 'Free', people: 1, answers: 10 });
     assert.strictEqual(JSON.stringify(snap).includes('Ana'), false);
@@ -143,6 +150,7 @@ test('summarizeCompose handles an empty period', () => {
 
 test('compose events keep known types and safe fields only', () => {
     assert.strictEqual(cleanEvent({ type: 'made_up' }), null);
+    assert.deepStrictEqual(cleanEvent({ type: 'next_click', meta: { n: 1, where: 'result' } }).meta, { n: 1, where: 'result' });
     const doc = cleanEvent({ type: 'why_try', userId: 7, tier: 0, setId: 'AbC_123-xyz', meta: { pick: 'right', secret: 'x', ms: 12 } });
     assert.strictEqual(doc.userId, 7);
     assert.strictEqual(doc.setId, 'AbC_123-xyz');

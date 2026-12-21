@@ -78,6 +78,12 @@ Moving the card up worked: 24 people saw it in five days and 5 sent an answer. B
 - Home shows it under the greeting as the same card (`where=home_daily`, "Not now" hides it for 16 hours via `localStorage.composeDailyHiddenAt`).
 - An answer to a sentence from the open set rides in `sessionStorage.composeTry` with `promptId` and `setId`. The Compose page opens that set at that sentence and grades it (`continueWith`), logging `resume_click` with `where=home_daily`. If the set was closed or the sentence answered in the meantime, nothing is graded and the page opens as usual.
 
+### The next sentence on a result (Dec 21)
+
+In the week to Dec 21, 8 people wrote 14 answers and most stopped after their first grade (median 1), though Continue was on screen. The same thing happened to the Home card while it was only a button, so a result now shows the sentence that comes next on a row above Try again and Continue (`NextUp` in `app/src/app/compose/page.jsx`). While that sentence is still being written the row says so. The last sentence of a set has no row.
+
+Continue now logs `next_click` (`meta.n` is the sentence they were on, `meta.where` is `result` or `revealed`). The daily snapshot carries `dropOff` (sets with at least N sentences done), `endings` and `nextClicks`, so the step from the first sentence to the second can be read without the admin tab.
+
 ## Saying an answer out loud
 
 On Dec 3 and 4 the mic was started 16 times by at most three people and none of them sent an answer. Dictation itself works in Chrome (tested end to end with a fake microphone), so two things changed and three are now counted:
