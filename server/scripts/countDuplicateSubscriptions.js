@@ -3,10 +3,39 @@
 // are joined when they share a Stripe customer, an email, or a Hanbok account.
 // Also lists yearly plans by the price they renew at.
 //   docker compose exec -T api node scripts/countDuplicateSubscriptions.js
+// or, before it ships, piped from GitHub: curl -fsSL <raw url> | docker compose exec -T api node -
 // Prints counts only. Add --list to also print emails, to your terminal only.
 require('dotenv').config();
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
-const { groupByPerson } = require('../utils/duplicateSubscriptions');
+// Same grouping as utils/duplicateSubscriptions.js, copied so the script also
+// runs piped in (node -) on a server that doesn't have that file yet.
+const customerIdOf = (sub) => (typeof sub.customer === 'string' ? sub.customer : sub.customer?.id) || null;
+const emailOf = (sub) => (sub.customer && typeof sub.customer === 'object' && sub.customer.email ? sub.customer.email.toLowerCase() : null);
+
+// userIdBySubscription: Map of subscription id -> Hanbok userId, when known.
+const groupByPerson = (subs, userIdBySubscription = new Map()) => {
+    const parent = new Map();
+    const find = (k) => { while (parent.get(k) !== k) { parent.set(k, parent.get(parent.get(k))); k = parent.get(k); } return k; };
+    const add = (k) => { if (!parent.has(k)) parent.set(k, k); };
+    const join = (a, b) => { add(a); add(b); const ra = find(a); const rb = find(b); if (ra !== rb) parent.set(ra, rb); };
+    for (const sub of subs) {
+        const own = `s:${sub.id}`;
+        add(own);
+        const customer = customerIdOf(sub);
+        const email = emailOf(sub);
+        const userId = userIdBySubscription.get(sub.id);
+        if (customer) join(own, `c:${customer}`);
+        if (email) join(own, `e:${email}`);
+        if (userId !== undefined && userId !== null) join(own, `u:${userId}`);
+    }
+    const groups = new Map();
+    for (const sub of subs) {
+        const root = find(`s:${sub.id}`);
+        groups.set(root, [...(groups.get(root) || []), sub]);
+    }
+    return [...groups.values()];
+};
+
 
 const LIVE = new Set(['active', 'trialing', 'past_due']);
 const dollars = (cents) => `$${((cents || 0) / 100).toFixed(2)}`;
