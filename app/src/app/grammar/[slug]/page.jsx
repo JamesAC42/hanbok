@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { topikLevelHref, hasLevelPage } from '@/content/topik';
 import PopularSayings from '@/components/phrases/PopularSayings';
 import PopularWords from '@/components/phrases/PopularWords';
 import { Suspense } from 'react';
@@ -67,7 +68,7 @@ export default async function GrammarPatternPage({ params }) {
             url,
             inLanguage: 'en',
             about: { '@type': 'Thing', name: `Korean grammar ${g.form}` },
-            educationalLevel: g.level,
+            educationalLevel: g.topik ? `${g.level} (TOPIK ${g.topik})` : g.level,
             publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
         },
         g.faq?.length && {
@@ -94,6 +95,7 @@ export default async function GrammarPatternPage({ params }) {
                             <p className={al.phraseMeaning}>{g.meaning}</p>
                             <div className={al.phraseMeta}>
                                 <span className={al.register}>{g.level}{category ? ` · ${category.title}` : ''}</span>
+                                {g.topik && <Link href={hasLevelPage(g.topik) ? topikLevelHref(g.topik) : `/topik-grammar#level-${g.topik}`} className={al.register}>TOPIK level {g.topik}</Link>}
                             </div>
                         </>
                     )}
