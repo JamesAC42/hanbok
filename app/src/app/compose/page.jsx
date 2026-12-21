@@ -119,6 +119,18 @@ function TypingTip({ lang }) {
     );
 }
 
+// The sentence that comes after this one, shown above Continue on a result.
+// A real sentence to write pulls people on more than a bare button does.
+function NextUp({ prompt, writing }) {
+    if (!prompt && !writing) return null;
+    return (
+        <p className={styles.nextUp}>
+            <span className={styles.label}>Next</span>
+            {prompt ? <span className={styles.nextUpText}>{prompt.native}</span> : <span className={styles.nextUpWait}>Writing your next sentence…</span>}
+        </p>
+    );
+}
+
 function ResumeCard({ set, onResume, onDrop }) {
     const answered = set.items.filter((it) => it.attempts.length).length;
     const next = set.items.find((it) => !it.attempts.length && !it.revealed);
@@ -365,6 +377,7 @@ export default function ComposePage() {
     };
 
     const next = () => {
+        composeEvent('next_click', { n: index + 1, where: stage === 'revealed' ? 'revealed' : 'result' }, setId);
         setRetry('');
         setError(null);
         if (index + 1 < items.length) { setIndex(index + 1); setStage('answer'); return; }
@@ -382,6 +395,7 @@ export default function ComposePage() {
     const pickSource = (s) => { if (s !== source) composeEvent('source_pick', { source: s }); setSource(s); store('composeSource', s); };
 
     const inSet = ['answer', 'grading', 'result', 'revealed', 'waiting'].includes(stage) && (item || stage === 'waiting');
+    const upNext = items[index + 1]?.prompt || null;
     const total = Math.max(items.length, streaming ? (source === 'grammar' ? items.length + 1 : 8) : items.length);
 
     return (
@@ -513,6 +527,7 @@ export default function ComposePage() {
                                 </section>
                                 <ComposeResult attempt={current} language={lang} prompt={item.prompt} />
                                 <div className={styles.footer}>
+                                    <NextUp prompt={upNext} writing={streaming && !upNext} />
                                     <button type="button" className={styles.ghostBtn} onClick={tryAgain}>Try again</button>
                                     <span className={styles.footerNote}>{allowance ? `${allowance.left} graded answers left` : ''}</span>
                                     <button type="button" className={styles.checkBtn} data-tone="und" onClick={next} autoFocus>
@@ -534,6 +549,7 @@ export default function ComposePage() {
                                     <small>No grade used. It will come back in a later set.</small>
                                 </section>
                                 <div className={styles.footer}>
+                                    <NextUp prompt={upNext} writing={streaming && !upNext} />
                                     <button type="button" className={styles.ghostBtn} onClick={() => { composeEvent('try_after_reveal', {}, setId); setStage('answer'); }}>Try it now</button>
                                     <span />
                                     <button type="button" className={styles.checkBtn} data-tone="und" onClick={next}>

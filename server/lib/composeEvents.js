@@ -33,6 +33,7 @@ const EVENT_TYPES = {
     mic_denied: 'practice',
     mic_text: 'practice', // what they said came back as text, meta.n: characters
     mic_failed: 'practice', // meta.reason: empty (no words heard) | error
+    next_click: 'practice', // Continue on a result. meta.n: the sentence they were on, meta.where: result | revealed
     try_again: 'practice',
     try_after_reveal: 'practice',
     close_set: 'practice', // meta.n: sentences done when they pressed X

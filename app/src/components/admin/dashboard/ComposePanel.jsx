@@ -39,6 +39,7 @@ const LABELS = {
     mic_text: 'Said an answer and got it as text',
     mic_failed: 'Said an answer and got nothing back',
     mic_denied: 'Blocked the microphone',
+    next_click: 'Pressed Continue on a result',
     try_again: 'Tried a graded sentence again',
     try_after_reveal: 'Tried after seeing the answer',
     close_set: 'Closed a set with X',

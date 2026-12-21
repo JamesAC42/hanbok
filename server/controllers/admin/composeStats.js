@@ -456,6 +456,11 @@ const snapshotFrom = (c) => ({
     funnel: c.funnel.map((f) => ({ key: f.key, people: f.people })),
     byPlan: c.splits.plan.map((r) => ({ plan: r.key, people: r.people, answers: r.answers })),
     free: c.money.free,
+    // How far sets get: sets with at least N sentences done, N from 1. The step from 1 to 2 is where most stop.
+    dropOff: c.dropOff,
+    endings: c.endings,
+    // Continue presses on a result, against the answers that could have led to one.
+    nextClicks: c.practice.find((r) => r.key === 'next_click') || { key: 'next_click', uses: 0, people: 0 },
     // Where people meet Compose: seen and pressed, per entry point.
     entry: c.found.entry,
     arrivedFrom: c.found.from,
