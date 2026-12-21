@@ -1,0 +1,91 @@
+@import '../../styles/variables.module.scss';
+
+.tool {
+    @include bp-card;
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--bp-line);
+    padding: 1rem;
+    text-align: left;
+    @media (min-width: 900px) { padding: 1.5rem; }
+}
+
+.label { @include bp-label; display: block; margin: 0 0 .4rem; }
+
+.input {
+    @include bp-input;
+    width: 100%;
+    min-height: 5.5rem;
+    resize: vertical;
+    font-family: var(--font-kr-sans);
+    font-size: 1.25rem;
+    line-height: 1.5;
+}
+
+.samples {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    margin: .6rem 0 1rem;
+    button {
+        @include bp-pill;
+        cursor: pointer;
+        font-family: var(--font-kr-sans);
+        font-size: .9rem;
+    }
+}
+
+.out {
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--bp-read) 9%, var(--bp-card));
+    padding: .9rem 1rem;
+    min-height: 3.5rem;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1.5;
+    color: var(--foreground);
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.empty { color: var(--bp-ink2); font-weight: 500; font-size: 1rem; }
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: .8rem;
+}
+
+.copy { @include bp-press-ghost; font-size: .85rem; padding: .7rem 1rem; }
+.mean { @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 4px); font-size: .85rem; padding: .7rem 1rem; flex: 1 1 auto; }
+.fine { font-size: .8rem; color: var(--bp-ink2); margin: .7rem 0 0; }
+
+// Page sections (korean-romanizer/page.jsx)
+.changes {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .6rem;
+    @media (min-width: 700px) { grid-template-columns: 1fr 1fr; }
+    li { @include bp-card; padding: .8rem 1rem; display: flex; flex-direction: column; gap: .15rem; }
+    b { font-family: var(--font-kr-sans); font-size: 1.2rem; }
+    span { font-weight: 700; color: var(--bp-ink2); font-size: .9rem; }
+    small { font-size: .9rem; }
+}
+
+.letters {
+    list-style: none;
+    margin: .6rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(5.2rem, 1fr));
+    gap: .45rem;
+    li { @include bp-card; border-radius: 14px; padding: .5rem; text-align: center; display: flex; flex-direction: column; }
+    b { font-family: var(--font-kr-sans); font-size: 1.5rem; line-height: 1.2; }
+    span { font-family: var(--font-display); font-weight: 700; font-size: .85rem; color: var(--bp-ink2); }
+}
+
+.sub { margin: 1.5rem 0 .2rem; font-family: var(--font-lilita); font-weight: 400; font-size: 1.3rem; }
+.wrap { max-width: 52rem; margin: 0 auto; }
