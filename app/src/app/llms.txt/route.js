@@ -45,6 +45,7 @@ export function GET() {
         link('Chinese sentence analyzer', '/chinese-sentence-analyzer', 'paste a Chinese sentence and get a word-by-word breakdown with pinyin, grammar, translation and audio'),
         link('Korean romanizer', '/korean-romanizer', 'type Korean and get it in English letters (Revised Romanization, sound changes applied), free with no sign-up'),
         link('Korean photo translator', '/korean-photo-translator', 'upload a photo or screenshot with Korean in it and get the text, a translation and a word-by-word breakdown'),
+        link('Japanese manga translator', '/japanese-manga-translator', 'upload a manga page or anime screenshot and get the Japanese text with furigana, a translation and a word-by-word breakdown'),
         link('Analyzer (Korean, Japanese, Chinese)', '/analyze'),
         link('K-pop lyrics broken down line by line', '/lyrics', 'popular songs with every line analyzed, plus key words and grammar for each song'),
         link('Hangeul (Korean alphabet)', '/hangeul'),
