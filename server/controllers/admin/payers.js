@@ -2,7 +2,7 @@
 // subscription, next to how the recent signups behave, so the snapshot can
 // answer "what do our payers have in common". No names, emails or ids leave
 // here: rows carry months, counts and categories only.
-const { getStripe, listAll, payingAt, NEVER_PAYING, planOf } = require('./revenue');
+const { getStripe, listAll, payingAt, NEVER_PAYING, planOf, subscriptionMonthly } = require('./revenue');
 
 const DAY = 24 * 60 * 60 * 1000;
 const MAX_SUBSCRIPTIONS = 3000;
@@ -26,6 +26,18 @@ const everPaid = (sub, now) => {
     const trialEnd = sub.trial_end ? sub.trial_end * 1000 : 0;
     return start <= now && trialEnd < end;
 };
+
+// Where a payer first came from, in one label: the ad or link tag, else the
+// site that sent them, else what they said on the "how did you hear" card.
+// 'untracked' = signed up before sign-ups recorded any of these.
+const firstTouchOf = (attribution) => attribution?.utm_source
+    || hostOf(attribution?.referrer)
+    || (attribution?.heardFrom ? `said:${attribution.heardFrom}` : null)
+    || (attribution ? 'direct' : 'untracked');
+
+// New payers in the last RECENT_DAYS, with the exact day they first paid, so
+// the scorecard can count payers per day and week and their average price.
+const RECENT_DAYS = 35;
 
 const firstPaidAt = (sub) => Math.max((sub.start_date || sub.created) * 1000, sub.trial_end ? sub.trial_end * 1000 : 0);
 
@@ -57,6 +69,9 @@ const payersFrom = ({ people, cohorts, recent, now }) => {
             language: p.language || null,
             heardFrom: p.heardFrom || null,
             source: p.source || null,
+            campaign: p.campaign || null,
+            content: p.content || null,
+            firstTouch: p.firstTouch || 'untracked',
             button: p.button || null,
             country: p.country || null,
             coupon: !!p.coupon,
@@ -71,11 +86,29 @@ const payersFrom = ({ people, cohorts, recent, now }) => {
         country: countBy(list, 'country'),
         heardFrom: countBy(list, 'heardFrom'),
         source: countBy(list, 'source'),
+        firstTouch: countBy(list, 'firstTouch'),
         button: countBy(list, 'button'),
         plan: countBy(list, 'plan'),
     });
+    const recentPayers = people
+        .filter((p) => p.firstPaidAt >= now - RECENT_DAYS * DAY && p.firstPaidAt <= now)
+        .sort((a, b) => b.firstPaidAt - a.firstPaidAt)
+        .map((p) => ({
+            firstPaidAt: new Date(p.firstPaidAt),
+            plan: p.plan,
+            monthly: p.monthly ?? null,
+            fromTrial: !!p.fromTrial,
+            firstTouch: p.firstTouch || 'untracked',
+            source: p.source || null,
+            campaign: p.campaign || null,
+            content: p.content || null,
+            heardFrom: p.heardFrom || null,
+            button: p.button || null,
+        }));
     return {
         generatedAt: new Date(now),
+        // Everyone who first paid in the last 35 days, newest first (no names).
+        recentPayers,
         payingNow: summary(current),
         everPaid: summary(rows),
         rows,
@@ -155,6 +188,11 @@ const buildPayers = async (db, { now = Date.now(), recentSince = new Date('2026-
             language: usage.language || null,
             heardFrom: user?.attribution?.heardFrom || null,
             source: sourceOf(user?.attribution),
+            campaign: user?.attribution?.utm_campaign || null,
+            content: user?.attribution?.utm_content || null,
+            firstTouch: user ? firstTouchOf(user.attribution) : 'untracked',
+            monthly: Math.round(subscriptionMonthly(first)),
+            fromTrial: !!first.trial_end && first.trial_end > (first.start_date || first.created) + 60,
             // The button that started this subscription's checkout (createCheckoutSession tags)
             button: first.metadata?.checkoutSource
                 ? [first.metadata.checkoutSource, first.metadata.checkoutPlacement].filter(Boolean).join(':')
@@ -186,4 +224,4 @@ const buildPayers = async (db, { now = Date.now(), recentSince = new Date('2026-
     return { available: true, ...payersFrom({ people, cohorts, recent: { since: recentSince, users: recentUsers }, now }) };
 };
 
-module.exports = { buildPayers, payersFrom, everPaid };
+module.exports = { buildPayers, payersFrom, everPaid, firstTouchOf };

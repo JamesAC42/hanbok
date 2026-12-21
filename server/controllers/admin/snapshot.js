@@ -115,6 +115,56 @@ const trafficFrom = (traffic) => ({
     likelyBots: traffic.likelyBots || null,
 });
 
+// The plan's scorecard (Dec 21): day by day in New York time, which is the
+// time James reads it in, so the 9 AM line can say what happened yesterday.
+const SCORECARD_TZ = 'America/New_York';
+const SCORECARD_DAYS = 14;
+const dayIn = (date, tz) => new Intl.DateTimeFormat('en-CA', { timeZone: tz, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(date));
+
+// Pure part, for tests. signupDays: [{ day, signups }] already in SCORECARD_TZ;
+// trialStarts: card trials (revenue events of type 'trial'); recentPayers:
+// payers.recentPayers. Only counts, plans and prices: no names or ids.
+const scorecardFrom = ({ now, signupDays = [], trialStarts = [], recentPayers = [] }) => {
+    const days = [];
+    for (let i = SCORECARD_DAYS - 1; i >= 0; i -= 1) days.push(dayIn(now.getTime() - i * DAY, SCORECARD_TZ));
+    const signupsOn = new Map(signupDays.map((row) => [row.day, row.signups]));
+    const byDay = days.map((day) => {
+        const trials = trialStarts.filter((t) => dayIn(t.at, SCORECARD_TZ) === day);
+        const payers = recentPayers.filter((p) => dayIn(p.firstPaidAt, SCORECARD_TZ) === day);
+        return {
+            day,
+            signups: signupsOn.get(day) || 0,
+            cardTrials: trials.length,
+            newPayers: payers.length,
+            newPayersFromTrial: payers.filter((p) => p.fromTrial).length,
+            newPayerMonthly: payers.reduce((sum, p) => sum + (p.monthly || 0), 0),
+        };
+    });
+    // The last 7 whole days (yesterday and the 6 before it).
+    const week = byDay.slice(-8, -1);
+    const sum = (key) => week.reduce((total, row) => total + row[key], 0);
+    const newPayers = sum('newPayers');
+    return {
+        tz: SCORECARD_TZ,
+        today: byDay[byDay.length - 1].day,
+        days: byDay,
+        last7: {
+            from: week[0].day,
+            to: week[week.length - 1].day,
+            signups: sum('signups'),
+            cardTrials: sum('cardTrials'),
+            newPayers,
+            // Average monthly price of new payers, in cents (yearly plans / 12).
+            avgNewPayerMonthly: newPayers ? Math.round(sum('newPayerMonthly') / newPayers) : null,
+        },
+    };
+};
+
+const buildSignupDays = async (db, now) => db.collection('users').aggregate([
+    { $match: { dateCreated: { $gte: new Date(now.getTime() - (SCORECARD_DAYS + 1) * DAY), $lt: now } } },
+    { $group: { _id: { $dateToString: { format: '%Y-%m-%d', date: '$dateCreated', timezone: SCORECARD_TZ } }, signups: { $sum: 1 } } },
+]).toArray().then((rows) => rows.map((row) => ({ day: row._id, signups: row.signups })));
+
 // Signups in the last 30 days by where they came from, with how many now pay.
 const buildChannels = async (db, now) => {
     const rows = await db.collection('users').aggregate([
@@ -313,6 +363,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         section('app', appRows()),
         section('lifetime', buildLifetime(db)),
     ]);
+    const signupDays = await section('signupDays', buildSignupDays(db, now));
     const emails = await section('emails', buildEmails(db, now));
     const onboarding = await section('onboarding', buildOnboarding(db, now));
     const appFrom = (days) => {
@@ -345,6 +396,13 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
             '30d': trafficMonth ? trafficFrom(trafficMonth) : null,
         } : { available: false, reason: 'not_configured' },
         channels30d: channels,
+        // Day-by-day sign-ups, card trials and new payers in New York time, and the last 7 days.
+        scorecard: signupDays && revenueMonth?.available && payers?.available ? scorecardFrom({
+            now,
+            signupDays,
+            trialStarts: (revenueMonth.events || []).filter((e) => e.type === 'trial').map((e) => ({ at: e.at })),
+            recentPayers: payers.recentPayers || [],
+        }) : null,
         autoTrials,
         usageDepth,
         payers,
@@ -411,4 +469,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding };
