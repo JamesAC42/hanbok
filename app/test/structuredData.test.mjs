@@ -1,3 +1,4 @@
+import { FREE_WEEKLY } from '../src/lib/freePlan.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -106,7 +107,8 @@ test('plan offers keep the free price and add Basic and Plus monthly and yearly 
     for (const feature of PLAN_FEATURES.plus) assert.equal(offers[3].description.includes(feature), true);
 
     const pricingPage = read('src/app/pricing/page.jsx');
-    const english = read('src/translations/en.js');
+    // en.js writes the free limit as ${FREE_WEEKLY}: compare with the number filled in.
+    const english = read('src/translations/en.js').replaceAll('${FREE_WEEKLY}', String(FREE_WEEKLY));
     for (const feature of [...PLAN_FEATURES.free, ...PLAN_FEATURES.basic, ...PLAN_FEATURES.plus]) {
         assert.equal(pricingPage.includes(feature) || english.includes(feature), true, feature);
     }

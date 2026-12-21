@@ -271,7 +271,7 @@ export const en = {
         // Plan features
         features: {
             free: {
-                analyses: '5 sentence analyses/week',
+                analyses: `${FREE_WEEKLY} sentence analyses/week`,
                 conversations: 'Limited AI conversations',
                 limitations: 'Limited dictionary access',
                 support: 'Community support'
@@ -513,7 +513,7 @@ export const en = {
         viewPricing: 'View Pricing',
         maybeLater: 'Maybe Later',
         sentenceAnalysesTitle: 'Weekly Sentence Analysis Limit Reached',
-        sentenceAnalysesMessage: 'You have used all 5 of your free weekly sentence analyses. Get unlimited analyses for only $4/month, or purchase an additional 100 analyses for just $1.',
+        sentenceAnalysesMessage: `You have used all ${FREE_WEEKLY} of your free weekly sentence analyses. Get unlimited analyses for only $4/month, or purchase an additional 100 analyses for just $1.`,
         firstFiveUsedTitle: 'Weekly Sentence Analysis Usage',
         firstFiveUsedMessage: 'You have used 5 out of your 10 free weekly sentence analyses. Get unlimited analyses for only $4/month, or purchase an additional 100 analyses for just $1.',
         fifteenRemainingTitle: 'Weekly Sentence Analysis Update',

@@ -1,3 +1,4 @@
+import { FREE_WEEKLY } from './freePlan.js';
 // List prices in USD, shared by the pricing page and the plans popup.
 export const PLAN_PRICES = {
     basic: {
@@ -15,7 +16,7 @@ export const PLAN_PRICES = {
 // (those keys are not in the translation files). Offer descriptions join these.
 export const PLAN_FEATURES = {
     free: [
-        '5 sentence analyses/week',
+        `${FREE_WEEKLY} sentence analyses/week`,
         'Limited AI conversations',
         'Limited dictionary access',
         'Save 20 grammar points, 5 practice questions a day',

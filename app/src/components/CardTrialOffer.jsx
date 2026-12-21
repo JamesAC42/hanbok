@@ -19,6 +19,10 @@ const KEY = 'hanbok_card_trial_offer';
 const MAX_SHOWS = 3;
 const GAP_MS = 3 * 24 * 60 * 60 * 1000;
 const COLD_ASKS = false;
+// The ask right after sign-up (and its $1 test) ended Dec 21 by James's call:
+// 0 taps in ~30 views since Dec 18 at $0 or $1. The weekly limit and the
+// pricing page are the only trial asks now. SIGNUP_ASK = true brings it back.
+const SIGNUP_ASK = false;
 const DELAY_MS = 6000;
 export const WELCOME_KEY = 'hanbok_trial_after_welcome';
 const RETRY_MS = 3000;
@@ -159,7 +163,10 @@ export default function CardTrialOffer() {
             show('breakdown', DELAY_MS);
         };
         // Right after sign-up from a breakdown (WelcomeFirstBreakdown).
-        const onAsk = (e) => show(e?.detail?.trigger || 'signup', 0);
+        const onAsk = (e) => {
+            if (!SIGNUP_ASK) return;
+            show(e?.detail?.trigger || 'signup', 0);
+        };
         window.addEventListener('hanbok:breakdown-done', onDone);
         window.addEventListener('hanbok:offer-trial', onAsk);
         return () => {
