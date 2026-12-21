@@ -988,6 +988,49 @@ $wide: 900px;
     transform: none;
 }
 
+// Bar with its own paste box: title on top, box and button underneath.
+.stickyPaste {
+    flex-direction: column;
+    align-items: stretch;
+    gap: .45rem;
+    padding-top: .6rem;
+
+    > b {
+        font-size: .88rem;
+        color: var(--foreground);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    form {
+        display: flex;
+        gap: .5rem;
+    }
+
+    input {
+        flex: 1;
+        min-width: 0;
+        font: inherit;
+        font-size: 16px; // under 16px makes iOS zoom in on focus
+        font-weight: 600;
+        padding: .6rem .8rem;
+        border: 2px solid var(--bp-line);
+        border-radius: 12px;
+        background: var(--background);
+        color: var(--foreground);
+
+        &:focus { outline: none; border-color: var(--bp-read); }
+    }
+
+    .stickyButton {
+        white-space: nowrap;
+        padding: .6rem .9rem;
+
+        &:disabled { opacity: .55; }
+    }
+}
+
 .stickyButton {
     @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 4px);
     font-size: .82rem;

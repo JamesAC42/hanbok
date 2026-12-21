@@ -268,7 +268,7 @@ export default async function PhrasePage({ params }) {
                     <PasteBox lang="ko" source="phrase_page" id="phrase-try-bottom" tone="dark" placeholder="Paste the line here" />
                 </FinalCta>
             </div>
-            <StickyTry source="phrase_page" title={`See ${p.ko} in your own line`} />
+            <StickyTry source="phrase_page" paste="ko" title={`See ${p.ko} in your own line`} />
         </LearnShell>
     );
 }
