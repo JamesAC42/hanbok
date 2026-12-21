@@ -29,6 +29,7 @@ const STATIC_PAGES = [
     { path: '/japanese-sentence-analyzer', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/chinese-sentence-analyzer', changeFrequency: 'monthly', priority: 0.9 },
     { path: '/korean-romanizer', changeFrequency: 'monthly', priority: 0.8 },
+    { path: '/korean-photo-translator', changeFrequency: 'monthly', priority: 0.8 },
     { path: '/lyrics', changeFrequency: 'daily', priority: 0.9 },
     { path: '/learn', changeFrequency: 'weekly', priority: 0.9 },
     { path: '/phrases', changeFrequency: 'weekly', priority: 0.8 },
