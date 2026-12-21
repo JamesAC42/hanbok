@@ -60,6 +60,21 @@
 }
 
 // Muted second sentence.
+.quote {
+    margin: .25rem auto .75rem !important;
+    padding: .7rem 1rem;
+    max-width: 26rem;
+    border-radius: 14px;
+    background: var(--bp-read-soft);
+    border: 2px solid var(--bp-read-line);
+    color: var(--foreground) !important;
+    font-size: 1.15rem !important;
+    font-weight: 700;
+    line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
 .subText {
     color: var(--bp-ink2) !important;
     font-size: .94rem !important;

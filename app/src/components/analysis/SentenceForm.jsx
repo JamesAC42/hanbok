@@ -446,8 +446,10 @@ const SentenceForm = ({
                     type: 'signup_required',
                     message: data.message.error.message
                 });
-                track('signup_wall', { language, source });
-                showLoginRequiredPopup('sentence-analyses');
+                track('signup_wall', { language, source, v: 'own1' });
+                // Show the sentence they just typed on the wall (Dec 21: 14 of 16
+                // closed it with the X when it was a generic ask).
+                showLoginRequiredPopup('sentence-analyses', !imagePreview && text ? { text: String(text).trim() } : null);
                 setLoading(false);
                 return;
             }
