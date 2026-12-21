@@ -15,6 +15,7 @@ const { PAYING_EXPR } = require('../../utils/autoTrial');
 const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = require('./traffic');
 const lifecycleEmails = require('../../services/lifecycleEmails');
 const morningEmails = require('../../services/morningEmails');
+const reviewEmails = require('../../services/reviewEmails');
 
 const DAY = 24 * 60 * 60 * 1000;
 const SCHEMA_VERSION = 1;
@@ -224,12 +225,48 @@ const buildEmails = async (db, now = new Date()) => {
         sent['24h'][type] = counts[i * 2];
         sent['7d'][type] = counts[i * 2 + 1];
     });
-    return { enabled: lifecycleEmails.isEnabled(), sent };
+    const review = await buildReviewEmails(db, now);
+    sent['24h'].review = review.sent24h;
+    sent['7d'].review = review.sent7d;
+    return { enabled: lifecycleEmails.isEnabled(), sent, review: review.detail };
+};
+
+// Review reminders (services/reviewEmails.js), from email_log (one row per send,
+// so these count emails, not people). reviewedIn48h: of the reminders sent 2 to
+// 9 days ago, how many were followed by a review within 48 hours. stopped:
+// everyone who has used the "Stop review reminders" link.
+const buildReviewEmails = async (db, now = new Date()) => {
+    const at = (ms) => new Date(now.getTime() - ms);
+    const log = db.collection('email_log');
+    const [sent24h, sent7d, people7d, settled, stopped] = await Promise.all([
+        log.countDocuments({ type: 'review', sentAt: { $gte: at(DAY) } }),
+        log.countDocuments({ type: 'review', sentAt: { $gte: at(7 * DAY) } }),
+        log.distinct('userId', { type: 'review', sentAt: { $gte: at(7 * DAY) } }).then((ids) => ids.length),
+        log.find({ type: 'review', sentAt: { $gte: at(9 * DAY), $lt: at(2 * DAY) } }, { projection: { userId: 1, sentAt: 1 } }).toArray(),
+        db.collection('users').countDocuments({ 'emailPrefs.reviewReminders': false }),
+    ]);
+    let reviewed = 0;
+    if (settled.length > 0) {
+        const reviews = await db.collection('study_progress').find(
+            { userId: { $in: [...new Set(settled.map((r) => r.userId))] }, lastUpdated: { $gte: at(9 * DAY) } },
+            { projection: { userId: 1, lastUpdated: 1 } },
+        ).toArray();
+        reviewed = settled.filter((r) => reviews.some((p) => p.userId === r.userId
+            && new Date(p.lastUpdated) > new Date(r.sentAt)
+            && new Date(p.lastUpdated) - new Date(r.sentAt) <= 2 * DAY)).length;
+    }
+    return {
+        sent24h,
+        sent7d,
+        detail: { enabled: reviewEmails.isEnabled(), people7d, reviewedIn48h: { sent: settled.length, reviewed }, stopped },
+    };
 };
 
 // First-run questions (utils/onboarding) for accounts made in the last 7 and
 // 30 days: how many answered or skipped, what they picked, the morning email,
-// and whether they came back on a later day (a breakdown or a saved word).
+// and whether they came back on a later day (a breakdown, a saved word or a review).
+// returned.savedDay0: those who saved a word on sign-up day (the review reminder's
+// first audience). returned.fullWeek: only accounts whose first 7 days are over.
 const tally = (values) => values.reduce((acc, v) => { if (v != null) acc[v] = (acc[v] || 0) + 1; return acc; }, {});
 const utcDay = (d) => Math.floor(new Date(d).getTime() / DAY);
 const buildOnboarding = async (db, now = new Date()) => {
@@ -239,16 +276,28 @@ const buildOnboarding = async (db, now = new Date()) => {
         { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1 } },
     ).toArray();
     const ids = users.map((u) => u.userId);
-    const [sentences, words] = ids.length === 0 ? [[], []] : await Promise.all([
+    const [sentences, words, reviews] = ids.length === 0 ? [[], [], []] : await Promise.all([
         db.collection('sentences').find({ userId: { $in: ids }, dateCreated: { $gte: since30 } }, { projection: { userId: 1, dateCreated: 1 } }).toArray(),
         db.collection('words').find({ userId: { $in: ids }, dateSaved: { $gte: since30 } }, { projection: { userId: 1, dateSaved: 1 } }).toArray(),
+        db.collection('study_progress').find({ userId: { $in: ids }, lastUpdated: { $gte: since30 } }, { projection: { userId: 1, lastUpdated: 1 } }).toArray(),
     ]);
     const activeDays = new Map();
-    for (const row of [...sentences.map((r) => [r.userId, r.dateCreated]), ...words.map((r) => [r.userId, r.dateSaved])]) {
+    for (const row of [
+        ...sentences.map((r) => [r.userId, r.dateCreated]),
+        ...words.map((r) => [r.userId, r.dateSaved]),
+        ...reviews.map((r) => [r.userId, r.lastUpdated]),
+    ]) {
         if (!activeDays.has(row[0])) activeDays.set(row[0], new Set());
         activeDays.get(row[0]).add(utcDay(row[1]));
     }
     const cameBack = (u) => [...(activeDays.get(u.userId) || [])].some((d) => d > utcDay(u.dateCreated) && d <= utcDay(u.dateCreated) + 7);
+    // Saved a word on the day they signed up: the people the review reminder reaches first
+    const savedDays = new Map();
+    for (const r of words) {
+        if (!savedDays.has(r.userId)) savedDays.set(r.userId, new Set());
+        savedDays.get(r.userId).add(utcDay(r.dateSaved));
+    }
+    const savedDay0 = (u) => savedDays.get(u.userId)?.has(utcDay(u.dateCreated)) || false;
     const stateOf = (u) => u.onboarding?.state || 'none';
     const forDays = (days) => {
         const list = users.filter((u) => new Date(u.dateCreated) >= new Date(now.getTime() - days * DAY));
@@ -260,6 +309,14 @@ const buildOnboarding = async (db, now = new Date()) => {
             const group = old.filter((u) => stateOf(u) === state);
             returned[state] = { users: group.length, cameBack: group.filter(cameBack).length };
         }
+        const savers = old.filter(savedDay0);
+        returned.savedDay0 = { users: savers.length, cameBack: savers.filter(cameBack).length };
+        // Accounts 8+ days old, so their whole first week is in: the week-1 return read
+        const week = old.filter((u) => utcDay(u.dateCreated) + 7 < utcDay(now));
+        returned.fullWeek = {
+            all: { users: week.length, cameBack: week.filter(cameBack).length },
+            savedDay0: { users: week.filter(savedDay0).length, cameBack: week.filter(savedDay0).filter(cameBack).length },
+        };
         return {
             signups: list.length,
             states: tally(list.map(stateOf)),

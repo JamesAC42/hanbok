@@ -2,6 +2,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
+import { rememberNext } from '@/lib/anonSentences';
 import styles from '@/styles/components/pagelayout.module.scss';
 import studyStyles from '@/styles/components/study.module.scss';
 import Image from 'next/image';
@@ -126,6 +127,8 @@ const StudyView = ({ params }) => {
 
     useEffect(() => {
         if (!loading && !isAuthenticated) {
+            // Back here after signing in (review reminder emails link straight to this page)
+            rememberNext();
             router.replace('/login');
         }
     }, [isAuthenticated, loading, router]);

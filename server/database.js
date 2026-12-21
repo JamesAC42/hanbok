@@ -163,6 +163,11 @@ async function connectToDatabase() {
     for (const [collection, keys, options] of [
       ['sentences', { text: 1, originalLanguage: 1, translationLanguage: 1 }, { name: 'sentence_cache_lookup' }],
       ['users', { userId: 1 }, { name: 'user_id' }],
+      // Review reminders (services/reviewEmails.js) and their counts in the metrics snapshot
+      ['flashcards', { userId: 1, nextReviewDate: 1 }, { name: 'flashcards_user_due' }],
+      ['study_progress', { userId: 1, lastUpdated: -1 }, { name: 'study_progress_user_updated' }],
+      ['study_progress', { lastUpdated: -1 }, { name: 'study_progress_updated' }],
+      ['email_log', { type: 1, sentAt: -1 }, { name: 'email_log_type_sent' }],
     ]) {
       safeCreateIndex(collection, keys, options).catch((error) => {
         console.error(`Index on ${collection} ${JSON.stringify(keys)} failed:`, error.message);
