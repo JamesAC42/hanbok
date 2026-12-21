@@ -143,7 +143,8 @@ test('emails: counts people sent each lifecycle email in the last day and week',
         { lifecycleEmails: { winback: hoursAgo(24 * 9) } },
         {},
     ];
-    const db = { collection: () => ({
+    const empty = { countDocuments: async () => 0, distinct: async () => [], find: () => ({ toArray: async () => [] }) };
+    const db = { collection: (name) => (name === 'email_log' ? empty : {
         countDocuments: async (query) => {
             const [field, cond] = Object.entries(query)[0];
             const type = field.split('.')[1];
@@ -152,6 +153,6 @@ test('emails: counts people sent each lifecycle email in the last day and week',
     }) };
     const { enabled, sent } = await buildEmails(db, now);
     assert.strictEqual(enabled, false);
-    assert.deepStrictEqual(sent['24h'], { limit: 1, next: 1, day3: 0, winback: 0 });
-    assert.deepStrictEqual(sent['7d'], { limit: 1, next: 2, day3: 0, winback: 0 });
+    assert.deepStrictEqual(sent['24h'], { limit: 1, next: 1, day3: 0, winback: 0, review: 0 });
+    assert.deepStrictEqual(sent['7d'], { limit: 1, next: 2, day3: 0, winback: 0, review: 0 });
 });

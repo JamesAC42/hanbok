@@ -652,6 +652,8 @@ app.get('/api/email/unsubscribe', lifecycleEmails.handleUnsubscribe);
 app.post('/api/email/unsubscribe', lifecycleEmails.handleUnsubscribe);
 // "Stop morning emails" link in the morning email (only turns that one off)
 app.get('/api/email/morning-off', (req, res) => require('./services/morningEmails').handleMorningOff(req, res));
+// "Stop review reminders" link in the review reminder (only turns that one off)
+app.get('/api/email/review-off', (req, res) => require('./services/reviewEmails').handleReviewOff(req, res));
 
 app.get('/api/admin/word-audio', isAuthenticated, async (req, res) => {
     searchWordAudio(req, res);
@@ -1090,6 +1092,8 @@ async function startServer() {
     streakEmails.startStreakEmailScheduler();
     // 8am line-of-the-day email for learners who asked for it; does nothing unless MORNING_EMAILS_ENABLED=true
     require('./services/morningEmails').startMorningEmailScheduler();
+    // 6pm "words you're about to forget" email for learners with saved words due; does nothing unless REVIEW_EMAILS_ENABLED=true
+    require('./services/reviewEmails').startReviewEmailScheduler();
     // Trial ending / trial ended emails; does nothing unless TRIAL_EMAILS_ENABLED=true
     trialEmails.startTrialEmailScheduler();
     // One-time 'free week of Plus' email; does nothing unless FREE_WEEK_EMAIL_ENABLED=true

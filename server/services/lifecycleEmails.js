@@ -262,6 +262,29 @@ const COPY = {
         footer: "You're getting this because you asked for a line each morning when you set up Hanbok.",
         stop: stopUrl ? { label: 'Stop morning emails', url: stopUrl } : null,
     }),
+    // Sent by services/reviewEmails.js when saved words are due for review.
+    // Words only, no meanings: the point is to wonder if you still know them.
+    review: (name, { language = null, due = 1, words = [], path = '/cards', stopUrl } = {}) => {
+        const kind = language ? `${language} ` : '';
+        const rest = due - words.length;
+        return {
+            plain: true,
+            subject: due === 1 ? `A ${kind}word you're about to forget` : `${due} ${kind}words you're about to forget`,
+            intro: `Hi ${name},`,
+            paragraphs: [
+                due === 1
+                    ? `You saved this ${kind}word on Hanbok, and it's due for review:`
+                    : `You saved these ${kind}words on Hanbok, and they're due for review:`,
+                `${words.join(', ')}${rest > 0 ? ` (and ${rest} more)` : ''}`,
+                due === 1
+                    ? 'Do you still remember what it means? A quick review now is what makes it stick. It takes about a minute.'
+                    : 'Do you still remember what they mean? A quick review now is what makes them stick. It takes about a minute.',
+            ],
+            button: { label: 'Review my words', path },
+            footer: "You're getting this because you saved words on Hanbok.",
+            stop: stopUrl ? { label: 'Stop review reminders', url: stopUrl } : null,
+        };
+    },
     // Sent by services/trialEmails.js, not by the lifecycle run.
     // data: { sentences, words, endsAt, offer } (offer = trial-end deal or null)
     trialEnding: (name, { sentences = 0, words = 0 } = {}) => ({
@@ -671,6 +694,11 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
         const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data: sample });
         result.emails[type] = { subject, html };
     }
+    // The review reminder (services/reviewEmails.js)
+    result.emails.review = (({ subject, html }) => ({ subject, html }))(renderEmail('review', {
+        name: 'Alex', userId: 0, secret,
+        data: { language: 'Korean', due: 8, words: ['밤', '잠', '오늘', '보다', '자다'], path: '/cards', stopUrl: `${SITE_URL}/api/email/review-off?u=0&t=preview` },
+    }));
     // The one-time founder email (services/founderEmail.js), in each version
     const founder = {
         founderFree: ['founderFree', { trialEligible: true }],
