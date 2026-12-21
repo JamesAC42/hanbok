@@ -42,6 +42,7 @@ export function GET() {
         '## Main tools',
         link('Korean sentence analyzer', '/korean-sentence-analyzer', 'paste a Korean sentence and get a word-by-word breakdown with grammar, translation and audio'),
         link('Japanese sentence analyzer', '/japanese-sentence-analyzer', 'paste a Japanese sentence and get a word-by-word breakdown with furigana, grammar, translation and audio'),
+        link('Chinese sentence analyzer', '/chinese-sentence-analyzer', 'paste a Chinese sentence and get a word-by-word breakdown with pinyin, grammar, translation and audio'),
         link('Analyzer (Korean, Japanese, Chinese)', '/analyze'),
         link('K-pop lyrics broken down line by line', '/lyrics', 'popular songs with every line analyzed, plus key words and grammar for each song'),
         link('Hangeul (Korean alphabet)', '/hangeul'),
