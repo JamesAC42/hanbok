@@ -263,7 +263,7 @@ export const tr = {
         billing: {
             monthly: 'Aylık',
             yearly: 'Yıllık',
-            saveUp: '%18\'e kadar tasarruf',
+            saveUp: '%42\'e kadar tasarruf',
             billedAs: 'Faturalandırma',
             annually: 'yıllık'
         },
@@ -489,7 +489,7 @@ export const tr = {
         viewPricing: 'Fiyatları Görüntüle',
         maybeLater: 'Belki Daha Sonra',
         sentenceAnalysesTitle: 'Haftalık Cümle Analizi Sınırına Ulaşıldı',
-        sentenceAnalysesMessage: `Bu haftaki ${FREE_WEEKLY} ücretsiz cümle analizinizi kullandınız. Aylık 4$ karşılığında sınırsız analiz alın veya sadece 1$ karşılığında 100 ek analiz satın alın.`,
+        sentenceAnalysesMessage: `Bu haftaki ${FREE_WEEKLY} ücretsiz cümle analizinizi kullandınız. Aylık 9.99$ karşılığında sınırsız analiz alın veya sadece 1$ karşılığında 100 ek analiz satın alın.`,
         firstFiveUsedTitle: 'Haftalık Cümle Analizi Kullanımı',
         firstFiveUsedMessage: 'Bu haftaki 10 ücretsiz cümle analizinizden 5\'ini kullandınız. Aylık 4$ karşılığında sınırsız analiz alın veya sadece 1$ karşılığında 100 ek analiz satın alın.',
         fifteenRemainingTitle: 'Haftalık Cümle Analizi Güncellemesi',

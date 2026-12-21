@@ -6,7 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import { PRICE_IDS, startCheckout } from '@/lib/checkout';
-import { PLAN_PRICES, dealYearlyPrice, formatPrice, dealAmountLabel, dealEndsLabel } from '@/lib/plans';
+import { PLAN_PRICES, BASIC_FOR_SALE, dealYearlyPrice, formatPrice, dealAmountLabel, dealEndsLabel } from '@/lib/plans';
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 import { readWaitingSentence } from '@/lib/waitingSentence';
@@ -31,10 +31,15 @@ const PLANS = {
     },
     plus: {
         name: 'Plus',
-        lines: ['Everything in Basic', 'Audio, sentence map and other ways to say it', '120 Speak minutes a month'],
+        lines: BASIC_FOR_SALE
+            ? ['Everything in Basic', 'Audio, sentence map and other ways to say it', '120 Speak minutes a month']
+            : ['Unlimited breakdowns and saved words', 'Audio, sentence map and other ways to say it', '120 Speak minutes a month'],
         price: { yearly: PRICE_IDS.PLUS_SUBSCRIPTION_YEARLY, monthly: PRICE_IDS.PLUS_SUBSCRIPTION },
     },
 };
+// Plans on offer: Plus only since Basic stopped selling (BASIC_FOR_SALE).
+const SHOWN = BASIC_FOR_SALE ? ['basic', 'plus'] : ['plus'];
+const firstPlan = (trialDays) => (trialDays || !BASIC_FOR_SALE ? 'plus' : 'basic');
 
 const chargeDate = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000)
     .toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
@@ -44,7 +49,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
     const trialDays = (typeof window !== 'undefined' && isPlayStoreApp()) ? 0 : (user?.plusCardTrialDays || 0);
     const [deal, setDeal] = useState(null);
     const [busy, setBusy] = useState(false);
-    const [plan, setPlan] = useState(trialDays ? 'plus' : 'basic');
+    const [plan, setPlan] = useState(firstPlan(trialDays));
     const [billing, setBilling] = useState('yearly');
     const [touched, setTouched] = useState(false);
     const [waiting, setWaiting] = useState(null);
@@ -52,7 +57,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
     // The session can load after the popup opens: preselect Plus once we know
     // they can trial, unless they already picked.
     useEffect(() => {
-        if (!touched) setPlan(trialDays ? 'plus' : 'basic');
+        if (!touched) setPlan(firstPlan(trialDays));
     }, [trialDays, touched]);
 
     useEffect(() => {
@@ -138,13 +143,13 @@ const WeeklyLimitPopup = ({ onClose }) => {
                             onClick={() => pick(plan, b)}
                         >
                             {b === 'yearly' ? 'Yearly' : 'Monthly'}
-                            {b === 'yearly' && <span className={styles.save}>Save up to {Math.max(saving('basic'), saving('plus'))}%</span>}
+                            {b === 'yearly' && <span className={styles.save}>Save {SHOWN.length > 1 ? 'up to ' : ''}{Math.max(...SHOWN.map(saving))}%</span>}
                         </button>
                     ))}
                 </div>
 
-                <div className={styles.plans} role="radiogroup" aria-label="Plan">
-                    {['basic', 'plus'].map((key) => {
+                <div className={`${styles.plans} ${SHOWN.length === 1 ? styles.plansOne : ''}`} role="radiogroup" aria-label="Plan">
+                    {SHOWN.map((key) => {
                         const p = PLANS[key];
                         const y = yearly(key);
                         const on = plan === key;

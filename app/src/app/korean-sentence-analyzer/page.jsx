@@ -8,6 +8,7 @@ import { KO_PRESETS } from '@/content/adlanding/presets';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import { getProof } from '@/lib/proof';
 import styles from '@/styles/pages/adlanding.module.scss';
+import { FREE_WEEKLY } from '@/lib/freePlan';
 
 // Numbers refresh every so often; the rest of the page is static.
 export const revalidate = 900;
@@ -34,7 +35,7 @@ const faq = [
     },
     {
         q: 'Is the Korean sentence analyzer free?',
-        a: 'Yes. You can try 3 breakdowns a week without an account, and a free account gives you 5 a week. Basic and Plus plans give you unlimited breakdowns.',
+        a: `Yes. You can try a breakdown without an account, and a free account gives you ${FREE_WEEKLY} a week. Plus gives you unlimited breakdowns.`,
     },
     {
         q: 'How is this different from Google Translate or Papago?',

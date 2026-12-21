@@ -1,6 +1,6 @@
 // JSON-LD builders for the pages that already render this data.
 // Kept free of the server fetch helper so unit tests can import it.
-import { PLAN_FEATURES, PLAN_PRICES } from './plans.js';
+import { PLAN_FEATURES, PLAN_PRICES, BASIC_FOR_SALE } from './plans.js';
 import { supportedLanguages } from '../translations/supportedLanguages.js';
 import { ONE_LINER } from './brand.js';
 
@@ -52,7 +52,7 @@ export function planFeatureDescription(plan) {
     return `${features.join('. ')}.`;
 }
 
-// Free (price 0) plus Basic and Plus, monthly and yearly, at the list prices.
+// Free (price 0) plus Plus (and Basic while BASIC_FOR_SALE), monthly and yearly, at the list prices.
 function paidOffer(plan, period) {
     const price = String(PLAN_PRICES[plan][period]);
     const yearly = period === 'yearly';
@@ -83,8 +83,7 @@ export function planOffers() {
             url: PRICING_URL,
             description: planFeatureDescription('free'),
         },
-        paidOffer('basic', 'monthly'),
-        paidOffer('basic', 'yearly'),
+        ...(BASIC_FOR_SALE ? [paidOffer('basic', 'monthly'), paidOffer('basic', 'yearly')] : []),
         paidOffer('plus', 'monthly'),
         paidOffer('plus', 'yearly'),
     ];

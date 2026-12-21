@@ -262,7 +262,7 @@ export const fr = {
         billing: {
             monthly: 'Mensuel',
             yearly: 'Annuel',
-            saveUp: 'Économisez jusqu\'à 18%',
+            saveUp: 'Économisez jusqu\'à 42%',
             billedAs: 'Facturé comme',
             annually: 'annuellement'
         },
@@ -491,7 +491,7 @@ export const fr = {
         viewPricing: 'Voir les Prix',
         maybeLater: 'Plus Tard',
         sentenceAnalysesTitle: 'Limite hebdomadaire d\'analyses de phrases atteinte',
-        sentenceAnalysesMessage: `Vous avez utilisé vos ${FREE_WEEKLY} analyses gratuites de phrases de cette semaine. Obtenez des analyses illimitées pour 4$/mois, ou achetez 100 analyses supplémentaires pour seulement 1$.`,
+        sentenceAnalysesMessage: `Vous avez utilisé vos ${FREE_WEEKLY} analyses gratuites de phrases de cette semaine. Obtenez des analyses illimitées pour 9.99$/mois, ou achetez 100 analyses supplémentaires pour seulement 1$.`,
         firstFiveUsedTitle: 'Utilisation hebdomadaire d\'analyses de phrases',
         firstFiveUsedMessage: 'Vous avez utilisé 5 de vos 10 analyses gratuites de phrases de cette semaine. Obtenez des analyses illimitées pour 4$/mois, ou achetez 100 analyses supplémentaires pour seulement 1$.',
         fifteenRemainingTitle: 'Mise à jour des analyses de phrases hebdomadaires',

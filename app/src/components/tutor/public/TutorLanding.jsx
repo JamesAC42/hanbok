@@ -9,6 +9,7 @@ import TryChat from './TryChat';
 import ExampleChats from './ExampleChats';
 import TutorPlans from './TutorPlans';
 import styles from '@/styles/pages/tutorlanding.module.scss';
+import { PLAN_PRICES, BASIC_FOR_SALE, formatPrice } from '@/lib/plans';
 
 // The /tutor sales page: ask Horang one question for free, read full answers,
 // see what each plan gets you. Everything renders in the server HTML (auth
@@ -67,7 +68,7 @@ const FAQ = [
     },
     {
         q: 'What do I get for free?',
-        a: 'One question on this page with no account. A free account gets one question a week here, and can ask Horang about any sentence it breaks down: 5 chats a month, 5 questions in each. Basic and Plus add blank chats about anything, with more chats and longer ones.',
+        a: 'One question on this page with no account. A free account gets one question a week here, and can ask Horang about any sentence it breaks down: 5 chats a month, 5 questions in each. Plus adds blank chats about anything, with more chats and longer ones.',
     },
     {
         q: 'How is this different from asking ChatGPT?',
@@ -189,7 +190,7 @@ export default function TutorLanding({ account = null }) {
                     <p className={styles.dek}>Every plan includes Horang. The difference is how much you can ask.</p>
                     <TutorPlans account={account} />
                     <p className={styles.plansMore}>
-                        Or pay yearly: $99 for Plus, $40 for Basic. <Link href="/pricing">See every plan</Link>
+                        Or pay yearly: {formatPrice(PLAN_PRICES.plus.yearly)} for Plus{BASIC_FOR_SALE ? `, ${formatPrice(PLAN_PRICES.basic.yearly)} for Basic` : ''}. <Link href="/pricing">See every plan</Link>
                     </p>
                 </div>
             </section>

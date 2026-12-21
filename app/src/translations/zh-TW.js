@@ -263,7 +263,7 @@ export const zhTW = {
         billing: {
             monthly: '月付',
             yearly: '年付',
-            saveUp: '節省高達18%',
+            saveUp: '節省高達42%',
             billedAs: '按',
             annually: '年收費'
         },
@@ -492,7 +492,7 @@ export const zhTW = {
         viewPricing: '檢視價格',
         maybeLater: '稍後再說',
         sentenceAnalysesTitle: '每週句子分析次數已達上限',
-        sentenceAnalysesMessage: `您已用完本週${FREE_WEEKLY}次免費句子分析。每月$4即可獲得無限制分析，或$1購買額外100次分析。`,
+        sentenceAnalysesMessage: `您已用完本週${FREE_WEEKLY}次免費句子分析。每月$9.99即可獲得無限制分析，或$1購買額外100次分析。`,
         firstFiveUsedTitle: '每週句子分析使用情況',
         firstFiveUsedMessage: '您已使用本週10次免費句子分析中的5次。每月$4即可獲得無限制分析，或$1購買額外100次分析。',
         fifteenRemainingTitle: '每週句子分析更新',

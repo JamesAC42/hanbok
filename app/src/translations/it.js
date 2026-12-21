@@ -263,7 +263,7 @@ export const it = {
         billing: {
             monthly: 'Mensile',
             yearly: 'Annuale',
-            saveUp: 'Risparmia fino al 18%',
+            saveUp: 'Risparmia fino al 42%',
             billedAs: 'Fatturato come',
             annually: 'annualmente'
         },
@@ -492,7 +492,7 @@ export const it = {
         viewPricing: 'Vedi Prezzi',
         maybeLater: 'Forse Dopo',
         sentenceAnalysesTitle: 'Limite di analisi frase settimanale raggiunto',
-        sentenceAnalysesMessage: `Hai esaurito i tuoi ${FREE_WEEKLY} analisi gratuite di frasi di questa settimana. Ottieni analisi illimitate per $4/mese, o acquista 100 analisi aggiuntive per solo $1.`,
+        sentenceAnalysesMessage: `Hai esaurito i tuoi ${FREE_WEEKLY} analisi gratuite di frasi di questa settimana. Ottieni analisi illimitate per $9.99/mese, o acquista 100 analisi aggiuntive per solo $1.`,
         firstFiveUsedTitle: 'Utilizzo analisi frase settimanale',
         firstFiveUsedMessage: 'Hai utilizzato 5 delle tue 10 analisi gratuite di frasi di questa settimana. Ottieni analisi illimitate per $4/mese, o acquista 100 analisi aggiuntive per solo $1.',
         fifteenRemainingTitle: 'Aggiornamento analisi frase settimanale',
