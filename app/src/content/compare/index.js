@@ -484,7 +484,7 @@ export const competitors = [
         },
         faq: [
             { q: 'Why can\'t I find a Korean word in the dictionary?', a: 'It is probably conjugated or has a particle attached, like 갔어요 for 가다 (to go). Paste the whole sentence into Hanbok and it gives each word\'s dictionary form, which you can then look up in Naver.' },
-            { q: 'Is Naver Dictionary free?', a: 'Yes. The website and the phone app are free, with ads. Hanbok has a free plan of 5 sentence breakdowns a week, and Basic is $4 a month for unlimited breakdowns.' },
+            { q: 'Is Naver Dictionary free?', a: `Yes. The website and the phone app are free, with ads. Hanbok has a free plan of ${FREE_WEEKLY} sentence breakdowns a week, and Basic is $4 a month for unlimited breakdowns.` },
         ],
         sources: [
             { label: 'Naver Dictionary (Korean-English)', url: 'https://en.dict.naver.com/' },
@@ -547,7 +547,7 @@ export const competitors = [
         },
         faq: [
             { q: 'Is Kimchi Reader good for beginners?', a: 'It works best once you know Hangul and some basic grammar, because it explains words in context rather than teaching from scratch. If you are newer, a sentence analyzer that explains every piece of a sentence is an easier start.' },
-            { q: 'How much does Kimchi Reader cost?', a: 'It has a 7-day trial with no card, then costs €12 a month, €99 a year or €249 for 3 years. Hanbok has a free plan of 5 sentence breakdowns a week, and Basic is $4 a month.' },
+            { q: 'How much does Kimchi Reader cost?', a: `It has a 7-day trial with no card, then costs €12 a month, €99 a year or €249 for 3 years. Hanbok has a free plan of ${FREE_WEEKLY} sentence breakdowns a week, and Basic is $4 a month.` },
         ],
         sources: [
             { label: 'Kimchi Reader', url: 'https://kimchi-reader.app/' },
