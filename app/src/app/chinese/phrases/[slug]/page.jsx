@@ -34,6 +34,9 @@ const REGISTER = {
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+// Number and letter slang (666, 520, emo) is written the same in Chinese: don't say it twice.
+const sameWord = (p) => p.zh.toLowerCase() === p.roman.toLowerCase();
+
 // Characters with the pinyin on top.
 const withReading = (zh, pinyin, className) => (pinyin && pinyin !== zh ? <ruby className={className}>{zh}<rt>{pinyin}</rt></ruby> : zh);
 
@@ -46,8 +49,8 @@ export async function generateMetadata({ params }) {
     const { slug } = await params;
     const p = getZhPhrase(slug);
     if (!p) return {};
-    const title = `${cap(p.roman)} (${p.zh}) Meaning in Chinese: What It Means + Examples`;
-    const description = `What does ${p.roman} (${p.zh}, ${p.pinyin}) mean in Chinese? ${p.meaning}. When to use it, with examples in pinyin.`;
+    const title = `${sameWord(p) ? cap(p.roman) : `${cap(p.roman)} (${p.zh})`} Meaning in Chinese: What It Means + Examples`;
+    const description = `What does ${p.roman} (${sameWord(p) ? p.pinyin : `${p.zh}, ${p.pinyin}`}) mean in Chinese? ${p.meaning}. When to use it, with examples in pinyin.`;
     const url = zhPhraseHref(p);
     return {
         title,
@@ -90,7 +93,7 @@ export default async function ChinesePhrasePage({ params }) {
             '@type': 'BreadcrumbList',
             itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Chinese words', item: `${SITE_URL}/chinese/phrases` },
-                { '@type': 'ListItem', position: 2, name: `${p.zh} (${p.roman})`, item: url },
+                { '@type': 'ListItem', position: 2, name: sameWord(p) ? p.zh : `${p.zh} (${p.roman})`, item: url },
             ],
         },
         p.faq?.length && {
@@ -123,7 +126,7 @@ export default async function ChinesePhrasePage({ params }) {
                                 {category && <><Link href={`/chinese/phrases#${category.key}`}>{category.title}</Link> <span aria-hidden="true">›</span> </>}
                                 <span lang="zh">{p.zh}</span>
                             </nav>
-                            <h1 className={al.phraseQ}>What does <span lang="zh">{p.zh}</span> ({p.roman}) mean in Chinese?</h1>
+                            <h1 className={al.phraseQ}>What does <span lang="zh">{p.zh}</span>{!sameWord(p) && ` (${p.roman})`} mean in Chinese?</h1>
                             <p className={al.phraseWord}>
                                 <b lang="zh">{withReading(p.zh, p.pinyin, al.heroRuby)}</b>
                                 <span>{p.pinyin}</span>
