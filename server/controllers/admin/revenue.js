@@ -522,4 +522,4 @@ const savedWith = (sub, from) => {
     return d ? { at: new Date(d.start * 1000), coupon: couponOf(d) } : null;
 };
 
-module.exports = { getRevenue, buildRevenue, summarize, duplicateSubscriptions, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy, savedWith };
+module.exports = { getRevenue, buildRevenue, summarize, duplicateSubscriptions, monthlyAmount, subscriptionMonthly, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy, savedWith };
