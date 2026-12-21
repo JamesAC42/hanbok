@@ -1,5 +1,9 @@
 const test = require('node:test');
 const assert = require('node:assert');
+
+// The snapshot test below loads the database module, which needs a database name
+process.env.MONGODB_DB = process.env.MONGODB_DB || 'test';
+
 const {
     skipReason, ignoredCount, runReviewEmails, localParts, WAIT_DAYS, MAX_IGNORED,
 } = require('../services/reviewEmails');
