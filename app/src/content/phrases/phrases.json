@@ -61261,5 +61261,6999 @@
     "a": "양반다리 means sitting cross-legged on the floor, the way people sit at low tables in traditional restaurants."
    }
   ]
+ },
+ {
+  "slug": "seollal",
+  "ko": "설날",
+  "roman": "seollal",
+  "aka": [
+   "seolnal",
+   "sollal",
+   "seol nal",
+   "seolal"
+  ],
+  "meaning": "Korean Lunar New Year",
+  "category": "everyday",
+  "register": "any",
+  "intro": "설날 (seollal) is Korean Lunar New Year, the biggest family holiday of the year. Families gather, bow to their elders, eat rice cake soup and wish each other luck for the year ahead. You hear it every winter on the news, in ads and in family dramas.",
+  "literal": "설 is an old native word for the new year and 날 means \"day\". It is pronounced 설랄 (seollal) because the ㄹ sound spreads to the ㄴ.",
+  "usage": [
+   "설날 falls on the first day of the lunar calendar, so the date moves each year, usually somewhere between late January and mid February. The public holiday runs three days: the day before, the day itself and the day after. People often just call it 설, and the long weekend is 설 연휴.",
+   "The core traditions are 차례 (a memorial table for ancestors in the morning), 세배 (a deep bow to elders, who answer with 세뱃돈, gift money), eating 떡국 (rice cake soup) and playing 윷놀이. A classic joke is that you only get one year older after eating your bowl of 떡국.",
+   "The greeting everyone uses is 새해 복 많이 받으세요, \"Receive lots of luck in the new year.\" In real life 설날 also means packed highways home (귀성길), cooking marathons and relatives asking nosy questions about jobs and marriage, which dramas love to show.",
+   "Koreans also mark 1 January, but 설날 is the big family holiday. In English, say \"Lunar New Year\" or \"Seollal\" rather than \"Chinese New Year\" when you mean the Korean holiday."
+  ],
+  "forms": [
+   {
+    "ko": "설",
+    "en": "New Year (short)",
+    "note": "Everyday short name, as in 설 잘 보내."
+   },
+   {
+    "ko": "설 연휴",
+    "en": "The Seollal holiday",
+    "note": "The three day break around 설날."
+   },
+   {
+    "ko": "새해 복 많이 받으세요",
+    "en": "Happy New Year",
+    "note": "The standard 설날 greeting."
+   },
+   {
+    "ko": "세배",
+    "en": "New Year's bow",
+    "note": "Bowing to elders, who give 세뱃돈 in return."
+   },
+   {
+    "ko": "구정",
+    "en": "Lunar New Year (older word)",
+    "note": "Older term, still heard from older people."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Asking a friend about holiday plans",
+    "chips": [
+     [
+      {
+       "t": "설날",
+       "g": "Lunar New Year"
+      },
+      {
+       "t": "에",
+       "g": "on (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뭐",
+       "g": "what"
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "What are you doing for Seollal?"
+   },
+   {
+    "context": "Telling a coworker your plans",
+    "chips": [
+     [
+      {
+       "t": "이번",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "설날",
+       "g": "Lunar New Year"
+      },
+      {
+       "t": "에",
+       "g": "on (time)",
+       "p": true
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "할머니",
+       "g": "grandmother"
+      }
+     ],
+     [
+      {
+       "t": "댁",
+       "g": "home (honorific)"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "요",
+       "g": "polite ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I'm going to my grandma's house this Seollal."
+   },
+   {
+    "context": "Saying goodbye before the long weekend",
+    "chips": [
+     [
+      {
+       "t": "설",
+       "g": "New Year"
+      }
+     ],
+     [
+      {
+       "t": "연휴",
+       "g": "holiday"
+      }
+     ],
+     [
+      {
+       "t": "잘",
+       "g": "well"
+      }
+     ],
+     [
+      {
+       "t": "보내",
+       "g": "spend",
+       "base": "보내다"
+      },
+      {
+       "t": "세요",
+       "g": "polite request",
+       "p": true
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Have a good Seollal holiday!"
+   }
+  ],
+  "related": [
+   "saehae-bok",
+   "tteokguk",
+   "chuseok",
+   "yutnori",
+   "jesa"
+  ],
+  "faq": [
+   {
+    "q": "When is Seollal?",
+    "a": "It is the first day of the lunar year, so it moves each year, usually between late January and mid February. The holiday lasts three days."
+   },
+   {
+    "q": "Is Seollal the same as Chinese New Year?",
+    "a": "It is the same Lunar New Year date, but Korea has its own customs like 세배, 떡국 and 윷놀이. In Korea, call it 설날 or Lunar New Year."
+   },
+   {
+    "q": "What do you say on Seollal?",
+    "a": "새해 복 많이 받으세요 (saehae bok mani badeuseyo), \"Receive lots of luck in the new year.\" It is the polite, all purpose greeting."
+   }
+  ]
+ },
+ {
+  "slug": "chuseok",
+  "ko": "추석",
+  "roman": "chuseok",
+  "aka": [
+   "chusok",
+   "chuseog",
+   "chu seok",
+   "choo suk"
+  ],
+  "meaning": "Korean harvest festival",
+  "category": "everyday",
+  "register": "any",
+  "intro": "추석 (chuseok) is Korea's autumn harvest festival, one of the two biggest holidays of the year along with 설날. Families travel to their hometowns, honor their ancestors and eat 송편 rice cakes under the full moon.",
+  "literal": "From Chinese characters: 추 (秋) \"autumn\" and 석 (夕) \"evening\", so \"autumn eve\". The native name is 한가위.",
+  "usage": [
+   "추석 falls on the 15th day of the 8th lunar month, the night of the full moon, so it is usually in September or early October. Like 설날, the holiday covers three days, and highways fill with people heading home.",
+   "Typical 추석 activities are 차례 (a memorial table for ancestors), 성묘 (visiting and tidying family graves), making half moon shaped 송편, and frying lots of 전 (savory pancakes). Many families now simplify things, and some people use the long break to travel abroad.",
+   "People often call 추석 \"Korean Thanksgiving\" because of the harvest and family meal, but the focus is more on ancestors than on giving thanks. Gift sets of meat, fruit or even Spam are a big 추석 tradition too.",
+   "Greet people with 즐거운 추석 보내세요 (\"Have a happy Chuseok\"), or the more traditional 풍성한 한가위 보내세요 (\"Have an abundant Hangawi\")."
+  ],
+  "forms": [
+   {
+    "ko": "한가위",
+    "en": "Chuseok (native word)",
+    "note": "Traditional and a little poetic."
+   },
+   {
+    "ko": "추석 연휴",
+    "en": "The Chuseok holiday",
+    "note": "The three day break."
+   },
+   {
+    "ko": "즐거운 추석 보내세요",
+    "en": "Have a happy Chuseok",
+    "note": "The standard polite greeting."
+   },
+   {
+    "ko": "추석 때",
+    "en": "At Chuseok",
+    "note": "Common time phrase."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Wishing a coworker well before the holiday",
+    "chips": [
+     [
+      {
+       "t": "즐거운",
+       "g": "happy",
+       "base": "즐겁다"
+      }
+     ],
+     [
+      {
+       "t": "추석",
+       "g": "Chuseok"
+      }
+     ],
+     [
+      {
+       "t": "보내",
+       "g": "spend",
+       "base": "보내다"
+      },
+      {
+       "t": "세요",
+       "g": "polite request",
+       "p": true
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Have a happy Chuseok!"
+   },
+   {
+    "context": "Asking a friend about plans",
+    "chips": [
+     [
+      {
+       "t": "추석",
+       "g": "Chuseok"
+      },
+      {
+       "t": "에",
+       "g": "on (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "고향",
+       "g": "hometown"
+      }
+     ],
+     [
+      {
+       "t": "내려가",
+       "g": "go down",
+       "base": "내려가다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Are you going down to your hometown for Chuseok?"
+   },
+   {
+    "context": "Talking about the holiday afterward",
+    "chips": [
+     [
+      {
+       "t": "추석",
+       "g": "Chuseok"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time / when"
+      }
+     ],
+     [
+      {
+       "t": "송편",
+       "g": "songpyeon"
+      }
+     ],
+     [
+      {
+       "t": "만들",
+       "g": "make",
+       "base": "만들다"
+      },
+      {
+       "t": "었어요",
+       "g": "past, polite",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I made songpyeon at Chuseok."
+   }
+  ],
+  "related": [
+   "songpyeon",
+   "seollal",
+   "jesa",
+   "halmeoni"
+  ],
+  "faq": [
+   {
+    "q": "When is Chuseok?",
+    "a": "It is the 15th day of the 8th lunar month, so it moves each year, usually landing in September or early October."
+   },
+   {
+    "q": "Is Chuseok Korean Thanksgiving?",
+    "a": "It is often compared to Thanksgiving because of the harvest and big family meals, but it centers on honoring ancestors with 차례 and grave visits."
+   },
+   {
+    "q": "What do you say on Chuseok?",
+    "a": "즐거운 추석 보내세요 means \"Have a happy Chuseok.\" 풍성한 한가위 보내세요 is a more traditional version."
+   }
+  ]
+ },
+ {
+  "slug": "dol",
+  "ko": "돌",
+  "roman": "dol",
+  "aka": [
+   "tol",
+   "dol janchi",
+   "doljanchi"
+  ],
+  "meaning": "A baby's first birthday",
+  "category": "everyday",
+  "register": "any",
+  "intro": "돌 (dol) is a baby's first birthday, a big milestone in Korea celebrated with a party called 돌잔치. The highlight is 돌잡이, where the baby grabs one object that is said to predict their future.",
+  "literal": "This 돌 means the day a child turns one full year. A different word spelled the same way, 돌, means \"stone\".",
+  "usage": [
+   "A 돌잔치 used to be a huge event because many babies did not survive their first year, so reaching one was worth celebrating. Today it is often a party at a buffet or event hall with family and friends, though many parents now keep it small with just close family.",
+   "In 돌잡이 the baby sits in front of items like money, a pencil, thread, a microphone or a stethoscope. Money means wealth, a pencil means study, thread means a long life. Adults cheer for whatever gets picked, and dramas use the scene for cute foreshadowing.",
+   "Guests usually bring cash in an envelope. A small gold ring (돌반지) was the classic gift, and grandparents still give one sometimes. The baby often wears a mini 한복 for the photos.",
+   "You also hear 돌 for the age itself: 돌 지났어요 means the baby is past one. Do not mix it up with 돌 \"stone\", which shows up in words like 돌담 (stone wall)."
+  ],
+  "forms": [
+   {
+    "ko": "돌잔치",
+    "en": "First birthday party",
+    "note": "The party itself."
+   },
+   {
+    "ko": "돌잡이",
+    "en": "First birthday grab",
+    "note": "The baby picks an item to predict their future."
+   },
+   {
+    "ko": "첫돌",
+    "en": "First birthday",
+    "note": "Same meaning, a bit more formal."
+   },
+   {
+    "ko": "돌반지",
+    "en": "First birthday gold ring",
+    "note": "A traditional gift."
+   },
+   {
+    "ko": "돌상",
+    "en": "First birthday table",
+    "note": "The decorated table for photos and 돌잡이."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Telling a coworker your weekend plans",
+    "chips": [
+     [
+      {
+       "t": "다음",
+       "g": "next"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "week"
+      },
+      {
+       "t": "에",
+       "g": "in (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "조카",
+       "g": "niece / nephew"
+      }
+     ],
+     [
+      {
+       "t": "돌잔치",
+       "g": "first birthday party"
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "요",
+       "g": "polite ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I'm going to my niece's first birthday party next week."
+   },
+   {
+    "context": "A parent showing photos",
+    "chips": [
+     [
+      {
+       "t": "우리",
+       "g": "our"
+      }
+     ],
+     [
+      {
+       "t": "아기",
+       "g": "baby"
+      }
+     ],
+     [
+      {
+       "t": "벌써",
+       "g": "already"
+      }
+     ],
+     [
+      {
+       "t": "돌",
+       "g": "first birthday"
+      },
+      {
+       "t": "이에요",
+       "g": "is (polite)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Our baby is already turning one."
+   },
+   {
+    "context": "Friends chatting about childhood",
+    "chips": [
+     [
+      {
+       "t": "돌잡이",
+       "g": "first birthday grab"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time / when"
+      }
+     ],
+     [
+      {
+       "t": "뭐",
+       "g": "what"
+      }
+     ],
+     [
+      {
+       "t": "잡",
+       "g": "grab",
+       "base": "잡다"
+      },
+      {
+       "t": "았어",
+       "g": "past, casual",
+       "p": true
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "What did you grab at your first birthday?"
+   }
+  ],
+  "related": [
+   "saengil-chukha",
+   "agi",
+   "hanbok",
+   "halmeoni"
+  ],
+  "faq": [
+   {
+    "q": "What is doljabi?",
+    "a": "돌잡이 is the part of a first birthday party where the baby grabs one of several objects, each said to predict their future, like money for wealth or a pencil for study."
+   },
+   {
+    "q": "What do you give at a dol party?",
+    "a": "Cash in an envelope is most common. A small gold ring (돌반지) is the traditional gift, often from close family."
+   },
+   {
+    "q": "Does dol also mean stone?",
+    "a": "Yes. 돌 \"stone\" is a separate word that sounds the same. Context makes it clear which one is meant."
+   }
+  ]
+ },
+ {
+  "slug": "eomuk",
+  "ko": "어묵",
+  "roman": "eomuk",
+  "aka": [
+   "omuk",
+   "eo muk",
+   "eomook",
+   "uhmook"
+  ],
+  "meaning": "Fish cake",
+  "category": "food",
+  "register": "any",
+  "intro": "어묵 (eomuk) is Korean fish cake, made from ground white fish mixed with starch and then fried or steamed. You see it on skewers in hot broth at street stalls, in 떡볶이 and as a stir fried side dish.",
+  "literal": "어 (魚) means \"fish\" and 묵 is a jelly like food, as in 도토리묵 (acorn jelly).",
+  "usage": [
+   "The most famous way to eat it is 어묵꼬치: long folded sheets of fish cake on skewers, simmering in broth at a street stall or 포장마차. You pick skewers yourself, tell the owner how many you ate, and sip the broth from a paper cup. The broth is usually free, which is part of the charm on a cold day.",
+   "Many people still say 오뎅 (odeng), from the Japanese dish oden. 어묵 is the standard Korean word and what you see on packages, but 오뎅 is very common in casual talk, especially among older people.",
+   "At home, 어묵볶음 (stir fried fish cake) is a classic lunch box side dish, and 어묵탕 (fish cake soup) is a popular drinking snack. Busan is famous for its fish cakes, so 부산 어묵 is a selling point.",
+   "In dramas, characters sharing 어묵 at a street stall at night is a classic cozy or sad scene, often with 소주."
+  ],
+  "forms": [
+   {
+    "ko": "오뎅",
+    "en": "Fish cake (casual)",
+    "note": "From Japanese oden. Very common in speech."
+   },
+   {
+    "ko": "어묵꼬치",
+    "en": "Fish cake skewer",
+    "note": "The street food version."
+   },
+   {
+    "ko": "어묵 국물",
+    "en": "Fish cake broth",
+    "note": "Usually free at street stalls."
+   },
+   {
+    "ko": "어묵볶음",
+    "en": "Stir fried fish cake",
+    "note": "A common side dish."
+   },
+   {
+    "ko": "어묵탕",
+    "en": "Fish cake soup",
+    "note": "Popular with drinks."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Ordering at a street stall",
+    "chips": [
+     [
+      {
+       "t": "어묵",
+       "g": "fish cake"
+      }
+     ],
+     [
+      {
+       "t": "하나",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "give",
+       "base": "주다"
+      },
+      {
+       "t": "세요",
+       "g": "please",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "One fish cake, please."
+   },
+   {
+    "context": "Warming up on a winter night",
+    "chips": [
+     [
+      {
+       "t": "추운",
+       "g": "cold",
+       "base": "춥다"
+      }
+     ],
+     [
+      {
+       "t": "날",
+       "g": "day"
+      },
+      {
+       "t": "엔",
+       "g": "on (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어묵",
+       "g": "fish cake"
+      }
+     ],
+     [
+      {
+       "t": "국물",
+       "g": "broth"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "최고",
+       "g": "the best"
+      },
+      {
+       "t": "야",
+       "g": "is (casual)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "On a cold day, fish cake broth is the best."
+   },
+   {
+    "context": "Making tteokbokki with a friend",
+    "chips": [
+     [
+      {
+       "t": "떡볶이",
+       "g": "tteokbokki"
+      },
+      {
+       "t": "에",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어묵",
+       "g": "fish cake"
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "넣어",
+       "g": "put in",
+       "base": "넣다"
+      }
+     ],
+     [
+      {
+       "t": "줘",
+       "g": "for me",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Put lots of fish cake in the tteokbokki."
+   }
+  ],
+  "related": [
+   "tteokbokki",
+   "pojangmacha",
+   "bungeoppang",
+   "banchan",
+   "sundae"
+  ],
+  "faq": [
+   {
+    "q": "Is eomuk the same as odeng?",
+    "a": "Yes, people use both for the same food. 어묵 is the standard Korean word, while 오뎅 comes from Japanese and is common in casual speech."
+   },
+   {
+    "q": "What is eomuk made of?",
+    "a": "Ground white fish mixed with starch or flour and seasonings, then shaped and fried or steamed."
+   },
+   {
+    "q": "How do you eat eomuk at a street stall?",
+    "a": "Take skewers from the pot, eat, and pay for how many you had. The hot broth is usually free."
+   }
+  ]
+ },
+ {
+  "slug": "samgyetang",
+  "ko": "삼계탕",
+  "roman": "samgyetang",
+  "aka": [
+   "samgaetang",
+   "samgye tang",
+   "sam gye tang",
+   "samgetang"
+  ],
+  "meaning": "Ginseng chicken soup",
+  "category": "food",
+  "register": "any",
+  "intro": "삼계탕 (samgyetang) is ginseng chicken soup: a whole young chicken stuffed with sticky rice, garlic, jujube and ginseng, simmered in a mild broth. Koreans famously eat it on the hottest days of summer.",
+  "literal": "From Chinese characters: 삼 (蔘) \"ginseng\", 계 (鷄) \"chicken\" and 탕 (湯) \"soup\".",
+  "usage": [
+   "The big 삼계탕 days are 복날, three dates in the hottest part of summer called 초복, 중복 and 말복. Famous restaurants have long lines, and offices sometimes treat staff to it. The idea is 이열치열, \"fight heat with heat\": a hot, nourishing soup to get your energy back.",
+   "It comes boiling in a clay pot. You season it yourself with salt and pepper at the table, dip the meat in salt, and often add the rice stuffing to the broth like porridge. Many places also give a small shot of ginseng liquor.",
+   "The broth is mild, not spicy, which makes it a safe first Korean dish for many visitors. 반계탕 is a half chicken version for smaller appetites.",
+   "Saying 삼계탕 먹으러 가자 on a 복날 is about as natural as small talk gets in a Korean summer."
+  ],
+  "forms": [
+   {
+    "ko": "복날",
+    "en": "Hottest days of summer",
+    "note": "The days people eat 삼계탕."
+   },
+   {
+    "ko": "반계탕",
+    "en": "Half chicken soup",
+    "note": "A smaller portion."
+   },
+   {
+    "ko": "이열치열",
+    "en": "Fight heat with heat",
+    "note": "The reason for eating hot soup in summer."
+   },
+   {
+    "ko": "삼계탕 한 그릇",
+    "en": "A bowl of samgyetang",
+    "note": "Common ordering phrase."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Suggesting lunch in July",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "복날",
+       "g": "Boknal"
+      },
+      {
+       "t": "인데",
+       "g": "is, so",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "삼계탕",
+       "g": "ginseng chicken soup"
+      }
+     ],
+     [
+      {
+       "t": "먹",
+       "g": "eat",
+       "base": "먹다"
+      },
+      {
+       "t": "으러",
+       "g": "in order to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "자",
+       "g": "let's",
+       "p": true
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It's Boknal today, so let's go eat samgyetang!"
+   },
+   {
+    "context": "Ordering at a restaurant",
+    "chips": [
+     [
+      {
+       "t": "삼계탕",
+       "g": "ginseng chicken soup"
+      }
+     ],
+     [
+      {
+       "t": "두",
+       "g": "two"
+      }
+     ],
+     [
+      {
+       "t": "그릇",
+       "g": "bowl"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "give",
+       "base": "주다"
+      },
+      {
+       "t": "세요",
+       "g": "please",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Two bowls of samgyetang, please."
+   },
+   {
+    "context": "Explaining the custom to a foreign friend",
+    "chips": [
+     [
+      {
+       "t": "더울",
+       "g": "be hot",
+       "base": "덥다"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time / when"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "삼계탕",
+       "g": "ginseng chicken soup"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "최고",
+       "g": "the best"
+      },
+      {
+       "t": "예요",
+       "g": "is (polite)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "When it's hot, samgyetang is the best."
+   }
+  ],
+  "related": [
+   "bibimbap",
+   "haejangguk",
+   "jjigae",
+   "makgeolli"
+  ],
+  "faq": [
+   {
+    "q": "Why do Koreans eat samgyetang in summer?",
+    "a": "On 복날, the hottest days, people eat hot, nourishing soup to recover energy lost to the heat. The saying is 이열치열, \"fight heat with heat\"."
+   },
+   {
+    "q": "Can you eat the ginseng in samgyetang?",
+    "a": "Yes. It is soft after cooking, though a bit bitter, so some people leave it."
+   },
+   {
+    "q": "Is samgyetang spicy?",
+    "a": "No. The broth is mild and you season it with salt and pepper yourself."
+   }
+  ]
+ },
+ {
+  "slug": "gopchang",
+  "ko": "곱창",
+  "roman": "gopchang",
+  "aka": [
+   "gobchang",
+   "kopchang",
+   "gop chang",
+   "gopchang gui"
+  ],
+  "meaning": "Grilled beef or pork intestines",
+  "category": "food",
+  "register": "any",
+  "intro": "곱창 (gopchang) is beef or pork small intestine, usually grilled at the table with vegetables and eaten with 소주. It is chewy, rich and a favorite late night drinking food.",
+  "literal": "창 is usually linked to 腸 (intestine), and 곱 to the fatty filling inside. Most people just learn 곱창 as one word.",
+  "usage": [
+   "곱창 restaurants grill the intestines on a pan or grill at your table, often with onions, potatoes and garlic chives. When the meat is done, many people finish with 볶음밥, fried rice made in the same pan. It is mostly eaten with friends or coworkers over drinks.",
+   "There are a few related cuts. 막창 is the last part of the intestine (or a cow's fourth stomach), 대창 is the large intestine and very fatty, and 곱창전골 is a spicy hot pot version. Many menus offer a mix.",
+   "곱창 had a big boom in 2018 after Hwasa of MAMAMOO ate it on the show 나 혼자 산다, and prices and lines went up for a while. People still joke about it when they mention 곱창.",
+   "It can be a challenge for first timers because of the texture and smell, but fans love the chewy bite and the fat that melts on the grill."
+  ],
+  "forms": [
+   {
+    "ko": "곱창구이",
+    "en": "Grilled gopchang",
+    "note": "The most common style."
+   },
+   {
+    "ko": "곱창전골",
+    "en": "Gopchang hot pot",
+    "note": "Spicy stew version."
+   },
+   {
+    "ko": "막창",
+    "en": "Last part of the intestine",
+    "note": "Daegu is famous for it."
+   },
+   {
+    "ko": "대창",
+    "en": "Large intestine",
+    "note": "Very fatty and rich."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Inviting a coworker out after work",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "곱창",
+       "g": "gopchang"
+      },
+      {
+       "t": "에",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "소주",
+       "g": "soju"
+      }
+     ],
+     [
+      {
+       "t": "한잔",
+       "g": "a drink"
+      }
+     ],
+     [
+      {
+       "t": "어때",
+       "g": "how about",
+       "base": "어떻다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "How about gopchang and a glass of soju today?"
+   },
+   {
+    "context": "Ordering at a gopchang restaurant",
+    "chips": [
+     [
+      {
+       "t": "곱창",
+       "g": "gopchang"
+      }
+     ],
+     [
+      {
+       "t": "2인분",
+       "g": "two servings"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "give",
+       "base": "주다"
+      },
+      {
+       "t": "세요",
+       "g": "please",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Two servings of gopchang, please."
+   },
+   {
+    "context": "Talking about favorite foods",
+    "chips": [
+     [
+      {
+       "t": "나",
+       "g": "I"
+      }
+     ],
+     [
+      {
+       "t": "곱창",
+       "g": "gopchang"
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "좋아해",
+       "g": "like",
+       "base": "좋아하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I really love gopchang."
+   }
+  ],
+  "related": [
+   "samgyeopsal",
+   "soju",
+   "pojangmacha",
+   "jokbal",
+   "chimaek"
+  ],
+  "faq": [
+   {
+    "q": "What does gopchang taste like?",
+    "a": "It is chewy and rich, with a savory, fatty flavor from the grill. The texture is the main thing people love or hate."
+   },
+   {
+    "q": "What is the difference between gopchang, makchang and daechang?",
+    "a": "곱창 is small intestine, 대창 is large intestine and fattier, and 막창 is the last part of the intestine or a cow's fourth stomach."
+   },
+   {
+    "q": "Why did gopchang become so popular?",
+    "a": "It was already a classic drinking food, but it boomed in 2018 after Hwasa ate it on the TV show 나 혼자 산다."
+   }
+  ]
+ },
+ {
+  "slug": "ttaengkyu",
+  "ko": "땡큐",
+  "roman": "ttaengkyu",
+  "aka": [
+   "taengkyu",
+   "ttaeng kyu",
+   "thank kyu",
+   "ddaengkyu"
+  ],
+  "meaning": "Thank you (playful Konglish)",
+  "category": "slang",
+  "register": "casual",
+  "intro": "땡큐 (ttaengkyu) is English \"thank you\" said the Korean way. It is a light, playful thanks between friends, often for small favors.",
+  "literal": "Korean has no \"th\" sound, so \"thank you\" turns into 땡큐. The official loanword spelling is 생큐, but 땡큐 is what most people write and say.",
+  "usage": [
+   "땡큐 is casual and a bit jokey. Friends use it for small things like being passed the remote or treated to coffee. It feels lighter than 고마워 and adds a little fun.",
+   "Do not use it with your boss, teachers or older people you are not close to. With them, say 감사합니다 or 고맙습니다. Using 땡큐 there can sound like you are not taking their help seriously.",
+   "You will also hear 땡스 (thanks), 땡큐 베리 머치 said in a deliberately strong accent for laughs, and 땡큐땡큐 when someone is extra happy. On variety shows, cast members throw it around when they win a game.",
+   "Sometimes 땡큐 is sarcastic, like saying \"thanks a lot\" when someone just made things worse. Tone tells you which one it is."
+  ],
+  "forms": [
+   {
+    "ko": "땡스",
+    "en": "Thanks",
+    "note": "Even shorter, also playful."
+   },
+   {
+    "ko": "땡큐 베리 머치",
+    "en": "Thank you very much",
+    "note": "Usually said as a joke."
+   },
+   {
+    "ko": "고마워",
+    "en": "Thanks (casual Korean)",
+    "note": "The plain Korean way to thank a friend."
+   },
+   {
+    "ko": "감사합니다",
+    "en": "Thank you (polite)",
+    "note": "Use this with elders and strangers."
+   }
+  ],
+  "examples": [
+   {
+    "context": "A friend buys you coffee",
+    "chips": [
+     [
+      {
+       "t": "커피",
+       "g": "coffee"
+      }
+     ],
+     [
+      {
+       "t": "사",
+       "g": "buy",
+       "base": "사다"
+      }
+     ],
+     [
+      {
+       "t": "줘",
+       "g": "for me",
+       "base": "주다"
+      },
+      {
+       "t": "서",
+       "g": "because",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "땡큐",
+       "g": "thank you"
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Thanks for buying me coffee!"
+   },
+   {
+    "context": "A friend helps you finish a task in time",
+    "chips": [
+     [
+      {
+       "t": "땡큐",
+       "g": "thank you"
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "덕분",
+       "g": "thanks to you"
+      },
+      {
+       "t": "에",
+       "g": "because of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "살",
+       "g": "live",
+       "base": "살다"
+      },
+      {
+       "t": "았다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Thanks! You saved me."
+   },
+   {
+    "context": "Texting a friend later",
+    "chips": [
+     [
+      {
+       "t": "아까",
+       "g": "earlier"
+      }
+     ],
+     [
+      {
+       "t": "도와",
+       "g": "help",
+       "base": "돕다"
+      },
+      {
+       "t": "준",
+       "g": "gave (for me)",
+       "base": "주다"
+      }
+     ],
+     [
+      {
+       "t": "거",
+       "g": "thing"
+      }
+     ],
+     [
+      {
+       "t": "땡큐",
+       "g": "thank you"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Thanks for helping earlier."
+   }
+  ],
+  "related": [
+   "gomawo",
+   "kamsahamnida",
+   "gamsa",
+   "okay"
+  ],
+  "faq": [
+   {
+    "q": "Is ttaengkyu rude?",
+    "a": "Not with friends, where it is playful. With elders, bosses or strangers it can sound too casual, so use 감사합니다 instead."
+   },
+   {
+    "q": "Why is it ttaengkyu and not thank you?",
+    "a": "Korean has no \"th\" sound, so speakers use ㄸ or ㅆ instead. 땡큐 is the common way to say and write it."
+   },
+   {
+    "q": "What does ttaengkyu very much mean?",
+    "a": "땡큐 베리 머치 is \"thank you very much\", usually said with a heavy accent on purpose as a joke."
+   }
+  ]
+ },
+ {
+  "slug": "kkeut",
+  "ko": "끝",
+  "roman": "kkeut",
+  "aka": [
+   "ggeut",
+   "kkut",
+   "kkeutt",
+   "ggut"
+  ],
+  "meaning": "The end / Done / It's over",
+  "category": "slang",
+  "register": "any",
+  "intro": "끝 (kkeut) means \"end\". Said on its own it means \"Done!\" or \"That's it!\", and it shows up in breakups (우리 끝이야, \"We're over\") and slang like 끝판왕, \"the ultimate\".",
+  "literal": "A native Korean word for the end or tip of something, as in 손끝 (fingertip).",
+  "usage": [
+   "On its own, 끝! is a quick way to announce you finished something: homework, a workout, a work task. It is short and satisfying, a bit like \"Done!\" in English.",
+   "In dramas, 우리 끝이야 or 우리 끝났어 means \"We're over\", a classic breakup line. 끝났어 can also mean \"It's over\" in a dramatic sense, like when a plan fails or someone gets caught.",
+   "Slang builds on it. 끝판왕 (literally \"final stage king\", the last boss in a game) means the very best of something. 끝장나다 means something is amazing, or that someone is finished, depending on context. ~면 끝 (\"if you have X, that's it\") means X settles everything.",
+   "Pronunciation tip: the ㅌ at the end moves into a following vowel, so 끝이야 sounds like 끄치야 and 끝을 sounds like 끄틀."
+  ],
+  "forms": [
+   {
+    "ko": "끝났어",
+    "en": "It's over / I'm done",
+    "note": "Casual. 끝났어요 is polite."
+   },
+   {
+    "ko": "우리 끝이야",
+    "en": "We're over",
+    "note": "Breakup line."
+   },
+   {
+    "ko": "끝판왕",
+    "en": "The ultimate / Final boss",
+    "note": "Slang from games."
+   },
+   {
+    "ko": "끝까지",
+    "en": "Until the end",
+    "note": "As in 끝까지 가자, \"Let's see it through.\""
+   },
+   {
+    "ko": "끝장나다",
+    "en": "To be amazing / To be finished",
+    "note": "Meaning depends on context."
+   }
+  ],
+  "examples": [
+   {
+    "context": "A breakup scene in a drama",
+    "chips": [
+     [
+      {
+       "t": "우리",
+       "g": "we"
+      }
+     ],
+     [
+      {
+       "t": "이제",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "끝",
+       "g": "end"
+      },
+      {
+       "t": "이야",
+       "g": "is (casual)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "We're over now."
+   },
+   {
+    "context": "Finishing homework",
+    "chips": [
+     [
+      {
+       "t": "숙제",
+       "g": "homework"
+      }
+     ],
+     [
+      {
+       "t": "끝",
+       "g": "done"
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이제",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "놀",
+       "g": "play",
+       "base": "놀다"
+      },
+      {
+       "t": "자",
+       "g": "let's",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Homework done! Now let's play."
+   },
+   {
+    "context": "Praising some food",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "떡볶이",
+       "g": "tteokbokki"
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "끝판왕",
+       "g": "the ultimate"
+      },
+      {
+       "t": "이다",
+       "g": "is (plain)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "This tteokbokki is really the ultimate."
+   }
+  ],
+  "related": [
+   "heeojija",
+   "ibyeol",
+   "daebak",
+   "jinjja"
+  ],
+  "faq": [
+   {
+    "q": "What does uri kkeutiya mean?",
+    "a": "우리 끝이야 means \"We're over.\" It is a casual way to end a relationship, very common in dramas."
+   },
+   {
+    "q": "What does kkeutpanwang mean?",
+    "a": "끝판왕 means the final boss in a game. In slang it means the very best or most extreme of something."
+   },
+   {
+    "q": "What does kkeutnasseo mean?",
+    "a": "끝났어 means \"It's over\" or \"I'm done.\" It can be simple, like finishing work, or dramatic, like a ruined plan."
+   }
+  ]
+ },
+ {
+  "slug": "sonkarak-hateu",
+  "ko": "손가락 하트",
+  "roman": "sonkarak hateu",
+  "aka": [
+   "songarak hateu",
+   "finger heart",
+   "sonkarak heart",
+   "son garak hateu"
+  ],
+  "meaning": "Finger heart",
+  "category": "internet",
+  "register": "any",
+  "intro": "손가락 하트 (sonkarak hateu) is the finger heart: crossing your thumb and index finger so they make a tiny heart shape. K-pop idols do it for fans constantly, and it spread from Korea to photos all over the world.",
+  "literal": "손가락 means \"finger\" and 하트 is English \"heart\". 손가락 is pronounced 손까락, which is why it is often spelled sonkarak.",
+  "usage": [
+   "To make one, cross the tips of your thumb and index finger with the other fingers folded in. The little gap between them looks like a heart. It means affection, thanks or just \"love you\", and it is lighter and cuter than saying 사랑해.",
+   "Fans often ask idols for it at fan signings and on live streams, usually with 손하트 해 주세요, \"Please do a finger heart.\" People also do it in selfies and group photos the way others flash a peace sign.",
+   "There is a whole family of heart gestures: 볼하트 (finger hearts on your cheeks), a big heart with both arms over your head, and a heart made with both hands. Variety shows love to make guests do every version.",
+   "Who invented it is often debated, and several celebrities have been credited. In daily speech most people just say 손하트."
+  ],
+  "forms": [
+   {
+    "ko": "손하트",
+    "en": "Finger heart (short)",
+    "note": "The everyday name."
+   },
+   {
+    "ko": "볼하트",
+    "en": "Cheek heart",
+    "note": "Finger hearts pressed to your cheeks."
+   },
+   {
+    "ko": "양손 하트",
+    "en": "Two hand heart",
+    "note": "A heart made with both hands."
+   },
+   {
+    "ko": "손하트 해 주세요",
+    "en": "Please do a finger heart",
+    "note": "What fans ask idols."
+   }
+  ],
+  "examples": [
+   {
+    "context": "A fan at a fan signing",
+    "chips": [
+     [
+      {
+       "t": "손하트",
+       "g": "finger heart"
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "for me",
+       "base": "주다"
+      },
+      {
+       "t": "세요",
+       "g": "please",
+       "p": true
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Please do a finger heart!"
+   },
+   {
+    "context": "Friends posing for a photo",
+    "chips": [
+     [
+      {
+       "t": "사진",
+       "g": "photo"
+      }
+     ],
+     [
+      {
+       "t": "찍을",
+       "g": "take",
+       "base": "찍다"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time / when"
+      }
+     ],
+     [
+      {
+       "t": "손가락",
+       "g": "finger"
+      }
+     ],
+     [
+      {
+       "t": "하트",
+       "g": "heart"
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "자",
+       "g": "let's",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Let's do finger hearts when we take the photo."
+   },
+   {
+    "context": "A fan on a live stream chat",
+    "chips": [
+     [
+      {
+       "t": "오빠",
+       "g": "oppa"
+      }
+     ],
+     [
+      {
+       "t": "볼하트",
+       "g": "cheek heart"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "줘",
+       "g": "for me",
+       "base": "주다"
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Oppa, do a cheek heart too!"
+   }
+  ],
+  "related": [
+   "aegyo",
+   "selca",
+   "saranghae",
+   "oppa"
+  ],
+  "faq": [
+   {
+    "q": "How do you make a finger heart?",
+    "a": "Cross the tips of your thumb and index finger so they form a small V shaped heart, with your other fingers folded in."
+   },
+   {
+    "q": "What does a finger heart mean?",
+    "a": "It shows love or thanks in a cute, casual way, a bit like blowing a kiss. Idols use it to say \"love you\" to fans."
+   },
+   {
+    "q": "What is son hateu?",
+    "a": "손하트 is just the short name for 손가락 하트, the finger heart."
+   }
+  ]
+ },
+ {
+  "slug": "sebae",
+  "ko": "세배",
+  "roman": "sebae",
+  "aka": [
+   "se bae",
+   "sebe",
+   "sebay"
+  ],
+  "meaning": "New Year's bow to elders",
+  "category": "everyday",
+  "register": "any",
+  "intro": "세배 (sebae) is the deep, formal bow younger family members give to their elders on Seollal, the Lunar New Year. You bow, wish them a happy new year, and the elders answer with good wishes and usually an envelope of money called 세뱃돈.",
+  "literal": "세 (歲) means \"year\" and 배 (拜) means \"to bow\", so it is literally a \"year bow\".",
+  "usage": [
+   "On the morning of Seollal, children and younger relatives take turns bowing to the oldest family members first, usually grandparents, then parents and other elders. The bow goes all the way to the floor. Afterward you say 새해 복 많이 받으세요 (\"Have a blessed new year\").",
+   "The elders reply with 덕담, a few words of blessing like \"Study hard\" or \"Stay healthy\", and hand over 세뱃돈, the New Year's money. For kids this is the best part of the holiday, and \"How much 세뱃돈 did you get?\" is a classic question between children.",
+   "With grandparents and other elders, people say 세배 드리다 (the humble form) rather than 세배하다. Many families still do it, often in hanbok, and it shows up in almost every K-drama Seollal scene. 세배 belongs to the New Year; you would not call a bow on Chuseok or at a wedding 세배."
+  ],
+  "forms": [
+   {
+    "ko": "세배하다",
+    "en": "To do the New Year's bow",
+    "note": "The basic verb."
+   },
+   {
+    "ko": "세배 드리다",
+    "en": "To give the New Year's bow (humble)",
+    "note": "Used when bowing to elders like grandparents."
+   },
+   {
+    "ko": "세뱃돈",
+    "en": "New Year's money",
+    "note": "The cash elders give after the bow, usually in an envelope."
+   },
+   {
+    "ko": "세배 받다",
+    "en": "To receive the New Year's bow",
+    "note": "Said from the elder's side."
+   }
+  ],
+  "examples": [
+   {
+    "context": "A parent to the kids on Seollal morning",
+    "chips": [
+     [
+      {
+       "t": "할머니",
+       "g": "grandma"
+      },
+      {
+       "t": "께",
+       "g": "to (honorific)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "세배",
+       "g": "New Year's bow"
+      }
+     ],
+     [
+      {
+       "t": "드리",
+       "g": "give (humble)",
+       "base": "드리다"
+      },
+      {
+       "t": "자",
+       "g": "let's",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Let's give Grandma our New Year's bow."
+   },
+   {
+    "context": "Kids comparing after the holiday",
+    "chips": [
+     [
+      {
+       "t": "세뱃돈",
+       "g": "New Year's money"
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "받았",
+       "g": "received",
+       "base": "받다"
+      },
+      {
+       "t": "어",
+       "g": "casual ending",
+       "p": true
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Did you get a lot of New Year's money?"
+   },
+   {
+    "context": "Telling a coworker your holiday plans",
+    "chips": [
+     [
+      {
+       "t": "내일",
+       "g": "tomorrow"
+      }
+     ],
+     [
+      {
+       "t": "아침",
+       "g": "morning"
+      },
+      {
+       "t": "에",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "큰아버지",
+       "g": "uncle (dad's older brother)"
+      }
+     ],
+     [
+      {
+       "t": "댁",
+       "g": "home (honorific)"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "세배하",
+       "g": "do the New Year's bow",
+       "base": "세배하다"
+      },
+      {
+       "t": "러",
+       "g": "in order to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가요",
+       "g": "go (polite)",
+       "base": "가다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Tomorrow morning I'm going to my uncle's house to give him a New Year's bow."
+   }
+  ],
+  "related": [
+   "seollal",
+   "saehae-bok",
+   "tteokguk",
+   "halmeoni",
+   "jesa"
+  ],
+  "faq": [
+   {
+    "q": "What do you say when you do sebae?",
+    "a": "After bowing, say 새해 복 많이 받으세요 (\"Have a blessed new year\"). The elder then answers with a few words of blessing."
+   },
+   {
+    "q": "What is sebaetdon?",
+    "a": "세뱃돈 is the New Year's money elders give children and younger relatives after their 세배, usually crisp bills in an envelope."
+   },
+   {
+    "q": "Do you do sebae on Chuseok?",
+    "a": "No. 세배 is a Lunar New Year (Seollal) custom. Chuseok has its own traditions, like ancestral rites and songpyeon."
+   }
+  ]
+ },
+ {
+  "slug": "kimjang",
+  "ko": "김장",
+  "roman": "kimjang",
+  "aka": [
+   "gimjang",
+   "kim jang",
+   "kimjang kimchi"
+  ],
+  "meaning": "Making winter kimchi together",
+  "category": "everyday",
+  "register": "any",
+  "intro": "김장 (kimjang) is the yearly tradition of making a big batch of kimchi in late autumn to last through winter. Families, relatives and neighbors gather to salt cabbages and mix the seasoning together, and the custom is listed as UNESCO Intangible Cultural Heritage.",
+  "literal": "",
+  "usage": [
+   "김장 usually happens in late November or early December, a time people call 김장철 (kimjang season). The main work is salting napa cabbages, making the red pepper filling (속), and rubbing it into every leaf. One family can make dozens of heads of cabbage in a day, so everyone helps.",
+   "The verb is 김장하다. Adult children are often called home to help their mothers, and there are plenty of jokes about how tiring 김장 is. On the day itself, people eat freshly made kimchi with boiled pork (수육 or 보쌈), which many say is the best part.",
+   "Today many families buy pre-salted cabbage or skip 김장 and buy kimchi, but the custom is still common, and companies and charities hold 김장 나눔 events to give kimchi to people in need. In 2013 UNESCO listed \"Kimjang, making and sharing kimchi\" as Intangible Cultural Heritage."
+  ],
+  "forms": [
+   {
+    "ko": "김장하다",
+    "en": "To make kimjang kimchi",
+    "note": "The usual verb."
+   },
+   {
+    "ko": "김장철",
+    "en": "Kimjang season",
+    "note": "Late autumn, roughly November to early December."
+   },
+   {
+    "ko": "김장 김치",
+    "en": "Kimjang kimchi",
+    "note": "The kimchi made in the big winter batch."
+   },
+   {
+    "ko": "김장 나눔",
+    "en": "Kimchi sharing",
+    "note": "Events where groups make kimchi and give it away."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Explaining your weekend plans",
+    "chips": [
+     [
+      {
+       "t": "이번",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "주말",
+       "g": "weekend"
+      },
+      {
+       "t": "에",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "김장",
+       "g": "kimjang"
+      },
+      {
+       "t": "해요",
+       "g": "do (polite)",
+       "base": "하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "We're making kimchi this weekend."
+   },
+   {
+    "context": "Complaining to a friend",
+    "chips": [
+     [
+      {
+       "t": "엄마",
+       "g": "mom"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "김장",
+       "g": "kimjang"
+      },
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "러",
+       "g": "in order to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "오래",
+       "g": "says to come (reported)",
+       "base": "오라고 하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Mom says I have to come help make kimchi."
+   },
+   {
+    "context": "Eating fresh kimchi with boiled pork",
+    "chips": [
+     [
+      {
+       "t": "김장",
+       "g": "kimjang"
+      }
+     ],
+     [
+      {
+       "t": "김치",
+       "g": "kimchi"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "제일",
+       "g": "the most"
+      }
+     ],
+     [
+      {
+       "t": "맛있",
+       "g": "tasty",
+       "base": "맛있다"
+      },
+      {
+       "t": "어",
+       "g": "casual ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Kimjang kimchi is the tastiest."
+   }
+  ],
+  "related": [
+   "kimchi",
+   "bossam",
+   "kimchi-jjigae",
+   "eomma"
+  ],
+  "faq": [
+   {
+    "q": "When is kimjang season?",
+    "a": "Usually late November to early December, before it gets too cold. The exact timing is a little earlier in the north and later in the south."
+   },
+   {
+    "q": "What do people eat on kimjang day?",
+    "a": "Freshly made kimchi wrapped around boiled pork (수육 or 보쌈) is the classic kimjang meal."
+   },
+   {
+    "q": "Is kimjang a holiday?",
+    "a": "No. It is a family tradition, not a public holiday, so families pick a weekend that works for them."
+   }
+  ]
+ },
+ {
+  "slug": "tteokguk",
+  "ko": "떡국",
+  "roman": "tteokguk",
+  "aka": [
+   "ddeokguk",
+   "tteok guk",
+   "duk guk",
+   "dukguk",
+   "tteokkuk"
+  ],
+  "meaning": "Rice cake soup for New Year",
+  "category": "food",
+  "register": "any",
+  "intro": "떡국 (tteokguk) is a soup of thin, oval slices of rice cake in clear broth, the signature dish of Seollal, the Lunar New Year. Koreans say eating a bowl of it makes you one year older.",
+  "literal": "떡 (tteok) means \"rice cake\" and 국 (guk) means \"soup\".",
+  "usage": [
+   "The rice cakes are long white sticks (가래떡) sliced on the diagonal. The broth is usually beef or anchovy based, topped with egg strips, seaweed and green onion. Adding dumplings makes 떡만둣국.",
+   "Because it is eaten on New Year's morning, 떡국 is tied to getting older. 떡국 먹었으니까 한 살 더 먹었다 (\"I ate tteokguk, so I'm a year older\") is a common line, and \"How many bowls of tteokguk have you eaten?\" is a playful way to ask someone's age.",
+   "People eat it all year at restaurants too, but if a K-drama shows a family eating 떡국 together, it's almost always New Year's. Some say the white rice cakes stand for a clean start and the coin-shaped slices for wealth, though that is folk explanation."
+  ],
+  "forms": [
+   {
+    "ko": "떡국 먹다",
+    "en": "To eat tteokguk",
+    "note": "Also a joke for turning a year older."
+   },
+   {
+    "ko": "떡만둣국",
+    "en": "Rice cake and dumpling soup",
+    "note": "떡국 with mandu added."
+   },
+   {
+    "ko": "떡국떡",
+    "en": "Sliced rice cakes for soup",
+    "note": "What you buy at the store to make it."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Explaining Seollal food",
+    "chips": [
+     [
+      {
+       "t": "설날",
+       "g": "Seollal"
+      },
+      {
+       "t": "에는",
+       "g": "on (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "떡국",
+       "g": "rice cake soup"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "먹어요",
+       "g": "eat (polite)",
+       "base": "먹다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "We eat tteokguk on Seollal."
+   },
+   {
+    "context": "Teasing a friend about their age",
+    "chips": [
+     [
+      {
+       "t": "떡국",
+       "g": "rice cake soup"
+      }
+     ],
+     [
+      {
+       "t": "몇",
+       "g": "how many"
+      }
+     ],
+     [
+      {
+       "t": "그릇",
+       "g": "bowls"
+      }
+     ],
+     [
+      {
+       "t": "먹었",
+       "g": "ate",
+       "base": "먹다"
+      },
+      {
+       "t": "어",
+       "g": "casual ending",
+       "p": true
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "How many bowls of tteokguk have you eaten? (How old are you?)"
+   },
+   {
+    "context": "New Year's morning, after breakfast",
+    "chips": [
+     [
+      {
+       "t": "떡국",
+       "g": "rice cake soup"
+      }
+     ],
+     [
+      {
+       "t": "먹었",
+       "g": "ate",
+       "base": "먹다"
+      },
+      {
+       "t": "으니까",
+       "g": "so",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이제",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "살",
+       "g": "year of age"
+      }
+     ],
+     [
+      {
+       "t": "더",
+       "g": "more"
+      }
+     ],
+     [
+      {
+       "t": "먹었",
+       "g": "gained",
+       "base": "먹다"
+      },
+      {
+       "t": "네",
+       "g": "realizing ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I ate tteokguk, so now I'm a year older."
+   }
+  ],
+  "related": [
+   "seollal",
+   "sebae",
+   "saehae-bok",
+   "tteok",
+   "mandu"
+  ],
+  "faq": [
+   {
+    "q": "Why do Koreans eat tteokguk on New Year's?",
+    "a": "It is the traditional Seollal breakfast, and eating it is said to add a year to your age. Families eat it after the morning rites and before or after sebae."
+   },
+   {
+    "q": "What does tteokguk taste like?",
+    "a": "Mild and savory: chewy rice cakes in a light beef or anchovy broth. It is not spicy."
+   },
+   {
+    "q": "What does \"tteokguk myeot geureut meogeosseo\" mean?",
+    "a": "\"How many bowls of tteokguk have you eaten?\" It is a joking way to ask how old someone is."
+   }
+  ]
+ },
+ {
+  "slug": "mandu",
+  "ko": "만두",
+  "roman": "mandu",
+  "aka": [
+   "man du",
+   "mandoo",
+   "mandoo dumplings"
+  ],
+  "meaning": "Korean dumplings",
+  "category": "food",
+  "register": "any",
+  "intro": "만두 (mandu) means dumplings: thin wrappers filled with meat, tofu, kimchi or vegetables, then steamed, boiled or pan-fried. You find them everywhere, from street stalls and Chinese-Korean restaurants to the frozen aisle.",
+  "literal": "From the Chinese characters 饅頭, the same word as Chinese mantou, although in China that word now usually means a plain steamed bun.",
+  "usage": [
+   "Korean has a word for each cooking style: 찐만두 (steamed), 군만두 (pan-fried), 물만두 (boiled) and 만둣국 (dumpling soup). Common fillings are 고기만두 (meat) and 김치만두 (kimchi).",
+   "At Chinese-Korean restaurants that serve jjajangmyeon, a plate of 군만두 often comes free as \"서비스\". Making mandu by hand, called 만두를 빚다, is a family activity around Seollal in many homes.",
+   "English speakers often call mandu \"Korean gyoza\", which is fine as a rough idea, but Korean mandu tend to be bigger and the fillings often include tofu, glass noodles and kimchi. Film fans may remember Oldboy, where the hero is fed nothing but 군만두 for fifteen years."
+  ],
+  "forms": [
+   {
+    "ko": "군만두",
+    "en": "Pan-fried dumplings",
+    "note": "Crispy, often a free side at Chinese-Korean places."
+   },
+   {
+    "ko": "찐만두",
+    "en": "Steamed dumplings",
+    "note": "Common at street stalls."
+   },
+   {
+    "ko": "물만두",
+    "en": "Boiled dumplings",
+    "note": "Small, thin-skinned ones."
+   },
+   {
+    "ko": "만둣국",
+    "en": "Dumpling soup",
+    "note": "Often eaten in winter and at New Year's."
+   },
+   {
+    "ko": "김치만두",
+    "en": "Kimchi dumplings",
+    "note": "A Korean favorite filling."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Ordering at a Chinese-Korean restaurant",
+    "chips": [
+     [
+      {
+       "t": "군만두",
+       "g": "fried dumplings"
+      }
+     ],
+     [
+      {
+       "t": "하나",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please give",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "One order of fried dumplings, please."
+   },
+   {
+    "context": "Describing a family holiday",
+    "chips": [
+     [
+      {
+       "t": "설날",
+       "g": "Seollal"
+      },
+      {
+       "t": "에",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가족",
+       "g": "family"
+      },
+      {
+       "t": "끼리",
+       "g": "together, among",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만두",
+       "g": "dumplings"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "빚어요",
+       "g": "make by hand (polite)",
+       "base": "빚다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "On Seollal our family makes dumplings together."
+   },
+   {
+    "context": "Recommending a place to a friend",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "place"
+      }
+     ],
+     [
+      {
+       "t": "김치만두",
+       "g": "kimchi dumplings"
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "맛있",
+       "g": "tasty",
+       "base": "맛있다"
+      },
+      {
+       "t": "다",
+       "g": "plain ending",
+       "p": true
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "This place's kimchi dumplings are so good!"
+   }
+  ],
+  "related": [
+   "tteokguk",
+   "jjajangmyeon",
+   "kimchi",
+   "tteokbokki"
+  ],
+  "faq": [
+   {
+    "q": "Is mandu the same as gyoza?",
+    "a": "They are cousins. Both are dumplings, but Korean mandu are often bigger and filled with tofu, glass noodles and kimchi along with meat."
+   },
+   {
+    "q": "Is mandu Korean or Chinese?",
+    "a": "Dumplings came to Korea from China centuries ago, and the word has Chinese roots, but mandu has its own long history and styles in Korean cooking."
+   },
+   {
+    "q": "What is gun mandu?",
+    "a": "군만두 means pan-fried dumplings. 군 comes from 굽다, \"to roast or grill\"."
+   }
+  ]
+ },
+ {
+  "slug": "budae-jjigae",
+  "ko": "부대찌개",
+  "roman": "budae jjigae",
+  "aka": [
+   "budae jjigae",
+   "budaejjigae",
+   "budae jigae",
+   "army stew",
+   "budae chigae"
+  ],
+  "meaning": "Army base stew",
+  "category": "food",
+  "register": "any",
+  "intro": "부대찌개 (budae jjigae) is a spicy stew of ham, sausages, Spam, kimchi, tofu and instant ramyeon noodles, cooked at the table and shared. It is often called \"army stew\" in English because it began with processed meat from US Army bases after the Korean War.",
+  "literal": "부대 (部隊) means \"military unit\", here the US Army bases, and 찌개 means \"stew\".",
+  "usage": [
+   "After the Korean War, food was scarce and processed meats from around US bases ended up in Korean kitchens, cooked with kimchi and red pepper paste. Towns near bases, especially Uijeongbu, became famous for it, and 의정부 부대찌개 is still a well known style.",
+   "Restaurants serve it in a wide pot on a burner at the table, ordered by servings, like 2인분 (for two). Almost everyone adds 라면 사리, an extra block of instant noodles, and some add a slice of cheese or baked beans.",
+   "It is a casual, cheap, filling meal that students and coworkers share, and it is easy to make at home with Spam and ramyeon. The name has no negative feel today; it is just the name of the dish."
+  ],
+  "forms": [
+   {
+    "ko": "부대찌개 2인분",
+    "en": "Army stew for two",
+    "note": "Stews are ordered by number of servings."
+   },
+   {
+    "ko": "라면 사리",
+    "en": "An extra serving of ramyeon noodles",
+    "note": "The most popular add-in."
+   },
+   {
+    "ko": "의정부 부대찌개",
+    "en": "Uijeongbu-style army stew",
+    "note": "Named after the city famous for it."
+   },
+   {
+    "ko": "부대전골",
+    "en": "Army hot pot",
+    "note": "A similar dish, usually in a wider, shallower pot."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Ordering at a restaurant",
+    "chips": [
+     [
+      {
+       "t": "부대찌개",
+       "g": "army base stew"
+      }
+     ],
+     [
+      {
+       "t": "2인분",
+       "g": "two servings"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please give",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Army stew for two, please."
+   },
+   {
+    "context": "Adding noodles",
+    "chips": [
+     [
+      {
+       "t": "부대찌개",
+       "g": "army base stew"
+      },
+      {
+       "t": "에",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "라면",
+       "g": "ramyeon"
+      }
+     ],
+     [
+      {
+       "t": "사리",
+       "g": "extra noodles"
+      }
+     ],
+     [
+      {
+       "t": "넣어",
+       "g": "put in",
+       "base": "넣다"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please (do for me)",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Please put some ramyeon noodles in the army stew."
+   },
+   {
+    "context": "Deciding what to eat on a cold, rainy day",
+    "chips": [
+     [
+      {
+       "t": "비",
+       "g": "rain"
+      }
+     ],
+     [
+      {
+       "t": "오는",
+       "g": "falling",
+       "base": "오다"
+      }
+     ],
+     [
+      {
+       "t": "날",
+       "g": "day"
+      },
+      {
+       "t": "엔",
+       "g": "on (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "부대찌개",
+       "g": "army base stew"
+      },
+      {
+       "t": "지",
+       "g": "of course (ending)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "On a rainy day, it has to be army stew."
+   }
+  ],
+  "related": [
+   "jjigae",
+   "ramyeon",
+   "kimchi-jjigae",
+   "soju"
+  ],
+  "faq": [
+   {
+    "q": "Why is it called army stew?",
+    "a": "부대 means a military unit. The dish started with ham, sausages and Spam from US Army bases after the Korean War."
+   },
+   {
+    "q": "Is budae jjigae spicy?",
+    "a": "Yes, medium spicy from gochujang, red pepper flakes and kimchi, though the meat and noodles soften it."
+   },
+   {
+    "q": "Can you order budae jjigae for one person?",
+    "a": "Many restaurants require at least two servings, since it is cooked in a shared pot. Some places do offer single portions."
+   }
+  ]
+ },
+ {
+  "slug": "jokbal",
+  "ko": "족발",
+  "roman": "jokbal",
+  "aka": [
+   "jok bal",
+   "jokbbal",
+   "chokbal"
+  ],
+  "meaning": "Braised pig's trotters",
+  "category": "food",
+  "register": "any",
+  "intro": "족발 (jokbal) is pig's trotters braised in soy sauce, garlic, ginger and spices, then sliced and eaten with lettuce wraps and salted shrimp sauce. It is a favorite late-night delivery food, often with soju.",
+  "literal": "족 (足) and 발 both mean \"foot\", one from Chinese and one native Korean, so the name is literally \"foot foot\".",
+  "usage": [
+   "The trotters are simmered for hours until the skin turns glossy and chewy and the meat is tender. It is usually served at room temperature, sliced, with 새우젓 (salted shrimp), garlic, lettuce and sometimes buckwheat noodles on the side.",
+   "족발 is a classic 야식 (late-night snack) and one of the most ordered delivery foods in Korea, usually by size: 대, 중 or 소 (large, medium, small). Many places sell it together with 보쌈 in a set. Jangchung-dong in Seoul has a famous jokbal street.",
+   "Some people say the collagen in 족발 is good for your skin, which is a popular belief rather than proven fact. 불족발 is a spicy version grilled with red pepper sauce, and 냉채족발 is a cold version with a mustard dressing."
+  ],
+  "forms": [
+   {
+    "ko": "족발 대/중/소",
+    "en": "Large, medium or small jokbal",
+    "note": "How you order it."
+   },
+   {
+    "ko": "불족발",
+    "en": "Spicy fire jokbal",
+    "note": "Coated in hot red pepper sauce."
+   },
+   {
+    "ko": "냉채족발",
+    "en": "Cold jokbal salad",
+    "note": "Sliced jokbal with vegetables and mustard sauce."
+   },
+   {
+    "ko": "족발 보쌈 세트",
+    "en": "Jokbal and bossam set",
+    "note": "A popular combo for groups."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Deciding on a late-night snack",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "야식",
+       "g": "late-night snack"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "족발",
+       "g": "braised pig's trotters"
+      }
+     ],
+     [
+      {
+       "t": "어때",
+       "g": "how about",
+       "base": "어떻다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "How about jokbal for a late-night snack tonight?"
+   },
+   {
+    "context": "Telling roommates food is coming",
+    "chips": [
+     [
+      {
+       "t": "족발",
+       "g": "braised pig's trotters"
+      }
+     ],
+     [
+      {
+       "t": "중자",
+       "g": "medium size"
+      }
+     ],
+     [
+      {
+       "t": "하나",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "배달시켰",
+       "g": "ordered for delivery",
+       "base": "배달시키다"
+      },
+      {
+       "t": "어",
+       "g": "casual ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I ordered a medium jokbal for delivery."
+   },
+   {
+    "context": "Explaining how to eat it",
+    "chips": [
+     [
+      {
+       "t": "족발",
+       "g": "braised pig's trotters"
+      },
+      {
+       "t": "에는",
+       "g": "with (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "새우젓",
+       "g": "salted shrimp"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "꼭",
+       "g": "definitely"
+      }
+     ],
+     [
+      {
+       "t": "있어야",
+       "g": "has to be there",
+       "base": "있다"
+      }
+     ],
+     [
+      {
+       "t": "돼요",
+       "g": "is needed (polite)",
+       "base": "되다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Jokbal has to come with salted shrimp sauce."
+   }
+  ],
+  "related": [
+   "bossam",
+   "soju",
+   "baedal",
+   "yasik"
+  ],
+  "faq": [
+   {
+    "q": "Is jokbal pig feet?",
+    "a": "Yes. It is braised pig's trotters, the feet and lower legs, sliced into thin pieces."
+   },
+   {
+    "q": "Is jokbal eaten hot or cold?",
+    "a": "Usually warm or at room temperature. It is not served piping hot, and 냉채족발 is a cold version."
+   },
+   {
+    "q": "What does jokbal taste like?",
+    "a": "Savory and a little sweet from the soy braise, with soft, chewy skin and tender meat. It is not spicy unless you order 불족발."
+   }
+  ]
+ },
+ {
+  "slug": "hwanjang",
+  "ko": "환장",
+  "roman": "hwanjang",
+  "aka": [
+   "hwan jang",
+   "hwanjanghagenne",
+   "hwanjanghae",
+   "hwanjanghaneun"
+  ],
+  "meaning": "Going crazy / Crazy about",
+  "category": "slang",
+  "register": "casual",
+  "intro": "환장 (hwanjang) is used in 환장하다, \"to go crazy\". You hear it as 환장하겠네 (\"This is driving me crazy!\") when someone is frustrated, and in \"crazy about\" sentences like 치킨이라면 환장해 (\"I'm crazy about chicken\").",
+  "literal": "From the Chinese characters 換腸, roughly \"the guts turning over\", describing someone losing their normal mind.",
+  "usage": [
+   "The most common use is 환장하겠네 or 환장하겠다, a sigh of frustration when something is maddening: a broken printer, a kid who won't listen, a team that keeps losing. It is close to 미치겠네 and sounds very everyday, often from parents and older people.",
+   "With -(이)라면 or -에, it means being crazy about something: 우리 엄마는 트로트라면 환장해 (\"My mom goes crazy for trot music\"). This use is affectionate, not negative.",
+   "On variety shows and the internet, 환장의 조합 or 환장의 콤비 means a chaotic, hilarious pair, the kind that makes everything go wrong in a fun way.",
+   "환장 is not a swear word, but it is informal and a bit rough. Don't say 환장하겠네 to a boss or teacher about their request. With friends and family, it is perfectly normal."
+  ],
+  "forms": [
+   {
+    "ko": "환장하겠네",
+    "en": "This is driving me crazy!",
+    "note": "A frustrated sigh."
+   },
+   {
+    "ko": "(이)라면 환장하다",
+    "en": "To be crazy about something",
+    "note": "Affectionate, for things someone loves."
+   },
+   {
+    "ko": "환장할 노릇이다",
+    "en": "It's maddening",
+    "note": "A slightly more descriptive way to complain."
+   },
+   {
+    "ko": "환장의 조합",
+    "en": "A crazy combo",
+    "note": "Variety show and internet slang for a chaotic pair."
+   }
+  ],
+  "examples": [
+   {
+    "context": "The printer jams for the third time",
+    "chips": [
+     [
+      {
+       "t": "아",
+       "g": "ugh"
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "환장하",
+       "g": "go crazy",
+       "base": "환장하다"
+      },
+      {
+       "t": "겠네",
+       "g": "I'm going to (feeling)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Ugh, this is driving me crazy."
+   },
+   {
+    "context": "Talking about your mom's music taste",
+    "chips": [
+     [
+      {
+       "t": "우리",
+       "g": "my (our)"
+      }
+     ],
+     [
+      {
+       "t": "엄마",
+       "g": "mom"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "트로트",
+       "g": "trot music"
+      },
+      {
+       "t": "라면",
+       "g": "when it comes to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "환장해",
+       "g": "is crazy about",
+       "base": "환장하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "My mom goes crazy for trot music."
+   },
+   {
+    "context": "Watching two clumsy friends try to cook",
+    "chips": [
+     [
+      {
+       "t": "두",
+       "g": "two"
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "people"
+      }
+     ],
+     [
+      {
+       "t": "완전",
+       "g": "totally"
+      }
+     ],
+     [
+      {
+       "t": "환장",
+       "g": "crazy"
+      },
+      {
+       "t": "의",
+       "g": "of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "콤비",
+       "g": "combo"
+      },
+      {
+       "t": "야",
+       "g": "is (casual)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Those two are a totally chaotic duo."
+   }
+  ],
+  "related": [
+   "michin",
+   "michyeosseo",
+   "jjajeungna",
+   "menbung"
+  ],
+  "faq": [
+   {
+    "q": "What does hwanjanghagenne mean?",
+    "a": "환장하겠네 means \"This is driving me crazy!\" It is a casual way to vent frustration."
+   },
+   {
+    "q": "Is hwanjang a bad word?",
+    "a": "No, it is not a swear word, but it is informal. Use it with friends and family, not with your boss."
+   },
+   {
+    "q": "What does hwanjangui johap mean?",
+    "a": "환장의 조합 means \"a crazy combination\", usually two people or things that together create fun chaos."
+   }
+  ]
+ },
+ {
+  "slug": "manhwa",
+  "ko": "만화",
+  "roman": "manhwa",
+  "aka": [
+   "man hwa",
+   "manwha",
+   "manhua"
+  ],
+  "meaning": "Comics / Cartoons",
+  "category": "internet",
+  "register": "any",
+  "intro": "만화 (manhwa) is the Korean word for comics and cartoons. In English, \"manhwa\" usually means Korean comics in particular, especially webtoons like Solo Leveling, while in Korean 만화 covers any comic or cartoon, including Japanese manga.",
+  "literal": "From the Chinese characters 漫畫, the same characters behind Japanese manga and Chinese manhua.",
+  "usage": [
+   "In Korean, 만화 is a general word. Kids watch 만화 on TV, adults read 만화책 (comic books), and a Japanese manga is also just 만화 or 일본 만화. Animated films are 만화 영화 or 애니.",
+   "English-speaking fans use \"manhwa\" to separate Korean comics from manga. Most of what they read today is vertical-scroll comics for phones, which Koreans call 웹툰 (webtoon). Say 웹툰 in Korea if that's what you mean; 만화 is understood but sounds more like printed comics or cartoons.",
+   "Many K-dramas are adaptations of webtoons, such as Itaewon Class and True Beauty. 만화방 are comic cafes where you can read for hours and order ramyeon. The slang 만찢남 (\"a man who tore out of a comic\") describes a guy so handsome he looks drawn."
+  ],
+  "forms": [
+   {
+    "ko": "만화책",
+    "en": "Comic book",
+    "note": "Printed comics."
+   },
+   {
+    "ko": "만화방",
+    "en": "Comic cafe",
+    "note": "A place to read comics, often with snacks."
+   },
+   {
+    "ko": "만화 영화",
+    "en": "Animated film / Cartoon",
+    "note": "Older-sounding; 애니 is common now."
+   },
+   {
+    "ko": "만찢남",
+    "en": "Guy who looks like he stepped out of a comic",
+    "note": "Slang compliment for a very handsome man."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Chatting about childhood",
+    "chips": [
+     [
+      {
+       "t": "어렸을",
+       "g": "when (I) was young",
+       "base": "어리다"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time"
+      }
+     ],
+     [
+      {
+       "t": "만화",
+       "g": "cartoons"
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "봤",
+       "g": "watched",
+       "base": "보다"
+      },
+      {
+       "t": "어",
+       "g": "casual ending",
+       "p": true
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Did you watch a lot of cartoons when you were little?"
+   },
+   {
+    "context": "Making weekend plans",
+    "chips": [
+     [
+      {
+       "t": "주말",
+       "g": "weekend"
+      },
+      {
+       "t": "에",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만화방",
+       "g": "comic cafe"
+      }
+     ],
+     [
+      {
+       "t": "가서",
+       "g": "go and",
+       "base": "가다"
+      }
+     ],
+     [
+      {
+       "t": "만화책",
+       "g": "comic books"
+      }
+     ],
+     [
+      {
+       "t": "읽",
+       "g": "read",
+       "base": "읽다"
+      },
+      {
+       "t": "자",
+       "g": "let's",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Let's go to a comic cafe this weekend and read comics."
+   },
+   {
+    "context": "Seeing a very handsome actor",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "that"
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "guy"
+      }
+     ],
+     [
+      {
+       "t": "완전",
+       "g": "totally"
+      }
+     ],
+     [
+      {
+       "t": "만찢남",
+       "g": "guy straight out of a comic"
+      },
+      {
+       "t": "이야",
+       "g": "is (casual)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "That guy looks like he walked straight out of a comic."
+   }
+  ],
+  "related": [
+   "webtoon",
+   "deokhu",
+   "ipdeok",
+   "kkotminam"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between manhwa and manga?",
+    "a": "In English, manhwa means Korean comics and manga means Japanese comics. In Korean, 만화 is the word for both."
+   },
+   {
+    "q": "Is manhwa the same as webtoon?",
+    "a": "Not exactly. Webtoons are digital, vertical-scroll comics, and most popular manhwa today are webtoons. Koreans call those 웹툰 and use 만화 for comics in general."
+   },
+   {
+    "q": "How do you say manhwa in Korean?",
+    "a": "만화, pronounced roughly \"man-hwa\". The same characters give manga in Japanese and manhua in Chinese."
+   }
+  ]
+ },
+ {
+  "slug": "yutnori",
+  "ko": "윷놀이",
+  "roman": "yutnori",
+  "aka": [
+   "yut nori",
+   "yunnolli",
+   "yootnori",
+   "yunnori"
+  ],
+  "meaning": "Yut, a traditional board game",
+  "category": "everyday",
+  "register": "any",
+  "intro": "윷놀이 (yunnori) is a traditional Korean board game played by throwing four wooden sticks called 윷 (yut) and moving pieces around a board. Families play it together at Seollal (Lunar New Year) and Chuseok, and you often see it in dramas set during the holidays.",
+  "literal": "윷 (yut) is the set of four sticks you throw, and 놀이 (nori) means game or play. It is spelled yutnori in many English sources, but it is pronounced \"yun-nori\".",
+  "usage": [
+   "The four sticks are flat on one side and round on the other. How many land flat side up decides your move: one is 도 (do, 1 space), two is 개 (gae, 2), three is 걸 (geol, 3), four is 윷 (yut, 4), and none at all is 모 (mo, 5). Throwing 윷 or 모, or catching an opponent's piece, gives you another throw.",
+   "Each side races four pieces, called 말 (mal, \"horses\"), around the board, called 윷판. Pieces can ride together, and the corner shortcuts make the game swing back and forth, so it gets loud fast. Many modern sets also mark one stick so that throwing 도 with it becomes 빽도 (back-do), a move one space backward.",
+   "Koreans say 윷놀이 하다 (to play yunnori) and 윷을 던지다 (to throw the yut). Shouting \"윷!\" or \"모!\" while throwing is part of the fun. Outside the holidays it shows up at company events, school festivals and village gatherings.",
+   "The word itself is neutral and fits any situation. Only the sentence ending changes depending on who you talk to."
+  ],
+  "forms": [
+   {
+    "ko": "윷놀이 하다",
+    "en": "To play yunnori",
+    "note": "The everyday verb."
+   },
+   {
+    "ko": "윷을 던지다",
+    "en": "To throw the yut sticks",
+    "note": "Each turn starts with this."
+   },
+   {
+    "ko": "도, 개, 걸, 윷, 모",
+    "en": "Throw results worth 1 to 5 spaces",
+    "note": "Shouted out loud during the game."
+   },
+   {
+    "ko": "빽도",
+    "en": "Back-do, one space backward",
+    "note": "A house rule using a marked stick."
+   },
+   {
+    "ko": "윷판",
+    "en": "The yunnori board",
+    "note": "Also the mat it is drawn on."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Telling a coworker about your holiday",
+    "chips": [
+     [
+      {
+       "t": "설날",
+       "g": "Lunar New Year"
+      },
+      {
+       "t": "에",
+       "g": "on (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가족",
+       "g": "family"
+      },
+      {
+       "t": "이랑",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "윷놀이",
+       "g": "yunnori"
+      }
+     ],
+     [
+      {
+       "t": "했어요",
+       "g": "did (polite)",
+       "base": "하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "We played yunnori with the family on Seollal."
+   },
+   {
+    "context": "Suggesting a game after a holiday meal",
+    "chips": [
+     [
+      {
+       "t": "우리",
+       "g": "we"
+      }
+     ],
+     [
+      {
+       "t": "윷놀이",
+       "g": "yunnori"
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "판",
+       "g": "round (of a game)"
+      }
+     ],
+     [
+      {
+       "t": "할까",
+       "g": "shall we do",
+       "base": "하다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Shall we play a round of yunnori?"
+   },
+   {
+    "context": "Taking your turn",
+    "chips": [
+     [
+      {
+       "t": "이번",
+       "g": "this time"
+      },
+      {
+       "t": "엔",
+       "g": "as for (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내",
+       "g": "I"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "윷",
+       "g": "yut sticks"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "던질게",
+       "g": "I'll throw",
+       "base": "던지다"
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "This time I'll throw the yut!"
+   }
+  ],
+  "related": [
+   "seollal",
+   "chuseok",
+   "hanbok",
+   "tteokguk",
+   "jesa"
+  ],
+  "faq": [
+   {
+    "q": "What do do, gae, geol, yut and mo mean?",
+    "a": "They are the five throw results, worth 1 to 5 spaces. They are traditionally said to stand for animals of different speeds: pig, dog, sheep, cow and horse."
+   },
+   {
+    "q": "When do Koreans play yunnori?",
+    "a": "Mostly at Seollal (Lunar New Year) and Chuseok, when relatives gather. Some families play for small money or for who does the dishes."
+   },
+   {
+    "q": "Is it yutnori or yunnori?",
+    "a": "Both refer to 윷놀이. Yutnori follows the spelling of the parts, but the official romanization follows the sound, yunnori."
+   }
+  ]
+ },
+ {
+  "slug": "ondol",
+  "ko": "온돌",
+  "roman": "ondol",
+  "aka": [
+   "ondoru",
+   "on dol",
+   "ondal"
+  ],
+  "meaning": "Korean underfloor heating",
+  "category": "everyday",
+  "register": "any",
+  "intro": "온돌 (ondol) is the Korean system of heating a home through the floor. Traditionally, smoke and heat from a kitchen fire ran through channels under stone floors; today almost every Korean home uses hot water pipes under the floor instead. It is why Koreans sit, eat and even sleep on a warm floor.",
+  "literal": "It is written with the hanja 溫突, where 溫 means warm. People often explain it as \"warm stone\" because 돌 means stone in native Korean, but that is a popular reading, not the actual hanja. The native word for the old system is 구들.",
+  "usage": [
+   "In everyday talk, Koreans rarely say 온돌 about their own apartment. They say 보일러 (boiler) instead: 보일러 틀어 (turn on the boiler) means \"turn on the floor heating\". 온돌 is used more for the traditional system, for hotels and guesthouses, and when explaining Korean culture.",
+   "Hotels in Korea often offer an 온돌방 (ondol room): a room with bedding laid on the heated floor instead of a bed. Hanok stays and temple stays usually work this way too, so expect to sleep on a thin mattress called 요.",
+   "A warm floor goes with the habit of taking shoes off at the door. Older Koreans love lying on a hot floor to ease aches, called 등을 지지다. The warmest spot near the old fire was the 아랫목, traditionally saved for elders or guests.",
+   "Dramas use the warm floor for cozy family scenes, and jjimjilbang (Korean saunas) build on the same love of heated floors."
+  ],
+  "forms": [
+   {
+    "ko": "온돌방",
+    "en": "A room with ondol heating",
+    "note": "Common option at Korean hotels."
+   },
+   {
+    "ko": "보일러를 틀다",
+    "en": "To turn on the heating",
+    "note": "What people actually say at home."
+   },
+   {
+    "ko": "바닥 난방",
+    "en": "Floor heating",
+    "note": "The general term."
+   },
+   {
+    "ko": "아랫목",
+    "en": "The warmest spot on the floor",
+    "note": "Traditional seat of honor in winter."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Checking in at a Korean hotel",
+    "chips": [
+     [
+      {
+       "t": "온돌방",
+       "g": "ondol room"
+      },
+      {
+       "t": "으로",
+       "g": "as (choice)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please give",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "An ondol room, please."
+   },
+   {
+    "context": "Coming home on a cold night",
+    "chips": [
+     [
+      {
+       "t": "보일러",
+       "g": "boiler (floor heating)"
+      }
+     ],
+     [
+      {
+       "t": "좀",
+       "g": "please"
+      }
+     ],
+     [
+      {
+       "t": "틀어",
+       "g": "turn on",
+       "base": "틀다"
+      }
+     ],
+     [
+      {
+       "t": "줘",
+       "g": "for me",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Turn on the floor heating, please."
+   },
+   {
+    "context": "Lying down at a hanok guesthouse",
+    "chips": [
+     [
+      {
+       "t": "바닥",
+       "g": "floor"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뜨끈뜨끈해",
+       "g": "nice and hot",
+       "base": "뜨끈뜨끈하다"
+      },
+      {
+       "t": "서",
+       "g": "so",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "좋",
+       "g": "good",
+       "base": "좋다"
+      },
+      {
+       "t": "다",
+       "g": "plain ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The floor is nice and toasty, I love it."
+   }
+  ],
+  "related": [
+   "jjimjilbang",
+   "hanbok",
+   "kimjang",
+   "seollal"
+  ],
+  "faq": [
+   {
+    "q": "Do Korean homes still have ondol?",
+    "a": "Yes. Almost all homes and apartments have floor heating, now with hot water pipes and a gas boiler instead of a wood fire."
+   },
+   {
+    "q": "What is an ondol room in a hotel?",
+    "a": "A room without a bed, where you sleep on mattresses laid on the heated floor. It is often cheaper and good for families."
+   },
+   {
+    "q": "Why do Koreans sit on the floor?",
+    "a": "Heated floors made the floor the warmest place in the house, so eating, sitting and sleeping on it became normal."
+   }
+  ]
+ },
+ {
+  "slug": "songpyeon",
+  "ko": "송편",
+  "roman": "songpyeon",
+  "aka": [
+   "song pyeon",
+   "songpyun",
+   "songpyon",
+   "song pyun"
+  ],
+  "meaning": "Half-moon rice cakes for Chuseok",
+  "category": "food",
+  "register": "any",
+  "intro": "송편 (songpyeon) are small, half-moon shaped rice cakes eaten at Chuseok, the Korean harvest festival. They are made from rice flour dough, filled with things like sweet sesame, beans or chestnut, and steamed on a bed of pine needles.",
+  "literal": "송 (松) means pine, from the pine needles they are steamed on, and 편 is an old word for rice cake.",
+  "usage": [
+   "Making songpyeon is a family activity the day before Chuseok. Everyone sits around a table and shapes the dough by hand. The verb is 빚다 (to shape or mold), so you say 송편을 빚다, not 만들다, although 만들다 is fine too.",
+   "The most loved filling is 깨 (sesame seeds mixed with honey or sugar). Bean fillings like 콩 are less sweet, and people joke about biting into one when they hoped for sesame. Colored versions use mugwort (쑥) for green or other natural colors.",
+   "An old saying goes that if you shape songpyeon prettily, you will have a pretty daughter or a good spouse. Families still tease each other with it when someone's songpyeon looks lumpy.",
+   "You can buy songpyeon at any 떡집 (rice cake shop) around Chuseok. Songpyeon is also placed on the table for 차례, the holiday ancestor rite."
+  ],
+  "forms": [
+   {
+    "ko": "송편을 빚다",
+    "en": "To shape songpyeon",
+    "note": "The traditional verb for it."
+   },
+   {
+    "ko": "깨 송편",
+    "en": "Sesame songpyeon",
+    "note": "The sweet, favorite kind."
+   },
+   {
+    "ko": "콩 송편",
+    "en": "Bean songpyeon",
+    "note": "Less sweet."
+   },
+   {
+    "ko": "쑥 송편",
+    "en": "Mugwort songpyeon",
+    "note": "Green colored."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Asking a friend about their holiday",
+    "chips": [
+     [
+      {
+       "t": "추석",
+       "g": "Chuseok"
+      },
+      {
+       "t": "에",
+       "g": "at (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "송편",
+       "g": "songpyeon"
+      }
+     ],
+     [
+      {
+       "t": "빚었어",
+       "g": "shaped / made",
+       "base": "빚다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Did you make songpyeon for Chuseok?"
+   },
+   {
+    "context": "Picking songpyeon off the plate",
+    "chips": [
+     [
+      {
+       "t": "송편",
+       "g": "songpyeon"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "깨",
+       "g": "sesame"
+      }
+     ],
+     [
+      {
+       "t": "든",
+       "g": "filled with",
+       "base": "들다"
+      }
+     ],
+     [
+      {
+       "t": "게",
+       "g": "the one (thing that)"
+      }
+     ],
+     [
+      {
+       "t": "제일",
+       "g": "the most"
+      }
+     ],
+     [
+      {
+       "t": "맛있어",
+       "g": "tasty",
+       "base": "맛있다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The ones with sesame inside are the best."
+   },
+   {
+    "context": "A grandmother teasing the family",
+    "chips": [
+     [
+      {
+       "t": "송편",
+       "g": "songpyeon"
+      }
+     ],
+     [
+      {
+       "t": "예쁘게",
+       "g": "prettily",
+       "base": "예쁘다"
+      }
+     ],
+     [
+      {
+       "t": "빚으면",
+       "g": "if you shape",
+       "base": "빚다"
+      }
+     ],
+     [
+      {
+       "t": "예쁜",
+       "g": "pretty",
+       "base": "예쁘다"
+      }
+     ],
+     [
+      {
+       "t": "딸",
+       "g": "daughter"
+      }
+     ],
+     [
+      {
+       "t": "낳는대",
+       "g": "they say you'll have",
+       "base": "낳다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "They say if you make songpyeon pretty, you'll have a pretty daughter."
+   }
+  ],
+  "related": [
+   "chuseok",
+   "tteok",
+   "jesa",
+   "seollal",
+   "tteokguk"
+  ],
+  "faq": [
+   {
+    "q": "What is inside songpyeon?",
+    "a": "Usually sweet sesame seeds with honey or sugar, or beans, chestnuts or red bean paste."
+   },
+   {
+    "q": "Why are songpyeon steamed on pine needles?",
+    "a": "The needles keep the cakes from sticking and give them a light pine scent. That is where the 송 (pine) in the name comes from."
+   },
+   {
+    "q": "When do Koreans eat songpyeon?",
+    "a": "Mainly at Chuseok, in early autumn, though rice cake shops sell them all year."
+   }
+  ]
+ },
+ {
+  "slug": "jjigae",
+  "ko": "찌개",
+  "roman": "jjigae",
+  "aka": [
+   "chigae",
+   "jigae",
+   "jjiggae",
+   "chige"
+  ],
+  "meaning": "Korean stew",
+  "category": "food",
+  "register": "any",
+  "intro": "찌개 (jjigae) is a Korean stew: a thick, strongly seasoned dish boiled in a small pot and served bubbling hot at the table. Famous kinds include 김치찌개 (kimchi stew), 된장찌개 (soybean paste stew) and 순두부찌개 (soft tofu stew).",
+  "literal": "",
+  "usage": [
+   "찌개 is less soupy and saltier than 국 (soup). A 국 is usually one bowl per person, while a 찌개 often comes in one pot that everyone dips their spoons into, eaten with rice and banchan. 탕 is another word for soup or stew, often for long-boiled broth dishes.",
+   "The verb is 끓이다 (to boil): 찌개를 끓이다 means to make a stew. 엄마가 끓여 준 된장찌개 (the doenjang stew mom made) is a classic picture of home cooking, and dramas use it for comfort scenes.",
+   "On its own, 찌개 is usually part of a name. You order a specific one, like 김치찌개 하나 주세요. In casual talk, 찌개 alone means whatever stew is on the table that night.",
+   "Note the double ㅉ: it is a tense sound, closer to \"jj\" than \"ch\". Older romanizations wrote it chigae."
+  ],
+  "forms": [
+   {
+    "ko": "김치찌개",
+    "en": "Kimchi stew",
+    "note": "The most popular jjigae."
+   },
+   {
+    "ko": "된장찌개",
+    "en": "Soybean paste stew",
+    "note": "Everyday home food."
+   },
+   {
+    "ko": "순두부찌개",
+    "en": "Soft tofu stew",
+    "note": "Spicy, with silky tofu."
+   },
+   {
+    "ko": "부대찌개",
+    "en": "Army base stew",
+    "note": "With ham, sausage and ramyeon."
+   },
+   {
+    "ko": "찌개를 끓이다",
+    "en": "To make a stew",
+    "note": "Literally \"to boil a stew\"."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Deciding what to have for dinner",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "저녁",
+       "g": "dinner"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "김치찌개",
+       "g": "kimchi stew"
+      }
+     ],
+     [
+      {
+       "t": "먹",
+       "g": "eat",
+       "base": "먹다"
+      },
+      {
+       "t": "자",
+       "g": "let's",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Let's have kimchi stew for dinner tonight."
+   },
+   {
+    "context": "Missing home cooking",
+    "chips": [
+     [
+      {
+       "t": "엄마",
+       "g": "mom"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "끓여",
+       "g": "boil",
+       "base": "끓이다"
+      }
+     ],
+     [
+      {
+       "t": "준",
+       "g": "made for (me)",
+       "base": "주다"
+      }
+     ],
+     [
+      {
+       "t": "된장찌개",
+       "g": "soybean paste stew"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "제일",
+       "g": "the most"
+      }
+     ],
+     [
+      {
+       "t": "맛있어",
+       "g": "tasty",
+       "base": "맛있다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The doenjang stew my mom makes is the best."
+   },
+   {
+    "context": "Ordering at a restaurant",
+    "chips": [
+     [
+      {
+       "t": "된장찌개",
+       "g": "soybean paste stew"
+      }
+     ],
+     [
+      {
+       "t": "하나",
+       "g": "one"
+      },
+      {
+       "t": "랑",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "공깃밥",
+       "g": "bowl of rice"
+      }
+     ],
+     [
+      {
+       "t": "두",
+       "g": "two"
+      }
+     ],
+     [
+      {
+       "t": "개",
+       "g": "(counter)"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please give",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "One soybean paste stew and two bowls of rice, please."
+   }
+  ],
+  "related": [
+   "kimchi-jjigae",
+   "budae-jjigae",
+   "sundubu",
+   "banchan",
+   "haejangguk"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between jjigae and guk?",
+    "a": "찌개 is thicker and saltier with less broth and is often shared from one pot. 국 is a lighter soup served in individual bowls."
+   },
+   {
+    "q": "How do you pronounce jjigae?",
+    "a": "Roughly \"jji-geh\", with a tense, sharp \"jj\" sound and no puff of air."
+   },
+   {
+    "q": "What is the most popular jjigae?",
+    "a": "김치찌개 and 된장찌개 are the two everyday favorites, followed by 순두부찌개 and 부대찌개."
+   }
+  ]
+ },
+ {
+  "slug": "dalgona",
+  "ko": "달고나",
+  "roman": "dalgona",
+  "aka": [
+   "dal go na",
+   "dalgonna",
+   "dalguna"
+  ],
+  "meaning": "Honeycomb sugar candy",
+  "category": "food",
+  "register": "any",
+  "intro": "달고나 (dalgona) is a crunchy Korean candy made by melting sugar and adding a pinch of baking soda, then pressing it flat and stamping a shape into it. It was a cheap street snack for kids, and became famous worldwide from Squid Game and from \"dalgona coffee\".",
+  "literal": "The name is usually linked to 달다, \"to be sweet\", but its exact origin is not certain. In some regions the same candy is called 뽑기, and around Busan and Daegu it is called 쪽자.",
+  "usage": [
+   "The classic game: the seller stamps a shape like a star, circle or umbrella into the candy. If you carve out the shape without breaking it, often by licking it or using a needle, you win a free one. This is the game in Squid Game, where the umbrella is the hard one.",
+   "For many Koreans 달고나 is pure nostalgia: kids crowding around a street vendor near school, melting sugar in a ladle (국자) over a small burner. People often burned the ladle at home trying to make it, which got them scolded.",
+   "달고나 커피 (dalgona coffee) is whipped instant coffee on milk. It went viral in 2020, and the name came from its color and frothy texture looking like the candy. It has no candy in it.",
+   "Today you find 달고나 at tourist streets, markets and festivals, and DIY kits are sold online."
+  ],
+  "forms": [
+   {
+    "ko": "달고나 뽑기",
+    "en": "The dalgona shape game",
+    "note": "Carving out the shape to win."
+   },
+   {
+    "ko": "달고나 커피",
+    "en": "Dalgona coffee",
+    "note": "Whipped coffee, no candy inside."
+   },
+   {
+    "ko": "달고나 만들기",
+    "en": "Making dalgona",
+    "note": "Melting sugar with a ladle."
+   },
+   {
+    "ko": "뽑기",
+    "en": "Another name for the candy",
+    "note": "Used in some regions."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Talking about childhood",
+    "chips": [
+     [
+      {
+       "t": "어릴",
+       "g": "young",
+       "base": "어리다"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "when"
+      }
+     ],
+     [
+      {
+       "t": "학교",
+       "g": "school"
+      }
+     ],
+     [
+      {
+       "t": "앞",
+       "g": "front"
+      },
+      {
+       "t": "에서",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "달고나",
+       "g": "dalgona"
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "사",
+       "g": "buy",
+       "base": "사다"
+      }
+     ],
+     [
+      {
+       "t": "먹었어",
+       "g": "ate",
+       "base": "먹다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "When I was a kid, I bought dalgona in front of school all the time."
+   },
+   {
+    "context": "Trying the Squid Game challenge",
+    "chips": [
+     [
+      {
+       "t": "달고나",
+       "g": "dalgona"
+      }
+     ],
+     [
+      {
+       "t": "우산",
+       "g": "umbrella"
+      }
+     ],
+     [
+      {
+       "t": "모양",
+       "g": "shape"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "어려워",
+       "g": "hard",
+       "base": "어렵다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The umbrella-shaped dalgona is really hard."
+   },
+   {
+    "context": "Asking a friend about a trend",
+    "chips": [
+     [
+      {
+       "t": "집",
+       "g": "home"
+      },
+      {
+       "t": "에서",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "달고나",
+       "g": "dalgona"
+      }
+     ],
+     [
+      {
+       "t": "커피",
+       "g": "coffee"
+      }
+     ],
+     [
+      {
+       "t": "만들어",
+       "g": "make",
+       "base": "만들다"
+      }
+     ],
+     [
+      {
+       "t": "봤어",
+       "g": "tried",
+       "base": "보다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Have you tried making dalgona coffee at home?"
+   }
+  ],
+  "related": [
+   "gganbu",
+   "hotteok",
+   "bungeoppang",
+   "tteokbokki",
+   "eomuk"
+  ],
+  "faq": [
+   {
+    "q": "What is the candy in Squid Game?",
+    "a": "It is 달고나 (dalgona), also called 뽑기. Players must cut out the stamped shape without breaking it."
+   },
+   {
+    "q": "Is dalgona coffee really Korean?",
+    "a": "The name is Korean and it went viral from Korea in 2020, but similar whipped coffee exists in other countries too."
+   },
+   {
+    "q": "What is dalgona made of?",
+    "a": "Just sugar and a little baking soda. The soda makes it puff up and turn light and crunchy."
+   }
+  ]
+ },
+ {
+  "slug": "haejangguk",
+  "ko": "해장국",
+  "roman": "haejangguk",
+  "aka": [
+   "haejang guk",
+   "haejangkuk",
+   "hejangguk",
+   "haejang-gook"
+  ],
+  "meaning": "Hangover soup",
+  "category": "food",
+  "register": "any",
+  "intro": "해장국 (haejangguk) means hangover soup: a hot, hearty soup Koreans eat the morning after drinking. Common kinds are made with pork backbone, ox blood, bean sprouts or dried pollack, and many shops near nightlife areas open early or stay open all night.",
+  "literal": "해장 comes from 해정 (解酲), \"relieving a hangover\", and 국 means soup.",
+  "usage": [
+   "해장 on its own is a big part of Korean drinking culture. 해장하다 means to cure a hangover, usually by eating something warm, spicy or salty. 해장하러 가자 (let's go cure our hangovers) is a normal thing to say to friends or coworkers after a night of soju.",
+   "There is no single recipe. 뼈해장국 is pork backbone soup with cabbage, 선지해장국 uses cubes of ox blood, 콩나물국밥 is bean sprout soup with rice, and 북엇국 is a light dried pollack soup that family members often make at home.",
+   "People also talk about 해장 with other food: ramyeon, cold noodles, even an iced coffee. And 해장술, a drink to cure a hangover, is a joke about just keeping going.",
+   "You do not need a hangover to order it. 해장국 is also a regular, cheap, filling meal, especially on cold mornings. In dramas, someone making hangover soup for another person is a sign of care."
+  ],
+  "forms": [
+   {
+    "ko": "해장하다",
+    "en": "To cure a hangover",
+    "note": "Usually by eating."
+   },
+   {
+    "ko": "해장하러 가자",
+    "en": "Let's go get hangover food",
+    "note": "Said the morning after."
+   },
+   {
+    "ko": "뼈해장국",
+    "en": "Pork backbone hangover soup",
+    "note": "Very common at 24 hour shops."
+   },
+   {
+    "ko": "콩나물국밥",
+    "en": "Bean sprout rice soup",
+    "note": "A lighter, classic choice."
+   },
+   {
+    "ko": "해장술",
+    "en": "A drink to cure a hangover",
+    "note": "Said jokingly."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Texting a friend the morning after",
+    "chips": [
+     [
+      {
+       "t": "어제",
+       "g": "yesterday"
+      }
+     ],
+     [
+      {
+       "t": "너무",
+       "g": "too much"
+      }
+     ],
+     [
+      {
+       "t": "마셨어",
+       "g": "drank",
+       "base": "마시다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해장하러",
+       "g": "to cure a hangover",
+       "base": "해장하다"
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "자",
+       "g": "let's",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I drank way too much yesterday. Let's go get hangover soup."
+   },
+   {
+    "context": "Choosing where to eat",
+    "chips": [
+     [
+      {
+       "t": "해장",
+       "g": "hangover cure"
+      },
+      {
+       "t": "에는",
+       "g": "for (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "역시",
+       "g": "as expected"
+      }
+     ],
+     [
+      {
+       "t": "뼈해장국",
+       "g": "pork backbone hangover soup"
+      },
+      {
+       "t": "이지",
+       "g": "is, of course",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "For a hangover, pork backbone soup is the best."
+   },
+   {
+    "context": "Feeling better after breakfast",
+    "chips": [
+     [
+      {
+       "t": "해장국",
+       "g": "hangover soup"
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "그릇",
+       "g": "bowl"
+      }
+     ],
+     [
+      {
+       "t": "먹으니까",
+       "g": "since I ate",
+       "base": "먹다"
+      }
+     ],
+     [
+      {
+       "t": "좀",
+       "g": "a bit"
+      }
+     ],
+     [
+      {
+       "t": "살",
+       "g": "live",
+       "base": "살다"
+      }
+     ],
+     [
+      {
+       "t": "것",
+       "g": "thing"
+      }
+     ],
+     [
+      {
+       "t": "같아",
+       "g": "seems",
+       "base": "같다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "After a bowl of haejangguk, I feel like I might live."
+   }
+  ],
+  "related": [
+   "soju",
+   "hoesik",
+   "anju",
+   "pojangmacha",
+   "jjigae"
+  ],
+  "faq": [
+   {
+    "q": "Does haejangguk really cure a hangover?",
+    "a": "There is no proven cure, but warm, salty broth and fluids help many people feel better, and that is why the habit is so popular."
+   },
+   {
+    "q": "What does haejang mean?",
+    "a": "해장 means relieving a hangover. 해장하다 is the verb, and 해장국 is the soup for it."
+   },
+   {
+    "q": "What is the most common haejangguk?",
+    "a": "뼈해장국 (pork backbone) and 콩나물국밥 (bean sprouts with rice) are everywhere, along with 선지해장국 with ox blood."
+   }
+  ]
+ },
+ {
+  "slug": "dwaeji",
+  "ko": "돼지",
+  "roman": "dwaeji",
+  "aka": [
+   "dweji",
+   "dwae ji",
+   "doeji",
+   "dwaeji-ya"
+  ],
+  "meaning": "Pig (also a teasing insult)",
+  "category": "slang",
+  "register": "casual",
+  "intro": "돼지 (dwaeji) means pig. As slang it is used to call someone fat or greedy about food, from playful teasing between close friends to real body shaming. It also appears in lucky phrases like 돼지꿈, a dream about pigs that is said to bring money.",
+  "literal": "It comes from the old word 돝 (pig) plus -아지, a small-animal ending also seen in 강아지 (puppy). Over time 도야지 became 돼지.",
+  "usage": [
+   "Calling someone 돼지 is about weight or eating too much. 돼지야 (hey, piggy) between siblings or very close friends can be a joke, and couples sometimes say 우리 돼지 in an affectionate way. Said to anyone else, it is rude and hurtful. Do not use it on strangers, coworkers or anyone you are not very close to.",
+   "People use it on themselves a lot: 나 완전 돼지 됐어 (I've totally turned into a pig) after gaining weight, or 돼지처럼 먹었다 after a big meal. That is the safest way to use the word.",
+   "The animal itself has good associations too. Dreaming of a pig, 돼지꿈, is said to bring wealth, so people buy lottery tickets after one. A piggy bank is 돼지저금통, and a pig's head is placed at some opening ceremonies for good luck.",
+   "In food, 돼지 shows up everywhere: 돼지고기 (pork), 돼지갈비 (marinated pork ribs), 돼지국밥 (Busan pork and rice soup). A pig oinks 꿀꿀 in Korean."
+  ],
+  "forms": [
+   {
+    "ko": "돼지고기",
+    "en": "Pork",
+    "note": "The plain, everyday word."
+   },
+   {
+    "ko": "돼지꿈",
+    "en": "A pig dream",
+    "note": "Said to bring money and luck."
+   },
+   {
+    "ko": "돼지저금통",
+    "en": "Piggy bank",
+    "note": "One word in Korean."
+   },
+   {
+    "ko": "돼지띠",
+    "en": "Born in the Year of the Pig",
+    "note": "Korean zodiac."
+   },
+   {
+    "ko": "돼지 됐어",
+    "en": "I've turned into a pig",
+    "note": "Self-teasing about weight gain."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Excited after waking up",
+    "chips": [
+     [
+      {
+       "t": "어젯밤",
+       "g": "last night"
+      },
+      {
+       "t": "에",
+       "g": "at (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "돼지꿈",
+       "g": "pig dream"
+      }
+     ],
+     [
+      {
+       "t": "꿨어",
+       "g": "dreamed",
+       "base": "꾸다"
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "로또",
+       "g": "lottery"
+      }
+     ],
+     [
+      {
+       "t": "사",
+       "g": "buy",
+       "base": "사다"
+      },
+      {
+       "t": "야지",
+       "g": "I should",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I had a pig dream last night! I've got to buy a lottery ticket."
+   },
+   {
+    "context": "Complaining to a friend after the holidays",
+    "chips": [
+     [
+      {
+       "t": "나",
+       "g": "I"
+      }
+     ],
+     [
+      {
+       "t": "요즘",
+       "g": "lately"
+      }
+     ],
+     [
+      {
+       "t": "완전",
+       "g": "totally"
+      }
+     ],
+     [
+      {
+       "t": "돼지",
+       "g": "pig"
+      }
+     ],
+     [
+      {
+       "t": "됐어",
+       "g": "became",
+       "base": "되다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I've totally turned into a pig lately."
+   },
+   {
+    "context": "At a butcher shop",
+    "chips": [
+     [
+      {
+       "t": "돼지고기",
+       "g": "pork"
+      }
+     ],
+     [
+      {
+       "t": "두",
+       "g": "two"
+      }
+     ],
+     [
+      {
+       "t": "근",
+       "g": "geun (600 g)"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please give",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Two geun of pork, please."
+   }
+  ],
+  "related": [
+   "babo",
+   "samgyeopsal",
+   "bossam",
+   "jokbal",
+   "gwiyeowo"
+  ],
+  "faq": [
+   {
+    "q": "Is dwaeji an insult in Korean?",
+    "a": "It can be. Calling someone 돼지 is body shaming unless you are very close and it is clearly a joke. Using it about yourself is fine."
+   },
+   {
+    "q": "What does a pig dream mean in Korea?",
+    "a": "돼지꿈 is a lucky dream believed to bring money, so many people buy a lottery ticket after one."
+   },
+   {
+    "q": "What sound does a pig make in Korean?",
+    "a": "꿀꿀 (kkul kkul)."
+   }
+  ]
+ },
+ {
+  "slug": "yeonseupsaeng",
+  "ko": "연습생",
+  "roman": "yeonseupsaeng",
+  "aka": [
+   "yeonseubsaeng",
+   "yeonseup saeng",
+   "yunseupsaeng",
+   "yeonsupsaeng"
+  ],
+  "meaning": "K-pop trainee",
+  "category": "internet",
+  "register": "any",
+  "intro": "연습생 (yeonseupsaeng) means trainee: someone signed to an entertainment company who trains in singing, dancing and more while waiting to debut as an idol or actor. K-pop fans use it all the time, especially about survival shows and idols' pre-debut years.",
+  "literal": "연습 means practice and 생 (生) means student or person, so it is roughly \"practice student\".",
+  "usage": [
+   "A trainee period, 연습생 기간, can last from a few months to over ten years. Trainees usually take regular lessons and face 월말평가 (monthly evaluations), and only some of them ever debut. Fans love trading facts like how long a member was a 연습생.",
+   "Survival shows such as the Produce 101 series made trainees famous before debut. Phrases like 데뷔조 (the lineup expected to debut) and 연습생 출신 (a former trainee) come up a lot in fan talk and news.",
+   "연습생 출신 is also used for actors and other celebrities who trained as idols but never debuted, which is common. In other fields, a trainee at a company is usually 수습 or 인턴, not 연습생, so the word mostly points to entertainment.",
+   "It is a neutral, standard word that fits any context."
+  ],
+  "forms": [
+   {
+    "ko": "연습생 기간",
+    "en": "Trainee period",
+    "note": "How long someone trained."
+   },
+   {
+    "ko": "연습생 출신",
+    "en": "Former trainee",
+    "note": "Used for idols and actors alike."
+   },
+   {
+    "ko": "데뷔조",
+    "en": "Debut team",
+    "note": "Trainees picked to debut together."
+   },
+   {
+    "ko": "월말평가",
+    "en": "Monthly evaluation",
+    "note": "Regular tests for trainees."
+   },
+   {
+    "ko": "데뷔하다",
+    "en": "To debut",
+    "note": "The goal of every trainee."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Sharing a fan fact",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "that"
+      }
+     ],
+     [
+      {
+       "t": "멤버",
+       "g": "member"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "연습생",
+       "g": "trainee"
+      }
+     ],
+     [
+      {
+       "t": "기간",
+       "g": "period"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "7년",
+       "g": "7 years"
+      },
+      {
+       "t": "이었대",
+       "g": "was, they say",
+       "base": "이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "They say that member's trainee period was 7 years."
+   },
+   {
+    "context": "Gossiping about a drama actor",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "that"
+      }
+     ],
+     [
+      {
+       "t": "배우",
+       "g": "actor"
+      }
+     ],
+     [
+      {
+       "t": "아이돌",
+       "g": "idol"
+      }
+     ],
+     [
+      {
+       "t": "연습생",
+       "g": "trainee"
+      }
+     ],
+     [
+      {
+       "t": "출신",
+       "g": "background (former)"
+      },
+      {
+       "t": "이래",
+       "g": "is, they say",
+       "base": "이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Apparently that actor used to be an idol trainee."
+   },
+   {
+    "context": "Looking at pre-debut photos",
+    "chips": [
+     [
+      {
+       "t": "연습생",
+       "g": "trainee"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time / when"
+      }
+     ],
+     [
+      {
+       "t": "사진",
+       "g": "photo"
+      }
+     ],
+     [
+      {
+       "t": "봤어",
+       "g": "saw",
+       "base": "보다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "완전",
+       "g": "totally"
+      }
+     ],
+     [
+      {
+       "t": "애기",
+       "g": "baby"
+      }
+     ],
+     [
+      {
+       "t": "같아",
+       "g": "looks like",
+       "base": "같다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Did you see their trainee photos? They look like a total baby."
+   }
+  ],
+  "related": [
+   "maknae",
+   "choeae",
+   "ipdeok",
+   "hallyu",
+   "deokhu"
+  ],
+  "faq": [
+   {
+    "q": "How long are K-pop trainees?",
+    "a": "It varies a lot. Some debut after a few months, many train for several years, and a few train for ten years or more."
+   },
+   {
+    "q": "Do K-pop trainees get paid?",
+    "a": "Usually not a salary. Agencies typically pay for lessons and sometimes housing, and many contracts recover those costs later from the idol's earnings."
+   },
+   {
+    "q": "What is a debutjo?",
+    "a": "데뷔조 is the group of trainees a company has picked to debut together, though lineups often change before debut."
+   }
+  ]
+ },
+ {
+  "slug": "webtoon",
+  "ko": "웹툰",
+  "roman": "webtoon",
+  "aka": [
+   "web toon",
+   "wepton",
+   "webtun"
+  ],
+  "meaning": "Korean online comic",
+  "category": "internet",
+  "register": "any",
+  "intro": "웹툰 (webtoon) means a comic made to be read online, usually in one long vertical strip you scroll on your phone. Korea made the format huge, and many K-dramas are adapted from webtoons, such as True Beauty, Itaewon Class and All of Us Are Dead.",
+  "literal": "A Korean blend of English \"web\" and \"cartoon\".",
+  "usage": [
+   "Most webtoons come out in weekly episodes on apps like Naver Webtoon and Kakao Webtoon. 연재 means a series being published regularly, and 완결 means it has finished. Readers binge a finished series, which is 정주행하다.",
+   "When a drama is based on a webtoon, Koreans say 웹툰 원작 (webtoon original). Fans often compare the actors to the drawings and argue about changes from the original, so you will hear 원작이랑 달라 (it's different from the original) a lot.",
+   "웹툰 작가 (webtoon artist) is a popular dream job, and a hit webtoon can lead to dramas, films and games. 웹툰 is a normal, everyday word used by all ages.",
+   "English speakers sometimes use webtoon to mean any Korean comic, but in Korean 웹툰 is specifically online comics. Printed Korean comics are called 만화 (manhwa)."
+  ],
+  "forms": [
+   {
+    "ko": "웹툰 원작",
+    "en": "Based on a webtoon",
+    "note": "Used for dramas and films."
+   },
+   {
+    "ko": "웹툰 작가",
+    "en": "Webtoon artist",
+    "note": "Writer and/or illustrator."
+   },
+   {
+    "ko": "정주행하다",
+    "en": "To binge from the start",
+    "note": "Used for webtoons and dramas."
+   },
+   {
+    "ko": "연재",
+    "en": "Serialization",
+    "note": "A series still coming out."
+   },
+   {
+    "ko": "완결",
+    "en": "Completed",
+    "note": "A finished series."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Recommending a drama",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "드라마",
+       "g": "drama"
+      }
+     ],
+     [
+      {
+       "t": "웹툰",
+       "g": "webtoon"
+      }
+     ],
+     [
+      {
+       "t": "원작",
+       "g": "original source"
+      },
+      {
+       "t": "이야",
+       "g": "is (casual)",
+       "base": "이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "This drama is based on a webtoon."
+   },
+   {
+    "context": "Explaining why you're tired",
+    "chips": [
+     [
+      {
+       "t": "어제",
+       "g": "yesterday"
+      }
+     ],
+     [
+      {
+       "t": "밤새",
+       "g": "all night"
+      }
+     ],
+     [
+      {
+       "t": "웹툰",
+       "g": "webtoon"
+      }
+     ],
+     [
+      {
+       "t": "정주행했어",
+       "g": "binged from the start",
+       "base": "정주행하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I stayed up all night bingeing a webtoon."
+   },
+   {
+    "context": "Talking about your dream",
+    "chips": [
+     [
+      {
+       "t": "웹툰",
+       "g": "webtoon"
+      }
+     ],
+     [
+      {
+       "t": "작가",
+       "g": "artist / writer"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "꿈",
+       "g": "dream"
+      },
+      {
+       "t": "이에요",
+       "g": "is (polite)",
+       "base": "이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "My dream is to be a webtoon artist."
+   }
+  ],
+  "related": [
+   "manhwa",
+   "hallyu",
+   "deokhu",
+   "jjal"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between webtoon and manhwa?",
+    "a": "만화 is the general word for comics. 웹툰 means comics made for reading online, usually in vertical scroll."
+   },
+   {
+    "q": "Is webtoon a Korean word?",
+    "a": "Yes. It was coined in Korea from \"web\" and \"cartoon\", and spread worldwide with Korean webtoon platforms."
+   },
+   {
+    "q": "Which K-dramas are based on webtoons?",
+    "a": "Many, including True Beauty, Itaewon Class, All of Us Are Dead and Sweet Home."
+   }
+  ]
+ },
+ {
+  "slug": "hanbok",
+  "ko": "한복",
+  "roman": "hanbok",
+  "aka": [
+   "han bok",
+   "hanboks",
+   "hanbuk"
+  ],
+  "meaning": "Traditional Korean clothing",
+  "category": "everyday",
+  "register": "any",
+  "intro": "한복 (hanbok) is traditional Korean clothing. A woman's hanbok usually has a short jacket (저고리) and a long, full skirt (치마), and a man's has a jacket and roomy trousers (바지). Today you see it at weddings, on holidays like Seollal and Chuseok, in historical dramas, and on tourists strolling around Seoul's palaces.",
+  "literal": "한 (han) refers to Korea or Korean, and 복 (bok) means clothes. So 한복 is simply \"Korean clothes\".",
+  "usage": [
+   "Most Koreans do not wear hanbok day to day. It comes out for special occasions: a baby's first birthday (돌), weddings (especially the mothers of the couple), and family holidays. Many people own one from their own wedding and rarely wear it again.",
+   "In Seoul, renting hanbok and walking around Gyeongbokgung or Bukchon is a popular thing for tourists and young Koreans alike. Rental shops near the palaces offer bright, sparkly styles that are more modern than what older people think of as \"real\" hanbok, which sometimes causes friendly debate.",
+   "There is also 생활한복 or 개량 한복, a simplified modern hanbok you can wear every day. K-pop idols sometimes wear stylish versions on stage or for holiday greetings, which has helped make hanbok look fashionable again.",
+   "The word itself is neutral and fits any situation. You wear (입다) a hanbok, just like any other clothing: 한복을 입다."
+  ],
+  "forms": [
+   {
+    "ko": "한복을 입다",
+    "en": "To wear hanbok",
+    "note": "The normal verb for clothes."
+   },
+   {
+    "ko": "한복 대여",
+    "en": "Hanbok rental",
+    "note": "What you see on shop signs near palaces."
+   },
+   {
+    "ko": "개량 한복",
+    "en": "Modernized hanbok",
+    "note": "Simplified, often for everyday wear. Also called 생활한복."
+   },
+   {
+    "ko": "한복 차림",
+    "en": "Dressed in hanbok",
+    "note": "Used to describe how someone looks."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Planning a day out in Seoul with a friend",
+    "chips": [
+     [
+      {
+       "t": "한복",
+       "g": "hanbok"
+      }
+     ],
+     [
+      {
+       "t": "입",
+       "g": "wear",
+       "base": "입다"
+      },
+      {
+       "t": "고",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "경복궁",
+       "g": "Gyeongbokgung Palace"
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "자",
+       "g": "let's",
+       "p": true
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Let's wear hanbok and go to Gyeongbokgung!"
+   },
+   {
+    "context": "Complimenting a friend's holiday photo",
+    "chips": [
+     [
+      {
+       "t": "한복",
+       "g": "hanbok"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "정말",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "예뻐요",
+       "g": "is pretty (polite)",
+       "base": "예쁘다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Your hanbok is really pretty."
+   },
+   {
+    "context": "Talking about the Lunar New Year",
+    "chips": [
+     [
+      {
+       "t": "설날",
+       "g": "Lunar New Year"
+      },
+      {
+       "t": "에",
+       "g": "on (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한복",
+       "g": "hanbok"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "입었어요",
+       "g": "wore (polite)",
+       "base": "입다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I wore hanbok on Seollal."
+   }
+  ],
+  "related": [
+   "chuseok",
+   "seollal",
+   "sageuk",
+   "jesa",
+   "yangban"
+  ],
+  "faq": [
+   {
+    "q": "Can foreigners wear hanbok in Korea?",
+    "a": "Yes. Koreans generally love seeing visitors in hanbok, and renting one for a palace visit is very common. It is seen as appreciation, not disrespect."
+   },
+   {
+    "q": "Do you get into palaces free in hanbok?",
+    "a": "Seoul's main palaces have long let visitors wearing hanbok in for free. Check the current rules before you go, since details can change."
+   },
+   {
+    "q": "Do Koreans wear hanbok every day?",
+    "a": "No. Most people wear it only for weddings, holidays and special events, though modern everyday styles exist."
+   }
+  ]
+ },
+ {
+  "slug": "jesa",
+  "ko": "제사",
+  "roman": "jesa",
+  "aka": [
+   "je sa",
+   "chesa",
+   "jae sa"
+  ],
+  "meaning": "Ancestral memorial rite",
+  "category": "everyday",
+  "register": "any",
+  "intro": "제사 (jesa) is a Korean memorial ceremony for ancestors. Families set out a table of food, bow, and remember the person who died, usually on the anniversary of their death. You hear about it a lot around holidays and in family dramas.",
+  "literal": "It comes from Chinese characters: 제 (祭) \"rite, offering\" and 사 (祀) \"worship\".",
+  "usage": [
+   "A traditional 제사 is held late at night on the eve or day of a death anniversary. Relatives gather, prepare many dishes (fruit, rice cakes, fish, meat, jeon) and place them on a 제사상 in a set order. They bow deeply, then share the food afterward.",
+   "On Seollal and Chuseok, the morning ritual is usually called 차례 rather than 제사, but many people loosely call both 제사. Saying 제사 지내다 means \"to hold the rite\".",
+   "제사 is famous for being a lot of work, mostly for the women of the family, and it comes up in jokes, complaints and drama plots about in-laws. Many families now keep it simpler, combine dates, or have stopped completely. Christian families often hold a memorial service (추도 예배) instead.",
+   "The word is neutral. If a Korean friend says they have 제사 tonight, it is a family obligation, so do not push them to come out."
+  ],
+  "forms": [
+   {
+    "ko": "제사를 지내다",
+    "en": "To hold a memorial rite",
+    "note": "The standard verb with 제사."
+   },
+   {
+    "ko": "차례",
+    "en": "Holiday memorial rite",
+    "note": "The morning ritual on Seollal and Chuseok."
+   },
+   {
+    "ko": "제사상",
+    "en": "Rite table",
+    "note": "The table of food set out for the ancestors."
+   },
+   {
+    "ko": "제삿날",
+    "en": "Day of the rite",
+    "note": "The anniversary when the family gathers."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Explaining why you have to go home early",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "할아버지",
+       "g": "grandfather"
+      }
+     ],
+     [
+      {
+       "t": "제사",
+       "g": "memorial rite"
+      },
+      {
+       "t": "예요",
+       "g": "is (polite)",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Today is my grandfather's memorial rite."
+   },
+   {
+    "context": "Complaining to a friend after the holiday",
+    "chips": [
+     [
+      {
+       "t": "제사",
+       "g": "memorial rite"
+      }
+     ],
+     [
+      {
+       "t": "음식",
+       "g": "food"
+      }
+     ],
+     [
+      {
+       "t": "준비하",
+       "g": "prepare",
+       "base": "준비하다"
+      },
+      {
+       "t": "느라",
+       "g": "because busy doing",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "힘들었어",
+       "g": "it was hard",
+       "base": "힘들다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It was exhausting getting the jesa food ready."
+   },
+   {
+    "context": "Talking about how your family has changed",
+    "chips": [
+     [
+      {
+       "t": "우리",
+       "g": "our"
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "house / family"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이제",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "제사",
+       "g": "memorial rite"
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "지내요",
+       "g": "hold (polite)",
+       "base": "지내다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Our family doesn't hold jesa anymore."
+   }
+  ],
+  "related": [
+   "chuseok",
+   "seollal",
+   "songpyeon",
+   "tteokguk",
+   "halmeoni"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between jesa and charye?",
+    "a": "제사 is usually the rite on a death anniversary. 차례 is the simpler morning rite on Seollal and Chuseok. In casual talk people often use 제사 for both."
+   },
+   {
+    "q": "Do all Koreans do jesa?",
+    "a": "No. Many families still do, but more and more keep it small or skip it, and many Christian families hold a memorial service instead."
+   },
+   {
+    "q": "What do you say about jesa in Korean?",
+    "a": "The usual phrase is 제사를 지내다, \"to hold jesa\". For example: 오늘 제사 지내요, \"We are holding jesa today.\""
+   }
+  ]
+ },
+ {
+  "slug": "sundae",
+  "ko": "순대",
+  "roman": "sundae",
+  "aka": [
+   "soondae",
+   "sun dae",
+   "soon dae"
+  ],
+  "meaning": "Korean blood sausage",
+  "category": "food",
+  "register": "any",
+  "intro": "순대 (sundae) is Korean blood sausage: pig intestine stuffed with glass noodles, pig blood and seasoning, then steamed. It is a classic street and market food, often eaten with tteokbokki. It has nothing to do with the ice cream sundae.",
+  "literal": "",
+  "usage": [
+   "Most 순대 you see today is the simple street style, filled mainly with glass noodles (당면) and blood. It is sliced and served warm, often with pieces of liver and lung (내장) on the side. Regional versions can be much richer, with vegetables, rice or tofu inside.",
+   "How you dip it depends on where you are. In Seoul people usually dip it in salt mixed with pepper. In parts of the south, people use ssamjang or a spicy sauce. Many people also dip it straight into tteokbokki sauce.",
+   "At a snack bar, 떡순튀 is a popular combo: tteokbokki, sundae and fried snacks (튀김). 순댓국, a hearty soup with sundae and pork, is a cheap, filling meal that many office workers love.",
+   "English speakers often get a surprise when they search the word, because it is spelled like the dessert. The Korean pronunciation is closer to \"soon-deh\"."
+  ],
+  "forms": [
+   {
+    "ko": "순댓국",
+    "en": "Sundae soup",
+    "note": "A hearty pork broth soup. Very popular lunch."
+   },
+   {
+    "ko": "순대볶음",
+    "en": "Stir-fried sundae",
+    "note": "Spicy stir-fry with vegetables, often shared with soju."
+   },
+   {
+    "ko": "떡순튀",
+    "en": "Tteokbokki, sundae and fried snacks",
+    "note": "The classic snack bar combo."
+   },
+   {
+    "ko": "순대 내장",
+    "en": "Sundae with offal",
+    "note": "Liver and lung served on the side."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Ordering at a street snack stand",
+    "chips": [
+     [
+      {
+       "t": "떡볶이",
+       "g": "tteokbokki"
+      },
+      {
+       "t": "랑",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "순대",
+       "g": "sundae"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please give",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Tteokbokki and sundae, please."
+   },
+   {
+    "context": "Showing a friend how to eat it",
+    "chips": [
+     [
+      {
+       "t": "순대",
+       "g": "sundae"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "소금",
+       "g": "salt"
+      },
+      {
+       "t": "에",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "찍어",
+       "g": "dip and",
+       "base": "찍다"
+      }
+     ],
+     [
+      {
+       "t": "먹어요",
+       "g": "eat (polite)",
+       "base": "먹다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "You dip sundae in salt and eat it."
+   },
+   {
+    "context": "Suggesting lunch on a cold day",
+    "chips": [
+     [
+      {
+       "t": "순댓국",
+       "g": "sundae soup"
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "그릇",
+       "g": "bowl"
+      }
+     ],
+     [
+      {
+       "t": "먹을래",
+       "g": "want to eat?",
+       "base": "먹다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Want to get a bowl of sundae soup?"
+   }
+  ],
+  "related": [
+   "tteokbokki",
+   "pojangmacha",
+   "eomuk",
+   "gimbap",
+   "gopchang"
+  ],
+  "faq": [
+   {
+    "q": "Is Korean sundae a dessert?",
+    "a": "No. 순대 is a savory blood sausage. It just happens to be romanized like the ice cream sundae."
+   },
+   {
+    "q": "What does sundae taste like?",
+    "a": "Mild and chewy. The glass noodles give it a soft, springy texture, and the blood adds a slightly rich, earthy flavor."
+   },
+   {
+    "q": "How do you pronounce sundae in Korean?",
+    "a": "Roughly \"soon-deh\", with an \"oo\" sound in the first syllable, not like the English word."
+   }
+  ]
+ },
+ {
+  "slug": "bingsu",
+  "ko": "빙수",
+  "roman": "bingsu",
+  "aka": [
+   "bingsoo",
+   "bing su",
+   "patbingsu",
+   "patbingsoo"
+  ],
+  "meaning": "Korean shaved ice dessert",
+  "category": "food",
+  "register": "any",
+  "intro": "빙수 (bingsu) is a Korean shaved ice dessert topped with things like sweet red beans, fruit, rice cakes and condensed milk. The classic version is 팥빙수, with red beans. It is a favorite summer treat in cafes all over Korea.",
+  "literal": "It comes from Chinese characters: 빙 (氷) \"ice\" and 수 (水) \"water\". 팥 in 팥빙수 means red beans.",
+  "usage": [
+   "Older 빙수 was crunchy shaved ice with red beans, fruit and syrup. Most cafes now serve fluffy, snow-like ice made from frozen milk, called 눈꽃빙수 (\"snowflake bingsu\"), which melts in your mouth.",
+   "Popular flavors include 팥빙수 (red bean), 인절미 빙수 (roasted soybean powder and rice cake), mango, strawberry and matcha. Hotel cafes are known for very expensive, fancy mango bingsu every summer.",
+   "빙수 is almost always shared. One bowl is big, so friends or couples order one and dig in with several spoons. Ordering one each can be too much.",
+   "It is mainly a summer food, but many dessert cafes sell it all year. The word is neutral and used by everyone."
+  ],
+  "forms": [
+   {
+    "ko": "팥빙수",
+    "en": "Red bean bingsu",
+    "note": "The classic version."
+   },
+   {
+    "ko": "눈꽃빙수",
+    "en": "Snowflake bingsu",
+    "note": "Fluffy, milky shaved ice. The modern cafe style."
+   },
+   {
+    "ko": "인절미 빙수",
+    "en": "Injeolmi bingsu",
+    "note": "Topped with roasted soybean powder and rice cake."
+   },
+   {
+    "ko": "망고빙수",
+    "en": "Mango bingsu",
+    "note": "A summer favorite, famous at hotel cafes."
+   }
+  ],
+  "examples": [
+   {
+    "context": "On a hot afternoon with a friend",
+    "chips": [
+     [
+      {
+       "t": "더운데",
+       "g": "it's hot, so",
+       "base": "덥다"
+      }
+     ],
+     [
+      {
+       "t": "빙수",
+       "g": "bingsu"
+      }
+     ],
+     [
+      {
+       "t": "먹으러",
+       "g": "to eat",
+       "base": "먹다"
+      }
+     ],
+     [
+      {
+       "t": "갈래",
+       "g": "want to go?",
+       "base": "가다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It's hot. Want to go get bingsu?"
+   },
+   {
+    "context": "Ordering at a cafe",
+    "chips": [
+     [
+      {
+       "t": "팥빙수",
+       "g": "red bean bingsu"
+      }
+     ],
+     [
+      {
+       "t": "하나",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please give",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "One red bean bingsu, please."
+   },
+   {
+    "context": "A server explaining the portion size",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "빙수",
+       "g": "bingsu"
+      }
+     ],
+     [
+      {
+       "t": "둘이",
+       "g": "two people together"
+      }
+     ],
+     [
+      {
+       "t": "먹어도",
+       "g": "even if eat",
+       "base": "먹다"
+      }
+     ],
+     [
+      {
+       "t": "충분해요",
+       "g": "is enough (polite)",
+       "base": "충분하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "This bingsu is enough even for two people."
+   }
+  ],
+  "related": [
+   "hotteok",
+   "bungeoppang",
+   "dalgona",
+   "tteok"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between bingsu and patbingsu?",
+    "a": "빙수 is shaved ice dessert in general. 팥빙수 is the classic kind topped with sweet red beans."
+   },
+   {
+    "q": "Is it bingsu or bingsoo?",
+    "a": "Both mean 빙수. Bingsu is the official romanization, and bingsoo is a common spelling on menus abroad."
+   },
+   {
+    "q": "Do you eat bingsu alone?",
+    "a": "You can, but one bowl is usually shared by two or more people."
+   }
+  ]
+ },
+ {
+  "slug": "sikhye",
+  "ko": "식혜",
+  "roman": "sikhye",
+  "aka": [
+   "shikhye",
+   "sikhe",
+   "shikye",
+   "sik hye"
+  ],
+  "meaning": "Sweet Korean rice drink",
+  "category": "food",
+  "register": "any",
+  "intro": "식혜 (sikhye) is a sweet, cold Korean rice drink with soft rice grains floating in it. It is made by steeping cooked rice in malt water, and it tastes mild and lightly sweet. You often get it after a meal, during holidays, or at a jjimjilbang.",
+  "literal": "",
+  "usage": [
+   "식혜 is made with 엿기름 (malted barley). The malt turns the rice's starch into sugar, then the liquid is boiled and chilled. The rice grains (밥알) floating on top are part of the charm.",
+   "Many families make it at home for Seollal and Chuseok, and grandmothers are famous for their homemade 식혜. It is also sold in cans in every convenience store.",
+   "At a 찜질방 (Korean sauna), the classic snack is cold 식혜 with baked eggs. This pairing shows up in dramas and variety shows all the time.",
+   "Do not mix it up with 식해 (sikhae), a fermented fish dish from the east coast. The spelling is almost the same, but the food is completely different. In some regions a similar drink is called 감주 or 단술."
+  ],
+  "forms": [
+   {
+    "ko": "캔 식혜",
+    "en": "Canned sikhye",
+    "note": "Sold in convenience stores and vending machines."
+   },
+   {
+    "ko": "호박식혜",
+    "en": "Pumpkin sikhye",
+    "note": "A regional variety made with pumpkin."
+   },
+   {
+    "ko": "밥알",
+    "en": "Rice grains",
+    "note": "The soft grains floating in the drink."
+   },
+   {
+    "ko": "감주",
+    "en": "Sweet rice drink",
+    "note": "Another name used in some regions."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Relaxing at a Korean sauna",
+    "chips": [
+     [
+      {
+       "t": "찜질방",
+       "g": "Korean sauna"
+      },
+      {
+       "t": "에서",
+       "g": "at",
+       "p": true
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "식혜",
+       "g": "sikhye"
+      },
+      {
+       "t": "랑",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "계란",
+       "g": "eggs"
+      },
+      {
+       "t": "이지",
+       "g": "of course it's",
+       "p": true
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "At a jjimjilbang, it has to be sikhye and eggs!"
+   },
+   {
+    "context": "A host offering a drink after dinner",
+    "chips": [
+     [
+      {
+       "t": "식혜",
+       "g": "sikhye"
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "잔",
+       "g": "cup"
+      }
+     ],
+     [
+      {
+       "t": "드세요",
+       "g": "please have (honorific)",
+       "base": "드시다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Please have a glass of sikhye."
+   },
+   {
+    "context": "Telling a friend about the holiday",
+    "chips": [
+     [
+      {
+       "t": "할머니",
+       "g": "grandmother"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "직접",
+       "g": "herself, by hand"
+      }
+     ],
+     [
+      {
+       "t": "식혜",
+       "g": "sikhye"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만드셨어요",
+       "g": "made (honorific)",
+       "base": "만들다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "My grandmother made the sikhye herself."
+   }
+  ],
+  "related": [
+   "jjimjilbang",
+   "seollal",
+   "songpyeon",
+   "makgeolli"
+  ],
+  "faq": [
+   {
+    "q": "Is sikhye alcoholic?",
+    "a": "No. It is a sweet rice drink with no alcohol, which is why kids drink it too."
+   },
+   {
+    "q": "What does sikhye taste like?",
+    "a": "Lightly sweet and malty, a bit like rice and honey, served cold with soft rice grains."
+   },
+   {
+    "q": "Why do Koreans drink sikhye at the jjimjilbang?",
+    "a": "It is cold, sweet and refreshing after the hot rooms, and the pairing with baked eggs is a long tradition."
+   }
+  ]
+ },
+ {
+  "slug": "sibal",
+  "ko": "시발",
+  "roman": "sibal",
+  "aka": [
+   "ssibal",
+   "shibal",
+   "shiba",
+   "sibal nom",
+   "ssibbal"
+  ],
+  "meaning": "F*ck (a strong Korean swear word)",
+  "category": "slang",
+  "register": "casual",
+  "intro": "시발 (sibal) is one of the strongest swear words in Korean, used much like \"f*ck\" or \"sh*t\" in English. The standard spelling is 씨발 (ssibal), and 시발 is a common, slightly softened way of writing it. You hear it in crime dramas and movies, but it is very rude.",
+  "literal": "It is often traced to a vulgar phrase about sex, which is part of why it is so strong. The exact origin is debated.",
+  "usage": [
+   "Like its English equivalent, 시발 is mostly an exclamation of anger, pain or frustration: when you stub your toe, fail a test, or miss the bus. It is also stuck in front of other words to make them harsher.",
+   "It is a bad word in every sense. Never use it with teachers, bosses, older people, strangers or anyone you are not very close to. Even between friends, many Koreans find it unpleasant, and hearing a learner say it usually sounds jarring rather than cool. Aimed at a person, it is a serious insult that can start a fight.",
+   "Online and in texts people soften or hide it: ㅅㅂ (the first consonants), 시X, or the number 18 (십팔, sippal, which sounds similar). TV bleeps or blurs it.",
+   "One mild, popular coinage is 시발비용, \"f*ck-it money\": money you spend on something you would not normally buy because you are stressed, like a taxi instead of the bus. It is still crude, but people use it jokingly."
+  ],
+  "forms": [
+   {
+    "ko": "씨발",
+    "en": "F*ck",
+    "note": "The standard full spelling. Pronounced ssibal."
+   },
+   {
+    "ko": "ㅅㅂ",
+    "en": "F*ck (texting)",
+    "note": "Initial consonants only. Common online."
+   },
+   {
+    "ko": "시발비용",
+    "en": "Stress spending",
+    "note": "Money spent on impulse because you are fed up."
+   },
+   {
+    "ko": "십팔",
+    "en": "Eighteen",
+    "note": "The number sounds like the swear, so it is used as a pun."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Stubbing your toe at home",
+    "chips": [
+     [
+      {
+       "t": "아",
+       "g": "ah"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시발",
+       "g": "f*ck"
+      },
+      {
+       "t": "!",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "아파",
+       "g": "it hurts",
+       "base": "아프다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Ah, f*ck! That really hurts."
+   },
+   {
+    "context": "Texting a close friend after a bad exam",
+    "chips": [
+     [
+      {
+       "t": "ㅅㅂ",
+       "g": "f*ck (texting)"
+      }
+     ],
+     [
+      {
+       "t": "시험",
+       "g": "exam"
+      }
+     ],
+     [
+      {
+       "t": "망했다",
+       "g": "bombed",
+       "base": "망하다"
+      }
+     ]
+    ],
+    "en": "F*ck, I bombed the exam"
+   },
+   {
+    "context": "Joking about a pricey ride home",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "시발비용",
+       "g": "stress spending"
+      },
+      {
+       "t": "으로",
+       "g": "as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "택시",
+       "g": "taxi"
+      }
+     ],
+     [
+      {
+       "t": "탔어",
+       "g": "took (rode)",
+       "base": "타다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I took a taxi today as my stress splurge."
+   }
+  ],
+  "related": [
+   "michin",
+   "kkeojyeo",
+   "aish",
+   "sseuregi"
+  ],
+  "faq": [
+   {
+    "q": "Is sibal a bad word?",
+    "a": "Yes. 시발 / 씨발 is one of the strongest swear words in Korean. Do not use it with anyone you need to be polite to."
+   },
+   {
+    "q": "What does ssibal mean?",
+    "a": "It is the full spelling of the same word, 씨발. It means roughly \"f*ck\" or \"sh*t\" as an exclamation."
+   },
+   {
+    "q": "What does ㅅㅂ mean in Korean texts?",
+    "a": "ㅅㅂ is a short way to write 시발. It is still swearing, just typed quickly."
+   }
+  ]
+ },
+ {
+  "slug": "ajae-gag",
+  "ko": "아재개그",
+  "roman": "ajae gaegeu",
+  "aka": [
+   "ajae gag",
+   "ajae gaeg",
+   "ajae gaegeu",
+   "ahjae gag"
+  ],
+  "meaning": "Dad joke / corny pun",
+  "category": "slang",
+  "register": "casual",
+  "intro": "아재개그 (ajae gaegeu) means a corny pun or \"dad joke\", the kind of wordplay that makes people groan. 아재 is a casual word for a middle-aged man, so it literally means \"uncle joke\". You hear it in variety shows, offices and family chats.",
+  "literal": "아재 is a casual or dialect word for 아저씨 (middle-aged man, uncle), and 개그 is borrowed from the English \"gag\". Together: \"middle-aged guy joke\".",
+  "usage": [
+   "Most 아재개그 are puns. A famous one: 왕이 넘어지면? 킹콩! (\"What happens when a king falls down? King Kong!\"), because 킹 is \"king\" and 콩 sounds like a thud. Another: 세상에서 제일 뜨거운 과일은? 천도복숭아! (\"The hottest fruit? A 1,000 degree peach!\"), since 천도 can mean \"1,000 degrees\".",
+   "The usual reaction is to call it 썰렁하다, literally \"chilly\", meaning the joke fell flat. Groaning or pretending to shiver is part of the fun.",
+   "Calling something 아재개그 is teasing, not a real insult. People of any age or gender can tell one. Bosses telling them at work dinners and juniors fake laughing is a common joke in itself.",
+   "아재 also shows up in other slang, like 아재 입맛 (liking food older men like) or 아재 감성 (an old-fashioned vibe)."
+  ],
+  "forms": [
+   {
+    "ko": "아재개그 하다",
+    "en": "To tell a dad joke",
+    "note": "The usual verb."
+   },
+   {
+    "ko": "아재",
+    "en": "Middle-aged guy, uncle",
+    "note": "Casual and a little teasing."
+   },
+   {
+    "ko": "썰렁하다",
+    "en": "To fall flat",
+    "note": "Literally \"chilly\". The classic reaction to a bad joke."
+   },
+   {
+    "ko": "아재 입맛",
+    "en": "Old-man taste in food",
+    "note": "Liking things like gukbap or soju snacks."
+   }
+  ],
+  "examples": [
+   {
+    "context": "A friend tells another terrible pun",
+    "chips": [
+     [
+      {
+       "t": "또",
+       "g": "again"
+      }
+     ],
+     [
+      {
+       "t": "아재개그",
+       "g": "dad joke"
+      },
+      {
+       "t": "야",
+       "g": "is it (casual)",
+       "p": true
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Another dad joke?"
+   },
+   {
+    "context": "Telling a friend about the office dinner",
+    "chips": [
+     [
+      {
+       "t": "부장님",
+       "g": "the department head"
+      }
+     ],
+     [
+      {
+       "t": "아재개그",
+       "g": "dad joke"
+      },
+      {
+       "t": "에",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "다들",
+       "g": "everyone"
+      }
+     ],
+     [
+      {
+       "t": "웃어",
+       "g": "laugh",
+       "base": "웃다"
+      }
+     ],
+     [
+      {
+       "t": "줬어요",
+       "g": "did for him (polite)",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Everyone laughed at the boss's dad joke to be nice."
+   },
+   {
+    "context": "Warning your friends before a joke",
+    "chips": [
+     [
+      {
+       "t": "아재개그",
+       "g": "dad joke"
+      }
+     ],
+     [
+      {
+       "t": "하나",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do / tell",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "줄까",
+       "g": "shall I (for you)?",
+       "base": "주다"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Want to hear a dad joke?"
+   }
+  ],
+  "related": [
+   "ahjussi",
+   "kkondae",
+   "kekeke",
+   "ajumma"
+  ],
+  "faq": [
+   {
+    "q": "What is an example of ajae gag?",
+    "a": "왕이 넘어지면? 킹콩! \"When a king falls? King Kong!\" It is a pun on 킹 (king) and 콩, the sound of a thud."
+   },
+   {
+    "q": "Is ajae gag an insult?",
+    "a": "No. It is playful teasing. It just means the joke is corny."
+   },
+   {
+    "q": "What does ajae mean?",
+    "a": "아재 is a casual, slightly teasing word for a middle-aged man, like 아저씨."
+   }
+  ]
+ },
+ {
+  "slug": "paendeom",
+  "ko": "팬덤",
+  "roman": "paendeom",
+  "aka": [
+   "paendom",
+   "fandom",
+   "pan deom",
+   "paen deom"
+  ],
+  "meaning": "Fandom",
+  "category": "internet",
+  "register": "any",
+  "intro": "팬덤 (paendeom) is the Korean word for \"fandom\", borrowed from English. It means the whole community of fans behind a singer, group, actor or show. It is used constantly in K-pop, where almost every group's fandom has its own official name.",
+  "literal": "Borrowed from the English \"fandom\": 팬 (fan) plus 덤 (dom). The romanization looks odd only because ㅐ is written ae and ㅓ is written eo.",
+  "usage": [
+   "In K-pop, a 팬덤 is more organized than \"fans\" in English. Fandoms have official names, colors and lightsticks, and they coordinate streaming, voting for music shows, and buying albums to help their group win.",
+   "Fans also run 서포트 (support) projects, like sending a coffee truck to a filming set, or buying subway ads for an idol's birthday. When news reports talk about a group's power, they often say 팬덤이 크다 (\"the fandom is big\").",
+   "팬덤 is not the same as 팬클럽. A 팬클럽 is the official paid membership club, while 팬덤 means all fans, official or not.",
+   "The word is neutral. It can be proud (우리 팬덤) or critical, for example when news covers 팬덤 싸움, fights between rival fandoms online."
+  ],
+  "forms": [
+   {
+    "ko": "팬덤 이름",
+    "en": "Fandom name",
+    "note": "Most K-pop groups announce an official one."
+   },
+   {
+    "ko": "팬클럽",
+    "en": "Fan club",
+    "note": "The official membership club."
+   },
+   {
+    "ko": "팬덤이 크다",
+    "en": "To have a big fandom",
+    "note": "Used about popular artists."
+   },
+   {
+    "ko": "팬덤 문화",
+    "en": "Fandom culture",
+    "note": "Common in news and discussions."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Asking about a new group",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "그룹",
+       "g": "group"
+      }
+     ],
+     [
+      {
+       "t": "팬덤",
+       "g": "fandom"
+      }
+     ],
+     [
+      {
+       "t": "이름",
+       "g": "name"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뭐예요",
+       "g": "what is it (polite)"
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "What's this group's fandom name?"
+   },
+   {
+    "context": "Talking about a group's success",
+    "chips": [
+     [
+      {
+       "t": "팬덤",
+       "g": "fandom"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "커졌어",
+       "g": "got bigger",
+       "base": "커지다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Their fandom has really grown."
+   },
+   {
+    "context": "Calming down an online argument",
+    "chips": [
+     [
+      {
+       "t": "팬덤",
+       "g": "fandom"
+      },
+      {
+       "t": "끼리",
+       "g": "among themselves",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싸우",
+       "g": "fight",
+       "base": "싸우다"
+      },
+      {
+       "t": "지",
+       "g": "(negative)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말자",
+       "g": "let's not",
+       "base": "말다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Let's not have fandoms fight each other."
+   }
+  ],
+  "related": [
+   "deokhu",
+   "choeae",
+   "sasaeng",
+   "ipdeok",
+   "hallyu"
+  ],
+  "faq": [
+   {
+    "q": "Is paendeom a Korean word?",
+    "a": "It is a loanword. 팬덤 comes from the English \"fandom\" and means the same thing."
+   },
+   {
+    "q": "What is the difference between 팬덤 and 팬클럽?",
+    "a": "팬덤 is every fan of an artist. 팬클럽 is the official membership club you sign up for."
+   },
+   {
+    "q": "Why is fandom spelled paendeom?",
+    "a": "That is the official romanization of 팬덤. ㅐ is written ae and ㅓ is written eo, so it looks stranger than it sounds."
+   }
+  ]
+ },
+ {
+  "slug": "aegyo-sal",
+  "ko": "애교살",
+  "roman": "aegyo-sal",
+  "aka": [
+   "aegyosal",
+   "aegyo sal",
+   "agyo sal",
+   "aegyo-saal"
+  ],
+  "meaning": "Puffy under-eye fat that looks cute",
+  "category": "internet",
+  "register": "any",
+  "intro": "애교살 (aegyo-sal) is the small roll of puffy fat right under the eyes that shows up when you smile. In Korea it is seen as cute and youthful, because it makes eyes look bright and smiley. You hear about it in beauty videos, makeup tutorials and talk about idols' faces.",
+  "literal": "애교 (aegyo) means cute charm, and 살 (sal) means flesh or fat. So it is \"cute charm fat\".",
+  "usage": [
+   "애교살 is a thin, smooth band just under the lower lash line. It is different from eye bags or dark circles, which sit lower and make people look tired. Koreans call real under-eye bags 눈밑지방.",
+   "Lots of makeup tutorials teach 애교살 메이크업: a light shimmer on the band and a soft shadow line below it so it looks fuller. It is popular with both women and men in K-beauty.",
+   "Some people get filler (애교살 필러) to create it. Fans also point out idols with naturally strong 애교살, and saying someone has nice 애교살 is a compliment.",
+   "The word is casual but not slang in a rude sense. It is fine to use with anyone talking about looks or makeup."
+  ],
+  "forms": [
+   {
+    "ko": "애교살이 있다",
+    "en": "To have aegyo-sal",
+    "note": "A compliment about someone's eyes."
+   },
+   {
+    "ko": "애교살 메이크업",
+    "en": "Aegyo-sal makeup",
+    "note": "Makeup that makes the under-eye band look fuller."
+   },
+   {
+    "ko": "애교살 필러",
+    "en": "Aegyo-sal filler",
+    "note": "A cosmetic procedure to create it."
+   },
+   {
+    "ko": "눈밑지방",
+    "en": "Under-eye bags",
+    "note": "Puffiness that looks tired. Not the same thing."
+   }
+  ],
+  "examples": [
+   {
+    "context": "Complimenting a friend's photo",
+    "chips": [
+     [
+      {
+       "t": "웃을",
+       "g": "smile (when)",
+       "base": "웃다"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "when"
+      }
+     ],
+     [
+      {
+       "t": "애교살",
+       "g": "aegyo-sal"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "예뻐요",
+       "g": "is pretty (polite)",
+       "base": "예쁘다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Your aegyo-sal looks so pretty when you smile."
+   },
+   {
+    "context": "Asking a friend for makeup help",
+    "chips": [
+     [
+      {
+       "t": "애교살",
+       "g": "aegyo-sal"
+      }
+     ],
+     [
+      {
+       "t": "메이크업",
+       "g": "makeup"
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "법",
+       "g": "way, method"
+      }
+     ],
+     [
+      {
+       "t": "알려",
+       "g": "let know",
+       "base": "알리다"
+      }
+     ],
+     [
+      {
+       "t": "줘",
+       "g": "for me",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Teach me how to do aegyo-sal makeup."
+   },
+   {
+    "context": "Describing an actor's face",
+    "chips": [
+     [
+      {
+       "t": "애교살",
+       "g": "aegyo-sal"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있어서",
+       "g": "has, so",
+       "base": "있다"
+      }
+     ],
+     [
+      {
+       "t": "인상",
+       "g": "impression"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "부드러워",
+       "g": "soft",
+       "base": "부드럽다"
+      }
+     ],
+     [
+      {
+       "t": "보여",
+       "g": "looks",
+       "base": "보이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Their aegyo-sal makes them look gentle."
+   }
+  ],
+  "related": [
+   "aegyo",
+   "ulzzang",
+   "selca"
+  ],
+  "faq": [
+   {
+    "q": "Is aegyo-sal the same as eye bags?",
+    "a": "No. 애교살 is a thin, smooth band right under the lashes that looks cute. Eye bags (눈밑지방) sit lower and look tired."
+   },
+   {
+    "q": "How do you get aegyo-sal?",
+    "a": "Some people have it naturally. Others create the look with makeup, using shimmer and a soft shadow, or with filler."
+   },
+   {
+    "q": "Why do Koreans like aegyo-sal?",
+    "a": "It makes the eyes look bright, smiley and youthful, which fits Korean beauty ideals."
+   }
+  ]
  }
 ]
