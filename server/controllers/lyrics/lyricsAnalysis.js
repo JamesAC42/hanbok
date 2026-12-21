@@ -1,4 +1,5 @@
 const { getDb } = require('../../database');
+const { withoutOldVoiceAudio } = require('../../utils/sentenceAudio');
 const { isAdmin } = require('./adminLyrics');
 const { ObjectId } = require('mongodb');
 
@@ -385,7 +386,7 @@ async function getFullAnalysis(req, res) {
       parsedAnalysis.analysisData = parsedAnalysis.analysisData.map(item => {
         return {
           ...item,
-          sentence: sentenceMap[item.sentenceId] || null
+          sentence: sentenceMap[item.sentenceId] ? withoutOldVoiceAudio(sentenceMap[item.sentenceId]) : null
         };
       });
     }

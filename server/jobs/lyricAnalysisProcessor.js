@@ -160,7 +160,7 @@ async function processLyricAnalysis(job) {
             type: 'status',
             message: `Analysis generated. Generating audio...`
           });
-          const { voice1, voice2 } = await generateSpeech(textToRead, { language: lyric.language });
+          const { voice1, voice2, voiceTag } = await generateSpeech(textToRead, { language: lyric.language });
           console.log('voice1', voice1);
           console.log('voice2', voice2);
         
@@ -173,6 +173,7 @@ async function processLyricAnalysis(job) {
             voice1Key: voice1,
             voice2Key: voice2,
             dateAudioGenerated: new Date(),
+            ...(voiceTag ? { audioVoice: voiceTag } : {}),
             originalLanguage: lyric.language,
             translationLanguage: 'en',
             dateCreated: new Date(),

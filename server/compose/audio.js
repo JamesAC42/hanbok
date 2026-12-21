@@ -2,7 +2,7 @@
 // text so replaying (or another learner getting the same sentence) is free.
 const crypto = require('crypto');
 const client = require('../elevenlabs/client');
-const { getTtsModel, DEFAULT_VOICE_IDS } = require('../elevenlabs/generateSpeech');
+const { getTtsModel, voicesFor } = require('../elevenlabs/generateSpeech');
 const { getAudioUrl, objectExists, putAudio } = require('../lib/storage');
 
 const streamToBuffer = async (stream) => {
@@ -11,7 +11,7 @@ const streamToBuffer = async (stream) => {
     return Buffer.concat(chunks);
 };
 
-const speakText = async (text, language, { voiceId = DEFAULT_VOICE_IDS[0] } = {}) => {
+const speakText = async (text, language, { voiceId = voicesFor(language)[0] } = {}) => {
     const clean = String(text || '').trim().slice(0, 400);
     if (!clean) throw new Error('No text');
     const hash = crypto.createHash('sha1').update(`${language}|${voiceId}|${clean}`).digest('hex');

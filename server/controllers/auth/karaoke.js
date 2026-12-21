@@ -19,13 +19,13 @@ const getKaraoke = async (req, res) => {
         const text = String(sentence.text || sentence.analysis?.sentence?.original || '').trim();
         if (!text || text.length > MAX_TEXT) return res.status(400).json({ success: false, error: 'This sentence is too long for play-along' });
 
-        const { generateTimedSpeech, getPresignedUrl } = require('../../elevenlabs/generateSpeech');
+        const { generateTimedSpeech, getPresignedUrl, needsNewVoices } = require('../../elevenlabs/generateSpeech');
         const make = () => {
             const id = sentence.sentenceId;
             if (!pending.has(id)) {
                 pending.set(id, (async () => {
                     const timed = await generateTimedSpeech(text, { language: sentence.originalLanguage, keyPrefix: 'audio/karaoke' });
-                    const doc = { key: timed.key, voiceId: timed.voiceId, words: wordTimings(timed.alignment), at: new Date() };
+                    const doc = { key: timed.key, voiceId: timed.voiceId, ...(timed.voiceTag ? { voiceTag: timed.voiceTag } : {}), words: wordTimings(timed.alignment), at: new Date() };
                     await db.collection('sentences').updateOne({ sentenceId: id }, { $set: { karaoke: doc } });
                     return doc;
                 })().finally(() => pending.delete(id)));
@@ -34,7 +34,7 @@ const getKaraoke = async (req, res) => {
         };
 
         let karaoke = sentence.karaoke;
-        if (!karaoke?.key || !Array.isArray(karaoke.words)) karaoke = await make();
+        if (!karaoke?.key || !Array.isArray(karaoke.words) || needsNewVoices(sentence.originalLanguage, karaoke.voiceTag)) karaoke = await make();
 
         let url;
         try {

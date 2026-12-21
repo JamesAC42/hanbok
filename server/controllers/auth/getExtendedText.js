@@ -1,4 +1,5 @@
 const { getDb } = require('../../database');
+const { withoutOldVoiceAudio } = require('../../utils/sentenceAudio');
 const { readerFromAnalyses } = require('../../lib/extendedTextReader');
 
 const normalizeId = (raw) => {
@@ -67,8 +68,9 @@ const getExtendedText = async (req, res) => {
         // Full breakdowns made so far, by sentence index.
         const analyses = {};
         for (const ref of refs) {
-            const doc = docsById.get(ref.sentenceId);
-            if (!doc) continue;
+            const found = docsById.get(ref.sentenceId);
+            if (!found) continue;
+            const doc = withoutOldVoiceAudio(found);
             analyses[ref.order] = {
                 sentenceId: doc.sentenceId,
                 analysis: doc.analysis,

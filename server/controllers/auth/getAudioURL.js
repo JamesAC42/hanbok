@@ -78,7 +78,8 @@ const getAudioURL = async (req, res) => {
                         $set: {
                             voice1SlowKey: slowAudio.voice1,
                             voice2SlowKey: slowAudio.voice2,
-                            dateAudioGenerated: sentence.dateAudioGenerated || new Date()
+                            dateAudioGenerated: sentence.dateAudioGenerated || new Date(),
+                            ...(slowAudio.voiceTag ? { audioVoice: slowAudio.voiceTag } : {})
                         }
                     }
                 );
