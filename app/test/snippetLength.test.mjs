@@ -60,7 +60,7 @@ test('a very long Japanese grammar gloss truncates cleanly', () => {
 
 test('every Korean grammar descriptions fit a snippet', () => {
     const patterns = JSON.parse(read('src/content/grammar/patterns.json'));
-    assert.ok(patterns.length >= 130, String(patterns.length));
+    assert.ok(patterns.length >= 155, String(patterns.length));
     const page = read('src/app/grammar/[slug]/page.jsx');
     assert.equal(page.match(/koreanGrammarDescription\(g\)/g).length, 2);
     assert.match(page, /const title = koreanGrammarTitle\(g\);/);
@@ -108,7 +108,7 @@ test('a very long Korean grammar gloss truncates on a word boundary', () => {
 
 test('every Korean grammar titles lead with the ending', () => {
     const patterns = JSON.parse(read('src/content/grammar/patterns.json'));
-    assert.ok(patterns.length >= 130, String(patterns.length));
+    assert.ok(patterns.length >= 155, String(patterns.length));
     const page = read('src/app/grammar/[slug]/page.jsx');
     assert.match(page, /koreanGrammarTitle\(g\)/);
     assert.equal(page.includes('with Examples'), false);

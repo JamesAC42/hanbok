@@ -58,7 +58,7 @@ export default async function TopikLevelPage({ params }) {
             <header className={styles.hubHeader}>
                 <Tiger pose="teach" size={110} motion="bob" />
                 <div>
-                    <p className={styles.label}><Link href="/topik-grammar">TOPIK grammar</Link> › {l.exam}</p>
+                    <p className={styles.label}><Link href="/topik-grammar" style={{ color: 'inherit' }}>TOPIK grammar</Link> › {l.exam}</p>
                     <h1 className={styles.title}>TOPIK level {l.level} grammar list</h1>
                     <p className={styles.dek}>
                         {items.length} grammar points for TOPIK level {l.level}. {l.dek} Tap any one for how to attach it,

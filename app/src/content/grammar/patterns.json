@@ -33560,5 +33560,8545 @@
     "a": "Change it to (으)로 인한: 교통사고로 인한 사망자 (deaths caused by traffic accidents)."
    }
   ]
+ },
+ {
+  "slug": "eul-baeeya-rather-than",
+  "form": "-(으)ㄹ 바에야",
+  "roman": "-(eu)l baeya",
+  "meaning": "if I have to do A, I would rather do B",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-(으)ㄹ 바에야",
+   "-ㄹ 바에야",
+   "-을 바에야",
+   "-(으)ㄹ 바에는",
+   "-ㄹ 바에",
+   "-을 바에"
+  ],
+  "intro": "-(으)ㄹ 바에야 (-(eu)l baeya) means \"if I have to do A anyway, I would rather do B\". You use it when A is an unsatisfying option and you pick B as the lesser evil, usually with 차라리 (rather). You hear it a lot in everyday complaints and read it in opinion columns.",
+  "formation": [
+   {
+    "when": "Verb stem ending in a vowel",
+    "rule": "+ ㄹ 바에야",
+    "example": "가다 → 갈 바에야"
+   },
+   {
+    "when": "Verb stem ending in ㄹ",
+    "rule": "ㄹ stays, + 바에야",
+    "example": "살다 → 살 바에야"
+   },
+   {
+    "when": "Verb stem ending in a consonant",
+    "rule": "+ 을 바에야",
+    "example": "먹다 → 먹을 바에야"
+   },
+   {
+    "when": "Variant forms",
+    "rule": "바에는, or shortened 바에",
+    "example": "기다릴 바에는 / 기다릴 바에"
+   }
+  ],
+  "usage": [
+   "A-(으)ㄹ 바에야 B means \"rather than doing A, B is better\". The speaker sees A as a bad or pointless choice, so B is often a strong alternative, even giving up: 그렇게 할 바에야 안 하는 게 나아 (if you're going to do it like that, better not to do it at all).",
+   "The second clause usually has 차라리 and ends in an expression of preference or decision: -는 게 낫다, -는 편이 낫다, -겠다, -(으)ㄹ래요, or a suggestion like -자. The first clause takes no past tense: 갔을 바에야 is wrong.",
+   "It is almost always used with verbs. The 야 adds emphasis; -(으)ㄹ 바에는 and the short -(으)ㄹ 바에 mean the same and are very common in speech. In writing, especially editorials and essays, it frames an argument: 형식적인 회의를 할 바에야 차라리 없애는 편이 낫다.",
+   "On TOPIK it appears in the fill-in-the-blank questions where the second clause already has 차라리 or -는 게 낫다, which is your clue. In \"choose the similar expression\" questions it is paired with -느니 (차라리), which has the same meaning."
+  ],
+  "examples": [
+   {
+    "context": "Complaining about a price",
+    "chips": [
+     [
+      {
+       "t": "이렇게",
+       "g": "like this"
+      }
+     ],
+     [
+      {
+       "t": "비싸게",
+       "g": "expensively",
+       "base": "비싸다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "give (pay)",
+       "base": "주다"
+      },
+      {
+       "t": "고",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "살",
+       "g": "buy",
+       "base": "사다"
+      }
+     ],
+     [
+      {
+       "t": "바에야",
+       "g": "if (I have to), rather",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "차라리",
+       "g": "rather"
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "사",
+       "g": "buy",
+       "base": "사다"
+      },
+      {
+       "t": "겠어요",
+       "g": "will (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If I have to pay this much for it, I'd rather not buy it"
+   },
+   {
+    "context": "A friend about a group project",
+    "chips": [
+     [
+      {
+       "t": "억지로",
+       "g": "unwillingly"
+      }
+     ],
+     [
+      {
+       "t": "할",
+       "g": "do",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "바에야",
+       "g": "if (you have to), rather",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "게",
+       "g": "thing (that)"
+      }
+     ],
+     [
+      {
+       "t": "나아",
+       "g": "is better (casual)",
+       "base": "낫다"
+      }
+     ]
+    ],
+    "en": "If you're going to do it unwillingly, it's better not to do it"
+   },
+   {
+    "context": "Waiting for a late bus",
+    "chips": [
+     [
+      {
+       "t": "이렇게",
+       "g": "like this"
+      }
+     ],
+     [
+      {
+       "t": "기다릴",
+       "g": "wait",
+       "base": "기다리다"
+      }
+     ],
+     [
+      {
+       "t": "바에야",
+       "g": "if (we have to), rather",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그냥",
+       "g": "just"
+      }
+     ],
+     [
+      {
+       "t": "걸어가",
+       "g": "walk",
+       "base": "걸어가다"
+      },
+      {
+       "t": "자",
+       "g": "let's (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If we're going to wait like this, let's just walk"
+   },
+   {
+    "context": "Newspaper opinion column",
+    "chips": [
+     [
+      {
+       "t": "형식적인",
+       "g": "formal, for show",
+       "base": "형식적이다"
+      }
+     ],
+     [
+      {
+       "t": "회의",
+       "g": "meeting"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "계속할",
+       "g": "continue",
+       "base": "계속하다"
+      }
+     ],
+     [
+      {
+       "t": "바에야",
+       "g": "if (we have to), rather",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "차라리",
+       "g": "rather"
+      }
+     ],
+     [
+      {
+       "t": "회의",
+       "g": "meeting"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "줄이",
+       "g": "reduce",
+       "base": "줄이다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "편",
+       "g": "side, option"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "더",
+       "g": "more"
+      }
+     ],
+     [
+      {
+       "t": "효율적이다",
+       "g": "is efficient (written)",
+       "base": "효율적이다"
+      }
+     ]
+    ],
+    "en": "Rather than keep holding formal meetings, it is more efficient to cut down on meetings"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-느니 (차라리)",
+    "note": "Very close in meaning and TOPIK treats them as interchangeable: 기다리느니 차라리 걸어가자. -느니 sounds a little more written and attaches directly to the stem without ㄹ."
+   },
+   {
+    "form": "-는 대신에",
+    "note": "Just says B replaces A, with no sense that A is bad. 걸어가는 대신에 버스를 탔어요 is neutral; -(으)ㄹ 바에야 complains about A."
+   },
+   {
+    "form": "-(으)ㄹ지언정",
+    "note": "Also rejects one option, but the ordering is reversed: the clause with -(으)ㄹ지언정 is the one the speaker accepts (굶을지언정 구걸은 안 한다)."
+   }
+  ],
+  "mistakes": [
+   "Putting past tense before 바에야: 먹었을 바에야 is wrong. Use 먹을 바에야 even when talking about the past.",
+   "Using it for two good options. A has to be something the speaker finds unsatisfying; for a neutral choice use -는 대신에 or -거나.",
+   "Ending the second clause with a plain fact. It needs a judgment or decision: -는 게 낫다, -겠다, -자, -(으)ㄹ래요."
+  ],
+  "related": [
+   "neuni-rather-than",
+   "neun-daesine-instead",
+   "eul-jieonjeong-even-if",
+   "ayaji-should"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄹ 바에야 and -느니?",
+    "a": "In meaning there is almost none, and TOPIK accepts them as similar expressions. Both are usually followed by 차라리. -(으)ㄹ 바에야 is very common in speech; -느니 feels slightly more written or old-fashioned."
+   },
+   {
+    "q": "Is 바에야 different from 바에는?",
+    "a": "No. 바에야, 바에는 and the short 바에 all mean the same. 야 just adds a bit of emphasis."
+   }
+  ]
+ },
+ {
+  "slug": "geonman-although",
+  "form": "-건만",
+  "roman": "-geonman",
+  "meaning": "although, even though (written)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "-건만",
+   "-았건만",
+   "-었건만",
+   "-건마는",
+   "-(이)건만",
+   "-겠건만"
+  ],
+  "intro": "-건만 (-geonman) means \"although\" or \"even though\", with a sense that the result went against what was expected or hoped. It is a literary ending you meet in novels, essays, poems and song lyrics, and occasionally in dramatic or formal speech.",
+  "formation": [
+   {
+    "when": "Verb or adjective stem",
+    "rule": "+ 건만",
+    "example": "오다 → 오건만, 좋다 → 좋건만"
+   },
+   {
+    "when": "Past",
+    "rule": "stem + 았/었건만",
+    "example": "하다 → 했건만, 기다리다 → 기다렸건만"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ (이)건만",
+    "example": "친구 → 친구이건만 (친구건만)"
+   },
+   {
+    "when": "Conjecture",
+    "rule": "stem + 겠건만",
+    "example": "알다 → 알겠건만"
+   },
+   {
+    "when": "Full form",
+    "rule": "+ 건마는",
+    "example": "했건마는 (rare, even more literary)"
+   }
+  ],
+  "usage": [
+   "A-건만 B states a fact A and then a result B that does not match it: 열심히 공부했건만 시험에 떨어졌다 (I studied hard, yet I failed the exam). Unlike plain -지만, it carries regret, disappointment or reproach.",
+   "It works with verbs, adjectives and 이다, and freely takes past tense (-았/었건만), which is its most common shape. The second clause is a statement; it is not followed by commands or suggestions.",
+   "This is a written, literary pattern. You find it in fiction, personal essays, newspaper columns, poetry and lyrics. In everyday conversation people say -는데도 or -지만 instead; -건만 in speech sounds dramatic, like an older person lamenting or a character in a historical drama.",
+   "On TOPIK it is mainly a reading item. It appears in passages from essays and novels, and in \"choose the similar expression\" questions it is matched with -는데도 or -지만. Recognizing the regretful tone helps with questions about the writer's attitude."
+  ],
+  "examples": [
+   {
+    "context": "A novel",
+    "chips": [
+     [
+      {
+       "t": "밤새",
+       "g": "all night"
+      }
+     ],
+     [
+      {
+       "t": "공부했",
+       "g": "studied",
+       "base": "공부하다"
+      },
+      {
+       "t": "건만",
+       "g": "although",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "결과",
+       "g": "result"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "실망스러웠다",
+       "g": "was disappointing (written)",
+       "base": "실망스럽다"
+      }
+     ]
+    ],
+    "en": "I studied all night, yet the results were disappointing"
+   },
+   {
+    "context": "An essay about the seasons",
+    "chips": [
+     [
+      {
+       "t": "봄",
+       "g": "spring"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "왔",
+       "g": "came",
+       "base": "오다"
+      },
+      {
+       "t": "건만",
+       "g": "although",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "바람",
+       "g": "wind"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "여전히",
+       "g": "still"
+      }
+     ],
+     [
+      {
+       "t": "차갑다",
+       "g": "is cold (written)",
+       "base": "차갑다"
+      }
+     ]
+    ],
+    "en": "Spring has come, yet the wind is still cold"
+   },
+   {
+    "context": "An older person scolding, dramatic",
+    "chips": [
+     [
+      {
+       "t": "내",
+       "g": "I"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몇",
+       "g": "how many"
+      }
+     ],
+     [
+      {
+       "t": "번",
+       "g": "times"
+      },
+      {
+       "t": "이나",
+       "g": "as many as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말했",
+       "g": "said",
+       "base": "말하다"
+      },
+      {
+       "t": "건만",
+       "g": "although",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "또",
+       "g": "again"
+      }
+     ],
+     [
+      {
+       "t": "잊어버렸어",
+       "g": "forgot (casual)",
+       "base": "잊어버리다"
+      }
+     ]
+    ],
+    "en": "I told you so many times, and you forgot again?"
+   },
+   {
+    "context": "Formal speech, reflecting",
+    "chips": [
+     [
+      {
+       "t": "제",
+       "g": "I (humble)"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "여러",
+       "g": "several"
+      }
+     ],
+     [
+      {
+       "t": "번",
+       "g": "times"
+      }
+     ],
+     [
+      {
+       "t": "말렸",
+       "g": "tried to stop",
+       "base": "말리다"
+      },
+      {
+       "t": "건만",
+       "g": "although",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "결국",
+       "g": "in the end"
+      }
+     ],
+     [
+      {
+       "t": "듣",
+       "g": "listen",
+       "base": "듣다"
+      },
+      {
+       "t": "지",
+       "g": "(negation)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않",
+       "g": "not",
+       "base": "않다"
+      },
+      {
+       "t": "더군요",
+       "g": "I saw that (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I advised against it many times, but they did not listen in the end"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-지만",
+    "note": "Neutral \"but\" for any contrast, spoken and written. -건만 adds regret and belongs to literary writing."
+   },
+   {
+    "form": "-는데도",
+    "note": "The everyday way to say \"even though (and yet)\". 열심히 했는데도 떨어졌어요 is what people say; 열심히 했건만 떨어졌다 is how a novel puts it."
+   },
+   {
+    "form": "-(으)나",
+    "note": "Also written \"but\", common in formal reports and news, without the emotional tone of -건만."
+   },
+   {
+    "form": "-거니와",
+    "note": "Looks similar but adds information (\"not only... but also\") instead of contrasting."
+   }
+  ],
+  "mistakes": [
+   "Using it in casual conversation. It sounds theatrical; use -는데도 or -지만 when talking.",
+   "Attaching -는 or -ㄴ before it: 오는건만 is wrong. -건만 goes straight onto the stem: 오건만, 왔건만.",
+   "Using it for a neutral contrast like 사과는 좋아하건만 배는 싫어한다. It needs an unexpected or disappointing result."
+  ],
+  "related": [
+   "neundedo-even-though",
+   "geoniwa-besides",
+   "eundeul-even-if",
+   "ado-eodo-even-if"
+  ],
+  "faq": [
+   {
+    "q": "Is -건만 used in speech?",
+    "a": "Rarely. It is a literary form. In speech it sounds old-fashioned or dramatic, so learners should mostly be able to recognize it in reading."
+   },
+   {
+    "q": "What is the difference between -건만 and -는데도?",
+    "a": "The meaning is close: both say the result went against expectation. -는데도 is everyday and neutral in register; -건만 is literary and carries regret or reproach."
+   }
+  ]
+ },
+ {
+  "slug": "goja-in-order-to",
+  "form": "-고자",
+  "roman": "-goja",
+  "meaning": "in order to, intending to (formal)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-고자",
+   "-고자 하다",
+   "-고자 합니다",
+   "-고자 한다",
+   "-고자 하는"
+  ],
+  "intro": "-고자 (-goja) means \"in order to\" or \"with the intention of\". It is the formal, written counterpart of -(으)려고, and you meet it in speeches, news reports, official notices, academic papers and formal emails, very often as -고자 합니다 (I intend to).",
+  "formation": [
+   {
+    "when": "Verb stem (vowel or consonant)",
+    "rule": "+ 고자",
+    "example": "하다 → 하고자, 찾다 → 찾고자"
+   },
+   {
+    "when": "Intention at sentence end",
+    "rule": "+ 고자 하다",
+    "example": "말씀드리다 → 말씀드리고자 합니다"
+   },
+   {
+    "when": "Before a noun",
+    "rule": "+ 고자 하는",
+    "example": "참여하다 → 참여하고자 하는 분"
+   },
+   {
+    "when": "Honorific subject",
+    "rule": "+ (으)시고자",
+    "example": "신청하다 → 신청하시고자 하는 분"
+   }
+  ],
+  "usage": [
+   "A-고자 B means the subject does B in order to achieve A. Both clauses share the same subject, and A is something the subject wants to do. It only attaches to verbs and does not take past tense: 했고자 is wrong.",
+   "-고자 하다 states an intention or plan and is a fixed opener in formal speech: 오늘은 기후 변화에 대해 말씀드리고자 합니다 (Today I would like to talk about climate change). In papers you see 본 연구는 ... 분석하고자 한다 (this study aims to analyze...).",
+   "The register is clearly formal. It fits presentations, news, government announcements, business emails and essays. In casual talk with friends it sounds stiff, so people use -(으)려고 or -(으)려고 하다 instead.",
+   "On TOPIK it appears in the writing section, where using -고자 in essay answers (question 54) fits the required written style, and in reading passages from notices and articles. In \"choose the similar expression\" questions it is paired with -(으)려고 and -기 위해(서)."
+  ],
+  "examples": [
+   {
+    "context": "Opening a presentation",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "환경",
+       "g": "environment"
+      }
+     ],
+     [
+      {
+       "t": "문제",
+       "g": "problem"
+      },
+      {
+       "t": "에",
+       "g": "about",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대해",
+       "g": "regarding",
+       "base": "대하다"
+      }
+     ],
+     [
+      {
+       "t": "말씀드리",
+       "g": "speak (humble)",
+       "base": "말씀드리다"
+      },
+      {
+       "t": "고자",
+       "g": "intending to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "합니다",
+       "g": "do (formal)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "Today I would like to talk about the environmental problem"
+   },
+   {
+    "context": "A news report",
+    "chips": [
+     [
+      {
+       "t": "정부",
+       "g": "government"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "청년",
+       "g": "youth"
+      }
+     ],
+     [
+      {
+       "t": "실업",
+       "g": "unemployment"
+      }
+     ],
+     [
+      {
+       "t": "문제",
+       "g": "problem"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해결하",
+       "g": "solve",
+       "base": "해결하다"
+      },
+      {
+       "t": "고자",
+       "g": "in order to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "새로운",
+       "g": "new",
+       "base": "새롭다"
+      }
+     ],
+     [
+      {
+       "t": "정책",
+       "g": "policy"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "발표했다",
+       "g": "announced (written)",
+       "base": "발표하다"
+      }
+     ]
+    ],
+    "en": "The government announced a new policy to solve youth unemployment"
+   },
+   {
+    "context": "A formal email",
+    "chips": [
+     [
+      {
+       "t": "신청",
+       "g": "application"
+      }
+     ],
+     [
+      {
+       "t": "기간",
+       "g": "period"
+      },
+      {
+       "t": "에",
+       "g": "about",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대해",
+       "g": "regarding",
+       "base": "대하다"
+      }
+     ],
+     [
+      {
+       "t": "문의드리",
+       "g": "inquire (humble)",
+       "base": "문의드리다"
+      },
+      {
+       "t": "고자",
+       "g": "in order to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "메일",
+       "g": "email"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "드립니다",
+       "g": "give, send (humble, formal)",
+       "base": "드리다"
+      }
+     ]
+    ],
+    "en": "I am writing to ask about the application dates"
+   },
+   {
+    "context": "An event notice",
+    "chips": [
+     [
+      {
+       "t": "참여하",
+       "g": "take part",
+       "base": "참여하다"
+      },
+      {
+       "t": "고자",
+       "g": "intending to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "분",
+       "g": "person (honorific)"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "금요일",
+       "g": "Friday"
+      },
+      {
+       "t": "까지",
+       "g": "by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "신청해",
+       "g": "apply",
+       "base": "신청하다"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please (polite)",
+       "base": "주다"
+      }
+     ]
+    ],
+    "en": "Anyone who wishes to take part, please apply by Friday"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)려고",
+    "note": "Same meaning, but everyday and spoken. 물어보려고 전화했어요 is natural with friends; 문의드리고자 연락드렸습니다 is for formal settings."
+   },
+   {
+    "form": "-기 위해(서)",
+    "note": "Also \"in order to\", common in both speech and writing, and it can follow nouns as -을/를 위해서. -고자 only follows verbs and sounds more formal."
+   },
+   {
+    "form": "-도록",
+    "note": "\"So that\": the purpose can involve a different subject (아이들이 볼 수 있도록). -고자 needs the same subject in both clauses."
+   }
+  ],
+  "mistakes": [
+   "Adding past tense: 했고자 is wrong. Show the past in the main verb: 해결하고자 노력했다.",
+   "Using a different subject in the two clauses. For \"so that someone else can\", use -도록.",
+   "Using it in casual speech (같이 밥 먹고자 왔어). It sounds stiff; say 같이 밥 먹으려고 왔어."
+  ],
+  "related": [
+   "gi-wihaeseo-in-order-to",
+   "dorok-so-that",
+   "euryeomyeon-if-you-want-to",
+   "eumeuro-since-formal"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -고자 and -(으)려고?",
+    "a": "They mean the same. -(으)려고 is the normal spoken form; -고자 is formal and written, used in speeches, news, official documents and essays."
+   },
+   {
+    "q": "Should I use -고자 in TOPIK writing?",
+    "a": "Yes, it suits the written style expected in the essay questions, for example 이 글에서는 ... 살펴보고자 한다 (in this essay I will examine...)."
+   }
+  ]
+ },
+ {
+  "slug": "eulsera-for-fear-that",
+  "form": "-(으)ㄹ세라",
+  "roman": "-(eu)lsera",
+  "meaning": "for fear that, lest",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "-(으)ㄹ세라",
+   "-ㄹ세라",
+   "-을세라",
+   "질세라",
+   "뒤질세라"
+  ],
+  "intro": "-(으)ㄹ세라 (-(eu)lsera) means \"for fear that\" or \"lest\": someone acts carefully because they worry something might happen. It is a literary ending found in novels, essays and poems, and in set phrases like 질세라 (not wanting to lose).",
+  "formation": [
+   {
+    "when": "Verb or adjective stem ending in a vowel",
+    "rule": "+ ㄹ세라",
+    "example": "깨다 → 깰세라"
+   },
+   {
+    "when": "Stem ending in ㄹ",
+    "rule": "ㄹ stays, + 세라",
+    "example": "알다 → 알세라"
+   },
+   {
+    "when": "Stem ending in a consonant",
+    "rule": "+ 을세라",
+    "example": "잊다 → 잊을세라"
+   },
+   {
+    "when": "ㅂ irregular adjective",
+    "rule": "ㅂ → 우 + ㄹ세라",
+    "example": "춥다 → 추울세라"
+   }
+  ],
+  "usage": [
+   "A-(으)ㄹ세라 B means B is done so that A does not happen, because the subject is worried about A: 아이가 깰세라 조심조심 문을 닫았다 (afraid the child would wake up, they closed the door very carefully). It often comes with 행여 or 혹시 (by any chance).",
+   "A is the feared event and is usually something that has not happened yet, so it takes no past tense. It can have its own subject (아이가 깰세라), different from the one who acts in B.",
+   "This is a written, literary form. It appears in novels, essays, poems and older song lyrics. In conversation people say -(으)ㄹ까 봐 instead. Two set phrases are worth knowing: 질세라 and 뒤질세라 (not wanting to lose or fall behind), as in 나도 질세라 손을 들었다 (not to be outdone, I raised my hand too).",
+   "On TOPIK it is a reading item, mostly in literary passages and in \"choose the similar expression\" questions, where it is paired with -(으)ㄹ까 봐. You do not need to produce it in writing."
+  ],
+  "examples": [
+   {
+    "context": "A novel",
+    "chips": [
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "깰",
+       "g": "wake up",
+       "base": "깨다"
+      },
+      {
+       "t": "세라",
+       "g": "for fear that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "조심조심",
+       "g": "very carefully"
+      }
+     ],
+     [
+      {
+       "t": "문",
+       "g": "door"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "닫았다",
+       "g": "closed (written)",
+       "base": "닫다"
+      }
+     ]
+    ],
+    "en": "Afraid the child would wake up, she closed the door very carefully"
+   },
+   {
+    "context": "An essay about a mother",
+    "chips": [
+     [
+      {
+       "t": "어머니",
+       "g": "mother"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내",
+       "g": "I"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "굶",
+       "g": "go hungry",
+       "base": "굶다"
+      },
+      {
+       "t": "을세라",
+       "g": "for fear that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "반찬",
+       "g": "side dishes"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "잔뜩",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "싸",
+       "g": "pack",
+       "base": "싸다"
+      }
+     ],
+     [
+      {
+       "t": "주셨다",
+       "g": "gave (honorific, written)",
+       "base": "주다"
+      }
+     ]
+    ],
+    "en": "Worried I would go hungry, my mother packed lots of side dishes for me"
+   },
+   {
+    "context": "Telling a story, polite",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "he"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "행여",
+       "g": "by any chance"
+      }
+     ],
+     [
+      {
+       "t": "들킬",
+       "g": "get caught",
+       "base": "들키다"
+      },
+      {
+       "t": "세라",
+       "g": "for fear that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "목소리",
+       "g": "voice"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "낮췄어요",
+       "g": "lowered (polite)",
+       "base": "낮추다"
+      }
+     ]
+    ],
+    "en": "Afraid of getting caught, he lowered his voice"
+   },
+   {
+    "context": "Describing a meeting, casual",
+    "chips": [
+     [
+      {
+       "t": "나",
+       "g": "I"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "질",
+       "g": "lose",
+       "base": "지다"
+      },
+      {
+       "t": "세라",
+       "g": "for fear that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "얼른",
+       "g": "quickly"
+      }
+     ],
+     [
+      {
+       "t": "손",
+       "g": "hand"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "들었어",
+       "g": "raised (casual)",
+       "base": "들다"
+      }
+     ]
+    ],
+    "en": "Not to be outdone, I raised my hand too"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄹ까 봐",
+    "note": "The everyday spoken equivalent: 아이가 깰까 봐 조용히 했어요. TOPIK pairs the two as similar expressions. -(으)ㄹ세라 is literary."
+   },
+   {
+    "form": "-지 않도록",
+    "note": "Says the purpose (so that A does not happen) without the emotional worry. 아이가 깨지 않도록 조용히 닫았다 is neutral."
+   }
+  ],
+  "mistakes": [
+   "Adding past tense: 깼을세라 is wrong. The feared event has not happened, so use 깰세라.",
+   "Using it in everyday talk. Say -(으)ㄹ까 봐 in conversation; -(으)ㄹ세라 sounds bookish.",
+   "Ending the sentence with a feeling like 걱정했다 only. The main clause is usually an action taken to prevent the worry: hiding, hurrying, being quiet."
+  ],
+  "related": [
+   "eulkka-bwa-afraid",
+   "dorok-so-that",
+   "gi-wihaeseo-in-order-to"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄹ세라 and -(으)ㄹ까 봐?",
+    "a": "They mean the same thing. -(으)ㄹ까 봐 is spoken and everyday; -(으)ㄹ세라 is literary and mostly appears in novels and essays."
+   },
+   {
+    "q": "What does 질세라 mean?",
+    "a": "It comes from 지다 (to lose) and means \"not wanting to lose\" or \"not to be outdone\". It is used even outside literary writing, in phrases like 질세라 따라 했다 (copied them, not wanting to be outdone)."
+   }
+  ]
+ },
+ {
+  "slug": "neun-tonge-because-of",
+  "form": "-는 통에",
+  "roman": "-neun tonge",
+  "meaning": "because of (a commotion or fuss)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-는 통에",
+   "통에",
+   "-(으)ㄴ 통에",
+   "난리 통에",
+   "전쟁 통에"
+  ],
+  "intro": "-는 통에 (-neun tonge) means \"because of\" a noisy, busy or chaotic situation that led to a bad result. You use it in conversation and in news or stories when something like noise, a crowd or a rush stopped you from doing something.",
+  "formation": [
+   {
+    "when": "Verb stem (vowel or consonant)",
+    "rule": "+ 는 통에",
+    "example": "떠들다 → 떠드는 통에, 먹다 → 먹는 통에"
+   },
+   {
+    "when": "Verb stem ending in ㄹ",
+    "rule": "ㄹ drops, + 는 통에",
+    "example": "울다 → 우는 통에"
+   },
+   {
+    "when": "Noun (chaotic event)",
+    "rule": "+ 통에",
+    "example": "전쟁 → 전쟁 통에, 난리 → 난리 통에"
+   }
+  ],
+  "usage": [
+   "A-는 통에 B means a messy or hectic situation A caused B, and B is almost always negative: 옆집에서 공사하는 통에 잠을 못 잤어요 (I couldn't sleep because of the construction next door). A is typically noise, crowds, fuss, children crying or people rushing.",
+   "-는 통에 usually keeps the present modifier -는 even when the whole story is in the past; the past shows at the end of the sentence. The main clause is a statement of what happened, so it is not followed by commands or suggestions (-(으)세요, -자).",
+   "It is common in speech and also appears in news and fiction. After certain nouns it forms set expressions: 전쟁 통에 (amid the war), 난리 통에 (in the chaos), often written closed up as 난리통에.",
+   "On TOPIK it shows up in the fill-in-the-blank and \"choose the similar expression\" questions, almost always paired with -는 바람에, which also gives a cause for an unwanted result. -는 탓에 is another frequent partner."
+  ],
+  "examples": [
+   {
+    "context": "Complaining to a coworker",
+    "chips": [
+     [
+      {
+       "t": "옆집",
+       "g": "next door"
+      },
+      {
+       "t": "에서",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "밤새",
+       "g": "all night"
+      }
+     ],
+     [
+      {
+       "t": "공사하",
+       "g": "do construction",
+       "base": "공사하다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "통에",
+       "g": "because of (the fuss)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한숨",
+       "g": "a wink"
+      },
+      {
+       "t": "도",
+       "g": "even",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "못",
+       "g": "cannot"
+      }
+     ],
+     [
+      {
+       "t": "잤어요",
+       "g": "slept (polite)",
+       "base": "자다"
+      }
+     ]
+    ],
+    "en": "I couldn't sleep a wink because there was construction next door all night"
+   },
+   {
+    "context": "Texting a friend",
+    "chips": [
+     [
+      {
+       "t": "애들",
+       "g": "kids"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "떠드",
+       "g": "make noise",
+       "base": "떠들다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "통에",
+       "g": "because of (the fuss)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "전화",
+       "g": "phone"
+      }
+     ],
+     [
+      {
+       "t": "소리",
+       "g": "sound"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "못",
+       "g": "cannot"
+      }
+     ],
+     [
+      {
+       "t": "들었어",
+       "g": "heard (casual)",
+       "base": "듣다"
+      }
+     ]
+    ],
+    "en": "The kids were so loud I didn't hear the phone ring"
+   },
+   {
+    "context": "A news report",
+    "chips": [
+     [
+      {
+       "t": "갑자기",
+       "g": "suddenly"
+      }
+     ],
+     [
+      {
+       "t": "사람들",
+       "g": "people"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몰려드",
+       "g": "crowd in",
+       "base": "몰려들다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "통에",
+       "g": "because of (the fuss)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "행사장",
+       "g": "event venue"
+      }
+     ],
+     [
+      {
+       "t": "입구",
+       "g": "entrance"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마비되었다",
+       "g": "was paralyzed (written)",
+       "base": "마비되다"
+      }
+     ]
+    ],
+    "en": "As people suddenly crowded in, the entrance to the venue was paralyzed"
+   },
+   {
+    "context": "A history essay",
+    "chips": [
+     [
+      {
+       "t": "전쟁",
+       "g": "war"
+      }
+     ],
+     [
+      {
+       "t": "통에",
+       "g": "amid, because of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가족",
+       "g": "family"
+      },
+      {
+       "t": "과",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "헤어진",
+       "g": "separated",
+       "base": "헤어지다"
+      }
+     ],
+     [
+      {
+       "t": "사람들",
+       "g": "people"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많았다",
+       "g": "were many (written)",
+       "base": "많다"
+      }
+     ]
+    ],
+    "en": "Many people were separated from their families amid the war"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-는 바람에",
+    "note": "The closest match and TOPIK's usual pair. Both give a cause for a bad result. -는 바람에 works for any sudden cause (늦잠을 자는 바람에); -는 통에 suggests noise, crowding or chaos."
+   },
+   {
+    "form": "-는 탓에",
+    "note": "Also a cause for a bad result, but it puts blame on the cause, and it can follow adjectives and take past: 날씨가 추운 탓에, 늦게 잔 탓에."
+   },
+   {
+    "form": "-기 때문에",
+    "note": "Neutral \"because\" for any result, good or bad, and it can be followed by many kinds of sentences. -는 통에 is only for unwanted results."
+   }
+  ],
+  "mistakes": [
+   "Using it for a good result: 친구가 도와주는 통에 일찍 끝났어요 sounds wrong. Use -아서/어서 or -(으)ㄴ 덕분에.",
+   "Ending with a command or suggestion: 시끄러운 통에 조용히 하세요 is wrong.",
+   "Using it with a calm, ordinary cause. It needs a hectic or disruptive situation; for a neutral reason use -기 때문에."
+  ],
+  "related": [
+   "neun-tase-due-to",
+   "gi-ttaemune-because",
+   "euro-inhae-due-to",
+   "euro-malmiama-due-to"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -는 통에 and -는 바람에?",
+    "a": "Both explain an unwanted result and are treated as similar on TOPIK. -는 통에 points to a noisy or chaotic situation, while -는 바람에 can be any sudden, unexpected cause."
+   },
+   {
+    "q": "Can -는 통에 be used with adjectives?",
+    "a": "Generally no. It follows verbs describing activity (떠들다, 울다, 싸우다) or chaos nouns like 전쟁 and 난리. For an adjective cause, use -(으)ㄴ 탓에 or -아서/어서."
+   }
+  ]
+ },
+ {
+  "slug": "gi-sipsangida-likely-to",
+  "form": "-기 십상이다",
+  "roman": "-gi sipsangida",
+  "meaning": "it is easy to end up, likely to",
+  "category": "expressing",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-기 십상이다",
+   "-기 십상이에요",
+   "-기 십상입니다",
+   "-기 십상이야",
+   "-기 십상이었다",
+   "-기 십상"
+  ],
+  "intro": "-기 십상이다 (-gi sipsangida) means \"it is very likely to happen\" or \"you can easily end up\", almost always about a bad result. You meet it in advice, warnings, newspaper columns and essays, and in everyday speech when someone predicts trouble.",
+  "formation": [
+   {
+    "when": "Verb stem (vowel)",
+    "rule": "+ 기 십상이다",
+    "example": "지치다 → 지치기 십상이다"
+   },
+   {
+    "when": "Verb stem (consonant)",
+    "rule": "+ 기 십상이다",
+    "example": "잊다 → 잊기 십상이다"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "+ 기 십상이다",
+    "example": "실수하다 → 실수하기 십상이다"
+   },
+   {
+    "when": "Passive verb",
+    "rule": "+ 기 십상이다",
+    "example": "오해받다 → 오해받기 십상이다"
+   },
+   {
+    "when": "Past (it was likely)",
+    "rule": "+ 기 십상이었다",
+    "example": "놓치다 → 놓치기 십상이었다"
+   }
+  ],
+  "usage": [
+   "A-(으)면 B-기 십상이다 means \"if A, you will very likely end up B\". The B part is usually an unwanted outcome: making mistakes, getting hurt, being misunderstood, failing, regretting. It is the speaker's judgment based on common experience, so it often works as a warning.",
+   "The condition is often given with -(으)면, -다가는, -다 보면 or 없이: 서두르다가는 넘어지기 십상이다, 준비 없이 시작하면 실패하기 십상이다. The pattern attaches to verbs, including passive ones like 속다, 오해받다, 잊히다. Do not put past tense before 기; change 이다 at the end instead: 놓치기 십상이었다.",
+   "It sounds a little bookish but is common in both speech and writing. In conversation you hear -기 십상이에요 or -기 십상이야 from someone giving advice. In writing it appears in columns, self-help texts, and opinion pieces as -기 십상이다.",
+   "On TOPIK II it typically shows up in reading passages and in the \"choose the expression closest in meaning\" questions, where the answer is often -기 쉽다 or -(으)ㄹ 가능성이 높다. Watch for it next to -기 마련이다 in the choices: that one means \"naturally, inevitably\" and is not about likely bad outcomes in the same way."
+  ],
+  "examples": [
+   {
+    "context": "A coworker warns you",
+    "chips": [
+     [
+      {
+       "t": "그렇게",
+       "g": "like that"
+      }
+     ],
+     [
+      {
+       "t": "서두르",
+       "g": "hurry",
+       "base": "서두르다"
+      },
+      {
+       "t": "다가는",
+       "g": "if you keep (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "실수하",
+       "g": "make a mistake",
+       "base": "실수하다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "십상이에요",
+       "g": "it's easy to (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If you rush like that, you'll probably end up making mistakes"
+   },
+   {
+    "context": "Talking to a friend late at night",
+    "chips": [
+     [
+      {
+       "t": "밤늦게",
+       "g": "late at night"
+      }
+     ],
+     [
+      {
+       "t": "야식",
+       "g": "late-night snack"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "먹",
+       "g": "eat",
+       "base": "먹다"
+      },
+      {
+       "t": "으면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "살찌",
+       "g": "gain weight",
+       "base": "살찌다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "십상이야",
+       "g": "it's easy to (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If you eat late-night snacks, you're bound to put on weight"
+   },
+   {
+    "context": "A personal finance column",
+    "chips": [
+     [
+      {
+       "t": "계획",
+       "g": "plan"
+      }
+     ],
+     [
+      {
+       "t": "없이",
+       "g": "without"
+      }
+     ],
+     [
+      {
+       "t": "돈",
+       "g": "money"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "쓰",
+       "g": "spend",
+       "base": "쓰다"
+      },
+      {
+       "t": "다 보면",
+       "g": "as you keep doing",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "월말",
+       "g": "end of the month"
+      },
+      {
+       "t": "에",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "후회하",
+       "g": "regret",
+       "base": "후회하다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "십상이다",
+       "g": "it is easy to (written)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If you spend money without a plan, you are likely to regret it at the end of the month"
+   },
+   {
+    "context": "A newspaper article on startups",
+    "chips": [
+     [
+      {
+       "t": "충분한",
+       "g": "sufficient",
+       "base": "충분하다"
+      }
+     ],
+     [
+      {
+       "t": "준비",
+       "g": "preparation"
+      }
+     ],
+     [
+      {
+       "t": "없이",
+       "g": "without"
+      }
+     ],
+     [
+      {
+       "t": "창업",
+       "g": "starting a business"
+      },
+      {
+       "t": "에",
+       "g": "into",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뛰어들",
+       "g": "jump",
+       "base": "뛰어들다"
+      },
+      {
+       "t": "면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "실패하",
+       "g": "fail",
+       "base": "실패하다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "십상이다",
+       "g": "it is easy to (written)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Those who jump into starting a business without enough preparation are likely to fail"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-기 쉽다",
+    "note": "The closest everyday match in the \"likely to\" sense: 실수하기 쉽다 = 실수하기 십상이다. But -기 쉽다 also means \"easy to do\" (읽기 쉬운 책), which -기 십상이다 never means."
+   },
+   {
+    "form": "-기 마련이다",
+    "note": "Says something naturally or inevitably happens as a rule of life: 사람은 누구나 실수하기 마련이다. -기 십상이다 is a warning that a bad outcome is likely under a certain condition."
+   },
+   {
+    "form": "-(으)ㄹ 게 뻔하다",
+    "note": "\"It's obvious that...\": a confident prediction about a specific case, often with a scolding tone. -기 십상이다 sounds more like general advice."
+   }
+  ],
+  "mistakes": [
+   "Using it for good results: 열심히 하면 성공하기 십상이다 sounds odd. Say 성공할 가능성이 높다 instead.",
+   "Spelling it 쉽상이다 because of 쉽다. The correct spelling is 십상이다.",
+   "Putting past tense before 기: 놓쳤기 십상이었다 is wrong. Say 놓치기 십상이었다."
+  ],
+  "related": [
+   "gi-swipda-easy-to",
+   "gi-maryeonida-bound-to",
+   "daganeun-if-you-keep",
+   "gi-ilssuida-often"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -기 십상이다 and -기 쉽다?",
+    "a": "In the \"likely to\" sense they are close, but -기 십상이다 is stronger, almost always about a bad outcome, and a bit more bookish. -기 쉽다 can also simply mean \"easy to do\"."
+   },
+   {
+    "q": "Can I use -기 십상이다 in conversation?",
+    "a": "Yes. It is common when giving advice or warnings: 그러다 감기 걸리기 십상이야. It just sounds a little more mature or serious than -기 쉬워."
+   }
+  ]
+ },
+ {
+  "slug": "geoniwa-besides",
+  "form": "-거니와",
+  "roman": "-geoniwa",
+  "meaning": "not only that, and besides",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "-거니와",
+   "-았거니와",
+   "-었거니와",
+   "-이거니와",
+   "-겠거니와"
+  ],
+  "intro": "-거니와 (-geoniwa) links two facts: \"A, and on top of that B\". It is a formal, literary connector you meet in essays, editorials, reviews, novels and formal speeches, and in set phrases like 다시 말하거니와 (\"let me say it again\").",
+  "formation": [
+   {
+    "when": "Verb or adjective stem",
+    "rule": "+ 거니와",
+    "example": "좋다 → 좋거니와, 가다 → 가거니와"
+   },
+   {
+    "when": "Past",
+    "rule": "stem + 았/었거니와",
+    "example": "지치다 → 지쳤거니와"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ (이)거니와",
+    "example": "학자 → 학자이거니와"
+   },
+   {
+    "when": "Future or guess",
+    "rule": "stem + 겠거니와",
+    "example": "힘들다 → 힘들겠거니와"
+   }
+  ],
+  "usage": [
+   "A-거니와 B adds B to A: \"not only A but also B\". Both clauses point the same way, so both are good points or both are bad points. It often appears with 도 on each side: 맛도 좋거니와 값도 싸다.",
+   "A second use acknowledges something before the main point: \"as I said\", \"granted that\". This is common in speeches and writing with verbs of saying: 앞에서도 말했거니와, 다시 강조하거니와. The speaker uses it to stress that what follows matters.",
+   "-거니와 is clearly written or formal. In daily conversation people say -(으)ㄴ/는 데다가, -고 or -기도 하고 instead, and -거니와 in a chat would sound like reading from a book. You see it in newspaper editorials, academic essays, older novels and formal addresses.",
+   "On TOPIK II it usually appears in higher-level reading passages and in \"choose the similar expression\" questions, where it is paired with -(으)ㄴ/는 데다가 or -(으)ㄹ 뿐만 아니라. Knowing that it means addition, not contrast, is the key point there."
+  ],
+  "examples": [
+   {
+    "context": "A restaurant review",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "식당",
+       "g": "restaurant"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "음식",
+       "g": "food"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "맛있",
+       "g": "be tasty",
+       "base": "맛있다"
+      },
+      {
+       "t": "거니와",
+       "g": "and besides",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가격",
+       "g": "price"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "저렴하다",
+       "g": "is cheap (written)",
+       "base": "저렴하다"
+      }
+     ]
+    ],
+    "en": "Not only is the food at this restaurant delicious, the prices are also low"
+   },
+   {
+    "context": "A formal speech",
+    "chips": [
+     [
+      {
+       "t": "앞",
+       "g": "front, earlier"
+      },
+      {
+       "t": "에서",
+       "g": "in",
+       "p": true
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말씀드렸",
+       "g": "said (humble)",
+       "base": "말씀드리다"
+      },
+      {
+       "t": "거니와",
+       "g": "as (I said)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안전",
+       "g": "safety"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "무엇",
+       "g": "what"
+      },
+      {
+       "t": "보다",
+       "g": "more than",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "중요합니다",
+       "g": "is important (formal)",
+       "base": "중요하다"
+      }
+     ]
+    ],
+    "en": "As I mentioned earlier, safety is more important than anything"
+   },
+   {
+    "context": "A novel",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "he"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몸",
+       "g": "body"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "지쳤",
+       "g": "was exhausted",
+       "base": "지치다"
+      },
+      {
+       "t": "거니와",
+       "g": "and besides",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마음",
+       "g": "heart, mind"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이미",
+       "g": "already"
+      }
+     ],
+     [
+      {
+       "t": "떠나",
+       "g": "leave",
+       "base": "떠나다"
+      }
+     ],
+     [
+      {
+       "t": "있었다",
+       "g": "had been (written)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "His body was worn out, and his heart had already left as well"
+   },
+   {
+    "context": "A newspaper editorial",
+    "chips": [
+     [
+      {
+       "t": "이번",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "정책",
+       "g": "policy"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "실효성",
+       "g": "effectiveness"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "의심스럽",
+       "g": "be doubtful",
+       "base": "의심스럽다"
+      },
+      {
+       "t": "거니와",
+       "g": "and besides",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "재원",
+       "g": "funding"
+      }
+     ],
+     [
+      {
+       "t": "마련",
+       "g": "securing"
+      }
+     ],
+     [
+      {
+       "t": "방안",
+       "g": "plan"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "불분명하다",
+       "g": "is unclear (written)",
+       "base": "불분명하다"
+      }
+     ]
+    ],
+    "en": "This policy's effectiveness is doubtful, and how it will be funded is also unclear"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄴ/는 데다가",
+    "note": "The everyday way to add a second point: 맛있는 데다가 싸요. Same meaning as the additive -거니와, but fine in conversation."
+   },
+   {
+    "form": "-(으)ㄹ 뿐만 아니라",
+    "note": "\"Not only... but also\". Neutral register and very common in TOPIK writing. -거니와 is more literary."
+   },
+   {
+    "form": "-건만",
+    "note": "Looks similar but means \"although\": 열심히 했건만 떨어졌다. It shows contrast, while -거니와 adds a point in the same direction."
+   }
+  ],
+  "mistakes": [
+   "Joining a good point with a bad one: 맛있거니와 비싸다 does not work for \"besides\". Both clauses should point the same way.",
+   "Using it in casual chat with friends. Use -(으)ㄴ/는 데다가 or -고 there.",
+   "Confusing it with -건만 (although), which has the opposite logic."
+  ],
+  "related": [
+   "eul-ppunmananira-not-only",
+   "neun-dedaga-on-top-of",
+   "geonman-although",
+   "dasipi-as-you-know"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -거니와 and -(으)ㄴ/는 데다가?",
+    "a": "In the \"besides\" sense they mean the same thing. -(으)ㄴ/는 데다가 is everyday and works in speech; -거니와 is formal and literary, and it also has the \"as I said\" use with verbs of saying."
+   },
+   {
+    "q": "What does 다시 말하거니와 mean?",
+    "a": "\"Let me say it again\" or \"I repeat\". The speaker restates a point to stress it, usually in a speech or a firm piece of writing."
+   }
+  ]
+ },
+ {
+  "slug": "neun-bawa-gachi-as",
+  "form": "-(으)ㄴ/는 바와 같이",
+  "roman": "-(eu)n/neun bawa gachi",
+  "meaning": "as (already said or seen)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-(으)ㄴ 바와 같이",
+   "-는 바와 같이",
+   "-ㄴ 바와 같이",
+   "-은 바와 같이",
+   "-바와 같이",
+   "-는 바와 같다"
+  ],
+  "intro": "-(으)ㄴ/는 바와 같이 (-(eu)n/neun bawa gachi) means \"as\", pointing back to something already said, shown or known: \"as mentioned above\", \"as you can see\". It belongs to formal writing and speech: reports, presentations, news, academic papers and official announcements.",
+  "formation": [
+   {
+    "when": "Verb, past (vowel stem)",
+    "rule": "+ ㄴ 바와 같이",
+    "example": "말하다 → 말한 바와 같이"
+   },
+   {
+    "when": "Verb, past (consonant stem)",
+    "rule": "+ 은 바와 같이",
+    "example": "밝히다 → 밝힌 바와 같이, 읽다 → 읽은 바와 같이"
+   },
+   {
+    "when": "Verb, present",
+    "rule": "+ 는 바와 같이",
+    "example": "보다 → 보는 바와 같이, 알다 → 아는 바와 같이"
+   },
+   {
+    "when": "Honorific, present",
+    "rule": "+ 시는 바와 같이",
+    "example": "보다 → 보시는 바와 같이"
+   },
+   {
+    "when": "Sentence ending",
+    "rule": "-(으)ㄴ/는 바와 같다",
+    "example": "결과는 다음에 제시한 바와 같다"
+   }
+  ],
+  "usage": [
+   "바 is a formal noun meaning \"what, the thing that\", so the phrase literally means \"like what (was said/is seen)\". It refers back to information the reader or listener already has, then states a point that follows from it.",
+   "It mostly goes with verbs of saying, seeing and knowing: 말하다, 언급하다, 밝히다, 보다, 살펴보다, 알다, 예상하다. Use the past form for something already done (앞에서 살펴본 바와 같이) and the present form for something being seen now or known in general (그래프에서 보는 바와 같이, 모두 아시는 바와 같이).",
+   "It is not used in casual conversation. In speech it appears in presentations, briefings and formal meetings, often as 보시는 바와 같이 or 말씀드린 바와 같이. In writing it is standard in reports, theses, news articles and official notices. The ending form -(으)ㄴ/는 바와 같다 closes a sentence: 결과는 앞에서 제시한 바와 같다 (the results are as presented above).",
+   "On TOPIK II it is useful in the writing section when describing a chart or summarizing: 그래프에서 볼 수 있는 바와 같이. In \"choose the similar expression\" questions it is paired with -다시피, which means the same thing with 알다, 보다, 듣다 and is a bit less stiff."
+  ],
+  "examples": [
+   {
+    "context": "A business presentation",
+    "chips": [
+     [
+      {
+       "t": "화면",
+       "g": "screen"
+      },
+      {
+       "t": "에서",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보시",
+       "g": "see (honorific)",
+       "base": "보다"
+      },
+      {
+       "t": "는",
+       "g": "(present modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "바와 같이",
+       "g": "as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "매출",
+       "g": "sales"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "꾸준히",
+       "g": "steadily"
+      }
+     ],
+     [
+      {
+       "t": "늘",
+       "g": "increase",
+       "base": "늘다"
+      },
+      {
+       "t": "고",
+       "g": "(and)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있습니다",
+       "g": "is (doing) (formal)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "As you can see on the screen, sales are rising steadily"
+   },
+   {
+    "context": "A report or essay",
+    "chips": [
+     [
+      {
+       "t": "앞",
+       "g": "front, earlier"
+      },
+      {
+       "t": "에서",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "살펴본",
+       "g": "examined",
+       "base": "살펴보다"
+      }
+     ],
+     [
+      {
+       "t": "바와 같이",
+       "g": "as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "문제",
+       "g": "problem"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하루아침",
+       "g": "overnight"
+      },
+      {
+       "t": "에",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해결되",
+       "g": "be solved",
+       "base": "해결되다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어렵다",
+       "g": "is hard (written)",
+       "base": "어렵다"
+      }
+     ]
+    ],
+    "en": "As examined above, this problem is hard to solve overnight"
+   },
+   {
+    "context": "A news report",
+    "chips": [
+     [
+      {
+       "t": "정부",
+       "g": "government"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "지난달",
+       "g": "last month"
+      }
+     ],
+     [
+      {
+       "t": "발표한",
+       "g": "announced",
+       "base": "발표하다"
+      }
+     ],
+     [
+      {
+       "t": "바와 같이",
+       "g": "as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "다음",
+       "g": "next"
+      }
+     ],
+     [
+      {
+       "t": "달",
+       "g": "month"
+      },
+      {
+       "t": "부터",
+       "g": "from",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "새",
+       "g": "new"
+      }
+     ],
+     [
+      {
+       "t": "제도",
+       "g": "system"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시행된다",
+       "g": "takes effect (written)",
+       "base": "시행되다"
+      }
+     ]
+    ],
+    "en": "As the government announced last month, the new system takes effect next month"
+   },
+   {
+    "context": "An email to colleagues",
+    "chips": [
+     [
+      {
+       "t": "지난",
+       "g": "last"
+      }
+     ],
+     [
+      {
+       "t": "회의",
+       "g": "meeting"
+      },
+      {
+       "t": "에서",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말씀드린",
+       "g": "told you (humble)",
+       "base": "말씀드리다"
+      }
+     ],
+     [
+      {
+       "t": "바와 같이",
+       "g": "as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일정",
+       "g": "schedule"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일주일",
+       "g": "one week"
+      }
+     ],
+     [
+      {
+       "t": "연기되었습니다",
+       "g": "has been postponed (formal)",
+       "base": "연기되다"
+      }
+     ]
+    ],
+    "en": "As I mentioned in the last meeting, the schedule has been pushed back a week"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-다시피",
+    "note": "Means the same \"as (you know/see)\" but works mainly with 알다, 보다, 듣다, 느끼다 and is fine in polite speech: 아시다시피. -(으)ㄴ/는 바와 같이 is more formal and takes more verbs, such as 언급하다 and 밝히다."
+   },
+   {
+    "form": "-(으)ㄴ/는 대로",
+    "note": "\"In the way that, as\": 들은 대로 말했어요 (I said it as I heard it). It describes doing something in the same way, while -바와 같이 points back to known information. -는 대로 also means \"as soon as\"."
+   },
+   {
+    "form": "-(으)ㄴ/는 바",
+    "note": "바 on its own means \"what, the fact that\": 느낀 바를 쓰세요 (write what you felt). -바와 같이 is one fixed use of it."
+   }
+  ],
+  "mistakes": [
+   "Using it with friends: 내가 말한 바와 같이 sounds like a lecture. Say 내가 말했잖아 or 말한 것처럼.",
+   "Mixing up tense: use 말한 바와 같이 for something already said, not 말하는 바와 같이.",
+   "Writing it without spaces as 바와같이. 바 is a separate noun: 말한 바와 같이."
+  ],
+  "related": [
+   "dasipi-as-you-know",
+   "e-ttareumyeon-according-to",
+   "eumeuro-since-formal",
+   "neun-daero-as-soon-as"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄴ/는 바와 같이 and -다시피?",
+    "a": "Both mean \"as\". -다시피 is shorter, works in polite speech and mostly goes with 알다, 보다, 듣다. -바와 같이 is more formal and works with many verbs of saying and examining, like 언급하다 or 살펴보다."
+   },
+   {
+    "q": "Can I use it in the TOPIK writing section?",
+    "a": "Yes, it fits the formal style required there, for example when describing a graph: 그래프에서 보는 바와 같이. Just keep the rest of your writing in the -다 style to match."
+   },
+   {
+    "q": "Is 보시는 바와 같이 polite?",
+    "a": "Yes. The honorific 시 makes it respectful toward the audience, which is why presenters use it so often."
+   }
+  ]
+ },
+ {
+  "slug": "eul-jieonjeong-even-if",
+  "form": "-(으)ㄹ지언정",
+  "roman": "-(eu)ljieonjeong",
+  "meaning": "even if, would rather (than)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "-(으)ㄹ지언정",
+   "-ㄹ지언정",
+   "-을지언정",
+   "-았을지언정",
+   "-었을지언정",
+   "-일지언정"
+  ],
+  "intro": "-(으)ㄹ지언정 (-(eu)ljieonjeong) means \"even if A, (still) B\" or \"I would rather A than B\". It expresses a firm stance: the speaker accepts a bad situation A but refuses to give up B. You meet it in novels, essays, formal speeches, song lyrics and dramatic speech.",
+  "formation": [
+   {
+    "when": "Verb or adjective (vowel stem)",
+    "rule": "+ ㄹ지언정",
+    "example": "가다 → 갈지언정, 가난하다 → 가난할지언정"
+   },
+   {
+    "when": "Verb or adjective (consonant stem)",
+    "rule": "+ 을지언정",
+    "example": "굶다 → 굶을지언정"
+   },
+   {
+    "when": "ㄹ stem",
+    "rule": "+ 지언정",
+    "example": "살다 → 살지언정"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ (이)ㄹ지언정",
+    "example": "친구 → 친구일지언정"
+   },
+   {
+    "when": "Past",
+    "rule": "stem + 았/었을지언정",
+    "example": "지다 → 졌을지언정"
+   }
+  ],
+  "usage": [
+   "There are two closely linked meanings. First, \"I would rather A than B\": 굶어 죽을지언정 구걸은 하지 않겠다 (I would rather starve than beg). A is an extreme or unpleasant choice the speaker is willing to accept, and B is what they refuse to do. The second clause is usually a strong negative: -지 않겠다, 안 한다, -(으)ㄹ 수는 없다.",
+   "Second, a concession: \"even if A is true, B still holds\": 몸은 늙었을지언정 마음은 젊다. The two clauses often contrast with 은/는, and 비록 can come before A for emphasis.",
+   "The tone is strong and a bit dramatic. It is literary and formal, at home in novels, essays, editorials, speeches and lyrics. In conversation it shows up when someone is making a point emphatically, and would be odd for small everyday matters or for requests and suggestions.",
+   "On TOPIK II it appears in advanced reading passages and in \"choose the similar expression\" questions. Its closest partner is -(으)ㄹ망정, which is nearly interchangeable. For the concession meaning, -더라도 and -(으)ㄹ지라도 are also offered as similar choices."
+  ],
+  "examples": [
+   {
+    "context": "A character in a novel",
+    "chips": [
+     [
+      {
+       "t": "굶어",
+       "g": "starving",
+       "base": "굶다"
+      }
+     ],
+     [
+      {
+       "t": "죽",
+       "g": "die",
+       "base": "죽다"
+      },
+      {
+       "t": "을지언정",
+       "g": "even if, would rather",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "남",
+       "g": "others"
+      },
+      {
+       "t": "의",
+       "g": "possessive",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "것",
+       "g": "thing"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "손대",
+       "g": "touch",
+       "base": "손대다"
+      },
+      {
+       "t": "지",
+       "g": "(negative)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않겠다",
+       "g": "will not (written)",
+       "base": "않다"
+      }
+     ]
+    ],
+    "en": "I would rather starve to death than lay a hand on what belongs to others"
+   },
+   {
+    "context": "A personal essay",
+    "chips": [
+     [
+      {
+       "t": "몸",
+       "g": "body"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늙었",
+       "g": "grew old",
+       "base": "늙다"
+      },
+      {
+       "t": "을지언정",
+       "g": "even if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "배우",
+       "g": "learn",
+       "base": "배우다"
+      },
+      {
+       "t": "려는",
+       "g": "wanting to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마음",
+       "g": "heart, mind"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "여전히",
+       "g": "still"
+      }
+     ],
+     [
+      {
+       "t": "젊다",
+       "g": "is young (written)",
+       "base": "젊다"
+      }
+     ]
+    ],
+    "en": "My body may have grown old, but my desire to learn is still young"
+   },
+   {
+    "context": "A coach's speech after a loss",
+    "chips": [
+     [
+      {
+       "t": "비록",
+       "g": "even though"
+      }
+     ],
+     [
+      {
+       "t": "이번",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "경기",
+       "g": "game"
+      },
+      {
+       "t": "에서",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "졌",
+       "g": "lost",
+       "base": "지다"
+      },
+      {
+       "t": "을지언정",
+       "g": "even if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "우리",
+       "g": "we"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "결코",
+       "g": "never"
+      }
+     ],
+     [
+      {
+       "t": "포기하",
+       "g": "give up",
+       "base": "포기하다"
+      },
+      {
+       "t": "지",
+       "g": "(negative)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않았습니다",
+       "g": "did not (formal)",
+       "base": "않다"
+      }
+     ]
+    ],
+    "en": "We may have lost this game, but we never gave up"
+   },
+   {
+    "context": "Venting to a friend",
+    "chips": [
+     [
+      {
+       "t": "차라리",
+       "g": "rather"
+      }
+     ],
+     [
+      {
+       "t": "혼자",
+       "g": "alone"
+      }
+     ],
+     [
+      {
+       "t": "밤샐",
+       "g": "stay up all night",
+       "base": "밤새다"
+      },
+      {
+       "t": "지언정",
+       "g": "would rather",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "걔",
+       "g": "that person"
+      },
+      {
+       "t": "한테",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "부탁",
+       "g": "asking a favor"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do (casual)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "I'd rather stay up all night doing it alone than ask them for help"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄹ망정",
+    "note": "Nearly the same in both meanings: 굶어 죽을망정 and 굶어 죽을지언정 are interchangeable. Both are literary and emphatic."
+   },
+   {
+    "form": "-더라도",
+    "note": "A plain \"even if\" for any register. It lacks the strong refusal or defiance that -(으)ㄹ지언정 carries."
+   },
+   {
+    "form": "-느니",
+    "note": "Also \"rather than\", but the order is reversed: the rejected option comes first. 부탁하느니 혼자 할래 vs 혼자 할지언정 부탁은 안 해."
+   },
+   {
+    "form": "-(으)ㄹ지",
+    "note": "Looks similar but means \"whether\": 갈지 모르겠다. It has nothing to do with concession."
+   }
+  ],
+  "mistakes": [
+   "Using it for light, everyday matters: 비가 올지언정 우산은 안 가져갈래 sounds overly dramatic. Use -아도/어도 or -더라도.",
+   "Mixing up the order in the \"rather\" meaning: the option you accept comes with -(으)ㄹ지언정, and the one you refuse comes after it.",
+   "Writing a space inside it, as in 할 지언정. It attaches as one ending: 할지언정."
+  ],
+  "related": [
+   "eulmangjeong-even-if",
+   "deorado-even-if",
+   "neuni-rather-than",
+   "eul-baeeya-rather-than",
+   "eundeul-even-if"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄹ지언정 and -(으)ㄹ망정?",
+    "a": "For learners they are essentially interchangeable in both the \"rather\" and \"even if\" meanings. Both are literary and emphatic. Learn them as a pair, since TOPIK often treats them as similar expressions."
+   },
+   {
+    "q": "Can I use -(으)ㄹ지언정 in conversation?",
+    "a": "You can, when making a strong, emotional point, often with 차라리. In ordinary small talk it sounds dramatic, so -아도/어도 or -느니 are more natural there."
+   }
+  ]
+ },
+ {
+  "slug": "euro-malmiama-due-to",
+  "form": "(으)로 말미암아",
+  "roman": "(eu)ro malmiama",
+  "meaning": "due to, owing to (written)",
+  "category": "particles",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "(으)로 말미암아",
+   "으로 말미암아",
+   "로 말미암아",
+   "(으)로 말미암은",
+   "으로 말미암은",
+   "로 말미암은"
+  ],
+  "intro": "(으)로 말미암아 ((eu)ro malmiama) means \"due to, owing to, as a result of\" after a noun. It is a stiff written expression found in news, reports, history books, legal texts and formal statements, usually when the cause led to damage or trouble.",
+  "formation": [
+   {
+    "when": "Noun ending in a vowel",
+    "rule": "+ 로 말미암아",
+    "example": "사고 → 사고로 말미암아"
+   },
+   {
+    "when": "Noun ending in ㄹ",
+    "rule": "+ 로 말미암아",
+    "example": "폭설 → 폭설로 말미암아"
+   },
+   {
+    "when": "Noun ending in another consonant",
+    "rule": "+ 으로 말미암아",
+    "example": "지진 → 지진으로 말미암아"
+   },
+   {
+    "when": "Before a noun",
+    "rule": "(으)로 말미암은 + noun",
+    "example": "전쟁으로 말미암은 피해"
+   }
+  ],
+  "usage": [
+   "N(으)로 말미암아 B means \"because of N, B happened\". It comes from the verb 말미암다 (to arise from, be caused by). The cause is a noun, and the result is usually negative: damage, delays, conflict, hardship.",
+   "To modify a noun, use (으)로 말미암은: 부주의로 말미암은 사고 (an accident caused by carelessness). Like other cause expressions, it does not go with commands or suggestions in the second clause.",
+   "It is much more formal than 때문에 or even (으)로 인해. You find it in newspaper articles, government reports, history and social studies texts, court rulings and formal apologies. In everyday speech it would sound very stiff; people say 때문에 instead.",
+   "On TOPIK II it appears in reading passages on society, history and the environment. In \"choose the similar expression\" questions it is paired with (으)로 인해(서) or 때문에, and recognizing it as a cause marker is usually enough to answer."
+  ],
+  "examples": [
+   {
+    "context": "A news report",
+    "chips": [
+     [
+      {
+       "t": "폭설",
+       "g": "heavy snow"
+      },
+      {
+       "t": "로",
+       "g": "by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말미암아",
+       "g": "due to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "항공편",
+       "g": "flights"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "줄줄이",
+       "g": "one after another"
+      }
+     ],
+     [
+      {
+       "t": "결항되었다",
+       "g": "were canceled (written)",
+       "base": "결항되다"
+      }
+     ]
+    ],
+    "en": "Owing to the heavy snow, flights were canceled one after another"
+   },
+   {
+    "context": "A history textbook",
+    "chips": [
+     [
+      {
+       "t": "오랜",
+       "g": "long"
+      }
+     ],
+     [
+      {
+       "t": "전쟁",
+       "g": "war"
+      },
+      {
+       "t": "으로",
+       "g": "by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말미암아",
+       "g": "due to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "백성",
+       "g": "common people"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "의",
+       "g": "possessive",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "삶",
+       "g": "life"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몹시",
+       "g": "severely"
+      }
+     ],
+     [
+      {
+       "t": "피폐해졌다",
+       "g": "became impoverished (written)",
+       "base": "피폐해지다"
+      }
+     ]
+    ],
+    "en": "Because of the long war, the lives of the common people became extremely impoverished"
+   },
+   {
+    "context": "A safety report",
+    "chips": [
+     [
+      {
+       "t": "부주의",
+       "g": "carelessness"
+      },
+      {
+       "t": "로",
+       "g": "by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말미암은",
+       "g": "caused by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사고",
+       "g": "accident"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해마다",
+       "g": "every year"
+      }
+     ],
+     [
+      {
+       "t": "늘",
+       "g": "increase",
+       "base": "늘다"
+      },
+      {
+       "t": "고",
+       "g": "(and)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있다",
+       "g": "is (doing) (written)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "Accidents caused by carelessness are increasing every year"
+   },
+   {
+    "context": "A company's formal apology",
+    "chips": [
+     [
+      {
+       "t": "이번",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "사태",
+       "g": "situation"
+      },
+      {
+       "t": "로",
+       "g": "by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말미암아",
+       "g": "due to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "불편",
+       "g": "inconvenience"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "겪으신",
+       "g": "experienced (honorific)",
+       "base": "겪다"
+      }
+     ],
+     [
+      {
+       "t": "모든",
+       "g": "all"
+      }
+     ],
+     [
+      {
+       "t": "분",
+       "g": "person (honorific)"
+      },
+      {
+       "t": "께",
+       "g": "to (honorific)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "깊이",
+       "g": "deeply"
+      }
+     ],
+     [
+      {
+       "t": "사과드립니다",
+       "g": "apologize (formal)",
+       "base": "사과드리다"
+      }
+     ]
+    ],
+    "en": "We sincerely apologize to everyone who was inconvenienced by this situation"
+   }
+  ],
+  "compare": [
+   {
+    "form": "(으)로 인해(서)",
+    "note": "Same meaning and also formal, but much more common. (으)로 인해 works in news and polite announcements; (으)로 말미암아 is even more bookish."
+   },
+   {
+    "form": "때문에",
+    "note": "The everyday \"because of\" for nouns: 눈 때문에. Use it in conversation, and save (으)로 말미암아 for formal writing."
+   },
+   {
+    "form": "-는 탓에",
+    "note": "Also blames a cause for a bad result, but attaches to verbs and adjectives as well as nouns (N 탓에), and it sounds more like assigning blame."
+   }
+  ],
+  "mistakes": [
+   "Attaching it straight to a verb: 눈이 왔으로 말미암아 is wrong. Use a noun: 폭설로 말미암아.",
+   "Using it in conversation: 비로 말미암아 못 갔어 sounds strange. Say 비 때문에 못 갔어.",
+   "Misspelling it as 말미아마. The verb is 말미암다, so the form is 말미암아."
+  ],
+  "related": [
+   "euro-inhae-due-to",
+   "gi-ttaemune-because",
+   "neun-tase-due-to",
+   "neun-tonge-because-of",
+   "euro-by-toward"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between (으)로 말미암아 and (으)로 인해?",
+    "a": "They mean the same thing. (으)로 인해 is the standard formal choice in news and notices; (으)로 말미암아 is older-sounding and more literary, common in history texts and serious reports."
+   },
+   {
+    "q": "Is (으)로 말미암아 used in speech?",
+    "a": "Almost never in conversation. You might hear it in a formal statement or a news broadcast read from a script."
+   }
+  ]
+ },
+ {
+  "slug": "neun-madange-at-this-point",
+  "form": "-(으)ㄴ/는 마당에",
+  "roman": "-(eu)n/neun madange",
+  "meaning": "at this point, given the situation",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "-는 마당에",
+   "-(으)ㄴ 마당에",
+   "-ㄴ 마당에",
+   "-은 마당에",
+   "-인 마당에",
+   "마당에"
+  ],
+  "intro": "-(으)ㄴ/는 마당에 (-(eu)n/neun madange) means \"in a situation where\" or \"now that things have come to this\". The first clause sets up a situation, usually a bad or final one, and the second says what makes or does not make sense because of it. You meet it in serious conversation, newspaper editorials and novels.",
+  "formation": [
+   {
+    "when": "Verb, present or ongoing",
+    "rule": "+ 는 마당에",
+    "example": "떠나다 → 떠나는 마당에"
+   },
+   {
+    "when": "Verb, past (vowel stem)",
+    "rule": "+ ㄴ 마당에",
+    "example": "끝나다 → 끝난 마당에"
+   },
+   {
+    "when": "Verb, past (consonant stem)",
+    "rule": "+ 은 마당에",
+    "example": "잃다 → 잃은 마당에"
+   },
+   {
+    "when": "Adjective",
+    "rule": "+ (으)ㄴ 마당에",
+    "example": "바쁘다 → 바쁜 마당에"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 인 마당에",
+    "example": "실업자 → 실업자인 마당에"
+   },
+   {
+    "when": "Fixed phrase",
+    "rule": "이/그 마당에",
+    "example": "이 마당에 (at a time like this)"
+   }
+  ],
+  "usage": [
+   "마당 literally means a yard, but in this pattern it means the situation you are in. A-는 마당에 B says: things are already like A, so B. The situation in A is usually one that cannot be undone: a company closing, an exam tomorrow, a failure that already happened.",
+   "The second clause very often expresses that something is pointless, unreasonable or unavoidable. Common endings are rhetorical questions (무슨 소용이 있어?, 어떡해?), -(으)ㄹ 수는 없다, and -(으)ㄹ 수밖에 없다. It carries a tone of frustration or resignation, so it does not fit neutral or happy situations.",
+   "Choose the modifier by time: -는 마당에 for a situation going on now, -(으)ㄴ 마당에 for one that has already happened. With nouns use 인 마당에. The short phrases 이 마당에 and 그 마당에 (at a time like this, in that situation) are very common in speech.",
+   "It appears in both speech and writing. In conversation it sounds like a complaint or a sigh; in editorials and opinion columns it frames an argument: 경기가 어려운 마당에, 정부는... It is not a casual everyday pattern for beginners, so using it well sounds mature.",
+   "On TOPIK it appears in level 5 to 6 grammar questions, often in \"choose the expression with a similar meaning\" items. The usual partners are -는 판에, which is almost identical but more colloquial, and -는 상황에서. Reading passages from editorials may also use it to introduce the writer's argument."
+  ],
+  "examples": [
+   {
+    "context": "Talking about a struggling company",
+    "chips": [
+     [
+      {
+       "t": "회사",
+       "g": "company"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "문",
+       "g": "door"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "닫",
+       "g": "close",
+       "base": "닫다"
+      },
+      {
+       "t": "게",
+       "g": "(-게 되다) end up",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "된",
+       "g": "having come to (past)",
+       "base": "되다"
+      }
+     ],
+     [
+      {
+       "t": "마당에",
+       "g": "in a situation where",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보너스",
+       "g": "bonus"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "기대할",
+       "g": "expect (modifier)",
+       "base": "기대하다"
+      }
+     ],
+     [
+      {
+       "t": "수는",
+       "g": "possibility (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없지요",
+       "g": "there is no (polite)",
+       "base": "없다"
+      }
+     ]
+    ],
+    "en": "Now that the company has ended up closing, we can't expect a bonus"
+   },
+   {
+    "context": "Comforting a friend, casual",
+    "chips": [
+     [
+      {
+       "t": "이미",
+       "g": "already"
+      }
+     ],
+     [
+      {
+       "t": "다",
+       "g": "all"
+      }
+     ],
+     [
+      {
+       "t": "끝난",
+       "g": "finished (past modifier)",
+       "base": "끝나다"
+      }
+     ],
+     [
+      {
+       "t": "마당에",
+       "g": "in a situation where",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "후회해",
+       "g": "regret",
+       "base": "후회하다"
+      }
+     ],
+     [
+      {
+       "t": "봐야",
+       "g": "even if you try",
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "무슨",
+       "g": "what"
+      }
+     ],
+     [
+      {
+       "t": "소용",
+       "g": "use"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있어",
+       "g": "is there (casual)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "It's all over already, so what's the use of regretting it now?"
+   },
+   {
+    "context": "A parent to a teenager",
+    "chips": [
+     [
+      {
+       "t": "시험",
+       "g": "exam"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내일",
+       "g": "tomorrow"
+      },
+      {
+       "t": "인",
+       "g": "being (modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마당에",
+       "g": "in a situation where",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "게임",
+       "g": "games"
+      },
+      {
+       "t": "만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "고",
+       "g": "(-고 있다) -ing",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "be (-ing)",
+       "base": "있다"
+      },
+      {
+       "t": "으면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어떡해",
+       "g": "what are you doing (casual)",
+       "base": "어떡하다"
+      }
+     ]
+    ],
+    "en": "Your exam is tomorrow and you're just playing games? What are you thinking?"
+   },
+   {
+    "context": "Newspaper editorial",
+    "chips": [
+     [
+      {
+       "t": "경기",
+       "g": "economy"
+      }
+     ],
+     [
+      {
+       "t": "침체",
+       "g": "slump"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "장기화되",
+       "g": "become prolonged",
+       "base": "장기화되다"
+      },
+      {
+       "t": "는",
+       "g": "(present modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마당에",
+       "g": "in a situation where",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "정부",
+       "g": "government"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보다",
+       "g": "more"
+      }
+     ],
+     [
+      {
+       "t": "적극적",
+       "g": "active"
+      },
+      {
+       "t": "인",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대책",
+       "g": "measures"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내놓",
+       "g": "put forward",
+       "base": "내놓다"
+      },
+      {
+       "t": "아야",
+       "g": "must",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한다",
+       "g": "do (plain written)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "With the economic slump dragging on, the government must put forward more active measures"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-는 판에",
+    "note": "Almost the same meaning and often swapped with -는 마당에 in TOPIK questions. -는 판에 sounds more colloquial and rough; -는 마당에 suits writing a little better."
+   },
+   {
+    "form": "-는 이상",
+    "note": "\"Now that / since (it is a fact that)\". It leads to a firm decision or obligation: 시작한 이상 끝까지 해야 한다. -는 마당에 adds a feeling that the situation is bad or hopeless."
+   },
+   {
+    "form": "-는 상황에서",
+    "note": "A neutral \"in a situation where\" with no emotional color. It is the plain paraphrase TOPIK may offer for -는 마당에."
+   }
+  ],
+  "mistakes": [
+   "Using it for neutral or pleasant situations: 날씨가 좋은 마당에 소풍 가자 sounds odd. Say 날씨가 좋으니까 소풍 가자.",
+   "Mixing up the modifier: 이미 끝나는 마당에 for something already over. Use 끝난 마당에 for a completed situation.",
+   "Forgetting 인 after a noun: 학생 마당에 is wrong. Say 학생인 마당에."
+  ],
+  "related": [
+   "neun-isang-now-that",
+   "neun-tase-due-to",
+   "eun-nameoji-so-much-that",
+   "a-bwatja-no-use",
+   "neun-baramne-because"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -는 마당에 and -는 판에?",
+    "a": "They mean nearly the same thing and TOPIK treats them as similar expressions. -는 판에 is more colloquial; -는 마당에 is common in both speech and editorial writing."
+   },
+   {
+    "q": "What does 이 마당에 mean?",
+    "a": "\"At a time like this\" or \"in this situation\". It is usually followed by a complaint or a rhetorical question: 이 마당에 여행은 무슨 여행이야? (Travel? At a time like this?)"
+   },
+   {
+    "q": "Can I use -는 마당에 for good situations?",
+    "a": "Rarely. It almost always describes a difficult or final situation and leads to something pointless, unreasonable or unavoidable."
+   }
+  ]
+ },
+ {
+  "slug": "gi-nareumida-depends-on",
+  "form": "-기 나름이다",
+  "roman": "-gi nareumida",
+  "meaning": "it depends on how you",
+  "category": "expressing",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-기 나름이다",
+   "-기 나름이에요",
+   "-기 나름이야",
+   "-기 나름",
+   "나름이다"
+  ],
+  "intro": "-기 나름이다 (-gi nareumida) means \"it depends on how you do it\". It says the result is decided by someone's effort, attitude or way of thinking, as in 생각하기 나름이다 (it depends on how you look at it). You hear it in advice, sayings and essays.",
+  "formation": [
+   {
+    "when": "Verb stem (vowel)",
+    "rule": "+ 기 나름이다",
+    "example": "하다 → 하기 나름이다"
+   },
+   {
+    "when": "Verb stem (consonant)",
+    "rule": "+ 기 나름이다",
+    "example": "마음먹다 → 마음먹기 나름이다"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 나름이다",
+    "example": "사람 → 사람 나름이다"
+   },
+   {
+    "when": "Polite / casual endings",
+    "rule": "나름이에요 / 나름이야",
+    "example": "생각하다 → 생각하기 나름이에요"
+   }
+  ],
+  "usage": [
+   "A는 B-기 나름이다 means A depends on how B is done. The focus is on the person: the outcome is up to them. That makes it a favorite pattern for encouragement and life advice: 행복은 마음먹기 나름이다 (happiness depends on your mindset).",
+   "It attaches to action verbs, especially ones about effort or attitude: 하다, 생각하다, 마음먹다, 노력하다, 받아들이다, 가르치다. It does not combine with adjectives, and there is no past tense before 기. Questions like 어떻게 or 얼마나 often appear in the clause: 어떻게 하기 나름이다.",
+   "With a noun, 나름이다 means \"varies depending on\": 사람 나름이에요 (it depends on the person). This noun use is very common in conversation as a short answer.",
+   "It works in casual talk (네가 하기 나름이야), polite speech and written essays. In argumentative writing it often closes a point: 위기가 기회가 될지는 대응하기 나름이다.",
+   "On TOPIK it shows up in level 5 grammar questions. The usual similar expression is -기에 달려 있다 (to be up to, to hang on), and sometimes -에 따라 다르다. Watch out for -기 마련이다 among the answer choices: same shape, very different meaning."
+  ],
+  "examples": [
+   {
+    "context": "A common saying",
+    "chips": [
+     [
+      {
+       "t": "행복",
+       "g": "happiness"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마음먹",
+       "g": "make up one's mind",
+       "base": "마음먹다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "나름",
+       "g": "depends on",
+       "p": true
+      },
+      {
+       "t": "이에요",
+       "g": "is (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Happiness depends on how you set your mind"
+   },
+   {
+    "context": "A teacher to a student, casual",
+    "chips": [
+     [
+      {
+       "t": "성적",
+       "g": "grades"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "네",
+       "g": "you"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "나름",
+       "g": "depends on",
+       "p": true
+      },
+      {
+       "t": "이야",
+       "g": "is (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Your grades depend on how you work"
+   },
+   {
+    "context": "Essay conclusion",
+    "chips": [
+     [
+      {
+       "t": "위기",
+       "g": "crisis"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "기회",
+       "g": "opportunity"
+      },
+      {
+       "t": "가",
+       "g": "(becomes)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "될지는",
+       "g": "whether (it) becomes",
+       "base": "되다"
+      }
+     ],
+     [
+      {
+       "t": "우리",
+       "g": "we"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어떻게",
+       "g": "how"
+      }
+     ],
+     [
+      {
+       "t": "대응하",
+       "g": "respond",
+       "base": "대응하다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "나름",
+       "g": "depends on",
+       "p": true
+      },
+      {
+       "t": "이다",
+       "g": "is (plain written)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Whether a crisis becomes an opportunity depends on how we respond"
+   },
+   {
+    "context": "Chatting about parenting",
+    "chips": [
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "부모",
+       "g": "parents"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가르치",
+       "g": "teach",
+       "base": "가르치다"
+      },
+      {
+       "t": "기",
+       "g": "(turns verb into noun)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "나름",
+       "g": "depends on",
+       "p": true
+      },
+      {
+       "t": "이라고",
+       "g": "that (it) is",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하잖아요",
+       "g": "they say, you know (polite)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "They say children turn out depending on how their parents teach them"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-기에 달려 있다",
+    "note": "\"To be up to, to hang on\". The closest paraphrase, and the one TOPIK pairs with -기 나름이다: 성공은 노력하기에 달려 있다. It sounds a little more formal."
+   },
+   {
+    "form": "-기 마련이다",
+    "note": "Same -기 + noun + 이다 shape, but it means \"bound to, naturally\": 시간이 지나면 잊기 마련이다. It is about what always happens, not about what depends on you."
+   },
+   {
+    "form": "나름대로",
+    "note": "\"In one's own way\": 나름대로 열심히 했어요. It uses the same word 나름 but is an adverb, not a sentence ending."
+   }
+  ],
+  "mistakes": [
+   "Adding past tense: 했기 나름이다 is wrong. Say 하기 나름이다 and show the past elsewhere if needed.",
+   "Using it with adjectives: 예쁘기 나름이다 sounds wrong. Use an action verb such as 꾸미기 나름이다.",
+   "Writing 하기나름이다 without a space. Standard spacing is 하기 나름이다."
+  ],
+  "related": [
+   "gi-maryeonida-bound-to",
+   "e-ttareumyeon-according-to",
+   "neun-pyeonida-tend-to",
+   "gi-sipsangida-likely-to",
+   "neun-beobida-the-way-it-is"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -기 나름이다 and -기에 달려 있다?",
+    "a": "They mean nearly the same and TOPIK treats them as similar expressions. -기 나름이다 is more common in everyday advice; -기에 달려 있다 sounds a bit more formal and is frequent in writing."
+   },
+   {
+    "q": "What does 사람 나름이에요 mean?",
+    "a": "\"It depends on the person.\" With a noun, 나름이다 means the answer varies depending on that noun."
+   },
+   {
+    "q": "Is 나름 used alone in casual speech?",
+    "a": "Yes, young people often say 나름 to mean \"in my own way\" or \"sort of\": 나름 열심히 했어. That is a different, informal use from the -기 나름이다 ending."
+   }
+  ]
+ },
+ {
+  "slug": "eul-ppunida-only",
+  "form": "-(으)ㄹ 뿐이다",
+  "roman": "-(eu)l ppunida",
+  "meaning": "it is only, just",
+  "category": "expressing",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "-(으)ㄹ 뿐이다",
+   "-ㄹ 뿐이다",
+   "-을 뿐이다",
+   "-일 뿐이다",
+   "-(으)ㄹ 뿐",
+   "-ㄹ 뿐이에요"
+  ],
+  "intro": "-(으)ㄹ 뿐이다 (-(eu)l ppunida) means \"it is only\" or \"I just\". It says nothing more is involved than the action or state mentioned, as in 제 일을 했을 뿐이에요 (I was only doing my job). It is common in speech and very common in writing and novels.",
+  "formation": [
+   {
+    "when": "Verb or adjective (vowel stem)",
+    "rule": "+ ㄹ 뿐이다",
+    "example": "바라보다 → 바라볼 뿐이다, 피곤하다 → 피곤할 뿐이다"
+   },
+   {
+    "when": "Verb or adjective (consonant stem)",
+    "rule": "+ 을 뿐이다",
+    "example": "믿다 → 믿을 뿐이다"
+   },
+   {
+    "when": "Past",
+    "rule": "+ 았/었을 뿐이다",
+    "example": "하다 → 했을 뿐이다"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 일 뿐이다",
+    "example": "소문 → 소문일 뿐이다"
+   },
+   {
+    "when": "Linking (written)",
+    "rule": "-(으)ㄹ 뿐 + clause",
+    "example": "웃다 → 웃을 뿐 아무 말도 하지 않았다"
+   }
+  ],
+  "usage": [
+   "-(으)ㄹ 뿐이다 limits what you are saying: only this, nothing more. Adverbs like 그냥, 그저, 다만, 단지 often come before it to make the \"just\" stronger: 그저 최선을 다할 뿐입니다.",
+   "In conversation it is useful for modesty (제 일을 했을 뿐이에요), reassurance (좀 피곤할 뿐이야) and downplaying (농담했을 뿐이야). It can also sound resigned, as in 기다릴 뿐이다 (all we can do is wait).",
+   "Watch the tense. 했을 뿐이다 means \"what I did was only that\". 할 뿐이었다 narrates a past scene: \"they only did that\". The second is typical of novels: 그는 바라볼 뿐이었다.",
+   "Without 이다, -(으)ㄹ 뿐 links two clauses in writing: 그는 웃을 뿐 대답하지 않았다 (they only smiled and did not answer). This shape is frequent in news and literature, less so in speech.",
+   "On TOPIK it is tested in level 3 to 4 grammar questions. The similar expressions it is paired with are -(으)ㄹ 따름이다 (more formal) and -에 불과하다 (no more than). Do not confuse it with -(으)ㄹ 뿐만 아니라, which means \"not only\"."
+  ],
+  "examples": [
+   {
+    "context": "Replying modestly to thanks",
+    "chips": [
+     [
+      {
+       "t": "저",
+       "g": "I"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "제",
+       "g": "my"
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "work"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "했을",
+       "g": "did (modifier)",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "뿐",
+       "g": "only",
+       "p": true
+      },
+      {
+       "t": "이에요",
+       "g": "is (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I was only doing my job"
+   },
+   {
+    "context": "Reassuring a friend, casual",
+    "chips": [
+     [
+      {
+       "t": "그냥",
+       "g": "just"
+      }
+     ],
+     [
+      {
+       "t": "좀",
+       "g": "a little"
+      }
+     ],
+     [
+      {
+       "t": "피곤할",
+       "g": "be tired (modifier)",
+       "base": "피곤하다"
+      }
+     ],
+     [
+      {
+       "t": "뿐",
+       "g": "only",
+       "p": true
+      },
+      {
+       "t": "이야",
+       "g": "is (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I'm just a bit tired, that's all"
+   },
+   {
+    "context": "Brushing off gossip",
+    "chips": [
+     [
+      {
+       "t": "소문",
+       "g": "rumor"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "소문",
+       "g": "rumor"
+      },
+      {
+       "t": "일",
+       "g": "being (modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뿐",
+       "g": "only",
+       "p": true
+      },
+      {
+       "t": "이에요",
+       "g": "is (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "A rumor is just a rumor"
+   },
+   {
+    "context": "Novel narration",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "he"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아무",
+       "g": "any"
+      }
+     ],
+     [
+      {
+       "t": "말",
+       "g": "word"
+      }
+     ],
+     [
+      {
+       "t": "없이",
+       "g": "without"
+      }
+     ],
+     [
+      {
+       "t": "창밖",
+       "g": "outside the window"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "바라볼",
+       "g": "gaze at (modifier)",
+       "base": "바라보다"
+      }
+     ],
+     [
+      {
+       "t": "뿐",
+       "g": "only",
+       "p": true
+      },
+      {
+       "t": "이었다",
+       "g": "was (plain written)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "He only stared out the window without a word"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄹ 따름이다",
+    "note": "Same meaning, but more formal and stiff. Common in speeches and formal thanks: 감사할 따름입니다. TOPIK often offers it as the similar expression."
+   },
+   {
+    "form": "만",
+    "note": "The particle \"only\" marks a single item: 물만 마셨어요. -(으)ㄹ 뿐이다 limits a whole action or state, and adds a \"that's all\" tone."
+   },
+   {
+    "form": "-(으)ㄹ 뿐만 아니라",
+    "note": "Looks similar but means \"not only... but also\": 싸다 → 쌀 뿐만 아니라 맛있다 (not only cheap but also tasty). It adds information instead of limiting it."
+   },
+   {
+    "form": "-에 불과하다",
+    "note": "\"Is no more than\", used after nouns, more formal and a bit dismissive: 소문에 불과하다."
+   }
+  ],
+  "mistakes": [
+   "Mixing up noun 뿐 and 일 뿐: 친구는 너뿐이야 means \"you are my only friend\", while 그냥 친구일 뿐이야 means \"we are just friends\".",
+   "Spacing: after a verb it is 할 뿐이다 with a space; after a noun as a particle it is 너뿐이다 with no space.",
+   "Using it to mean \"not only\": 비쌀 뿐이다 means \"it's just expensive\", not \"not only expensive\". For that use -(으)ㄹ 뿐만 아니라."
+  ],
+  "related": [
+   "eul-ttareumida-only",
+   "eul-ppunmananira-not-only",
+   "man-only",
+   "bakke-only",
+   "eul-subakke-eopda"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄹ 뿐이다 and -(으)ㄹ 따름이다?",
+    "a": "They mean the same. -(으)ㄹ 따름이다 is more formal and mostly appears in speeches, formal letters and writing; -(으)ㄹ 뿐이다 works in everyday speech too."
+   },
+   {
+    "q": "Why is it 했을 뿐이다 and not 한 뿐이다?",
+    "a": "뿐 here always takes the -(으)ㄹ modifier. To talk about the past, put the past tense before it: 했을 뿐이다."
+   },
+   {
+    "q": "Is -(으)ㄹ 뿐 (without 이다) used in speech?",
+    "a": "Not much. Linking clauses with -(으)ㄹ 뿐 is mainly a written style found in news and novels."
+   }
+  ]
+ },
+ {
+  "slug": "gie-mangjeongiji-luckily",
+  "form": "-기에 망정이지",
+  "roman": "-gie mangjeongiji",
+  "meaning": "it is lucky that, otherwise",
+  "category": "expressing",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "-기에 망정이지",
+   "-았기에 망정이지",
+   "-었기에 망정이지",
+   "-니까 망정이지",
+   "-아서 망정이지",
+   "망정이지"
+  ],
+  "intro": "-기에 망정이지 (-gie mangjeongiji) means \"it's a good thing that A, otherwise B would have happened\". It looks back on a close call: 우산을 가져왔기에 망정이지 다 젖을 뻔했어요. You meet it in lively conversation, novels and news stories about narrow escapes.",
+  "formation": [
+   {
+    "when": "Verb, past (most common)",
+    "rule": "+ 았/었기에 망정이지",
+    "example": "가져오다 → 가져왔기에 망정이지"
+   },
+   {
+    "when": "Verb or adjective, present",
+    "rule": "+ 기에 망정이지",
+    "example": "있다 → 있기에 망정이지"
+   },
+   {
+    "when": "Adjective, past",
+    "rule": "+ 았/었기에 망정이지",
+    "example": "젊다 → 젊었기에 망정이지"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ (이)기에 / 이었기에 망정이지",
+    "example": "낮 → 낮이었기에 망정이지"
+   },
+   {
+    "when": "Spoken variants",
+    "rule": "-(으)니까 망정이지, -아서/어서 망정이지",
+    "example": "오다 → 왔으니까 망정이지, 와서 망정이지"
+   }
+  ],
+  "usage": [
+   "A-기에 망정이지 B: A actually happened (or is true), and because of it a bad result B was avoided. B is the outcome that would have happened otherwise. The feeling is relief: \"thank goodness\".",
+   "B usually takes a hypothetical or near-miss ending: -(으)ㄹ 뻔했다, 큰일 날 뻔했다, -았/었을 것이다, or a conditional like 아니었으면 ... 뻔했다. B cannot be a command or suggestion. Sometimes B is left out entirely: 네가 있었기에 망정이지... (good thing you were there).",
+   "Because it looks back on events, A is usually in the past tense. A present tense A is possible when the lucky condition still holds: 돈이 좀 있기에 망정이지.",
+   "It has a somewhat old-fashioned, expressive flavor. In everyday speech -(으)니까 망정이지 and -아서/어서 망정이지 are at least as common. In writing it appears in novels and in news reports of accidents where things could have been worse.",
+   "On TOPIK it is a level 6 item. Questions may ask for a similar expression such as -아서/어서 다행이다 or -지 않았으면 큰일 날 뻔했다, and the B clause often contains -(으)ㄹ 뻔했다. A common trap in the answer choices is -(으)ㄹ망정, which looks alike but means \"even if\"."
+  ],
+  "examples": [
+   {
+    "context": "Coming home in the rain",
+    "chips": [
+     [
+      {
+       "t": "우산",
+       "g": "umbrella"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가져왔",
+       "g": "brought",
+       "base": "가져오다"
+      },
+      {
+       "t": "기에",
+       "g": "because",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "망정이지",
+       "g": "it's lucky, otherwise",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "다",
+       "g": "completely"
+      }
+     ],
+     [
+      {
+       "t": "젖을",
+       "g": "get wet (modifier)",
+       "base": "젖다"
+      }
+     ],
+     [
+      {
+       "t": "뻔했어요",
+       "g": "almost did (polite)",
+       "base": "뻔하다",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Good thing I brought an umbrella, or I'd have gotten soaked"
+   },
+   {
+    "context": "Thanking a friend, casual",
+    "chips": [
+     [
+      {
+       "t": "네",
+       "g": "you"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "깨워",
+       "g": "wake (someone) up",
+       "base": "깨우다"
+      }
+     ],
+     [
+      {
+       "t": "줬",
+       "g": "did for me",
+       "base": "주다"
+      },
+      {
+       "t": "기에",
+       "g": "because",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "망정이지",
+       "g": "it's lucky, otherwise",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하마터면",
+       "g": "nearly"
+      }
+     ],
+     [
+      {
+       "t": "비행기",
+       "g": "plane"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "놓칠",
+       "g": "miss (modifier)",
+       "base": "놓치다"
+      }
+     ],
+     [
+      {
+       "t": "뻔했어",
+       "g": "almost did (casual)",
+       "base": "뻔하다",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Good thing you woke me up. I nearly missed my flight"
+   },
+   {
+    "context": "News report on an accident",
+    "chips": [
+     [
+      {
+       "t": "운전자",
+       "g": "driver"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안전벨트",
+       "g": "seatbelt"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "매",
+       "g": "fasten",
+       "base": "매다"
+      },
+      {
+       "t": "고",
+       "g": "(-고 있다)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있었",
+       "g": "was (-ing)",
+       "base": "있다"
+      },
+      {
+       "t": "기에",
+       "g": "because",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "망정이지",
+       "g": "it's lucky, otherwise",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "자칫",
+       "g": "a little more and"
+      }
+     ],
+     [
+      {
+       "t": "큰",
+       "g": "big",
+       "base": "크다"
+      }
+     ],
+     [
+      {
+       "t": "사고",
+       "g": "accident"
+      },
+      {
+       "t": "로",
+       "g": "into",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이어질",
+       "g": "lead to (modifier)",
+       "base": "이어지다"
+      }
+     ],
+     [
+      {
+       "t": "뻔했다",
+       "g": "almost did (plain written)",
+       "base": "뻔하다",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Luckily the driver was wearing a seatbelt; otherwise it could easily have become a serious accident"
+   },
+   {
+    "context": "Recalling getting lost on a hike",
+    "chips": [
+     [
+      {
+       "t": "낮",
+       "g": "daytime"
+      },
+      {
+       "t": "이었",
+       "g": "was",
+       "p": true
+      },
+      {
+       "t": "기에",
+       "g": "because",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "망정이지",
+       "g": "it's lucky, otherwise",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "밤",
+       "g": "night"
+      },
+      {
+       "t": "이었으면",
+       "g": "if (it) had been",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "길",
+       "g": "way"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "잃었을",
+       "g": "lost (guess)",
+       "base": "잃다"
+      }
+     ],
+     [
+      {
+       "t": "거예요",
+       "g": "would have (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Good thing it was daytime. If it had been night, we'd have gotten lost"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-아서/어서 다행이다",
+    "note": "The plain way to say \"it's a relief that\": 우산을 가져와서 다행이다. It does not need the \"otherwise\" clause, and TOPIK may offer it as the similar expression."
+   },
+   {
+    "form": "-(으)ㄹ망정",
+    "note": "Looks almost the same but means \"even if, would rather\": 굶을망정 남의 돈은 안 받는다. It has nothing to do with luck."
+   },
+   {
+    "form": "-(으)ㄹ 뻔하다",
+    "note": "\"Almost happened\". It is the usual ending of the second clause, not a substitute for -기에 망정이지 itself."
+   }
+  ],
+  "mistakes": [
+   "Putting a command or plan in the second clause: 우산을 가져왔기에 망정이지 같이 가자 is wrong. The second clause describes the bad outcome that was avoided.",
+   "Confusing it with -(으)ㄹ망정 (even if). 왔기에 망정이지 is about luck; 올망정 is about concession.",
+   "Using it for an unlucky event: 비가 왔기에 망정이지 makes sense only if the rain actually saved you from something."
+  ],
+  "related": [
+   "eulmangjeong-even-if",
+   "eul-ppeonhada-almost",
+   "gi-ttaemune-because",
+   "ass-deoramyeon-if-had",
+   "eul-jieonjeong-even-if"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -기에 망정이지 and -아서 다행이다?",
+    "a": "Both express relief. -아서 다행이다 just says \"it's lucky that A\". -기에 망정이지 stresses the bad result B that would have happened without A, and is usually followed by that B clause."
+   },
+   {
+    "q": "Is -기에 망정이지 used in speech?",
+    "a": "Yes, especially when telling a story about a close call, though it can sound a little old-fashioned. -(으)니까 망정이지 and -아서 망정이지 are common spoken alternatives."
+   },
+   {
+    "q": "Do I always need the second clause?",
+    "a": "No. Speakers sometimes stop after 망정이지 and let the listener imagine the rest: 네가 있었기에 망정이지..."
+   }
+  ]
+ },
+ {
+  "slug": "euna-mana-no-point",
+  "form": "-(으)나 마나",
+  "roman": "-(eu)na mana",
+  "meaning": "no point in, whether or not",
+  "category": "expressing",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-(으)나 마나",
+   "-나 마나",
+   "-으나 마나",
+   "보나 마나",
+   "-나 마나 하다",
+   "-나 마나 한"
+  ],
+  "intro": "-(으)나 마나 (-(eu)na mana) means \"whether you do it or not, the result is the same\", so there is no point doing it. 보나 마나 (without even looking) is a set phrase for \"obviously\". You hear it in conversation and see it in opinion columns criticizing useless rules.",
+  "formation": [
+   {
+    "when": "Verb stem (vowel)",
+    "rule": "+ 나 마나",
+    "example": "보다 → 보나 마나"
+   },
+   {
+    "when": "Verb stem (consonant)",
+    "rule": "+ 으나 마나",
+    "example": "먹다 → 먹으나 마나"
+   },
+   {
+    "when": "ㄹ stem (ㄹ drops)",
+    "rule": "+ 나 마나",
+    "example": "만들다 → 만드나 마나"
+   },
+   {
+    "when": "있다 / 없다",
+    "rule": "+ 으나 마나",
+    "example": "있다 → 있으나 마나"
+   },
+   {
+    "when": "Before a noun",
+    "rule": "+ 한 + noun",
+    "example": "하다 → 하나 마나 한 말"
+   },
+   {
+    "when": "As a predicate",
+    "rule": "+ 하다",
+    "example": "있다 → 있으나 마나 하다"
+   }
+  ],
+  "usage": [
+   "A-(으)나 마나 B means doing A or not doing A makes no difference, because B is already certain. The B clause is usually a confident guess: -(으)ㄹ 것이다, -(으)ㄹ 게 뻔하다, 똑같다.",
+   "보나 마나 has become a fixed phrase meaning \"obviously, it goes without saying\": 보나 마나 또 늦을 거야 (they'll be late again, no doubt). It often starts the sentence.",
+   "It attaches to verbs only, and the verb takes no past tense: 가나 마나, not 갔으나 마나. With 하다 it can describe something useless: 하나 마나 한 소리 (a pointless remark), 있으나 마나 하다 (might as well not exist).",
+   "It is a little informal and opinionated, but it appears in writing too, especially editorials and columns: 처벌 조항이 없는 규정은 있으나 마나 하다. Standard spelling puts a space between the two parts (보나 마나), though 보나마나 is often seen online.",
+   "On TOPIK it appears in level 5 grammar questions. The similar expressions it is paired with are -아/어 봤자 (it's no use even if you try) and -(으)ㄹ 필요가 없다. Look for a B clause that states an obvious result."
+  ],
+  "examples": [
+   {
+    "context": "Guessing about a friend, casual",
+    "chips": [
+     [
+      {
+       "t": "보",
+       "g": "look",
+       "base": "보다"
+      },
+      {
+       "t": "나",
+       "g": "whether",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마나",
+       "g": "or not",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "또",
+       "g": "again"
+      }
+     ],
+     [
+      {
+       "t": "늦잠",
+       "g": "oversleeping"
+      }
+     ],
+     [
+      {
+       "t": "잤을",
+       "g": "slept (guess)",
+       "base": "자다"
+      }
+     ],
+     [
+      {
+       "t": "거야",
+       "g": "surely (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "No need to check. They overslept again for sure"
+   },
+   {
+    "context": "Deciding whether to go to a shop",
+    "chips": [
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "나",
+       "g": "whether",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마나",
+       "g": "or not",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이미",
+       "g": "already"
+      }
+     ],
+     [
+      {
+       "t": "문",
+       "g": "door"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "닫았을",
+       "g": "closed (guess)",
+       "base": "닫다"
+      }
+     ],
+     [
+      {
+       "t": "거예요",
+       "g": "probably (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "There's no point going now. They'll have closed already"
+   },
+   {
+    "context": "Reacting to empty advice",
+    "chips": [
+     [
+      {
+       "t": "그건",
+       "g": "that (topic)"
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "나",
+       "g": "whether",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마나",
+       "g": "or not",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "(modifier) that is",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "소리",
+       "g": "words"
+      },
+      {
+       "t": "예요",
+       "g": "is (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "That's a pointless thing to say"
+   },
+   {
+    "context": "Newspaper column",
+    "chips": [
+     [
+      {
+       "t": "처벌",
+       "g": "punishment"
+      }
+     ],
+     [
+      {
+       "t": "조항",
+       "g": "clause"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없",
+       "g": "not exist",
+       "base": "없다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "규정",
+       "g": "regulation"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "exist",
+       "base": "있다"
+      },
+      {
+       "t": "으나",
+       "g": "whether",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마나",
+       "g": "or not",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하다",
+       "g": "is (plain written)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "A regulation with no penalty clause is as good as nonexistent"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-아/어 봤자",
+    "note": "\"Even if you try, it's no use\": 가 봤자 문 닫았을 거야. Very close in meaning and a common TOPIK pair. -아/어 봤자 focuses on trying; -(으)나 마나 on doing or not doing making no difference."
+   },
+   {
+    "form": "-(으)나 -(으)나",
+    "note": "Two different verbs or opposites: 자나 깨나 (asleep or awake), meaning \"always\". -(으)나 마나 uses the same verb with 마나 (from 말다, not do)."
+   },
+   {
+    "form": "-든지 말든지",
+    "note": "\"Do it or don't, I don't care\": 가든지 말든지 마음대로 해. It expresses indifference, not that the result is already certain."
+   }
+  ],
+  "mistakes": [
+   "Adding past tense: 봤으나 마나 is wrong. Say 보나 마나 and put the past at the end: 보나 마나 늦었을 거야.",
+   "Using it with adjectives: 비싸나 마나 is wrong. It needs a verb whose action could be done or not.",
+   "Forgetting 한 before a noun: 하나 마나 소리 should be 하나 마나 한 소리."
+  ],
+  "related": [
+   "a-bwatja-no-use",
+   "ado-eodo-even-if",
+   "deorado-even-if",
+   "neun-dung-maneun-dung-half",
+   "deunji-whether"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)나 마나 and -아/어 봤자?",
+    "a": "Both say an action is pointless. -아/어 봤자 means \"even if you try, it won't help\"; -(으)나 마나 means \"doing it or not, the result is the same\". In many sentences either works, and TOPIK treats them as similar."
+   },
+   {
+    "q": "What does 보나 마나 mean?",
+    "a": "Literally \"whether you look or not\". It is used like \"obviously\" or \"I bet\": 보나 마나 또 지각이야."
+   },
+   {
+    "q": "Is it 보나 마나 or 보나마나?",
+    "a": "Standard spacing is 보나 마나, with a space. 보나마나 written together is common in casual writing online."
+   }
+  ]
+ },
+ {
+  "slug": "eulmangjeong-even-if",
+  "form": "-(으)ㄹ망정",
+  "roman": "-(eu)lmangjeong",
+  "meaning": "even if; would rather (than)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "-(으)ㄹ망정",
+   "-ㄹ망정",
+   "-을망정",
+   "-았을망정",
+   "-었을망정",
+   "일망정"
+  ],
+  "intro": "-(으)ㄹ망정 (-(eu)lmangjeong) means \"even if\" or \"granted that A, still B\". It admits a fact or an extreme possibility and then states a firm position anyway, as in \"I may be poor, but I won't beg\" or \"I'd rather starve than take that money\". You meet it in essays, novels, speeches and proverb-like sayings, rarely in casual talk.",
+  "formation": [
+   {
+    "when": "Verb or adjective stem (vowel or ㄹ)",
+    "rule": "+ ㄹ망정 (ㄹ stems keep one ㄹ)",
+    "example": "가난하다 → 가난할망정, 살다 → 살망정"
+   },
+   {
+    "when": "Verb or adjective stem (consonant)",
+    "rule": "+ 을망정",
+    "example": "굶다 → 굶을망정, 작다 → 작을망정"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ (이)ㄹ망정",
+    "example": "작은 가게 → 작은 가게일망정"
+   },
+   {
+    "when": "Past",
+    "rule": "+ 았/었을망정",
+    "example": "실패하다 → 실패했을망정"
+   }
+  ],
+  "usage": [
+   "A-(으)ㄹ망정 B has two closely linked uses. The first is concession: A is admitted as true or possible, but B holds anyway. 몸은 피곤할망정 마음은 편하다 means \"my body may be tired, but my mind is at ease\". 비록 often comes before A to make the concession clear.",
+   "The second use is \"I would rather A than B\": A is something extreme or unpleasant that the speaker is willing to accept, and B is something they refuse to do. 굶어 죽을망정 그런 돈은 안 받는다 means \"I'd rather starve than take money like that\". In this use B is usually a negative statement of will, with -지 않겠다, 안 하다 or -(으)ㄹ 수 없다.",
+   "The tone is strong and a little old-fashioned. It shows pride, resolve or principle, so it fits essays, novels, speeches, editorials and dramatic dialogue. In everyday conversation people normally say -더라도 or -아도/어도 for concession, and -느니 차라리 for \"rather than\". When -(으)ㄹ망정 does appear in speech, it sounds emphatic or deliberately literary.",
+   "On TOPIK II it appears in the higher-level grammar questions and in reading passages such as essays and personal columns. In \"choose the similar expression\" questions it is paired with -(으)ㄹ지언정, which is almost a synonym, and sometimes with -더라도 or -(으)ㄹ지라도 for the concession use. Look for 비록 in front, or a firm negative will (-지 않겠다) after it, as clues."
+  ],
+  "examples": [
+   {
+    "context": "Essay or novel narration",
+    "chips": [
+     [
+      {
+       "t": "비록",
+       "g": "even though"
+      }
+     ],
+     [
+      {
+       "t": "가난할",
+       "g": "be poor",
+       "base": "가난하다"
+      },
+      {
+       "t": "망정",
+       "g": "even if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "남",
+       "g": "others"
+      },
+      {
+       "t": "에게",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "손",
+       "g": "hand"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "벌리",
+       "g": "hold out",
+       "base": "벌리다"
+      },
+      {
+       "t": "지는",
+       "g": "(not, at least)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않겠다",
+       "g": "will not (plain written)",
+       "base": "않다"
+      }
+     ]
+    ],
+    "en": "Poor as I may be, I will not go begging to others."
+   },
+   {
+    "context": "A proud refusal (spoken, polite)",
+    "chips": [
+     [
+      {
+       "t": "굶어",
+       "g": "starving",
+       "base": "굶다"
+      }
+     ],
+     [
+      {
+       "t": "죽",
+       "g": "die",
+       "base": "죽다"
+      },
+      {
+       "t": "을망정",
+       "g": "even if, rather than",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그런",
+       "g": "that kind of"
+      }
+     ],
+     [
+      {
+       "t": "돈",
+       "g": "money"
+      },
+      {
+       "t": "은",
+       "g": "topic (contrast)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "받아요",
+       "g": "take (polite)",
+       "base": "받다"
+      }
+     ]
+    ],
+    "en": "I'd rather starve to death than take money like that."
+   },
+   {
+    "context": "Diary entry",
+    "chips": [
+     [
+      {
+       "t": "몸",
+       "g": "body"
+      },
+      {
+       "t": "은",
+       "g": "topic (contrast)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "피곤할",
+       "g": "be tired",
+       "base": "피곤하다"
+      },
+      {
+       "t": "망정",
+       "g": "even if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마음",
+       "g": "mind, heart"
+      },
+      {
+       "t": "은",
+       "g": "topic (contrast)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "편하다",
+       "g": "is at ease (plain written)",
+       "base": "편하다"
+      }
+     ]
+    ],
+    "en": "My body may be tired, but my mind is at peace."
+   },
+   {
+    "context": "Formal speech at an anniversary",
+    "chips": [
+     [
+      {
+       "t": "작은",
+       "g": "small",
+       "base": "작다"
+      }
+     ],
+     [
+      {
+       "t": "가게",
+       "g": "shop"
+      },
+      {
+       "t": "일망정",
+       "g": "even if it is",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "제",
+       "g": "my (humble)"
+      }
+     ],
+     [
+      {
+       "t": "손",
+       "g": "hand"
+      },
+      {
+       "t": "으로",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일군",
+       "g": "built up",
+       "base": "일구다"
+      }
+     ],
+     [
+      {
+       "t": "곳",
+       "g": "place"
+      },
+      {
+       "t": "입니다",
+       "g": "is (formal)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It may be a small shop, but it is a place I built with my own hands."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄹ지언정",
+    "note": "Almost the same in meaning and register. Both work for \"even if\" and \"rather than\". -(으)ㄹ지언정 is felt as slightly more common in the \"rather A than B\" use, but TOPIK treats the two as interchangeable."
+   },
+   {
+    "form": "-더라도",
+    "note": "The everyday concession ending. 힘들더라도 포기하지 마 is natural in speech; 힘들망정 is not something people say to a friend. -더라도 also lacks the proud, defiant tone."
+   },
+   {
+    "form": "-느니 (차라리)",
+    "note": "The spoken way to say \"rather than\": 그 돈을 받느니 차라리 굶겠다. Note the order is reversed: -느니 attaches to the thing refused, -(으)ㄹ망정 to the thing accepted."
+   },
+   {
+    "form": "-(으)ㄴ들",
+    "note": "Also literary concession, but usually followed by a rhetorical question: 후회한들 무슨 소용이 있겠어요?"
+   }
+  ],
+  "mistakes": [
+   "Using it in light everyday talk: 비가 올망정 우산 안 가져갈래 sounds oddly dramatic. Use -아도/어도 or -더라도.",
+   "Reversing the \"rather than\" order: the extreme thing you would accept goes before -(으)ㄹ망정, and the thing you refuse comes after.",
+   "Forgetting 이 after a noun ending in a consonant: 학생일망정, not 학생ㄹ망정."
+  ],
+  "related": [
+   "eul-jieonjeong-even-if",
+   "deorado-even-if",
+   "eundeul-even-if",
+   "ado-eodo-even-if",
+   "eul-baeeya-rather-than",
+   "neuni-rather-than"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄹ망정 and -(으)ㄹ지언정?",
+    "a": "For learners, almost none. Both are written, emphatic, and mean \"even if\" or \"rather A than B\". You can usually swap them, and TOPIK treats them as a similar-expression pair."
+   },
+   {
+    "q": "Can I use -(으)ㄹ망정 in conversation?",
+    "a": "You can, but it sounds strong and somewhat literary. In ordinary speech, -아도/어도, -더라도 or -느니 차라리 are more natural."
+   }
+  ]
+ },
+ {
+  "slug": "neun-beobida-the-way-it-is",
+  "form": "-는 법이다",
+  "roman": "-neun beobida",
+  "meaning": "that is how things are (naturally)",
+  "category": "expressing",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-는 법이다",
+   "-는 법이에요",
+   "-는 법이야",
+   "-(으)ㄴ 법이다",
+   "-는 법이죠",
+   "-는 법이 없다"
+  ],
+  "intro": "-는 법이다 (-neun beobida) presents something as a general truth or the natural way things go: \"that is just how it is\". Speakers use it for life lessons, proverbs and common sense, such as \"everyone makes mistakes at first\". It is common in essays, columns and advice, and also natural in speech.",
+  "formation": [
+   {
+    "when": "Verb stem (vowel or consonant)",
+    "rule": "+ 는 법이다",
+    "example": "실수하다 → 실수하는 법이다, 먹다 → 먹는 법이다"
+   },
+   {
+    "when": "Verb stem ending in ㄹ",
+    "rule": "drop ㄹ + 는 법이다",
+    "example": "살다 → 사는 법이다"
+   },
+   {
+    "when": "Adjective stem (vowel)",
+    "rule": "+ ㄴ 법이다",
+    "example": "쓰다 → 쓴 법이다"
+   },
+   {
+    "when": "Adjective stem (consonant)",
+    "rule": "+ 은 법이다",
+    "example": "작다 → 작은 법이다"
+   },
+   {
+    "when": "있다, 없다",
+    "rule": "+ 는 법이다",
+    "example": "있다 → 있는 법이다"
+   }
+  ],
+  "usage": [
+   "법 here means \"rule\" or \"the way of things\". A-는 법이다 says A is naturally, generally true, not just true this one time. It often explains or softens a situation: 처음에는 누구나 긴장하는 법이에요 (everyone gets nervous at first).",
+   "Because it states a general truth, it does not describe a single past event. You do not say 어제 비가 오는 법이었다. The subject is usually general (people, parents, anyone) or the sentence is proverb-like. It often follows a condition: 노력하면 좋은 결과가 있는 법이다.",
+   "It works in both speech and writing. In conversation it is common in advice and comfort, often as -는 법이에요, -는 법이죠 or casual -는 법이야. In essays and editorials it appears as -는 법이다 and can sound wise or slightly preachy.",
+   "A related negative pattern, -는 법이 없다, means \"never does\" as a fixed habit: 그는 약속에 늦는 법이 없다 (they are never late). This one can describe a specific person and can be past: 늦는 법이 없었다.",
+   "On TOPIK II it shows up in the \"choose the similar expression\" questions, where it is paired with -기 마련이다 and -게 마련이다, which also express what naturally happens. It also appears in reading passages that end with a moral or general statement."
+  ],
+  "examples": [
+   {
+    "context": "Encouraging a new coworker",
+    "chips": [
+     [
+      {
+       "t": "누구나",
+       "g": "anyone"
+      }
+     ],
+     [
+      {
+       "t": "처음",
+       "g": "the beginning"
+      },
+      {
+       "t": "에는",
+       "g": "at (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "실수하",
+       "g": "make a mistake",
+       "base": "실수하다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "법",
+       "g": "the way of things"
+      },
+      {
+       "t": "이에요",
+       "g": "is (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Everyone makes mistakes at first. That's just how it is."
+   },
+   {
+    "context": "Quoting a proverb to a friend",
+    "chips": [
+     [
+      {
+       "t": "좋은",
+       "g": "good",
+       "base": "좋다"
+      }
+     ],
+     [
+      {
+       "t": "약",
+       "g": "medicine"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "입",
+       "g": "mouth"
+      },
+      {
+       "t": "에",
+       "g": "to, in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "쓴",
+       "g": "bitter",
+       "base": "쓰다"
+      }
+     ],
+     [
+      {
+       "t": "법",
+       "g": "the way of things"
+      },
+      {
+       "t": "이야",
+       "g": "is (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Good medicine tastes bitter, you know."
+   },
+   {
+    "context": "Newspaper column",
+    "chips": [
+     [
+      {
+       "t": "죄",
+       "g": "wrongdoing, sin"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "지으",
+       "g": "commit",
+       "base": "짓다"
+      },
+      {
+       "t": "면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "반드시",
+       "g": "without fail"
+      }
+     ],
+     [
+      {
+       "t": "대가",
+       "g": "price"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "치르",
+       "g": "pay",
+       "base": "치르다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "법",
+       "g": "the way of things"
+      },
+      {
+       "t": "이다",
+       "g": "is (plain written)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Those who do wrong always end up paying the price."
+   },
+   {
+    "context": "Talking about family",
+    "chips": [
+     [
+      {
+       "t": "부모",
+       "g": "parents"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "자식",
+       "g": "one's children"
+      }
+     ],
+     [
+      {
+       "t": "걱정",
+       "g": "worry"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "법",
+       "g": "the way of things"
+      },
+      {
+       "t": "이죠",
+       "g": "is, you know (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Parents always worry about their children. That's how it is."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-기 마련이다",
+    "note": "The closest match and TOPIK's usual pair. Both state what naturally happens: 실수하기 마련이다 and 실수하는 법이다 mean the same. -기 마련이다 leans a bit more toward \"is bound to happen\", -는 법이다 toward \"that is the rule of life\"."
+   },
+   {
+    "form": "-는 법이 없다",
+    "note": "Not the negative of -는 법이다 in meaning. It means \"never does\" as a habit: 그 사람은 화를 내는 법이 없다 (they never get angry)."
+   },
+   {
+    "form": "-는 편이다",
+    "note": "Describes a tendency of a particular person or thing (\"tends to\"), not a universal truth: 저는 일찍 자는 편이에요."
+   }
+  ],
+  "mistakes": [
+   "Using it for a one-time event: 어제 늦게 일어나는 법이었다 is wrong. It is for general truths.",
+   "Using -는 with adjectives: 비싸는 법이다 is wrong. Say 비싼 법이다.",
+   "Putting past tense inside: 실수했는 법이다 is wrong. Keep the present modifier: 실수하는 법이다."
+  ],
+  "related": [
+   "gi-maryeonida-bound-to",
+   "neun-pyeonida-tend-to",
+   "eulsurok-the-more",
+   "eul-subakke-eopda",
+   "neun-semida-practically"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -는 법이다 and -기 마련이다?",
+    "a": "In most sentences they are interchangeable and TOPIK treats them as similar expressions. Both say something naturally or inevitably happens. -는 법이다 has a slightly stronger \"rule of life\" or proverb feeling."
+   },
+   {
+    "q": "Is -는 법이다 used in speech?",
+    "a": "Yes. -는 법이에요 and -는 법이야 are common when giving advice or comfort. The -는 법이다 form is typical of writing."
+   }
+  ]
+ },
+ {
+  "slug": "da-motae-unable-to-bear",
+  "form": "-다 못해",
+  "roman": "-da motae",
+  "meaning": "unable to bear any longer; beyond",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-다 못해",
+   "-다 못하여",
+   "-다못해"
+  ],
+  "intro": "-다 못해 (-da motae) has two uses. After a verb it means \"unable to keep doing A any longer, so B\", as in \"unable to wait any more, I called first\". After an adjective it means a state is so extreme it goes beyond itself: \"beyond pale, completely white\". It is mostly used in writing, narration and news, plus a few set phrases in speech.",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 다 못해",
+    "example": "기다리다 → 기다리다 못해, 견디다 → 견디다 못해"
+   },
+   {
+    "when": "Adjective stem (vowel)",
+    "rule": "+ 다 못해",
+    "example": "창백하다 → 창백하다 못해"
+   },
+   {
+    "when": "Adjective stem (consonant)",
+    "rule": "+ 다 못해",
+    "example": "덥다 → 덥다 못해, 작다 → 작다 못해"
+   },
+   {
+    "when": "Written formal variant",
+    "rule": "+ 다 못하여",
+    "example": "견디다 → 견디다 못하여"
+   }
+  ],
+  "usage": [
+   "With verbs, A-다 못해 B means the subject kept doing A (waiting, enduring, watching) until they could not go on, and then did B. The verbs before it are typically ones of patience: 기다리다, 견디다, 참다, 보다. 보다 못해 means \"unable to just stand by and watch\", so the person steps in to help or intervene.",
+   "With adjectives, A-다 못해 B means the quality of A is so strong that it turns into something more extreme, B: 하늘이 푸르다 못해 검게 보였다 (the sky was so blue it looked almost black). B is often -(으)ㄹ 지경이다 or a stronger word than A. This use is very common in novels, essays and descriptive writing.",
+   "No tense goes on the stem before -다 못해. Show the time at the end of the sentence: 기다리다 못해 먼저 갔어요. The B clause usually describes a result that already happened or is happening.",
+   "In speech you mostly hear the verb use in fixed combinations such as 참다 못해 and 보다 못해. Note that dictionaries list some of these as single words, so you may also see them written without the space. News reports also use the verb use for people pushed to act: 견디다 못해 문을 닫는 가게.",
+   "On TOPIK II it appears in fill-in-the-blank and similar-expression questions. For the verb use, it may be paired with -(으)ㄴ 나머지 or 결국 -게 되다. For the adjective use, it is paired with -(으)ㄹ 정도로 or -(으)ㄹ 지경이다 meaning \"to the point of\"."
+  ],
+  "examples": [
+   {
+    "context": "Narrating a story",
+    "chips": [
+     [
+      {
+       "t": "친구",
+       "g": "friend"
+      },
+      {
+       "t": "의",
+       "g": "'s",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "연락",
+       "g": "contact"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "기다리",
+       "g": "wait",
+       "base": "기다리다"
+      },
+      {
+       "t": "다",
+       "g": "(stopping point)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "못해",
+       "g": "unable to go on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내",
+       "g": "I"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "먼저",
+       "g": "first"
+      }
+     ],
+     [
+      {
+       "t": "전화",
+       "g": "phone call"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "걸었다",
+       "g": "made (plain written)",
+       "base": "걸다"
+      }
+     ]
+    ],
+    "en": "Unable to wait any longer for my friend to get in touch, I called first."
+   },
+   {
+    "context": "News report",
+    "chips": [
+     [
+      {
+       "t": "물가",
+       "g": "prices"
+      }
+     ],
+     [
+      {
+       "t": "상승",
+       "g": "rise"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "견디",
+       "g": "endure",
+       "base": "견디다"
+      },
+      {
+       "t": "다",
+       "g": "(stopping point)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "못해",
+       "g": "unable to go on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "문",
+       "g": "door"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "닫",
+       "g": "close",
+       "base": "닫다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가게",
+       "g": "shop"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늘",
+       "g": "increase",
+       "base": "늘다"
+      },
+      {
+       "t": "고",
+       "g": "(-ing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있다",
+       "g": "is (doing) (plain written)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "More and more shops are closing because they can no longer cope with rising prices."
+   },
+   {
+    "context": "Novel description",
+    "chips": [
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "의",
+       "g": "'s",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "얼굴",
+       "g": "face"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "창백하",
+       "g": "pale",
+       "base": "창백하다"
+      },
+      {
+       "t": "다",
+       "g": "(stopping point)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "못해",
+       "g": "beyond that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하얗",
+       "g": "white",
+       "base": "하얗다"
+      },
+      {
+       "t": "게",
+       "g": "(adverb)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "질려",
+       "g": "drained (of color)",
+       "base": "질리다"
+      }
+     ],
+     [
+      {
+       "t": "있었다",
+       "g": "was (plain written)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "The child's face had gone beyond pale; it was completely white."
+   },
+   {
+    "context": "Complaining to a friend",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "덥",
+       "g": "hot",
+       "base": "덥다"
+      },
+      {
+       "t": "다",
+       "g": "(stopping point)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "못해",
+       "g": "beyond that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "숨",
+       "g": "breath"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "막힐",
+       "g": "be choked",
+       "base": "막히다"
+      }
+     ],
+     [
+      {
+       "t": "지경",
+       "g": "point, state"
+      },
+      {
+       "t": "이야",
+       "g": "is (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It's beyond hot today. I can hardly breathe."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄴ 나머지",
+    "note": "Also shows an extreme leading to a result, but it attaches to the cause, often an emotion, with a modifier: 긴장한 나머지 실수했다. -다 못해 stresses reaching the limit of endurance."
+   },
+   {
+    "form": "-(으)ㄹ 정도로",
+    "note": "\"To the extent that\". 숨이 막힐 정도로 덥다 is close to 덥다 못해 숨이 막힐 지경이다, but more neutral and more common in speech."
+   },
+   {
+    "form": "-다가",
+    "note": "Shows one action being interrupted by another, with no sense of reaching a limit: 기다리다가 잠들었다 (I fell asleep while waiting)."
+   }
+  ],
+  "mistakes": [
+   "Adding tense to the stem: 기다렸다 못해 is wrong. Say 기다리다 못해.",
+   "Using the verb use with any verb: it fits verbs of enduring or watching (기다리다, 견디다, 참다, 보다), not ordinary actions like 먹다 or 가다.",
+   "Writing 못 해 with a space here: in this pattern it is 못해."
+  ],
+  "related": [
+   "eun-nameoji-so-much-that",
+   "eul-jigyeongida-to-the-point",
+   "eul-jeongdoro",
+   "daga-while-then",
+   "eul-subakke-eopda"
+  ],
+  "faq": [
+   {
+    "q": "What does 보다 못해 mean?",
+    "a": "\"Unable to just watch any longer\". It is used when someone finally steps in: 보다 못해 제가 도와줬어요 (I couldn't just stand by, so I helped)."
+   },
+   {
+    "q": "What is the difference between -다 못해 and -(으)ㄴ 나머지?",
+    "a": "-다 못해 means you reached the limit of what you could endure, or a quality went to an extreme. -(으)ㄴ 나머지 means an excessive feeling or action caused an outcome, often a bad one. Both appear as similar-expression choices on TOPIK."
+   }
+  ]
+ },
+ {
+  "slug": "goseoya-only-after",
+  "form": "-고서야",
+  "roman": "-goseoya",
+  "meaning": "only after; how could (after doing that)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-고서야",
+   "-고서야 비로소"
+  ],
+  "intro": "-고서야 (-goseoya) means \"only after doing A did B happen\", as in \"only after having a child did I understand my parents\". It is also used in rhetorical questions meaning \"after doing A, how could B?\". You meet it in essays, news reports and novels, and in speech when someone is pointing out a consequence.",
+  "formation": [
+   {
+    "when": "Verb stem (vowel)",
+    "rule": "+ 고서야",
+    "example": "새우다 → 새우고서야"
+   },
+   {
+    "when": "Verb stem (consonant)",
+    "rule": "+ 고서야",
+    "example": "낳다 → 낳고서야, 먹다 → 먹고서야"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "+ 고서야",
+    "example": "확인하다 → 확인하고서야"
+   },
+   {
+    "when": "Tense",
+    "rule": "no past on the stem; show tense at the end",
+    "example": "듣고서야 알았다 (not 들었고서야)"
+   }
+  ],
+  "usage": [
+   "-고서 links two actions in order, and 야 adds \"only then\". A-고서야 B means B happened only once A was finished, often later than expected or after a hard experience. 비로소 (for the first time, finally), 겨우 or 뒤늦게 often appear in the B clause.",
+   "The second use is rhetorical. A-고서야 어떻게 B? or A-고서야 B-(으)ㄹ 리가 없다 means \"if you do A, there is no way B\". 그렇게 놀고서야 어떻게 합격하겠어? (goofing off like that, how will you pass?). This is a criticism or warning, common in speech.",
+   "The subjects of A and B can differ, as in news: 사고가 나고서야 당국이 대책을 내놓았다. It attaches mainly to verbs, and the stem takes no tense marker.",
+   "The \"only after\" use is typical of essays, reflective writing and news commentary, where it often carries regret or criticism of something done too late. The rhetorical use is more conversational.",
+   "On TOPIK II it is paired in similar-expression questions with -고 나서야, -아서야/어서야 and -(으)ㄴ 후에야, which also mean \"only after\". Reading passages, especially editorials, use it to criticize late responses."
+  ],
+  "examples": [
+   {
+    "context": "Personal essay",
+    "chips": [
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "낳",
+       "g": "give birth to",
+       "base": "낳다"
+      },
+      {
+       "t": "고서야",
+       "g": "only after",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "부모님",
+       "g": "parents (honorific)"
+      },
+      {
+       "t": "의",
+       "g": "'s",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마음",
+       "g": "feelings"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "알",
+       "g": "know",
+       "base": "알다"
+      },
+      {
+       "t": "게",
+       "g": "(so that)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "되었다",
+       "g": "came to (plain written)",
+       "base": "되다"
+      }
+     ]
+    ],
+    "en": "Only after having a child did I come to understand how my parents felt."
+   },
+   {
+    "context": "Talking about work",
+    "chips": [
+     [
+      {
+       "t": "밤",
+       "g": "night"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "새우",
+       "g": "stay up",
+       "base": "새우다"
+      },
+      {
+       "t": "고서야",
+       "g": "only after",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "겨우",
+       "g": "barely"
+      }
+     ],
+     [
+      {
+       "t": "보고서",
+       "g": "report"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "끝냈어요",
+       "g": "finished (polite)",
+       "base": "끝내다"
+      }
+     ]
+    ],
+    "en": "I only managed to finish the report after staying up all night."
+   },
+   {
+    "context": "Scolding a friend",
+    "chips": [
+     [
+      {
+       "t": "그렇게",
+       "g": "like that"
+      }
+     ],
+     [
+      {
+       "t": "놀",
+       "g": "goof off",
+       "base": "놀다"
+      },
+      {
+       "t": "고서야",
+       "g": "after doing (how could)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어떻게",
+       "g": "how"
+      }
+     ],
+     [
+      {
+       "t": "합격하",
+       "g": "pass",
+       "base": "합격하다"
+      },
+      {
+       "t": "겠어",
+       "g": "will (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If you goof off like that, how do you expect to pass?"
+   },
+   {
+    "context": "News report",
+    "chips": [
+     [
+      {
+       "t": "사고",
+       "g": "accident"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "나",
+       "g": "happen",
+       "base": "나다"
+      },
+      {
+       "t": "고서야",
+       "g": "only after",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "당국",
+       "g": "the authorities"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뒤늦게",
+       "g": "belatedly"
+      }
+     ],
+     [
+      {
+       "t": "대책",
+       "g": "measures"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내놓았다",
+       "g": "put forward (plain written)",
+       "base": "내놓다"
+      }
+     ]
+    ],
+    "en": "Only after the accident did the authorities belatedly announce measures."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-고 나서야",
+    "note": "Same meaning in the \"only after\" use and TOPIK's usual pair: 낳고 나서야 = 낳고서야. -고 나서야 is a bit more common in speech."
+   },
+   {
+    "form": "-아서야/어서야",
+    "note": "Also \"only when\", often with time: 밤늦게 돼서야 집에 왔다. It is used with verbs like 되다, 오다, where the result follows naturally."
+   },
+   {
+    "form": "-고서",
+    "note": "Without 야, it just means \"and then\" or \"after\": 밥을 먹고서 나갔다. 야 adds the \"only then\" emphasis."
+   },
+   {
+    "form": "-(으)ㄴ 후에야",
+    "note": "\"Only after\" with a clearer time sense: 졸업한 후에야 깨달았다. More neutral than -고서야."
+   }
+  ],
+  "mistakes": [
+   "Adding past to the stem: 했고서야 is wrong. Say 하고서야.",
+   "Using it for ordinary sequence with no \"only then\" sense: 밥을 먹고서야 커피를 마셨다 sounds strange unless coffee was delayed for a reason. Use -고 or -고 나서.",
+   "Answering the rhetorical use as if it were a real question: 놀고서야 어떻게 합격하겠어? is a criticism, not a request for information."
+  ],
+  "related": [
+   "go-naseo-after",
+   "eun-hue-after",
+   "eul-riga-eopda-no-way",
+   "eun-kkeute-after-long",
+   "ayaji-should"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -고서야 and -고 나서야?",
+    "a": "In the \"only after\" meaning they are basically the same. -고서야 is a little more compact and written, and it is also the one used in rhetorical questions like 그래 놓고서야 어떻게 믿어?"
+   },
+   {
+    "q": "Why does 비로소 often appear with -고서야?",
+    "a": "비로소 means \"for the first time\" or \"finally\", which matches the \"only then\" meaning, so the two often appear together: 실패하고서야 비로소 깨달았다."
+   }
+  ]
+ },
+ {
+  "slug": "eun-kkeute-after-long",
+  "form": "-(으)ㄴ 끝에",
+  "roman": "-(eu)n kkeute",
+  "meaning": "after a long (effort), finally",
+  "category": "linking",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "-(으)ㄴ 끝에",
+   "-ㄴ 끝에",
+   "-은 끝에",
+   "끝에"
+  ],
+  "intro": "-(으)ㄴ 끝에 (-(eu)n kkeute) means \"at the end of a long or hard process\", so \"after a lot of A, finally B\". You use it after effort, worry or struggle that led to a result, as in \"after months of preparing, I passed\". It is very common in news, sports reports and written stories, and natural in speech too.",
+  "formation": [
+   {
+    "when": "Verb stem (vowel)",
+    "rule": "+ ㄴ 끝에",
+    "example": "고민하다 → 고민한 끝에"
+   },
+   {
+    "when": "Verb stem (consonant)",
+    "rule": "+ 은 끝에",
+    "example": "참다 → 참은 끝에"
+   },
+   {
+    "when": "Verb stem ending in ㄹ",
+    "rule": "drop ㄹ + ㄴ 끝에",
+    "example": "헤매다 → 헤맨 끝에, 떠돌다 → 떠돈 끝에"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 끝에",
+    "example": "고민 → 오랜 고민 끝에, 접전 → 접전 끝에"
+   }
+  ],
+  "usage": [
+   "끝 means \"end\". A-(으)ㄴ 끝에 B says that B came about at the end of A, where A was long, repeated or difficult. Words like 오랜, 긴, 여러 번, 거듭하다, 마침내, 드디어 and 결국 often appear with it.",
+   "Only the past modifier -(으)ㄴ is used because A is already completed. It attaches to verbs and to nouns of process (고민, 논의, 노력, 협상, 접전). It does not attach to adjectives. The B clause is usually in the past and states a result: a decision, success or final outcome.",
+   "The result is often positive (passing, winning, finding a solution), but it can be neutral or negative too: 오랜 투병 끝에 세상을 떠났다 (passed away after a long illness). What matters is that the process was long.",
+   "The noun form (고민 끝에, 협상 끝에) is extremely common in news and sports reporting. In conversation, 오랜 고민 끝에 and 고민한 끝에 are natural when announcing a decision.",
+   "On TOPIK II it appears in fill-in-the-blank questions where the sentence mentions a long effort and a result, and in similar-expression questions paired with -(으)ㄴ 결과 or -고서야. It is also frequent in news-style reading passages."
+  ],
+  "examples": [
+   {
+    "context": "Sharing news with a coworker",
+    "chips": [
+     [
+      {
+       "t": "오랜",
+       "g": "long"
+      }
+     ],
+     [
+      {
+       "t": "고민",
+       "g": "thought, worrying"
+      }
+     ],
+     [
+      {
+       "t": "끝에",
+       "g": "at the end of, after",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "회사",
+       "g": "company"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그만두",
+       "g": "quit",
+       "base": "그만두다"
+      },
+      {
+       "t": "기로",
+       "g": "(decision)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "했어요",
+       "g": "decided (polite)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "After a lot of thought, I decided to quit my job."
+   },
+   {
+    "context": "Sports news",
+    "chips": [
+     [
+      {
+       "t": "대표팀",
+       "g": "national team"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "연장전",
+       "g": "extra time"
+      },
+      {
+       "t": "까지",
+       "g": "up to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "는",
+       "g": "(modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "접전",
+       "g": "close match"
+      }
+     ],
+     [
+      {
+       "t": "끝에",
+       "g": "at the end of, after",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "우승",
+       "g": "championship"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "차지했다",
+       "g": "won (plain written)",
+       "base": "차지하다"
+      }
+     ]
+    ],
+    "en": "After a close match that went to extra time, the national team won the championship."
+   },
+   {
+    "context": "Texting a friend",
+    "chips": [
+     [
+      {
+       "t": "몇",
+       "g": "a few"
+      }
+     ],
+     [
+      {
+       "t": "달",
+       "g": "months"
+      }
+     ],
+     [
+      {
+       "t": "동안",
+       "g": "for"
+      }
+     ],
+     [
+      {
+       "t": "준비한",
+       "g": "prepared (modifier)",
+       "base": "준비하다"
+      }
+     ],
+     [
+      {
+       "t": "끝에",
+       "g": "at the end of, after",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "드디어",
+       "g": "finally"
+      }
+     ],
+     [
+      {
+       "t": "합격했어",
+       "g": "passed (casual)",
+       "base": "합격하다"
+      }
+     ]
+    ],
+    "en": "After preparing for months, I finally passed!"
+   },
+   {
+    "context": "Science article",
+    "chips": [
+     [
+      {
+       "t": "연구진",
+       "g": "research team"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "수많은",
+       "g": "countless"
+      }
+     ],
+     [
+      {
+       "t": "실험",
+       "g": "experiment"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "거듭한",
+       "g": "repeated (modifier)",
+       "base": "거듭하다"
+      }
+     ],
+     [
+      {
+       "t": "끝에",
+       "g": "at the end of, after",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "새로운",
+       "g": "new",
+       "base": "새롭다"
+      }
+     ],
+     [
+      {
+       "t": "치료법",
+       "g": "treatment"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "개발했다",
+       "g": "developed (plain written)",
+       "base": "개발하다"
+      }
+     ]
+    ],
+    "en": "After countless repeated experiments, the research team developed a new treatment."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄴ 나머지",
+    "note": "Shows an excessive feeling or action causing an outcome, often unwanted: 너무 긴장한 나머지 실수했다. -(으)ㄴ 끝에 stresses a long process, not excess."
+   },
+   {
+    "form": "-고서야",
+    "note": "\"Only after\": stresses that B came late. 실패하고서야 깨달았다. -(으)ㄴ 끝에 stresses the length and difficulty of the process."
+   },
+   {
+    "form": "-(으)ㄴ 결과",
+    "note": "\"As a result of\": 꾸준히 노력한 결과 합격했다. Very close, but it does not require the process to be long or hard."
+   }
+  ],
+  "mistakes": [
+   "Using it with a short, easy action: 밥을 먹은 끝에 커피를 마셨다 is wrong. It needs a long or hard process.",
+   "Using present or future modifiers: 고민하는 끝에 or 고민할 끝에 are wrong. Use 고민한 끝에.",
+   "Attaching it to adjectives: 힘든 끝에 is not used. Use a process noun or verb: 힘든 과정 끝에."
+  ],
+  "related": [
+   "goseoya-only-after",
+   "eun-nameoji-so-much-that",
+   "go-naseo-after",
+   "eun-hue-after",
+   "ge-doeda-end-up"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between 고민 끝에 and 고민한 끝에?",
+    "a": "Almost none. The noun form 고민 끝에 is shorter and very common, especially with 오랜 (오랜 고민 끝에). The verb form lets you add more detail: 며칠 동안 고민한 끝에."
+   },
+   {
+    "q": "Can -(으)ㄴ 끝에 describe a bad result?",
+    "a": "Yes. The result is often a success, but news reports also say things like 오랜 투병 끝에 세상을 떠났다. The key is that the process was long."
+   }
+  ]
+ },
+ {
+  "slug": "eundeul-even-if",
+  "form": "-(으)ㄴ들",
+  "roman": "-(eu)ndeul",
+  "meaning": "even if (it would make no difference)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 6,
+  "match": [
+   "-(으)ㄴ들",
+   "-ㄴ들",
+   "-은들",
+   "한들",
+   "인들"
+  ],
+  "intro": "-(으)ㄴ들 (-(eu)ndeul) means \"even if\", with the feeling that doing it would change nothing. You meet it mostly in essays, novels, editorials and proverbs, usually followed by a rhetorical question like 무슨 소용이 있겠어요?",
+  "formation": [
+   {
+    "when": "Verb or adjective stem (vowel)",
+    "rule": "+ ㄴ들",
+    "example": "후회하다 → 후회한들"
+   },
+   {
+    "when": "Verb or adjective stem (consonant)",
+    "rule": "+ 은들",
+    "example": "먹다 → 먹은들, 많다 → 많은들"
+   },
+   {
+    "when": "ㄹ stem",
+    "rule": "drop ㄹ + ㄴ들",
+    "example": "울다 → 운들, 살다 → 산들"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 인들 (or 이라 한들)",
+    "example": "부자 → 부자인들"
+   },
+   {
+    "when": "Quoted statement",
+    "rule": "-다고 한들 / -ㄴ다 한들",
+    "example": "간다고 한들, 안다 한들"
+   }
+  ],
+  "usage": [
+   "A-(으)ㄴ들 B means \"even if A happens, B (it makes no difference)\". The speaker assumes A, then says the result is useless or unchanged. B is almost always a rhetorical question (무슨 소용이 있겠어요?, 달라지겠어요?, 누가 믿겠어?) or a negative statement (소용없다, 달라지지 않는다).",
+   "It often pairs with 아무리 (no matter how), 이제 와서 (at this late point) or question words: 아무리 노력한들, 이제 와서 운들, 누군들, 어딘들. Noun + 인들 also works as a particle meaning \"even\": 누군들 그 마음을 모르겠어요? (Who would not understand that feeling?)",
+   "This is a written and literary pattern. You see it in essays, columns, novels, sayings and formal speeches. In everyday conversation people normally say -아/어 봤자 instead (말해 봤자 안 들어). Using -(으)ㄴ들 in casual talk is possible but sounds bookish or dramatic, sometimes on purpose for emphasis.",
+   "Because it is hypothetical, the A clause is usually plain present form. For a past situation that did not happen, Korean uses a different pattern, -았/었던들 (\"if only it had\").",
+   "On TOPIK II it appears in the upper level reading and grammar questions. In \"choose the similar expression\" questions it is paired with -아/어 봤자, -(으)ㄹ지라도 and -더라도, and the right answer is usually -아/어 봤자 because both carry the \"no use\" meaning."
+  ],
+  "examples": [
+   {
+    "context": "Comforting someone (polite)",
+    "chips": [
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "후회한",
+       "g": "regret",
+       "base": "후회하다"
+      },
+      {
+       "t": "들",
+       "g": "even if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "무슨",
+       "g": "what"
+      }
+     ],
+     [
+      {
+       "t": "소용",
+       "g": "use"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있겠어요?",
+       "g": "would there be (polite)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "What use would it be to regret it now?"
+   },
+   {
+    "context": "Essay on values (written)",
+    "chips": [
+     [
+      {
+       "t": "아무리",
+       "g": "no matter how"
+      }
+     ],
+     [
+      {
+       "t": "돈",
+       "g": "money"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많",
+       "g": "be a lot",
+       "base": "많다"
+      },
+      {
+       "t": "은들",
+       "g": "even if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "건강",
+       "g": "health"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "잃",
+       "g": "lose",
+       "base": "잃다"
+      },
+      {
+       "t": "으면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "무슨",
+       "g": "what"
+      }
+     ],
+     [
+      {
+       "t": "의미",
+       "g": "meaning"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있겠는가",
+       "g": "would there be (written question)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "No matter how much money you have, what does it mean if you lose your health?"
+   },
+   {
+    "context": "Venting to a friend (casual, a bit dramatic)",
+    "chips": [
+     [
+      {
+       "t": "내",
+       "g": "I"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말한",
+       "g": "say",
+       "base": "말하다"
+      },
+      {
+       "t": "들",
+       "g": "even if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "걔",
+       "g": "they (that person)"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "듣겠어?",
+       "g": "would listen (casual)",
+       "base": "듣다"
+      }
+     ]
+    ],
+    "en": "Even if I told them, would they listen?"
+   },
+   {
+    "context": "Line from a novel",
+    "chips": [
+     [
+      {
+       "t": "이제",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "와서",
+       "g": "(at this point)",
+       "base": "오다"
+      }
+     ],
+     [
+      {
+       "t": "운",
+       "g": "cry",
+       "base": "울다"
+      },
+      {
+       "t": "들",
+       "g": "even if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "떠난",
+       "g": "who left",
+       "base": "떠나다"
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "돌아오겠니?",
+       "g": "would come back?",
+       "base": "돌아오다"
+      }
+     ]
+    ],
+    "en": "Even if you cry now, will the one who left come back?"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-아/어 봤자",
+    "note": "Same \"it's no use\" meaning, but conversational. 말해 봤자 소용없어 is what people say; 말한들 소용없다 is how it would be written."
+   },
+   {
+    "form": "-더라도 / -(으)ㄹ지라도",
+    "note": "Plain concession (\"even if\") without the built-in sense that the action is pointless. The second clause can be a command or plan: 비가 오더라도 가세요."
+   },
+   {
+    "form": "-았/었던들",
+    "note": "Counterfactual past: \"if only it had\". 조금만 일찍 왔던들 만났을 텐데 (If you had come a little earlier, you would have met them)."
+   },
+   {
+    "form": "-(으)ㄹ지언정",
+    "note": "\"Even if (I have to), I will not\": it shows determination, while -(으)ㄴ들 shows futility."
+   }
+  ],
+  "mistakes": [
+   "Ending with a command or suggestion: 후회한들 다시 해 보세요 sounds wrong. The second clause should say it is useless or ask a rhetorical question.",
+   "Writing 먹ㄴ들 or 많ㄴ들. Consonant stems take 은들: 먹은들, 많은들.",
+   "Using it in ordinary friendly chat where -아/어 봤자 is the natural choice. It is not wrong, just noticeably literary."
+  ],
+  "related": [
+   "a-bwatja-no-use",
+   "deorado-even-if",
+   "eul-jieonjeong-even-if",
+   "eulmangjeong-even-if",
+   "ado-eodo-even-if",
+   "euna-mana-no-point"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄴ들 and -아/어 봤자?",
+    "a": "The meaning is very close: both say the action would not help. -아/어 봤자 is the everyday spoken form, while -(으)ㄴ들 belongs to writing, literature and formal or dramatic speech."
+   },
+   {
+    "q": "What does 누군들 or 어딘들 mean?",
+    "a": "It is the noun form 인들 attached to a question word: 누군들 (who, even), 어딘들 (where, even). 누군들 좋아하지 않겠어요? means \"Who wouldn't like it?\""
+   },
+   {
+    "q": "Can the second clause be a normal statement?",
+    "a": "Yes, if it is negative or says nothing changes: 지금 간들 늦었다 (Even if we go now, it's too late). A neutral plan or request does not fit."
+   }
+  ]
+ },
+ {
+  "slug": "eul-teogi-eopda-no-way",
+  "form": "-(으)ㄹ 턱이 없다",
+  "roman": "-(eu)l teogi eopda",
+  "meaning": "there is no way that",
+  "category": "expressing",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-(으)ㄹ 턱이 없다",
+   "-ㄹ 턱이 없다",
+   "-을 턱이 없다",
+   "-(으)ㄹ 턱이 있나",
+   "턱이 없어요"
+  ],
+  "intro": "-(으)ㄹ 턱이 없다 (-(eu)l teogi eopda) means \"there is no way that\" or \"it can't be that\". 턱 means grounds or reason, so the speaker is saying there is no reason for something to be true. You hear it in conversation and read it in novels, especially in dialogue and narration.",
+  "formation": [
+   {
+    "when": "Verb or adjective stem (vowel)",
+    "rule": "+ ㄹ 턱이 없다",
+    "example": "알다 → 알 턱이 없다, 오다 → 올 턱이 없다"
+   },
+   {
+    "when": "Verb or adjective stem (consonant)",
+    "rule": "+ 을 턱이 없다",
+    "example": "먹다 → 먹을 턱이 없다, 좋다 → 좋을 턱이 없다"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 일 턱이 없다",
+    "example": "학생 → 학생일 턱이 없다"
+   },
+   {
+    "when": "Past",
+    "rule": "-았/었을 턱이 없다",
+    "example": "실수하다 → 실수했을 턱이 없다"
+   },
+   {
+    "when": "Rhetorical question",
+    "rule": "-(으)ㄹ 턱이 있나 / 있겠어요?",
+    "example": "그럴 턱이 있나?"
+   }
+  ],
+  "usage": [
+   "Use it when you are sure something is not or cannot be true, based on what you know: 그 사람이 거짓말을 할 턱이 없어요 (There's no way they would lie). It expresses the speaker's judgment, not physical ability.",
+   "It works with verbs, adjectives and 이다, and with the past: 벌써 도착했을 턱이 없다 (They can't have arrived already). The same idea is often turned into a rhetorical question with 있다: 그럴 턱이 있나? (How could that be?).",
+   "Compared with -(으)ㄹ 리가 없다, it sounds more colloquial and emphatic, sometimes a little old-fashioned or blunt. It shows up in everyday speech among friends and in fiction. In news reports and formal writing, -(으)ㄹ 리가 없다 or the written -(으)ㄹ 리 만무하다 is more common.",
+   "On TOPIK II it appears in \"choose the expression with a similar meaning\" questions, where the answer is almost always -(으)ㄹ 리가 없다. Wrong options are typically -(으)ㄹ 수밖에 없다 (have no choice but) or -(으)ㄹ 뻔하다 (almost), so check whether the sentence is about impossibility or necessity."
+  ],
+  "examples": [
+   {
+    "context": "Talking about someone forgetful (casual)",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "that"
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내",
+       "g": "my"
+      }
+     ],
+     [
+      {
+       "t": "생일",
+       "g": "birthday"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "기억할",
+       "g": "remember",
+       "base": "기억하다"
+      }
+     ],
+     [
+      {
+       "t": "턱",
+       "g": "way, grounds",
+       "p": true
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없지",
+       "g": "there isn't, of course",
+       "base": "없다"
+      }
+     ]
+    ],
+    "en": "There's no way they'd remember my birthday"
+   },
+   {
+    "context": "Rhetorical question to a friend",
+    "chips": [
+     [
+      {
+       "t": "연습",
+       "g": "practice"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하나도",
+       "g": "at all"
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "했",
+       "g": "did",
+       "base": "하다"
+      },
+      {
+       "t": "는데",
+       "g": "but",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "잘할",
+       "g": "do well",
+       "base": "잘하다"
+      }
+     ],
+     [
+      {
+       "t": "턱",
+       "g": "way, grounds",
+       "p": true
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있나?",
+       "g": "is there? (rhetorical)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "You didn't practice at all, so how could you do well?"
+   },
+   {
+    "context": "Defending a coworker (polite)",
+    "chips": [
+     [
+      {
+       "t": "그렇게",
+       "g": "so"
+      }
+     ],
+     [
+      {
+       "t": "꼼꼼한",
+       "g": "meticulous",
+       "base": "꼼꼼하다"
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "실수했을",
+       "g": "would have made a mistake",
+       "base": "실수하다"
+      }
+     ],
+     [
+      {
+       "t": "턱",
+       "g": "way, grounds",
+       "p": true
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없어요",
+       "g": "there is no (polite)",
+       "base": "없다"
+      }
+     ]
+    ],
+    "en": "There's no way someone that careful made a mistake"
+   },
+   {
+    "context": "Narration in a novel",
+    "chips": [
+     [
+      {
+       "t": "가난한",
+       "g": "poor",
+       "base": "가난하다"
+      }
+     ],
+     [
+      {
+       "t": "농부",
+       "g": "farmer"
+      },
+      {
+       "t": "의",
+       "g": "possessive",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아들",
+       "g": "son"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그런",
+       "g": "such"
+      }
+     ],
+     [
+      {
+       "t": "큰돈",
+       "g": "large sum of money"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가지",
+       "g": "have",
+       "base": "가지다"
+      },
+      {
+       "t": "고",
+       "g": "(and)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있을",
+       "g": "be (holding)",
+       "base": "있다"
+      }
+     ],
+     [
+      {
+       "t": "턱",
+       "g": "way, grounds",
+       "p": true
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없었다",
+       "g": "there was no",
+       "base": "없다"
+      }
+     ]
+    ],
+    "en": "There was no way a poor farmer's son could have that kind of money"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄹ 리가 없다",
+    "note": "Near synonym and the one TOPIK pairs with it. 리 is more neutral and fits any register; 턱 is more colloquial and emphatic."
+   },
+   {
+    "form": "-(으)ㄹ 리 만무하다",
+    "note": "Formal written version of the same idea, seen in editorials and reports: 성공할 리 만무하다."
+   },
+   {
+    "form": "-(으)ㄹ 수가 없다",
+    "note": "Means \"cannot (be able to)\", about ability or circumstances, not about whether something is believable."
+   },
+   {
+    "form": "-(으)ㄹ 수밖에 없다",
+    "note": "The opposite direction: \"have no choice but to\", or \"it must be\". A common trap answer."
+   }
+  ],
+  "mistakes": [
+   "Using it for your own ability: 나는 수영할 턱이 없어요 does not mean \"I can't swim\". Use 수영을 못해요.",
+   "Dropping 이 in writing and spacing it as one word. Write 턱이 없다 with a space after the ㄹ form: 알 턱이 없다.",
+   "Using it in a formal report or speech where -(으)ㄹ 리가 없다 would sound more appropriate."
+  ],
+  "related": [
+   "eul-riga-eopda-no-way",
+   "eul-subakke-eopda",
+   "neun-geot-gatda-i-think",
+   "eul-geot-gatda-it-seems"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄹ 턱이 없다 and -(으)ㄹ 리가 없다?",
+    "a": "They mean the same thing. -(으)ㄹ 리가 없다 is the standard choice everywhere; -(으)ㄹ 턱이 없다 is more colloquial and a bit stronger, so it is common in casual speech and fiction."
+   },
+   {
+    "q": "What does 턱 mean here?",
+    "a": "In this pattern 턱 means grounds or reason, so 그럴 턱이 없다 is literally \"there are no grounds for that\". It is not the word for chin, which is spelled the same."
+   }
+  ]
+ },
+ {
+  "slug": "neun-isang-now-that",
+  "form": "-는 이상",
+  "roman": "-neun isang",
+  "meaning": "now that, since (it is so)",
+  "category": "linking",
+  "level": "Advanced",
+  "topik": 5,
+  "match": [
+   "-는 이상",
+   "-(으)ㄴ 이상",
+   "-은 이상",
+   "인 이상",
+   "-지 않는 이상"
+  ],
+  "intro": "-는 이상 (-neun isang) means \"now that\" or \"since it is the case that\", followed by what must or will follow from it. You meet it in formal speech, news, official statements and essays, and also in serious everyday talk such as 시작한 이상 끝까지 해야지.",
+  "formation": [
+   {
+    "when": "Action verb, present",
+    "rule": "+ 는 이상",
+    "example": "하다 → 하는 이상, 다니다 → 다니는 이상"
+   },
+   {
+    "when": "Action verb, completed",
+    "rule": "+ (으)ㄴ 이상",
+    "example": "결정하다 → 결정한 이상, 받다 → 받은 이상"
+   },
+   {
+    "when": "있다 / 없다",
+    "rule": "+ 는 이상",
+    "example": "없다 → 없는 이상"
+   },
+   {
+    "when": "Adjective",
+    "rule": "+ (으)ㄴ 이상",
+    "example": "어렵다 → 상황이 이렇게 어려운 이상"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 인 이상",
+    "example": "학생 → 학생인 이상"
+   }
+  ],
+  "usage": [
+   "A-는 이상 B means \"given that A is a fact, B naturally follows\". A is something already true or decided, and B is an obligation, resolve or inevitable result, so B often ends in -아/어야 하다, -(으)ㄹ 수밖에 없다, -겠다 or -(으)ㄹ 것이다: 약속한 이상 지켜야 한다.",
+   "The completed form -(으)ㄴ 이상 is very common because the trigger is usually something already done: 시작한 이상, 결정한 이상, 서명한 이상. The present -는 이상 is used for ongoing facts: 이 회사에 다니는 이상.",
+   "With a negative it means \"unless\": 특별한 일이 없는 이상 (unless something comes up), 큰 문제가 생기지 않는 이상. This use is very frequent in both speech and writing.",
+   "The tone is firm and formal. It fits news reports, official announcements, speeches, opinion pieces and serious conversations. In light chat, -(으)니까 is more relaxed.",
+   "On TOPIK II it appears in grammar fill-in-the-blank and similar-expression questions. It is often paired with -(으)ㄴ/는 만큼 and -기로 한 이상, and contrasted with -는 한 (as long as), which sets a condition rather than accepting a fact."
+  ],
+  "examples": [
+   {
+    "context": "Encouraging yourself (casual)",
+    "chips": [
+     [
+      {
+       "t": "일단",
+       "g": "once"
+      }
+     ],
+     [
+      {
+       "t": "시작한",
+       "g": "started",
+       "base": "시작하다"
+      }
+     ],
+     [
+      {
+       "t": "이상",
+       "g": "now that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "끝",
+       "g": "end"
+      },
+      {
+       "t": "까지",
+       "g": "until",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "봐야지",
+       "g": "should try (casual)",
+       "base": "보다"
+      }
+     ]
+    ],
+    "en": "Now that I've started, I should see it through to the end"
+   },
+   {
+    "context": "Explaining a contract (formal polite)",
+    "chips": [
+     [
+      {
+       "t": "계약서",
+       "g": "contract"
+      },
+      {
+       "t": "에",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "서명한",
+       "g": "signed",
+       "base": "서명하다"
+      }
+     ],
+     [
+      {
+       "t": "이상",
+       "g": "now that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "계약",
+       "g": "contract"
+      }
+     ],
+     [
+      {
+       "t": "내용",
+       "g": "terms"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "따라야",
+       "g": "must follow",
+       "base": "따르다"
+      }
+     ],
+     [
+      {
+       "t": "합니다",
+       "g": "(must) (formal)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "Once you have signed the contract, you must follow its terms"
+   },
+   {
+    "context": "News report",
+    "chips": [
+     [
+      {
+       "t": "정부",
+       "g": "government"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "피해",
+       "g": "damage"
+      }
+     ],
+     [
+      {
+       "t": "사실",
+       "g": "fact"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "확인된",
+       "g": "confirmed",
+       "base": "확인되다"
+      }
+     ],
+     [
+      {
+       "t": "이상",
+       "g": "now that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "신속하게",
+       "g": "quickly",
+       "base": "신속하다"
+      }
+     ],
+     [
+      {
+       "t": "보상하겠다",
+       "g": "will compensate",
+       "base": "보상하다"
+      },
+      {
+       "t": "고",
+       "g": "(quote)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "밝혔다",
+       "g": "stated",
+       "base": "밝히다"
+      }
+     ]
+    ],
+    "en": "The government said that since the damage has been confirmed, it will compensate quickly"
+   },
+   {
+    "context": "Confirming plans (polite)",
+    "chips": [
+     [
+      {
+       "t": "특별한",
+       "g": "special",
+       "base": "특별하다"
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "thing"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없는",
+       "g": "there isn't",
+       "base": "없다"
+      }
+     ],
+     [
+      {
+       "t": "이상",
+       "g": "unless",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내일",
+       "g": "tomorrow"
+      }
+     ],
+     [
+      {
+       "t": "회의",
+       "g": "meeting"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "참석할게요",
+       "g": "I'll attend",
+       "base": "참석하다"
+      }
+     ]
+    ],
+    "en": "Unless something comes up, I'll attend the meeting tomorrow"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-는 한",
+    "note": "\"As long as\": a condition that keeps holding. 내가 살아 있는 한 (as long as I live). -는 이상 accepts an existing fact; -는 한 sets a condition."
+   },
+   {
+    "form": "-(으)ㄴ/는 만큼",
+    "note": "\"Since, given that\": also a reason, but softer and often with a sense of proportion. 열심히 준비한 만큼 좋은 결과가 있을 거예요."
+   },
+   {
+    "form": "-(으)니까",
+    "note": "General reason. It lacks the \"this is settled, so it must follow\" weight of -는 이상."
+   },
+   {
+    "form": "-기로 한 이상",
+    "note": "A common chunk: \"now that we have decided to\". 가기로 한 이상 준비를 철저히 하자."
+   }
+  ],
+  "mistakes": [
+   "Using it for future plans that are not yet facts: 내일 비가 올 이상 is wrong. The A clause should already be true or decided.",
+   "Following it with a light statement unrelated to obligation or consequence, like 시작한 이상 재미있어요. B should be what must or will follow.",
+   "Writing 학생 이상 instead of 학생인 이상. Nouns need 인."
+  ],
+  "related": [
+   "neun-han-as-long-as",
+   "eumeuro-since-formal",
+   "gi-ttaemune-because",
+   "giro-hada-decide",
+   "eul-subakke-eopda"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -는 이상 and -는 한?",
+    "a": "-는 이상 takes a fact that is already true (now that you have promised, you must keep it). -는 한 sets an ongoing condition (as long as you keep the promise, I'll trust you)."
+   },
+   {
+    "q": "Is -는 이상 used in speech?",
+    "a": "Yes. It sounds firm or serious, so you hear it in meetings, interviews and heart-to-heart talks, and the \"unless\" form 없는 이상 is common in everyday speech too."
+   }
+  ]
+ },
+ {
+  "slug": "eul-mankeum-as-much-as",
+  "form": "-(으)ㄹ 만큼",
+  "roman": "-(eu)l mankeum",
+  "meaning": "as much as, enough to",
+  "category": "linking",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "-(으)ㄹ 만큼",
+   "-ㄹ 만큼",
+   "-을 만큼",
+   "-(으)ㄹ 만큼만"
+  ],
+  "intro": "-(으)ㄹ 만큼 (-(eu)l mankeum) means \"to the extent that\" or \"as much as\". It describes degree (laughed so hard I cried) or amount (take as much as you will eat). You hear it in everyday speech and see it often in writing.",
+  "formation": [
+   {
+    "when": "Verb or adjective stem (vowel)",
+    "rule": "+ ㄹ 만큼",
+    "example": "나다 → 날 만큼, 아프다 → 아플 만큼"
+   },
+   {
+    "when": "Verb or adjective stem (consonant)",
+    "rule": "+ 을 만큼",
+    "example": "먹다 → 먹을 만큼, 좋다 → 좋을 만큼"
+   },
+   {
+    "when": "ㄹ stem",
+    "rule": "+ 만큼 (ㄹ stays)",
+    "example": "놀다 → 놀 만큼, 알다 → 알 만큼"
+   },
+   {
+    "when": "ㅂ irregular",
+    "rule": "ㅂ → 우 + ㄹ 만큼",
+    "example": "춥다 → 추울 만큼"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 만큼 (particle, no space)",
+    "example": "너 → 너만큼, 하늘 → 하늘만큼"
+   }
+  ],
+  "usage": [
+   "Degree: A-(으)ㄹ 만큼 B means B to the point that A. 배가 아플 만큼 웃었다 (I laughed so much my stomach hurt). A shows how strong or extreme B is.",
+   "Amount: it also means \"as much as (needed or possible)\": 먹을 만큼만 담으세요 (Take only as much as you'll eat), 할 수 있을 만큼 해 보자 (Let's do as much as we can).",
+   "The (으)ㄹ form is about degree or amount. Be careful with -(으)ㄴ/는 만큼, which looks similar but often means \"since, because\" or \"in proportion to\": 열심히 한 만큼 결과가 좋을 거예요.",
+   "It works in casual and polite speech and in writing. In written style it often describes how serious something is: 더 이상 미룰 수 없을 만큼 심각하다.",
+   "On TOPIK II, \"choose the similar expression\" questions pair -(으)ㄹ 만큼 with -(으)ㄹ 정도로 and the degree use of -도록 (눈물이 나도록 웃었다). Distractors often include -(으)ㄴ/는 만큼 in its reason meaning."
+  ],
+  "examples": [
+   {
+    "context": "At a buffet (polite)",
+    "chips": [
+     [
+      {
+       "t": "먹을",
+       "g": "eat",
+       "base": "먹다"
+      }
+     ],
+     [
+      {
+       "t": "만큼",
+       "g": "as much as",
+       "p": true
+      },
+      {
+       "t": "만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "덜어",
+       "g": "dish out",
+       "base": "덜다"
+      }
+     ],
+     [
+      {
+       "t": "가세요",
+       "g": "take (please)",
+       "base": "가다"
+      }
+     ]
+    ],
+    "en": "Please only take as much as you'll eat"
+   },
+   {
+    "context": "Telling a friend about a show (casual)",
+    "chips": [
+     [
+      {
+       "t": "눈물",
+       "g": "tears"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "날",
+       "g": "come out",
+       "base": "나다"
+      }
+     ],
+     [
+      {
+       "t": "만큼",
+       "g": "to the point that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "웃었어",
+       "g": "laughed (casual)",
+       "base": "웃다"
+      }
+     ]
+    ],
+    "en": "I laughed so hard I cried"
+   },
+   {
+    "context": "Recommending a movie (polite)",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "that"
+      }
+     ],
+     [
+      {
+       "t": "영화",
+       "g": "movie"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "다시",
+       "g": "again"
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "watch",
+       "base": "보다"
+      },
+      {
+       "t": "고",
+       "g": "(and)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싶을",
+       "g": "want",
+       "base": "싶다"
+      }
+     ],
+     [
+      {
+       "t": "만큼",
+       "g": "enough that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "재미있었어요",
+       "g": "was fun (polite)",
+       "base": "재미있다"
+      }
+     ]
+    ],
+    "en": "That movie was so good I want to watch it again"
+   },
+   {
+    "context": "Newspaper editorial",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "문제",
+       "g": "problem"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "더",
+       "g": "more"
+      }
+     ],
+     [
+      {
+       "t": "이상",
+       "g": "longer"
+      }
+     ],
+     [
+      {
+       "t": "미룰",
+       "g": "postpone",
+       "base": "미루다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없을",
+       "g": "there is no",
+       "base": "없다"
+      }
+     ],
+     [
+      {
+       "t": "만큼",
+       "g": "to the point that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "심각해졌다",
+       "g": "has become serious",
+       "base": "심각해지다"
+      }
+     ]
+    ],
+    "en": "This problem has become so serious that it can no longer be put off"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄹ 정도로",
+    "note": "Almost the same in the degree meaning and the usual TOPIK pair: 눈물이 날 정도로 웃었다 = 눈물이 날 만큼 웃었다."
+   },
+   {
+    "form": "-도록",
+    "note": "In its degree meaning (밤새도록, 목이 쉬도록) it is close too, but only with verbs of action or change."
+   },
+   {
+    "form": "-(으)ㄴ/는 만큼",
+    "note": "Past or present form. Often means \"since, because\" (중요한 만큼 신중해야 한다) or \"in proportion to\" (노력한 만큼)."
+   },
+   {
+    "form": "-(으)ㄹ 지경이다",
+    "note": "\"To the point of (an extreme, usually bad state)\": 미칠 지경이다. Stronger and negative."
+   }
+  ],
+  "mistakes": [
+   "Mixing up the forms: 열심히 공부할 만큼 합격할 거예요 should be 열심히 공부한 만큼 for \"you'll pass in proportion to your effort\".",
+   "Writing the noun particle with a space: 너 만큼 should be 너만큼. After the ㄹ form, keep the space: 먹을 만큼.",
+   "Using it for purpose: 합격할 만큼 공부해요 means \"study enough to pass\", not \"study in order to pass\" (합격하기 위해서)."
+  ],
+  "related": [
+   "eul-jeongdoro",
+   "dorok-so-that",
+   "eul-jigyeongida-to-the-point",
+   "eun-nameoji-so-much-that",
+   "cheoreom-like",
+   "boda-than"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)ㄹ 만큼 and -(으)ㄹ 정도로?",
+    "a": "In the degree meaning they are interchangeable. 만큼 also has the amount use (먹을 만큼만), where 정도 sounds less natural."
+   },
+   {
+    "q": "What is the difference between -(으)ㄹ 만큼 and -(으)ㄴ/는 만큼?",
+    "a": "-(으)ㄹ 만큼 is about degree or amount. -(으)ㄴ/는 만큼 is usually about reason (since) or proportion (as much as you put in)."
+   }
+  ]
+ },
+ {
+  "slug": "daganeun-if-you-keep",
+  "form": "-다가는",
+  "roman": "-daganeun",
+  "meaning": "if you keep (doing), you will",
+  "category": "linking",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "-다가는",
+   "-다간",
+   "-았다가는",
+   "-었다가는",
+   "-했다가는"
+  ],
+  "intro": "-다가는 (-daganeun) means \"if you keep doing this, (something bad) will happen\". It is a warning pattern, common in everyday speech and also used in written warnings about trends, such as in news and essays.",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 다가는",
+    "example": "자다 → 자다가는, 먹다 → 먹다가는"
+   },
+   {
+    "when": "Verb stem, one-time action",
+    "rule": "+ 았/었다가는",
+    "example": "말하다 → 말했다가는, 늦다 → 늦었다가는"
+   },
+   {
+    "when": "Spoken contraction",
+    "rule": "-다간 / -았/었다간",
+    "example": "그러다간, 했다간"
+   }
+  ],
+  "usage": [
+   "A-다가는 B means that if A continues, a bad result B will follow. A is usually a habit or ongoing behavior (매일 늦게 자다가는), often with 이렇게, 그렇게 or 계속.",
+   "With the past form -았/었다가는 it means \"if you do A even once\": 그런 말 했다가는 큰일 나요 (If you say something like that, you'll be in big trouble).",
+   "B is a negative prediction, so it ends in -(으)ㄹ 거예요, -겠다, -(으)ㄹ지도 모르다, -고 말 것이다, or fixed phrases like 큰일 나다. B cannot be a command, request or suggestion.",
+   "In conversation it is very common, often shortened to -다간 (그러다간 감기 걸려). In writing it appears in editorials and reports that warn about a trend: 이대로 가다가는.",
+   "On TOPIK II it is tested in fill-in-the-blank questions with a warning context, and contrasted with -다 보면 (a neutral or positive result of repetition) and -다가 (switching actions). Look for a negative outcome in the second clause."
+  ],
+  "examples": [
+   {
+    "context": "Worried friend (polite)",
+    "chips": [
+     [
+      {
+       "t": "이렇게",
+       "g": "like this"
+      }
+     ],
+     [
+      {
+       "t": "매일",
+       "g": "every day"
+      }
+     ],
+     [
+      {
+       "t": "늦게",
+       "g": "late",
+       "base": "늦다"
+      }
+     ],
+     [
+      {
+       "t": "자",
+       "g": "sleep",
+       "base": "자다"
+      },
+      {
+       "t": "다가는",
+       "g": "if you keep",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "건강",
+       "g": "health"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해칠",
+       "g": "harm",
+       "base": "해치다"
+      }
+     ],
+     [
+      {
+       "t": "거예요",
+       "g": "will (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If you keep going to bed this late every day, you'll ruin your health"
+   },
+   {
+    "context": "Passenger to driver (casual)",
+    "chips": [
+     [
+      {
+       "t": "그렇게",
+       "g": "like that"
+      }
+     ],
+     [
+      {
+       "t": "과속하",
+       "g": "speed",
+       "base": "과속하다"
+      },
+      {
+       "t": "다가는",
+       "g": "if you keep",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사고",
+       "g": "accident"
+      }
+     ],
+     [
+      {
+       "t": "나겠다",
+       "g": "will happen (casual)",
+       "base": "나다"
+      }
+     ]
+    ],
+    "en": "If you keep speeding like that, you're going to crash"
+   },
+   {
+    "context": "Warning a coworker (polite)",
+    "chips": [
+     [
+      {
+       "t": "부장님",
+       "g": "the manager"
+      }
+     ],
+     [
+      {
+       "t": "앞",
+       "g": "front"
+      },
+      {
+       "t": "에서",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그런",
+       "g": "such"
+      }
+     ],
+     [
+      {
+       "t": "말",
+       "g": "words"
+      }
+     ],
+     [
+      {
+       "t": "했",
+       "g": "say",
+       "base": "하다"
+      },
+      {
+       "t": "다가는",
+       "g": "if you (do it)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "큰일",
+       "g": "big trouble"
+      }
+     ],
+     [
+      {
+       "t": "나요",
+       "g": "happens (polite)",
+       "base": "나다"
+      }
+     ]
+    ],
+    "en": "If you say something like that in front of the manager, you'll be in big trouble"
+   },
+   {
+    "context": "Environmental column (written)",
+    "chips": [
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      },
+      {
+       "t": "과",
+       "g": "as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "같은",
+       "g": "same",
+       "base": "같다"
+      }
+     ],
+     [
+      {
+       "t": "속도",
+       "g": "pace"
+      },
+      {
+       "t": "로",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "개발",
+       "g": "development"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "계속되",
+       "g": "continue",
+       "base": "계속되다"
+      },
+      {
+       "t": "다가는",
+       "g": "if it keeps",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "숲",
+       "g": "forest"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "모두",
+       "g": "all"
+      }
+     ],
+     [
+      {
+       "t": "사라지",
+       "g": "disappear",
+       "base": "사라지다"
+      },
+      {
+       "t": "고",
+       "g": "(and)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말",
+       "g": "end up",
+       "base": "말다"
+      }
+     ],
+     [
+      {
+       "t": "것이다",
+       "g": "will (written)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If development continues at the current pace, the forests will all end up disappearing"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-다 보면",
+    "note": "\"If you keep doing, eventually\": the result can be neutral or good. 계속 연습하다 보면 잘하게 될 거예요. -다가는 is for bad results."
+   },
+   {
+    "form": "-다가",
+    "note": "\"While doing, then (switch)\": 가다가 돌아왔어요. Without 는 it is not a warning."
+   },
+   {
+    "form": "-(으)면",
+    "note": "Plain \"if\". 이렇게 자면 건강을 해칠 거예요 is fine but lacks the \"if this continues\" warning tone."
+   }
+  ],
+  "mistakes": [
+   "Ending with a command: 늦게 자다가는 일찍 일어나세요 is wrong. B must be a predicted bad result.",
+   "Using it for a good outcome: 열심히 공부하다가는 합격할 거예요 sounds odd. Use -다 보면.",
+   "For a one-time action, use the past form: \"if you say that (even once)\" is 그런 말을 했다가는, not 하다가는."
+  ],
+  "related": [
+   "daga-while-then",
+   "damyeon-if",
+   "go-malda-end-up",
+   "eul-tende",
+   "eul-ppeonhada-almost"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -다가는 and -다 보면?",
+    "a": "Both mean \"if you keep doing\". -다가는 warns about a bad result; -다 보면 talks about what eventually happens, often something good or neutral."
+   },
+   {
+    "q": "What does 그러다간 mean?",
+    "a": "It is the spoken contraction of 그러다가는, \"if you keep doing that\". 그러다간 감기 걸려 means \"Keep that up and you'll catch a cold\"."
+   }
+  ]
  }
 ]
