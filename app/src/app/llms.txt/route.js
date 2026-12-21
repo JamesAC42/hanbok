@@ -1,4 +1,5 @@
 import { FREE_WEEKLY } from '@/lib/freePlan';
+import { PLAN_PRICES, formatPrice } from '@/lib/plans';
 import { SITE_URL } from '@/lib/seo';
 import { articles } from '@/content/learn';
 import { phrases, phraseHref } from '@/content/phrases';
@@ -31,8 +32,7 @@ export function GET() {
         '',
         '## Pricing',
         `- Free: ${FREE_WEEKLY} sentence breakdowns a week with a free account, and a free try without one. No card needed.`,
-        '- Basic: $4 a month or $40 a year. Unlimited sentence breakdowns, 50 tutor conversations a month, 60 minutes a month of speaking practice.',
-        '- Plus: $10 a month or $99 a year. Everything unlimited, plus text from photos, instant audio and 120 minutes a month of speaking practice.',
+        `- Plus: ${formatPrice(PLAN_PRICES.plus.monthly)} a month or ${formatPrice(PLAN_PRICES.plus.yearly)} a year. Unlimited sentence breakdowns and everything else, plus text from photos, instant audio and 120 minutes a month of speaking practice.`,
         '- Lifetime Plus: $199 once.',
         '- Plus has a 7-day free trial. It needs a card, you pay $0 today, and canceling before day 7 means you pay nothing.',
         '- 30-day money-back guarantee on paid plans.',

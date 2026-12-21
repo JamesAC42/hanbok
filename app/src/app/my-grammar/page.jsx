@@ -124,7 +124,7 @@ const PlanNote = ({ allowance }) => {
                 Free plan: {plural(allowance.quizLeftToday, 'practice question')} left today,
                 {' '}{plural(allowance.lessonsLeftThisWeek, 'lesson')} left this week,
                 {' '}{usage.saves} of {limits.saves} grammar points saved.
-                {' '}<Link href="/pricing">Basic</Link> makes all of it unlimited. Reviewing what you saved is always free.
+                {' '}<Link href="/pricing">Plus</Link> makes all of it unlimited. Reviewing what you saved is always free.
             </span>
         </div>
     );

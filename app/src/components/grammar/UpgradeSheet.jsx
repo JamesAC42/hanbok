@@ -10,19 +10,19 @@ import styles from '@/styles/components/grammar.module.scss';
 const COPY = {
     quiz: {
         title: "That was today's free practice",
-        body: 'Horangi has more questions ready, built from your saved words. Basic unlocks unlimited grammar practice.',
+        body: 'Horangi has more questions ready, built from your saved words. Plus unlocks unlimited grammar practice.',
     },
     lesson: {
         title: "You've used this week's free lessons",
-        body: 'Basic unlocks unlimited Horangi lessons for every grammar point you save.',
+        body: 'Plus unlocks unlimited Horangi lessons for every grammar point you save.',
     },
     save: {
         title: 'Your grammar path is full',
-        body: 'Free accounts keep 20 grammar points. Basic saves as many as you like.',
+        body: 'Free accounts keep 20 grammar points. Plus saves as many as you like.',
     },
     breakdown: {
         title: "You've used this week's free breakdowns",
-        body: 'Basic breaks down as many sentences as you like: every word, the grammar and the audio. It also gives you 60 minutes a month of speaking practice.',
+        body: 'Plus breaks down as many sentences as you like: every word, the grammar and the audio. It also gives you 120 minutes a month of speaking practice.',
         note: 'Your free breakdowns come back on Sunday.',
     },
 };

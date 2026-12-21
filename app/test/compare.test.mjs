@@ -55,7 +55,8 @@ test('comparison copy has no em dashes', () => {
 
 test('Hanbok prices in the comparison table match the plan prices', () => {
     const price = ROWS.find((r) => r.key === 'price').us;
-    assert.ok(price.includes(`$${PLAN_PRICES.basic.monthly} a month`), price);
+    // Basic is no longer sold (BASIC_FOR_SALE), so the table names Plus only.
+    assert.ok(!price.includes('Basic'), price);
     assert.ok(price.includes(`$${PLAN_PRICES.plus.monthly} a month`), price);
     assert.ok(price.includes(`$${PLAN_PRICES.plus.yearly} a year`), price);
 });

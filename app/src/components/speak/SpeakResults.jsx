@@ -9,6 +9,7 @@ import { characterOf } from '@/components/speak/characters';
 import CallSurvey from '@/components/speak/CallSurvey';
 import TranscriptLines from '@/components/speak/TranscriptLines';
 import styles from '@/styles/pages/speakResults.module.scss';
+import { PLAN_PRICES, BASIC_FOR_SALE, formatPrice, perMonthPrice } from '@/lib/plans';
 
 const fmtTime = (s) => `${Math.floor(Math.max(0, s) / 60)}:${String(Math.max(0, Math.round(s)) % 60).padStart(2, '0')}`;
 
@@ -301,7 +302,7 @@ export default function SpeakResults({ result, language, nativeLanguage, tier, a
             {tier < 1 && minutesLeft !== null && (
                 <p className={styles.upsell}>
                     {minutesLeft > 0 ? `${minutesLeft} free ${minutesLeft === 1 ? 'minute' : 'minutes'} left this week. ` : 'That was your free time for this week. '}
-                    <Link href="/pricing" onClick={() => speakEvent('upsell_click', { where: 'result' }, result.sessionId)}>Basic gives you 60 minutes a month for $4.</Link>
+                    <Link href="/pricing" onClick={() => speakEvent('upsell_click', { where: 'result' }, result.sessionId)}>{BASIC_FOR_SALE ? 'Basic gives you 60 minutes a month for $4.' : `Plus gives you 120 minutes a month from ${formatPrice(perMonthPrice(PLAN_PRICES.plus.yearly))}.`}</Link>
                 </p>
             )}
 

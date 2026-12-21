@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { track } from '@/lib/analytics';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { PRICE_IDS, rememberCheckout, startCheckout } from '@/lib/checkout';
-import { PLAN_PRICES } from '@/lib/plans';
+import { PLAN_PRICES, BASIC_FOR_SALE, formatPrice } from '@/lib/plans';
 import { TUTOR_PLAN_LIMITS } from '@/lib/tutorPlans';
 import styles from '@/styles/pages/tutorlanding.module.scss';
 
@@ -44,7 +44,7 @@ export default function TutorPlans({ account = null }) {
     };
 
     return (
-        <div className={styles.plans}>
+        <div className={`${styles.plans} ${BASIC_FOR_SALE ? '' : styles.plansTwo}`}>
             <div className={styles.plan}>
                 {account && <span className={`${styles.planBadge} ${styles.planBadgeMine}`}>Your plan</span>}
                 <h3>Free</h3>
@@ -68,7 +68,7 @@ export default function TutorPlans({ account = null }) {
             <div className={`${styles.plan} ${styles.planHot}`}>
                 {trialDays > 0 && <span className={styles.planBadge}>{trialDays} days free</span>}
                 <h3>Plus</h3>
-                <div className={styles.price}>${PLAN_PRICES.plus.monthly}<small>/month</small></div>
+                <div className={styles.price}>{formatPrice(PLAN_PRICES.plus.monthly)}<small>/month</small></div>
                 <p className={styles.planWho}>For people who ask a lot.</p>
                 <ul>
                     <li>Blank chats about anything</li>
@@ -80,10 +80,11 @@ export default function TutorPlans({ account = null }) {
                     {trialDays > 0 ? `Try Plus free for ${trialDays} days` : 'Get Plus'}
                 </button>
                 {trialDays > 0 && (
-                    <p className={styles.planFine}>Free for {trialDays} days, then ${PLAN_PRICES.plus.monthly} a month. Cancel before then and you pay nothing.</p>
+                    <p className={styles.planFine}>Free for {trialDays} days, then {formatPrice(PLAN_PRICES.plus.monthly)} a month. Cancel before then and you pay nothing.</p>
                 )}
             </div>
 
+            {BASIC_FOR_SALE && (
             <div className={styles.plan}>
                 <h3>Basic</h3>
                 <div className={styles.price}>${PLAN_PRICES.basic.monthly}<small>/month</small></div>
@@ -98,6 +99,7 @@ export default function TutorPlans({ account = null }) {
                     Get Basic
                 </button>
             </div>
+            )}
         </div>
     );
 }

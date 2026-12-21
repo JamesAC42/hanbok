@@ -263,7 +263,7 @@ export const ja = {
         billing: {
             monthly: '月間',
             yearly: '年間',
-            saveUp: '最大18%節約',
+            saveUp: '最大42%節約',
             billedAs: '請求形式',
             annually: '年間'
         },
@@ -493,7 +493,7 @@ export const ja = {
         viewPricing: '料金を見る',
         maybeLater: '後で',
         sentenceAnalysesTitle: '週間の文分析制限に達しました',
-        sentenceAnalysesMessage: `今週の無料文の分析${FREE_WEEKLY}回分をすべて使用しました。月額$4で無制限の分析を利用するか、追加100回分を$1で購入できます。`,
+        sentenceAnalysesMessage: `今週の無料文の分析${FREE_WEEKLY}回分をすべて使用しました。月額$9.99で無制限の分析を利用するか、追加100回分を$1で購入できます。`,
         firstFiveUsedTitle: '週間の文分析使用状況',
         firstFiveUsedMessage: '今週の無料文の分析10回分のうち5回分を使用しました。月額$4で無制限の分析を利用するか、追加100回分を$1で購入できます。',
         fifteenRemainingTitle: '週間の文分析更新',

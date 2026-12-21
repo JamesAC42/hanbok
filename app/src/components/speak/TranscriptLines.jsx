@@ -78,8 +78,8 @@ export default function TranscriptLines({ sessionId, transcript: initial = [], n
                         </p>
                         <p className={styles.pitchText}>
                             {out
-                                ? <>Basic breaks down every line here and anything else you read: every word, the grammar and the audio. It also gives you 60 speaking minutes a month.</>
-                                : <>Tap <b>Break it down</b> on any line to see every word, the grammar and the audio. With Basic it&apos;s unlimited, and you get 60 speaking minutes a month.</>}
+                                ? <>Plus breaks down every line here and anything else you read: every word, the grammar and the audio. It also gives you 120 speaking minutes a month.</>
+                                : <>Tap <b>Break it down</b> on any line to see every word, the grammar and the audio. With Plus it&apos;s unlimited, and you get 120 speaking minutes a month.</>}
                         </p>
                     </div>
                     <Link href="/pricing" className={styles.pitchBtn} onClick={() => speakEvent('upsell_click', { where: `transcript_${from}`, on: !!out }, sessionId)}>

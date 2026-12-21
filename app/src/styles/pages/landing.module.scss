@@ -851,6 +851,13 @@
   gap: 1.25rem;
   max-width: 62rem;
   @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); max-width: 26rem; }
+
+  // Free and Plus only (BASIC_FOR_SALE false)
+  &.planCardsTwo {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 44rem;
+    @media (max-width: 860px) { grid-template-columns: minmax(0, 1fr); max-width: 26rem; }
+  }
 }
 
 .planCard {

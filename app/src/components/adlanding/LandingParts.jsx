@@ -6,6 +6,7 @@ import SignUpLine from '@/components/adlanding/SignUpLine';
 import styles from '@/styles/pages/adlanding.module.scss';
 import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
 import { FREE_WEEKLY } from '@/lib/freePlan';
+import { PLAN_PRICES, formatPrice } from '@/lib/plans';
 
 // Building blocks shared by the ad landing pages (the sentence analyzer pages
 // and the phrase pages). Server components: everything here is in the HTML.
@@ -226,7 +227,7 @@ export function Plans() {
                 </div>
                 <div className={`${styles.plan} ${styles.planHot}`}>
                     <span className={styles.planName}>Plus</span>
-                    <strong>$10<small>/month</small></strong>
+                    <strong>{formatPrice(PLAN_PRICES.plus.monthly)}<small>/month</small></strong>
                     <ul>
                         <li>Unlimited breakdowns</li>
                         <li>Audio for every sentence</li>
@@ -236,7 +237,7 @@ export function Plans() {
                     <span className={styles.planTrial}>Try it free for 7 days</span>
                 </div>
             </div>
-            <p className={styles.plansMore}>Or $99 a year. <Link href="/pricing">See every plan</Link></p>
+            <p className={styles.plansMore}>Or {formatPrice(PLAN_PRICES.plus.yearly)} a year. <Link href="/pricing">See every plan</Link></p>
         </section>
     );
 }

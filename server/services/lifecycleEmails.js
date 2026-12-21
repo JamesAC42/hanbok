@@ -16,6 +16,7 @@
 const crypto = require('crypto');
 const getPreviousSunday = require('../utils/getPreviousSunday');
 const { lineFor } = require('../utils/onboarding');
+const { planPrices } = require('../utils/planPrices');
 
 const SITE_URL = 'https://hanbokstudy.com';
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -189,9 +190,11 @@ const COPY = {
         subject: `You've used this week's ${WEEKLY_FREE_LIMIT} free analyses`,
         intro: `Hi ${name},`,
         paragraphs: [
-            "You've used all ${WEEKLY_FREE_LIMIT} of your free sentence analyses this week. That's a good sign you're studying regularly.",
+            `You've used all ${WEEKLY_FREE_LIMIT} of your free sentence analyses this week. That's a good sign you're studying regularly.`,
             "You have two options. You can wait: your free analyses reset every Sunday, and everything you've saved stays in your Library.",
-            'Or, if you want to keep going now, Basic gives you unlimited analyses. The yearly plan is $40 a year, which works out to about $3.33 a month (or $4 month to month). Plus is $99 a year or $10 a month and adds more audio and grammar practice.',
+            planPrices().basicForSale
+                ? 'Or, if you want to keep going now, Basic gives you unlimited analyses. The yearly plan is $40 a year, which works out to about $3.33 a month (or $4 month to month). Plus is $99 a year or $10 a month and adds more audio and grammar practice.'
+                : `Or, if you want to keep going now, Plus gives you unlimited analyses, audio for every sentence and unlimited grammar practice. It is ${planPrices().plusYearlyLabel} a year, about ${planPrices().plusPerMonthLabel} a month, or ${planPrices().plusMonthlyLabel} month to month.`,
             "Either way is fine. I'd rather you keep learning than feel rushed.",
         ],
         button: { label: 'See plans', path: '/pricing' },
@@ -223,7 +226,9 @@ const COPY = {
             { title: 'Add the Chrome extension.', body: 'Analyze Korean text on any web page without copying and pasting.', link: { label: 'Get the extension', path: '/extension' } },
         ],
         after: [
-            `If you find yourself wanting more than ${WEEKLY_FREE_LIMIT} analyses a week, Basic is $40 a year (about $3.33 a month) for unlimited analyses. No pressure; the free plan is yours to keep.`,
+            planPrices().basicForSale
+                ? `If you find yourself wanting more than ${WEEKLY_FREE_LIMIT} analyses a week, Basic is $40 a year (about $3.33 a month) for unlimited analyses. No pressure; the free plan is yours to keep.`
+                : `If you find yourself wanting more than ${WEEKLY_FREE_LIMIT} analyses a week, Plus is ${planPrices().plusYearlyLabel} a year (about ${planPrices().plusPerMonthLabel} a month) for unlimited analyses. No pressure; the free plan is yours to keep.`,
         ],
         button: { label: 'Open Hanbok', path: '/' },
     }),
@@ -269,8 +274,8 @@ const COPY = {
         intro: `Hi ${name},`,
         paragraphs: [
             usageLine(sentences, words, 'So far on Plus you have'),
-            'After that your account goes back to the free plan: 5 sentence breakdowns a week, limited audio, and 5 minutes of Speak a week.',
-            'To keep Plus, it is $99 a year (about $8.25 a month) or $10 month to month. Basic is $40 a year if you mostly need unlimited breakdowns. You can cancel anytime from your profile.',
+            `After that your account goes back to the free plan: ${WEEKLY_FREE_LIMIT} sentence breakdowns a week, limited audio, and 5 minutes of Speak a week.`,
+            `To keep Plus, it is ${planPrices().plusYearlyLabel} a year (about ${planPrices().plusPerMonthLabel} a month) or ${planPrices().plusMonthlyLabel} month to month.${planPrices().basicForSale ? ' Basic is $40 a year if you mostly need unlimited breakdowns.' : ''} You can cancel anytime from your profile.`,
         ],
         button: { label: 'Keep Plus', path: '/pricing' },
         footer: "You're getting this because you started a free Plus trial on Hanbok.",
@@ -315,9 +320,9 @@ const COPY = {
             `Your free week of Plus is over and your account is back on the free plan. ${usageLine(sentences, words, 'During the trial you')}`,
             'Everything you saved is still in your Library.',
             offer
-                ? `If you want Plus back, here is a thank-you for trying it: ${offerLabel(offer)} a yearly plan. Plus comes to ${offerPrice(99, offer)} ${offer.duration === 'forever' ? 'a year' : 'for your first year'} instead of $99, and Basic to ${offerPrice(40, offer)}. It is applied automatically at checkout and ends ${offerDeadline(offer)}.`
-                : 'If you want Plus back, it is $99 a year (about $8.25 a month) or $10 month to month. Basic is $40 a year for unlimited breakdowns.',
-            ...(monthly ? [`Not ready for a year? Your first month of Plus is ${offerPrice(10, monthly)}, then $10 a month, cancel anytime. That price is yours until ${offerDeadline(monthly)}.`] : []),
+                ? `If you want Plus back, here is a thank-you for trying it: ${offerLabel(offer)} a yearly plan. Plus comes to ${offerPrice(planPrices().plusYearly, offer)} ${offer.duration === 'forever' ? 'a year' : 'for your first year'} instead of ${planPrices().plusYearlyLabel}${planPrices().basicForSale ? `, and Basic to ${offerPrice(40, offer)}` : ''}. It is applied automatically at checkout and ends ${offerDeadline(offer)}.`
+                : `If you want Plus back, it is ${planPrices().plusYearlyLabel} a year (about ${planPrices().plusPerMonthLabel} a month) or ${planPrices().plusMonthlyLabel} month to month.${planPrices().basicForSale ? ' Basic is $40 a year for unlimited breakdowns.' : ''}`,
+            ...(monthly ? [`Not ready for a year? Your first month of Plus is ${offerPrice(planPrices().plusMonthly, monthly)}, then ${planPrices().plusMonthlyLabel} a month, cancel anytime. That price is yours until ${offerDeadline(monthly)}.`] : []),
             'And if something kept you from upgrading, just reply and tell me. I read every reply.',
         ],
         button: { label: offer ? 'Get Plus at the trial price' : 'See plans', path: '/pricing' },
@@ -352,7 +357,9 @@ const COPY = {
             "You can also take a photo of Korean or Japanese text, like a menu or a page of your textbook, and get it broken down. It's the camera button on the Analyze page.",
             trialEligible
                 ? `If ${WEEKLY_FREE_LIMIT} breakdowns a week isn't enough for you, you can try Plus free for 7 days. You add a card, we email you 3 days before the trial ends, and you can cancel from your profile.`
-                : `If ${WEEKLY_FREE_LIMIT} breakdowns a week isn't enough for you, Basic is $40 a year for unlimited breakdowns.`,
+                : planPrices().basicForSale
+                    ? `If ${WEEKLY_FREE_LIMIT} breakdowns a week isn't enough for you, Basic is $40 a year for unlimited breakdowns.`
+                    : `If ${WEEKLY_FREE_LIMIT} breakdowns a week isn't enough for you, Plus is ${planPrices().plusYearlyLabel} a year for unlimited breakdowns.`,
             "And one question, if you have a minute: what would make Hanbok worth paying for? Just reply. One line is plenty, and I read every reply myself.",
         ],
         button: { label: 'Install the app', path: '/app' },

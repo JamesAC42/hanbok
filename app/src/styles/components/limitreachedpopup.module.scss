@@ -282,6 +282,11 @@
     margin-bottom: 1rem;
     text-align: left;
 
+    // Plus only (BASIC_FOR_SALE false)
+    &.plansOne {
+        grid-template-columns: minmax(0, 22rem);
+        justify-content: center;
+    }
 }
 
 .plan {

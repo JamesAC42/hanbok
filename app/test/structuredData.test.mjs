@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { PLAN_FEATURES, PLAN_PRICES } from '../src/lib/plans.js';
+import { PLAN_FEATURES, PLAN_PRICES, BASIC_FOR_SALE } from '../src/lib/plans.js';
 import {
     HOME_DESCRIPTION,
     ORGANIZATION_SAME_AS,
@@ -67,23 +67,20 @@ test('organization sameAs is the footer profiles, in the order TikTok through Gi
     assert.match(footer, /https:\/\/discord\.gg\/EQVvphzctc/);
 });
 
-test('plan offers keep the free price and add Basic and Plus monthly and yearly from plans.js', () => {
+test('plan offers keep the free price and add Plus monthly and yearly from plans.js (Basic no longer sold)', () => {
+    assert.equal(BASIC_FOR_SALE, false);
     const offers = planOffers();
     assert.deepEqual(offers.map((offer) => offer.name), [
         'Free',
-        'Basic monthly',
-        'Basic yearly',
         'Plus monthly',
         'Plus yearly',
     ]);
     assert.deepEqual(offers.map((offer) => offer.price), [
         '0',
-        String(PLAN_PRICES.basic.monthly),
-        String(PLAN_PRICES.basic.yearly),
         String(PLAN_PRICES.plus.monthly),
         String(PLAN_PRICES.plus.yearly),
     ]);
-    assert.deepEqual(offers.map((offer) => offer.price), ['0', '4', '40', '10', '99']);
+    assert.deepEqual(offers.map((offer) => offer.price), ['0', '9.99', '69.99']);
     for (const offer of offers) {
         assert.equal(offer['@type'], 'Offer');
         assert.equal(offer.priceCurrency, 'USD');
@@ -95,16 +92,13 @@ test('plan offers keep the free price and add Basic and Plus monthly and yearly 
     assert.equal(offers[1].priceSpecification.unitCode, 'MON');
     assert.equal(offers[2].priceSpecification.billingDuration, 'P1Y');
     assert.equal(offers[2].priceSpecification.unitCode, 'ANN');
-    assert.equal(offers[4].priceSpecification.price, '99');
+    assert.equal(offers[2].priceSpecification.price, '69.99');
 
     assert.equal(offers[0].description, planFeatureDescription('free'));
-    assert.equal(offers[1].description, planFeatureDescription('basic'));
-    assert.equal(offers[3].description, planFeatureDescription('plus'));
+    assert.equal(offers[1].description, planFeatureDescription('plus'));
     assert.equal(offers[1].description, offers[2].description);
-    assert.equal(offers[3].description, offers[4].description);
     for (const feature of PLAN_FEATURES.free) assert.equal(offers[0].description.includes(feature), true);
-    for (const feature of PLAN_FEATURES.basic) assert.equal(offers[1].description.includes(feature), true);
-    for (const feature of PLAN_FEATURES.plus) assert.equal(offers[3].description.includes(feature), true);
+    for (const feature of PLAN_FEATURES.plus) assert.equal(offers[1].description.includes(feature), true);
 
     const pricingPage = read('src/app/pricing/page.jsx');
     // en.js writes the free limit as ${FREE_WEEKLY}: compare with the number filled in.
