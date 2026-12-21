@@ -2,7 +2,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 process.env.MONGODB_DB = process.env.MONGODB_DB || 'test';
 const { liveSubscriptionFor, previewSwitch, switchPlan } = require('../utils/planSwitch');
-const { duplicateSubscriptions } = require('../controllers/admin/revenue');
+const { duplicateSubscriptions } = require('../utils/duplicateSubscriptions');
 const { clearPriceCache } = require('../utils/stripeTestPrices');
 
 const PLUS_M = 'price_1QtBf2Dv6kE7Gatasq6pq1Tc';
@@ -106,4 +106,14 @@ test('duplicate subscriptions are counted per person by email', () => {
         { id: 'f', customer: 'cus_4' },
     ];
     assert.deepStrictEqual(duplicateSubscriptions(live), { people: 2, extra: 3 });
+});
+
+test('two customers with different emails count as one person when one Hanbok account bought both', () => {
+    const live = [
+        { id: 'a', customer: { id: 'cus_1', email: 'home@x.com' } },
+        { id: 'b', customer: { id: 'cus_2', email: 'work@y.com' } },
+        { id: 'c', customer: { id: 'cus_3', email: 'other@z.com' } },
+    ];
+    assert.deepStrictEqual(duplicateSubscriptions(live), { people: 0, extra: 0 });
+    assert.deepStrictEqual(duplicateSubscriptions(live, new Map([['a', '42'], ['b', '42']])), { people: 1, extra: 1 });
 });

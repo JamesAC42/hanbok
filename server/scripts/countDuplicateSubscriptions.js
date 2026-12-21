@@ -1,24 +1,44 @@
 // Read-only: how many people pay for two or more live subscriptions at once
-// (checkout used to allow a second one, see utils/planSwitch).
+// (checkout used to allow a second one, see utils/planSwitch). Subscriptions
+// are joined when they share a Stripe customer, an email, or a Hanbok account.
+// Also lists yearly plans by the price they renew at.
 //   docker compose exec -T api node scripts/countDuplicateSubscriptions.js
-// Prints counts only. Add --list to also print the emails, to your terminal only.
+// Prints counts only. Add --list to also print emails, to your terminal only.
 require('dotenv').config();
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+const { groupByPerson } = require('../utils/duplicateSubscriptions');
 
 const LIVE = new Set(['active', 'trialing', 'past_due']);
+const dollars = (cents) => `$${((cents || 0) / 100).toFixed(2)}`;
 
 (async () => {
-  const byPerson = new Map();
+  const live = [];
   for await (const sub of stripe.subscriptions.list({ status: 'all', limit: 100, expand: ['data.customer'] })) {
-    if (!LIVE.has(sub.status)) continue;
-    const c = sub.customer;
-    const key = (c && typeof c === 'object' && c.email ? c.email.toLowerCase() : null) || (typeof c === 'string' ? c : c?.id) || sub.id;
-    const row = byPerson.get(key) || [];
-    row.push(`${sub.status}${sub.cancel_at_period_end ? ' (cancelling)' : ''} ${sub.items.data[0]?.price?.recurring?.interval || ''} $${((sub.items.data[0]?.price?.unit_amount || 0) / 100).toFixed(2)}`);
-    byPerson.set(key, row);
+    if (LIVE.has(sub.status)) live.push(sub);
   }
-  const dupes = [...byPerson.entries()].filter(([, subs]) => subs.length > 1);
-  console.log(`Live subscriptions: ${[...byPerson.values()].reduce((n, s) => n + s.length, 0)} across ${byPerson.size} people`);
-  console.log(`People with 2+ live subscriptions: ${dupes.length} (extra subscriptions: ${dupes.reduce((n, [, s]) => n + s.length - 1, 0)})`);
-  if (process.argv.includes('--list')) for (const [who, subs] of dupes) console.log(`  ${who}: ${subs.join(' | ')}`);
+  // Which Hanbok account bought each subscription
+  const userIdBySubscription = new Map();
+  for await (const session of stripe.checkout.sessions.list({ status: 'complete', limit: 100 })) {
+    const subId = typeof session.subscription === 'string' ? session.subscription : session.subscription?.id;
+    if (subId && session.client_reference_id) userIdBySubscription.set(subId, session.client_reference_id);
+  }
+  const groups = groupByPerson(live, userIdBySubscription);
+  const dupes = groups.filter((g) => g.length > 1);
+  console.log(`Live subscriptions: ${live.length}, people: ${groups.length}`);
+  console.log(`People with 2+ live subscriptions: ${dupes.length} (extra subscriptions: ${dupes.reduce((n, g) => n + g.length - 1, 0)})`);
+
+  const yearly = new Map();
+  for (const sub of live) {
+    const price = sub.items.data[0]?.price;
+    if (price?.recurring?.interval !== 'year') continue;
+    const key = `${dollars(price.unit_amount)} a year${sub.cancel_at_period_end ? ' (set to cancel)' : ''}`;
+    yearly.set(key, (yearly.get(key) || 0) + 1);
+  }
+  console.log('Yearly plans by renewal price:', [...yearly.entries()].map(([k, n]) => `${n} at ${k}`).join(', ') || 'none');
+
+  if (process.argv.includes('--list')) {
+    for (const g of dupes) {
+      console.log(`  ${g.map((s) => `${s.customer?.email || s.customer?.id || s.customer} ${s.status}${s.cancel_at_period_end ? ' (cancelling)' : ''} ${dollars(s.items.data[0]?.price?.unit_amount)}/${s.items.data[0]?.price?.recurring?.interval}`).join(' | ')}`);
+    }
+  }
 })().catch((e) => { console.error('FAIL:', e.message); process.exit(1); });

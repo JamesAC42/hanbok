@@ -4,6 +4,7 @@
 const { getDb } = require('../../database');
 const { createTtlCache } = require('../../lib/ttlCache');
 const { livePriceId } = require('../../utils/stripeTestPrices');
+const { duplicateSubscriptions } = require('../../utils/duplicateSubscriptions');
 
 const DAY = 24 * 60 * 60 * 1000;
 const RANGE_DAYS = [7, 30, 90, 365];
@@ -48,21 +49,6 @@ const planOf = (item) => {
     const name = PLAN_BY_PRICE[livePriceId(price)] || price.nickname || 'Other';
     const interval = price.recurring?.interval === 'year' ? 'yearly' : 'monthly';
     return { name, interval };
-};
-
-// People paying for more than one live subscription at once (checkout used to
-// allow a second one; see utils/planSwitch). Grouped by the customer's email,
-// since each checkout could make a new Stripe customer. Counts only.
-const duplicateSubscriptions = (live) => {
-    const byPerson = new Map();
-    for (const sub of live) {
-        const customer = sub.customer;
-        const key = (typeof customer === 'object' && customer?.email ? customer.email.toLowerCase() : null)
-            || (typeof customer === 'string' ? customer : customer?.id) || sub.id;
-        byPerson.set(key, (byPerson.get(key) || 0) + 1);
-    }
-    const counts = [...byPerson.values()].filter((n) => n > 1);
-    return { people: counts.length, extra: counts.reduce((sum, n) => sum + n - 1, 0) };
 };
 
 const subscriptionMonthly = (sub) => (sub.items?.data || []).reduce((sum, item) => sum + monthlyAmount(item), 0);
@@ -409,7 +395,9 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
             trialing: live.filter((sub) => sub.status === 'trialing').length,
             pastDue: live.filter((sub) => sub.status === 'past_due').length,
             cancelling: live.filter((sub) => sub.cancel_at_period_end).length,
-            duplicates: duplicateSubscriptions(live),
+            duplicates: duplicateSubscriptions(live, new Map(live
+                .map((sub) => [sub.id, users?.get(typeof sub.customer === 'string' ? sub.customer : sub.customer?.id)?.userId])
+                .filter(([, userId]) => userId !== undefined && userId !== null))),
             discounted: counted.filter((sub) => value.get(sub) < subscriptionMonthly(sub) - 0.5).length,
             newInRange: subs.filter((sub) => createdIn(sub, from, now)).length,
             newPrev: subs.filter((sub) => createdIn(sub, prevFrom, from)).length,
