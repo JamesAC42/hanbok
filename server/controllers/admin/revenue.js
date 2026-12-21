@@ -50,6 +50,21 @@ const planOf = (item) => {
     return { name, interval };
 };
 
+// People paying for more than one live subscription at once (checkout used to
+// allow a second one; see utils/planSwitch). Grouped by the customer's email,
+// since each checkout could make a new Stripe customer. Counts only.
+const duplicateSubscriptions = (live) => {
+    const byPerson = new Map();
+    for (const sub of live) {
+        const customer = sub.customer;
+        const key = (typeof customer === 'object' && customer?.email ? customer.email.toLowerCase() : null)
+            || (typeof customer === 'string' ? customer : customer?.id) || sub.id;
+        byPerson.set(key, (byPerson.get(key) || 0) + 1);
+    }
+    const counts = [...byPerson.values()].filter((n) => n > 1);
+    return { people: counts.length, extra: counts.reduce((sum, n) => sum + n - 1, 0) };
+};
+
 const subscriptionMonthly = (sub) => (sub.items?.data || []).reduce((sum, item) => sum + monthlyAmount(item), 0);
 
 // A subscription counts toward MRR at time t when it had started, was past any
@@ -394,6 +409,7 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
             trialing: live.filter((sub) => sub.status === 'trialing').length,
             pastDue: live.filter((sub) => sub.status === 'past_due').length,
             cancelling: live.filter((sub) => sub.cancel_at_period_end).length,
+            duplicates: duplicateSubscriptions(live),
             discounted: counted.filter((sub) => value.get(sub) < subscriptionMonthly(sub) - 0.5).length,
             newInRange: subs.filter((sub) => createdIn(sub, from, now)).length,
             newPrev: subs.filter((sub) => createdIn(sub, prevFrom, from)).length,
@@ -506,4 +522,4 @@ const savedWith = (sub, from) => {
     return d ? { at: new Date(d.start * 1000), coupon: couponOf(d) } : null;
 };
 
-module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy, savedWith };
+module.exports = { getRevenue, buildRevenue, summarize, duplicateSubscriptions, monthlyAmount, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy, savedWith };

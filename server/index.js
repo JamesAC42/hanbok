@@ -514,6 +514,8 @@ app.get('/api/progress', isAuthenticated, async (req, res) => {
 
 // Stripe endpoints
 app.post('/api/create-checkout-session', isAuthenticated, createCheckoutSession);
+app.post('/api/subscription/switch-preview', isAuthenticated, (req, res) => require('./controllers/planSwitchRoute').preview(req, res));
+app.post('/api/subscription/switch', isAuthenticated, (req, res) => require('./controllers/planSwitchRoute').change(req, res));
 app.get('/api/checkout-result', isAuthenticated, (req, res) => require('./controllers/checkoutResultRoute')(req, res));
 app.get('/api/pricing/offer', require('./controllers/pricingOffer'));
 app.get('/api/daily-sentence', (req, res) => {

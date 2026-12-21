@@ -1,17 +1,33 @@
 'use client';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import profileStyles from '@/styles/components/profile.module.scss';
 import Link from 'next/link';
 import Dashboard from '@/components/Dashboard';
+import SwitchPlanSheet from '@/components/SwitchPlanSheet';
+import { PRICE_IDS } from '@/lib/checkout';
+import { formatPrice } from '@/lib/plans';
 
 const Profile = () => {
 
     const router = useRouter();
     const { user, isAuthenticated, loading, logout } = useAuth();
     const { t } = useLanguage();
+    // Monthly payers can move to yearly on the same subscription.
+    const [yearly, setYearly] = useState(null);
+    const [switchOpen, setSwitchOpen] = useState(false);
+    const yearlyPrice = user?.tier === 1 ? PRICE_IDS.BASIC_SUBSCRIPTION_YEARLY : user?.tier === 2 ? PRICE_IDS.PLUS_SUBSCRIPTION_YEARLY : null;
+    useEffect(() => {
+        if (loading || !yearlyPrice || user?.lifetime) return;
+        fetch('/api/subscription/switch-preview', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ priceId: yearlyPrice }),
+        }).then((res) => res.json()).then((data) => setYearly(data?.success ? data : null)).catch(() => setYearly(null));
+    }, [loading, yearlyPrice, user?.lifetime]);
 
     const handleLogout = () => {
         logout();
@@ -125,6 +141,13 @@ const Profile = () => {
                             Your free Plus trial ends {new Date(user.plusTrialEndsAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}. Choose a plan on the pricing page to keep Plus after that.
                         </p>
                     )}
+                    {yearly && (
+                        <p className={profileStyles.planText}>
+                            <strong>Pay yearly:</strong> {formatPrice(yearly.to.amount / 100)} a year for {yearly.to.plan}.{' '}
+                            <button type="button" className={profileStyles.switchLink} onClick={() => setSwitchOpen(true)}>Switch to yearly</button>
+                        </p>
+                    )}
+                    {switchOpen && <SwitchPlanSheet priceId={yearlyPrice} from="profile" onClose={() => setSwitchOpen(false)} />}
                     <div className={profileStyles.planLinks}>
                         <Link href="/pricing">{t('profile.tierInfo.moreDetails')} Pricing page</Link>
                         {userNotFree && !onTrial && (!user.lifetime || user.lifetimeOldPlanOpen) && (
