@@ -48,7 +48,8 @@ export default function GrammarIndex() {
                     <p className={styles.dek}>
                         {patterns.length} endings, particles and patterns you hear in dramas and songs, each with how to
                         attach it, when to use it and examples you can tap. New to Korean? Start with the step-by-step{' '}
-                        <Link href="/learn">Learn guides</Link>.
+                        <Link href="/learn">Learn guides</Link>. Studying for the TOPIK? See the{' '}
+                        <Link href="/topik-grammar">TOPIK grammar list by level</Link>.
                     </p>
                 </div>
             </header>
