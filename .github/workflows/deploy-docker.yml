@@ -27,6 +27,9 @@ concurrency:
 permissions:
   contents: read
   packages: write
+  # The deploy job marks the commit it shipped (context deploy/production);
+  # deploy-behind.yml reads that mark.
+  statuses: write
 
 jobs:
   build:
@@ -96,3 +99,13 @@ jobs:
           COMMAND: ${{ needs.build.result == 'success' && format('deploy {0}', needs.build.outputs.sha) || 'rollback' }}
         # authorized_keys pins this key to deploy/compose-entry.sh on the server.
         run: ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" "$COMMAND"
+      - name: Mark the commit as live
+        if: needs.build.result == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ needs.build.outputs.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$SHA" \
+            -f state=success -f context=deploy/production \
+            -f description="Live on production" -f target_url="$RUN_URL" > /dev/null

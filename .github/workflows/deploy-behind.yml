@@ -1,0 +1,45 @@
+name: Deploy behind check
+
+# Opens a GitHub issue labelled deploy-behind when the newest commit on main
+# passed CI more than 30 minutes ago but never went live, and closes it once
+# that commit (or a newer one) is live (.github/scripts/deploy-behind.sh).
+# "Live" means a Deploy (Docker) run marked the commit with the status
+# deploy/production. The metrics thread's hourly check posts any open
+# deploy-behind issue in the project.
+#
+# Why: on Dec 21 2026 PR #334 merged a minute after #335 and its deploy was
+# cancelled in the queue, so production quietly stayed on #335.
+#
+# When: every hour, after every production deploy, and by hand.
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_run:
+    workflows: ['Deploy (Docker)']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  statuses: read
+  issues: write
+
+concurrency:
+  group: deploy-behind
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: vars.DEPLOY_MODE == 'docker'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare main with production
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: bash .github/scripts/deploy-behind.sh
