@@ -8,6 +8,8 @@ Shape of an entry:
 
 - `slug`, `form` ("-잖아(요)"), `roman`, `meaning` (short gloss), `category` (a key of
   `CATEGORIES` in index.js), `level` (Beginner | Intermediate | Advanced)
+- `topik`: the TOPIK level (1-6) the pattern is usually taught and tested at; it
+  puts the page on /topik-grammar and /topik-grammar/level-<n> (content/topik)
 - `match`: spellings an analysis might use for this form ("-잖아", "-잖아요"); analyses
   and saved grammar link here when one matches
 - `intro`, `usage` (paragraphs), `formation` ([{ when, rule, example }])

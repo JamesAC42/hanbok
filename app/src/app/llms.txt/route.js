@@ -10,6 +10,7 @@ import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
 import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
 import { zhSayings, zhSayingHref } from '@/content/chinese-how-to-say';
 import { zhPhrases, zhPhraseHref } from '@/content/chinese-phrases';
+import { TOPIK_LEVELS, itemsAtLevel, topikLevelHref, hasLevelPage } from '@/content/topik';
 import { jaWordLists, jaWordListHref } from '@/content/japanese-words';
 import { competitors, compareHref, ONE_LINER } from '@/content/compare';
 
@@ -89,6 +90,11 @@ export function GET() {
         'Everyday things to say in Mandarin Chinese, each with the casual and polite versions and examples with pinyin.',
         link('All "How to say it in Chinese" pages', '/chinese/how-to-say'),
         ...zhSayings.map((s) => link(`How to say "${s.english}" in Chinese: ${s.answer.zh} (${s.answer.pinyin})`, zhSayingHref(s))),
+        '',
+        '## TOPIK grammar by level',
+        'Korean grammar sorted by TOPIK level, from TOPIK I (levels 1-2) to TOPIK II (levels 3-6), each pattern with rules, look-alikes and examples.',
+        link('TOPIK grammar list (all levels)', '/topik-grammar'),
+        ...TOPIK_LEVELS.filter((l) => hasLevelPage(l.level)).map((l) => link(`TOPIK level ${l.level} grammar (${l.exam}, ${itemsAtLevel(l.level).length} patterns)`, topikLevelHref(l.level))),
         '',
         `## Chinese words explained (${zhPhrases.length} pages)`,
         'What common Chinese words, family terms, C-drama titles and internet slang mean, with usage notes and examples with pinyin.',

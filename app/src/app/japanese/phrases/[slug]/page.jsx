@@ -8,6 +8,7 @@ import Example from '@/components/learn/Example';
 import Mascot from '@/components/Mascot';
 import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
+import SaveWord from '@/components/adlanding/SaveWord';
 import DeckCard from '@/components/phrases/DeckCard';
 import RememberPhrase from '@/components/phrases/RememberPhrase';
 import { phrasePresets, richest, shortest, whyFor, deckWords } from '@/components/phrases/presets';
@@ -130,6 +131,7 @@ export default async function JapanesePhrasePage({ params }) {
                             <p className={al.phraseMeaning}>{p.meaning}</p>
                             <div className={al.phraseMeta}>
                                 <SayIt text={p.ja} lang="ja" translation={p.meaning} source="ja_phrase_page" sentence={shortest(presets)} />
+                                <SaveWord ko={p.ja} en={p.meaning} lang="ja" />
                                 <span className={al.register}>{REGISTER[p.register]}</span>
                             </div>
                         </div>
