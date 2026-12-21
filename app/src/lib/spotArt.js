@@ -18,6 +18,10 @@ export const SPOT_ART = {
         everyday: 'everyday', reaction: 'reaction', people: 'ja-people', love: 'love',
         anime: 'anime', food: 'ja-food',
     },
+    zhPhrases: {
+        everyday: 'everyday', reaction: 'reaction', people: 'people', love: 'love',
+        drama: 'drama', internet: 'internet', food: 'celebrate',
+    },
     jaGrammar: {
         particles: 'ja-particles', forms: 'ja-forms', helpers: 'ja-helpers', linking: 'ja-linking',
         expressing: 'ja-expressing', endings: 'ja-endings',

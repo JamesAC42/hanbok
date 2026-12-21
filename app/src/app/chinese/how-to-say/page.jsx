@@ -50,7 +50,8 @@ export default function ChineseHowToSayIndex() {
                         {zhSayings.length} everyday things to say in Mandarin Chinese, each with the casual and polite version and
                         examples with pinyin you can tap. Learning Korean or Japanese too? See{' '}
                         <Link href="/how-to-say">how to say it in Korean</Link> and{' '}
-                        <Link href="/japanese/how-to-say">how to say it in Japanese</Link>.
+                        <Link href="/japanese/how-to-say">how to say it in Japanese</Link>. Heard a Chinese word and want
+                        to know what it means? See <Link href="/chinese/phrases">Chinese words explained</Link>.
                     </p>
                 </div>
             </header>

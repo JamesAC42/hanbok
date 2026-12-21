@@ -8,6 +8,7 @@ import { jaPatterns, jaPatternHref } from '@/content/japanese-grammar';
 import { jaPhrases, jaPhraseHref } from '@/content/japanese-phrases';
 import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
 import { zhSayings, zhSayingHref } from '@/content/chinese-how-to-say';
+import { zhPhrases, zhPhraseHref } from '@/content/chinese-phrases';
 import { jaWordLists, jaWordListHref } from '@/content/japanese-words';
 import { competitors, compareHref, ONE_LINER } from '@/content/compare';
 
@@ -87,6 +88,11 @@ export function GET() {
         'Everyday things to say in Mandarin Chinese, each with the casual and polite versions and examples with pinyin.',
         link('All "How to say it in Chinese" pages', '/chinese/how-to-say'),
         ...zhSayings.map((s) => link(`How to say "${s.english}" in Chinese: ${s.answer.zh} (${s.answer.pinyin})`, zhSayingHref(s))),
+        '',
+        `## Chinese words explained (${zhPhrases.length} pages)`,
+        'What common Chinese words, family terms, C-drama titles and internet slang mean, with usage notes and examples with pinyin.',
+        link('All Chinese words', '/chinese/phrases'),
+        ...zhPhrases.map((p) => link(`What does ${p.zh} (${p.pinyin}) mean? ${p.meaning}`, zhPhraseHref(p))),
         '',
         `## Japanese word lists (${jaWordLists.length} pages)`,
         'Japanese words by topic with readings and romaji: numbers, counters, dates, time, colors, family, honorifics, slang, and the hiragana and katakana charts.',
