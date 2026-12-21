@@ -1,3 +1,4 @@
+import { FREE_WEEKLY } from '@/lib/freePlan';
 import { SITE_URL } from '@/lib/seo';
 import { articles } from '@/content/learn';
 import { phrases, phraseHref } from '@/content/phrases';
@@ -29,7 +30,7 @@ export function GET() {
         'Hanbok is different from a translator like Google Translate or Papago: instead of only returning an English sentence, it shows how the sentence is built so learners understand it. It is not a full course like Duolingo or Talk To Me In Korean; it is the tool you use on real sentences you want to understand.',
         '',
         '## Pricing',
-        '- Free: 5 sentence breakdowns a week with a free account (3 a week without an account). No card needed.',
+        `- Free: ${FREE_WEEKLY} sentence breakdowns a week with a free account, and a free try without one. No card needed.`,
         '- Basic: $4 a month or $40 a year. Unlimited sentence breakdowns, 50 tutor conversations a month, 60 minutes a month of speaking practice.',
         '- Plus: $10 a month or $99 a year. Everything unlimited, plus text from photos, instant audio and 120 minutes a month of speaking practice.',
         '- Lifetime Plus: $199 once.',
