@@ -258,6 +258,22 @@ $wide: 900px;
     }
 }
 
+.demoPhoto {
+    margin: .7rem 0 0;
+    text-align: center;
+}
+
+// "Or pick a screenshot or photo" under the box (LiveDemo photoFor)
+.demoPhotoButton {
+    @include bp-press(var(--bp-card), var(--foreground), var(--foreground), 3px);
+    border: 2px solid var(--foreground);
+    font-size: .9rem;
+    padding: .7rem 1.1rem;
+    width: 100%;
+
+    @media (min-width: 480px) { width: auto; }
+}
+
 .demoBody {
     transition: opacity .2s ease;
 }

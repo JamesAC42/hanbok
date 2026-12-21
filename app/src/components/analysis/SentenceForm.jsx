@@ -29,6 +29,7 @@ import { sentenceHref } from '@/lib/sentenceLink';
 import { rememberAnonSentence } from '@/lib/anonSentences';
 import { markPastLimit } from '@/lib/pastLimit';
 import { saveWallSentence, takeWallSentence } from '@/lib/wallSentence';
+import { takePendingImage, saveWallImage, takeWallImage } from '@/lib/wallImage';
 import { saveWaitingSentence, clearWaitingSentenceIf } from '@/lib/waitingSentence';
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2MB
@@ -130,6 +131,28 @@ const SentenceForm = ({
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [isAuthenticated]);
 
+    // A photo the wall stopped (signed out), run once they have an account.
+    useEffect(() => {
+        if (!isAuthenticated) return;
+        const image = takeWallImage();
+        if (!image) return;
+        track('wall_image_run', { language });
+        setText('');
+        setImagePreview(image);
+        setAutoRun(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [isAuthenticated]);
+
+    // A photo picked on a landing page (LiveDemo's photo button): run it now.
+    // Signed out, that opens the wall with the photo waiting (handleSubmit).
+    useEffect(() => {
+        const image = takePendingImage();
+        if (!image) return;
+        setText('');
+        setImagePreview(image);
+        setAutoRun(true);
+    }, []);
+
     useEffect(() => {
         // Expose setText function globally so it can be accessed by SentenceAnalyzer
         window.setInputText = setText;
@@ -147,11 +170,11 @@ const SentenceForm = ({
     }, []);
 
     useEffect(() => {
-        if (!autoRun || !text) return;
+        if (!autoRun || (!text && !imagePreview)) return;
         setAutoRun(false);
         handleSubmit({ preventDefault() {} });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [autoRun, text]);
+    }, [autoRun, text, imagePreview]);
 
     // Focus the text input when component mounts
     useEffect(() => {
@@ -386,7 +409,10 @@ const SentenceForm = ({
 
         if (imagePreview && !isAuthenticated) {
             setLoading(false);
-            showLoginRequiredPopup('image-extracts');
+            // Keep the photo through sign-up; the wall shows it and it runs after.
+            const kept = await saveWallImage(imagePreview);
+            track('wall_image_saved', { kept: kept ? 1 : 0 });
+            showLoginRequiredPopup('image-extracts', kept ? { image: imagePreview } : null);
             return;
         }
 
