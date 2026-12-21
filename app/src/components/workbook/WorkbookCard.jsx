@@ -13,7 +13,7 @@ const LAUNCH = 9;
 const FULL = 19;
 const SEPARATELY = 42;
 const ITEMS = [
-    ['K-Drama Korean workbook (70 pages)', 19],
+    ['K-Drama Korean workbook (77 pages)', 19],
     ['Hangul writing practice pack', 9],
     ['90 printable flashcards', 9],
     ["Who's who wall chart", 5],
