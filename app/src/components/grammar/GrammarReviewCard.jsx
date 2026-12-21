@@ -79,7 +79,7 @@ const GrammarReviewCard = ({ card, onRate, disabled }) => {
             {content.quizLimited && (
                 <div className={styles.upsell}>
                     <Tiger pose="head" size={34} label="" />
-                    <span>That was today&apos;s free quiz practice, so this one is a flip card. <Link href="/pricing">Basic</Link> gives you a quiz for every grammar card.</span>
+                    <span>That was today&apos;s free quiz practice, so this one is a flip card. <Link href="/pricing">Plus</Link> gives you a quiz for every grammar card.</span>
                 </div>
             )}
         </div>

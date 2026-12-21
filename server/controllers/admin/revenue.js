@@ -3,6 +3,7 @@
 // five minutes per range and time zone; ?fresh=1 recomputes.
 const { getDb } = require('../../database');
 const { createTtlCache } = require('../../lib/ttlCache');
+const { livePriceId } = require('../../utils/stripeTestPrices');
 
 const DAY = 24 * 60 * 60 * 1000;
 const RANGE_DAYS = [7, 30, 90, 365];
@@ -44,7 +45,7 @@ const monthlyAmount = (item) => {
 
 const planOf = (item) => {
     const price = item.price || {};
-    const name = PLAN_BY_PRICE[price.id] || price.nickname || 'Other';
+    const name = PLAN_BY_PRICE[livePriceId(price)] || price.nickname || 'Other';
     const interval = price.recurring?.interval === 'year' ? 'yearly' : 'monthly';
     return { name, interval };
 };

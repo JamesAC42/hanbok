@@ -9,7 +9,7 @@ import { pricingTabTitle } from '@/lib/pricingTitle';
 import { track } from '@/lib/analytics';
 import { PRICE_IDS, PLAN_BY_PRICE_ID, rememberCheckout } from '@/lib/checkout';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
-import { PLAN_PRICES, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmountLabel, dealDurationLabel, dealEndsLabel, countdownLabel } from '@/lib/plans';
+import { PLAN_PRICES, BASIC_FOR_SALE, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmountLabel, dealDurationLabel, dealEndsLabel, countdownLabel } from '@/lib/plans';
 import ContentPage from '@/components/ContentPage';
 import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
@@ -203,7 +203,7 @@ const Pricing = () => {
 
         const monthlyPrice = pricing.monthly;
         const yearlyTotal = pricing.yearly;
-        const savings = (monthlyPrice * 12) - yearlyTotal;
+        const savings = Math.round(((monthlyPrice * 12) - yearlyTotal) * 100) / 100;
         const discountPercentage = Math.round((savings / (monthlyPrice * 12)) * 100);
 
         return {
@@ -285,7 +285,7 @@ const Pricing = () => {
                             {`${t('pricing.pricing.currency')}${(info.yearlyTotal / 12).toFixed(2)} a month, billed once a year`}
                         </p>
                         <p className={pricingStyles.priceNote}>
-                            {`${t('pricing.badges.save')} ${t('pricing.pricing.currency')}${info.savings}`}
+                            {`${t('pricing.badges.save')} ${t('pricing.pricing.currency')}${formatPrice(info.savings).slice(1)}`}
                         </p>
                     </>
                 )}
@@ -357,7 +357,7 @@ const Pricing = () => {
 
                 {/* Main Subscription Plans */}
                 <section id="pricing-plans" className={pricingStyles.mainPlansSection}>
-                    <div className={pricingStyles.mainPlansContainer}>
+                    <div className={`${pricingStyles.mainPlansContainer} ${BASIC_FOR_SALE ? '' : pricingStyles.twoPlans}`}>
 
                         {/* Free Plan (Anchor) */}
                         <div className={`${pricingStyles.planCard} ${pricingStyles.freePlan}`}>
@@ -430,7 +430,8 @@ const Pricing = () => {
                             </div>
                         </div>
 
-                        {/* Basic Plan */}
+                        {/* Basic Plan: only while it's for sale (BASIC_FOR_SALE) */}
+                        {BASIC_FOR_SALE && (
                         <div className={`${pricingStyles.planCard} ${pricingStyles.basicPlan}`}>
                             <div className={pricingStyles.planHeader}>
                                 <h3 className={pricingStyles.planName}>{t('pricing.plans.basic')}</h3>
@@ -458,6 +459,7 @@ const Pricing = () => {
                                 </p>
                             )}
                         </div>
+                        )}
                     </div>
                 </section>
 

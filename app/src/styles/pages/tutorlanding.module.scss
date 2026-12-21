@@ -816,6 +816,14 @@ $wide: 62rem;
         gap: 1.2rem;
         align-items: stretch;
     }
+
+    // Free and Plus only (BASIC_FOR_SALE false)
+    &.plansTwo {
+        @media (min-width: $wide) {
+            grid-template-columns: repeat(2, minmax(0, 24rem));
+            justify-content: center;
+        }
+    }
 }
 
 .plan {

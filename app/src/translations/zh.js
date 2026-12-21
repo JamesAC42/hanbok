@@ -263,7 +263,7 @@ export const zh = {
         billing: {
             monthly: '月付',
             yearly: '年付',
-            saveUp: '节省高达18%',
+            saveUp: '节省高达42%',
             billedAs: '按',
             annually: '年收费'
         },
@@ -492,7 +492,7 @@ export const zh = {
         viewPricing: '查看价格',
         maybeLater: '稍后再说',
         sentenceAnalysesTitle: '每周句子分析次数已达上限',
-        sentenceAnalysesMessage: `您已用完本周${FREE_WEEKLY}次免费句子分析。每月$4即可获得无限制分析，或$1购买额外100次分析。`,
+        sentenceAnalysesMessage: `您已用完本周${FREE_WEEKLY}次免费句子分析。每月$9.99即可获得无限制分析，或$1购买额外100次分析。`,
         firstFiveUsedTitle: '每周句子分析使用情况',
         firstFiveUsedMessage: '您已使用本周10次免费句子分析中的5次。每月$4即可获得无限制分析，或$1购买额外100次分析。',
         fifteenRemainingTitle: '每周句子分析更新',

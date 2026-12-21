@@ -9,6 +9,7 @@ import { JA_PRESETS } from '@/content/adlanding/presets';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import { getProof } from '@/lib/proof';
 import styles from '@/styles/pages/adlanding.module.scss';
+import { FREE_WEEKLY } from '@/lib/freePlan';
 
 export const revalidate = 900;
 
@@ -47,7 +48,7 @@ const faq = [
     },
     {
         q: 'Is the Japanese sentence analyzer free?',
-        a: 'Yes. You can try a few breakdowns without an account, and a free account gives you 5 a week. Basic and Plus plans give you unlimited breakdowns.',
+        a: `Yes. You can try a breakdown without an account, and a free account gives you ${FREE_WEEKLY} a week. Plus gives you unlimited breakdowns.`,
     },
     {
         q: 'Does it show furigana and romaji?',

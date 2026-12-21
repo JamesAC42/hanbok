@@ -5,6 +5,7 @@ import { startCheckout, PRICE_IDS } from '@/lib/checkout';
 import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/components/sentenceanalyzer/nextsteps.module.scss';
+import { PLAN_PRICES, formatPrice } from '@/lib/plans';
 
 // A quiet, always-there trial offer beside the breakdown, for accounts that
 // can still start the card trial and have run at least 2 breakdowns this
@@ -80,7 +81,7 @@ export default function TrialCard({ where }) {
             <button type="button" className={styles.trialButton} onClick={start} disabled={busy}>
                 {busy ? 'Opening checkout…' : `Try Plus free for ${days} days`}
             </button>
-            <p className={styles.trialFine}>$0 today, then $10 a month from {chargeDate(days)}. Cancel anytime before.</p>
+            <p className={styles.trialFine}>$0 today, then {formatPrice(PLAN_PRICES.plus.monthly)} a month from {chargeDate(days)}. Cancel anytime before.</p>
             <button type="button" className={styles.trialHide} onClick={hide}>Not now</button>
         </section>
     );

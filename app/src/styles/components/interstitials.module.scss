@@ -132,6 +132,12 @@
     gap: 1rem;
     margin: 1.75rem 0 1.5rem;
 
+    // Plus only (BASIC_FOR_SALE false)
+    &.plansOne {
+        grid-template-columns: minmax(0, 24rem);
+        justify-content: center;
+    }
+
     @media (max-width: 640px) {
         grid-template-columns: 1fr;
     }

@@ -7,6 +7,7 @@ import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import al from '@/styles/pages/adlanding.module.scss';
 import s from '@/styles/pages/compare.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
+import { PLAN_PRICES, formatPrice } from '@/lib/plans';
 
 // The comparison hub: every tool learners weigh against Hanbok, grouped by the
 // job it does, with an honest note on where Hanbok fits and where it doesn't.
@@ -38,13 +39,13 @@ const HANBOK = {
     bestFor: 'Understanding the sentences you meet in songs, shows and messages',
     languagesShort: 'Korean, Japanese, Chinese',
     freeShort: `${FREE_WEEKLY} breakdowns a week`,
-    priceShort: '$4/mo (Basic)',
+    priceShort: `${formatPrice(PLAN_PRICES.plus.monthly)}/mo (Plus)`,
 };
 
 const faq = [
     {
         q: 'What is the best app to break down Korean sentences?',
-        a: 'The two tools built for it are Hanbok and Mirinae. Both split a sentence into words, particles and endings and name the grammar. Mirinae is Korean only and adds lessons and a graded reader. Hanbok also does Japanese and Chinese, saves flashcards from each sentence and starts at $4 a month. ChatGPT can do it too if you write the prompt, but the format changes every time.',
+        a: `The two tools built for it are Hanbok and Mirinae. Both split a sentence into words, particles and endings and name the grammar. Mirinae is Korean only and adds lessons and a graded reader. Hanbok also does Japanese and Chinese, saves flashcards from each sentence and Plus is ${formatPrice(PLAN_PRICES.plus.monthly)} a month. ChatGPT can do it too if you write the prompt, but the format changes every time.`,
     },
     {
         q: 'What is the best free tool to understand Japanese sentences?',
@@ -147,7 +148,7 @@ export default function AlternativesPage() {
                                 {k.key === 'analyzer' && (
                                     <article className={`${s.card} ${s.cardUs}`}>
                                         <h4>Hanbok</h4>
-                                        <span className={s.cardMeta}>Korean, Japanese, Chinese · Free plan · Basic $4 a month</span>
+                                        <span className={s.cardMeta}>Korean, Japanese, Chinese · Free plan · Plus {formatPrice(PLAN_PRICES.plus.monthly)} a month</span>
                                         <p>Paste a sentence and see every word, particle and ending explained, the grammar named, a translation and audio. Words become flashcards. It has no subtitle overlay for Netflix and no step-by-step course.</p>
                                         <Link href="/korean-sentence-analyzer">Try the Korean analyzer</Link>
                                         <Link href="/japanese-sentence-analyzer">Try the Japanese analyzer</Link>

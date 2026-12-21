@@ -6,6 +6,10 @@ import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
 import Footer from '@/components/Footer';
 import styles from '@/styles/pages/partners.module.scss';
+import { PLAN_PRICES, formatPrice } from '@/lib/plans';
+
+// 30% of what referred followers pay in their first year, rounded to dollars.
+const earn = (people, yearly) => '$' + Math.round(people * yearly * 0.3).toLocaleString('en-US');
 
 const CONTACT = 'admin@hanbokstudy.com';
 const APPLY_SUBJECT = encodeURIComponent('Hanbok partner program');
@@ -61,8 +65,8 @@ export default function Partners() {
                 <section className={styles.example}>
                     <h2>What it can add up to</h2>
                     <p>
-                        20 followers on Plus yearly ($99) earn you about <strong>$594</strong>. 50 on Basic monthly ($4) earn
-                        about <strong>$720</strong> over their first year.
+                        20 followers on Plus yearly ({formatPrice(PLAN_PRICES.plus.yearly)}) earn you about <strong>{earn(20, PLAN_PRICES.plus.yearly)}</strong>. 50 on Plus monthly ({formatPrice(PLAN_PRICES.plus.monthly)}) earn
+                        about <strong>{earn(50, PLAN_PRICES.plus.monthly * 12)}</strong> over their first year.
                     </p>
                 </section>
 

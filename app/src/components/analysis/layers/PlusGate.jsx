@@ -8,6 +8,7 @@ import { startCheckout, PRICE_IDS } from '@/lib/checkout';
 import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import styles from '@/styles/components/sentenceanalyzer/layers.module.scss';
+import { PLAN_PRICES, formatPrice } from '@/lib/plans';
 
 const PLAN_NAMES = ['free', 'basic', 'plus'];
 
@@ -75,7 +76,7 @@ const PlusGate = ({ layer, title, children, auto = false, variant = 'lock' }) =>
                         <button type="button" className={styles.gateButton} onClick={startTrial} disabled={busy}>
                             {busy ? 'Opening checkout…' : `Try Plus free for ${trialDays} days`}
                         </button>
-                        <small>$0 today, then $10 a month from {chargeDate(trialDays)}. Cancel anytime before.</small>
+                        <small>$0 today, then {formatPrice(PLAN_PRICES.plus.monthly)} a month from {chargeDate(trialDays)}. Cancel anytime before.</small>
                     </>
                 )}
                 {action === 'pricing' && (

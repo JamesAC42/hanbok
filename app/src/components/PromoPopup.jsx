@@ -1,6 +1,7 @@
 'use client';
 import { useLanguage } from '@/contexts/LanguageContext';
 import styles from '@/styles/components/popups/promoPopup.module.scss';
+import { PLAN_PRICES, BASIC_FOR_SALE, formatPrice, perMonthPrice } from '@/lib/plans';
 import Mascot from '@/components/Mascot';
 
 const BENEFITS = [
@@ -54,7 +55,7 @@ const PromoPopup = ({ onClose }) => {
 
                     <div className={styles.pricing}>
                         <div className={styles.startingPrice}>
-                            Starting at <span className={styles.price}>$4/month</span>
+                            Starting at <span className={styles.price}>{formatPrice(perMonthPrice(PLAN_PRICES[BASIC_FOR_SALE ? 'basic' : 'plus'].yearly))}/month</span>
                         </div>
                     </div>
 

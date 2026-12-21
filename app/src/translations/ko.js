@@ -263,7 +263,7 @@ export const ko = {
         billing: {
             monthly: '월간',
             yearly: '연간',
-            saveUp: '최대 18% 절약',
+            saveUp: '최대 42% 절약',
             billedAs: '청구 방식',
             annually: '연간'
         },
@@ -490,7 +490,7 @@ export const ko = {
         viewPricing: '요금제 보기',
         maybeLater: '나중에',
         sentenceAnalysesTitle: '주간 문장 분석 한도 도달',
-        sentenceAnalysesMessage: `이번 주 무료 문장 분석 ${FREE_WEEKLY}회를 모두 사용하셨습니다. 월 $4에 무제한 분석을 받으시거나, 추가 100회 분석을 $1에 구매하실 수 있습니다.`,
+        sentenceAnalysesMessage: `이번 주 무료 문장 분석 ${FREE_WEEKLY}회를 모두 사용하셨습니다. 월 $9.99에 무제한 분석을 받으시거나, 추가 100회 분석을 $1에 구매하실 수 있습니다.`,
         firstFiveUsedTitle: '주간 문장 분석 사용량',
         firstFiveUsedMessage: '이번 주 무료 문장 분석 10회 중 5회를 사용하셨습니다. 월 $4에 무제한 분석을 받으시거나, 추가 100회 분석을 $1에 구매하실 수 있습니다.',
         fifteenRemainingTitle: '주간 문장 분석 업데이트',

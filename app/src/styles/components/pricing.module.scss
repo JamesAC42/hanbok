@@ -179,6 +179,18 @@
         margin: 0 auto;
         gap: 1.75rem;
     }
+
+    // Free and Plus only (BASIC_FOR_SALE false in lib/plans.js)
+    &.twoPlans {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        max-width: 54rem;
+        margin: 0 auto;
+
+        @media screen and (max-width: 1100px) {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 30rem;
+        }
+    }
 }
 
 .planCard {

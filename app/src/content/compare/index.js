@@ -1,4 +1,10 @@
 import { FREE_WEEKLY } from '../../lib/freePlan.js';
+import { PLAN_PRICES, formatPrice, perMonthPrice } from '../../lib/plans.js';
+
+// Hanbok's own prices, from the same list the pricing page uses.
+const PLUS_M = formatPrice(PLAN_PRICES.plus.monthly);
+const PLUS_Y = formatPrice(PLAN_PRICES.plus.yearly);
+const PLUS_PM = formatPrice(perMonthPrice(PLAN_PRICES.plus.yearly));
 
 // Comparison pages: /vs/<slug> for each tool learners weigh against Hanbok, and
 // the /alternatives hub. Chosen from what ChatGPT and Gemini name when learners
@@ -33,7 +39,7 @@ export const ROWS = [
     { key: 'course', label: 'Lessons', us: 'Short guides and grammar practice, but no step-by-step course' },
     { key: 'platforms', label: 'Where it runs', us: 'Web, a phone app you install from the browser, Chrome extension' },
     { key: 'free', label: 'Free plan', us: `${FREE_WEEKLY} breakdowns a week, flashcards and song lyrics` },
-    { key: 'price', label: 'Paid plans', us: 'Basic $4 a month, Plus $10 a month or $99 a year, Lifetime Plus $199' },
+    { key: 'price', label: 'Paid plans', us: `Plus ${PLUS_M} a month or ${PLUS_Y} a year, Lifetime Plus $199` },
 ];
 
 export const competitors = [
@@ -53,7 +59,7 @@ export const competitors = [
             description: 'Both break down Korean sentences. Pick Mirinae for Korean lessons and a graded reader. Pick Hanbok for Japanese too, flashcards, a tutor and a lower price.',
         },
         h1: 'Hanbok vs Mirinae: which Korean sentence analyzer should you use?',
-        lead: 'Both break a Korean sentence into words, particles and endings, and name the grammar. Pick Mirinae if you only study Korean and want its lessons and graded reader. Pick Hanbok if you also study Japanese, want every sentence turned into flashcards, or want unlimited use for $4 a month.',
+        lead: `Both break a Korean sentence into words, particles and endings, and name the grammar. Pick Mirinae if you only study Korean and want its lessons and graded reader. Pick Hanbok if you also study Japanese, want every sentence turned into flashcards, or want unlimited use for ${PLUS_PM} a month on a yearly plan.`,
         pickThem: [
             'You only study Korean and want lessons, a grammar library, a graded reader and practice sets in one app',
             'You like seeing how the clauses and phrases of a sentence fit together',
@@ -64,7 +70,7 @@ export const competitors = [
             'You study Japanese or Chinese as well as Korean',
             'You want each word you look up saved as a flashcard with its sentence, and exported to Anki if you like',
             'You want to ask follow-up questions about the sentence on screen',
-            'You want unlimited breakdowns for $4 a month',
+            `You want unlimited breakdowns for ${PLUS_PM} a month on a yearly plan`,
             'You learn from K-pop: popular songs are already broken down line by line',
         ],
         theyWin: [
@@ -77,7 +83,7 @@ export const competitors = [
             'Korean, Japanese and Chinese in one account.',
             'Every saved word becomes a flashcard that keeps its sentence, with Anki export.',
             'Horangi, the AI tutor, answers questions like "why 간 and not 가는?" about the sentence you are reading.',
-            'Unlimited breakdowns cost $4 a month on Basic. Mirinae Pro is $11.99 a month or $99.99 a year.',
+            `Unlimited breakdowns cost ${PLUS_M} a month or ${PLUS_Y} a year on Plus. Mirinae Pro is $11.99 a month or $99.99 a year.`,
         ],
         together: 'They do the same core job, so most people settle on one. If you like Mirinae\'s lessons, Hanbok\'s song breakdowns and flashcards still add something different.',
         rows: {
@@ -96,7 +102,7 @@ export const competitors = [
             price: 'Pro $11.99 a month or $99.99 a year, 7-day trial',
         },
         faq: [
-            { q: 'Is Mirinae free?', a: 'Partly. Mirinae\'s analyzer is free with limited sentence detail. Pro opens full detail, all lessons, listening practice and text from photos for $11.99 a month or $99.99 a year on its website. Hanbok\'s free plan gives 5 full breakdowns a week, and Basic is $4 a month for unlimited.' },
+            { q: 'Is Mirinae free?', a: `Partly. Mirinae\'s analyzer is free with limited sentence detail. Pro opens full detail, all lessons, listening practice and text from photos for $11.99 a month or $99.99 a year on its website. Hanbok's free plan gives ${FREE_WEEKLY} full breakdowns a week, and Plus is ${PLUS_M} a month or ${PLUS_Y} a year for unlimited.` },
             { q: 'Is Hanbok more accurate than Mirinae?', a: 'Both use AI and both make mistakes, mostly with slang, names and very long sentences. If a breakdown looks wrong, check the word in Naver Dictionary, or ask Horangi about it in Hanbok.' },
             { q: 'Does Mirinae do Japanese?', a: 'No. Mirinae is for Korean only. Hanbok breaks down Korean, Japanese and Chinese sentences in the same account.' },
         ],
@@ -197,7 +203,7 @@ export const competitors = [
         pickUs: [
             'You want each sentence explained: every word, particle and ending, with the grammar pattern named',
             'You want to start free. Migaku has no free plan',
-            'You want unlimited breakdowns for $4 a month, against $10',
+            `You want unlimited breakdowns for ${PLUS_Y} a year, against $96`,
             'You read more than you watch: lyrics, webtoons, messages, signs',
             'You want to ask a tutor why a sentence works the way it does',
         ],
@@ -208,7 +214,7 @@ export const competitors = [
             'For Japanese: pitch accent colors, and furigana only on the words you don\'t know.',
         ],
         weWin: [
-            'A free plan, and paid plans from $4 a month. Migaku is $10 a month or $96 a year, with no free plan.',
+            `A free plan, and Plus at ${PLUS_M} a month or ${PLUS_Y} a year. Migaku is $10 a month or $96 a year, with no free plan.`,
             'The breakdown is the main screen: every word, particle and ending marked, the pattern named, a natural translation and audio.',
             'Works on anything you can paste or photograph, on any phone browser, with no Chrome setup.',
             'Horangi, the AI tutor, answers follow-up questions about the sentence.',
@@ -231,7 +237,7 @@ export const competitors = [
         },
         faq: [
             { q: 'Is Migaku worth it for Korean?', a: 'If you watch a lot of Korean shows on a computer and like building flashcard decks, it can be. If you mainly want to understand the sentences you come across, a sentence analyzer does that for less, and Hanbok has a free plan to try first.' },
-            { q: 'Does Migaku have a free plan?', a: `No. Migaku is a paid subscription at $10 a month or $96 a year (its Chrome listing mentions a 10-day trial). Hanbok has a free plan with ${FREE_WEEKLY} breakdowns a week, and Basic is $4 a month.` },
+            { q: 'Does Migaku have a free plan?', a: `No. Migaku is a paid subscription at $10 a month or $96 a year (its Chrome listing mentions a 10-day trial). Hanbok has a free plan with ${FREE_WEEKLY} breakdowns a week, and Plus is ${PLUS_M} a month.` },
             { q: 'Can I use Hanbok and Migaku together?', a: 'Yes. Watch with Migaku and paste any line that confuses you into Hanbok for the full breakdown.' },
         ],
         sources: [
@@ -330,7 +336,7 @@ export const competitors = [
         pickUs: [
             'You want particles, endings and grammar patterns explained in each sentence',
             'You want Korean words saved under their dictionary form, not with particles attached',
-            'You want unlimited use for $4 a month instead of $14.99',
+            `You want unlimited use for ${PLUS_M} a month instead of $14.99`,
             'You want a free plan that does more than save 20 words',
         ],
         theyWin: [
@@ -341,7 +347,7 @@ export const competitors = [
         weWin: [
             'The grammar in each sentence is explained, not only the words.',
             'Korean and Japanese are split into words, particles and endings. LingQ users on Reddit say Korean words get saved with particles attached and Japanese splitting can be off.',
-            'Basic is $4 a month. LingQ Premium is $14.99 a month.',
+            `Plus is ${PLUS_M} a month. LingQ Premium is $14.99 a month.`,
             'Hanbok\'s free plan includes 5 full breakdowns a week. LingQ\'s free plan stops at 20 saved words.',
         ],
         together: 'Read in LingQ, and paste the sentence you can\'t untangle into Hanbok.',
@@ -362,7 +368,7 @@ export const competitors = [
         },
         faq: [
             { q: 'Is LingQ good for Korean?', a: 'It is good for reading a lot with audio. Korean learners on Reddit point out that it saves words as they appear in the text, with particles and endings attached, so the same word can show up many times. A sentence analyzer gives you the dictionary form and explains the endings.' },
-            { q: 'Does LingQ have a free plan?', a: 'Yes, but it stops at 20 saved words and 5 imported lessons. Premium is $14.99 a month. Hanbok\'s free plan gives 5 full breakdowns a week, and Basic is $4 a month.' },
+            { q: 'Does LingQ have a free plan?', a: `Yes, but it stops at 20 saved words and 5 imported lessons. Premium is $14.99 a month. Hanbok's free plan gives ${FREE_WEEKLY} full breakdowns a week, and Plus is ${PLUS_M} a month.` },
         ],
         sources: [
             { label: 'LingQ: Korean', url: 'https://www.lingq.com/en/learn-korean-online/' },
@@ -484,7 +490,7 @@ export const competitors = [
         },
         faq: [
             { q: 'Why can\'t I find a Korean word in the dictionary?', a: 'It is probably conjugated or has a particle attached, like 갔어요 for 가다 (to go). Paste the whole sentence into Hanbok and it gives each word\'s dictionary form, which you can then look up in Naver.' },
-            { q: 'Is Naver Dictionary free?', a: `Yes. The website and the phone app are free, with ads. Hanbok has a free plan of ${FREE_WEEKLY} sentence breakdowns a week, and Basic is $4 a month for unlimited breakdowns.` },
+            { q: 'Is Naver Dictionary free?', a: `Yes. The website and the phone app are free, with ads. Hanbok has a free plan of ${FREE_WEEKLY} sentence breakdowns a week, and Plus is ${PLUS_M} a month for unlimited breakdowns.` },
         ],
         sources: [
             { label: 'Naver Dictionary (Korean-English)', url: 'https://en.dict.naver.com/' },
@@ -526,7 +532,7 @@ export const competitors = [
         ],
         weWin: [
             'A full breakdown of the sentence: every word, particle and ending, the pattern named, a translation and audio.',
-            'A free plan, and Basic for $4 a month.',
+            `A free plan, and Plus for ${PLUS_M} a month.`,
             'Japanese and Chinese in the same account, and a tutor to ask why.',
         ],
         together: 'Kimchi Reader suits learners who already know Hangul and basic grammar. Hanbok helps most when a sentence still doesn\'t make sense after a lookup.',
@@ -547,7 +553,7 @@ export const competitors = [
         },
         faq: [
             { q: 'Is Kimchi Reader good for beginners?', a: 'It works best once you know Hangul and some basic grammar, because it explains words in context rather than teaching from scratch. If you are newer, a sentence analyzer that explains every piece of a sentence is an easier start.' },
-            { q: 'How much does Kimchi Reader cost?', a: `It has a 7-day trial with no card, then costs €12 a month, €99 a year or €249 for 3 years. Hanbok has a free plan of ${FREE_WEEKLY} sentence breakdowns a week, and Basic is $4 a month.` },
+            { q: 'How much does Kimchi Reader cost?', a: `It has a 7-day trial with no card, then costs €12 a month, €99 a year or €249 for 3 years. Hanbok has a free plan of ${FREE_WEEKLY} sentence breakdowns a week, and Plus is ${PLUS_M} a month.` },
         ],
         sources: [
             { label: 'Kimchi Reader', url: 'https://kimchi-reader.app/' },

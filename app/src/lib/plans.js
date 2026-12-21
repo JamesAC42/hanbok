@@ -1,15 +1,24 @@
 import { FREE_WEEKLY } from './freePlan.js';
 // List prices in USD, shared by the pricing page and the plans popup.
+// Since the Dec 2026 growth plan new buyers get Plus only, at $9.99 a month or
+// $69.99 a year (server flag NEW_PLUS_PRICES: change both together). Basic
+// stays here for the people who already have it; it isn't sold any more.
 export const PLAN_PRICES = {
     basic: {
         monthly: 4,
-        yearly: 40, // $3/month billed yearly - 25% discount
+        yearly: 40,
     },
     plus: {
-        monthly: 10,
-        yearly: 99, // $8/month billed yearly - 20% discount
+        monthly: 9.99,
+        yearly: 69.99, // $5.83/month billed yearly, 42% off monthly
     }
 };
+
+// false: the pricing page, popups and copy offer Plus only.
+export const BASIC_FOR_SALE = false;
+
+// "$5.83": a yearly price spread over 12 months.
+export const perMonthPrice = (yearly) => Math.round((yearly / 12) * 100) / 100;
 
 // English feature lines the pricing page shows, in the same order as each
 // plan's list. Grammar and Speak are the fallbacks in pricing/page.jsx

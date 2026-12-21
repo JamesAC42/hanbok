@@ -3,13 +3,13 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { track } from '@/lib/analytics';
 import Mascot from '@/components/Mascot';
-import { PLAN_PRICES, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmountLabel, dealDurationLabel, dealEndsLabel } from '@/lib/plans';
+import { PLAN_PRICES, BASIC_FOR_SALE, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmountLabel, dealDurationLabel, dealEndsLabel } from '@/lib/plans';
 import { startCheckout, PRICE_IDS } from '@/lib/checkout';
 import InterstitialFrame from './InterstitialFrame';
 import styles from '@/styles/components/interstitials.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 
-const PLANS = [
+const ALL_PLANS = [
     {
         key: 'plus',
         name: 'Plus',
@@ -21,6 +21,8 @@ const PLANS = [
         perks: ['Unlimited sentence breakdowns', '50 tutor chats a month', 'Unlimited saved words'],
     },
 ];
+// Plus only since Basic stopped selling (BASIC_FOR_SALE in lib/plans).
+const PLANS = ALL_PLANS.filter((plan) => BASIC_FOR_SALE || plan.key !== 'basic');
 
 // Asked once when someone closes the trial-ended popup without keeping Plus.
 // Saved by server/controllers/trialFeedback.js, shown on the admin Surveys tab.
@@ -119,7 +121,7 @@ const PlansInterstitial = ({ deal, monthly = null, trial, trialEnded = false, on
         ? `Get Plus for ${formatPrice(plusDeal)} ${dealDurationLabel(deal)} instead of ${formatPrice(PLAN_PRICES.plus.yearly)}.`
         : trial
             ? `Try Plus free for ${trial.days} days. Cancel before it ends and you pay nothing.`
-            : `Unlimited breakdowns, flashcards and audio, from ${perMonth(PLAN_PRICES.basic.yearly)} a month on a yearly plan.`;
+            : `Unlimited breakdowns, flashcards and audio, from ${perMonth(PLAN_PRICES[BASIC_FOR_SALE ? 'basic' : 'plus'].yearly)} a month on a yearly plan.`;
     const cta = trialEnded ? 'Keep Plus' : deal ? 'Get the deal' : trial ? 'Try Plus free' : 'See plans';
     const pill = trialEnded
         ? (deal ? 'Trial-end offer' : 'Hanbok Plus')
@@ -139,7 +141,7 @@ const PlansInterstitial = ({ deal, monthly = null, trial, trialEnded = false, on
                 {ends && <p className={styles.ends}>{ends}</p>}
             </div>
 
-            <div className={styles.plans}>
+            <div className={`${styles.plans} ${PLANS.length === 1 ? styles.plansOne : ''}`}>
                 {PLANS.map((plan) => {
                     const list = PLAN_PRICES[plan.key].yearly;
                     const price = deal ? dealYearlyPrice(plan.key, deal) : list;

@@ -14,6 +14,7 @@ import { apiGet, JsonLd } from '@/lib/seo';
 import { HOME_DESCRIPTION, homeJsonLd } from '@/lib/structuredData';
 import { REVIEWS } from '@/lib/reviews';
 import { FREE_WEEKLY } from '@/lib/freePlan';
+import { PLAN_PRICES, BASIC_FOR_SALE, formatPrice, perMonthPrice } from '@/lib/plans';
 
 export const metadata = {
     // absolute: the landing title shouldn't get the "| Hanbok" suffix
@@ -58,7 +59,7 @@ const QUOTES = REVIEWS;
 const FAQ = [
     {
         q: 'Is Hanbok free?',
-        a: `Yes. A free account breaks down ${FREE_WEEKLY} sentences a week and includes flashcards, song lyrics and 5 minutes of Speak a week. New accounts can also try Plus free for 7 days. Paid plans start at $4 a month for unlimited sentences.`,
+        a: `Yes. A free account breaks down ${FREE_WEEKLY} sentences a week and includes flashcards, song lyrics and 5 minutes of Speak a week. New accounts can also try Plus free for 7 days. Plus is ${formatPrice(PLAN_PRICES.plus.monthly)} a month or ${formatPrice(PLAN_PRICES.plus.yearly)} a year for unlimited sentences.`,
     },
     {
         q: 'Which languages can I learn?',
@@ -70,7 +71,7 @@ const FAQ = [
     },
     {
         q: 'What is Speak?',
-        a: 'Speak is live voice practice. You pick an everyday scene, like ordering at a café or taking a taxi, and talk it through out loud with Horang or Sora. It can tell you what to say next, and you can ask for help in English anytime. It is in beta: free accounts get 5 minutes a week, Basic 60 minutes a month and Plus 120.',
+        a: 'Speak is live voice practice. You pick an everyday scene, like ordering at a café or taking a taxi, and talk it through out loud with Horang or Sora. It can tell you what to say next, and you can ask for help in English anytime. It is in beta: free accounts get 5 minutes a week and Plus 120 minutes a month.',
     },
     {
         q: 'Is there a browser extension?',
@@ -280,7 +281,7 @@ export default async function Home() {
                         <h2>Start free. Upgrade when you&apos;re hooked.</h2>
                         <p>The free plan is a real plan, not a trial. New accounts can try Plus free for 7 days.</p>
                     </header>
-                    <div className={styles.planCards}>
+                    <div className={`${styles.planCards} ${BASIC_FOR_SALE ? '' : styles.planCardsTwo}`}>
                         <div className={styles.planCard}>
                             <span className={styles.planName}>Free</span>
                             <strong>$0</strong>
@@ -290,6 +291,7 @@ export default async function Home() {
                                 <li>5 minutes of Speak a week</li>
                             </ul>
                         </div>
+                        {BASIC_FOR_SALE && (
                         <div className={styles.planCard}>
                             <span className={styles.planName}>Basic</span>
                             <strong>$4<small>/month</small></strong>
@@ -299,15 +301,16 @@ export default async function Home() {
                                 <li>50 tutor chats and 60 Speak minutes a month</li>
                             </ul>
                         </div>
+                        )}
                         <div className={`${styles.planCard} ${styles.planCardHot}`}>
                             <span className={styles.planName}>Plus</span>
-                            <strong>$10<small>/month</small></strong>
+                            <strong>{formatPrice(PLAN_PRICES.plus.monthly)}<small>/month</small></strong>
                             <ul>
                                 <li>Everything unlimited, plus audio and photo text</li>
                                 <li>Unlimited grammar lessons and practice</li>
                                 <li>120 Speak minutes a month</li>
                             </ul>
-                            <span className={styles.planTrial}>Free for your first 7 days</span>
+                            <span className={styles.planTrial}>Free for your first 7 days. Or {formatPrice(PLAN_PRICES.plus.yearly)} a year.</span>
                         </div>
                     </div>
                     <div className={styles.center}>

@@ -769,7 +769,7 @@ export default function Library({ initialTab = 'history' }) {
 
     const searchHint = tab === 'history' && tier < 1 && normalizedQuery ? (
       <p className={styles.searchHint}>
-        Searching this page only. <Link href="/pricing" onClick={() => track('layer_upgrade_click', { layer: 'library_search', plan: 'free' })}>Basic and Plus</Link> search every sentence you&apos;ve analyzed, by word or grammar point.
+        Searching this page only. <Link href="/pricing" onClick={() => track('layer_upgrade_click', { layer: 'library_search', plan: 'free' })}>Plus</Link> searches every sentence you&apos;ve analyzed, by word or grammar point.
       </p>
     ) : null;
 

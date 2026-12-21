@@ -3,6 +3,7 @@
 // plus saving, is worth making.
 // FREE_WEEKLY_SENTENCES is set in config/flags.production.env (5 until Dec 2026).
 // The site's copy reads FREE_WEEKLY from app/src/lib/freePlan.js: change both.
+const { planPrices } = require('./planPrices');
 const FREE_WEEKLY_SENTENCES = (() => {
     const value = parseInt(process.env.FREE_WEEKLY_SENTENCES, 10);
     return Number.isNaN(value) || value < 1 ? 5 : value;
@@ -42,7 +43,7 @@ const quotaExceededMessage = (identifierType) => {
     }
     return {
         type: 'rate_limit_exceeded',
-        message: `You've used this week's ${FREE_WEEKLY_SENTENCES} free breakdowns. They come back on Sunday, or get unlimited breakdowns with Basic from $3.33 a month.`,
+        message: `You've used this week's ${FREE_WEEKLY_SENTENCES} free breakdowns. They come back on Sunday, or get unlimited breakdowns with ${planPrices().basicForSale ? `Basic from ${planPrices().basicPerMonthLabel}` : `Plus from ${planPrices().plusPerMonthLabel}`} a month.`,
         remaining: 0
     };
 };
