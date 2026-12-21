@@ -1,4 +1,4 @@
-import { FREE_WEEKLY } from './freePlan';
+import { FREE_WEEKLY } from './freePlan.js';
 // List prices in USD, shared by the pricing page and the plans popup.
 export const PLAN_PRICES = {
     basic: {
