@@ -32,9 +32,36 @@ permissions:
   statuses: write
 
 jobs:
+  # Automatic deploys only: skip a commit that production already includes.
+  # CI runs for two quick merges can finish out of order, and without this
+  # the older commit deployed second and rolled production back (Dec 22 2026:
+  # f10f199 went live, then the older 7a7107b replaced it for 13 minutes).
+  # Runs inside the deploy-production queue, so it sees the latest live mark.
+  # Manual deploys and rollbacks are never skipped.
+  freshness:
+    if: vars.DEPLOY_MODE == 'docker'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      stale: ${{ steps.check.outputs.stale }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ "$EVENT" != workflow_run ]; then echo "stale=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          bash .github/scripts/deploy-freshness.sh "$SHA" >> "$GITHUB_OUTPUT"
+
   build:
+    needs: freshness
     if: >-
-      vars.DEPLOY_MODE == 'docker' && (
+      vars.DEPLOY_MODE == 'docker' && needs.freshness.outputs.stale != 'true' && (
         (github.event_name == 'workflow_dispatch' && inputs.action == 'deploy') ||
         (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'))
     runs-on: ubuntu-latest
