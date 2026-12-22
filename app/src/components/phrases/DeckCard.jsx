@@ -16,6 +16,10 @@ import styles from '@/styles/pages/adlanding.module.scss';
 // in one tap and the deck is saved once the account exists (PendingSaves).
 // words: [{ w, en }], first one is the page's word. title replaces the heading
 // (lyric pages: the song's key words).
+// With a custom title (lyric pages) the front card shows only the first sense:
+// "you (informal, used to ...)" -> "you". Phrase pages are unchanged (under test).
+const shortGloss = (en = '') => en.split(/\s*[(;]/)[0].split(/,\s*/).slice(0, 2).join(', ').trim() || en;
+
 export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_page', spot, title }) {
     const inApp = useInAppBrowser();
     const googleBlocked = useGoogleBlocked();
@@ -60,14 +64,14 @@ export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_pa
     };
 
     return (
-        <div ref={ref} className={styles.deck} data-signup-card="deck">
+        <div ref={ref} className={title ? `${styles.deck} ${styles.deckSong}` : styles.deck} data-signup-card="deck">
             <div className={styles.deckStack} aria-hidden="true">
                 <span className={styles.deckBack2} />
                 <span className={styles.deckBack1} />
                 <span className={styles.deckFront}>
                     <small>Flashcard</small>
                     <b lang={lang}>{words[0].w}</b>
-                    <i>{words[0].en}</i>
+                    <i>{title ? shortGloss(words[0].en) : words[0].en}</i>
                 </span>
             </div>
             <h2 className={styles.deckTitle}>{title || <>Keep <span lang={lang}>{word}</span> and {words.length - 1} words like it</>}</h2>

@@ -2171,6 +2171,18 @@ $split: 1080px;
     i { font-style: normal; font-weight: 700; font-size: .85rem; color: var(--bp-ink2); }
 }
 
+.deckSong .deckFront {
+    // Lyric pages: song words often carry long meanings. Keep them centered,
+    // inside the card, two lines at most.
+    padding: 0 .9rem;
+    text-align: center;
+    i { line-height: 1.25; max-width: 100%; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+}
+.deckSong { text-align: center; }
+.deckSong .deckTitle { font-size: 1.25rem; max-width: 30rem; margin-inline: auto; }
+.deckSong .deckText { max-width: 30rem; margin-inline: auto; }
+.deckSong .deckWords { justify-content: center; }
+
 .deckTitle {
     @include heading;
     font-size: 1.4rem;
