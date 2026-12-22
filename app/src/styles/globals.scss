@@ -71,3 +71,14 @@ body {
     }
   }
 }
+
+// Google Play app: nothing is sold there and nothing points to buying on the
+// website (Play payments policy). ClientLayoutWrapper sets data-play-app.
+html[data-play-app] {
+    a[href^="/pricing"],
+    [data-upsell],
+    p:has(> a[href^="/pricing"]),
+    small:has(> a[href^="/pricing"]) {
+        display: none !important;
+    }
+}

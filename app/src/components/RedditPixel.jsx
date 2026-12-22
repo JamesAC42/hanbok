@@ -2,6 +2,7 @@
 import Script from 'next/script';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
+import { isPlayStoreApp } from '@/lib/pwa';
 
 // Marketing URLs only. Content templates (phrases, how-to-say, grammar,
 // learn, lyrics, Japanese guides) do not load the pixel.
@@ -10,7 +11,10 @@ const ALLOW = new Set(['/', '/pricing', '/about', '/app', '/extension']);
 export default function RedditPixel() {
   const pathname = usePathname() || '';
   const { user } = useAuth();
-  if (!ALLOW.has(pathname)) return null;
+  // Never inside the Google Play app (its Data safety form: nothing shared).
+  // Checked during render (Script renders no markup), so it never loads first.
+  const playApp = typeof window !== 'undefined' && isPlayStoreApp();
+  if (!ALLOW.has(pathname) || playApp) return null;
 
   return (
     <Script id="reddit-pixel">

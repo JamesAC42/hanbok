@@ -96,6 +96,12 @@ const Login = () => {
 
                     {signup ? <RegisterForm showHeardFrom={false} /> : <EmailLoginForm />}
 
+                    {signup && (
+                        <p className={styles.terms}>
+                            By signing up you agree to the <a href="/terms-of-service.html" target="_blank" rel="noreferrer">Terms</a> and <a href="/privacy-policy.html" target="_blank" rel="noreferrer">Privacy Policy</a>.
+                        </p>
+                    )}
+
                     <p className={styles.switch}>
                         {signup ? 'Already have an account? ' : 'New to Hanbok? '}
                         <button type="button" onClick={() => setMode(signup ? 'login' : 'signup')}>

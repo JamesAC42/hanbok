@@ -167,3 +167,14 @@
   text-align: center;
   a { color: var(--bp-read); font-weight: 800; text-decoration: none; &:hover { text-decoration: underline; } }
 }
+
+// "By signing up you agree to the Terms" under the sign-up form.
+.terms {
+  margin: .9rem 0 0;
+  text-align: center;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: var(--bp-ink2);
+
+  a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+}

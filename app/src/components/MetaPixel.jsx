@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { isPrivatePath } from '@/lib/privatePages';
+import { isPlayStoreApp } from '@/lib/pwa';
 
 // Meta (Facebook/Instagram) ads pixel. Off until META_PIXEL_ID is set in
 // server/config/flags.production.env; the ID comes from /api/tracking-config.
@@ -36,7 +37,9 @@ export default function MetaPixel() {
     const ready = useRef(false);
 
     useEffect(() => {
-        if (isPrivatePath(pathname)) return undefined;
+        // Never inside the Google Play app: its Data safety form says nothing
+        // is shared with ad networks there.
+        if (isPrivatePath(pathname) || isPlayStoreApp()) return undefined;
         let cancelled = false;
         const start = () => loadConfig().then(({ metaPixelId }) => {
             if (cancelled || !metaPixelId) return;

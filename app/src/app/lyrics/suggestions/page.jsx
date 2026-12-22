@@ -14,6 +14,7 @@ import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
 
 import Footer from '@/components/Footer';
+import { usePlayStoreApp } from '@/lib/pwa';
 
 const languageOptions = [
   { value: 'ko', label: 'Korean' },
@@ -35,6 +36,9 @@ const Suggestions = () => {
   const Shell = user ? Dashboard : ContentPage;
   const { isAdmin } = useAdmin();
   const { t } = useLanguage();
+  // Inside the Play Store app you can suggest a song, but other people's
+  // suggestions aren't listed (Google Play's user content rules).
+  const playApp = usePlayStoreApp();
   
   const [formData, setFormData] = useState({
     songName: '',
@@ -351,6 +355,7 @@ const Suggestions = () => {
           </div>
           
           {/* Suggestions List */}
+          {!playApp && (
           <div className={styles.suggestionsSection}>
             <div className={styles.sectionHeader}>
               <h2>Community Suggestions</h2>
@@ -479,6 +484,7 @@ const Suggestions = () => {
               </div>
             )}
           </div>
+          )}
         </div>
       </div>
       {isPublic && <Footer />}

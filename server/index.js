@@ -564,6 +564,9 @@ app.post('/api/app-survey', appSurveyLimit, saveAppSurvey);
 // Installing Hanbok as an app: card, install dialog and app launches (lib/pwa.js)
 const appInstallLimit = authLimit({ name: 'app-install', ip: { max: 60, windowSeconds: HOUR } });
 app.post('/api/app-install', appInstallLimit, saveAppInstallEvent);
+// Report an AI breakdown (Google Play's AI-generated content rule).
+const reportLimit = authLimit({ name: 'content-report', ip: { max: 20, windowSeconds: HOUR } });
+app.post('/api/report', reportLimit, (req, res) => require('./controllers/contentReports').saveReport(req, res));
 // "What stopped you from keeping Plus?" from the trial-ended popup
 const trialFeedback = require('./controllers/trialFeedback');
 const trialFeedbackLimit = authLimit({ name: 'trial-feedback', ip: { max: 20, windowSeconds: HOUR } });
@@ -622,6 +625,7 @@ app.get('/api/admin/stats/tutor', isAuthenticated, requireAdmin, adminTutor.getT
 app.get('/api/admin/tutor/conversations/:id', isAuthenticated, requireAdmin, adminTutor.getTutorConversation);
 app.get('/api/admin/stats/app-survey', isAuthenticated, requireAdmin, adminAppSurvey.getAppSurveyStats);
 app.get('/api/admin/stats/app-install', isAuthenticated, requireAdmin, adminAppInstall.getAppInstallStats);
+app.get('/api/admin/reports', isAuthenticated, requireAdmin, (req, res) => require('./controllers/contentReports').listReports(req, res));
 app.get('/api/admin/stats/trial-feedback', isAuthenticated, requireAdmin, trialFeedback.getTrialFeedbackStats);
 // Daily growth snapshot, fetched by the metrics job with METRICS_TOKEN (no login).
 app.get('/api/metrics/snapshot', requireMetricsToken, getSnapshot);

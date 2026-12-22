@@ -13,16 +13,26 @@ import ResumeCheckout from '@/components/ResumeCheckout';
 import WelcomeFirstBreakdown from '@/components/WelcomeFirstBreakdown';
 import CardTrialOffer from '@/components/CardTrialOffer';
 import OnboardingHost from '@/components/onboarding/OnboardingHost';
+import { usePlayStoreApp } from '@/lib/pwa';
 
 function ClientLayoutWrapper({ children }) {
   const pathname = usePathname() || '';
   // Content URLs never mount the strips. Everywhere else they sit in a fixed
   // stack, so a late offer still cannot push the page down.
-  const showPromos = !isIndexableContentPath(pathname);
+  // Nothing is sold inside the Google Play app (Play billing rules), so the
+  // sale and trial strips and the checkout resumer stay off there.
+  const playApp = usePlayStoreApp();
+  const showPromos = !isIndexableContentPath(pathname) && !playApp;
 
   useEffect(() => {
     captureAttribution();
   }, []);
+
+  // Marks the page so globals.scss can hide every link to /pricing and every
+  // [data-upsell] button inside the Play app, wherever they sit.
+  useEffect(() => {
+    if (playApp) document.documentElement.dataset.playApp = '1';
+  }, [playApp]);
 
   return (
     <>
@@ -45,8 +55,8 @@ function ClientLayoutWrapper({ children }) {
       <WelcomeFirstBreakdown />
       {/* First-run plan: three questions, today's lines, keep-a-word nudge, Day 1 */}
       <OnboardingHost />
-      <CardTrialOffer />
-      <ResumeCheckout />
+      {!playApp && <CardTrialOffer />}
+      {!playApp && <ResumeCheckout />}
     </>
   );
 }

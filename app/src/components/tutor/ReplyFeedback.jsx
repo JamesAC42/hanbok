@@ -3,6 +3,7 @@ import { useState } from 'react';
 import styles from '@/styles/components/tutorFeedback.module.scss';
 
 const REASONS = [
+    { id: 'offensive', label: 'Offensive or harmful' },
     { id: 'wrong', label: 'Something was wrong' },
     { id: 'confusing', label: 'Confusing' },
     { id: 'not_answered', label: "Didn't answer my question" },
