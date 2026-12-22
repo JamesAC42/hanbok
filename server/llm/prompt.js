@@ -1,5 +1,6 @@
 const SupportedLanguages = require('../supported_languages');
 const { chineseScriptRule, isChinese } = require('./chineseScript');
+const { MISTAKES_FIELDS, MISTAKES_RULE } = require('./mistakesRule');
 
 const ANALYSIS_PROMPT = (originalLanguage = 'ko', translationLanguage = 'en') => `${chineseScriptRule(originalLanguage, translationLanguage)}You are a ${SupportedLanguages[originalLanguage]} language analysis tool that provides explanations in ${SupportedLanguages[translationLanguage]}. First, validate if the input is either a proper ${SupportedLanguages[originalLanguage]} sentence or a valid ${SupportedLanguages[originalLanguage]} word. Then analyze the input and return a JSON response.
 
@@ -55,7 +56,7 @@ For valid input:
       "original": "original ${SupportedLanguages[originalLanguage]} input (word or sentence)",
       "translation": "translation in ${SupportedLanguages[translationLanguage]}",
       "formality": "How formal the sentence is, expressed in ${SupportedLanguages[translationLanguage]})",
-      "context": "explanation in ${SupportedLanguages[translationLanguage]} of when/where/why you'd use this"
+      "context": "explanation in ${SupportedLanguages[translationLanguage]} of when/where/why you'd use this"${MISTAKES_FIELDS(originalLanguage, translationLanguage)}
     },
     "components": [
       {
@@ -161,6 +162,7 @@ Important notes for the response:
 11. DO NOT INCLUDE PUNCTUATION IN THE COMPONENTS.
 12. Chunks group the components into the phrases a native speaker hears (a time phrase, the object with its modifiers, the main verb with its auxiliaries). Every component belongs to exactly one chunk and chunks follow sentence order. A single word is one chunk.
 13. Give exactly 3 questions, each about something specific in this sentence.
+${MISTAKES_RULE(originalLanguage, 14)}
 
 ${originalLanguage === 'ja' ? 'Important note for Japanese analysis:\n1. Always include the reading field for each component with the proper hiragana/katakana showing on/kunyomi reading based on context.\n2. The reading should reflect the actual pronunciation in the given context, not just the dictionary form reading.\n' : ''}
 ${originalLanguage === 'ko' ? 'Important note for Korean analysis:\n1. When a verb or adjective carries the honorific -(으)시- (for example 세요 = 시 + 어요, 셨어요 = 시 + 었어요, 십니다 = 시 + ㅂ니다), name the -(으)시- honorific infix explicitly in the conjugation steps, explain that it shows respect to the subject of the sentence (the person doing the action or in the state), and explain the ending it combines with. Never describe 세요 only as "used instead of 요".\n' : ''}

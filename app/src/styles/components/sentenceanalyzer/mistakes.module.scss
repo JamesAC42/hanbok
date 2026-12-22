@@ -1,0 +1,127 @@
+// "Things to fix" card under the translation (MistakesCard.jsx).
+.card {
+    margin: 1.25rem auto 0;
+    max-width: 42rem;
+    text-align: left;
+    padding: 1rem 1.15rem 1.05rem;
+    border-radius: var(--bp-radius, 16px);
+    border: 2px solid var(--bp-flame-line);
+    background: var(--bp-flame-soft);
+    box-shadow: 0 3px 0 var(--bp-flame-line);
+}
+
+.title {
+    margin: 0 0 .7rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--bp-flame-d);
+}
+
+.compare {
+    display: grid;
+    gap: .45rem;
+    padding: .7rem .85rem;
+    border-radius: 12px;
+    background: var(--background);
+    border: 2px solid var(--bp-line);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    align-items: baseline;
+    gap: .75rem;
+
+    @media (max-width: 520px) {
+        grid-template-columns: 1fr;
+        gap: .1rem;
+    }
+}
+
+.label {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: .7rem;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    color: var(--bp-ink2);
+}
+
+.line {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.6;
+    color: var(--foreground);
+}
+
+// Break Korean at spaces, so a highlighted word never splits.
+.words {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+mark.wrong,
+.compare .wrong {
+    background: transparent;
+    color: var(--bp-rev-d);
+    text-decoration: underline wavy var(--bp-rev);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+}
+
+mark.fix,
+.compare .fix {
+    background: var(--bp-keep-soft);
+    color: var(--bp-keep-ink);
+    border-radius: 6px;
+    padding: 0 .15rem;
+}
+
+.list {
+    list-style: none;
+    margin: .8rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: .6rem;
+
+    li {
+        display: grid;
+        gap: .15rem;
+    }
+}
+
+.change {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: .4rem;
+    font-size: 1.02rem;
+
+    .wrong {
+        color: var(--bp-rev-d);
+        text-decoration: line-through;
+        text-decoration-color: var(--bp-rev);
+    }
+
+    .fix {
+        color: var(--bp-keep-ink);
+        font-weight: 800;
+    }
+}
+
+.arrow {
+    color: var(--bp-ink2);
+}
+
+.why {
+    color: var(--foreground);
+    font-size: .95rem;
+    line-height: 1.45;
+}
+
+.note {
+    margin: .8rem 0 0;
+    font-size: .82rem;
+    color: var(--bp-ink2);
+}
