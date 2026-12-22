@@ -31,6 +31,8 @@
     @media screen and (max-width: 640px) { grid-template-columns: 1fr; }
 }
 
+.wide { grid-column: 1 / -1; ul { margin-bottom: .75rem; } }
+
 .card {
     @include bp-card;
     padding: 1.25rem 1.35rem;

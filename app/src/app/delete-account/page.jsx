@@ -86,6 +86,22 @@ const DeleteAccountPage = () => {
                             A paid plan is cancelled when you delete your account, so you won&apos;t be charged again.
                         </p>
                     </section>
+                    <section className={`${styles.card} ${styles.wide}`}>
+                        <h2>Delete some data and keep your account</h2>
+                        <p>You can remove these yourself in the app at any time:</p>
+                        <ul>
+                            <li>Sentences and texts in your history (one at a time, or clear it all from your Library)</li>
+                            <li>Tutor chats</li>
+                            <li>Saved words, sentences and grammar points, and Library folders</li>
+                            <li>Your lyric comments and favorite songs</li>
+                        </ul>
+                        <p>
+                            Removing history and tutor chats takes them out of your account but doesn&apos;t erase them from our
+                            database. To have specific data erased for good without deleting your account, email{' '}
+                            <a href="mailto:admin@hanbokstudy.com?subject=Delete%20some%20of%20my%20data">admin@hanbokstudy.com</a>{' '}
+                            from the email on your account and tell us what to remove. We&apos;ll do it within 7 days and reply when it&apos;s done.
+                        </p>
+                    </section>
                 </div>}
 
                 {done ? (
