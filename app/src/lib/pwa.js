@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 // Installing Hanbok as an app (a PWA, and later the Play Store app, which is
 // the same site in a Trusted Web Activity).
 //
@@ -150,4 +151,12 @@ export const logInstallEvent = (event, extra = {}) => {
             keepalive: true,
         }).catch(() => {});
     } catch {}
+};
+
+// React hook: true inside the Google Play app (Trusted Web Activity).
+// False during server render and the first client render, so markup matches.
+export const usePlayStoreApp = () => {
+    const [playApp, setPlayApp] = useState(false);
+    useEffect(() => { setPlayApp(isPlayStoreApp()); }, []);
+    return playApp;
 };

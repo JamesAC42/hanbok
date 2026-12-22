@@ -1,1 +1,14 @@
-[]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.hanbokstudy.app",
+      "sha256_cert_fingerprints": [
+        "78:1B:2D:0B:2D:47:C0:D7:71:00:28:91:52:FF:45:D1:CD:9B:B7:16:54:6B:79:50:B8:B8:68:74:FF:57:0F:73",
+        "5A:CC:10:0F:76:70:DA:99:51:73:40:FD:4C:63:3B:BE:3C:F6:2F:20:45:CC:B4:AA:99:90:C8:D1:A1:F5:43:D3",
+        "FB:22:96:D5:C8:B5:35:8B:DD:58:B0:34:6B:B0:8E:BC:0E:CB:00:75:2A:49:97:B4:9D:7A:E2:62:DD:EB:25:8A"
+      ]
+    }
+  }
+]

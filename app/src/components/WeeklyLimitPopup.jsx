@@ -184,12 +184,12 @@ const WeeklyLimitPopup = ({ onClose }) => {
                     })}
                 </div>
 
-                <button type="button" className={styles.buyButton} onClick={go} disabled={!!busy}>
+                <button type="button" data-upsell className={styles.buyButton} onClick={go} disabled={!!busy}>
                     {cta}
                 </button>
-                <p className={`${styles.fine} ${styles.ctaNote}`}>{ctaNote}</p>
+                <p data-upsell className={`${styles.fine} ${styles.ctaNote}`}>{ctaNote}</p>
 
-                <p className={styles.fine}>
+                <p data-upsell className={styles.fine}>
                     <button
                         type="button"
                         className={styles.linkButton}

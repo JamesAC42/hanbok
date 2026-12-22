@@ -44,7 +44,7 @@ export default function TutorPlans({ account = null }) {
     };
 
     return (
-        <div className={`${styles.plans} ${BASIC_FOR_SALE ? '' : styles.plansTwo}`}>
+        <div data-upsell className={`${styles.plans} ${BASIC_FOR_SALE ? '' : styles.plansTwo}`}>
             <div className={styles.plan}>
                 {account && <span className={`${styles.planBadge} ${styles.planBadgeMine}`}>Your plan</span>}
                 <h3>Free</h3>

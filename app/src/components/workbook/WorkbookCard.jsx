@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
 import styles from './WorkbookCard.module.scss';
+import { usePlayStoreApp } from '@/lib/pwa';
 
 // Sale card for the printable K-Drama Korean bundle (four PDFs on Gumroad).
 // Shown on Korean word pages to signed-out visitors only, and only when the
@@ -71,7 +72,9 @@ export default function WorkbookCard({ page, slug }) {
         return () => clearInterval(id);
     }, [end]);
 
-    const show = !loading && !user && config?.url && now != null;
+    // Never inside the Google Play app: nothing is sold there (Play billing rules).
+    const playApp = usePlayStoreApp();
+    const show = !loading && !user && !playApp && config?.url && now != null;
 
     useEffect(() => {
         const el = ref.current;

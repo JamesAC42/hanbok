@@ -10,6 +10,7 @@ import { fmt, fmtDateTime, languageLabel, pct, timeAgo, TIERS } from './format';
 const FACES = { 1: ['😖', 'Not for me'], 2: ['😕', 'Meh'], 3: ['😐', 'Okay'], 4: ['🙂', 'Good'], 5: ['😍', 'Loved it'] };
 const SCORE_COLORS = { 5: 'var(--bp-und)', 4: 'var(--bp-und-line)', 3: 'var(--bp-keep)', 2: 'var(--bp-flame)', 1: 'var(--bp-rev)' };
 const REASONS = {
+    offensive: 'Offensive or harmful',
     wrong: 'Something was wrong',
     confusing: 'Confusing',
     not_answered: "Didn't answer the question",
