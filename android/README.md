@@ -28,6 +28,19 @@ key). Keep that file and its passwords somewhere safe and out of git. The
 It produces `app-release-bundle.aab` (upload to Play) and
 `app-release-signed.apk` (install on a phone or emulator to test).
 
+`bubblewrap update` does not make the keystore. If `bubblewrap build` says
+`android.keystore` is missing, make it once with:
+
+```
+keytool -genkeypair -v -keystore android.keystore -alias hanbok -keyalg RSA -keysize 2048 -validity 10000
+```
+
+Type the passwords only at the prompts, never in a chat or a file.
+
+Notifications are on (`enableNotifications`), so the app can show the
+site's web push reminders as Hanbok notifications (Chrome's notification
+delegation), and Android 13+ asks the user for permission first.
+
 ## After the first upload
 
 Play Console > your app > Test and release > App integrity > App signing:

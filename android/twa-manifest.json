@@ -11,7 +11,7 @@
   "navigationDividerColor": "#E1E3EC",
   "navigationDividerColorDark": "#2B2F40",
   "backgroundColor": "#FFFFFF",
-  "enableNotifications": false,
+  "enableNotifications": true,
   "startUrl": "/home?source=twa",
   "iconUrl": "https://hanbokstudy.com/icons/icon-512.png",
   "maskableIconUrl": "https://hanbokstudy.com/icons/maskable-512.png",
