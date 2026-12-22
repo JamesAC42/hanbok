@@ -113,6 +113,7 @@ const adminAppSurvey = require('./controllers/admin/appSurveyStats');
 const { saveAppSurvey } = require('./controllers/appSurvey');
 const { saveAppInstallEvent } = require('./controllers/appInstall');
 const adminAppInstall = require('./controllers/admin/appInstallStats');
+const adminAndroidTesters = require('./controllers/admin/androidTesters');
 const { trackExtensionUsage, reportInstalled } = require('./lib/extensionUsage');
 const { getRevenue } = require('./controllers/admin/revenue');
 const { getTraffic } = require('./controllers/admin/traffic');
@@ -622,6 +623,7 @@ app.get('/api/admin/stats/tutor', isAuthenticated, requireAdmin, adminTutor.getT
 app.get('/api/admin/tutor/conversations/:id', isAuthenticated, requireAdmin, adminTutor.getTutorConversation);
 app.get('/api/admin/stats/app-survey', isAuthenticated, requireAdmin, adminAppSurvey.getAppSurveyStats);
 app.get('/api/admin/stats/app-install', isAuthenticated, requireAdmin, adminAppInstall.getAppInstallStats);
+app.get('/api/admin/android-testers', isAuthenticated, requireAdmin, adminAndroidTesters.getAndroidTesters);
 app.get('/api/admin/stats/trial-feedback', isAuthenticated, requireAdmin, trialFeedback.getTrialFeedbackStats);
 // Daily growth snapshot, fetched by the metrics job with METRICS_TOKEN (no login).
 app.get('/api/metrics/snapshot', requireMetricsToken, getSnapshot);
