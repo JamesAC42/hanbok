@@ -123,6 +123,7 @@ const streakEmails = require('./services/streakEmails');
 const trialEmails = require('./services/trialEmails');
 const freeWeekEmail = require('./services/freeWeekEmail');
 const founderEmail = require('./services/founderEmail');
+const saleEmail = require('./services/saleEmail');
 const { startAutoTrialExpiry } = require('./utils/autoTrial');
 
 // Import admin lyrics controllers
@@ -526,6 +527,8 @@ app.get('/api/progress', isAuthenticated, async (req, res) => {
 
 // Stripe endpoints
 app.post('/api/create-checkout-session', isAuthenticated, createCheckoutSession);
+app.post('/api/subscription/switch-preview', isAuthenticated, (req, res) => require('./controllers/planSwitchRoute').preview(req, res));
+app.post('/api/subscription/switch', isAuthenticated, (req, res) => require('./controllers/planSwitchRoute').change(req, res));
 app.get('/api/checkout-result', isAuthenticated, (req, res) => require('./controllers/checkoutResultRoute')(req, res));
 app.get('/api/pricing/offer', require('./controllers/pricingOffer'));
 app.get('/api/daily-sentence', (req, res) => {
@@ -657,6 +660,26 @@ app.get('/api/admin/founder-email/send-test', isAuthenticated, requireAdmin, asy
         res.type('text').send(`Sent ${result.sent} test emails to ${me.email}.`);
     } catch (error) {
         console.error('Founder email test failed:', error);
+        res.status(500).type('text').send(`Test send failed: ${error.message}`);
+    }
+});
+// Lifetime Plus sale email (services/saleEmail.js): progress for the running
+// sale, and a test send of both versions to the signed-in admin's own address.
+app.get('/api/admin/sale-email/status', isAuthenticated, requireAdmin, async (req, res) => {
+    try {
+        res.json({ success: true, ...(await saleEmail.saleEmailStatus()) });
+    } catch (error) {
+        console.error('Sale email status failed:', error);
+        res.status(500).json({ success: false, error: 'Status failed' });
+    }
+});
+app.get('/api/admin/sale-email/send-test', isAuthenticated, requireAdmin, async (req, res) => {
+    try {
+        const me = await getDb().collection('users').findOne({ userId: req.session.user.userId }, { projection: { email: 1, userId: 1 } });
+        const result = await saleEmail.sendSaleTest({ to: me.email, userId: me.userId });
+        res.type('text').send(`Sent ${result.sent} test emails to ${me.email}${result.sample ? ' (sample numbers: no sale is running yet)' : ''}.`);
+    } catch (error) {
+        console.error('Sale email test failed:', error);
         res.status(500).type('text').send(`Test send failed: ${error.message}`);
     }
 });
@@ -1113,6 +1136,7 @@ async function startServer() {
     freeWeekEmail.startFreeWeekEmailScheduler();
     // One-time founder email to every account; does nothing unless FOUNDER_EMAIL_ENABLED=true
     founderEmail.startFounderEmailScheduler();
+    saleEmail.startSaleEmailScheduler();
     // Publishes top-voted song suggestions; does nothing unless LYRIC_AUTOPUBLISH_ENABLED=true
     require('./services/lyricAutoPublish').startLyricAutoPublishScheduler();
     // Ends no-card Plus trials that have run out (AUTO_TRIAL_ENABLED grants them)

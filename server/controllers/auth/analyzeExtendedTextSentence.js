@@ -1,4 +1,5 @@
 const { getDb } = require('../../database');
+const { withoutOldVoiceAudio } = require('../../utils/sentenceAudio');
 const { newPublicId } = require('../../lib/sentenceKeys');
 const generateResponse = require('../../llm/generateResponse');
 const { ANALYSIS_TIMEOUT_MS } = require('../../llm/gemini');
@@ -80,16 +81,19 @@ const normalizeId = (raw) => {
 
 const pending = new Map(); // `${textId}:${index}` -> Promise<sentence doc>
 
-const toPayload = (doc) => ({
-    sentenceId: doc.sentenceId,
-    publicId: doc.publicId || null,
-    text: doc.text,
-    analysis: doc.analysis,
-    voice1Key: doc.voice1Key || null,
-    voice2Key: doc.voice2Key || null,
-    voice1SlowKey: doc.voice1SlowKey || null,
-    voice2SlowKey: doc.voice2SlowKey || null
-});
+const toPayload = (found) => {
+    const doc = withoutOldVoiceAudio(found);
+    return {
+        sentenceId: doc.sentenceId,
+        publicId: doc.publicId || null,
+        text: doc.text,
+        analysis: doc.analysis,
+        voice1Key: doc.voice1Key || null,
+        voice2Key: doc.voice2Key || null,
+        voice1SlowKey: doc.voice1SlowKey || null,
+        voice2SlowKey: doc.voice2SlowKey || null
+    };
+};
 
 const findExisting = async (db, textId, index) => {
     const group = await db.collection('extended_text_sentence_groups').findOne(

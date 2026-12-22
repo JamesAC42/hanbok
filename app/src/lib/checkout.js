@@ -76,7 +76,13 @@ export const startCheckout = async (priceId, extra = {}) => {
             }),
             credentials: 'include',
         });
-        const { url } = await response.json();
+        const data = await response.json();
+        // Already pays: change that plan instead of a second subscription.
+        if (response.status === 409 && data?.code === 'has_subscription') {
+            window.location.href = `/pricing?switch=${encodeURIComponent(priceId)}`;
+            return true;
+        }
+        const { url } = data;
         if (!url) return false;
         window.location.href = url;
         return true;

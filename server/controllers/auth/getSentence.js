@@ -1,5 +1,6 @@
 const { getDb } = require('../../database');
 const { isLongSentenceAudioRestricted } = require('../../utils/audioAccess');
+const { withoutOldVoiceAudio } = require('../../utils/sentenceAudio');
 const { findSentenceByKey } = require('../../lib/sentenceKeys');
 const ADMIN_EMAILS = require('../../lib/adminEmails');
 
@@ -34,7 +35,7 @@ const getSentence = async (req, res) => {
                 voice1SlowKey: null,
                 voice2SlowKey: null
             }
-            : sentence;
+            : withoutOldVoiceAudio(sentence);
 
         res.json({
             success: true,

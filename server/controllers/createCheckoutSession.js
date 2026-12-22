@@ -7,6 +7,7 @@ const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEnd
 const { isLifetimePrice, hasLifetime, getLifetimeOffer } = require('../utils/lifetime');
 const { paidTrialCents, paidTrialLineItem, paidTrialCheckoutMessage } = require('../utils/paidTrial');
 const { resolvePrice } = require('../utils/stripeTestPrices');
+const { liveSubscriptionFor } = require('../utils/planSwitch');
 
 // Staging sets FRONTEND_URL to its own address, so its checkouts come back there.
 const SITE = process.env.FRONTEND_URL || 'https://hanbokstudy.com';
@@ -54,6 +55,20 @@ const createCheckoutSession = async (req, res) => {
         const lifetime = isLifetimePrice(priceId);
         if (lifetime && hasLifetime(user)) {
             return res.status(400).json({ error: 'You already have lifetime Plus' });
+        }
+
+        // Someone who already pays changes their plan instead (utils/planSwitch):
+        // a second checkout would start a second subscription and leave the
+        // first one billing.
+        if (isSubscription) {
+            const existing = await liveSubscriptionFor(stripe, user);
+            if (existing) {
+                return res.status(409).json({
+                    error: 'You already have a subscription. Switch your plan instead.',
+                    code: 'has_subscription',
+                    status: existing.status,
+                });
+            }
         }
 
         // New subscribers get a free trial of Plus (monthly or yearly)

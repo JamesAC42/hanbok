@@ -14,6 +14,7 @@ import ContentPage from '@/components/ContentPage';
 import Dashboard from '@/components/Dashboard';
 import Mascot from '@/components/Mascot';
 import Footer from '@/components/Footer';
+import SwitchPlanSheet from '@/components/SwitchPlanSheet';
 import { isPlayStoreApp } from '@/lib/pwa';
 import appBase from '@/styles/pages/extension.module.scss';
 
@@ -117,6 +118,13 @@ const Pricing = () => {
     const [now, setNow] = useState(() => Date.now());
     const [openFaqIndex, setOpenFaqIndex] = useState(null);
     const [playApp, setPlayApp] = useState(false);
+    // A payer who picked another plan: switch it in place (components/SwitchPlanSheet).
+    const [switchTo, setSwitchTo] = useState(null);
+    useEffect(() => {
+        if (authLoading || !user) return;
+        const wanted = new URLSearchParams(window.location.search).get('switch');
+        if (wanted && PLAN_BY_PRICE_ID[wanted]) setSwitchTo(wanted);
+    }, [authLoading, user]);
     useEffect(() => { setPlayApp(isPlayStoreApp()); }, []);
     const { t, nativeLanguage } = useLanguage();
     // Newer lines fall back to English until they're translated.
@@ -188,8 +196,10 @@ const Pricing = () => {
                 credentials: 'include'
             });
 
-            const { url } = await response.json();
-            if (url) window.location.href = url;
+            const data = await response.json();
+            // Already pays: change that plan instead of a second subscription.
+            if (response.status === 409 && data?.code === 'has_subscription') setSwitchTo(priceId);
+            else if (data?.url) window.location.href = data.url;
         } catch (error) {
             console.error('Error creating checkout session:', error);
         } finally {
@@ -588,6 +598,7 @@ const Pricing = () => {
 
             </div>
             {isPublic && <Footer />}
+            {switchTo && <SwitchPlanSheet priceId={switchTo} onClose={() => setSwitchTo(null)} />}
         </Shell>
     );
 };
