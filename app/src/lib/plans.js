@@ -25,7 +25,7 @@ export const perMonthPrice = (yearly) => Math.round((yearly / 12) * 100) / 100;
 // (those keys are not in the translation files). Offer descriptions join these.
 export const PLAN_FEATURES = {
     free: [
-        `${FREE_WEEKLY} sentence analyses/week`,
+        `${FREE_WEEKLY} sentence breakdowns a week`,
         'Limited AI conversations',
         'Limited dictionary access',
         'Save 20 grammar points, 5 practice questions a day',
@@ -42,12 +42,12 @@ export const PLAN_FEATURES = {
         'Priority support',
     ],
     plus: [
-        'UNLIMITED everything',
+        'Unlimited sentence breakdowns',
         'Unlimited grammar practice and Horangi lessons',
         '120 minutes a month of speaking practice',
-        'Instant Audio Generation',
-        'Image Text Extraction',
-        'Priority Support',
+        'Hear any sentence read aloud',
+        'Break down text from photos and screenshots',
+        'Priority support',
     ],
 };
 

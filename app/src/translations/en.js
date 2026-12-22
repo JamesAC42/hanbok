@@ -241,8 +241,8 @@ export const en = {
     },
     pricing: {
         pageTitle: 'Hanbok pricing | Hanbok',
-        title: 'Become Fluent Faster. Choose the Perfect Plan.',
-        subtitle: 'Join thousands of language learners. Upgrade your fluency today with a 30-day money-back guarantee.',
+        title: 'Understand what you read. Check what you write.',
+        subtitle: `Free gives you ${FREE_WEEKLY} breakdowns a week. Plus has no limit, so you can work through a whole episode or chapter and check every sentence you write.`,
         
         // Plan names
         plans: {
@@ -271,7 +271,7 @@ export const en = {
         // Plan features
         features: {
             free: {
-                analyses: `${FREE_WEEKLY} sentence analyses/week`,
+                analyses: `${FREE_WEEKLY} sentence breakdowns a week`,
                 conversations: 'Limited AI conversations',
                 limitations: 'Limited dictionary access',
                 support: 'Community support'
@@ -284,11 +284,11 @@ export const en = {
                 support: 'Priority support'
             },
             plus: {
-                unlimited: 'UNLIMITED everything',
-                audio: 'Instant Audio Generation',
-                image: 'Image Text Extraction',
-                support: 'Priority Support',
-                subtext: 'Total immersion & unlimited power.'
+                unlimited: 'Unlimited sentence breakdowns',
+                audio: 'Hear any sentence read aloud',
+                image: 'Break down text from photos and screenshots',
+                support: 'Priority support',
+                subtext: 'For learners who read, watch and write in the language every day.'
             }
         },
         
@@ -309,25 +309,25 @@ export const en = {
         
         // Why Upgrade section
         whyUpgrade: {
-            title: 'Why Upgrade?',
-            aiAnalysis: {
-                title: 'Why AI Analysis?',
-                desc: 'Understand grammar nuances instantly instead of guessing.'
+            title: 'What people use Plus for',
+            read: {
+                title: 'Understand what you watch and read',
+                desc: 'Paste a line from a drama, webtoon, YouTube video or song and see how each part works, including the casual forms textbooks skip.'
             },
-            audio: {
-                title: 'Why AI Audio?',
-                desc: 'Hear native-level pronunciation for every single sentence.'
+            write: {
+                title: 'Check your own writing',
+                desc: 'Write a sentence, then break it down to see if it says what you meant, part by part, before you use it.'
             },
             image: {
-                title: 'Why Image Extraction?',
-                desc: 'Learn directly from your favorite manga, manhwa, and screenshots.'
+                title: 'Snap a page',
+                desc: 'Take a photo of a manga page, menu or screenshot and break down the text in it. Then hear every sentence read aloud.'
             }
         },
         
         // Support section (Footer CTA)
         finalCta: {
-            title: 'Ready to accelerate your learning?',
-            button: 'Get Started Now'
+            title: 'Pick up where the free breakdowns stop',
+            button: 'See the plans'
         },
         
         upgradeOptions: 'Upgrade Options',
