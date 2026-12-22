@@ -319,6 +319,7 @@ const buildReviewEmails = async (db, now = new Date()) => {
 // and whether they came back on a later day (a breakdown, a saved word or a review).
 // returned.savedDay0: those who saved a word on sign-up day (the review reminder's
 // first audience). returned.fullWeek: only accounts whose first 7 days are over.
+// sources / returned.doneBySource: where the questions opened (onboarding.source).
 const tally = (values) => values.reduce((acc, v) => { if (v != null) acc[v] = (acc[v] || 0) + 1; return acc; }, {});
 const utcDay = (d) => Math.floor(new Date(d).getTime() / DAY);
 const buildOnboarding = async (db, now = new Date()) => {
@@ -357,6 +358,7 @@ const buildOnboarding = async (db, now = new Date()) => {
         // Only accounts at least a day old can have come back
         const old = list.filter((u) => utcDay(u.dateCreated) < utcDay(now));
         const returned = {};
+        const count = (group) => ({ users: group.length, cameBack: group.filter(cameBack).length });
         for (const state of ['done', 'skipped', 'none']) {
             const group = old.filter((u) => stateOf(u) === state);
             returned[state] = { users: group.length, cameBack: group.filter(cameBack).length };
@@ -366,9 +368,17 @@ const buildOnboarding = async (db, now = new Date()) => {
         // Accounts 8+ days old, so their whole first week is in: the week-1 return read
         const week = old.filter((u) => utcDay(u.dateCreated) + 7 < utcDay(now));
         returned.fullWeek = {
-            all: { users: week.length, cameBack: week.filter(cameBack).length },
-            savedDay0: { users: week.filter(savedDay0).length, cameBack: week.filter(savedDay0).filter(cameBack).length },
+            all: count(week),
+            none: count(week.filter((u) => stateOf(u) === 'none')),
+            savedDay0: count(week.filter(savedDay0)),
         };
+        // Plan-makers by where the questions opened (after_signup = signed up from a breakdown)
+        const bySource = {};
+        for (const u of old.filter((x) => stateOf(x) === 'done')) {
+            const key = u.onboarding.source || 'unknown';
+            (bySource[key] = bySource[key] || []).push(u);
+        }
+        returned.doneBySource = Object.fromEntries(Object.entries(bySource).map(([k, group]) => [k, count(group)]));
         return {
             signups: list.length,
             states: tally(list.map(stateOf)),
@@ -376,6 +386,8 @@ const buildOnboarding = async (db, now = new Date()) => {
             levels: tally(done.map((u) => u.onboarding.level)),
             goals: tally(done.map((u) => u.onboarding.goal)),
             morningEmailOn: done.filter((u) => u.onboarding.morningEmail === true).length,
+            // done or skipped, by where the questions opened
+            sources: tally(list.filter((u) => stateOf(u) !== 'none').map((u) => `${stateOf(u)}:${u.onboarding.source || 'unknown'}`)),
             returned,
         };
     };

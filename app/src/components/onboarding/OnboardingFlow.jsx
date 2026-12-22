@@ -39,6 +39,8 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
     const [today, setToday] = useState(null);
     const cardRef = useRef(null);
     const firstName = user?.name ? user.name.split(' ')[0] : '';
+    // Signed up from a breakdown and just read it (OnboardingHost)
+    const afterBreakdown = source === 'after_signup';
 
     useEffect(() => {
         const overflow = document.body.style.overflow;
@@ -60,7 +62,7 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
 
     const skip = () => {
         track('onboarding_skip', { step, source });
-        skipOnboarding().catch(() => {});
+        skipOnboarding(source).catch(() => {});
         updateOnboarding({ ...(user?.onboarding || {}), ask: false, state: 'skipped' });
         onClose();
     };
@@ -74,7 +76,7 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
         setError('');
         const answers = { lang, reasons, level, goal, morningEmail: emailOffer && morningEmail };
         try {
-            const data = await saveOnboarding(answers);
+            const data = await saveOnboarding(answers, source);
             if (!data?.success || !data.today) throw new Error(data?.error || 'not saved');
             setToday(data.today);
             updateOnboarding(data.onboarding);
@@ -144,13 +146,19 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
                                 <Mascot pose="wave" size={132} motion="bob" />
                                 <p className={styles.bubble}>Hi{firstName ? ` ${firstName}` : ''}! I&apos;m Kkachi.</p>
                             </div>
-                            <h2 id="onboarding-title" className={`${styles.title} ${styles.big}`}>Let&apos;s set Hanbok up for you</h2>
-                            <p className={styles.sub}>Three quick questions. Then your first {langName(lang)} line, picked for you.</p>
+                            <h2 id="onboarding-title" className={`${styles.title} ${styles.big}`}>
+                                {afterBreakdown ? 'Want lines like this every day?' : <>Let&apos;s set Hanbok up for you</>}
+                            </h2>
+                            <p className={styles.sub}>
+                                {afterBreakdown
+                                    ? `Three quick questions. Then a few ${langName(lang)} lines a day, picked for you.`
+                                    : `Three quick questions. Then your first ${langName(lang)} line, picked for you.`}
+                            </p>
                             <span className={styles.time}>About 30 seconds</span>
                         </div>
                         <div className={styles.foot}>
                             <button type="button" className={styles.primary} onClick={() => setStep('reasons')} autoFocus>Let&apos;s go</button>
-                            <button type="button" className={styles.textButton} onClick={skip}>Skip for now</button>
+                            <button type="button" className={styles.textButton} onClick={skip}>{afterBreakdown ? 'Not now' : 'Skip for now'}</button>
                         </div>
                     </>
                 )}
@@ -309,7 +317,7 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
                         </div>
                         <div className={styles.foot}>
                             <button type="button" className={styles.primary} onClick={run} autoFocus>Break it down</button>
-                            <button type="button" className={styles.textButton} onClick={later}>Later</button>
+                            <button type="button" className={styles.textButton} onClick={later}>{afterBreakdown ? 'Back to my sentence' : 'Later'}</button>
                         </div>
                     </>
                 )}
