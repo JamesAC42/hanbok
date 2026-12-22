@@ -92,6 +92,11 @@ const isStarterLine = (user, text, lang) => {
 };
 
 // Checks the answers from the client. Returns { answers } or { error }.
+// Where the questions were opened: right after sign-up, after the breakdown
+// someone signed up from, on its own on Home, or from the Home card.
+const SOURCES = ['signup', 'after_signup', 'home_auto', 'home_card'];
+const validSource = (value) => (SOURCES.includes(value) ? value : null);
+
 const validateAnswers = (body = {}) => {
     const lang = String(body.lang || '');
     if (!LANGS.includes(lang)) return { error: 'Unknown language' };
@@ -100,7 +105,13 @@ const validateAnswers = (body = {}) => {
     if (!LEVELS.includes(body.level)) return { error: 'Unknown level' };
     const goal = Number(body.goal);
     if (!GOALS.includes(goal)) return { error: 'Unknown goal' };
-    return { answers: { lang, reasons, level: body.level, goal, morningEmail: body.morningEmail === true } };
+    const source = validSource(body.source);
+    return {
+        answers: {
+            lang, reasons, level: body.level, goal, morningEmail: body.morningEmail === true,
+            ...(source ? { source } : {}),
+        },
+    };
 };
 
 const isNewAccount = (user, now = new Date()) =>
@@ -126,6 +137,8 @@ const onboardingStatus = (user, now = new Date(), env = process.env) => {
 
 module.exports = {
     LANGS,
+    SOURCES,
+    validSource,
     REASONS,
     LEVELS,
     GOALS,

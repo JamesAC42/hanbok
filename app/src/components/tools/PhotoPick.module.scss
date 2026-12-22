@@ -1,0 +1,37 @@
+@import '../../styles/variables.module.scss';
+
+.pick {
+    @include bp-card;
+    border-radius: 24px;
+    box-shadow: 0 6px 0 var(--bp-line);
+    padding: 1.2rem;
+    text-align: center;
+    @media (min-width: 900px) { padding: 1.6rem; }
+}
+
+.drop {
+    border: 2.5px dashed var(--bp-line-strong);
+    border-radius: 18px;
+    padding: 1.4rem 1rem;
+    transition: background .15s ease, border-color .15s ease;
+}
+.over { border-color: var(--bp-read); background: color-mix(in srgb, var(--bp-read) 8%, var(--bp-card)); }
+
+.icon { font-size: 2.4rem; line-height: 1; margin: 0 0 .4rem; }
+.lead { font-family: var(--font-lilita); font-size: 1.35rem; margin: 0 0 .9rem; }
+
+.buttons {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+    @media (min-width: 480px) { flex-direction: row; justify-content: center; }
+}
+.primary { @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 4px); font-size: .9rem; padding: .85rem 1.2rem; }
+.secondary {
+    @include bp-press(var(--bp-card), var(--foreground), var(--foreground), 3px);
+    border: 2px solid var(--foreground);
+    font-size: .9rem;
+    padding: .8rem 1.2rem;
+}
+.fine { font-size: .82rem; color: var(--bp-ink2); margin: .9rem 0 0; }
+.or { @include bp-label; margin: 1.1rem 0 .6rem; }

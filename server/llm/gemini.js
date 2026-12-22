@@ -22,7 +22,8 @@ const prompt_gemini = async (text) => {
 // pipeline review). gemini-3.8-flash scored higher in that comparison but in
 // production it generates at ~100-130 tokens/s, so a long sentence takes 30-60 s
 // and the analysis page times out. Flash-Lite with the schema is ~3x faster.
-// Set GEMINI_ANALYSIS_MODEL=gemini-3.8-flash to switch back.
+// Production sets GEMINI_ANALYSIS_MODEL in config/flags.*.env (Gemini 4 Helium
+// from 2026-12-22: more accurate, about 8 s typical); this default is the fallback.
 const ANALYSIS_MODEL = process.env.GEMINI_ANALYSIS_MODEL || "gemini-3.5-flash-lite";
 // Flash-Lite runs without thinking by default; 3.8 Flash was tested at "low".
 const ANALYSIS_THINKING = process.env.GEMINI_ANALYSIS_THINKING
@@ -32,9 +33,17 @@ const ANALYSIS_TIMEOUT_MS = 40000;
 // a runaway generation.
 const ANALYSIS_MAX_OUTPUT_TOKENS = 8192;
 
-const analysisModel = genAI.getGenerativeModel({ model: ANALYSIS_MODEL });
+// Lyric pages (jobs/lyricAnalysisProcessor) analyze up to ~30 lines per song
+// and auto-publish several songs a day, so they keep the cheaper model unless
+// GEMINI_LYRIC_ANALYSIS_MODEL says otherwise.
+const LYRIC_ANALYSIS_MODEL = process.env.GEMINI_LYRIC_ANALYSIS_MODEL || "gemini-3.5-flash-lite";
+const LYRIC_ANALYSIS_THINKING = process.env.GEMINI_LYRIC_ANALYSIS_THINKING
+    || (LYRIC_ANALYSIS_MODEL.includes("lite") ? "default" : "low");
 
-const buildAnalysisRequest = (text) => {
+const analysisModel = genAI.getGenerativeModel({ model: ANALYSIS_MODEL });
+const lyricAnalysisModel = genAI.getGenerativeModel({ model: LYRIC_ANALYSIS_MODEL });
+
+const buildAnalysisRequest = (text, thinking = ANALYSIS_THINKING) => {
     const schemaInfo = getAnalysisSchema(text);
     const generationConfig = {
         responseMimeType: "application/json",
@@ -43,8 +52,8 @@ const buildAnalysisRequest = (text) => {
     if (schemaInfo) {
         generationConfig.responseJsonSchema = schemaInfo.schema;
     }
-    if (ANALYSIS_THINKING && ANALYSIS_THINKING !== "default") {
-        generationConfig.thinkingConfig = { thinkingLevel: ANALYSIS_THINKING };
+    if (thinking && thinking !== "default") {
+        generationConfig.thinkingConfig = { thinkingLevel: thinking };
     }
     return {
         request: {
@@ -57,12 +66,12 @@ const buildAnalysisRequest = (text) => {
 
 // onText (optional) gets the raw text generated so far, chunk by chunk, so
 // the analysis can be shown while it is still being written.
-const generateAnalysisText = async (request, onText) => {
+const generateAnalysisText = async (request, onText, model = analysisModel) => {
     if (!onText) {
-        const result = await analysisModel.generateContent(request, { timeout: ANALYSIS_TIMEOUT_MS });
+        const result = await model.generateContent(request, { timeout: ANALYSIS_TIMEOUT_MS });
         return result.response.text();
     }
-    const result = await analysisModel.generateContentStream(request, { timeout: ANALYSIS_TIMEOUT_MS });
+    const result = await model.generateContentStream(request, { timeout: ANALYSIS_TIMEOUT_MS });
     let raw = '';
     for await (const chunk of result.stream) {
         let piece = '';
@@ -74,9 +83,9 @@ const generateAnalysisText = async (request, onText) => {
     return raw;
 };
 
-const prompt_gemini_analysis = async (text, { onText } = {}) => {
-    const { request, mapPaths } = buildAnalysisRequest(text);
-    const raw = await generateAnalysisText(request, onText);
+const prompt_gemini_analysis = async (text, { onText, lyric = false } = {}) => {
+    const { request, mapPaths } = buildAnalysisRequest(text, lyric ? LYRIC_ANALYSIS_THINKING : ANALYSIS_THINKING);
+    const raw = await generateAnalysisText(request, onText, lyric ? lyricAnalysisModel : analysisModel);
 
     let parsed;
     try {
@@ -91,4 +100,6 @@ const prompt_gemini_analysis = async (text, { onText } = {}) => {
     return mapPaths.length === 0 ? raw : JSON.stringify(restoreMaps(parsed, mapPaths));
 }
 
-module.exports = {gemini, prompt_gemini, prompt_gemini_analysis, buildAnalysisRequest, ANALYSIS_MODEL, ANALYSIS_TIMEOUT_MS}
+const prompt_gemini_lyric_analysis = (text) => prompt_gemini_analysis(text, { lyric: true });
+
+module.exports = {gemini, prompt_gemini, prompt_gemini_analysis, prompt_gemini_lyric_analysis, buildAnalysisRequest, ANALYSIS_MODEL, LYRIC_ANALYSIS_MODEL, ANALYSIS_TIMEOUT_MS}

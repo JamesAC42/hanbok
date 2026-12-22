@@ -124,6 +124,7 @@ const trialEmails = require('./services/trialEmails');
 const freeWeekEmail = require('./services/freeWeekEmail');
 const founderEmail = require('./services/founderEmail');
 const saleEmail = require('./services/saleEmail');
+const workbookEmail = require('./services/workbookEmail');
 const { startAutoTrialExpiry } = require('./utils/autoTrial');
 
 // Import admin lyrics controllers
@@ -220,6 +221,19 @@ app.get('/api/tracking-config', (req, res) => {
     const id = (process.env.META_PIXEL_ID || '').trim();
     res.set('Cache-Control', 'public, max-age=300');
     res.json({ metaPixelId: /^\d{6,20}$/.test(id) ? id : null });
+});
+
+// Printable workbook sale card on Korean word pages (signed-out visitors).
+// WORKBOOK_URL empty = no card. WORKBOOK_SALE_END is the real end of the launch
+// price (ISO time); the card counts down to it and switches to the full price after.
+app.get('/api/workbook-config', (req, res) => {
+    const url = (process.env.WORKBOOK_URL || '').trim();
+    const end = Date.parse((process.env.WORKBOOK_SALE_END || '').trim());
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json({
+        url: /^https:\/\/[^\s"'<>]+$/.test(url) ? url : null,
+        saleEnd: Number.isFinite(end) ? new Date(end).toISOString() : null,
+    });
 });
 
 app.get('/api/session', async (req, res) => {
@@ -667,6 +681,26 @@ app.get('/api/admin/sale-email/send-test', isAuthenticated, requireAdmin, async 
         res.type('text').send(`Sent ${result.sent} test emails to ${me.email}${result.sample ? ' (sample numbers: no sale is running yet)' : ''}.`);
     } catch (error) {
         console.error('Sale email test failed:', error);
+        res.status(500).type('text').send(`Test send failed: ${error.message}`);
+    }
+});
+// Workbook launch email (services/workbookEmail.js): who is waiting, and a test
+// send to the signed-in admin's own address.
+app.get('/api/admin/workbook-email/status', isAuthenticated, requireAdmin, async (req, res) => {
+    try {
+        res.json({ success: true, ...(await workbookEmail.workbookEmailStatus()) });
+    } catch (error) {
+        console.error('Workbook email status failed:', error);
+        res.status(500).json({ success: false, error: 'Status failed' });
+    }
+});
+app.get('/api/admin/workbook-email/send-test', isAuthenticated, requireAdmin, async (req, res) => {
+    try {
+        const me = await getDb().collection('users').findOne({ userId: req.session.user.userId }, { projection: { email: 1, userId: 1 } });
+        const result = await workbookEmail.sendWorkbookTest({ to: me.email, userId: me.userId });
+        res.type('text').send(`Sent a test workbook email to ${me.email}${result.sample ? ' (sample link: WORKBOOK_URL is not set yet)' : ''}.`);
+    } catch (error) {
+        console.error('Workbook email test failed:', error);
         res.status(500).type('text').send(`Test send failed: ${error.message}`);
     }
 });
@@ -1124,6 +1158,8 @@ async function startServer() {
     // One-time founder email to every account; does nothing unless FOUNDER_EMAIL_ENABLED=true
     founderEmail.startFounderEmailScheduler();
     saleEmail.startSaleEmailScheduler();
+    // One workbook launch email; does nothing unless WORKBOOK_EMAIL_ENABLED=true
+    workbookEmail.startWorkbookEmailScheduler();
     // Publishes top-voted song suggestions; does nothing unless LYRIC_AUTOPUBLISH_ENABLED=true
     require('./services/lyricAutoPublish').startLyricAutoPublishScheduler();
     // Ends no-card Plus trials that have run out (AUTO_TRIAL_ENABLED grants them)

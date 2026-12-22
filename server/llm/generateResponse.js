@@ -1,10 +1,11 @@
-const {prompt_gemini, prompt_gemini_analysis, ANALYSIS_MODEL} = require('./gemini');
+const {prompt_gemini, prompt_gemini_analysis, prompt_gemini_lyric_analysis, ANALYSIS_MODEL, LYRIC_ANALYSIS_MODEL} = require('./gemini');
 const {prompt_openai} = require('./openai');
 const {prompt_geminiThinking} = require('./geminiThinking');
 
 const models = {
     gemini: prompt_gemini,
     geminiAnalysis: prompt_gemini_analysis,
+    geminiLyricAnalysis: prompt_gemini_lyric_analysis,
     openai: prompt_openai,
     geminiThinking: prompt_geminiThinking
 }
@@ -12,6 +13,7 @@ const models = {
 const modelLabels = {
     gemini: 'gemini/gemini-flash-lite-latest',
     geminiAnalysis: `gemini/${ANALYSIS_MODEL}`,
+    geminiLyricAnalysis: `gemini/${LYRIC_ANALYSIS_MODEL}`,
     openai: 'openai/gpt-4.1',
     geminiThinking: 'gemini/gemini-3.1-flash-lite'
 }

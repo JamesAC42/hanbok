@@ -10,6 +10,7 @@ import Mascot from '@/components/Mascot';
 import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
 import DeckCard from '@/components/phrases/DeckCard';
+import WorkbookCard from '@/components/workbook/WorkbookCard';
 import RememberPhrase from '@/components/phrases/RememberPhrase';
 import { phrasePresets, richest, shortest, whyFor, deckWords } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
@@ -201,6 +202,8 @@ export default async function PhrasePage({ params }) {
                         <div className={styles.railInline}>{deckCard('inline')}</div>
 
                         <div className={styles.railInline}>{tryOwn('phrase-try-mid')}</div>
+
+                        <WorkbookCard page="phrase" slug={p.slug} />
 
                         {p.forms?.length > 0 && (
                             <section className={styles.phraseSection}>

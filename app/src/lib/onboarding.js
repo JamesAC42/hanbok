@@ -120,6 +120,28 @@ export const FIRST_LINE_KEY = 'hanbok_onboarding_first_line';
 export const dayOneKey = (userId) => `hanbok_day1_done:${userId}`;
 export const autoOpenKey = (userId) => `hanbok_onboarding_auto:${userId}`;
 
+// Set (to the time) when someone signs up from a breakdown. They get the trial
+// sheet first (CardTrialOffer); OnboardingHost opens the plan once their
+// breakdown is on screen and nothing else is open.
+export const AFTER_SIGNUP_KEY = 'hanbok_plan_after_signup';
+const AFTER_SIGNUP_EVENT = 'hanbok:plan-after-signup';
+export const markAfterSignup = () => {
+    try {
+        sessionStorage.setItem(AFTER_SIGNUP_KEY, String(Date.now()));
+        window.dispatchEvent(new CustomEvent(AFTER_SIGNUP_EVENT));
+    } catch {}
+};
+export const readAfterSignup = () => {
+    try { return Number(sessionStorage.getItem(AFTER_SIGNUP_KEY)) || 0; } catch { return 0; }
+};
+export const clearAfterSignup = () => {
+    try { sessionStorage.removeItem(AFTER_SIGNUP_KEY); } catch {}
+};
+export const onAfterSignup = (fn) => {
+    window.addEventListener(AFTER_SIGNUP_EVENT, fn);
+    return () => window.removeEventListener(AFTER_SIGNUP_EVENT, fn);
+};
+
 // ---- calls ----
 
 const post = async (url, body) => {
@@ -135,8 +157,9 @@ const timeZone = () => {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch { return undefined; }
 };
 
-export const saveOnboarding = (answers) => post('/api/user/onboarding', { action: 'done', ...answers, timeZone: timeZone() });
-export const skipOnboarding = () => post('/api/user/onboarding', { action: 'skip', timeZone: timeZone() });
+// source: where the questions were opened (signup, after_signup, home_auto, home_card)
+export const saveOnboarding = (answers, source) => post('/api/user/onboarding', { action: 'done', ...answers, source, timeZone: timeZone() });
+export const skipOnboarding = (source) => post('/api/user/onboarding', { action: 'skip', source, timeZone: timeZone() });
 export const setMorningEmail = (on) => post('/api/user/morning-email', { on });
 export const fetchToday = async () => {
     const res = await fetch('/api/onboarding/today');

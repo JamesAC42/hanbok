@@ -8,7 +8,7 @@ import Mascot from '@/components/Mascot';
 import InterstitialFrame from '@/components/interstitials/InterstitialFrame';
 import { track } from '@/lib/analytics';
 import { readContextSentence, takeNewSignup } from '@/lib/firstBreakdown';
-import { isOnboardingLang, openOnboarding } from '@/lib/onboarding';
+import { isOnboardingLang, markAfterSignup, openOnboarding } from '@/lib/onboarding';
 import { isPlayStoreApp } from '@/lib/pwa';
 import styles from '@/styles/components/interstitials.module.scss';
 
@@ -44,6 +44,8 @@ export default function WelcomeFirstBreakdown() {
         if (!takeNewSignup()) return;
         try { if (localStorage.getItem('hanbok_pending_checkout')) return; } catch {}
         if (onSkipPath(pathname) || analyzedSignedOut()) {
+            // The plan follows once the trial sheet is closed (OnboardingHost).
+            if (user.onboarding?.ask && isOnboardingLang(language)) markAfterSignup();
             // They have seen a breakdown already and just signed up to keep
             // going: the moment half of all payers buy. Ask about the trial
             // now (CardTrialOffer) instead of after their next breakdown.

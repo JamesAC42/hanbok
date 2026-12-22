@@ -432,6 +432,22 @@ const COPY = {
         footer: "You're getting this because you have a Hanbok account.",
         plain: true,
     }),
+    // Sent once by services/workbookEmail.js while the workbook's launch price runs.
+    // data: { url, launch: '$9', after: '$19', separately: '$42', ends: 'January 5' }
+    workbookSale: (name, { url, launch = '$9', after = '$19', separately = '$42', ends = 'January 5' } = {}) => ({
+        subject: `I made a printable K-drama Korean workbook (${launch} until ${ends})`,
+        intro: `Hi ${name},`,
+        paragraphs: [
+            "It's James from Hanbok. I made something you can print: a workbook of the 90 Korean words you keep hearing in K-dramas, like 사랑해, 오빠 and 대박.",
+            'Each word gets a page with what it really means, how polite it is, an example sentence, and lines to practice writing it. Every word has a QR code you can scan to hear it said. Each unit ends with practice and a short scene to read.',
+            'It comes as a set with a Hangul writing pack, 90 flashcards and two wall charts on what to call people. 4 PDFs, 123 pages, US Letter.',
+            `The whole set is ${launch} until ${ends}. After that it goes to ${after}, and the four PDFs on their own add up to ${separately}.`,
+            "If you have a question about it, just reply. I read every reply.",
+        ],
+        button: { label: 'See the workbook', path: url || 'https://hanbokmaster.gumroad.com/l/kdrama-korean-set' },
+        footer: "You're getting this because you have a Hanbok account.",
+        plain: true,
+    }),
     winback: (name) => ({
         subject: "Here's what's new in Hanbok",
         intro: `Hi ${name},`,
@@ -752,6 +768,9 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
         const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data });
         result.emails[type] = { subject, html };
     }
+    // The workbook launch email (services/workbookEmail.js)
+    const { SAMPLE_WORKBOOK } = require('./workbookEmail');
+    result.emails.workbookSale = (({ subject, html }) => ({ subject, html }))(renderEmail('workbookSale', { name: 'Alex', userId: 0, secret, data: SAMPLE_WORKBOOK }));
     return result;
 };
 

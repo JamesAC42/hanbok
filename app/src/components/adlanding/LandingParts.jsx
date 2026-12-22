@@ -16,7 +16,7 @@ const fmt = (n) => (typeof n === 'number' && n > 0 ? n.toLocaleString('en-US') :
 export function Hero({ eyebrow, title, sub, children, scene = 'ko', mascot = 'teach' }) {
     return (
         <section className={styles.hero}>
-            <div className={`${styles.heroBand} ${scene === 'ja' ? styles.sceneJa : styles.sceneKo}`}>
+            <div className={`${styles.heroBand} ${scene === 'ja' ? styles.sceneJa : scene === 'zh' ? styles.sceneZh : styles.sceneKo}`}>
                 <HeroArtPreload scene={scene} />
                 <div className={styles.heroInner}>
                     {eyebrow && <span className={styles.eyebrow}>{eyebrow}</span>}
@@ -68,6 +68,14 @@ const KITS = {
         rule: 'Go somewhere to do something.',
         ex: <>見る → <b>見に</b>行く</>,
         exEn: 'go (in order) to see',
+    },
+    zh: {
+        ask: <>Why is there a <span lang="zh">了</span> in <span lang="zh">我想你了</span>?</>,
+        answer: <>At the end, <b lang="zh">了</b> marks a change: &ldquo;I&apos;ve started missing you.&rdquo;</>,
+        pill: '还没 + verb',
+        rule: 'Still not done yet.',
+        ex: <>睡 → <b>还没</b>睡</>,
+        exEn: 'still not asleep',
     },
 };
 

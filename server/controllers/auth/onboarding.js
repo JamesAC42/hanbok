@@ -1,10 +1,11 @@
 const { getDb } = require('../../database');
 const { isValidTimeZone } = require('../../lib/progressSeries');
-const { validateAnswers, onboardingStatus, linesFor } = require('../../utils/onboarding');
+const { validateAnswers, onboardingStatus, linesFor, validSource } = require('../../utils/onboarding');
 
 // POST /api/user/onboarding
-// { action: 'done', lang, reasons, level, goal, morningEmail, timeZone } or { action: 'skip' }
-// Answers can be saved again later (same plan day count), a skip only once.
+// { action: 'done', lang, reasons, level, goal, morningEmail, source?, timeZone } or { action: 'skip', source? }
+// Answers can be saved again later (same plan day count and source), a skip only once.
+// source = where the questions were opened (utils/onboarding SOURCES).
 const saveOnboarding = async (req, res) => {
     const userId = req.session.user.userId;
     const body = req.body || {};
@@ -16,12 +17,19 @@ const saveOnboarding = async (req, res) => {
         if (isValidTimeZone(body.timeZone)) set.timeZone = body.timeZone;
 
         if (body.action === 'skip') {
-            if (!before?.onboarding?.state) set.onboarding = { state: 'skipped', at: now };
+            const source = validSource(body.source);
+            if (!before?.onboarding?.state) set.onboarding = { state: 'skipped', at: now, ...(source ? { source } : {}) };
         } else {
             const { answers, error } = validateAnswers(body);
             if (error) return res.status(400).json({ success: false, error });
-            const at = before?.onboarding?.state === 'done' && before.onboarding.at ? before.onboarding.at : now;
+            const again = before?.onboarding?.state === 'done';
+            const at = again && before.onboarding.at ? before.onboarding.at : now;
             set.onboarding = { state: 'done', at, ...answers };
+            // Editing a plan later keeps where it was first made
+            if (again) {
+                if (before.onboarding.source) set.onboarding.source = before.onboarding.source;
+                else delete set.onboarding.source;
+            }
         }
 
         if (Object.keys(set).length > 0) await users.updateOne({ userId }, { $set: set });
