@@ -80,7 +80,7 @@ const PlusGate = ({ layer, title, children, auto = false, variant = 'lock' }) =>
                     </>
                 )}
                 {action === 'pricing' && (
-                    <Link href="/pricing" className={styles.gateButton} onClick={onClick}>
+                    <Link href="/pricing" data-upsell className={styles.gateButton} onClick={onClick}>
                         Get Plus
                     </Link>
                 )}

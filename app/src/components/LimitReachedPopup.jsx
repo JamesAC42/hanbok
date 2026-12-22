@@ -129,6 +129,7 @@ const OtherLimitPopup = ({ onClose, type = 'words' }) => {
                 ) : null}
                 <div className={styles.buttons}>
                     <button 
+                        data-upsell
                         className={trialDays > 0 ? styles.cancelButton : styles.upgradeButton}
                         onClick={handleUpgradeClick}
                     >

@@ -28,6 +28,12 @@ function ClientLayoutWrapper({ children }) {
     captureAttribution();
   }, []);
 
+  // Marks the page so globals.scss can hide every link to /pricing and every
+  // [data-upsell] button inside the Play app, wherever they sit.
+  useEffect(() => {
+    if (playApp) document.documentElement.dataset.playApp = '1';
+  }, [playApp]);
+
   return (
     <>
       {showPromos && (

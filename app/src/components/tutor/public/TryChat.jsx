@@ -252,7 +252,7 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
                             Break down a sentence
                         </Link>
                         {account.trialDays > 0 && (
-                            <button type="button" className={styles.keepBtn} onClick={tryPlus}>
+                            <button type="button" data-upsell className={styles.keepBtn} onClick={tryPlus}>
                                 Try Plus free for {account.trialDays} days
                             </button>
                         )}
