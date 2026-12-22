@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
 import { openFixCard } from '@/lib/fixCard';
+import { isPlayStoreApp } from '@/lib/pwa';
 import styles from '@/styles/components/trialbanner.module.scss';
 
 const DISMISS_KEY = 'hanbokPaymentFailedHidden';
@@ -22,7 +23,8 @@ const PaymentFailedBanner = () => {
     const [hidden, setHidden] = useState(true);
     const [busy, setBusy] = useState(false);
 
-    useEffect(() => { setHidden(dismissedToday()); }, []);
+    // Never in the Play Store app: no payment links there (Google Play policy).
+    useEffect(() => { setHidden(dismissedToday() || isPlayStoreApp()); }, []);
 
     const show = !!user?.paymentFailed && !hidden && !HIDDEN_ON.test(pathname);
 

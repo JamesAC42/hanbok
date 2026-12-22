@@ -10,6 +10,7 @@ import SwitchPlanSheet from '@/components/SwitchPlanSheet';
 import { PRICE_IDS } from '@/lib/checkout';
 import { formatPrice } from '@/lib/plans';
 import { openFixCard, retryFailedPayment } from '@/lib/fixCard';
+import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 
 const Profile = () => {
@@ -33,6 +34,9 @@ const Profile = () => {
 
     // Back from Stripe's card page (?card=updated): charge the new card now.
     const [cardNote, setCardNote] = useState(null);
+    // The Play Store app shows no payment links (Google Play policy).
+    const [inPlayShell, setInPlayShell] = useState(false);
+    useEffect(() => { setInPlayShell(isPlayStoreApp()); }, []);
     useEffect(() => {
         if (loading || !user) return;
         const params = new URLSearchParams(window.location.search);
@@ -170,8 +174,10 @@ const Profile = () => {
                     )}
                     {(user.paymentFailed || cardNote) && (
                         <p className={profileStyles.planText} role="alert">
-                            {cardNote?.text || <><strong>Your last payment didn&apos;t go through,</strong> so Plus is paused. Stripe will try again over the next days, or update your card and we&apos;ll charge it right away.</>}
-                            {(!cardNote || cardNote.retry) && user.paymentFailed && (
+                            {cardNote?.text || (inPlayShell
+                                ? <><strong>Your last payment didn&apos;t go through,</strong> so Plus is paused. Stripe will try again over the next days.</>
+                                : <><strong>Your last payment didn&apos;t go through,</strong> so Plus is paused. Stripe will try again over the next days, or update your card and we&apos;ll charge it right away.</>)}
+                            {!inPlayShell && (!cardNote || cardNote.retry) && user.paymentFailed && (
                                 <>{' '}<button type="button" className={profileStyles.switchLink} onClick={() => openFixCard('profile')}>Update card</button></>
                             )}
                         </p>

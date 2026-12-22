@@ -2,8 +2,11 @@
 // change the card. Stripe sends them back to /profile?card=updated, which
 // retries the charge (server/utils/fixCard.js).
 import { track } from '@/lib/analytics';
+import { isPlayStoreApp } from '@/lib/pwa';
 
 export async function openFixCard(where) {
+    // No payment pages from inside the Play Store app (Google Play policy).
+    if (isPlayStoreApp()) return false;
     track('payment_fix_click', { where });
     try {
         const res = await fetch('/api/subscription/fix-card', { method: 'POST', credentials: 'include' });
