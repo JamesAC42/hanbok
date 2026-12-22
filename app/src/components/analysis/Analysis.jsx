@@ -25,6 +25,7 @@ import { usePhraseBehindTry } from '@/lib/lastPhrase';
 import { usePastLimit } from '@/lib/pastLimit';
 import FitLine from '@/components/analysis/FitLine';
 import MistakesCard from '@/components/analysis/MistakesCard';
+import ReportBreakdown from './ReportBreakdown';
 import AnalysisLayers from '@/components/analysis/layers/AnalysisLayers';
 import useSavedWords from '@/hooks/useSavedWords';
 import { markStage } from '@/lib/todayLoop';
@@ -304,6 +305,7 @@ const Analysis = ({
                             sentenceKey={shareKey || sentenceId || analysis.sentence.original}
                             sentenceId={isLyric ? null : sentenceId}
                             autoPreview={!isLyric} />
+                        {!isLyric && <ReportBreakdown sentenceId={sentenceId} sentence={analysis.sentence.original} />}
                     </div>
                     
                     {/* Next steps (shown here when the side column is a bottom sheet) */}

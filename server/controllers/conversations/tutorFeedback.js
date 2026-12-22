@@ -7,7 +7,7 @@ const { logTutorEvent } = require('../../lib/tutorEvents');
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 // Why a reply got a 👎. Anything else is dropped.
-const DOWN_REASONS = ['wrong', 'confusing', 'not_answered', 'too_long', 'too_short', 'language', 'other'];
+const DOWN_REASONS = ['offensive', 'wrong', 'confusing', 'not_answered', 'too_long', 'too_short', 'language', 'other'];
 
 // The rating comes up once a conversation has this many replies from Horang:
 // on the learner's first such conversation, then one in every TUTOR_RATING_EVERY.

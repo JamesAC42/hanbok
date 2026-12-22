@@ -18,7 +18,7 @@ const OWNED = [
     'compose_sets', 'compose_prompts', 'compose_attempts', 'compose_events',
     'lyric_comments', 'lyric_comment_votes', 'lyric_suggestion_upvotes',
     'feature_usage', 'feedback', 'trial_feedback', 'app_survey', 'app_install_events',
-    'extension_events', 'email_log',
+    'extension_events', 'email_log', 'content_reports',
 ];
 
 const CONFIRM_WORD = 'DELETE';

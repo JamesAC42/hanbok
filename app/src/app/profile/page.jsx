@@ -9,6 +9,7 @@ import Dashboard from '@/components/Dashboard';
 import SwitchPlanSheet from '@/components/SwitchPlanSheet';
 import { PRICE_IDS } from '@/lib/checkout';
 import { formatPrice } from '@/lib/plans';
+import { usePlayStoreApp } from '@/lib/pwa';
 
 const Profile = () => {
 
@@ -18,6 +19,9 @@ const Profile = () => {
     // Monthly payers can move to yearly on the same subscription.
     const [yearly, setYearly] = useState(null);
     const [switchOpen, setSwitchOpen] = useState(false);
+    // Inside the Google Play app nothing is bought or changed: no yearly switch,
+    // no Stripe billing link (Play billing rules). The website has both.
+    const playApp = usePlayStoreApp();
     const yearlyPrice = user?.tier === 1 ? PRICE_IDS.BASIC_SUBSCRIPTION_YEARLY : user?.tier === 2 ? PRICE_IDS.PLUS_SUBSCRIPTION_YEARLY : null;
     useEffect(() => {
         if (loading || !yearlyPrice || user?.lifetime) return;
@@ -141,7 +145,7 @@ const Profile = () => {
                             Your free Plus trial ends {new Date(user.plusTrialEndsAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}. Choose a plan on the pricing page to keep Plus after that.
                         </p>
                     )}
-                    {yearly && (
+                    {yearly && !playApp && (
                         <p className={profileStyles.planText}>
                             <strong>Pay yearly:</strong> {formatPrice(yearly.to.amount / 100)} a year for {yearly.to.plan}.{' '}
                             <button type="button" className={profileStyles.switchLink} onClick={() => setSwitchOpen(true)}>Switch to yearly</button>
@@ -150,7 +154,7 @@ const Profile = () => {
                     {switchOpen && <SwitchPlanSheet priceId={yearlyPrice} from="profile" onClose={() => setSwitchOpen(false)} />}
                     <div className={profileStyles.planLinks}>
                         <Link href="/pricing">{t('profile.tierInfo.moreDetails')} Pricing page</Link>
-                        {userNotFree && !onTrial && (!user.lifetime || user.lifetimeOldPlanOpen) && (
+                        {userNotFree && !onTrial && !playApp && (!user.lifetime || user.lifetimeOldPlanOpen) && (
                             <a href="https://billing.stripe.com/p/login/fZe9EtgcAgFe6UU5kk" target="_blank" rel="noreferrer">
                                 {t('profile.manageSubscriptionLink')}
                             </a>

@@ -25,6 +25,7 @@ import { MaterialSymbolsArrowBackRounded } from '@/components/icons/ArrowBack';
 import { MaterialSymbolsChatBubbleOutline } from '@/components/icons/ChatBubble';
 import { MaterialSymbolsFavorite, MaterialSymbolsFavoriteOutline } from '@/components/icons/Favorite';
 import LyricComments from '@/components/lyrics/LyricComments';
+import { usePlayStoreApp } from '@/lib/pwa';
 import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
 import PasteBox from '@/components/adlanding/PasteBox';
 import SignUpLine from '@/components/adlanding/SignUpLine';
@@ -57,6 +58,9 @@ const langLabel = (code) => {
 const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, about = null, moreSongs = null, publicExtras = null, romanized = null }) => {
     const { t } = useLanguage();
     const { user } = useAuth();
+    // Inside the Play Store app, comments are hidden (reading and posting):
+    // Google Play's user content rules need reporting and blocking we don't have.
+    const playApp = usePlayStoreApp();
     const isPublic = !user;
     const Shell = user ? Dashboard : ContentPage;
     const { lyricId } = useParams();
@@ -778,7 +782,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
                             {shareButtons}
                         </div>
 
-                        <LyricComments lyricId={lyricId} />
+                        {!playApp && <LyricComments lyricId={lyricId} />}
                     </div>
 
                     <aside className={al.phraseRail}>
@@ -831,10 +835,12 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
                                 {lyric.viewCount}
                             </div>
                         )}
-                        <div className={`${styles.lyricTag} ${styles.commentCount}`}>
-                            <MaterialSymbolsChatBubbleOutline />
-                            {lyric.commentCount || 0}
-                        </div>
+                        {!playApp && (
+                            <div className={`${styles.lyricTag} ${styles.commentCount}`}>
+                                <MaterialSymbolsChatBubbleOutline />
+                                {lyric.commentCount || 0}
+                            </div>
+                        )}
                         <button
                             className={`${styles.favoriteButton} ${isFavorited ? styles.favorited : ''}`}
                             onClick={handleFavoriteToggle}
@@ -862,7 +868,7 @@ const LyricPageClient = ({ initialLyric = null, studyNotes = null, quiz = null, 
                 {studyNotes}
                 {moreSongs}
 
-                <LyricComments lyricId={lyricId} />
+                {!playApp && <LyricComments lyricId={lyricId} />}
             </div>
         </Shell>
     );

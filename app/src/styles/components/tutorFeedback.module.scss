@@ -48,3 +48,22 @@
     .send { flex: none; }
 }
 .fine { margin: 0; font-size: .85rem; font-weight: 600; color: var(--bp-ink2); }
+
+// "Report this breakdown" (components/analysis/ReportBreakdown.jsx).
+.report { margin-top: .9rem; }
+
+.reportLink {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bp-ink2);
+    font-size: .85rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+
+    &:hover { color: var(--foreground); }
+}
+
+.reportDone { margin: .9rem 0 0; color: var(--bp-ink2); font-size: .85rem; font-weight: 600; }

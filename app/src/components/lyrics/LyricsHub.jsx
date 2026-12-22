@@ -24,10 +24,13 @@ import {
     songLinkLabel,
 } from '@/lib/lyricsCatalog';
 import styles from '@/styles/pages/lyrics.module.scss';
+import { usePlayStoreApp } from '@/lib/pwa';
 
 // Search and category chips filter the list the server already rendered.
 // The first render uses "All" and an empty query, so every song is an <a>.
 export default function LyricsHub({ lyrics, unavailable }) {
+    // Comments and song suggestions are hidden inside the Play Store app.
+    const playApp = usePlayStoreApp();
     const { t } = useLanguage();
     const { user } = useAuth();
     const { isAdmin } = useAdmin();
@@ -122,10 +125,11 @@ export default function LyricsHub({ lyrics, unavailable }) {
                                                             <BasilEyeSolid />
                                                             {lyric.viewCount}
                                                         </span>
-                                                        <span className={styles.recentLyricCommentCount}>
+                                                        {!playApp && (
+<span className={styles.recentLyricCommentCount}>
                                                             <MaterialSymbolsChatBubbleOutline />
                                                             {lyric.commentCount}
-                                                        </span>
+                                                        </span>)}
                                                     </div>
                                                 </div>
                                                 <div className={styles.newBadge}>{t('lyrics.newThisWeek.badge', 'NEW')}</div>
@@ -168,10 +172,11 @@ export default function LyricsHub({ lyrics, unavailable }) {
                                                                         <BasilEyeSolid />
                                                                         {song.viewCount}
                                                                     </span>
-                                                                    <span className={styles.songCommentCount}>
+                                                                    {!playApp && (
+<span className={styles.songCommentCount}>
                                                                         <MaterialSymbolsChatBubbleOutline />
                                                                         {song.commentCount}
-                                                                    </span>
+                                                                    </span>)}
                                                                 </div>
                                                             </Link>
                                                         </li>
@@ -199,7 +204,7 @@ export default function LyricsHub({ lyrics, unavailable }) {
 
                     <div className={styles.suggestionsPanel}>
                         <h2>{t('lyrics.suggestBox.title', 'Suggest Songs!')}</h2>
-                        <p>{t('lyrics.suggestBox.description', 'Submit a song you want broken down, or vote on one someone else asked for.')}</p>
+                        <p>{playApp ? 'Submit a song you want broken down.' : t('lyrics.suggestBox.description', 'Submit a song you want broken down, or vote on one someone else asked for.')}</p>
                         <Link href="/lyrics/suggestions" className={styles.suggestButton}>
                             {t('lyrics.suggestBox.button', 'Suggest a Song')}
                         </Link>
