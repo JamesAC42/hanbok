@@ -198,6 +198,7 @@ function Sidebar() {
             header: label('sidebar.practice', 'Practice'),
             items: [
                 { path: "/learn", match: ["/learn"], label: label('sidebar.learn', 'Learn'), color: 'var(--bp-read)', icon: <MaterialSymbolsMenuBook /> },
+                { path: "/topik-grammar", match: ["/topik-grammar", "/grammar"], label: label('sidebar.grammarByLevel', 'Grammar by level'), color: 'var(--bp-und)', icon: <RiBrain2Fill /> },
                 { path: "/compose", match: ["/compose"], label: label('sidebar.compose', 'Compose'), color: 'var(--bp-pink)', icon: <MaterialSymbolsEditNoteRounded />, tag: composeNew ? 'New' : null },
                 { path: "/speak", match: ["/speak"], label: label('sidebar.speak', 'Speak'), color: 'var(--bp-purple)', icon: <MaterialSymbolsMicRounded />, tag: speakNew ? 'New' : null },
                 { path: "/tutor", match: ["/tutor"], label: t('sidebar.tutor'), color: 'var(--bp-flame)', icon: <IcSharpSchool /> },

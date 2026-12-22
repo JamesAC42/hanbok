@@ -1,0 +1,43 @@
+@import '../../styles/variables.module.scss';
+
+.wrap { margin: 0 0 2.5rem; }
+.kicker { @include bp-label; margin: 0 0 .3rem; }
+.title { font-family: var(--font-lilita); font-weight: 400; font-size: 1.8rem; line-height: 1.1; margin: 0 0 .4rem; }
+.dek { margin: 0 0 1.1rem; color: var(--bp-ink2); font-weight: 500; max-width: 46rem; }
+
+.grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: .8rem;
+    grid-template-columns: 1fr;
+    @media (min-width: 640px) { grid-template-columns: 1fr 1fr; }
+    @media (min-width: 1000px) { grid-template-columns: repeat(3, 1fr); }
+}
+
+.card {
+    @include bp-press-card;
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    color: inherit;
+    text-decoration: none;
+}
+
+.head { display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; }
+.level { font-family: var(--font-lilita); font-size: 1.35rem; }
+.count { @include bp-label; white-space: nowrap; }
+.levelDek { font-size: .92rem; line-height: 1.45; margin: 0; }
+.forms { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .2rem; }
+.form {
+    font-family: var(--font-kr-sans);
+    font-weight: 700;
+    font-size: .85rem;
+    padding: .15rem .5rem;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--bp-und) 12%, var(--bp-card));
+}
+.mid { border-color: color-mix(in srgb, var(--bp-read) 45%, var(--bp-line)); }

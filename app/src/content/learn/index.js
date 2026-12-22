@@ -28,6 +28,11 @@ import * as honorific from './korean-honorific-eusi';
 import * as tryBoda from './korean-a-eo-boda-try';
 import * as inOrderTo from './korean-euryeogo-in-order-to';
 import * as neyoJiyo from './korean-neyo-vs-jiyo';
+import * as reported from './korean-reported-speech-dago-hada';
+import * as guessing from './korean-guessing-geot-gatda-na-boda';
+import * as deorago from './korean-deorago-deon-retrospective';
+import * as geDoeda from './korean-ge-doeda-end-up';
+import * as beorida from './korean-a-beorida-nota-duda';
 
 // In reading order: the hub's "next for you" picks and each article's
 // "Keep going" follow this list, so keep Beginner before Intermediate.
@@ -36,6 +41,7 @@ export const articles = [
     pastTense, futureTense, goItda, negation, wantTo, canDo, haveTo,
     andThen, because, but, ifWhen, speechLevels, numbers, kdramaWords,
     neunde, eunikka, modifiers, honorific, tryBoda, inOrderTo, neyoJiyo,
+    geDoeda, guessing, beorida, reported, deorago,
 ];
 
 // meta.level is one of these, meta.topic one of the TOPICS keys.
