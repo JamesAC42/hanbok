@@ -124,7 +124,7 @@ async function processLyricAnalysis(job) {
         console.log("Analyzing sentence:", sentence);
         const parsedResponse = await generateResponse(
           prompt + sentence, 
-          'geminiAnalysis'
+          'geminiLyricAnalysis'
         );
         
         if(!parsedResponse || !parsedResponse.isValid) {
