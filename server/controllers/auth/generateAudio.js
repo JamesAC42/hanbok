@@ -157,7 +157,8 @@ const generateAudio = async (req, res) => {
                 $set: { 
                     voice1Key: normalAudio.voice1,
                     voice2Key: normalAudio.voice2,
-                    dateAudioGenerated: new Date()
+                    dateAudioGenerated: new Date(),
+                    ...(normalAudio.voiceTag ? { audioVoice: normalAudio.voiceTag } : {})
                 },
                 $unset: { audioLostAt: '' }
             }

@@ -12,6 +12,7 @@ const hindiPrompt = require('../../llm/prompt_hindi');
 const { translateText } = require('../../llm/translate');
 const { getDb } = require('../../database');
 const { isLongSentenceAudioRestricted } = require('../../utils/audioAccess');
+const { needsNewVoices } = require('../../elevenlabs/voices');
 const SupportedLanguages = require('../../supported_languages');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { weeklySentenceQuota, quotaExceededMessage, anonWeeklySentences, carriedWeekSentences } = require('../../utils/sentenceQuota');
@@ -512,6 +513,8 @@ const submitSentence = async (req, res) => {
         let voice2Key = null;
         let voice1SlowKey = null;
         let voice2SlowKey = null;
+        let audioVoice = null;
+        let audioLostAt = null;
 
         if (existingSentence) {
             // Reuse existing analysis and voice keys (if they exist)
@@ -520,6 +523,14 @@ const submitSentence = async (req, res) => {
             voice2Key = existingSentence.voice2Key || null;
             voice1SlowKey = existingSentence.voice1SlowKey || null;
             voice2SlowKey = existingSentence.voice2SlowKey || null;
+            audioVoice = existingSentence.audioVoice || null;
+            // Audio from before this language got its own voices isn't reused;
+            // Listen makes it again, free (audioLostAt), with the right voices.
+            if ((voice1Key || voice2Key || voice1SlowKey || voice2SlowKey) && needsNewVoices(originalLanguage, audioVoice)) {
+                voice1Key = voice2Key = voice1SlowKey = voice2SlowKey = null;
+                audioVoice = null;
+                audioLostAt = new Date();
+            }
             parsedResponse = {
                 isValid: true,
                 analysis: analysis
@@ -593,6 +604,8 @@ const submitSentence = async (req, res) => {
             voice2Key,
             voice1SlowKey,
             voice2SlowKey,
+            ...(audioVoice ? { audioVoice } : {}),
+            ...(audioLostAt ? { audioLostAt } : {}),
             originalLanguage,
             translationLanguage,
             dateCreated: new Date(),

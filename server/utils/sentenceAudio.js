@@ -1,4 +1,4 @@
-const { getPresignedUrl } = require('../elevenlabs/generateSpeech');
+const { audioVoiceTag, getPresignedUrl, needsNewVoices } = require('../elevenlabs/generateSpeech');
 
 const getAudioFieldNames = (variant = 'normal') => (
   variant === 'slow'
@@ -134,8 +134,42 @@ const clearSentenceAudioVariant = async (db, sentenceId, variant = 'normal', { l
   );
 };
 
+// Audio made before the sentence's language got its own voices (Vietnamese
+// and Chinese, see LANGUAGE_VOICES) is out of date.
+const hasOldVoices = (sentence) => (
+  !!sentence && needsNewVoices(sentence.originalLanguage, sentence.audioVoice)
+);
+
+// What a page gets to play straight away. Out-of-date audio is left out, so
+// the player asks for new audio (generate-audio remakes it, free) instead of
+// playing the old voices from a still-valid link.
+const withoutOldVoiceAudio = (sentence) => (
+  hasOldVoices(sentence)
+    ? { ...sentence, voice1Key: null, voice2Key: null, voice1SlowKey: null, voice2SlowKey: null }
+    : sentence
+);
+
+// Drops both speeds of out-of-date audio so it's made again with the right
+// voices. audioLostAt makes that remake free, like audio lost in the AWS move.
+const clearOldVoiceAudio = async (db, sentence) => {
+  const cleared = {
+    voice1Key: null,
+    voice2Key: null,
+    voice1SlowKey: null,
+    voice2SlowKey: null,
+    dateAudioGenerated: null
+  };
+  const audioLostAt = new Date();
+  await db.collection('sentences').updateOne(
+    { sentenceId: sentence.sentenceId },
+    { $set: { ...cleared, audioLostAt } }
+  );
+  Object.assign(sentence, cleared, { audioLostAt });
+};
+
 const findMatchingSentenceWithAudio = async (db, sentence, variant = 'normal') => {
   const fields = getAudioFieldNames(variant);
+  const tag = audioVoiceTag(sentence.originalLanguage);
 
   return db.collection('sentences').findOne({
     sentenceId: { $ne: sentence.sentenceId },
@@ -143,7 +177,8 @@ const findMatchingSentenceWithAudio = async (db, sentence, variant = 'normal') =
     originalLanguage: sentence.originalLanguage,
     translationLanguage: sentence.translationLanguage,
     [fields.voice1]: { $ne: null },
-    [fields.voice2]: { $ne: null }
+    [fields.voice2]: { $ne: null },
+    ...(tag ? { audioVoice: tag } : {})
   });
 };
 
@@ -156,6 +191,9 @@ const copySentenceAudioFromSource = async (db, targetSentenceId, sourceSentence,
 
   if (variant === 'normal' && sourceSentence.dateAudioGenerated) {
     update.dateAudioGenerated = sourceSentence.dateAudioGenerated;
+  }
+  if (sourceSentence.audioVoice) {
+    update.audioVoice = sourceSentence.audioVoice;
   }
 
   await db.collection('sentences').updateOne(
@@ -176,6 +214,10 @@ const logRefreshError = (what, error) => {
 const resolveSentenceAudio = async (db, sentence, variant = 'normal') => {
   if (!sentence) {
     return null;
+  }
+
+  if (hasOldVoices(sentence) && (hasAudioForVariant(sentence, 'normal') || hasAudioForVariant(sentence, 'slow'))) {
+    await clearOldVoiceAudio(db, sentence);
   }
 
   if (hasAudioForVariant(sentence, variant)) {
@@ -219,13 +261,16 @@ const resolveSentenceAudio = async (db, sentence, variant = 'normal') => {
 };
 
 module.exports = {
+  clearOldVoiceAudio,
   clearSentenceAudioVariant,
   copySentenceAudioFromSource,
   findMatchingSentenceWithAudio,
   getJapaneseTextToRead,
   getSentenceTextToRead,
+  hasOldVoices,
   toSpokenJapaneseParticle,
   hasAudioForVariant,
+  withoutOldVoiceAudio,
   refreshSentenceAudioUrls,
   resolveSentenceAudio
 };

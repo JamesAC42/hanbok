@@ -1,6 +1,13 @@
 const client = require('./client');
-const { isChinese } = require('../llm/chineseScript');
 const { getAudioUrl, keyFromRef, objectExists, putAudio } = require('../lib/storage');
+const {
+  DEFAULT_VOICE_IDS,
+  LANGUAGE_VOICES,
+  audioVoiceTag,
+  getTtsModel,
+  needsNewVoices,
+  voicesFor
+} = require('./voices');
 
 // Helper function to convert stream to buffer
 const streamToBuffer = async (stream) => {
@@ -11,25 +18,29 @@ const streamToBuffer = async (stream) => {
   return Buffer.concat(chunks);
 };
 
-const DEFAULT_VOICE_IDS = ["uyVNoMrnUku1dZyVEXwD", "PDoCXqBQFGsvfO0hNkEs"];
-
-const DEFAULT_MODEL_ID = "eleven_multilingual_v2";
-// multilingual_v2 can't be told which language it's reading, so short Chinese
-// text (e.g. a single word) often comes out with the wrong tones. Turbo v2.5
-// accepts language_code, so Chinese is pinned to Mandarin with it.
-const CHINESE_MODEL_ID = "eleven_turbo_v2_5";
-
-const getTtsModel = (language) => (
-  isChinese(language)
-    ? { model_id: CHINESE_MODEL_ID, language_code: "zh" }
-    : { model_id: DEFAULT_MODEL_ID }
+// A library voice can be taken down by its owner. Rather than lose audio for a
+// whole language, fall back to the Korean voice in the same slot (same model,
+// still pinned to the language) and say so in the log.
+const isMissingVoice = (error) => (
+  error?.statusCode === 404 || /voice_not_found/.test(JSON.stringify(error?.body || ''))
 );
+
+const withVoiceFallback = async (voiceId, index, makeAudio) => {
+  try {
+    return { voiceId, result: await makeAudio(voiceId) };
+  } catch (error) {
+    const fallback = DEFAULT_VOICE_IDS[index] || DEFAULT_VOICE_IDS[0];
+    if (voiceId === fallback || !isMissingVoice(error)) throw error;
+    console.error(`ElevenLabs voice ${voiceId} is unavailable, using ${fallback} instead`);
+    return { voiceId: fallback, result: await makeAudio(fallback) };
+  }
+};
 
 const generateSpeech = async (text, options = {}) => {
   const {
     speed = 1,
-    voiceIds = DEFAULT_VOICE_IDS,
-    language = null
+    language = null,
+    voiceIds = voicesFor(language)
   } = options;
   const model = getTtsModel(language);
 
@@ -37,20 +48,22 @@ const generateSpeech = async (text, options = {}) => {
     console.log("Text being sent to ElevenLabs:", text, "speed:", speed, "model:", model.model_id);
 
     const timestamp = Date.now();
-    const audioResponses = await Promise.all(
-      voiceIds.map((voiceId) =>
-        client.textToSpeech.convert(voiceId, {
-          output_format: "mp3_44100_128",
-          text,
-          ...model,
-          voice_settings: { speed }
-        })
+    const made = await Promise.all(
+      voiceIds.map((voiceId, index) =>
+        withVoiceFallback(voiceId, index, (id) =>
+          client.textToSpeech.convert(id, {
+            output_format: "mp3_44100_128",
+            text,
+            ...model,
+            voice_settings: { speed }
+          })
+        )
       )
     );
 
-    const audioBuffers = await Promise.all(audioResponses.map(streamToBuffer));
+    const audioBuffers = await Promise.all(made.map(({ result }) => streamToBuffer(result)));
 
-    const audioKeys = voiceIds.map((voiceId, index) => ({
+    const audioKeys = made.map(({ voiceId }, index) => ({
       key: `audio/${voiceId}/speech${index + 1}_${timestamp}_s${speed}.mp3`,
       voiceId
     }));
@@ -64,6 +77,7 @@ const generateSpeech = async (text, options = {}) => {
     const result = {
       voice1: signedUrls[0],
       voice2: signedUrls[1],
+      voiceTag: audioVoiceTag(language),
       keys: {
         voice1: audioKeys[0].key,
         voice2: audioKeys[1].key
@@ -97,23 +111,27 @@ const getPresignedUrl = async (ref) => {
 
 // Speech with per-character timings, for play-along and shadowing.
 // Returns { key, alignment } after storing the mp3 in the audio bucket.
-const generateTimedSpeech = async (text, { voiceId = DEFAULT_VOICE_IDS[0], language = null, keyPrefix = 'audio/timed' } = {}) => {
+const generateTimedSpeech = async (text, { language = null, voiceId = voicesFor(language)[0], keyPrefix = 'audio/timed' } = {}) => {
   const model = getTtsModel(language);
-  const result = await client.textToSpeech.convertWithTimestamps(voiceId, {
+  const made = await withVoiceFallback(voiceId, 0, (id) => client.textToSpeech.convertWithTimestamps(id, {
     output_format: "mp3_44100_128",
     text,
     ...model
-  });
+  }));
+  const result = made.result;
   if (!result?.audio_base64 || !result.alignment) throw new Error('ElevenLabs returned no timed audio');
-  const key = `${keyPrefix}/${voiceId}/${Date.now()}.mp3`;
+  const key = `${keyPrefix}/${made.voiceId}/${Date.now()}.mp3`;
   await putAudio(key, Buffer.from(result.audio_base64, 'base64'));
-  return { key, voiceId, alignment: result.alignment };
+  return { key, voiceId: made.voiceId, voiceTag: audioVoiceTag(language), alignment: result.alignment };
 };
 
 module.exports = {
-  CHINESE_MODEL_ID,
   DEFAULT_VOICE_IDS,
+  LANGUAGE_VOICES,
+  audioVoiceTag,
   getTtsModel,
+  needsNewVoices,
+  voicesFor,
   generateSpeech,
   generateTimedSpeech,
   getPresignedUrl

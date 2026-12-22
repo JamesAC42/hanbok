@@ -2,21 +2,20 @@ const { getDb } = require('../../database');
 const { findSourceSentence } = require('../../lib/sourceSentence');
 const { attachGrammarContent } = require('../../grammar/reviewCards');
 const { getWordAudio, regenerateWordAudioRecord } = require('../../utils/wordAudio');
-const { CHINESE_MODEL_ID, getPresignedUrl } = require('../../elevenlabs/generateSpeech');
-const { isChinese } = require('../../llm/chineseScript');
+const { getPresignedUrl, needsNewVoices } = require('../../elevenlabs/generateSpeech');
 const { isLegacyAwsUrl } = require('../../lib/storage');
 
-// Chinese word audio made before Chinese moved to a Mandarin-pinned TTS model
-// often has wrong tones. Regenerate it in the background, one word at a time,
-// so this session stays fast and the next one gets the new audio.
-function regenerateStaleChineseAudio(records) {
+// Word audio made before its language got its own voices (Vietnamese, Chinese)
+// was read by the Korean voices. Regenerate it in the background, one word at
+// a time, so this session stays fast and the next one gets the new audio.
+function regenerateOldVoiceAudio(records) {
   if (records.length === 0) return;
   (async () => {
     for (const record of records) {
       try {
         await getWordAudio(record.word, record.language, null, true);
       } catch (error) {
-        console.error(`Error regenerating Chinese audio for ${record.word}:`, error);
+        console.error(`Error regenerating audio with new voices for ${record.word}:`, error);
       }
     }
   })();
@@ -199,7 +198,7 @@ async function initiateStudySession(req, res) {
       ...limitedNewCards
     ];
 
-    const staleChineseAudio = [];
+    const oldVoiceAudio = [];
     const missingAudio = [];
 
     // For each card in the study session, get the content (word, sentence, etc.)
@@ -246,8 +245,10 @@ async function initiateStudySession(req, res) {
             // Check if the audio URL needs to be refreshed
             audioUrl = await checkAndRefreshAudioUrl(audioRecord, missingAudio);
             audioId = audioRecord._id.toString();
-            if (audioUrl && isChinese(audioRecord.language) && audioRecord.ttsModel !== CHINESE_MODEL_ID) {
-              staleChineseAudio.push(audioRecord);
+            // Vietnamese and Chinese words read by the old Korean voices are
+            // remade in the background with the language's own voices.
+            if (audioUrl && needsNewVoices(audioRecord.language, audioRecord.ttsModel)) {
+              oldVoiceAudio.push(audioRecord);
             }
           }
         }
@@ -317,7 +318,7 @@ async function initiateStudySession(req, res) {
       studySession
     });
 
-    regenerateStaleChineseAudio(staleChineseAudio);
+    regenerateOldVoiceAudio(oldVoiceAudio);
     regenerateMissingWordAudio(missingAudio);
   } catch (error) {
     console.error('Error initiating study session:', error);
