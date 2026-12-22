@@ -316,7 +316,7 @@ export const en = {
             },
             write: {
                 title: 'Check your own writing',
-                desc: 'Break down a sentence you wrote in Korean or Japanese. Hanbok marks what to fix and why, and shows the corrected sentence.'
+                desc: 'Break down a sentence you wrote in Korean or Japanese. Hanbok marks what to fix and why. Even when it’s correct, it shows how a native speaker would say it.'
             },
             image: {
                 title: 'Snap a page',
