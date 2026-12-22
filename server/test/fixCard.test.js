@@ -106,12 +106,14 @@ test('no plan change while the subscription is still failing or the price is unk
     assert.strictEqual(db.updates.length, 0);
 });
 
-test('the staging end-trial helper is off on the live site', async () => {
-    const { endTrial } = require('../controllers/stagingTools');
+test('the staging card-test helpers are off on the live site', async () => {
+    const tools = require('../controllers/stagingTools');
     const before = process.env.STAGING_TOOLS;
     delete process.env.STAGING_TOOLS;
-    let code;
-    await endTrial({ session: { user: { userId: 7 } } }, { status: (c) => { code = c; return { json: () => {} }; } });
+    const codes = [];
+    for (const name of ['endTrial', 'cardTrial', 'setCard']) {
+        await tools[name]({ session: { user: { userId: 7 } }, body: {} }, { status: (c) => { codes.push(c); return { json: () => {} }; } });
+    }
     if (before !== undefined) process.env.STAGING_TOOLS = before;
-    assert.strictEqual(code, 404);
+    assert.deepStrictEqual(codes, [404, 404, 404]);
 });

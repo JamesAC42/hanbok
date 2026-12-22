@@ -51,4 +51,66 @@ const endTrial = async (req, res) => {
     }
 };
 
-module.exports = { deleteMe, endTrial, stagingToolsOn };
+// Stripe's test cards, as payment methods the API can attach directly. "fail"
+// is card 4000 0000 0000 0341: it saves fine but every charge is declined.
+const TEST_CARDS = { fail: 'pm_card_chargeCustomerFail', visa: 'pm_card_visa' };
+
+const signedInUser = async (req, res) => {
+    if (!stagingToolsOn()) { res.status(404).json({ error: 'Not found' }); return null; }
+    const userId = req.session?.user?.userId;
+    if (!userId) { res.status(401).json({ error: 'Sign in first' }); return null; }
+    const { getDb } = require('../database');
+    return getDb().collection('users').findOne({ userId });
+};
+
+const saveCard = async (stripe, customer, card) => {
+    const pm = await stripe.paymentMethods.attach(TEST_CARDS[card] || TEST_CARDS.visa, { customer });
+    await stripe.customers.update(customer, { invoice_settings: { default_payment_method: pm.id } });
+    return pm.id;
+};
+
+// POST /api/staging/card-trial { card: 'fail' | 'visa' }: the same 7-day Plus
+// trial Checkout makes, without the Checkout page (for scripted tests from
+// places that can't open checkout.stripe.com).
+const cardTrial = async (req, res) => {
+    const user = await signedInUser(req, res);
+    if (!user) return;
+    const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+    const { getDb } = require('../database');
+    const { resolvePrice } = require('../utils/stripeTestPrices');
+    try {
+        const customer = await stripe.customers.create({ email: user.email, metadata: { userId: String(user.userId), staging: 'card-trial' } });
+        const pm = await saveCard(stripe, customer.id, req.body?.card === 'visa' ? 'visa' : 'fail');
+        const price = await resolvePrice(stripe, 'price_1QtBf2Dv6kE7Gatasq6pq1Tc');
+        const sub = await stripe.subscriptions.create({ customer: customer.id, items: [{ price }], trial_period_days: 7, default_payment_method: pm });
+        await getDb().collection('users').updateOne({ userId: user.userId }, { $set: {
+            tier: 2,
+            hasUsedFreeTrial: true,
+            'subscription.status': 'active',
+            'subscription.startDate': new Date(),
+            'subscription.stripeSubscriptionId': sub.id,
+            'subscription.customerId': customer.id,
+        } });
+        res.json({ success: true, subscription: sub.id, status: sub.status });
+    } catch (error) {
+        console.error('Staging card-trial failed:', error.message);
+        res.status(500).json({ error: error.message });
+    }
+};
+
+// POST /api/staging/set-card { card }: what Stripe's "update card" page does,
+// for scripted tests: saves a new card as the customer's default.
+const setCard = async (req, res) => {
+    const user = await signedInUser(req, res);
+    if (!user) return;
+    const customer = user.subscription?.customerId;
+    if (!customer) return res.status(400).json({ error: 'No Stripe customer on this account' });
+    const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+    try {
+        res.json({ success: true, paymentMethod: await saveCard(stripe, customer, req.body?.card) });
+    } catch (error) {
+        res.status(500).json({ error: error.message });
+    }
+};
+
+module.exports = { deleteMe, endTrial, cardTrial, setCard, stagingToolsOn };
