@@ -4,6 +4,7 @@
 // /pricing when checkout answers has_subscription, from /pricing?switch=<price>,
 // and from the "Switch to yearly" link on the profile page.
 import { useEffect, useState } from 'react';
+import { openFixCard } from '@/lib/fixCard';
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import Mascot from '@/components/Mascot';
 import { track } from '@/lib/analytics';
@@ -24,6 +25,8 @@ const post = (path, priceId) => fetch(path, {
 const SwitchPlanSheet = ({ priceId, onClose, from = 'pricing' }) => {
     const [preview, setPreview] = useState(null);
     const [error, setError] = useState(null);
+    // 'past_due': the last charge failed, so the sheet offers the card page instead.
+    const [reason, setReason] = useState(null);
     const [busy, setBusy] = useState(false);
     const [done, setDone] = useState(null);
 
@@ -34,7 +37,7 @@ const SwitchPlanSheet = ({ priceId, onClose, from = 'pricing' }) => {
             if (data.success) {
                 setPreview(data);
                 track('plan_switch_view', { to: planLabel(data.to), from: planLabel(data.from), where: from });
-            } else setError(data.error || 'We could not load your plan. Please try again.');
+            } else { setError(data.error || 'We could not load your plan. Please try again.'); setReason(data.reason || null); }
         }).catch(() => alive && setError('We could not load your plan. Please try again.'));
         return () => { alive = false; };
     }, [priceId, from]);
@@ -94,7 +97,10 @@ const SwitchPlanSheet = ({ priceId, onClose, from = 'pricing' }) => {
                 ) : error ? (
                     <>
                         <h2 id="switch-plan-title">Your plan</h2>
-                        <p role="alert">{error}</p>
+                        <p role="alert">{reason === 'past_due' ? 'Your last payment didn\u2019t go through. Update your card and we\u2019ll charge it right away.' : error}</p>
+                        {reason === 'past_due' && (
+                            <button type="button" className={styles.buyButton} onClick={() => openFixCard('switch_sheet')}>Update card</button>
+                        )}
                         <div className={styles.buttons}>
                             <button type="button" className={styles.cancelButton} onClick={onClose}>Close</button>
                         </div>
