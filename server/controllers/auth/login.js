@@ -248,6 +248,8 @@ const login = async (req, res, redisClient) => {
                 lifetime: !!user.lifetime?.purchasedAt,
                 // A lifetime buyer's old plan that hasn't ended yet: keep the billing link so they can check it.
                 lifetimeOldPlanOpen: !!user.lifetime?.purchasedAt && !!user.subscription?.stripeSubscriptionId && user.subscription?.status !== 'cancelled',
+                // The last charge failed and Stripe is retrying: Plus is paused until it goes through (utils/fixCard).
+                paymentFailed: !user.lifetime?.purchasedAt && user.subscription?.status === 'past_due',
                 remainingAudioGenerations: user.remainingAudioGenerations,
                 maxSavedSentences: user.maxSavedSentences,
                 maxSavedWords: user.maxSavedWords,

@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { captureAttribution } from '@/lib/analytics';
 import Interstitials from '@/components/interstitials/Interstitials';
 import TrialBanner from '@/components/TrialBanner';
+import PaymentFailedBanner from '@/components/PaymentFailedBanner';
 import SaleBanner, { isIndexableContentPath } from '@/components/SaleBanner';
 import styles from '@/styles/components/trialbanner.module.scss';
 import GoogleOneTap from '@/components/GoogleOneTap';
@@ -28,6 +29,8 @@ function ClientLayoutWrapper({ children }) {
     <>
       {showPromos && (
         <div className={styles.stack}>
+          {/* "Your last payment didn't go through" for a payer whose charge failed */}
+          <PaymentFailedBanner />
           {/* "Plus trial: 3 days left" strip for no-card trial users */}
           <TrialBanner />
           {/* Lifetime sale countdown, only while a sale coupon is live */}

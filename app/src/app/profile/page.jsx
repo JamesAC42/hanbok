@@ -9,11 +9,13 @@ import Dashboard from '@/components/Dashboard';
 import SwitchPlanSheet from '@/components/SwitchPlanSheet';
 import { PRICE_IDS } from '@/lib/checkout';
 import { formatPrice } from '@/lib/plans';
+import { openFixCard, retryFailedPayment } from '@/lib/fixCard';
+import { track } from '@/lib/analytics';
 
 const Profile = () => {
 
     const router = useRouter();
-    const { user, isAuthenticated, loading, logout } = useAuth();
+    const { user, isAuthenticated, loading, logout, fetchSession } = useAuth();
     const { t } = useLanguage();
     // Monthly payers can move to yearly on the same subscription.
     const [yearly, setYearly] = useState(null);
@@ -28,6 +30,36 @@ const Profile = () => {
             body: JSON.stringify({ priceId: yearlyPrice }),
         }).then((res) => res.json()).then((data) => setYearly(data?.success ? data : null)).catch(() => setYearly(null));
     }, [loading, yearlyPrice, user?.lifetime]);
+
+    // Back from Stripe's card page (?card=updated): charge the new card now.
+    const [cardNote, setCardNote] = useState(null);
+    useEffect(() => {
+        if (loading || !user) return;
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('card') !== 'updated') return;
+        window.history.replaceState(null, '', '/profile');
+        if (!user.paymentFailed) return;
+        setCardNote({ busy: true, text: 'Trying your new card…' });
+        retryFailedPayment().then(async (status) => {
+            track('payment_fix_retry', { status });
+            if (status === 'paid' || status === 'not_failing') {
+                // The webhook turns Plus back on within a few seconds.
+                await new Promise((r) => setTimeout(r, 4000));
+                await fetchSession();
+                setCardNote({ text: 'Payment went through. Plus is back on. Thank you!' });
+            } else if (status === 'declined') {
+                setCardNote({ text: 'That card was declined too. Try another card.', retry: true });
+            } else if (status === 'no_card') {
+                setCardNote({ text: 'We could not find a new card. Try updating it again.', retry: true });
+            } else {
+                setCardNote({ text: 'Something went wrong while charging the card. Stripe will try again soon, or update it again.', retry: true });
+            }
+        });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [loading, user?.userId]);
+    useEffect(() => {
+        if (user?.paymentFailed) track('payment_fix_view', { where: 'profile' });
+    }, [user?.paymentFailed]);
 
     const handleLogout = () => {
         logout();
@@ -136,6 +168,14 @@ const Profile = () => {
                                 : 'You have lifetime Plus. There is no subscription to renew or cancel.'}
                         </p>
                     )}
+                    {(user.paymentFailed || cardNote) && (
+                        <p className={profileStyles.planText} role="alert">
+                            {cardNote?.text || <><strong>Your last payment didn&apos;t go through,</strong> so Plus is paused. Stripe will try again over the next days, or update your card and we&apos;ll charge it right away.</>}
+                            {(!cardNote || cardNote.retry) && user.paymentFailed && (
+                                <>{' '}<button type="button" className={profileStyles.switchLink} onClick={() => openFixCard('profile')}>Update card</button></>
+                            )}
+                        </p>
+                    )}
                     {onTrial && (
                         <p className={profileStyles.planText}>
                             Your free Plus trial ends {new Date(user.plusTrialEndsAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}. Choose a plan on the pricing page to keep Plus after that.
@@ -150,7 +190,7 @@ const Profile = () => {
                     {switchOpen && <SwitchPlanSheet priceId={yearlyPrice} from="profile" onClose={() => setSwitchOpen(false)} />}
                     <div className={profileStyles.planLinks}>
                         <Link href="/pricing">{t('profile.tierInfo.moreDetails')} Pricing page</Link>
-                        {userNotFree && !onTrial && (!user.lifetime || user.lifetimeOldPlanOpen) && (
+                        {(user.paymentFailed || (userNotFree && !onTrial && (!user.lifetime || user.lifetimeOldPlanOpen))) && (
                             <a href="https://billing.stripe.com/p/login/fZe9EtgcAgFe6UU5kk" target="_blank" rel="noreferrer">
                                 {t('profile.manageSubscriptionLink')}
                             </a>
