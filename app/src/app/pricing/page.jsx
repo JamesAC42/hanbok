@@ -526,14 +526,14 @@ const Pricing = () => {
                     <h2 className={pricingStyles.sectionTitle}>{t('pricing.whyUpgrade.title')}</h2>
                     <div className={pricingStyles.whyUpgradeGrid}>
                         <div className={`${pricingStyles.whyUpgradeCard} ${pricingStyles.tintRead}`}>
-                            <img className={pricingStyles.whyUpgradeArt} src="/images/topics/why-analysis.webp" alt="" width="160" height="125" loading="lazy" />
-                            <h3>{t('pricing.whyUpgrade.aiAnalysis.title')}</h3>
-                            <p>{t('pricing.whyUpgrade.aiAnalysis.desc')}</p>
+                            <img className={pricingStyles.whyUpgradeArt} src="/images/topics/drama.webp" alt="" width="160" height="133" loading="lazy" />
+                            <h3>{t('pricing.whyUpgrade.read.title')}</h3>
+                            <p>{t('pricing.whyUpgrade.read.desc')}</p>
                         </div>
                         <div className={`${pricingStyles.whyUpgradeCard} ${pricingStyles.tintUnd}`}>
-                            <img className={pricingStyles.whyUpgradeArt} src="/images/topics/why-audio.webp" alt="" width="160" height="125" loading="lazy" />
-                            <h3>{t('pricing.whyUpgrade.audio.title')}</h3>
-                            <p>{t('pricing.whyUpgrade.audio.desc')}</p>
+                            <img className={pricingStyles.whyUpgradeArt} src="/images/topics/compose-new.webp" alt="" width="160" height="141" loading="lazy" />
+                            <h3>{t('pricing.whyUpgrade.write.title')}</h3>
+                            <p>{t('pricing.whyUpgrade.write.desc')}</p>
                         </div>
                         <div className={`${pricingStyles.whyUpgradeCard} ${pricingStyles.tintKeep}`}>
                             <img className={pricingStyles.whyUpgradeArt} src="/images/topics/why-photo.webp" alt="" width="160" height="125" loading="lazy" />
