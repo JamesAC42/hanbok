@@ -222,6 +222,19 @@ app.get('/api/tracking-config', (req, res) => {
     res.json({ metaPixelId: /^\d{6,20}$/.test(id) ? id : null });
 });
 
+// Printable workbook sale card on Korean word pages (signed-out visitors).
+// WORKBOOK_URL empty = no card. WORKBOOK_SALE_END is the real end of the launch
+// price (ISO time); the card counts down to it and switches to the full price after.
+app.get('/api/workbook-config', (req, res) => {
+    const url = (process.env.WORKBOOK_URL || '').trim();
+    const end = Date.parse((process.env.WORKBOOK_SALE_END || '').trim());
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json({
+        url: /^https:\/\/[^\s"'<>]+$/.test(url) ? url : null,
+        saleEnd: Number.isFinite(end) ? new Date(end).toISOString() : null,
+    });
+});
+
 app.get('/api/session', async (req, res) => {
     await getSession(req, res);
 });

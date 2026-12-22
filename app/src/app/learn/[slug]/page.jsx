@@ -14,6 +14,7 @@ import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { KO_PRESETS, JA_PRESETS } from '@/content/adlanding/presets';
 import ArticleToc from '@/components/learn/ArticleToc';
 import Mascot from '@/components/Mascot';
+import WorkbookCard from '@/components/workbook/WorkbookCard';
 import { articles, getArticle, TOPICS } from '@/content/learn';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import { learnArticleJsonLd } from '@/lib/structuredData';
@@ -120,6 +121,8 @@ export default async function LearnArticle({ params }) {
                                 <Quiz questions={quiz} lang={meta.language} />
                             </section>
                         )}
+
+                        {!ja && <WorkbookCard page="learn" slug={meta.slug} />}
 
                         {faq?.length > 0 && (
                             <section className={`${styles.guideSection} ${styles.faq}`}>

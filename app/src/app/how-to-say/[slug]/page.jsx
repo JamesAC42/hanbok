@@ -10,6 +10,7 @@ import Mascot from '@/components/Mascot';
 import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
 import DeckCard from '@/components/phrases/DeckCard';
+import WorkbookCard from '@/components/workbook/WorkbookCard';
 import RememberPhrase from '@/components/phrases/RememberPhrase';
 import { phrasePresets, richest, shortest, whyFor, deckWords } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
@@ -201,6 +202,8 @@ export default async function SayingPage({ params }) {
                         <div className={al.railInline}>{deckCard('inline')}</div>
 
                         <div className={al.railInline}>{tryOwn('how-to-say-try-mid')}</div>
+
+                        <WorkbookCard page="how_to_say" slug={s.slug} />
 
                         <section className={al.phraseSection}>
                             <h2 className={al.phraseH2} id="tips">Tips</h2>
