@@ -623,8 +623,9 @@ app.get('/api/admin/stats/tutor', isAuthenticated, requireAdmin, adminTutor.getT
 app.get('/api/admin/tutor/conversations/:id', isAuthenticated, requireAdmin, adminTutor.getTutorConversation);
 app.get('/api/admin/stats/app-survey', isAuthenticated, requireAdmin, adminAppSurvey.getAppSurveyStats);
 app.get('/api/admin/stats/app-install', isAuthenticated, requireAdmin, adminAppInstall.getAppInstallStats);
-app.get('/api/admin/android-testers', isAuthenticated, requireAdmin, adminAndroidTesters.getAndroidTesters);
 app.get('/api/admin/stats/trial-feedback', isAuthenticated, requireAdmin, trialFeedback.getTrialFeedbackStats);
+// Who to email about the Google Play closed test (lib/androidTesters.js)
+app.get('/api/admin/android-testers', isAuthenticated, requireAdmin, adminAndroidTesters.getAndroidTesters);
 // Daily growth snapshot, fetched by the metrics job with METRICS_TOKEN (no login).
 app.get('/api/metrics/snapshot', requireMetricsToken, getSnapshot);
 app.get('/api/metrics/event', requireMetricsToken, getEventBreakdown);
