@@ -1,3 +1,4 @@
+process.env.MONGODB_DB = process.env.MONGODB_DB || 'test';
 const test = require('node:test');
 const assert = require('node:assert');
 const STARTER_LINES = require('../data/starterLines');
@@ -206,4 +207,39 @@ test('the morning run claims, sends once, and lets a failed send retry', async (
     assert.strictEqual(second.sent, 1);
     assert.strictEqual(sent[1].to, 'two@example.com');
     assert.strictEqual(sent.length, 2);
+});
+
+test('answers keep where the questions were opened, only from the known list', () => {
+    const base = { lang: 'ko', reasons: ['shows'], level: 'new', goal: 3 };
+    assert.strictEqual(validateAnswers({ ...base, source: 'after_signup' }).answers.source, 'after_signup');
+    assert.strictEqual(validateAnswers({ ...base, source: 'home_card' }).answers.source, 'home_card');
+    assert.strictEqual('source' in validateAnswers({ ...base, source: 'evil' }).answers, false);
+    assert.strictEqual('source' in validateAnswers(base).answers, false);
+});
+
+test('snapshot splits plan-makers by source and counts the no-plan group in full weeks', async () => {
+    const { buildOnboarding } = require('../controllers/admin/snapshot');
+    const now = new Date('2026-12-22T12:00:00Z');
+    const made = (days) => new Date(now.getTime() - days * DAY_MS);
+    const users = [
+        { userId: 1, dateCreated: made(10), onboarding: plan({ source: 'after_signup' }) },
+        { userId: 2, dateCreated: made(9), onboarding: plan({ source: 'signup' }) },
+        { userId: 3, dateCreated: made(3), onboarding: plan() },
+        { userId: 4, dateCreated: made(9) },
+        { userId: 5, dateCreated: made(12) },
+        { userId: 6, dateCreated: made(2), onboarding: { state: 'skipped', at: made(2), source: 'after_signup' } },
+    ];
+    const rows = {
+        users,
+        sentences: [{ userId: 1, dateCreated: made(8) }, { userId: 5, dateCreated: made(6) }],
+        words: [],
+        study_progress: [],
+    };
+    const db = { collection: (name) => ({ find: () => ({ toArray: async () => rows[name] || [] }) }) };
+    const out = (await buildOnboarding(db, now))['30d'];
+    assert.deepStrictEqual(out.sources, { 'done:after_signup': 1, 'done:signup': 1, 'done:unknown': 1, 'skipped:after_signup': 1 });
+    assert.deepStrictEqual(out.returned.doneBySource, {
+        after_signup: { users: 1, cameBack: 1 }, signup: { users: 1, cameBack: 0 }, unknown: { users: 1, cameBack: 0 },
+    });
+    assert.deepStrictEqual(out.returned.fullWeek.none, { users: 2, cameBack: 1 });
 });

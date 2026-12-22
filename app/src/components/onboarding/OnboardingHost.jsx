@@ -6,7 +6,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { track } from '@/lib/analytics';
 import {
-    FIRST_LINE_KEY, OPEN_EVENT, autoOpenKey, dayOneKey, isOnboardingLang, setOnboardingBusy,
+    FIRST_LINE_KEY, OPEN_EVENT, autoOpenKey, clearAfterSignup, dayOneKey, isOnboardingLang, onAfterSignup,
+    readAfterSignup, setOnboardingBusy,
 } from '@/lib/onboarding';
 import { addWord } from '@/api/words';
 import { getAnalysisWords } from '@/hooks/useSavedWords';
@@ -17,6 +18,13 @@ import styles from '@/styles/components/savenudge.module.scss';
 const SAVE_GOAL = 2;
 const MAX_CHOICES = 3;
 const modalOpen = () => !!document.querySelector('[aria-modal="true"]');
+// Signed up from a breakdown: time to see the result before the plan opens,
+// and how long to wait for a breakdown that never comes (signed up from a
+// finished one).
+const AFTER_BREAKDOWN_MS = 5000;
+const NO_BREAKDOWN_MS = 45000;
+const AFTER_SIGNUP_FOR_MS = 30 * 60 * 1000;
+const onBreakdownPage = () => /^\/(analyze|sentence)/.test(window.location.pathname);
 
 // Up to three words from the breakdown to keep with one tap: content words
 // first (no particles or punctuation), each with its meaning.
@@ -29,7 +37,8 @@ const keepChoices = (detail) => {
 
 // Everything the first-run plan shows outside Home:
 // - the questions, opened by WelcomeFirstBreakdown right after sign-up, by the
-//   Home card, or once on its own on Home for accounts that signed up mid-task
+//   Home card, once on its own on Home for accounts that signed up mid-task,
+//   and for those who signed up from a breakdown, once that breakdown is done
 // - after the plan's first breakdown, a small "keep the words you want" card
 // - after the first saved words, the "First day done" sheet (once per account)
 export default function OnboardingHost() {
@@ -43,6 +52,7 @@ export default function OnboardingHost() {
     const [saved, setSaved] = useState([]);
     const [hiddenByModal, setHiddenByModal] = useState(false);
     const [dayOne, setDayOne] = useState(null);
+    const [afterSignupAt, setAfterSignupAt] = useState(0);
     const savedRef = useRef([]);
     savedRef.current = saved;
 
@@ -70,6 +80,48 @@ export default function OnboardingHost() {
         timer = setTimeout(attempt, 1500);
         return () => clearTimeout(timer);
     }, [loading, user?.userId, user?.onboarding?.ask, language, pathname]);
+
+    // Signed up from a breakdown (WelcomeFirstBreakdown calls markAfterSignup):
+    // open the plan a few seconds after their breakdown finishes, or after
+    // NO_BREAKDOWN_MS if none is running. Never over another popup (trial
+    // sheet, weekly limit) and only on the analyzer or a breakdown page.
+    useEffect(() => {
+        setAfterSignupAt(readAfterSignup());
+        return onAfterSignup(() => setAfterSignupAt(readAfterSignup()));
+    }, []);
+    useEffect(() => {
+        if (loading || !user?.userId || !user?.onboarding?.ask || !isOnboardingLang(language)) return;
+        const at = afterSignupAt;
+        if (!at) return;
+        if (Date.now() - at > AFTER_SIGNUP_FOR_MS) {
+            clearAfterSignup();
+            return;
+        }
+        let readyAt = at + NO_BREAKDOWN_MS;
+        let timer = null;
+        const check = () => {
+            clearTimeout(timer);
+            if (Date.now() - at > AFTER_SIGNUP_FOR_MS) return;
+            if (Date.now() < readyAt || modalOpen() || !onBreakdownPage()) {
+                timer = setTimeout(check, 2000);
+                return;
+            }
+            clearAfterSignup();
+            setAfterSignupAt(0);
+            try { localStorage.setItem(autoOpenKey(user.userId), String(Date.now())); } catch {}
+            setFlow('after_signup');
+        };
+        const onDone = () => { readyAt = Math.min(readyAt, Date.now() + AFTER_BREAKDOWN_MS); check(); };
+        const onSheetClosed = () => check();
+        window.addEventListener('hanbok:breakdown-done', onDone);
+        window.addEventListener('hanbok:trial-sheet-closed', onSheetClosed);
+        timer = setTimeout(check, 2000);
+        return () => {
+            clearTimeout(timer);
+            window.removeEventListener('hanbok:breakdown-done', onDone);
+            window.removeEventListener('hanbok:trial-sheet-closed', onSheetClosed);
+        };
+    }, [loading, user?.userId, user?.onboarding?.ask, language, afterSignupAt]);
 
     const closeFlow = useCallback(() => {
         setFlow(null);

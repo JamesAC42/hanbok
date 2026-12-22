@@ -191,6 +191,8 @@ export default function CardTrialOffer() {
     const close = () => {
         track('card_trial_dismiss', { days, trigger, v: variant, price: priceV });
         setOpen(false);
+        // The first-run plan waits for this after a sign-up (OnboardingHost).
+        window.dispatchEvent(new CustomEvent('hanbok:trial-sheet-closed'));
     };
 
     const price = `${formatPrice(PLAN_PRICES.plus.monthly)} a month`;
