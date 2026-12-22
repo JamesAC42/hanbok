@@ -1,6 +1,6 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { getDb } = require('../database');
-const { fixCardUrl, retryPayment } = require('../utils/fixCard');
+const { fixCardUrl, retryPayment, restorePlan } = require('../utils/fixCard');
 
 const SITE = (process.env.FRONTEND_URL || 'https://hanbokstudy.com').replace(/\/$/, '');
 
@@ -23,13 +23,21 @@ const open = async (req, res) => {
 };
 
 // POST /api/subscription/retry-payment: pay the open invoice with the new card.
-// Plus comes back through the webhook (customer.subscription.updated -> active).
+// On success the plan comes back at once (the webhook also does it later).
 const retry = async (req, res) => {
     res.set('Cache-Control', 'private, no-store');
     try {
         const user = await loadUser(req);
         const result = await retryPayment(stripe, user);
         console.log(`Retry payment for user ${user?.userId}: ${result.status}`);
+        if (result.status === 'paid') {
+            try {
+                const tier = await restorePlan(getDb(), stripe, user);
+                console.log(`Retry payment: user ${user.userId} back on tier ${tier}`);
+            } catch (error) {
+                console.error('Retry payment: plan restore failed (webhook will do it):', error?.message);
+            }
+        }
         res.json({ success: result.ok, status: result.status });
     } catch (error) {
         console.error('Retry payment error:', error?.message);

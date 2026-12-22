@@ -3,6 +3,8 @@
 // a one-tap way back: a Stripe page to change the card, then an immediate retry
 // of the open invoice with the new card.
 
+const { tierForSubscription } = require('./subscriptionTier');
+
 const FAILING = 'past_due';
 
 // The user's subscription, or null when there is none to fix.
@@ -67,4 +69,22 @@ const retryPayment = async (stripe, user) => {
     }
 };
 
-module.exports = { fixCardUrl, retryPayment, failingSubscription };
+// After a paid retry: give the plan back now instead of waiting for the
+// webhook (customer.subscription.updated -> active does the same thing, so
+// whichever runs second changes nothing). Returns the tier set, or null.
+const restorePlan = async (db, stripe, user) => {
+    const id = user?.subscription?.stripeSubscriptionId;
+    if (!id) return null;
+    const sub = await stripe.subscriptions.retrieve(id);
+    if (sub.status !== 'active') return null;
+    const tier = tierForSubscription(sub);
+    if (tier === undefined) return null;
+    const newTier = user.lifetime?.purchasedAt ? Math.max(tier, 2) : tier;
+    await db.collection('users').updateOne(
+        { userId: user.userId, 'subscription.stripeSubscriptionId': id },
+        { $set: { tier: newTier, 'subscription.status': 'active' } },
+    );
+    return newTier;
+};
+
+module.exports = { fixCardUrl, retryPayment, failingSubscription, restorePlan };

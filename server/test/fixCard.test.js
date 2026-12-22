@@ -78,3 +78,40 @@ test('retry keeps the subscription card when it is already the new one', async (
     await retryPayment(stripe, user);
     assert.ok(!stripe.calls.some((c) => c[0] === 'sub.update'));
 });
+
+const fakeDb = () => {
+    const updates = [];
+    return { updates, collection: () => ({ updateOne: async (q, u) => { updates.push([q, u]); return { modifiedCount: 1 }; } }) };
+};
+const subWith = (status, lookup_key, id = 'price_x') => ({
+    subscriptions: { retrieve: async () => ({ id: 'sub_1', status, items: { data: [{ price: { id, lookup_key } }] } }) },
+});
+
+test('a paid retry puts the payer back on Plus straight away', async () => {
+    const { restorePlan } = require('../utils/fixCard');
+    const db = fakeDb();
+    const tier = await restorePlan(db, subWith('active', 'hanbok_plus_monthly_999'), user);
+    assert.strictEqual(tier, 2);
+    assert.deepStrictEqual(db.updates[0], [
+        { userId: 7, 'subscription.stripeSubscriptionId': 'sub_1' },
+        { $set: { tier: 2, 'subscription.status': 'active' } },
+    ]);
+});
+
+test('no plan change while the subscription is still failing or the price is unknown', async () => {
+    const { restorePlan } = require('../utils/fixCard');
+    const db = fakeDb();
+    assert.strictEqual(await restorePlan(db, subWith('past_due', 'hanbok_plus_monthly_999'), user), null);
+    assert.strictEqual(await restorePlan(db, subWith('active', null, 'price_unknown'), user), null);
+    assert.strictEqual(db.updates.length, 0);
+});
+
+test('the staging end-trial helper is off on the live site', async () => {
+    const { endTrial } = require('../controllers/stagingTools');
+    const before = process.env.STAGING_TOOLS;
+    delete process.env.STAGING_TOOLS;
+    let code;
+    await endTrial({ session: { user: { userId: 7 } } }, { status: (c) => { code = c; return { json: () => {} }; } });
+    if (before !== undefined) process.env.STAGING_TOOLS = before;
+    assert.strictEqual(code, 404);
+});
