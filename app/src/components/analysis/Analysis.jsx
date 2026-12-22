@@ -24,6 +24,7 @@ import PhraseKeep from '@/components/analysis/PhraseKeep';
 import { usePhraseBehindTry } from '@/lib/lastPhrase';
 import { usePastLimit } from '@/lib/pastLimit';
 import FitLine from '@/components/analysis/FitLine';
+import MistakesCard from '@/components/analysis/MistakesCard';
 import AnalysisLayers from '@/components/analysis/layers/AnalysisLayers';
 import useSavedWords from '@/hooks/useSavedWords';
 import { markStage } from '@/lib/todayLoop';
@@ -247,6 +248,8 @@ const Analysis = ({
                         <div className={styles.translation}>
                             {analysis.sentence.translation}
                         </div>
+
+                        {!isLyric && <MistakesCard sentence={analysis.sentence} language={originalLanguage} />}
 
                         {isAdmin?.(user?.email) && sentenceId && !isLyric && (
                             <div className={styles.adminCacheControls}>

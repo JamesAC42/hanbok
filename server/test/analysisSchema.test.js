@@ -153,3 +153,15 @@ describe('layers fields (Korean prompt)', () => {
         assert.equal(component.standard_form.type, 'string');
     });
 });
+
+test('Korean and Japanese breakdowns ask for mistakes and a corrected sentence', () => {
+    const { getAnalysisSchema } = require('../llm/analysisSchema');
+    for (const prompt of [require('../llm/prompt').ANALYSIS_PROMPT('ko', 'en'), require('../llm/prompt_japanese').ANALYSIS_PROMPT('ja', 'en')]) {
+        const sentence = getAnalysisSchema(prompt).schema.properties.analysis.properties.sentence;
+        assert.equal(sentence.properties.mistakes.type, 'array');
+        assert.deepEqual(Object.keys(sentence.properties.mistakes.items.properties), ['wrong', 'fix', 'why']);
+        assert.equal(sentence.properties.corrected.type, 'string');
+        assert.ok(!sentence.required.includes('mistakes'));
+        assert.match(prompt, /Mistakes: many inputs are a learner's own writing/);
+    }
+});
