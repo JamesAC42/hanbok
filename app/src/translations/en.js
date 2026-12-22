@@ -1122,7 +1122,27 @@ export const en = {
         library: "Library",
         review: "Review",
         practice: "Practice",
-        discover: "Discover"
+        discover: "Discover",
+        // One line under each sidebar item, so people see what each page does.
+        desc: {
+            home: "Your plan for today",
+            analyze: "Break down any sentence",
+            paragraphs: "Break down longer texts",
+            library: "Your past breakdowns",
+            review: "Flashcards of your words",
+            myGrammar: "Grammar you've met",
+            learn: "Short grammar guides",
+            grammarByLevel: "Lessons by level",
+            compose: "Write and get fixes",
+            speak: "Practice speaking",
+            tutor: "Ask Horangi anything",
+            koreanTyping: "Learn the keyboard",
+            learnHangeul: "Read the Korean alphabet",
+            lyrics: "Songs, line by line",
+            getApp: "Hanbok on your phone",
+            extension: "Break down any website",
+            feedback: "Report a bug or idea",
+        },
     },
     reader: {
         kicker: "Read a passage",
