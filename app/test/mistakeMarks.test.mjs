@@ -44,3 +44,20 @@ test('grammar labels in the reason read as plain words', () => {
     const [m] = usableMistakes({ mistakes: [{ wrong: '커피을', fix: '커피를', why: 'It takes the object_particle 를.' }] });
     assert.equal(m.why, 'It takes the object particle 를.');
 });
+
+test('a natural version shows only when it says something new', async () => {
+    const { usableNatural } = await import('../src/lib/mistakeMarks.js');
+    const base = { original: '나는 당신을 사랑합니다.' };
+    assert.equal(usableNatural(base), null);
+    assert.equal(usableNatural({ ...base, natural: { text: '나는 당신을 사랑합니다' } }), null);
+    assert.equal(usableNatural({ ...base, corrected: '사랑합니다.', natural: { text: '사랑합니다.' } }), null);
+    assert.deepEqual(usableNatural({ ...base, natural: { text: ' 사랑합니다. ', why: 'Drop the pronouns.' } }), { text: '사랑합니다.', why: 'Drop the pronouns.' });
+});
+
+test('changed words are marked, Japanese is left whole', async () => {
+    const { changedWords } = await import('../src/lib/mistakeMarks.js');
+    const parts = changedWords('우리는 내일 영화를 보러 가는 것을 계획하고 있어요.', '우리는 내일 영화를 보러 갈 계획이에요.');
+    assert.deepEqual(parts.filter(p => p.mark).map(p => p.text), ['갈', '계획이에요.']);
+    assert.equal(parts.map(p => p.text).join(''), '우리는 내일 영화를 보러 갈 계획이에요.');
+    assert.deepEqual(changedWords('あなたの名前は何ですか？', 'お名前は何ですか？'), [{ text: 'お名前は何ですか？', mark: false }]);
+});

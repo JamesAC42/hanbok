@@ -165,3 +165,17 @@ test('Korean and Japanese breakdowns ask for mistakes and a corrected sentence',
         assert.match(prompt, /Mistakes: many inputs are a learner's own writing/);
     }
 });
+
+test('breakdowns can suggest a more natural version, with examples for the right language', () => {
+    const { getAnalysisSchema } = require('../llm/analysisSchema');
+    const ko = require('../llm/prompt').ANALYSIS_PROMPT('ko', 'en');
+    const ja = require('../llm/prompt_japanese').ANALYSIS_PROMPT('ja', 'en');
+    for (const prompt of [ko, ja]) {
+        const sentence = getAnalysisSchema(prompt).schema.properties.analysis.properties.sentence;
+        assert.deepEqual(Object.keys(sentence.properties.natural.properties), ['text', 'why']);
+        assert.ok(!sentence.required.includes('natural'));
+    }
+    assert.match(ko, /\d+\. Natural: .*그 사람/);
+    assert.doesNotMatch(ja, /그 사람/);
+    assert.match(ja, /\d+\. Natural: .*その人/);
+});
