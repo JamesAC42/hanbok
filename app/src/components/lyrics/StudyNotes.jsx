@@ -2,6 +2,7 @@ import Link from 'next/link';
 import WordList from '@/components/learn/WordList';
 import Tiger from '@/components/Tiger';
 import SignUpCta from '@/components/learn/SignUpCta';
+import DeckCard from '@/components/phrases/DeckCard';
 import { buildStudyNotes } from '@/lib/lyricStudy';
 import { languageName } from '@/lib/seo';
 import styles from '@/styles/components/studynotes.module.scss';
@@ -12,6 +13,12 @@ const StudyNotes = ({ lyric }) => {
     const notes = buildStudyNotes(lyric);
     if (!notes.vocab.length && !notes.grammar.length) return null;
     const language = languageName(lyric.language);
+    // "Save this song's words": the key words as one flashcard deck (Dec 22).
+    // Skips one-syllable Korean words (나, 너, 더): everyone knows them already.
+    const deck = buildStudyNotes(lyric, { maxWords: 40 }).vocab
+        .filter((v) => v.ko && v.en && (lyric.language !== 'ko' || [...v.ko].length > 1))
+        .slice(0, 8)
+        .map((v) => ({ w: v.ko, en: v.en }));
 
     return (
         <section className={styles.notes} aria-labelledby="study-notes">
@@ -63,7 +70,18 @@ const StudyNotes = ({ lyric }) => {
                 <Link href={lyric.language === 'ko' ? '/korean-sentence-analyzer' : '/analyze'} className={styles.ctaButton}>Break down any sentence</Link>
             </div>
 
-            <SignUpCta source="lyric_notes" title="Turn this song into flashcards" />
+            {deck.length >= 3 ? (
+                <DeckCard
+                    word={deck[0].w}
+                    words={deck}
+                    lang={lyric.language}
+                    source="lyrics"
+                    spot="notes"
+                    title={<>Keep the {deck.length} key words from &ldquo;{lyric.title}&rdquo;</>}
+                />
+            ) : (
+                <SignUpCta source="lyric_notes" title="Turn this song into flashcards" />
+            )}
         </section>
     );
 };

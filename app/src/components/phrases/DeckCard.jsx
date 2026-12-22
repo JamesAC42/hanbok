@@ -14,8 +14,9 @@ import styles from '@/styles/pages/adlanding.module.scss';
 // "Take these words with you": the page's word plus the other ways to say it
 // and related words, as a ready-made flashcard deck. Signed-out visitors sign up
 // in one tap and the deck is saved once the account exists (PendingSaves).
-// words: [{ w, en }], first one is the page's word.
-export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_page', spot }) {
+// words: [{ w, en }], first one is the page's word. title replaces the heading
+// (lyric pages: the song's key words).
+export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_page', spot, title }) {
     const inApp = useInAppBrowser();
     const googleBlocked = useGoogleBlocked();
     // Same test as the Keep card under a breakdown: ask1 buttons, email1 one email box.
@@ -69,7 +70,7 @@ export default function DeckCard({ word, words, lang = 'ko', source = 'phrase_pa
                     <i>{words[0].en}</i>
                 </span>
             </div>
-            <h2 className={styles.deckTitle}>Keep <span lang={lang}>{word}</span> and {words.length - 1} words like it</h2>
+            <h2 className={styles.deckTitle}>{title || <>Keep <span lang={lang}>{word}</span> and {words.length - 1} words like it</>}</h2>
             <p className={styles.deckText}>
                 They come back as flashcards right when you&apos;re about to forget them. Free, no card needed.
             </p>
