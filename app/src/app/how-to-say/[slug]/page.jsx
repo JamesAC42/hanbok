@@ -42,7 +42,7 @@ const REGISTER = {
 };
 // The pill under the answer, as on phrase pages.
 const REGISTER_PILL = {
-    casual: 'Casual: friends and people younger than you',
+    casual: 'Casual: friends, family and anyone you speak casually with',
     polite: 'Polite: safe with most people',
     formal: 'Formal: strangers, work, customers',
     any: 'Fine in most situations',
