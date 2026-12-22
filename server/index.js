@@ -113,6 +113,7 @@ const adminAppSurvey = require('./controllers/admin/appSurveyStats');
 const { saveAppSurvey } = require('./controllers/appSurvey');
 const { saveAppInstallEvent } = require('./controllers/appInstall');
 const adminAppInstall = require('./controllers/admin/appInstallStats');
+const adminAndroidTesters = require('./controllers/admin/androidTesters');
 const { trackExtensionUsage, reportInstalled } = require('./lib/extensionUsage');
 const { getRevenue } = require('./controllers/admin/revenue');
 const { getTraffic } = require('./controllers/admin/traffic');
@@ -627,6 +628,8 @@ app.get('/api/admin/stats/app-survey', isAuthenticated, requireAdmin, adminAppSu
 app.get('/api/admin/stats/app-install', isAuthenticated, requireAdmin, adminAppInstall.getAppInstallStats);
 app.get('/api/admin/reports', isAuthenticated, requireAdmin, (req, res) => require('./controllers/contentReports').listReports(req, res));
 app.get('/api/admin/stats/trial-feedback', isAuthenticated, requireAdmin, trialFeedback.getTrialFeedbackStats);
+// Who to email about the Google Play closed test (lib/androidTesters.js)
+app.get('/api/admin/android-testers', isAuthenticated, requireAdmin, adminAndroidTesters.getAndroidTesters);
 // Daily growth snapshot, fetched by the metrics job with METRICS_TOKEN (no login).
 app.get('/api/metrics/snapshot', requireMetricsToken, getSnapshot);
 app.get('/api/metrics/event', requireMetricsToken, getEventBreakdown);

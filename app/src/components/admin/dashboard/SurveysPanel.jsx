@@ -5,6 +5,7 @@ import useAdminData from './useAdminData';
 import { BarList, StatTile } from './charts';
 import { PanelSkeleton, SectionError } from './OverviewPanel';
 import { fmt, pct, timeAgo } from './format';
+import AndroidTestersCard from './AndroidTestersCard';
 
 // Answers to the one-time "If Hanbok were an app on your phone, would you use
 // it?" corner card (server/controllers/appSurvey.js). All time, since each
@@ -121,6 +122,7 @@ export default function SurveysPanel({ refreshKey, onForbidden, onLoaded, onOpen
 
     return (
         <div className={`${styles.panel} ${survey.loading ? styles.stale : ''}`}>
+            <AndroidTestersCard refreshKey={refreshKey} onForbidden={onForbidden} onOpenUser={onOpenUser} />
             {installs.data && <AppInstallCard data={installs.data} />}
             {trialWhy.data && <TrialFeedbackCard data={trialWhy.data} onOpenUser={onOpenUser} />}
             <div className={styles.tiles}>
