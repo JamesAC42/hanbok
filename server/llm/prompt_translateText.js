@@ -1,6 +1,14 @@
 const SupportedLanguages = require('../supported_languages');
 const { chineseScriptRule } = require('./chineseScript');
 
+// Languages with their own script. Learners often type them by sound in Latin
+// letters ("saranghae"), and the analyzer offers this mode for that input.
+const OWN_SCRIPT = new Set(['ko', 'ja', 'zh', 'zh-TW', 'ru', 'hi']);
+
+const romanizedRule = (targetLanguage) => OWN_SCRIPT.has(targetLanguage)
+    ? `4. Exception: learners often type ${SupportedLanguages[targetLanguage]} spelled out by sound in the Latin alphabet (romanization, e.g. a phrase or lyric they heard). That input is valid: put the same ${SupportedLanguages[targetLanguage]} words in ${SupportedLanguages[targetLanguage]}'s normal writing as the "translation", instead of translating its meaning.\n`
+    : '';
+
 const TRANSLATE_TEXT_PROMPT = (originalLanguage, targetLanguage) => `${chineseScriptRule(originalLanguage, targetLanguage)}You are a professional translator specializing in translating from ${SupportedLanguages[originalLanguage]} to ${SupportedLanguages[targetLanguage]}. Your task is to translate the provided text accurately while considering the given context.
 
 IMPORTANT INSTRUCTIONS:
@@ -14,7 +22,7 @@ Rules for validation:
 1. The input should contain valid ${SupportedLanguages[originalLanguage]} words and phrases
 2. The input should make semantic sense in ${SupportedLanguages[originalLanguage]}
 3. Random characters or text clearly not in ${SupportedLanguages[originalLanguage]} are invalid
-
+${romanizedRule(targetLanguage)}
 Your response must follow this exact format:
 {
   "isValid": true/false,

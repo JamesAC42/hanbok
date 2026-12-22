@@ -417,6 +417,44 @@
     border: 2px solid var(--bp-rev-line);
 }
 
+// "Say it in Korean" under a refusal for English or romanized input.
+.errorAction {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .6rem 1rem;
+    margin-top: .85rem;
+    padding-top: .85rem;
+    border-top: 2px dashed var(--bp-rev-line);
+    color: var(--foreground);
+
+    button {
+        cursor: pointer;
+        border: 2px solid var(--bp-read-line);
+        background: var(--bp-read-soft);
+        color: var(--bp-read);
+        font-family: var(--font-display);
+        font-weight: 800;
+        font-size: .8rem;
+        letter-spacing: .05em;
+        text-transform: uppercase;
+        padding: .55rem 1rem;
+        border-radius: 12px;
+        box-shadow: 0 3px 0 var(--bp-read-line);
+
+        &:hover {
+            background: var(--bp-read);
+            color: #fff;
+        }
+
+        &:active {
+            transform: translateY(2px);
+            box-shadow: 0 1px 0 var(--bp-read-line);
+        }
+    }
+}
+
 .infoMessage {
     margin-bottom: 2rem;
     padding: 1rem;
