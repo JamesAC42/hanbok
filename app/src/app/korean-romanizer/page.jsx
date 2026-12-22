@@ -143,6 +143,7 @@ export default function KoreanRomanizer() {
                             Every <Link href="/phrases">Korean word page</Link> shows the romanization next to the Hangul, and so do the
                             {' '}<Link href="/how-to-say">how to say it in Korean</Link> pages and the <Link href="/korean-words">Korean word lists</Link>.
                             K-pop lyric pages show each line romanized under the Hangul.
+                            New to Hangul? <Link href="/hangeul">Learn the Korean alphabet</Link> and you won&rsquo;t need romanization for long.
                         </p>
                     </div>
                 </section>
