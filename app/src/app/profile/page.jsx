@@ -170,6 +170,9 @@ const Profile = () => {
                 <p className={profileStyles.settingsMessage}>
                     {t('profile.settingsMoved')}
                 </p>
+                <p className={profileStyles.settingsMessage}>
+                    <Link href="/delete-account" className={profileStyles.deleteLink}>Delete account</Link>
+                </p>
             </div>
         </Dashboard>
     );

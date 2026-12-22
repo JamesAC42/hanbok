@@ -1,0 +1,119 @@
+@import "../variables.module.scss";
+
+// /delete-account (app/delete-account/page.jsx).
+.wrap {
+    width: 100%;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 2.5rem 1.25rem 4rem;
+    color: var(--foreground);
+
+    @media screen and (max-width: 640px) { padding: 1.5rem 1rem 3rem; }
+}
+
+.eyebrow { @include bp-label; color: var(--bp-flame); }
+
+.title {
+    margin: .4rem 0 .75rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    line-height: 1.1;
+}
+
+.lead { margin: 0 0 1.75rem; font-size: 1.08rem; line-height: 1.6; color: var(--bp-ink2); }
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+
+    @media screen and (max-width: 640px) { grid-template-columns: 1fr; }
+}
+
+.card {
+    @include bp-card;
+    padding: 1.25rem 1.35rem;
+
+    h2 { margin: 0 0 .6rem; font-family: var(--font-display); font-size: 1.15rem; }
+    ul { margin: 0; padding-left: 1.1rem; line-height: 1.65; }
+    p { margin: 0 0 .75rem; line-height: 1.6; }
+    p:last-child { margin-bottom: 0; }
+}
+
+.danger {
+    @include bp-card;
+    padding: 1.4rem 1.35rem;
+    border-color: var(--bp-flame-line);
+    background: var(--bp-flame-soft);
+
+    h2 { margin: 0 0 .5rem; font-family: var(--font-display); font-size: 1.25rem; }
+    p { margin: 0 0 .9rem; line-height: 1.6; }
+}
+
+.who { font-weight: 700; }
+
+.warn {
+    padding: .7rem .9rem;
+    border-radius: 12px;
+    background: var(--bp-card);
+    border: 2px solid var(--bp-flame-line);
+    font-weight: 600;
+}
+
+.label { display: block; margin: 0 0 .4rem; font-weight: 700; }
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem;
+    align-items: center;
+}
+
+.input {
+    @include bp-input;
+    flex: 1 1 200px;
+    max-width: 260px;
+    min-height: 2.9rem;
+    font-size: 1rem;
+    letter-spacing: .08em;
+}
+
+.deleteBtn {
+    @include bp-press(var(--bp-flame), var(--bp-flame-d));
+    min-height: 2.9rem;
+    padding: .55rem 1.2rem;
+    border-radius: 14px;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+
+    &:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+}
+
+.primary {
+    @include bp-press;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.9rem;
+    padding: .55rem 1.2rem;
+    border-radius: 14px;
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.error { margin: .8rem 0 0; color: var(--bp-flame-d); font-weight: 700; }
+
+.done {
+    @include bp-card;
+    padding: 1.5rem 1.35rem;
+    border-color: var(--bp-und-line);
+    background: var(--bp-und-soft);
+
+    h2 { margin: 0 0 .5rem; font-family: var(--font-display); }
+    p { margin: 0 0 1rem; line-height: 1.6; }
+}
+
+.small { margin-top: 1.5rem; font-size: .95rem; color: var(--bp-ink2); line-height: 1.6; }
