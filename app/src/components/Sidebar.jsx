@@ -57,7 +57,7 @@ function HamburgerMenuIcon() {
 
 function Sidebar() {
 
-    const { t } = useLanguage();
+    const { t, nativeLanguage } = useLanguage();
     const { isAuthenticated, user } = useAuth();
     const { isAdmin } = useAdmin();
 
@@ -181,6 +181,21 @@ function Sidebar() {
     const [playApp, setPlayApp] = useState(false);
     useEffect(() => { setInApp(isStandalone() || isPlayStoreApp()); setPlayApp(isPlayStoreApp()); }, []);
 
+    // A short line under each item, so people find the pages past Analyze.
+    // English only until the other languages have these strings.
+    const DESC_KEYS = {
+        '/home': 'home', '/analyze': 'analyze', '/extended-text': 'paragraphs', '/library': 'library',
+        '/cards': 'review', '/my-grammar': 'myGrammar', '/learn': 'learn', '/topik-grammar': 'grammarByLevel',
+        '/compose': 'compose', '/speak': 'speak', '/tutor': 'tutor', '/typing': 'koreanTyping',
+        '/hangeul': 'learnHangeul', '/lyrics': 'lyrics', '/app': 'getApp', '/extension': 'extension',
+        '/feedback': 'feedback',
+    };
+    const describe = (path) => {
+        if (nativeLanguage && nativeLanguage !== 'en') return null;
+        const key = DESC_KEYS[path];
+        return key ? label(`sidebar.desc.${key}`, null) : null;
+    };
+
     const sections = [
         {
             key: 'main',
@@ -285,6 +300,7 @@ function Sidebar() {
                                             </span>
                                             <span className={styles.sidebarSectionItemText}>
                                                 {item.label}
+                                                {describe(item.path) ? <span className={styles.sidebarSectionItemDesc}>{describe(item.path)}</span> : null}
                                             </span>
                                             {item.tag ? <span className={styles.sidebarNew}>{item.tag}</span> : null}
                                             {item.badge ? (

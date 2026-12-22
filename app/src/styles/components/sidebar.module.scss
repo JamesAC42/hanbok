@@ -155,6 +155,20 @@
     text-overflow:ellipsis;
 }
 
+// One line on what the page is for, under the label.
+.sidebarSectionItemDesc {
+    display:block;
+    margin-top:.05rem;
+    font-size:.72rem;
+    font-weight:600;
+    letter-spacing:0;
+    text-transform:none;
+    line-height:1.3;
+    color:var(--bp-ink2);
+    // Wraps under a "New" tag instead of being cut off.
+    white-space:normal;
+}
+
 .sidebarBadge {
     margin-left:auto;
     min-width:1.5rem;
