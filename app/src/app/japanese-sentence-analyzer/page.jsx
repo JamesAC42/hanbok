@@ -103,7 +103,7 @@ export default async function JapaneseSentenceAnalyzer() {
                     scene="ja"
                     mascot="wave"
                 >
-                    <LiveDemo presets={JA_PRESETS} lang="ja" source="japanese_analyzer" />
+                    <LiveDemo presets={JA_PRESETS} lang="ja" source="japanese_analyzer" photoFor={['anime', 'manga']} />
                     <ul className={styles.heroFine}>
                         <li>Free to try</li>
                         <li>No account</li>

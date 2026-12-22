@@ -249,3 +249,15 @@
 .girl {
   @include bottom-girl;
 }
+
+// "Switch to yearly" on the plan card (components/SwitchPlanSheet)
+.switchLink {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--bp-read);
+  text-decoration: underline;
+  cursor: pointer;
+}

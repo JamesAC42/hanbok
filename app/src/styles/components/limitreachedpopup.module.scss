@@ -420,6 +420,15 @@
     color: var(--bp-purple-d);
 }
 
+.waitingImage {
+    display: block;
+    max-width: 100%;
+    max-height: 9rem;
+    margin: 0.4rem auto 0.45rem;
+    border-radius: 10px;
+    object-fit: contain;
+}
+
 .waitingText {
     margin: 0.3rem 0 0.35rem !important;
     font-size: 1.15rem !important;

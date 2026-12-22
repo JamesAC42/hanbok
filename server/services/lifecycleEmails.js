@@ -402,6 +402,36 @@ const COPY = {
         footer: "You're getting this because you have a Hanbok account.",
         plain: true,
     }),
+    // Sent by services/saleEmail.js, once per Lifetime Plus sale.
+    // data: { name: 'New Year sale', price: '$149', was: '$199', ends: 'January 2' | null }
+    lifetimeSaleFree: (name, { name: sale = 'sale', price, was, ends } = {}) => ({
+        subject: `Hanbok Plus for good, ${price} until ${ends || 'the sale ends'}`,
+        intro: `Hi ${name},`,
+        paragraphs: [
+            `It's James from Hanbok. For the ${sale}, Lifetime Plus is ${price} instead of ${was}. You pay once and keep Plus for good: no subscription and nothing to renew.`,
+            'Plus gets you unlimited sentence breakdowns, audio for every sentence, text from photos, unlimited flashcards and grammar practice, and 120 minutes a month of speaking practice.',
+            ends ? `The sale ends ${ends}.` : 'The sale runs for a few days.',
+            "If you have a question about it, just reply. I read every reply.",
+        ],
+        button: { label: 'Get Lifetime Plus', path: '/pricing#lifetime' },
+        footer: "You're getting this because you have a Hanbok account.",
+        plain: true,
+    }),
+    // data: as lifetimeSaleFree, plus plan: 'Plus' | 'Basic'
+    lifetimeSalePaid: (name, { name: sale = 'sale', price, was, ends, plan = 'Plus' } = {}) => ({
+        subject: `Keep Plus for good: ${price} until ${ends || 'the sale ends'}`,
+        intro: `Hi ${name},`,
+        paragraphs: [
+            `It's James. Thank you for being on ${plan}, it's what keeps Hanbok going.`,
+            `For the ${sale}, Lifetime Plus is ${price} instead of ${was}. You pay once and keep Plus for good.`,
+            "If you switch, your subscription stops renewing, so you won't be charged for it again, and everything you've saved stays where it is.",
+            ends ? `The sale ends ${ends}.` : 'The sale runs for a few days.',
+            "If you'd rather stay on your plan, you don't need to do anything. Questions? Just reply.",
+        ],
+        button: { label: 'Get Lifetime Plus', path: '/pricing#lifetime' },
+        footer: "You're getting this because you have a Hanbok account.",
+        plain: true,
+    }),
     winback: (name) => ({
         subject: "Here's what's new in Hanbok",
         intro: `Hi ${name},`,
@@ -715,6 +745,12 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
     for (const [key, [type, data]] of Object.entries(founder)) {
         const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data });
         result.emails[key] = { subject, html };
+    }
+    // The Lifetime Plus sale email (services/saleEmail.js), with sample numbers
+    const { SAMPLE_SALE } = require('./saleEmail');
+    for (const [type, data] of [['lifetimeSaleFree', SAMPLE_SALE], ['lifetimeSalePaid', { ...SAMPLE_SALE, plan: 'Plus' }]]) {
+        const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data });
+        result.emails[type] = { subject, html };
     }
     return result;
 };

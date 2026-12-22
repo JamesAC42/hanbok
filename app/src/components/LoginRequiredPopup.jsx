@@ -8,13 +8,14 @@ import styles from '@/styles/components/limitreachedpopup.module.scss';
 import Mascot from '@/components/Mascot';
 import { useGoogleBlocked } from '@/lib/inAppBrowser';
 import { track } from '@/lib/analytics';
+import { FREE_WEEKLY } from '@/lib/freePlan';
 
 const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
     const router = useRouter();
     const { isAuthenticated } = useAuth();
     const { t } = useLanguage();
     // The sign-up wall offers Google right here so the visitor stays on their sentence.
-    const inlineSignup = type === 'sentence-analyses' || type === 'save-word';
+    const inlineSignup = type === 'sentence-analyses' || type === 'save-word' || (type === 'image-extracts' && !!detail?.image);
 
     useEffect(() => {
         if (isAuthenticated) onClose();
@@ -53,6 +54,12 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                     subMessage: t('loginRequired.messages.sentence-analyses.sub')
                 };
             case 'image-extracts':
+                // A photo is waiting (lib/wallImage): it runs right after sign-up.
+                if (detail?.image) return {
+                    title: 'Sign up free to read your photo',
+                    message: '',
+                    subMessage: `Free accounts get 20 photo breakdowns, plus ${FREE_WEEKLY} typed breakdowns a week.`,
+                };
                 return {
                     title: t('loginRequired.title'),
                     message: t('loginRequired.messages.image-extracts.main'),
@@ -102,7 +109,13 @@ const LoginRequiredPopup = ({ onClose, type = 'words', detail = null }) => {
                     <Mascot pose="wave" size={96} />
                 </div>
                 <h2 id="login-popup-title">{title}</h2>
-                {type === 'sentence-analyses' && detail?.text ? (
+                {type === 'image-extracts' && detail?.image ? (
+                    <div className={styles.waiting}>
+                        <span className={styles.waitingLabel}>Your photo is waiting</span>
+                        <img src={detail.image} alt="Your photo" className={styles.waitingImage} />
+                        <span className={styles.waitingNote}>Sign up free and we&apos;ll read every word in it right away.</span>
+                    </div>
+                ) : type === 'sentence-analyses' && detail?.text ? (
                     <div className={styles.waiting}>
                         <span className={styles.waitingLabel}>Your sentence is waiting</span>
                         <p className={styles.waitingText}>{detail.text}</p>

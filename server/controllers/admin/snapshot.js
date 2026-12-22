@@ -79,6 +79,8 @@ const revenueFrom = (week, month) => {
         failed7d: (week.failedPayments || []).length,
         failedAmount7d: (week.failedPayments || []).reduce((sum, p) => sum + p.amount, 0),
         cancelling: week.subscribers.cancelling,
+        // People with 2+ live subscriptions at once, and how many extra (counts only)
+        duplicateSubscriptions: week.subscribers.duplicates || null,
         // Cancel-page answers and retention-offer saves in the last 7 days.
         // Counts by reason only: the outbox commits snapshots to Git, so
         // customers' free-text comments stay in the admin Money tab.

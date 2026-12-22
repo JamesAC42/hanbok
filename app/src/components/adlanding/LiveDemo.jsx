@@ -2,8 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { track } from '@/lib/analytics';
+import { track, getAttribution } from '@/lib/analytics';
 import { rememberContextSentence } from '@/lib/firstBreakdown';
+import { savePendingImage } from '@/lib/wallImage';
 import { isPunct } from '@/components/learn/Example';
 import styles from '@/styles/pages/adlanding.module.scss';
 
@@ -14,11 +15,21 @@ import styles from '@/styles/pages/adlanding.module.scss';
 // presets: [{ key, label?, sentence, en, context?, note?: { ko, text },
 //   words: [{ r?, gloss?, tag?, parts: [{ t, g, particle?, base? }] }] }]
 // The preset shown first is picked from ?ex=<key>, then utm_content, then the first one.
+// photoFor: ?ex keys that also get "pick a screenshot" (and every paid-social
+// visit), for ads that promise "snap a page". The photo goes to /analyze.
+const isPhotoVisit = (photoFor) => {
+    if (!photoFor?.length) return false;
+    try {
+        const ex = (new URLSearchParams(window.location.search).get('ex') || '').toLowerCase();
+        if (photoFor.includes(ex)) return true;
+        return /^paid_social$/i.test(getAttribution()?.utm_medium || '');
+    } catch { return false; }
+};
 const STEP_MS = 2300;
 
 const glossOf = (word) => word.gloss || word.parts.find((p) => !p.particle && !isPunct(p))?.g || '';
 
-export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo', cta = 'Break it down', start = 0, trackProps, tabsLabel = 'Example sentences' }) {
+export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo', cta = 'Break it down', start = 0, trackProps, tabsLabel = 'Example sentences', photoFor = null }) {
     const router = useRouter();
     const { setLanguage } = useLanguage();
     const [index, setIndex] = useState(start);
@@ -26,6 +37,22 @@ export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo
     const [auto, setAuto] = useState(true);
     const [text, setText] = useState(presets[start].sentence);
     const inputRef = useRef(null);
+    const photoRef = useRef(null);
+    const [photo, setPhoto] = useState(false);
+    const [photoBusy, setPhotoBusy] = useState(false);
+
+    useEffect(() => { setPhoto(isPhotoVisit(photoFor)); }, [photoFor]);
+
+    const pickPhoto = async (e) => {
+        const file = e.target.files?.[0];
+        e.target.value = '';
+        if (!file) return;
+        setPhotoBusy(true);
+        setLanguage(lang);
+        const kept = await savePendingImage(file);
+        track('seo_photo_pick', { source, kept: kept ? 1 : 0 });
+        router.push('/analyze');
+    };
 
     const preset = presets[index];
     const own = text.trim() !== preset.sentence;
@@ -94,6 +121,15 @@ export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo
                     {own ? 'Break down mine' : cta}
                 </button>
             </form>
+
+            {photo && (
+                <div className={styles.demoPhoto}>
+                    <input ref={photoRef} type="file" accept="image/*" onChange={pickPhoto} hidden />
+                    <button type="button" className={styles.demoPhotoButton} onClick={() => photoRef.current?.click()} disabled={photoBusy}>
+                        {photoBusy ? 'Opening…' : 'Or pick a screenshot or photo'}
+                    </button>
+                </div>
+            )}
 
             <div className={`${styles.demoBody} ${own ? styles.demoDim : ''}`} aria-live="polite">
                 {presets.length > 1 && (

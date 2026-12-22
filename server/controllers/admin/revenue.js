@@ -4,6 +4,7 @@
 const { getDb } = require('../../database');
 const { createTtlCache } = require('../../lib/ttlCache');
 const { livePriceId } = require('../../utils/stripeTestPrices');
+const { duplicateSubscriptions } = require('../../utils/duplicateSubscriptions');
 
 const DAY = 24 * 60 * 60 * 1000;
 const RANGE_DAYS = [7, 30, 90, 365];
@@ -394,6 +395,9 @@ const summarize = (subs, charges, { days, now, users, tz = 'UTC' }) => {
             trialing: live.filter((sub) => sub.status === 'trialing').length,
             pastDue: live.filter((sub) => sub.status === 'past_due').length,
             cancelling: live.filter((sub) => sub.cancel_at_period_end).length,
+            duplicates: duplicateSubscriptions(live, new Map(live
+                .map((sub) => [sub.id, users?.get(typeof sub.customer === 'string' ? sub.customer : sub.customer?.id)?.userId])
+                .filter(([, userId]) => userId !== undefined && userId !== null))),
             discounted: counted.filter((sub) => value.get(sub) < subscriptionMonthly(sub) - 0.5).length,
             newInRange: subs.filter((sub) => createdIn(sub, from, now)).length,
             newPrev: subs.filter((sub) => createdIn(sub, prevFrom, from)).length,
@@ -506,4 +510,4 @@ const savedWith = (sub, from) => {
     return d ? { at: new Date(d.start * 1000), coupon: couponOf(d) } : null;
 };
 
-module.exports = { getRevenue, buildRevenue, summarize, monthlyAmount, subscriptionMonthly, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy, savedWith };
+module.exports = { getRevenue, buildRevenue, summarize, duplicateSubscriptions, monthlyAmount, subscriptionMonthly, netMonthly, dayStart, getStripe, listAll, payingAt, NEVER_PAYING, planOf, chargeKind, cancelWhy, savedWith };
