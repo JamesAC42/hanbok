@@ -31,6 +31,7 @@ import { markPastLimit } from '@/lib/pastLimit';
 import { saveWallSentence, takeWallSentence } from '@/lib/wallSentence';
 import { takePendingImage, saveWallImage, takeWallImage } from '@/lib/wallImage';
 import { saveWaitingSentence, clearWaitingSentenceIf } from '@/lib/waitingSentence';
+import { inputScript, lengthBucket, canSayItInstead } from '@/lib/inputScript';
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2MB
 
@@ -603,10 +604,20 @@ const SentenceForm = ({
                 }
                 playFinishedSound();
             } else {
-                track('analyze_error', { reason: data.message.error?.type || 'other' });
+                const reason = data.message.error?.type || 'other';
+                // English or romanized input in the Korean box: offer "How do I say" instead.
+                const sayItInstead = !translationMode && !imagePreview && canSayItInstead(language, text, reason);
+                track('analyze_error', {
+                    reason,
+                    script: imagePreview ? 'image' : inputScript(text),
+                    length: lengthBucket(text),
+                    translate: translationMode ? 1 : 0,
+                    sayItInstead: sayItInstead ? 1 : 0,
+                });
                 setError({
-                    type: data.message.error?.type || 'other',
-                    message: data.message.error?.message
+                    type: reason,
+                    message: data.message.error?.message,
+                    sayItInstead
                 });
             }
 
@@ -631,6 +642,13 @@ const SentenceForm = ({
         }
     };
     
+    const sayItInstead = () => {
+        track('say_it_instead_click', { language });
+        setError(null);
+        setTranslationMode(true);
+        setAutoRun(true);
+    };
+
     const getErrorMessage = (error) => {
         if (!error) return '';
         
@@ -833,6 +851,14 @@ const SentenceForm = ({
                 error && (
                     <div className={error.type === 'purchased_analysis_used' ? styles.infoMessage : styles.error}>
                         {getErrorMessage(error)}
+                        {error.sayItInstead && (
+                            <div className={styles.errorAction}>
+                                <span>{t('sentenceForm.sayItInstead.prompt', { language: t(`languages.${supportedAnalysisLanguages[language]}`) })}</span>
+                                <button type="button" onClick={sayItInstead}>
+                                    {t('sentenceForm.sayItInstead.button', { language: t(`languages.${supportedAnalysisLanguages[language]}`) })}
+                                </button>
+                            </div>
+                        )}
                     </div>
                 )
             }

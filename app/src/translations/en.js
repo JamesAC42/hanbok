@@ -418,6 +418,10 @@ export const en = {
             elements: 'Processing language elements...',
             breakdown: 'Preparing detailed breakdown...'
         },
+        sayItInstead: {
+            prompt: 'Want to see how to say it in {language}?',
+            button: 'Say it in {language}',
+        },
         errors: {
             not_korean: 'Please enter a sentence using Korean characters (Hangul).',
             invalid_grammar: 'This sentence appears to have grammatical errors.',

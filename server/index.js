@@ -269,6 +269,10 @@ app.post('/api/logout', (req, res) => {
     logout(req, res);
 });
 
+// Delete your own account (Settings and /delete-account; Google Play requires it).
+const deleteAccountLimit = authLimit({ name: 'delete-account', ip: { max: 10, windowSeconds: HOUR } });
+app.post('/api/account/delete', deleteAccountLimit, isAuthenticated, (req, res) => require('./controllers/deleteAccount').deleteAccount(req, res));
+
 // Staging only (404 on the live site): delete your test account to sign up again.
 app.post('/api/staging/delete-me', (req, res) => require('./controllers/stagingTools').deleteMe(req, res));
 

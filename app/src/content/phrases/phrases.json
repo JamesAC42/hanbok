@@ -459,7 +459,7 @@
   "meaning": "Oh my!",
   "category": "reaction",
   "register": "any",
-  "intro": "어머 (omo) is a Korean exclamation that means \"Oh my!\" or \"Oh!\". People say it when they are suddenly surprised, delighted or a little shocked.",
+  "intro": "어머 (omo; the standard romanization is eomeo) is a Korean exclamation that means \"Oh my!\" or \"Oh!\". People say it when they are suddenly surprised, delighted or a little shocked.",
   "literal": "어머 is an interjection with no word-for-word meaning. The longer form is 어머나, and people often repeat it as 어머머.",
   "usage": [
    "Use 어머 for sudden surprise: seeing an old friend by chance, spotting something cute, or hearing unexpected news. It can sound pleased or a little scandalized depending on the tone.",
@@ -1112,16 +1112,16 @@
   "usage": [
    "Use it about situations: missing the bus, a broken app, or the weather. It is very common as a short outburst, like \"Ugh!\"",
    "Be careful saying it directly to someone, as in 너 짜증나 (You're annoying). That is hurtful, not a light complaint.",
-   "Do not mix it up with 짜증 내다, which means to snap at someone or act irritated. Add 요 for the polite form: 짜증나요."
+   "Do not mix it up with 짜증 내다, which means to snap at someone or act irritated. Add 요 for the polite form: 짜증 나요."
   ],
   "forms": [
    {
-    "ko": "짜증나요",
+    "ko": "짜증 나요",
     "en": "It's annoying",
     "note": "Polite form."
    },
    {
-    "ko": "짜증나 죽겠어",
+    "ko": "짜증 나 죽겠어",
     "en": "I'm so annoyed I could die",
     "note": "Exaggerated, very casual."
    },
@@ -1246,7 +1246,7 @@
    },
    {
     "q": "How do you say it politely?",
-    "a": "짜증나요. It is still a complaint, so think twice before saying it to a boss."
+    "a": "짜증 나요. It is still a complaint, so think twice before saying it to a boss."
    }
   ],
   "seo": {
@@ -1277,7 +1277,7 @@
    {
     "ko": "오빠야",
     "en": "Oppa! (calling)",
-    "note": "Affectionate calling form, common in southeastern dialects and in cute speech."
+    "note": "Calling form heard in southeastern dialects and cute speech. In standard speech people just call out 오빠!"
    },
    {
     "ko": "친오빠",
@@ -1441,7 +1441,7 @@
    {
     "ko": "언니야",
     "en": "Unnie! (calling)",
-    "note": "Affectionate calling form."
+    "note": "Calling form heard in southeastern dialects and cute speech. In standard speech people just call out 언니!"
    },
    {
     "ko": "친언니",
@@ -1779,7 +1779,7 @@
    {
     "ko": "누나야",
     "en": "Noona! (calling)",
-    "note": "Affectionate calling form."
+    "note": "Calling form heard in southeastern dialects and cute speech. In standard speech people just call out 누나!"
    },
    {
     "ko": "누님",
@@ -2232,11 +2232,11 @@
   "meaning": "Mister / middle-aged man",
   "category": "people",
   "register": "any",
-  "intro": "아저씨 (ahjussi) means \"mister\" or \"middle-aged man.\" Koreans use it to talk about or call out to a man who is roughly in his forties or older and is not a relative.",
+  "intro": "아저씨 (ahjussi) means \"mister\" or \"middle-aged man.\" Koreans use it to talk about or call out to an adult man, often middle-aged, who is not a relative.",
   "literal": "아저씨 is a native Korean word. It was once used for male relatives such as uncles, and today it mostly means an adult man in general.",
   "usage": [
    "You will hear it for shopkeepers, neighbors, delivery workers, or any older man whose name you don't know. Children also call their parents' male friends 아저씨.",
-   "It is not rude in itself, but younger men may not like being called 아저씨 because it makes them feel old. For taxi drivers, 기사님 is more polite, and for shop owners many people say 사장님.",
+   "It is not rude in itself, but younger men may not like being called 아저씨 because it makes them feel old. For taxi drivers, 기사님 is more polite, and for shop owners many people say 사장님. To get a stranger's attention, 저기요 is the safest choice.",
    "아재 is a slangy form, and 아재 개그 means a corny \"dad joke.\""
   ],
   "forms": [
@@ -2378,7 +2378,7 @@
    },
    {
     "q": "What age is an ahjussi?",
-    "a": "There is no fixed age, but it usually means a man in his late thirties or older, or anyone who looks like a grown-up to the speaker."
+    "a": "There is no fixed age. It means an adult man, often middle-aged, or anyone who looks like a grown-up to the speaker."
    },
    {
     "q": "What is the female version of ahjussi?",
@@ -2403,10 +2403,10 @@
   "meaning": "Middle-aged woman / ma'am",
   "category": "people",
   "register": "casual",
-  "intro": "아줌마 (ajumma) means \"middle-aged woman\" or \"ma'am.\" It usually refers to a married woman or a woman of about forty and older who is not a relative.",
+  "intro": "아줌마 (ajumma) means \"middle-aged woman\" or \"ma'am.\" It refers to a married or middle-aged woman who is not a relative.",
   "literal": "아줌마 is a casual form of 아주머니, a native Korean word for a married woman or a woman of one's parents' generation.",
   "usage": [
-   "Be careful with it. Many women feel 아줌마 sounds old or a bit disrespectful, especially from a stranger. When calling a woman you don't know, 아주머니 is more polite, and in restaurants people often say 이모 (\"auntie\") or 사장님 (\"boss\").",
+   "Be careful with it. Many women feel 아줌마 sounds old or a bit disrespectful, especially from a stranger. 아주머니 is more polite, but it still points at her age, so when calling a woman you don't know, 저기요 (\"excuse me\") is safest. In some casual restaurants regulars say 이모 (\"auntie\"), and many people say 사장님 (\"boss\") to owners.",
    "It is very common when talking about women in general, like \"the ajummas in my neighborhood,\" and women in their forties or fifties often use it about themselves with a laugh.",
    "It also brings to mind a stereotype of a tough, practical older woman, which is why it shows up often in comedy."
   ],
@@ -2543,7 +2543,7 @@
   "faq": [
    {
     "q": "Is ajumma rude?",
-    "a": "It can be. It is not a swear word, but many women dislike being called 아줌마 by strangers. 아주머니, 이모, or 사장님 are safer choices."
+    "a": "It can be. It is not a swear word, but many women dislike being called 아줌마 by strangers. 저기요 (\"excuse me\") is the safest way to get her attention."
    },
    {
     "q": "What is the difference between ajumma and ajumeoni?",
@@ -2570,7 +2570,7 @@
   "intro": "막내 (maknae) means \"the youngest\" in a family or group. K-pop fans use it for the youngest member of an idol group, and Koreans use it for the youngest child, the newest employee on a team, and so on.",
   "literal": "막내 is a native Korean word for the last-born child.",
   "usage": [
-   "You can say it about someone (\"she's our 막내\") or call the youngest person 막내야. It sounds affectionate, since the youngest is often the one everyone looks after.",
+   "You can say it about someone (\"she's our 막내\") or call the youngest person 막내야. It usually sounds affectionate.",
    "At work, being the 막내 can also mean you get the small chores, like ordering lunch, so people sometimes say it with a sigh.",
    "The pronunciation is closer to \"mang-nae\" because of how ㄱ and ㄴ blend, which is why some people write \"mangnae.\""
   ],
@@ -4408,7 +4408,7 @@
   "usage": [
    "Ask 괜찮아? to check on a friend, and answer 괜찮아 to say you are fine. Said warmly, 괜찮아 괜찮아 is a common way to comfort someone.",
    "It also means \"No, thanks\". If someone offers you more food, 괜찮아요 politely declines.",
-   "괜찮아 is casual, for friends and younger people. Use 괜찮아요 with most adults and 괜찮습니다 in formal settings."
+   "괜찮아 is casual, for people you talk casually with. Use 괜찮아요 with most adults and 괜찮습니다 in formal settings."
   ],
   "forms": [
    {
@@ -5189,7 +5189,7 @@
   "meaning": "I'm sorry",
   "category": "everyday",
   "register": "casual",
-  "intro": "미안해 (mianhae) means \"I'm sorry\" in Korean. It is the casual form, used with friends, younger people and family. For strangers or older people, use 미안해요 or 죄송합니다.",
+  "intro": "미안해 (mianhae) means \"I'm sorry\" in Korean. It is the casual form, used with people you talk casually with, like friends and family. For strangers or older people, use 미안해요 or 죄송합니다.",
   "literal": "It comes from 미안하다 (mianhada), \"to feel sorry.\" 미안 is a Sino-Korean word meaning roughly \"not at ease.\"",
   "usage": [
    "Use 미안해 for everyday apologies with people close to you, like being late or forgetting to reply.",
@@ -5324,7 +5324,7 @@
   "meaning": "Thanks",
   "category": "everyday",
   "register": "casual",
-  "intro": "고마워 (gomawo) means \"thanks\" or \"thank you\" in Korean. It is the casual form, used with friends, younger people and family. With anyone else, use 고마워요 or 감사합니다.",
+  "intro": "고마워 (gomawo) means \"thanks\" or \"thank you\" in Korean. It is the casual form, used with people you talk casually with, like friends and family. With anyone else, use 고마워요 or 감사합니다.",
   "literal": "It comes from 고맙다 (gomapda), \"to be thankful,\" a native Korean word. 고마워 is its casual form.",
   "usage": [
    "Use 고마워 with people you speak casually to: friends your age, younger siblings, your partner.",
@@ -5892,7 +5892,7 @@
   "meaning": "Let's go",
   "category": "everyday",
   "register": "casual",
-  "intro": "가자 (gaja) means \"let's go\" in Korean. It is casual, so it is for friends and people younger than you. It is also a common cheer to hype yourself or your team up.",
+  "intro": "가자 (gaja) means \"let's go\" in Korean. It is casual, so it is for people you talk casually with, like friends. It is also a common cheer to hype yourself or your team up.",
   "literal": "It is 가다 (gada), \"to go,\" plus -자 (-ja), the casual \"let's\" ending.",
   "usage": [
    "Use it with friends when leaving somewhere or suggesting a plan: 밥 먹으러 가자 (Let's go eat).",
@@ -8596,7 +8596,7 @@
   "meaning": "Ugh! / Dang it!",
   "category": "reaction",
   "register": "casual",
-  "intro": "아씨 (aish) is a Korean exclamation of annoyance that means \"Ugh!\", \"Dang it!\" or \"Argh!\". People mutter it when something goes wrong, like dropping a phone or missing a bus. In K-dramas you often hear it from a frustrated character, sometimes stretched out as 아이씨.",
+  "intro": "아씨 (assi, which fans usually spell aish) is a Korean exclamation of annoyance that means \"Ugh!\", \"Dang it!\" or \"Argh!\". People mutter it when something goes wrong, like dropping a phone or missing a bus. In K-dramas you often hear it from a frustrated character, sometimes stretched out as 아이씨.",
   "literal": "아씨 has no literal meaning on its own. Many Koreans hear it as a clipped, softened form of a much stronger swear word, which is why it carries a rude edge.",
   "usage": [
    "Say 아씨 to yourself when you are annoyed: you are late, you forgot something, your team lost. It is a reaction to a situation, a bit like \"Ugh\" or \"Dammit\" in English.",
@@ -9891,7 +9891,7 @@
   "intro": "야 (ya) means \"Hey!\" in Korean. It is a casual way to get someone's attention or call out to them, and in K-dramas it is often shouted in anger or surprise.",
   "literal": "야 is an interjection. A related ending, 야 or 아, is also added to first names to call someone, as in 민수야 (\"Minsu!\").",
   "usage": [
-   "Use 야 only with close friends, younger siblings and people younger than you. Saying 야 to an older person or a stranger is very rude and can start a fight.",
+   "Use 야 only with people you talk casually with, like close friends and younger siblings. Saying 야 to an older person or a stranger is very rude and can start a fight.",
    "It can be friendly, like \"Hey, look at this\", or angry, like \"Hey! What are you doing?\" The tone does all the work.",
    "To call a name casually, add 야 after a name ending in a vowel (지수야) and 아 after a consonant (민준아). To get a stranger's attention politely, say 저기요 instead."
   ],
@@ -9904,7 +9904,7 @@
    {
     "ko": "이름 + 야/아",
     "en": "Calling someone by name",
-    "note": "Casual, for friends and younger people: 지수야, 민준아."
+    "note": "Casual, for people you talk casually with: 지수야, 민준아."
    },
    {
     "ko": "저기요",
@@ -10012,11 +10012,11 @@
   "faq": [
    {
     "q": "Is saying ya rude in Korean?",
-    "a": "It can be. 야 is fine with close friends and younger people, but it is very rude to say to elders, bosses or strangers."
+    "a": "It can be. 야 is fine with close friends and people you talk casually with, but it is very rude to say to elders, bosses or strangers."
    },
    {
     "q": "Why do Koreans add ya to names?",
-    "a": "Adding 야 or 아 to a first name is the casual way to call someone, like 지수야. It is used with friends and younger people."
+    "a": "Adding 야 or 아 to a first name is the casual way to call someone, like 지수야. It is used with people you talk casually with."
    },
    {
     "q": "How do I get a stranger's attention politely?",
@@ -25389,22 +25389,22 @@
   "meaning": "Family-run conglomerate / tycoon",
   "category": "everyday",
   "register": "any",
-  "intro": "재벌 (chaebol) means a huge family-controlled business group in Korea, and also the very rich families who run them. In K-dramas, the \"chaebol heir\" (재벌 2세) is a classic character: the rich, often arrogant son or daughter of a business empire.",
+  "intro": "재벌 (chaebol) means a huge family-controlled business group in Korea, and also the very rich families who run them. In K-dramas, the 재벌 2세 (a chaebol's son or daughter) is a classic character: rich, often arrogant, and set to run the family business.",
   "literal": "재 means \"wealth\" and 벌 means \"clan\" or \"group\", so it is roughly \"wealth clan\". The word entered English as \"chaebol\" because of how often it appears in news about the Korean economy.",
   "usage": [
-   "In news and economics, 재벌 refers to big family-run conglomerates and the debates around their power. In daily talk and dramas, it often just means \"super rich\", as in 재벌 2세 (second-generation chaebol heir) or 재벌 3세 (third generation).",
+   "In news and economics, 재벌 refers to big family-run conglomerates and the debates around their power. In daily talk and dramas, it often just means \"super rich\", as in 재벌 2세 (a chaebol's son or daughter) or 재벌 3세 (a grandchild).",
    "It is a neutral word, but it can carry criticism, especially when linked to stories of 갑질 (abuse of power) or special treatment.",
    "Joking that someone is a 재벌 means they spend like they are rich. Romance plots between a 재벌 and an ordinary person are so common that they are almost a genre."
   ],
   "forms": [
    {
     "ko": "재벌 2세",
-    "en": "Chaebol heir",
+    "en": "A chaebol's son or daughter",
     "note": "Second generation of a chaebol family."
    },
    {
     "ko": "재벌 3세",
-    "en": "Third-generation heir",
+    "en": "A chaebol's grandchild",
     "note": "Grandchild of a founder."
    },
    {
@@ -25452,7 +25452,7 @@
       }
      ]
     ],
-    "en": "They say that guy is a chaebol heir"
+    "en": "They say that guy is a chaebol's son"
    },
    {
     "context": "Talking about your drama taste",
@@ -25533,7 +25533,7 @@
   "faq": [
    {
     "q": "What does chaebol mean in K-dramas?",
-    "a": "It usually means a super rich family that owns a giant company. The 재벌 2세 (chaebol heir) is a common drama lead."
+    "a": "It usually means a super rich family that owns a giant company. The 재벌 2세 (a chaebol's son or daughter) is a common drama lead."
    },
    {
     "q": "Is chaebol an English word?",
@@ -41024,7 +41024,7 @@
       }
      ]
     ],
-    "en": "That woman is a total fox."
+    "en": "That woman is a total man-eater."
    }
   ],
   "related": [

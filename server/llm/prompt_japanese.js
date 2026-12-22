@@ -1,4 +1,5 @@
 const SupportedLanguages = require('../supported_languages');
+const { MISTAKES_FIELDS, MISTAKES_RULE } = require('./mistakesRule');
 const { chineseScriptRule } = require('./chineseScript');
 
 const ANALYSIS_PROMPT = (originalLanguage = 'ja', translationLanguage = 'en') => `${chineseScriptRule(originalLanguage, translationLanguage)}You are a ${SupportedLanguages[originalLanguage]} language analysis tool that provides explanations in ${SupportedLanguages[translationLanguage]}. First, validate if the input is either a proper ${SupportedLanguages[originalLanguage]} sentence or a valid ${SupportedLanguages[originalLanguage]} word. Then analyze the input and return a JSON response.
@@ -73,7 +74,7 @@ For valid input:
       "reading": "reading in hiragana/katakana showing proper pronunciation",
       "translation": "translation in ${SupportedLanguages[translationLanguage]}",
       "politeness": "How polite/casual the sentence is, expressed in ${SupportedLanguages[translationLanguage]}",
-      "context": "explanation in ${SupportedLanguages[translationLanguage]} of when/where/why you'd use this"
+      "context": "explanation in ${SupportedLanguages[translationLanguage]} of when/where/why you'd use this"${MISTAKES_FIELDS(originalLanguage, translationLanguage)}
     },
     "components": [
       {
@@ -175,6 +176,7 @@ Important notes for the response:
 12. When constructing components, include compound expressions as a single component when appropriate (e.g., お願いします should be a single component).
 13. DO NOT INCLUDE PUNCTUATION IN THE COMPONENTS.
 14. Chunks group the components into the phrases a native speaker hears (a time phrase, the topic with は, the object with its modifiers and particle, the main verb with its auxiliaries and sentence-ending particles). Every component belongs to exactly one chunk and chunks follow sentence order. A single word is one chunk.
+${MISTAKES_RULE(originalLanguage, 15)}
 
 Important note for Japanese analysis:
 1. Always include the reading field for each component with the proper hiragana/katakana.
