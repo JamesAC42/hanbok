@@ -33,6 +33,10 @@ import * as guessing from './korean-guessing-geot-gatda-na-boda';
 import * as deorago from './korean-deorago-deon-retrospective';
 import * as geDoeda from './korean-ge-doeda-end-up';
 import * as beorida from './korean-a-beorida-nota-duda';
+import * as passive from './korean-passive-verbs-i-hi-ri-gi';
+import * as causative from './korean-causative-verbs-i-hi-ri-gi-u-chu';
+import * as gajigo from './korean-a-eo-gajigo';
+import * as eotdeon from './korean-at-eot-deon-vs-deon';
 
 // In reading order: the hub's "next for you" picks and each article's
 // "Keep going" follow this list, so keep Beginner before Intermediate.
@@ -42,6 +46,7 @@ export const articles = [
     andThen, because, but, ifWhen, speechLevels, numbers, kdramaWords,
     neunde, eunikka, modifiers, honorific, tryBoda, inOrderTo, neyoJiyo,
     geDoeda, guessing, beorida, reported, deorago,
+    passive, causative, gajigo, eotdeon,
 ];
 
 // meta.level is one of these, meta.topic one of the TOPICS keys.
