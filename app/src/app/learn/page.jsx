@@ -2,6 +2,7 @@ import Link from 'next/link';
 import LearnShell from '@/components/learn/LearnShell';
 import Tiger from '@/components/Tiger';
 import LearnHub from '@/components/learn/LearnHub';
+import GrammarLevels from '@/components/learn/GrammarLevels';
 import { articles, LEVELS, TOPICS } from '@/content/learn';
 import { JsonLd, SITE_URL } from '@/lib/seo';
 import { buildItemList } from '@/lib/structuredData';
@@ -62,11 +63,13 @@ export default function LearnIndex() {
                         Stuck on a sentence of your own? Paste it into the{' '}
                         <Link href="/korean-sentence-analyzer">free Korean sentence analyzer</Link>, or look up a
                         word from a drama in <Link href="/phrases">Korean phrases</Link>. Looking for one ending or
-                        pattern, like -잖아 or -는 것 같다? See <Link href="/grammar">Korean grammar patterns</Link>.
+                        pattern, like -잖아 or -는 것 같다? See <Link href="/grammar">Korean grammar patterns</Link>, or{' '}
+                        <a href="#grammar-by-level">all grammar by level</a> once you&rsquo;re past the basics.
                     </p>
                 </div>
             </header>
             <LearnHub items={items} topics={TOPICS} levels={LEVELS} />
+            <GrammarLevels />
         </LearnShell>
     );
 }
