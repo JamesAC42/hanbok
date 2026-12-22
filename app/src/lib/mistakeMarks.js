@@ -39,3 +39,26 @@ export function markParts(text, parts) {
     if (pos < source.length) out.push({ text: source.slice(pos), mark: false });
     return out;
 }
+
+const bare = (s) => String(s || '').replace(/[\s.,!?。、！？…~"'“”「」]+/g, '');
+
+// A natural version the breakdown suggested (analysis.sentence.natural), or
+// null when it is missing or says nothing new next to the input and its fix.
+export function usableNatural(sentence) {
+    const n = sentence?.natural;
+    const text = clean(n?.text);
+    if (!text) return null;
+    if (bare(text) === bare(sentence?.original) || bare(text) === bare(sentence?.corrected)) return null;
+    return { text, why: clean(n?.why).replace(/([a-z])_([a-z])/g, '$1 $2') };
+}
+
+// Mark the words of `to` that `from` doesn't have, so a reader sees what
+// changed. Words are space-separated (Korean); text without spaces (Japanese)
+// is compared as one piece and left unmarked.
+export function changedWords(from, to) {
+    const text = String(to || '');
+    const pieces = text.split(/(\s+)/).filter(Boolean);
+    if (pieces.length < 2) return [{ text, mark: false }];
+    const had = new Set(String(from || '').split(/\s+/).map(bare).filter(Boolean));
+    return pieces.map((p) => ({ text: p, mark: !/^\s+$/.test(p) && !had.has(bare(p)) }));
+}
