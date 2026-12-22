@@ -53,7 +53,10 @@
     font-size: 1.15rem;
     line-height: 1.6;
     color: var(--foreground);
-    // Break Korean at spaces, so a highlighted word never splits.
+}
+
+// Break Korean at spaces, so a highlighted word never splits.
+.words {
     word-break: keep-all;
     overflow-wrap: anywhere;
 }

@@ -19,6 +19,8 @@ const Marked = ({ text, parts, kind, font }) => (
 const MistakesCard = ({ sentence, language }) => {
     const mistakes = useMemo(() => usableMistakes(sentence), [sentence]);
     const font = getFontClass(language);
+    // Korean breaks at spaces; Japanese has none, so it keeps normal breaking.
+    const line = language === 'ko' ? `${styles.line} ${styles.words}` : styles.line;
     const original = sentence?.original || '';
     const corrected = typeof sentence?.corrected === 'string' ? sentence.corrected.trim() : '';
 
@@ -37,14 +39,14 @@ const MistakesCard = ({ sentence, language }) => {
             <div className={styles.compare}>
                 <div className={styles.row}>
                     <span className={styles.label}>You wrote</span>
-                    <p className={styles.line}>
+                    <p className={line}>
                         <Marked text={original} parts={mistakes.map(m => m.wrong)} kind="wrong" font={font} />
                     </p>
                 </div>
                 {corrected && corrected !== original && (
                     <div className={styles.row}>
                         <span className={styles.label}>Better</span>
-                        <p className={styles.line}>
+                        <p className={line}>
                             <Marked text={corrected} parts={mistakes.map(m => m.fix)} kind="fix" font={font} />
                         </p>
                     </div>
