@@ -436,6 +436,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         section('lifetime', buildLifetime(db)),
     ]);
     const printables = await section('printables', gumroadSales.buildPrintables(db, now));
+    const cardDays = umamiConfigured() ? await section('printablesCardDays', buildCardDays(now)) : null;
     const signupDays = await section('signupDays', buildSignupDays(db, now));
     const emails = await section('emails', buildEmails(db, now));
     const onboarding = await section('onboarding', buildOnboarding(db, now));
@@ -483,7 +484,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         lifetime,
         // Printable K-Drama set on Gumroad (sent by Gumroad Ping): sales, refunds,
         // money, where buyers came from, and the sale card's views and clicks.
-        printables: printables ? printablesFrom(printables, trafficWeek, trafficMonth) : null,
+        printables: printables ? printablesFrom(printables, trafficWeek, trafficMonth, { now, cardDays }) : null,
         // Lifecycle emails: whether the hourly sender is on, and how many of each went out.
         emails,
         // First-run questions: answered/skipped, picks, morning email, came back on a later day.
@@ -540,7 +541,39 @@ const getSnapshot = async (req, res) => {
 // The workbook sale card funnel: card views and clicks (Umami events, counted
 // per view, not per person) next to the Gumroad sales the card brought.
 const eventCount = (traffic, name) => (traffic?.events || []).find((e) => e.label === name)?.value ?? null;
-const printablesFrom = (printables, trafficWeek, trafficMonth) => {
+// Midnight in New York on the day of `date`, as a UTC instant (EST or EDT).
+const nyMidnight = (date) => {
+    const day = gumroadSales.nyDay(date);
+    const edt = new Date(`${day}T04:00:00Z`);
+    return gumroadSales.nyDay(edt) === day ? edt : new Date(`${day}T05:00:00Z`);
+};
+const CARD_DAYS = 7;
+// Card views and clicks per New York day (one Umami call per day per event).
+const buildCardDays = async (now) => {
+    const from = nyMidnight(new Date(now.getTime() - (CARD_DAYS - 1) * DAY));
+    const [views, clicks] = await Promise.all(['workbook_card_view', 'workbook_card_click']
+        .map((event) => buildEventBreakdown({ event, from, to: now, bucketHours: 24 })));
+    return { views: views.buckets, clicks: clicks.buckets };
+};
+// The last 7 New York days, oldest first: card views, clicks and paid sales.
+const printablesDaysFrom = (printables, { now, cardDays }) => {
+    const days = [];
+    for (let i = CARD_DAYS - 1; i >= 0; i -= 1) days.push(gumroadSales.nyDay(now.getTime() - i * DAY));
+    const countOn = (buckets, day) => {
+        if (!buckets) return null;
+        const b = buckets.find((x) => gumroadSales.nyDay(new Date(x.from).getTime() + 12 * 60 * 60 * 1000) === day);
+        return b ? b.count : null;
+    };
+    return [...new Set(days)].map((day) => ({
+        day,
+        cardViews: countOn(cardDays?.views, day),
+        cardClicks: countOn(cardDays?.clicks, day),
+        sales: printables.byDay30d?.[day]?.sales || 0,
+        grossCents: printables.byDay30d?.[day]?.grossCents || 0,
+    }));
+};
+
+const printablesFrom = (printables, trafficWeek, trafficMonth, { now = new Date(), cardDays = null } = {}) => {
     const funnel = (traffic, cardSales) => {
         const views = eventCount(traffic, 'workbook_card_view');
         const clicks = eventCount(traffic, 'workbook_card_click');
@@ -558,6 +591,7 @@ const printablesFrom = (printables, trafficWeek, trafficMonth) => {
             '7d': funnel(trafficWeek, printables.cardSales['7d']),
             '30d': funnel(trafficMonth, printables.cardSales['30d']),
         },
+        days: printablesDaysFrom(printables, { now, cardDays }),
     };
 };
 
@@ -569,4 +603,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight };

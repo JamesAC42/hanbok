@@ -7,7 +7,7 @@ process.env.MONGODB_DB = process.env.MONGODB_DB || 'test';
 const {
     pingKey, keyMatches, pingUrl, signatureValid, parseForm, recordFromPing, summarize, handlePing,
 } = require('../services/gumroadSales');
-const { printablesFrom } = require('../controllers/admin/snapshot');
+const { printablesFrom, nyMidnight } = require('../controllers/admin/snapshot');
 
 const ENV = { SESSION_SECRET: 'session-secret', FRONTEND_URL: 'https://hanbokstudy.com' };
 const NOW = new Date('2026-12-28T12:00:00Z');
@@ -166,4 +166,28 @@ test('snapshot funnel: card views, clicks and card sales', () => {
     const out = printablesFrom(p, week, null);
     assert.deepEqual(out.funnel['7d'], { cardViews: 400, cardClicks: 10, cardSales: 1, clickRate: 2.5, buyRate: 10 });
     assert.deepEqual(out.funnel['30d'], { cardViews: null, cardClicks: null, cardSales: 1, clickRate: null, buyRate: null });
+});
+
+test('days: the last 7 New York days with card views, clicks and sales', () => {
+    // 15:00Z Dec 27 is 10 AM in New York; 03:00Z Dec 28 is still Dec 27 there.
+    const docs = [
+        recordFromPing(parseForm(body({ sale_id: 'x' })), NOW),
+        recordFromPing(parseForm(body({ sale_id: 'y', sale_timestamp: '2026-12-28T03:00:00Z' })), NOW),
+        recordFromPing(parseForm(body({ sale_id: 'z', sale_timestamp: '2026-12-28T06:00:00Z' })), NOW),
+    ];
+    const p = summarize(docs, NOW);
+    assert.deepEqual(p.byDay30d['2026-12-27'], { sales: 2, grossCents: 1800 });
+    const start = nyMidnight(new Date('2026-12-22T12:00:00Z'));
+    assert.equal(start.toISOString(), '2026-12-22T05:00:00.000Z');
+    assert.equal(nyMidnight(new Date('2026-07-04T12:00:00Z')).toISOString(), '2026-07-04T04:00:00.000Z');
+    const bucket = (d, count) => ({ from: new Date(start.getTime() + d * 86400000), count });
+    const cardDays = { views: [0, 1, 2, 3, 4, 5, 6].map((d) => bucket(d, 10 + d)), clicks: [bucket(5, 2)] };
+    const days = printablesFrom(p, null, null, { now: NOW, cardDays }).days;
+    assert.equal(days.length, 7);
+    assert.deepEqual(days.map((d) => d.day), ['2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28']);
+    assert.deepEqual(days[5], { day: '2026-12-27', cardViews: 15, cardClicks: 2, sales: 2, grossCents: 1800 });
+    assert.deepEqual(days[6], { day: '2026-12-28', cardViews: 16, cardClicks: null, sales: 1, grossCents: 900 });
+    const noUmami = printablesFrom(p, null, null, { now: NOW }).days;
+    assert.equal(noUmami[5].cardViews, null);
+    assert.equal(noUmami[5].sales, 2);
 });

@@ -133,6 +133,10 @@ const recordFromPing = ({ fields, urlParams = {} }, now = new Date()) => {
 
 // ---------- scorecard numbers (pure) ----------
 
+// New York days, the way James reads the 9 AM line.
+const NY = 'America/New_York';
+const nyDay = (date) => new Intl.DateTimeFormat('en-CA', { timeZone: NY, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(date));
+
 const tally = (rows, keyOf) => {
     const out = {};
     for (const r of rows) {
@@ -174,6 +178,8 @@ const summarize = (docs, now = new Date()) => {
         cardSales: { total: fromCard.length, '7d': within(fromCard, 7).length, '30d': within(fromCard, 30).length },
         cardPages30d: tally(within(fromCard, 30), (d) => d.content),
         byCountry30d: tally(last30, (d) => d.country),
+        // Paid sales per New York day, last 30 days: { 'YYYY-MM-DD': { sales, grossCents } }.
+        byDay30d: tally(last30, (d) => nyDay(d.at)),
         lastSaleAt: latest(sales.map((d) => d.at)),
         // Proves the ping is wired up even before the first real sale.
         lastPingAt: latest(docs.map((d) => d.receivedAt)),
@@ -262,6 +268,6 @@ const handlePing = async (req, res, { env = process.env, db, now = new Date() } 
 };
 
 module.exports = {
-    COLLECTION, pingKey, keyMatches, pingUrl, signatureValid, parseForm, recordFromPing,
+    COLLECTION, nyDay, pingKey, keyMatches, pingUrl, signatureValid, parseForm, recordFromPing,
     summarize, savePing, buildPrintables, handlePing, setupPage,
 };
