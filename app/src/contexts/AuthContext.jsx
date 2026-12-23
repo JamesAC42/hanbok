@@ -38,7 +38,10 @@ export function AuthProvider({ children }) {
 
     const fetchSession = useCallback(async () => {
         try {
-            const res = await fetch('/api/session');
+            // The time zone helps the admin page tell who is in the EU (server/utils/devices.js)
+            let tz = '';
+            try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch {}
+            const res = await fetch(tz ? `/api/session?tz=${encodeURIComponent(tz)}` : '/api/session');
             const data = await res.json();
             console.log("Session response:", data);
             setUser(data.user);

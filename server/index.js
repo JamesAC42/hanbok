@@ -113,6 +113,7 @@ const adminAppSurvey = require('./controllers/admin/appSurveyStats');
 const { saveAppSurvey } = require('./controllers/appSurvey');
 const { saveAppInstallEvent } = require('./controllers/appInstall');
 const adminAppInstall = require('./controllers/admin/appInstallStats');
+const adminAndroidTesters = require('./controllers/admin/androidTesters');
 const { trackExtensionUsage, reportInstalled } = require('./lib/extensionUsage');
 const { getRevenue } = require('./controllers/admin/revenue');
 const { getTraffic } = require('./controllers/admin/traffic');
@@ -283,6 +284,9 @@ app.post('/api/account/delete', deleteAccountLimit, isAuthenticated, (req, res) 
 
 // Staging only (404 on the live site): delete your test account to sign up again.
 app.post('/api/staging/delete-me', (req, res) => require('./controllers/stagingTools').deleteMe(req, res));
+app.post('/api/staging/end-trial', (req, res) => require('./controllers/stagingTools').endTrial(req, res));
+app.post('/api/staging/card-trial', (req, res) => require('./controllers/stagingTools').cardTrial(req, res));
+app.post('/api/staging/set-card', (req, res) => require('./controllers/stagingTools').setCard(req, res));
 
 // Password reset routes
 app.post('/api/request-password-reset', passwordResetLimit, (req, res) => {
@@ -542,6 +546,9 @@ app.get('/api/progress', isAuthenticated, async (req, res) => {
 app.post('/api/create-checkout-session', isAuthenticated, createCheckoutSession);
 app.post('/api/subscription/switch-preview', isAuthenticated, (req, res) => require('./controllers/planSwitchRoute').preview(req, res));
 app.post('/api/subscription/switch', isAuthenticated, (req, res) => require('./controllers/planSwitchRoute').change(req, res));
+// A payer whose last charge failed: Stripe's card page, then pay the open invoice (utils/fixCard).
+app.post('/api/subscription/fix-card', isAuthenticated, (req, res) => require('./controllers/fixCardRoute').open(req, res));
+app.post('/api/subscription/retry-payment', isAuthenticated, (req, res) => require('./controllers/fixCardRoute').retry(req, res));
 app.get('/api/checkout-result', isAuthenticated, (req, res) => require('./controllers/checkoutResultRoute')(req, res));
 app.get('/api/pricing/offer', require('./controllers/pricingOffer'));
 app.get('/api/daily-sentence', (req, res) => {
@@ -635,6 +642,8 @@ app.get('/api/admin/stats/app-survey', isAuthenticated, requireAdmin, adminAppSu
 app.get('/api/admin/stats/app-install', isAuthenticated, requireAdmin, adminAppInstall.getAppInstallStats);
 app.get('/api/admin/reports', isAuthenticated, requireAdmin, (req, res) => require('./controllers/contentReports').listReports(req, res));
 app.get('/api/admin/stats/trial-feedback', isAuthenticated, requireAdmin, trialFeedback.getTrialFeedbackStats);
+// Who to email about the Google Play closed test (lib/androidTesters.js)
+app.get('/api/admin/android-testers', isAuthenticated, requireAdmin, adminAndroidTesters.getAndroidTesters);
 // Daily growth snapshot, fetched by the metrics job with METRICS_TOKEN (no login).
 app.get('/api/metrics/snapshot', requireMetricsToken, getSnapshot);
 app.get('/api/metrics/event', requireMetricsToken, getEventBreakdown);

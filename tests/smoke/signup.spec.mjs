@@ -28,7 +28,9 @@ test('lyric page', async ({ page, profile }, testInfo) => {
     test.skip(!path && ON_STAGING, 'No published lyric page in the staging database.');
     expect(path, 'a lyric page to test (none published)').toBeTruthy();
     await page.goto(`${path}?${UTM}`);
-    await expectSignupCard(signupCard(page, ['cta']), profile, `Lyric page ${path}`);
+    // Since #356 a song's study notes end in its word deck ('deck'); songs with
+    // fewer than 3 usable words keep the generic sign-up box ('cta').
+    await expectSignupCard(signupCard(page, ['deck', 'cta']), profile, `Lyric page ${path}`);
     await shot(page, testInfo);
     await expectOneTap(page, profile, 'content');
 });

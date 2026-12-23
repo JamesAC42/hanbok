@@ -5,6 +5,7 @@ const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { expireIfDue, trialEndsAt, trialEndedAt, startReturningTrialIfEligible, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
 const { onboardingStatus } = require('../../utils/onboarding');
+const { recordDevice } = require('../../utils/devices');
 
 const getSession = async (req, res) => {
     
@@ -28,6 +29,9 @@ const getSession = async (req, res) => {
                 message: 'Invalid session'
             });
         }
+
+        // Phone or computer, for the admin Android tester list. Not awaited.
+        recordDevice(db, user, req);
 
         user = await polyfillData(user, db);
         user = await expireIfDue(db, user);
@@ -109,6 +113,8 @@ const getSession = async (req, res) => {
             lifetime: !!user.lifetime?.purchasedAt,
             // A lifetime buyer's old plan that hasn't ended yet: keep the billing link so they can check it.
             lifetimeOldPlanOpen: !!user.lifetime?.purchasedAt && !!user.subscription?.stripeSubscriptionId && user.subscription?.status !== 'cancelled',
+            // The last charge failed and Stripe is retrying: Plus is paused until it goes through (utils/fixCard).
+            paymentFailed: !user.lifetime?.purchasedAt && user.subscription?.status === 'past_due',
             verified: user.verified !== undefined ? user.verified : true, // Default to true for existing users
             remainingAudioGenerations: user.remainingAudioGenerations ? user.remainingAudioGenerations : 0,
             maxSavedSentences: user.maxSavedSentences ? user.maxSavedSentences : 0,

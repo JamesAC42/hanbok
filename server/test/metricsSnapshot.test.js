@@ -111,7 +111,15 @@ test('likely bots are US and Singapore laptop visitors with no referrer', async 
             if (q.device === 'laptop') return ok(q.country === 'US' ? [{ x: 'google.com', y: 70 }] : []);
             return ok([{ x: 'google.com', y: 200 }]);
         }
-        if (url.pathname.endsWith('/pageviews')) return ok({ pageviews: [], sessions: [] });
+        if (url.pathname.endsWith('/pageviews')) {
+            if (q.device === 'laptop') {
+                // US laptops: 100 on the 10th, 500 on the 11th; SG: 380 on the 11th.
+                return ok({ pageviews: [], sessions: q.country === 'US'
+                    ? [{ x: '2026-11-10 00:00:00', y: 100 }, { x: '2026-11-11 00:00:00', y: 500 }]
+                    : [{ x: '2026-11-11 00:00:00', y: 380 }] });
+            }
+            return ok({ pageviews: [], sessions: [{ x: '2026-11-10 00:00:00', y: 150 }, { x: '2026-11-11 00:00:00', y: 1000 }] });
+        }
         return ok([]);
     };
     try {
@@ -125,6 +133,14 @@ test('likely bots are US and Singapore laptop visitors with no referrer', async 
         assert.strictEqual(out.likelyBotVisitors, 530 + 380);
         assert.strictEqual(out.humanVisitors, 1300 - 910);
         assert.deepStrictEqual(out.likelyBots.byCountry.map((r) => r.direct), [530, 380]);
+
+        // Daily split: US laptops x 530/600 no-referrer share, plus all SG laptops,
+        // capped at the day's visitors.
+        const day = (date) => traffic.series.find((d) => d.date === date);
+        assert.strictEqual(day('2026-11-10').likelyBots, Math.round(100 * 530 / 600));
+        assert.strictEqual(day('2026-11-11').likelyBots, Math.min(1000, Math.round(500 * 530 / 600 + 380)));
+        assert.strictEqual(day('2026-11-09').likelyBots, 0);
+        assert.ok(!('likelyBots' in plain.series[0]), 'no bot split without the bot numbers');
     } finally {
         global.fetch = saved.fetch;
         for (const [k, v] of [['UMAMI_API_KEY', saved.key], ['UMAMI_URL', saved.url]]) {
