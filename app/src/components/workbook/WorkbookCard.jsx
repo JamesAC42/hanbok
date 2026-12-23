@@ -36,6 +36,9 @@ const left = (end, now) => {
     return { d: Math.floor(m / 1440), h: Math.floor(m / 60) % 24, m: m % 60, s: Math.floor(ms / 1000) % 60 };
 };
 
+// Umami event data can't split by device, so the card says which it is.
+const device = () => (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 767px)').matches ? 'phone' : 'desktop');
+
 const withUtm = (url, slug) => {
     try {
         const u = new URL(url);
@@ -49,7 +52,10 @@ const withUtm = (url, slug) => {
     }
 };
 
-export default function WorkbookCard({ page, slug }) {
+// `from` (ISO time) keeps the card hidden until then, so a page under a live
+// test can get it the moment the test is read without a second deploy.
+export default function WorkbookCard({ page, slug, slim = false, from }) {
+    const spot = slim ? 'top' : 'body';
     const { user, loading } = useAuth();
     const [config, setConfig] = useState(null);
     const [now, setNow] = useState(null);
@@ -74,7 +80,7 @@ export default function WorkbookCard({ page, slug }) {
 
     // Never inside the Google Play app: nothing is sold there (Play billing rules).
     const playApp = usePlayStoreApp();
-    const show = !loading && !user && !playApp && config?.url && now != null;
+    const show = !loading && !user && !playApp && config?.url && now != null && (!from || now >= Date.parse(from));
 
     useEffect(() => {
         const el = ref.current;
@@ -82,13 +88,13 @@ export default function WorkbookCard({ page, slug }) {
         const io = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !seen.current) {
                 seen.current = true;
-                track('workbook_card_view', { page, slug, sale: onSale ? 1 : 0 });
+                track('workbook_card_view', { page, slug, sale: onSale ? 1 : 0, device: device(), spot });
                 io.disconnect();
             }
         }, { threshold: 0.5 });
         io.observe(el);
         return () => io.disconnect();
-    }, [show, page, slug, onSale]);
+    }, [show, page, slug, onSale, spot]);
 
     if (!show) return null;
 
@@ -96,6 +102,28 @@ export default function WorkbookCard({ page, slug }) {
     const t = onSale ? left(end, now) : null;
     const href = withUtm(config.url, slug);
     const off = Math.round((1 - LAUNCH / SEPARATELY) * 100);
+    const click = () => track('workbook_card_click', { page, slug, sale: onSale ? 1 : 0, device: device(), spot });
+
+    // Slim strip near the top of a page: one line, so the try box and
+    // sign-up card below it barely move.
+    if (slim) {
+        return (
+            <aside ref={ref} className={styles.slim} aria-label="Printable workbook">
+                <img src="/images/workbook/page-1.webp" alt="" width="360" height="466" loading="lazy" aria-hidden="true" />
+                <div className={styles.slimText}>
+                    <p className={styles.slimLabel}>
+                        {onSale ? <>New Year sale · ends in {t.d > 0 && `${t.d}d `}{t.h}h {t.d === 0 && `${t.m}m`}</> : 'Printable workbook'}
+                    </p>
+                    <p className={styles.slimTitle}>
+                        Print the 90 K-drama words: 4 PDFs for ${price}{onSale && <> <s>${SEPARATELY}</s></>}
+                    </p>
+                </div>
+                <a className={styles.slimButton} href={href} target="_blank" rel="noopener" onClick={click}>
+                    {onSale ? `Get ${off}% off` : 'See the set'}
+                </a>
+            </aside>
+        );
+    }
 
     return (
         <aside ref={ref} className={styles.card} aria-label="Printable workbook">
@@ -142,7 +170,7 @@ export default function WorkbookCard({ page, slug }) {
                         href={href}
                         target="_blank"
                         rel="noopener"
-                        onClick={() => track('workbook_card_click', { page, slug, sale: onSale ? 1 : 0 })}
+                        onClick={click}
                     >
                         Get all four for ${price}
                     </a>

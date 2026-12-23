@@ -144,3 +144,68 @@
     .fine { margin: 14px 0 0; font-size: 11.5px; line-height: 1.5; }
     a.button { color: #fff; font-weight: 900; }
 }
+
+// Slim strip (slim prop) near the top of word pages.
+.slim {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 1.25rem 0;
+    padding: 10px 14px;
+    background: #fff;
+    border: 2px solid #ffd0d1;
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #ffe1e2;
+    color: #1d2433;
+    font-family: var(--font-display);
+    img {
+        flex: none;
+        width: 44px;
+        height: auto;
+        border-radius: 4px;
+        border: 1px solid #e3e7ef;
+        transform: rotate(-4deg);
+    }
+}
+
+.slimText {
+    flex: 1;
+    min-width: 0;
+    p { margin: 0; }
+}
+
+.slimLabel {
+    color: #e0393e;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+}
+
+.slimTitle {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+    s { color: #8a93a6; font-weight: 600; margin-left: 2px; }
+}
+
+.slimButton {
+    flex: none;
+    padding: 9px 14px;
+    border-radius: 12px;
+    background: #ff5a5f;
+    box-shadow: 0 3px 0 #d8363b;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+    &:hover { background: #ff4449; }
+}
+
+@media (max-width: 480px) {
+    .slim { flex-wrap: wrap; gap: 10px; }
+    .slimText { flex-basis: calc(100% - 60px); }
+    .slimButton { width: 100%; text-align: center; }
+}

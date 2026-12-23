@@ -176,6 +176,8 @@ export default async function PhrasePage({ params }) {
                     <div className={styles.phraseMain}>
                         <div className={styles.answer}><p>{p.intro}</p></div>
                         {alsoSpelled(p).length > 0 && <p className={styles.alsoSpelled}>Also spelled {alsoSpelled(p).join(', ')}</p>}
+                        {/* Starts after the Dec 24 phrase-page test read. */}
+                        <WorkbookCard page="phrase" slug={p.slug} slim from="2026-12-24T19:00:00Z" />
                         <WordCardFigure src={`${phraseHref(p)}/opengraph-image`} alt={`${p.ko} (${p.roman}) means ${p.meaning.toLowerCase()} in Korean`} />
 
                         <section className={styles.phraseSection}>
