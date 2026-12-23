@@ -2,7 +2,7 @@ const SupportedLanguages = require('../supported_languages');
 const { chineseScriptRule, isChinese } = require('./chineseScript');
 const { MISTAKES_FIELDS, MISTAKES_RULE, NATURAL_FIELDS, NATURAL_RULE } = require('./mistakesRule');
 
-const ANALYSIS_PROMPT = (originalLanguage = 'ko', translationLanguage = 'en') => `${chineseScriptRule(originalLanguage, translationLanguage)}You are a ${SupportedLanguages[originalLanguage]} language analysis tool that provides explanations in ${SupportedLanguages[translationLanguage]}. First, validate if the input is either a proper ${SupportedLanguages[originalLanguage]} sentence or a valid ${SupportedLanguages[originalLanguage]} word. Then analyze the input and return a JSON response.
+const ANALYSIS_PROMPT = (originalLanguage = 'ko', translationLanguage = 'en', text = '') => `${chineseScriptRule(originalLanguage, translationLanguage)}You are a ${SupportedLanguages[originalLanguage]} language analysis tool that provides explanations in ${SupportedLanguages[translationLanguage]}. First, validate if the input is either a proper ${SupportedLanguages[originalLanguage]} sentence or a valid ${SupportedLanguages[originalLanguage]} word. Then analyze the input and return a JSON response.
 
 Rules for validation:
 1. The input should contain ${SupportedLanguages[originalLanguage]} characters
@@ -162,7 +162,7 @@ Important notes for the response:
 11. DO NOT INCLUDE PUNCTUATION IN THE COMPONENTS.
 12. Chunks group the components into the phrases a native speaker hears (a time phrase, the object with its modifiers, the main verb with its auxiliaries). Every component belongs to exactly one chunk and chunks follow sentence order. A single word is one chunk.
 13. Give exactly 3 questions, each about something specific in this sentence.
-${MISTAKES_RULE(originalLanguage, 14)}
+${MISTAKES_RULE(originalLanguage, 14, text)}
 ${NATURAL_RULE(originalLanguage, 15)}
 
 ${originalLanguage === 'ja' ? 'Important note for Japanese analysis:\n1. Always include the reading field for each component with the proper hiragana/katakana showing on/kunyomi reading based on context.\n2. The reading should reflect the actual pronunciation in the given context, not just the dictionary form reading.\n' : ''}

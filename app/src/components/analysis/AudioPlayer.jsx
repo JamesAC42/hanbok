@@ -7,7 +7,6 @@ import { MaterialSymbolsArrowCircleRightRounded } from '@/components/icons/Right
 import Image from 'next/image';
 import { SvgSpinnersRingResize } from '@/components/icons/RingSpin';
 import { MaterialSymbolsTurtle } from '@/components/icons/Turtle';
-import { LucideRabbit } from '@/components/icons/Rabbit';
 
 import styles from '@/styles/components/sentenceanalyzer/audioplayerslim.module.scss';
 import { useAuth } from '@/contexts/AuthContext';
@@ -466,6 +465,7 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
               className={styles.voiceToggle}
               disabled={shouldLock()}
               title="Switch voice"
+              aria-label={`${activeSpeaker === 1 ? 'Voice 1' : 'Voice 2'}, switch voice`}
             >
               <span className={styles.voiceAvatar}>
                 <Image
@@ -475,19 +475,20 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
                   height={64}
                 />
               </span>
-              <span>{activeSpeaker === 1 ? 'Voice 1' : 'Voice 2'}</span>
+              <span className={styles.voiceLabel}>{activeSpeaker === 1 ? 'Voice 1' : 'Voice 2'}</span>
             </button>
 
+            {/* Says "Slow" in both states and lights up while on: a "1x"
+                label hid that slow audio exists at all. */}
             <button
               className={`${styles.speedToggle} ${isSlowMode ? styles.active : ''}`}
               onClick={togglePlaybackMode}
               disabled={shouldLock() || loadingSlowAudio}
-              title={isSlowMode ? 'Slow speed' : 'Normal speed'}
+              aria-pressed={isSlowMode}
+              title={isSlowMode ? t('audioPlayer.slowOn', 'Slow speed is on (0.7x). Tap for normal speed.') : t('audioPlayer.slowOff', 'Play at slow speed (0.7x)')}
             >
-              {isSlowMode
-                ? (loadingSlowAudio ? <SvgSpinnersRingResize /> : <MaterialSymbolsTurtle />)
-                : <LucideRabbit />}
-              <span>{isSlowMode ? '0.7x' : '1x'}</span>
+              {isSlowMode && loadingSlowAudio ? <SvgSpinnersRingResize /> : <MaterialSymbolsTurtle />}
+              <span>{t('audioPlayer.slow', 'Slow')}</span>
             </button>
           </div>
 
