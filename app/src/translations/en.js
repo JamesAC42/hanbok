@@ -558,6 +558,9 @@ export const en = {
         generateAudio: 'Generate Audio',
         generating: 'Generating...',
         playAudio: 'Play Audio',
+        slow: 'Slow',
+        slowOff: 'Play at slow speed (0.7x)',
+        slowOn: 'Slow speed is on (0.7x). Tap for normal speed.',
         speakerImages: {
             female: 'girl',
             male: 'boy'
