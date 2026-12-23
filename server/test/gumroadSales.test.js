@@ -36,7 +36,7 @@ const fakeDb = () => {
         collection: () => ({
             updateOne: async (filter, update, opts = {}) => {
                 const cur = docs.get(filter._id);
-                if (!cur && opts.upsert) docs.set(filter._id, { ...update.$setOnInsert });
+                if (!cur && opts.upsert) docs.set(filter._id, { ...update.$setOnInsert, ...update.$set });
                 else if (cur && update.$set) Object.assign(cur, update.$set);
             },
         }),
@@ -71,6 +71,9 @@ test('keeps no buyer details: no name, email, purchaser id or custom fields', ()
     );
     assert.equal(r.at.toISOString(), '2026-12-27T15:00:00.000Z');
     assert.equal(recordFromPing(parseForm('price=900'), NOW), null);
+    assert.equal(recordFromPing(parseForm(body({ resource_name: 'cancellation' })), NOW), null);
+    assert.equal(recordFromPing(parseForm(body({ resource_name: 'dispute' })), NOW)._id, 'sale-1:dispute');
+    assert.equal(recordFromPing(parseForm(body({ resource_name: '' })), NOW).kind, 'sale');
 });
 
 test('a sale is stored once even when Gumroad sends it twice; a refund marks it', async () => {
@@ -82,6 +85,17 @@ test('a sale is stored once even when Gumroad sends it twice; a refund marks it'
     await ping({ db, raw: body({ resource_name: 'refund', refunded: 'true' }) });
     assert.equal(db.docs.size, 2);
     assert.equal(db.docs.get('sale-1:sale').refunded, true);
+});
+
+test('a ping with no sale (a bare test ping) only notes that a ping arrived', async () => {
+    const db = fakeDb();
+    assert.equal((await ping({ db, raw: 'test=true&seller_id=x' })).status, 200);
+    const doc = db.docs.get('other-ping');
+    assert.equal(doc.test, true);
+    const s = summarize([...db.docs.values()], NOW);
+    assert.equal(s.sales.total, 0);
+    assert.equal(s.testPings, 1);
+    assert.equal(s.lastPingAt.toISOString(), NOW.toISOString());
 });
 
 test('signature: checked only when GUMROAD_PING_SECRET is set', async () => {
@@ -121,12 +135,14 @@ test('summary: test pings and $0 rows are not sales; sources, card pages and mon
         rec({ sale_id: 'own', test: 'true' }),
         rec({ sale_id: 'zero', price: '0', product_permalink: 'hangul-writing-pack' }),
         rec({ sale_id: 'e', resource_name: 'refund', refunded: 'true' }),
+        rec({ sale_id: 'a', resource_name: 'dispute' }),
     ];
     const s = summarize(docs, NOW);
     assert.deepEqual(s.sales, { total: 6, '1d': 4, '7d': 4, '30d': 5 });
     assert.equal(s.zeroPriceRows, 1);
     assert.equal(s.testPings, 1);
     assert.deepEqual(s.refunds, { total: 1, refundedSales: 1 });
+    assert.equal(s.disputes, 1);
     assert.deepEqual(s.money['30d'], { grossCents: 900 * 4 + 1900, gumroadFeeCents: 146 * 4 + 290 });
     assert.deepEqual(s.byProduct['kdrama-workbook'], { sales: 1, grossCents: 1900 });
     assert.deepEqual(Object.keys(s.bySource30d).sort(), ['discord', 'gumroad_discover', 'hanbok', 'reddit.com']);

@@ -22,6 +22,7 @@ const crypto = require('crypto');
 const COLLECTION = 'gumroad_sales';
 const MAX_SKEW_SECONDS = 300;
 const DAY = 24 * 60 * 60 * 1000;
+const KINDS = ['sale', 'refund', 'dispute', 'dispute_won'];
 
 // ---------- endpoint key and signature (pure) ----------
 
@@ -100,8 +101,10 @@ const parseForm = (raw) => {
 // Only what the scorecard needs. Nothing that names or reaches the buyer.
 const recordFromPing = ({ fields, urlParams = {} }, now = new Date()) => {
     const saleId = short(fields.sale_id, 64);
-    if (!saleId) return null;
-    const kind = fields.resource_name === 'refund' ? 'refund' : 'sale';
+    // Gumroad also pings disputes and subscription updates; we keep sales,
+    // refunds and disputes, and ignore the rest.
+    const kind = fields.resource_name || 'sale';
+    if (!saleId || !KINDS.includes(kind)) return null;
     const at = new Date(fields.sale_timestamp || now);
     const utm = (k) => short(urlParams[`utm_${k}`], 60);
     return {
@@ -160,6 +163,7 @@ const summarize = (docs, now = new Date()) => {
         sales: { total: sales.length, '1d': within(sales, 1).length, '7d': within(sales, 7).length, '30d': last30.length },
         zeroPriceRows: all.length - sales.length,
         refunds: { total: refundIds.size, refundedSales: sales.filter((d) => d.refunded || refundIds.has(d.saleId)).length },
+        disputes: real.filter((d) => d.kind === 'dispute').length,
         money: { total: money(sales), '7d': money(within(sales, 7)), '30d': money(last30) },
         byProduct: tally(sales, (d) => d.product),
         // Where buyers came from, last 30 days: utm_source on the Gumroad link
@@ -197,7 +201,7 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:22px 0 0}dt{c
 <ol>
 <li>Open gumroad.com/settings/advanced.</li>
 <li>Paste the link into <b>Ping endpoint</b> and press <b>Update settings</b>.</li>
-<li>Press <b>Send test ping</b>, then reload this page: "Last ping" should show a time.</li>
+<li>Press <b>Send test ping to URL</b>, then reload this page: "Last ping" should show a time.</li>
 </ol>
 <dl>
 <dt>Last ping</dt><dd>${p.lastPingAt ? esc(p.lastPingAt.toISOString()) : 'none yet'}</dd>
@@ -240,8 +244,14 @@ const handlePing = async (req, res, { env = process.env, db, now = new Date() } 
         return res.status(400).end();
     }
     const record = recordFromPing(parseForm(raw), now);
-    if (!record) return res.status(200).end();
     try {
+        if (!record) {
+            // A ping we don't count (no sale id, or a subscription update): only
+            // note that one arrived, so the setup page can show the link works.
+            await (db || getDb()).collection(COLLECTION).updateOne(
+                { _id: 'other-ping' }, { $set: { kind: 'other', test: true, receivedAt: now } }, { upsert: true });
+            return res.status(200).end();
+        }
         await savePing(db || getDb(), record);
         if (!record.test) console.log(`Gumroad ${record.kind}: ${record.product} ${record.priceCents}c source=${record.source || '-'}`);
         return res.status(200).end();
