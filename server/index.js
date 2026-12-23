@@ -127,6 +127,7 @@ const freeWeekEmail = require('./services/freeWeekEmail');
 const founderEmail = require('./services/founderEmail');
 const saleEmail = require('./services/saleEmail');
 const workbookEmail = require('./services/workbookEmail');
+const gumroadSales = require('./services/gumroadSales');
 const { startAutoTrialExpiry } = require('./utils/autoTrial');
 
 // Import admin lyrics controllers
@@ -141,6 +142,9 @@ app.use(cors({
 }));
 
 app.post('/api/webhook', express.raw({type: 'application/json'}), handleWebhook);
+// Gumroad Ping (services/gumroadSales.js): each printable-set sale and refund.
+// Raw body so the optional X-Gumroad-Signature can be checked byte for byte.
+app.post('/api/gumroad/ping/:key', express.raw({ type: () => true, limit: '64kb' }), (req, res) => gumroadSales.handlePing(req, res));
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true }));
@@ -730,6 +734,19 @@ app.get('/api/admin/workbook-email/send-test', isAuthenticated, requireAdmin, as
     } catch (error) {
         console.error('Workbook email test failed:', error);
         res.status(500).type('text').send(`Test send failed: ${error.message}`);
+    }
+});
+// The full Gumroad Ping URL (it carries a secret key), for the admin to paste
+// into Gumroad > Settings > Advanced > Ping, and whether pings are arriving.
+app.get('/api/admin/gumroad/ping-url', isAuthenticated, requireAdmin, async (req, res) => {
+    try {
+        const url = gumroadSales.pingUrl();
+        if (!url) return res.status(500).type('text').send('No server secret set, so there is no ping URL.');
+        const printables = await gumroadSales.buildPrintables(getDb());
+        res.set('Cache-Control', 'no-store').type('html').send(gumroadSales.setupPage({ url, signatureOn: !!process.env.GUMROAD_PING_SECRET, printables }));
+    } catch (error) {
+        console.error('Gumroad ping URL failed:', error);
+        res.status(500).type('text').send('Failed');
     }
 });
 // Unsubscribe link in lifecycle emails (GET) and one-click List-Unsubscribe (POST)
