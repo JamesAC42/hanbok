@@ -53,8 +53,8 @@ const AndroidTestCard = ({ where = 'home' }) => {
             <div>
                 <h2 id="android-test-heading" className={styles.cardTitle}>Help us test the Android app</h2>
                 <p>
-                    Hanbok is coming to Google Play. Before it can go public, Google needs a small group to keep the
-                    test app installed for 14 days. It&apos;s the same Hanbok, with your account and plan, in its own app.
+                    Hanbok is coming to Google Play. Google needs a group of testers to keep the test app installed
+                    for 14 days before it can go public. Same Hanbok, same account.
                 </p>
                 <ol className={styles.testSteps}>
                     <li>Join the tester group with the Google account on this phone.</li>
