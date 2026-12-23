@@ -67,7 +67,9 @@ const AndroidTestCard = ({ where = 'home' }) => {
                         onClick={() => track('android_test_card_click', { where, step: 'optin' })}>Open the test link</a>
                     <button type="button" className={styles.extensionDismiss} onClick={dismiss}>Not now</button>
                 </div>
-                <p className={styles.testFine}>Open everywhere except the EU, Iceland, Liechtenstein and Norway.</p>
+                <p className={styles.testFine}>
+                    As a thank-you, everyone who stays in the test for the full 14 days gets a free month of Plus.
+                    Open everywhere except the EU, Iceland, Liechtenstein and Norway.</p>
             </div>
         </section>
     );
