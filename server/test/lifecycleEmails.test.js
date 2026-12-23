@@ -219,15 +219,47 @@ test('run claims before sending, caps, and releases the claim on failure', async
     assert.deepEqual(again.sort(), ['u2@example.com', 'u3@example.com']);
 });
 
-test('next: 20-72 hours old with 0-2 analyses, once', () => {
+test('next: 20-72 hours old with 0 or 1 analyses, once, on any plan', () => {
     const hoursAgo = (h) => new Date(NOW.getTime() - h * 60 * 60 * 1000);
     assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30) }), 1, NOW), true);
     assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30) }), 0, NOW), true);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30) }), 2, NOW), false, 'a second breakdown means they came back');
     assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30) }), 3, NOW), false);
     assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(10) }), 1, NOW), false);
     assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(80) }), 1, NOW), false);
     assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30), lifecycleEmails: { next: daysAgo(1) } }), 1, NOW), false);
-    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30), tier: 2 }), 1, NOW), false);
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30), tier: 2 }), 1, NOW), true, 'card trials and new payers get it too');
+    assert.equal(isEligibleForNext(freeUser({ dateCreated: hoursAgo(30), tier: 2, emailPrefs: { marketing: false } }), 1, NOW), false);
+});
+
+test('next: paid and trial accounts are not told about the free limit', () => {
+    const sentence = nextSentenceFor(1, 'ko');
+    const free = renderEmail('next', { name: 'x', userId: 1, secret: SECRET, data: { count: 1, sentence } });
+    const paid = renderEmail('next', { name: 'x', userId: 1, secret: SECRET, data: { count: 1, sentence, paid: true } });
+    assert.match(free.text, /free account has \d+ breakdowns a week/);
+    assert.doesNotMatch(paid.text, /free account/);
+    assert.match(paid.text, /no weekly limit/);
+    assert.doesNotMatch(paid.html, /free Hanbok account/);
+    assert.match(free.html, /free Hanbok account/);
+});
+
+test('run: the next email reaches a card trial with one breakdown, and skips anyone with two', async () => {
+    const hoursAgo = (h) => new Date(NOW.getTime() - h * 60 * 60 * 1000);
+    const users = [
+        freeUser({ userId: 1, email: 'trial@example.com', tier: 2, dateCreated: hoursAgo(30) }),
+        freeUser({ userId: 2, email: 'two@example.com', dateCreated: hoursAgo(30) }),
+        freeUser({ userId: 3, email: 'one@example.com', dateCreated: hoursAgo(30) }),
+    ];
+    const db = fakeDb({ users, sentences: [
+        { userId: 1, dateCreated: hoursAgo(29) },
+        { userId: 2, dateCreated: hoursAgo(29) }, { userId: 2, dateCreated: hoursAgo(5) },
+        { userId: 3, dateCreated: hoursAgo(29) },
+    ] });
+    const sent = [];
+    await runLifecycleEmails({ db, now: NOW, delayMs: 0, secret: SECRET, types: ['next'], send: async (m) => sent.push(m) });
+    assert.deepEqual(sent.map((m) => m.to).sort(), ['one@example.com', 'trial@example.com']);
+    assert.match(sent.find((m) => m.to === 'trial@example.com').text, /no weekly limit/);
+    assert.equal(users[1].lifecycleEmails, undefined);
 });
 
 test('next: a sentence in their language, linked into the analyzer', () => {

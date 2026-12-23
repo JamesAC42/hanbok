@@ -278,10 +278,83 @@ const buildEmails = async (db, now = new Date()) => {
         sent['24h'][type] = counts[i * 2];
         sent['7d'][type] = counts[i * 2 + 1];
     });
-    const review = await buildReviewEmails(db, now);
+    const [review, next] = await Promise.all([
+        buildReviewEmails(db, now),
+        // Never let this newer read hide the send counts above
+        buildNextEmail(db, now).catch((error) => ({ error: error.message })),
+    ]);
     sent['24h'].review = review.sent24h;
     sent['7d'].review = review.sent7d;
-    return { enabled: lifecycleEmails.isEnabled(), sent, review: review.detail };
+    return { enabled: lifecycleEmails.isEnabled(), sent, review: review.detail, next };
+};
+
+// Do people come back for a second breakdown? (services/lifecycleEmails.js
+// sends the "next" email a day after sign-up to anyone with 0 or 1.)
+// followUp: of the next emails sent 3 to 10 days ago, by how many breakdowns
+// the person had when it went out, how many made another within 72 hours.
+// weeks: sign-ups by UTC week (Monday) over the last 9 weeks; oneFirstDay =
+// exactly one breakdown in their first 24 hours, cameBack = of those, a
+// breakdown 24 hours to 8 days after sign-up. Weeks before 2026-12-15 had no
+// next email, so they are the baseline. complete = every account in the
+// week is 8+ days old.
+const NEXT_WEEKS = 9;
+const weekStartUtc = (date) => {
+    const d = new Date(date);
+    const day = (d.getUTCDay() + 6) % 7; // Monday = 0
+    return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate() - day));
+};
+const nextEmailFrom = ({ emailed, cohort, sentences, now }) => {
+    const byUser = new Map();
+    for (const s of sentences) {
+        if (!byUser.has(s.userId)) byUser.set(s.userId, []);
+        byUser.get(s.userId).push(new Date(s.dateCreated).getTime());
+    }
+    const times = (userId) => byUser.get(userId) || [];
+
+    const followUp = {};
+    for (const u of emailed) {
+        const at = new Date(u.lifecycleEmails.next).getTime();
+        const before = times(u.userId).filter((t) => t < at).length;
+        const key = before >= 2 ? '2+' : String(before);
+        const row = followUp[key] || (followUp[key] = { sent: 0, brokeDownIn72h: 0 });
+        row.sent++;
+        if (times(u.userId).some((t) => t > at && t <= at + 3 * DAY)) row.brokeDownIn72h++;
+    }
+
+    const weeks = new Map();
+    const firstWeek = weekStartUtc(new Date(now.getTime() - (NEXT_WEEKS - 1) * 7 * DAY)).getTime();
+    for (let t = firstWeek; t <= now.getTime(); t += 7 * DAY) {
+        weeks.set(t, { week: new Date(t).toISOString().slice(0, 10), signups: 0, oneFirstDay: 0, cameBack: 0, complete: true });
+    }
+    for (const u of cohort) {
+        const created = new Date(u.dateCreated).getTime();
+        const row = weeks.get(weekStartUtc(u.dateCreated).getTime());
+        if (!row) continue;
+        row.signups++;
+        if (created + 8 * DAY > now.getTime()) row.complete = false;
+        const mine = times(u.userId);
+        if (mine.filter((t) => t >= created && t < created + DAY).length !== 1) continue;
+        row.oneFirstDay++;
+        if (mine.some((t) => t >= created + DAY && t < created + 8 * DAY)) row.cameBack++;
+    }
+    return { followUp, weeks: [...weeks.values()] };
+};
+const buildNextEmail = async (db, now = new Date()) => {
+    const users = db.collection('users');
+    const from = weekStartUtc(new Date(now.getTime() - (NEXT_WEEKS - 1) * 7 * DAY));
+    const [emailed, cohort] = await Promise.all([
+        users.find(
+            { 'lifecycleEmails.next': { $gte: new Date(now.getTime() - 10 * DAY), $lt: new Date(now.getTime() - 3 * DAY) } },
+            { projection: { userId: 1, lifecycleEmails: 1 } },
+        ).toArray(),
+        users.find({ dateCreated: { $gte: from } }, { projection: { userId: 1, dateCreated: 1 } }).toArray(),
+    ]);
+    const ids = [...new Set([...emailed, ...cohort].map((u) => u.userId))];
+    const sentences = ids.length === 0 ? [] : await db.collection('sentences').find(
+        { userId: { $in: ids }, dateCreated: { $gte: from } },
+        { projection: { userId: 1, dateCreated: 1 } },
+    ).toArray();
+    return nextEmailFrom({ emailed, cohort, sentences, now });
 };
 
 // Review reminders (services/reviewEmails.js), from email_log (one row per send,
@@ -603,4 +676,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, weekStartUtc };
