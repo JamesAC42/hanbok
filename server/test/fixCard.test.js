@@ -117,3 +117,30 @@ test('the staging card-test helpers are off on the live site', async () => {
     if (before !== undefined) process.env.STAGING_TOOLS = before;
     assert.deepStrictEqual(codes, [404, 404, 404]);
 });
+
+const paidElsewhere = (over = {}) => {
+    const calls = [];
+    return {
+        calls,
+        invoices: { retrieve: async (id, opts) => { calls.push(['invoice', id, opts]); return { id, status: over.status || 'paid', payment_intent: { payment_method: over.paidWith === undefined ? 'pm_new' : over.paidWith } }; } },
+        subscriptions: { update: async (id, body) => { calls.push(['sub.update', id, body]); return {}; } },
+    };
+};
+
+test('a failed invoice paid on Stripe\'s own page moves renewals to the card that paid it', async () => {
+    const { adoptPayingCard } = require('../utils/fixCard');
+    const stripe = paidElsewhere();
+    const r = await adoptPayingCard(stripe, { id: 'sub_1', latest_invoice: 'in_1', default_payment_method: 'pm_old' });
+    assert.strictEqual(r, 'pm_new');
+    assert.deepStrictEqual(stripe.calls.at(-1), ['sub.update', 'sub_1', { default_payment_method: 'pm_new' }]);
+});
+
+test('no card change when the same card paid, the invoice is not paid, or there is no invoice', async () => {
+    const { adoptPayingCard } = require('../utils/fixCard');
+    const same = paidElsewhere({ paidWith: 'pm_old' });
+    assert.strictEqual(await adoptPayingCard(same, { id: 'sub_1', latest_invoice: { id: 'in_1' }, default_payment_method: { id: 'pm_old' } }), null);
+    const open = paidElsewhere({ status: 'open' });
+    assert.strictEqual(await adoptPayingCard(open, { id: 'sub_1', latest_invoice: 'in_1', default_payment_method: 'pm_old' }), null);
+    assert.strictEqual(await adoptPayingCard(paidElsewhere(), { id: 'sub_1' }), null);
+    assert.ok(![...same.calls, ...open.calls].some((c) => c[0] === 'sub.update'));
+});
