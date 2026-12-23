@@ -1,6 +1,6 @@
 // TOPIK grammar by level (/topik-grammar and /topik-grammar/level-<n>). Grammar
 // pattern pages carry `topik` (1-6) in content/grammar/patterns.json; the Learn
-// guides that teach TOPIK I basics are levelled here.
+// guides are levelled here.
 import { patterns, patternHref } from '@/content/grammar';
 import { articles } from '@/content/learn';
 
@@ -13,11 +13,13 @@ export const TOPIK_LEVELS = [
     { level: 6, exam: 'TOPIK II', dek: 'Rare, formal and idiomatic patterns from the hardest reading questions.' },
 ];
 
-// Learn guides (content/learn) that cover TOPIK I grammar, by level.
+// Learn guides (content/learn) that cover TOPIK grammar, by level.
 const GUIDE_LEVELS = {
     'korean-a-eo-boda-try': 2,
+    'korean-ado-deorado-neundedo': 4,
     'korean-aseo-eoseo-because': 1,
     'korean-aya-hada-have-to': 2,
+    'korean-daga-vs-go-naseo': 3,
     'korean-e-vs-eseo': 1,
     'korean-eul-su-itda-can': 1,
     'korean-eunikka-because': 2,
@@ -28,9 +30,11 @@ const GUIDE_LEVELS = {
     'korean-go-sipda-want-to': 1,
     'korean-hago-wa-gwa-and': 1,
     'korean-honorific-eusi': 2,
+    'korean-janhayo-vs-geodeunyo': 3,
     'korean-jiman-but': 1,
     'korean-myeon-if': 1,
     'korean-negation-an-vs-mot': 1,
+    'korean-neurago-vs-neun-barame': 4,
     'korean-neunde': 2,
     'korean-neyo-vs-jiyo': 2,
     'korean-noun-modifiers': 2,
