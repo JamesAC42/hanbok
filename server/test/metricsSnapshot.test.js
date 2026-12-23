@@ -166,9 +166,49 @@ test('emails: counts people sent each lifecycle email in the last day and week',
             const type = field.split('.')[1];
             return users.filter((u) => u.lifecycleEmails?.[type] >= cond.$gte).length;
         },
+        find: () => ({ toArray: async () => [] }),
     }) };
-    const { enabled, sent } = await buildEmails(db, now);
+    const { enabled, sent, next } = await buildEmails(db, now);
+    assert.deepStrictEqual(next.followUp, {});
+    assert.equal(next.weeks.length, 9);
     assert.strictEqual(enabled, false);
     assert.deepStrictEqual(sent['24h'], { limit: 1, next: 1, day3: 0, winback: 0, review: 0 });
     assert.deepStrictEqual(sent['7d'], { limit: 1, next: 2, day3: 0, winback: 0, review: 0 });
+});
+
+test('next email numbers: follow-ups by breakdowns at send, and one-breakdown weeks', () => {
+    const { nextEmailFrom, weekStartUtc } = require('../controllers/admin/snapshot');
+    const DAY = 24 * 60 * 60 * 1000;
+    const now = new Date('2026-12-23T12:00:00Z'); // a Wednesday
+    const at = (days, hours = 0) => new Date(now.getTime() - days * DAY + hours * 60 * 60 * 1000);
+    assert.equal(weekStartUtc(now).toISOString().slice(0, 10), '2026-12-21');
+
+    const emailed = [
+        { userId: 1, lifecycleEmails: { next: at(5) } }, // 1 before, one 24h after
+        { userId: 2, lifecycleEmails: { next: at(5) } }, // 1 before, one 4 days after
+        { userId: 3, lifecycleEmails: { next: at(6) } }, // 0 before, none after
+    ];
+    const cohort = [
+        { userId: 10, dateCreated: at(20) }, // one on day one, back on day 3
+        { userId: 11, dateCreated: at(20) }, // one on day one, never back
+        { userId: 12, dateCreated: at(20) }, // two on day one
+        { userId: 13, dateCreated: at(2) },  // this week, still in its first 8 days
+    ];
+    const sentences = [
+        { userId: 1, dateCreated: at(6) }, { userId: 1, dateCreated: at(4) },
+        { userId: 2, dateCreated: at(6) }, { userId: 2, dateCreated: at(1) },
+        { userId: 10, dateCreated: at(20, 1) }, { userId: 10, dateCreated: at(17) },
+        { userId: 11, dateCreated: at(20, 2) },
+        { userId: 12, dateCreated: at(20, 1) }, { userId: 12, dateCreated: at(20, 3) },
+        { userId: 13, dateCreated: at(2, 1) },
+    ];
+    const { followUp, weeks } = nextEmailFrom({ emailed, cohort, sentences, now });
+    assert.deepEqual(followUp, { 1: { sent: 2, brokeDownIn72h: 1 }, 0: { sent: 1, brokeDownIn72h: 0 } });
+    assert.equal(weeks.length, 9);
+    const old = weeks.find((w) => w.week === weekStartUtc(at(20)).toISOString().slice(0, 10));
+    assert.deepEqual(old, { week: old.week, signups: 3, oneFirstDay: 2, cameBack: 1, complete: true });
+    const current = weeks[weeks.length - 1];
+    assert.equal(current.week, '2026-12-21');
+    assert.equal(current.complete, false);
+    assert.equal(current.oneFirstDay, 1);
 });

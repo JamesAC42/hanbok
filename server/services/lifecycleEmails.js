@@ -3,8 +3,10 @@
 //
 // Four emails:
 //   limit   - used all their free analyses this week (at most once per 30 days)
-//   next    - account 20-72 hours old with 0-2 analyses: one sentence to try
-//             next, in their language, linked straight into the analyzer (once ever)
+//   next    - account 20-72 hours old with 0 or 1 analyses: one sentence to
+//             try next, in their language, linked straight into the analyzer
+//             (once ever). Goes to every plan, including card trials: it is
+//             about coming back, not upgrading
 //   day3    - verified account 3-7 days old with at least 1 analysis (once ever)
 //   winback - 3+ analyses, last one 14-60 days ago (once ever)
 //
@@ -68,10 +70,11 @@ const unsubscribeUrl = (userId, secret) =>
 const daysBetween = (earlier, later) => (later.getTime() - new Date(earlier).getTime()) / DAY_MS;
 
 // Returns why a user can't get any lifecycle email, or null if they can.
-const skipReason = (user) => {
+// allowPaid: the next email also goes to paying and card-trial accounts.
+const skipReason = (user, { allowPaid = false } = {}) => {
     if (!user) return 'missing';
     if (!user.email || typeof user.email !== 'string') return 'no-email';
-    if ((user.tier || 0) > 0) return 'paid';
+    if (!allowPaid && (user.tier || 0) > 0) return 'paid';
     // Google users have no verified flag; only email signups can be unverified
     if (!user.googleId && user.verified === false) return 'unverified';
     if (user.emailPrefs && user.emailPrefs.marketing === false) return 'unsubscribed';
@@ -91,12 +94,17 @@ const isEligibleForLimit = (user, rateLimit, now = new Date(), weekStart = getPr
 };
 
 // Most new accounts never come back after day one (Dec 2026: 1 of 24 returned
-// the next week). A day later, hand them one short sentence to try.
+// the next week; 116 of 145 sign-ups did a breakdown, 22 came back). A day
+// later, hand anyone who hasn't made a second breakdown one short sentence to
+// try. Someone with two already came back for more, so they're left alone.
+// Card trials are included: they are the people a second breakdown matters
+// most for, and the lifecycle emails otherwise skip them.
+const NEXT_MAX_SENTENCES = 1;
 const isEligibleForNext = (user, sentenceCount, now = new Date()) => {
-    if (skipReason(user)) return false;
+    if (skipReason(user, { allowPaid: true })) return false;
     if (sentAt(user, 'next') || !user.dateCreated) return false;
     const hours = daysBetween(user.dateCreated, now) * 24;
-    return hours >= 20 && hours <= 72 && sentenceCount <= 2;
+    return hours >= 20 && hours <= 72 && sentenceCount <= NEXT_MAX_SENTENCES;
 };
 
 // Short everyday lines, picked by userId so a resend would match.
@@ -200,7 +208,7 @@ const COPY = {
         button: { label: 'See plans', path: '/pricing' },
     }),
     // Plain, so it reads like a note from a person and lands in Primary.
-    next: (name, { count = 0, sentence = nextSentenceFor(0, 'ko') } = {}) => ({
+    next: (name, { count = 0, sentence = nextSentenceFor(0, 'ko'), paid = false } = {}) => ({
         plain: true,
         subject: `Try this one: ${sentence.text}`,
         intro: `Hi ${name},`,
@@ -210,9 +218,12 @@ const COPY = {
                 : `Thanks for signing up for Hanbok. Here's a short ${LANGUAGE_NAMES[sentence.lang]} sentence to start with:`,
             `${sentence.text} (${sentence.en})`,
             'The link puts it in the analyzer for you. One tap and you see what each word and ending does.',
-            `Your free account has ${WEEKLY_FREE_LIMIT} breakdowns a week, and they come back every Sunday.`,
+            paid
+                ? 'Your plan has no weekly limit, so break down as many as you like.'
+                : `Your free account has ${WEEKLY_FREE_LIMIT} breakdowns a week, and they come back every Sunday.`,
         ],
         button: { label: 'Break it down', path: `/analyze?text=${encodeURIComponent(sentence.text)}` },
+        ...(paid && { footer: "You're getting this because you have a Hanbok account." }),
     }),
     day3: (name) => ({
         subject: 'Three things to try in Hanbok',
@@ -581,6 +592,12 @@ const baseUserFilter = () => ({
     email: { $type: 'string' },
     'emailPrefs.marketing': { $ne: false },
 });
+// The next email goes to every plan (see isEligibleForNext)
+const userFilterFor = (type) => {
+    if (type !== 'next') return baseUserFilter();
+    const { tier, ...rest } = baseUserFilter();
+    return rest;
+};
 
 // Sentence count and last sentence date per user, for the given userIds
 const sentenceStats = async (db, userIds) => {
@@ -610,9 +627,9 @@ const findCandidates = async (db, now = new Date()) => {
     }).project(USER_PROJECTION).toArray();
     const limit = limitUsers.filter((u) => isEligibleForLimit(u, rateByUser.get(u.userId), now, weekStart));
 
-    // next: accounts 20-72 hours old with 0-2 analyses
+    // next: accounts 20-72 hours old with 0 or 1 analyses, any plan
     const nextUsers = await users.find({
-        ...baseUserFilter(),
+        ...userFilterFor('next'),
         dateCreated: { $gte: new Date(now - 72 * 60 * 60 * 1000), $lte: new Date(now - 20 * 60 * 60 * 1000) },
         'lifecycleEmails.next': { $exists: false },
     }).project(USER_PROJECTION).toArray();
@@ -626,7 +643,7 @@ const findCandidates = async (db, now = new Date()) => {
             // Their own line for today when they set up a plan, else a stock one
             const planLine = lineFor(u, now);
             const sentence = planLine ? { lang: planLine.lang, text: planLine.text, en: planLine.en } : nextSentenceFor(u.userId, nextStats.get(u.userId)?.lang);
-            return { ...u, emailData: { count, sentence } };
+            return { ...u, emailData: { count, sentence, paid: (u.tier || 0) > 0 } };
         });
 
     // day3: accounts created 3-7 days ago that haven't had it
@@ -669,7 +686,7 @@ const claimSend = async (db, userId, type, now) => {
         ] }
         : { [`lifecycleEmails.${type}`]: { $exists: false } };
     const result = await db.collection('users').updateOne(
-        { userId, ...baseUserFilter(), ...notYetSent },
+        { userId, ...userFilterFor(type), ...notYetSent },
         { $set: { [`lifecycleEmails.${type}`]: now } }
     );
     return result.modifiedCount === 1;
