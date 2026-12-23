@@ -42100,5 +42100,5484 @@
     "a": "It is the spoken contraction of 그러다가는, \"if you keep doing that\". 그러다간 감기 걸려 means \"Keep that up and you'll catch a cold\"."
    }
   ]
+ },
+ {
+  "slug": "eumyeonseo-while",
+  "form": "-(으)면서",
+  "roman": "-(eu)myeonseo",
+  "meaning": "while, at the same time",
+  "category": "linking",
+  "level": "Beginner",
+  "topik": 2,
+  "match": [
+   "-(으)면서",
+   "-면서",
+   "-으면서",
+   "-(으)면서도",
+   "-면서도",
+   "-으면서도"
+  ],
+  "intro": "-(으)면서 (-(eu)myeonseo) means \"while\": one person does two things at the same time, like eating while watching TV. Attach it to a verb or adjective stem. With 도 added, -(으)면서도 means \"even though\".",
+  "formation": [
+   {
+    "when": "Stem ending in a vowel",
+    "rule": "+ 면서",
+    "example": "보다 → 보면서, 마시다 → 마시면서"
+   },
+   {
+    "when": "Stem ending in a consonant",
+    "rule": "+ 으면서",
+    "example": "먹다 → 먹으면서, 읽다 → 읽으면서"
+   },
+   {
+    "when": "Stem ending in ㄹ",
+    "rule": "keep ㄹ, + 면서",
+    "example": "살다 → 살면서, 만들다 → 만들면서"
+   },
+   {
+    "when": "ㄷ irregular",
+    "rule": "ㄷ → ㄹ, + 으면서",
+    "example": "듣다 → 들으면서, 걷다 → 걸으면서"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ (이)면서",
+    "example": "학생 → 학생이면서, 가수 → 가수이면서"
+   }
+  ],
+  "usage": [
+   "A-(으)면서 B means A and B happen at the same time, and the same person does both: 음악을 들으면서 공부해요 (I study while listening to music).",
+   "For a plain \"while\", put the tense on the last verb only: 밥을 먹으면서 TV를 봤어요 (I watched TV while eating).",
+   "It can also join two qualities: 싸면서 맛있어요 (cheap and tasty at the same time). -(으)면서도 adds contrast: 알면서도 모르는 척했어요 (I knew, but I pretended not to)."
+  ],
+  "examples": [
+   {
+    "context": "Study habits",
+    "chips": [
+     [
+      {
+       "t": "음악",
+       "g": "music"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "들",
+       "g": "listen",
+       "base": "듣다"
+      },
+      {
+       "t": "으면서",
+       "g": "while",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "공부해요",
+       "g": "study (polite)",
+       "base": "공부하다"
+      }
+     ]
+    ],
+    "en": "I study while listening to music."
+   },
+   {
+    "context": "On the way home",
+    "chips": [
+     [
+      {
+       "t": "친구",
+       "g": "friend"
+      },
+      {
+       "t": "하고",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "통화하",
+       "g": "talk on the phone",
+       "base": "통화하다"
+      },
+      {
+       "t": "면서",
+       "g": "while",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "home"
+      },
+      {
+       "t": "까지",
+       "g": "up to, as far as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "걸었어요",
+       "g": "walked (polite)",
+       "base": "걷다"
+      }
+     ]
+    ],
+    "en": "I walked home while talking to a friend on the phone."
+   },
+   {
+    "context": "Recommending a place",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "place, restaurant"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싸",
+       "g": "cheap",
+       "base": "싸다"
+      },
+      {
+       "t": "면서",
+       "g": "while, and also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "맛있어요",
+       "g": "tasty (polite)",
+       "base": "맛있다"
+      }
+     ]
+    ],
+    "en": "This place is cheap and tasty at the same time."
+   },
+   {
+    "context": "Calling out a friend",
+    "chips": [
+     [
+      {
+       "t": "다",
+       "g": "all"
+      }
+     ],
+     [
+      {
+       "t": "알",
+       "g": "know",
+       "base": "알다"
+      },
+      {
+       "t": "면서",
+       "g": "while",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "왜",
+       "g": "why"
+      }
+     ],
+     [
+      {
+       "t": "물어봐",
+       "g": "ask (casual)",
+       "base": "물어보다"
+      }
+     ]
+    ],
+    "en": "You already know, so why are you asking?"
+   }
+  ],
+  "compare": [
+   {
+    "form": "-는 동안",
+    "note": "Means \"during\" a stretch of time, and the two parts can have different people: 제가 요리하는 동안 동생이 청소했어요. -(으)면서 needs the same person for both."
+   },
+   {
+    "form": "-고",
+    "note": "Just lists actions or facts, usually one after another. -(으)면서 says they happen at the same time."
+   },
+   {
+    "form": "-다가",
+    "note": "One action is interrupted or switched to another. -(으)면서 keeps both going together."
+   }
+  ],
+  "mistakes": [
+   "Using two different people: 저는 요리하면서 동생이 청소했어요 is wrong. Say 제가 요리하는 동안 동생이 청소했어요.",
+   "Dropping 으 after a consonant: 먹면서 is wrong. Say 먹으면서."
+  ],
+  "related": [
+   "neun-dongan-while",
+   "daga-while-then",
+   "neun-jungida-in-the-middle-of",
+   "neundedo-even-though"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -(으)면서 and -는 동안?",
+    "a": "-(으)면서 is one person doing two things at once. -는 동안 marks a period of time, and someone else can do the second action during it."
+   },
+   {
+    "q": "What does -(으)면서도 mean?",
+    "a": "\"Even though\" or \"while still\": 알면서도 말 안 했어요 means \"I knew, but I didn't say anything\"."
+   }
+  ]
+ },
+ {
+  "slug": "neun-jungida-in-the-middle-of",
+  "form": "-는 중이다",
+  "roman": "-neun jungida",
+  "meaning": "in the middle of (doing)",
+  "category": "expressing",
+  "level": "Beginner",
+  "topik": 2,
+  "match": [
+   "-는 중이다",
+   "-는 중이에요",
+   "-는 중이야",
+   "-는 중",
+   "-는 중에"
+  ],
+  "intro": "-는 중이다 (-neun jungida) means \"to be in the middle of\" doing something. 지금 가는 중이에요 means \"I'm on my way right now\". It is close to -고 있다 but stresses that the action is under way and not finished yet.",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 는 중이다",
+    "example": "가다 → 가는 중이에요, 먹다 → 먹는 중이에요"
+   },
+   {
+    "when": "Stem ending in ㄹ",
+    "rule": "drop ㄹ, + 는 중이다",
+    "example": "만들다 → 만드는 중이에요"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "+ 는 중이다",
+    "example": "공부하다 → 공부하는 중이에요"
+   },
+   {
+    "when": "Action noun",
+    "rule": "+ 중이다",
+    "example": "회의 → 회의 중이에요, 통화 → 통화 중이에요"
+   }
+  ],
+  "usage": [
+   "Use it for an action that has started and is still going on right now. It is a natural reply to \"what are you doing?\": 지금 밥 먹는 중이야 (I'm eating right now).",
+   "Many action nouns take 중 directly: 회의 중 (in a meeting), 공사 중 (under construction), 통화 중 (on the phone). You see these on signs and hear them on the phone.",
+   "-는 중에 means \"while in the middle of\": 운전하는 중에 전화가 왔어요 (I got a call while I was driving). It is used with verbs only, not adjectives."
+  ],
+  "examples": [
+   {
+    "context": "Texting a friend who is waiting",
+    "chips": [
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "중이야",
+       "g": "in the middle of (casual)",
+       "p": true,
+       "base": "중이다"
+      }
+     ]
+    ],
+    "en": "I'm on my way now!"
+   },
+   {
+    "context": "Answering the phone for someone",
+    "chips": [
+     [
+      {
+       "t": "엄마",
+       "g": "mom"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "통화",
+       "g": "phone call"
+      }
+     ],
+     [
+      {
+       "t": "중이세요",
+       "g": "in the middle of (honorific)",
+       "p": true,
+       "base": "중이다"
+      }
+     ]
+    ],
+    "en": "Mom is on the phone right now."
+   },
+   {
+    "context": "A coworker asks about a report",
+    "chips": [
+     [
+      {
+       "t": "보고서",
+       "g": "report"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "쓰",
+       "g": "write",
+       "base": "쓰다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "중이에요",
+       "g": "in the middle of (polite)",
+       "p": true,
+       "base": "중이다"
+      }
+     ]
+    ],
+    "en": "I'm working on the report right now."
+   },
+   {
+    "context": "Talking about a move",
+    "chips": [
+     [
+      {
+       "t": "요즘",
+       "g": "these days"
+      }
+     ],
+     [
+      {
+       "t": "이사할",
+       "g": "to move into",
+       "base": "이사하다"
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "house"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "찾",
+       "g": "look for",
+       "base": "찾다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "중이에요",
+       "g": "in the middle of (polite)",
+       "p": true,
+       "base": "중이다"
+      }
+     ]
+    ],
+    "en": "I'm looking for a new place to move into these days."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-고 있다",
+    "note": "Also \"-ing\", and it covers habits and long states too: 서울에 살고 있어요. -는 중이다 is for one action in progress right now."
+   },
+   {
+    "form": "-는 동안",
+    "note": "Means \"during\" and links two clauses: 자는 동안 비가 왔어요. -는 중이다 usually ends the sentence."
+   }
+  ],
+  "mistakes": [
+   "Using it with adjectives: 바쁜 중이에요 is wrong. Say 바빠요.",
+   "Keeping ㄹ: 만들는 중이에요 is wrong. Say 만드는 중이에요."
+  ],
+  "related": [
+   "eumyeonseo-while",
+   "neun-dongan-while",
+   "a-itda-state",
+   "neun-gire-on-the-way"
+  ],
+  "guide": "korean-go-itda-ing",
+  "faq": [
+   {
+    "q": "Is -는 중이다 the same as -고 있다?",
+    "a": "Very close. Both mean \"-ing\" for something happening now. -고 있다 also works for habits and long-term states, while -는 중이다 is for one action that is under way."
+   },
+   {
+    "q": "Can I say 회의 중 without 하는?",
+    "a": "Yes. With action nouns like 회의, 통화, 수업 and 공사, put 중 right after the noun: 회의 중이에요 (I'm in a meeting)."
+   }
+  ]
+ },
+ {
+  "slug": "ayagetda-should",
+  "form": "-아/어야겠다",
+  "roman": "-a/eoyagetda",
+  "meaning": "I'd better, I should",
+  "category": "expressing",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "-아/어야겠다",
+   "-아야겠다",
+   "-어야겠다",
+   "-해야겠다",
+   "-아야겠어요",
+   "-어야겠어요",
+   "-해야겠어요"
+  ],
+  "intro": "-아/어야겠다 (-a/eoyagetda) means \"I'd better\" or \"I should\". You use it when you have just decided you need to do something: 일찍 자야겠어요 (\"I'd better go to bed early\"). It combines -아/어야 (must) with -겠- (intention).",
+  "formation": [
+   {
+    "when": "Stem with ㅏ or ㅗ",
+    "rule": "+ 아야겠다",
+    "example": "가다 → 가야겠다, 보다 → 봐야겠다"
+   },
+   {
+    "when": "Other stems",
+    "rule": "+ 어야겠다",
+    "example": "먹다 → 먹어야겠다, 마시다 → 마셔야겠다"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "해야겠다",
+    "example": "운동하다 → 운동해야겠다"
+   },
+   {
+    "when": "Irregular stems",
+    "rule": "change the stem first",
+    "example": "듣다 → 들어야겠다, 돕다 → 도와야겠다, 쓰다 → 써야겠다"
+   }
+  ],
+  "usage": [
+   "It shows a decision you make on the spot, often after noticing something: you look at the clock and say 이제 가야겠다 (I'd better go now).",
+   "It is mostly about the speaker. Said to someone else, it becomes advice or your judgment: 너 병원에 가 봐야겠다 (you should go see a doctor).",
+   "In a question it can sound like \"do you really have to?\", often a little annoyed: 꼭 지금 해야겠어? (Do you really have to do it right now?)"
+  ],
+  "examples": [
+   {
+    "context": "Looking at the clock",
+    "chips": [
+     [
+      {
+       "t": "늦었",
+       "g": "be late",
+       "base": "늦다"
+      },
+      {
+       "t": "으니까",
+       "g": "so, since",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이제",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "자",
+       "g": "sleep",
+       "base": "자다"
+      },
+      {
+       "t": "야겠다",
+       "g": "I'd better",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It's late, so I'd better go to bed now."
+   },
+   {
+    "context": "After stepping on a scale",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      },
+      {
+       "t": "부터",
+       "g": "from",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "운동",
+       "g": "exercise"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "좀",
+       "g": "a bit"
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "야겠어요",
+       "g": "I'd better (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I'd better start working out today."
+   },
+   {
+    "context": "Phone almost dead",
+    "chips": [
+     [
+      {
+       "t": "배터리",
+       "g": "battery"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없",
+       "g": "not have",
+       "base": "없다"
+      },
+      {
+       "t": "어서",
+       "g": "so",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "충전해",
+       "g": "charge",
+       "base": "충전하다"
+      },
+      {
+       "t": "야겠어",
+       "g": "I'd better (casual)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "My battery's almost dead, I'd better charge it."
+   },
+   {
+    "context": "A friend keeps coughing",
+    "chips": [
+     [
+      {
+       "t": "너",
+       "g": "you"
+      }
+     ],
+     [
+      {
+       "t": "병원",
+       "g": "hospital"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      }
+     ],
+     [
+      {
+       "t": "봐",
+       "g": "try (doing)",
+       "base": "보다"
+      },
+      {
+       "t": "야겠다",
+       "g": "should",
+       "p": true
+      }
+     ]
+    ],
+    "en": "You should go see a doctor."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-아/어야 하다",
+    "note": "States a general need or rule: 학생은 교복을 입어야 해요. -아/어야겠다 is your own fresh decision."
+   },
+   {
+    "form": "-(으)ㄹ게요",
+    "note": "A promise to the listener: 제가 할게요 (I'll do it). -아/어야겠다 is a decision for yourself, said almost to yourself."
+   }
+  ],
+  "mistakes": [
+   "Using it for fixed rules: 여기서는 신발을 벗어야겠어요 sounds like you just decided it. For a rule, say 벗어야 해요.",
+   "Not contracting in speech: 보아야겠다 is correct but stiff. People say 봐야겠다."
+  ],
+  "related": [
+   "ayaji-should",
+   "get-guess-intention",
+   "neun-ge-joketda-better",
+   "eulkka-hada-thinking-of"
+  ],
+  "guide": "korean-aya-hada-have-to",
+  "faq": [
+   {
+    "q": "What is the difference between 해야겠다 and 해야 돼?",
+    "a": "해야 돼 says something is necessary. 해야겠다 shows you have just made up your mind to do it, like \"I guess I'd better\"."
+   },
+   {
+    "q": "Can I use -아/어야겠다 about other people?",
+    "a": "Yes, as advice or a judgment: 너 좀 쉬어야겠다 (you need some rest). It still sounds like the speaker's own opinion."
+   }
+  ]
+ },
+ {
+  "slug": "eul-jido-moreuda-might",
+  "form": "-(으)ㄹ지도 모르다",
+  "roman": "-(eu)l-jido moreuda",
+  "meaning": "might, may",
+  "category": "expressing",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "-(으)ㄹ지도 모르다",
+   "-ㄹ지도 모르다",
+   "-을지도 모르다",
+   "-(으)ㄹ지도 몰라요",
+   "-ㄹ지도 몰라요",
+   "-을지도 몰라요",
+   "-(으)ㄹ지도 몰라"
+  ],
+  "intro": "-(으)ㄹ지도 모르다 (-(eu)l-jido moreuda) means \"might\" or \"may\". Literally it is \"(I) don't even know whether\", so it marks something as possible but far from certain: 비가 올지도 몰라요 (\"it might rain\").",
+  "formation": [
+   {
+    "when": "Stem ending in a vowel",
+    "rule": "+ ㄹ지도 모르다",
+    "example": "오다 → 올지도 몰라요, 바쁘다 → 바쁠지도 몰라요"
+   },
+   {
+    "when": "Stem ending in a consonant",
+    "rule": "+ 을지도 모르다",
+    "example": "늦다 → 늦을지도 몰라요, 작다 → 작을지도 몰라요"
+   },
+   {
+    "when": "Stem ending in ㄹ",
+    "rule": "no extra ㄹ, + 지도 모르다",
+    "example": "멀다 → 멀지도 몰라요"
+   },
+   {
+    "when": "Irregular stems",
+    "rule": "change the stem first",
+    "example": "덥다 → 더울지도 몰라요, 듣다 → 들을지도 몰라요"
+   },
+   {
+    "when": "Past (might have)",
+    "rule": "+ 았/었을지도 모르다",
+    "example": "떠나다 → 떠났을지도 몰라요"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 일지도 모르다",
+    "example": "사실 → 사실일지도 몰라요"
+   }
+  ],
+  "usage": [
+   "Use it for possibilities you are not sure about. It is weaker than -(으)ㄹ 거예요 and -(으)ㄹ 것 같아요.",
+   "It often comes before advice, as a gentle warning: 추울지도 모르니까 겉옷 챙겨 (it might be cold, so bring a jacket).",
+   "모르다 is irregular: 몰라요, 몰라, 몰랐어요. With past -았/었을지도 모르다 it means \"might have\": 벌써 떠났을지도 몰라요 (they might have left already)."
+  ],
+  "examples": [
+   {
+    "context": "Before a picnic",
+    "chips": [
+     [
+      {
+       "t": "오후",
+       "g": "afternoon"
+      },
+      {
+       "t": "에",
+       "g": "in, at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "비",
+       "g": "rain"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "올",
+       "g": "come (future describing form)",
+       "base": "오다"
+      },
+      {
+       "t": "지도",
+       "g": "whether even",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몰라요",
+       "g": "might (polite)",
+       "p": true,
+       "base": "모르다"
+      }
+     ]
+    ],
+    "en": "It might rain in the afternoon."
+   },
+   {
+    "context": "Packing for a trip",
+    "chips": [
+     [
+      {
+       "t": "밤",
+       "g": "night"
+      },
+      {
+       "t": "에는",
+       "g": "at (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "추울",
+       "g": "cold (future describing form)",
+       "base": "춥다"
+      },
+      {
+       "t": "지도",
+       "g": "whether even",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "모르",
+       "g": "might",
+       "p": true,
+       "base": "모르다"
+      },
+      {
+       "t": "니까",
+       "g": "so",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "겉옷",
+       "g": "jacket"
+      }
+     ],
+     [
+      {
+       "t": "챙겨",
+       "g": "pack, bring",
+       "base": "챙기다"
+      }
+     ]
+    ],
+    "en": "It might be cold at night, so bring a jacket."
+   },
+   {
+    "context": "A friend isn't answering",
+    "chips": [
+     [
+      {
+       "t": "벌써",
+       "g": "already"
+      }
+     ],
+     [
+      {
+       "t": "잠들었을",
+       "g": "fell asleep",
+       "base": "잠들다"
+      },
+      {
+       "t": "지도",
+       "g": "whether even",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몰라",
+       "g": "might (casual)",
+       "p": true,
+       "base": "모르다"
+      }
+     ]
+    ],
+    "en": "She might already be asleep."
+   },
+   {
+    "context": "Encouraging someone to try",
+    "chips": [
+     [
+      {
+       "t": "해",
+       "g": "do",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "try",
+       "base": "보다"
+      },
+      {
+       "t": "면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "생각",
+       "g": "thought"
+      },
+      {
+       "t": "보다",
+       "g": "than",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "재미있을",
+       "g": "fun",
+       "base": "재미있다"
+      },
+      {
+       "t": "지도",
+       "g": "whether even",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몰라요",
+       "g": "might (polite)",
+       "p": true,
+       "base": "모르다"
+      }
+     ]
+    ],
+    "en": "If you try it, it might be more fun than you think."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-(으)ㄹ 것 같다",
+    "note": "A real guess that something is fairly likely: 비가 올 것 같아요. -(으)ㄹ지도 모르다 only says it is possible."
+   },
+   {
+    "form": "-(으)ㄹ까 봐",
+    "note": "Worry that something might happen, and you act because of it: 비가 올까 봐 우산을 가져왔어요."
+   }
+  ],
+  "mistakes": [
+   "Writing 모르요 or 모라요. 모르다 is irregular: 몰라요.",
+   "Dropping 도: 올지 몰라요 means \"I don't know if it will come\", a plain statement of not knowing. 올지도 몰라요 means \"it might come\"."
+  ],
+  "related": [
+   "eul-geot-gatda-it-seems",
+   "eulkka-bwa-afraid",
+   "neunji-whether",
+   "neun-moyangida-looks-like"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between 올지도 몰라요 and 올 것 같아요?",
+    "a": "올 것 같아요 means you think it will probably come. 올지도 몰라요 means it might come, but you are much less sure."
+   },
+   {
+    "q": "Can I say 올지도 모르겠어요?",
+    "a": "Yes. 모르겠어요 sounds a little softer and more hesitant than 몰라요. Both are common."
+   }
+  ]
+ },
+ {
+  "slug": "neun-jul-aratda-thought",
+  "form": "-는 줄 알았다/몰랐다",
+  "roman": "-neun jul aratda/mollatda",
+  "meaning": "thought that, didn't know that",
+  "category": "expressing",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "-는 줄 알았다",
+   "-는 줄 몰랐다",
+   "-(으)ㄴ 줄 알았다",
+   "-(으)ㄴ 줄 몰랐다",
+   "-ㄴ 줄 알았다",
+   "-은 줄 알았다",
+   "-인 줄 알았다",
+   "-는 줄 알았어요",
+   "-는 줄 몰랐어요"
+  ],
+  "intro": "-는 줄 알았다 (-neun jul aratda) means \"I thought that\", usually about something that turned out to be wrong. -는 줄 몰랐다 means \"I didn't know that\". 줄 is a noun meaning roughly \"the fact\".",
+  "formation": [
+   {
+    "when": "Action verb, now",
+    "rule": "+ 는 줄",
+    "example": "오다 → 오는 줄 알았어요, 있다 → 있는 줄 몰랐어요"
+   },
+   {
+    "when": "Adjective",
+    "rule": "+ (으)ㄴ 줄",
+    "example": "바쁘다 → 바쁜 줄, 많다 → 많은 줄"
+   },
+   {
+    "when": "Verb, past",
+    "rule": "+ (으)ㄴ 줄",
+    "example": "가다 → 간 줄, 닫다 → 닫은 줄"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 인 줄",
+    "example": "학생 → 학생인 줄 알았어요"
+   },
+   {
+    "when": "Future or expectation",
+    "rule": "+ (으)ㄹ 줄",
+    "example": "오다 → 올 줄 몰랐어요, 힘들다 → 힘들 줄 몰랐어요"
+   }
+  ],
+  "usage": [
+   "-는/(으)ㄴ 줄 알았다 almost always means you believed something that was not true: 문 닫은 줄 알았어요 (I thought it was closed, but it wasn't).",
+   "-는 줄 몰랐다 means you didn't know something that is true: 오늘이 생일인 줄 몰랐어요 (I didn't know today was your birthday).",
+   "Be careful with -(으)ㄹ 줄 알다 in the present: 수영할 줄 알아요 means \"I know how to swim\". In the past, context decides: 이렇게 추울 줄 몰랐어요 means \"I didn't expect it to be this cold\"."
+  ],
+  "examples": [
+   {
+    "context": "A friend shows up after all",
+    "chips": [
+     [
+      {
+       "t": "너",
+       "g": "you"
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "오",
+       "g": "come",
+       "base": "오다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "줄",
+       "g": "the fact (that)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "알았어",
+       "g": "thought (casual)",
+       "p": true,
+       "base": "알다"
+      }
+     ]
+    ],
+    "en": "I thought you weren't coming!"
+   },
+   {
+    "context": "Finding the shop open",
+    "chips": [
+     [
+      {
+       "t": "가게",
+       "g": "shop"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "문",
+       "g": "door"
+      }
+     ],
+     [
+      {
+       "t": "닫은",
+       "g": "closed",
+       "base": "닫다"
+      }
+     ],
+     [
+      {
+       "t": "줄",
+       "g": "the fact (that)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "알았어요",
+       "g": "thought (polite)",
+       "p": true,
+       "base": "알다"
+      }
+     ]
+    ],
+    "en": "I thought the shop was closed."
+   },
+   {
+    "context": "A surprise birthday",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "네",
+       "g": "your"
+      }
+     ],
+     [
+      {
+       "t": "생일",
+       "g": "birthday"
+      },
+      {
+       "t": "인",
+       "g": "is (describing form)",
+       "p": true,
+       "base": "이다"
+      }
+     ],
+     [
+      {
+       "t": "줄",
+       "g": "the fact (that)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몰랐어",
+       "g": "didn't know (casual)",
+       "p": true,
+       "base": "모르다"
+      }
+     ]
+    ],
+    "en": "I didn't know today was your birthday."
+   },
+   {
+    "context": "Halfway up a mountain",
+    "chips": [
+     [
+      {
+       "t": "이렇게",
+       "g": "this, like this"
+      }
+     ],
+     [
+      {
+       "t": "힘들",
+       "g": "hard (future describing form)",
+       "base": "힘들다"
+      }
+     ],
+     [
+      {
+       "t": "줄",
+       "g": "the fact (that)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몰랐어요",
+       "g": "didn't know (polite)",
+       "p": true,
+       "base": "모르다"
+      }
+     ]
+    ],
+    "en": "I didn't know it would be this hard."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-는 것 같다",
+    "note": "A guess you hold now: 문 닫은 것 같아요 (I think it's closed). -는 줄 알았다 is a belief you had, which usually turned out wrong."
+   },
+   {
+    "form": "-(으)ㄹ 줄 알다",
+    "note": "In the present it means \"know how to\": 운전할 줄 알아요 (I can drive). It is not about beliefs."
+   }
+  ],
+  "mistakes": [
+   "Using 는 after an adjective: 바쁘는 줄 알았어요 is wrong. Say 바쁜 줄 알았어요.",
+   "Reading 수영할 줄 알아요 as \"I thought I would swim\". In the present, -(으)ㄹ 줄 알다 means \"can, know how to\"."
+  ],
+  "related": [
+   "neun-geot-gatda-i-think",
+   "na-boda-seems",
+   "eun-cheok-hada-pretend",
+   "eul-jido-moreuda-might"
+  ],
+  "guide": "korean-noun-modifiers",
+  "faq": [
+   {
+    "q": "What does 그럴 줄 알았어 mean?",
+    "a": "\"I knew it\" or \"I knew that would happen\". With -(으)ㄹ 줄 알았다 about something that did happen, it means you saw it coming. With -는/(으)ㄴ 줄 알았다, it usually means you were wrong."
+   },
+   {
+    "q": "What is 줄 here?",
+    "a": "A noun meaning roughly \"the fact\" or \"the way\". It only appears in set patterns like this one and -(으)ㄹ 줄 알다 (know how to)."
+   }
+  ]
+ },
+ {
+  "slug": "a-boida-look",
+  "form": "-아/어 보이다",
+  "roman": "-a/eo boida",
+  "meaning": "look, seem (from how it looks)",
+  "category": "helpers",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "-아/어 보이다",
+   "-아 보이다",
+   "-어 보이다",
+   "-해 보이다",
+   "-아/어 보여요",
+   "-아 보여요",
+   "-어 보여요"
+  ],
+  "intro": "-아/어 보이다 (-a/eo boida) means \"to look\" or \"to seem\", judging by appearance. Attach it to an adjective: 피곤해 보여요 means \"you look tired\". 보이다 is the passive of 보다, so it is literally \"is seen as\".",
+  "formation": [
+   {
+    "when": "Stem with ㅏ or ㅗ",
+    "rule": "+ 아 보이다",
+    "example": "비싸다 → 비싸 보여요, 좋다 → 좋아 보여요"
+   },
+   {
+    "when": "Other stems",
+    "rule": "+ 어 보이다",
+    "example": "맛있다 → 맛있어 보여요, 어리다 → 어려 보여요"
+   },
+   {
+    "when": "하다 adjective",
+    "rule": "해 보이다",
+    "example": "피곤하다 → 피곤해 보여요"
+   },
+   {
+    "when": "ㅂ irregular",
+    "rule": "ㅂ → 워, + 보이다",
+    "example": "어렵다 → 어려워 보여요, 귀엽다 → 귀여워 보여요"
+   },
+   {
+    "when": "ㅡ stem",
+    "rule": "drop ㅡ, + 아/어 보이다",
+    "example": "바쁘다 → 바빠 보여요, 슬프다 → 슬퍼 보여요"
+   }
+  ],
+  "usage": [
+   "Use it with adjectives to say how someone or something looks to you, based on what you can see.",
+   "Say 보여요 politely and 보여 to friends. 좋아 보였어요 means \"looked good\". To describe a noun, use 보이는: 비싸 보이는 가방 (an expensive-looking bag).",
+   "With a noun, use 처럼 보이다 instead: 학생처럼 보여요 (you look like a student)."
+  ],
+  "examples": [
+   {
+    "context": "Seeing a coworker in the morning",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "좀",
+       "g": "a bit"
+      }
+     ],
+     [
+      {
+       "t": "피곤해",
+       "g": "tired",
+       "base": "피곤하다"
+      }
+     ],
+     [
+      {
+       "t": "보여요",
+       "g": "look, seem (polite)",
+       "p": true,
+       "base": "보이다"
+      }
+     ]
+    ],
+    "en": "You look a little tired today."
+   },
+   {
+    "context": "A friend shares a food photo",
+    "chips": [
+     [
+      {
+       "t": "와",
+       "g": "wow"
+      }
+     ],
+     [
+      {
+       "t": "이거",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "진짜",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "맛있어",
+       "g": "tasty",
+       "base": "맛있다"
+      }
+     ],
+     [
+      {
+       "t": "보인다",
+       "g": "looks (plain)",
+       "p": true,
+       "base": "보이다"
+      }
+     ]
+    ],
+    "en": "Wow, this looks really good!"
+   },
+   {
+    "context": "Complimenting a friend",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "that"
+      }
+     ],
+     [
+      {
+       "t": "옷",
+       "g": "clothes"
+      }
+     ],
+     [
+      {
+       "t": "입",
+       "g": "wear",
+       "base": "입다"
+      },
+      {
+       "t": "으니까",
+       "g": "since, when",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "훨씬",
+       "g": "much"
+      }
+     ],
+     [
+      {
+       "t": "젊어",
+       "g": "young",
+       "base": "젊다"
+      }
+     ],
+     [
+      {
+       "t": "보여",
+       "g": "look (casual)",
+       "p": true,
+       "base": "보이다"
+      }
+     ]
+    ],
+    "en": "You look much younger in those clothes."
+   },
+   {
+    "context": "Opening an exam paper",
+    "chips": [
+     [
+      {
+       "t": "문제",
+       "g": "question"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "생각",
+       "g": "thought"
+      },
+      {
+       "t": "보다",
+       "g": "than",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어려워",
+       "g": "difficult",
+       "base": "어렵다"
+      }
+     ],
+     [
+      {
+       "t": "보여요",
+       "g": "look (polite)",
+       "p": true,
+       "base": "보이다"
+      }
+     ]
+    ],
+    "en": "The questions look harder than I expected."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-아/어 보다",
+    "note": "Means \"try doing\": 먹어 보세요 (try it). -아/어 보이다 means \"look\": 맛있어 보여요 (it looks tasty)."
+   },
+   {
+    "form": "-(으)ㄴ/는 것 같다",
+    "note": "A broader guess or opinion that can come from anything you know. -아/어 보이다 is based on appearance."
+   }
+  ],
+  "mistakes": [
+   "Mixing it up with -아/어 보다: 맛있어 봐요 is wrong for \"it looks tasty\". Say 맛있어 보여요.",
+   "Putting a noun right before it: 학생 보여요 is wrong. Say 학생처럼 보여요."
+  ],
+  "related": [
+   "neun-geot-gatda-i-think",
+   "na-boda-seems",
+   "a-hada-feel",
+   "neun-moyangida-looks-like"
+  ],
+  "guide": "korean-present-tense-a-yo-eo-yo",
+  "faq": [
+   {
+    "q": "What is the difference between 피곤해 보여요 and 피곤한 것 같아요?",
+    "a": "피곤해 보여요 is based on how the person looks. 피곤한 것 같아요 is a more general guess and can come from anything, like how they sound."
+   },
+   {
+    "q": "How do I say \"looks like a student\"?",
+    "a": "Use 처럼: 학생처럼 보여요. -아/어 보이다 goes on adjectives."
+   }
+  ]
+ },
+ {
+  "slug": "neun-ge-joketda-better",
+  "form": "-는 게 좋겠다",
+  "roman": "-neun ge joketda",
+  "meaning": "it'd be best to, you'd better",
+  "category": "expressing",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "-는 게 좋겠다",
+   "-는 게 좋겠어요",
+   "-는 게 좋겠어",
+   "-는 것이 좋겠다",
+   "-는 것이 좋겠습니다",
+   "-지 않는 게 좋겠다"
+  ],
+  "intro": "-는 게 좋겠다 (-neun ge joketda) means \"it would be best to\" or \"you'd better\". It is a soft way to give advice or make a suggestion: 오늘은 쉬는 게 좋겠어요 (\"you'd better rest today\"). 게 is short for 것이, and 좋겠다 is 좋다 with -겠- (would).",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 는 게 좋겠다",
+    "example": "쉬다 → 쉬는 게 좋겠어요, 먹다 → 먹는 게 좋겠어요"
+   },
+   {
+    "when": "Stem ending in ㄹ",
+    "rule": "drop ㄹ, + 는 게 좋겠다",
+    "example": "열다 → 여는 게 좋겠어요"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "+ 는 게 좋겠다",
+    "example": "출발하다 → 출발하는 게 좋겠어요"
+   },
+   {
+    "when": "Negative",
+    "rule": "+ 지 않는 게, or 안 + 는 게",
+    "example": "가다 → 가지 않는 게 좋겠어요, 안 가는 게 좋겠어요"
+   }
+  ],
+  "usage": [
+   "Use it to suggest the best choice in a situation, to someone else or to yourself: 내일 다시 오는 게 좋겠네요 (it'd be best to come back tomorrow).",
+   "It is softer than a request with -(으)세요, so you hear it a lot from doctors, teachers and coworkers. The formal written version is -는 것이 좋겠습니다.",
+   "For \"you'd better not\", use -지 않는 게 좋겠다 or 안 -는 게 좋겠다."
+  ],
+  "examples": [
+   {
+    "context": "Doctor's advice",
+    "chips": [
+     [
+      {
+       "t": "며칠",
+       "g": "a few days"
+      }
+     ],
+     [
+      {
+       "t": "동안",
+       "g": "for (a period)"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "술",
+       "g": "alcohol"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "마시",
+       "g": "drink",
+       "base": "마시다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "게",
+       "g": "thing (that)",
+       "p": true,
+       "base": "것이"
+      }
+     ],
+     [
+      {
+       "t": "좋겠어요",
+       "g": "would be best (polite)",
+       "p": true,
+       "base": "좋다"
+      }
+     ]
+    ],
+    "en": "You'd better not drink for a few days."
+   },
+   {
+    "context": "Checking the traffic",
+    "chips": [
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      }
+     ],
+     [
+      {
+       "t": "출발하",
+       "g": "leave, set off",
+       "base": "출발하다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "게",
+       "g": "thing (that)",
+       "p": true,
+       "base": "것이"
+      }
+     ],
+     [
+      {
+       "t": "좋겠다",
+       "g": "would be best",
+       "p": true,
+       "base": "좋다"
+      }
+     ]
+    ],
+    "en": "We'd better leave now."
+   },
+   {
+    "context": "A tricky question at work",
+    "chips": [
+     [
+      {
+       "t": "그건",
+       "g": "that (topic)"
+      }
+     ],
+     [
+      {
+       "t": "직접",
+       "g": "directly"
+      }
+     ],
+     [
+      {
+       "t": "물어보",
+       "g": "ask",
+       "base": "물어보다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "게",
+       "g": "thing (that)",
+       "p": true,
+       "base": "것이"
+      }
+     ],
+     [
+      {
+       "t": "좋겠어",
+       "g": "would be best (casual)",
+       "p": true,
+       "base": "좋다"
+      }
+     ]
+    ],
+    "en": "It'd be best to ask them directly about that."
+   },
+   {
+    "context": "A cold morning",
+    "chips": [
+     [
+      {
+       "t": "밖",
+       "g": "outside"
+      },
+      {
+       "t": "에",
+       "g": "at, in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "추우",
+       "g": "cold",
+       "base": "춥다"
+      },
+      {
+       "t": "니까",
+       "g": "so",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "따뜻하게",
+       "g": "warmly",
+       "base": "따뜻하다"
+      }
+     ],
+     [
+      {
+       "t": "입",
+       "g": "wear",
+       "base": "입다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "게",
+       "g": "thing (that)",
+       "p": true,
+       "base": "것이"
+      }
+     ],
+     [
+      {
+       "t": "좋겠어요",
+       "g": "would be best (polite)",
+       "p": true,
+       "base": "좋다"
+      }
+     ]
+    ],
+    "en": "It's cold out, so you'd better dress warmly."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-아/어야겠다",
+    "note": "Your own decision: 이제 가야겠어요 (I'd better go now). -는 게 좋겠다 sounds more like advice."
+   },
+   {
+    "form": "-는 게 좋다",
+    "note": "A general truth, without -겠-: 아침을 먹는 게 좋아요 (it's good to eat breakfast). -는 게 좋겠다 is for a specific situation."
+   }
+  ],
+  "mistakes": [
+   "Keeping ㄹ in ㄹ verbs: 열는 게 좋겠어요 is wrong. Say 여는 게 좋겠어요.",
+   "Dropping 게: 쉬는 좋겠어요 is wrong. 게 (것이) is the subject of 좋겠다, so say 쉬는 게 좋겠어요."
+  ],
+  "related": [
+   "ayagetda-should",
+   "eumyeon-joketda-i-wish",
+   "ji-geurae-why-dont-you",
+   "neun-geot-gatda-i-think"
+  ],
+  "faq": [
+   {
+    "q": "What is 게 in 는 게?",
+    "a": "A short form of 것이: 것 (thing) + 이 (subject marker). 쉬는 게 means \"resting\" as the subject of the sentence."
+   },
+   {
+    "q": "What is the difference between -는 게 좋겠다 and -(으)면 좋겠다?",
+    "a": "-는 게 좋겠다 is advice about what to do. -(으)면 좋겠다 is a wish: 비가 그치면 좋겠어요 (I hope the rain stops)."
+   }
+  ]
+ },
+ {
+  "slug": "gido-hada-also",
+  "form": "-기도 하다",
+  "roman": "-gido hada",
+  "meaning": "also, sometimes",
+  "category": "expressing",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "-기도 하다",
+   "-기도 해요",
+   "-기도 하고",
+   "-기도 했다",
+   "-기도 했어요"
+  ],
+  "intro": "-기도 하다 (-gido hada) adds an action or quality on top of another, like \"also\" or \"sometimes\". 가끔 혼자 영화를 보기도 해요 means \"sometimes I also watch movies alone\". Doubled, -기도 하고 -기도 하다 means \"both ... and\".",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 기도 하다",
+    "example": "보다 → 보기도 해요, 먹다 → 먹기도 해요"
+   },
+   {
+    "when": "Adjective stem",
+    "rule": "+ 기도 하다",
+    "example": "슬프다 → 슬프기도 해요, 좋다 → 좋기도 해요"
+   },
+   {
+    "when": "Two together",
+    "rule": "-기도 하고 -기도 하다",
+    "example": "기쁘다, 슬프다 → 기쁘기도 하고 슬프기도 해요"
+   },
+   {
+    "when": "Past",
+    "rule": "+ 기도 했다",
+    "example": "울다 → 울기도 했어요"
+   }
+  ],
+  "usage": [
+   "With verbs it means you do something sometimes, in addition to your usual routine: 주말에는 등산을 하기도 해요 (on weekends I sometimes go hiking).",
+   "With adjectives it adds a second quality or feeling. Doubled, it shows mixed feelings: 시원하기도 하고 섭섭하기도 해요 (I feel relieved and a bit sad at the same time).",
+   "It can also be an exclamation, mostly with adjectives: 참 빠르기도 하다! (Wow, you sure are quick!)"
+  ],
+  "examples": [
+   {
+    "context": "Talking about weekends",
+    "chips": [
+     [
+      {
+       "t": "주말",
+       "g": "weekend"
+      },
+      {
+       "t": "에는",
+       "g": "on (topic)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "친구",
+       "g": "friend"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만나",
+       "g": "meet",
+       "base": "만나다"
+      },
+      {
+       "t": "기도",
+       "g": "also, sometimes",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하고",
+       "g": "and",
+       "p": true,
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "home"
+      },
+      {
+       "t": "에서",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "쉬",
+       "g": "rest",
+       "base": "쉬다"
+      },
+      {
+       "t": "기도",
+       "g": "also, sometimes",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해요",
+       "g": "do (polite)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "On weekends I sometimes meet friends and sometimes just rest at home."
+   },
+   {
+    "context": "Graduation day",
+    "chips": [
+     [
+      {
+       "t": "졸업하",
+       "g": "graduate",
+       "base": "졸업하다"
+      },
+      {
+       "t": "니까",
+       "g": "now that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "기쁘",
+       "g": "happy",
+       "base": "기쁘다"
+      },
+      {
+       "t": "기도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하고",
+       "g": "and",
+       "p": true,
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "슬프",
+       "g": "sad",
+       "base": "슬프다"
+      },
+      {
+       "t": "기도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해요",
+       "g": "(polite)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "Now that I'm graduating, I feel both happy and sad."
+   },
+   {
+    "context": "Getting to work",
+    "chips": [
+     [
+      {
+       "t": "길",
+       "g": "road"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "막혀",
+       "g": "be jammed",
+       "base": "막히다"
+      },
+      {
+       "t": "서",
+       "g": "so",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가끔",
+       "g": "sometimes"
+      }
+     ],
+     [
+      {
+       "t": "지하철",
+       "g": "subway"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "타",
+       "g": "take, ride",
+       "base": "타다"
+      },
+      {
+       "t": "기도",
+       "g": "sometimes",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해요",
+       "g": "do (polite)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "The roads get jammed, so I sometimes take the subway."
+   },
+   {
+    "context": "A friend already finished the work",
+    "chips": [
+     [
+      {
+       "t": "너",
+       "g": "you"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "참",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "부지런하",
+       "g": "hardworking",
+       "base": "부지런하다"
+      },
+      {
+       "t": "기도",
+       "g": "(emphasis)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하네",
+       "g": "(exclamation, casual)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "Wow, you really are hardworking."
+   }
+  ],
+  "compare": [
+   {
+    "form": "도",
+    "note": "The particle \"also\" after a noun: 저도 가요. -기도 하다 is how you add \"also\" to a verb or adjective."
+   },
+   {
+    "form": "-기는 하다",
+    "note": "Admits something before a \"but\": 맛있기는 해요 (it is tasty, but...). -기도 하다 adds something, with no \"but\"."
+   }
+  ],
+  "mistakes": [
+   "Putting 도 straight on a verb: 가도 해요 is wrong (가도 means \"even if you go\"). Say 가기도 해요.",
+   "Using it for something you do every day. -기도 하다 sounds occasional or extra, so for a fixed habit just say 매일 운동해요."
+  ],
+  "related": [
+   "do-also",
+   "gin-hada-do-but",
+   "gon-hada-used-to",
+   "giman-hada-only"
+  ],
+  "faq": [
+   {
+    "q": "What does -기도 하고 -기도 하다 mean?",
+    "a": "\"Both ... and\" or \"sometimes ... and sometimes\": 덥기도 하고 춥기도 해요 means \"it's hot at times and cold at times\", or \"it's both hot and cold\"."
+   },
+   {
+    "q": "What is the difference between -기도 하다 and -기는 하다?",
+    "a": "-기도 하다 adds something (\"also\"). -기는 하다 admits something before a contrast (\"it is, but\")."
+   }
+  ]
+ },
+ {
+  "slug": "neun-deokbune-thanks-to",
+  "form": "-는 덕분에",
+  "roman": "-neun deokbune",
+  "meaning": "thanks to",
+  "category": "linking",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "-는 덕분에",
+   "-(으)ㄴ 덕분에",
+   "-은 덕분에",
+   "-ㄴ 덕분에",
+   "덕분에",
+   "덕분이다",
+   "-(으)ㄴ 덕분이다"
+  ],
+  "intro": "-는 덕분에 (-neun deokbune) means \"thanks to\": something good happened because of a person or a situation. With a noun it is just N 덕분에: 친구 덕분에 (\"thanks to my friend\"). It is the positive partner of -는 바람에 and -는 탓에.",
+  "formation": [
+   {
+    "when": "Noun",
+    "rule": "+ 덕분에",
+    "example": "선생님 → 선생님 덕분에, 너 → 네 덕분에"
+   },
+   {
+    "when": "Verb, ongoing",
+    "rule": "+ 는 덕분에",
+    "example": "도와주다 → 도와주는 덕분에"
+   },
+   {
+    "when": "Verb, past",
+    "rule": "+ (으)ㄴ 덕분에",
+    "example": "출발하다 → 출발한 덕분에, 받다 → 받은 덕분에"
+   },
+   {
+    "when": "Adjective",
+    "rule": "+ (으)ㄴ 덕분에",
+    "example": "좋다 → 좋은 덕분에, 싸다 → 싼 덕분에"
+   },
+   {
+    "when": "End of a sentence",
+    "rule": "N 덕분이에요, -(으)ㄴ 덕분이에요",
+    "example": "다 여러분 덕분이에요"
+   }
+  ],
+  "usage": [
+   "Use it only for good results. For bad results, use -는 바람에 or -는 탓에.",
+   "The past form -(으)ㄴ 덕분에 is the most common, because the help usually came first: 연습을 많이 한 덕분에 (thanks to practicing a lot).",
+   "덕분에 on its own is a polite set phrase. Asked 잘 지냈어요?, you can answer 네, 덕분에 잘 지냈어요 (yes, I've been well, thanks to you)."
+  ],
+  "examples": [
+   {
+    "context": "Thanking a friend after a move",
+    "chips": [
+     [
+      {
+       "t": "네",
+       "g": "your"
+      }
+     ],
+     [
+      {
+       "t": "덕분에",
+       "g": "thanks to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이사",
+       "g": "moving"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "빨리",
+       "g": "quickly"
+      }
+     ],
+     [
+      {
+       "t": "끝냈어",
+       "g": "finished (casual)",
+       "base": "끝내다"
+      }
+     ]
+    ],
+    "en": "Thanks to you, I finished moving quickly."
+   },
+   {
+    "context": "After an exam",
+    "chips": [
+     [
+      {
+       "t": "매일",
+       "g": "every day"
+      }
+     ],
+     [
+      {
+       "t": "복습한",
+       "g": "reviewed",
+       "base": "복습하다"
+      }
+     ],
+     [
+      {
+       "t": "덕분에",
+       "g": "thanks to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시험",
+       "g": "test"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "잘",
+       "g": "well"
+      }
+     ],
+     [
+      {
+       "t": "봤어요",
+       "g": "took (polite)",
+       "base": "보다"
+      }
+     ]
+    ],
+    "en": "I did well on the test thanks to reviewing every day."
+   },
+   {
+    "context": "Looking at trip photos",
+    "chips": [
+     [
+      {
+       "t": "날씨",
+       "g": "weather"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "좋은",
+       "g": "good",
+       "base": "좋다"
+      }
+     ],
+     [
+      {
+       "t": "덕분에",
+       "g": "thanks to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사진",
+       "g": "photo"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "예쁘게",
+       "g": "nicely",
+       "base": "예쁘다"
+      }
+     ],
+     [
+      {
+       "t": "나왔어요",
+       "g": "came out (polite)",
+       "base": "나오다"
+      }
+     ]
+    ],
+    "en": "The photos came out nice thanks to the good weather."
+   },
+   {
+    "context": "Living with a sibling who cooks",
+    "chips": [
+     [
+      {
+       "t": "동생",
+       "g": "younger sibling"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "요리",
+       "g": "cooking"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "for me",
+       "p": true,
+       "base": "주다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "덕분에",
+       "g": "thanks to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "저녁",
+       "g": "dinner"
+      }
+     ],
+     [
+      {
+       "t": "걱정",
+       "g": "worry"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없어요",
+       "g": "there is no (polite)",
+       "base": "없다"
+      }
+     ]
+    ],
+    "en": "My younger sibling cooks for me, so I never have to worry about dinner."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-는 바람에",
+    "note": "An unexpected cause, usually with a bad result: 늦잠을 자는 바람에 지각했어요. -는 덕분에 is for good results."
+   },
+   {
+    "form": "-는 탓에",
+    "note": "Puts the blame on a cause for a bad result. It is the opposite of -는 덕분에."
+   },
+   {
+    "form": "-기 때문에",
+    "note": "A neutral \"because\" that works for any result."
+   }
+  ],
+  "mistakes": [
+   "Using it for a bad result: 비가 온 덕분에 경기가 취소됐어요 sounds sarcastic. Say 비가 오는 바람에 or 비 때문에.",
+   "Using 는 for help that is over: 도와주는 덕분에 시험에 붙었어요 sounds odd. Say 도와준 덕분에."
+  ],
+  "related": [
+   "neun-baramne-because",
+   "neun-tase-due-to",
+   "gi-ttaemune-because",
+   "euro-inhae-due-to"
+  ],
+  "faq": [
+   {
+    "q": "What does 덕분에 mean on its own?",
+    "a": "It is a polite way to say \"thanks to you\", often in replies: 덕분에 잘 끝났어요 (it went well, thanks to you)."
+   },
+   {
+    "q": "Can 덕분에 be sarcastic?",
+    "a": "Yes, like \"thanks a lot\" in English: 네 덕분에 다 망했어 (thanks to you, everything's ruined). The tone makes it clear."
+   }
+  ]
+ },
+ {
+  "slug": "da-bomyeon-keep-doing",
+  "form": "-다 보면",
+  "roman": "-da bomyeon",
+  "meaning": "if you keep doing",
+  "category": "linking",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "-다 보면",
+   "-다가 보면"
+  ],
+  "intro": "-다 보면 (-da bomyeon) means \"if you keep doing\" something, a result will follow. 계속 듣다 보면 익숙해질 거예요 means \"if you keep listening, you'll get used to it\". It is common in advice, encouragement and directions.",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 다 보면",
+    "example": "듣다 → 듣다 보면, 읽다 → 읽다 보면"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "+ 다 보면",
+    "example": "연습하다 → 연습하다 보면"
+   },
+   {
+    "when": "Longer form",
+    "rule": "+ 다가 보면",
+    "example": "살다 → 살다가 보면"
+   }
+  ],
+  "usage": [
+   "The first part is something you do again and again, or for a while. The second part is what naturally happens, often with -게 되다 or -(으)ㄹ 거예요.",
+   "The result can be good or neutral: 살다 보면 그런 날도 있어요 (that's life, some days are like that). For a warning about a bad result, -다가는 is more direct.",
+   "It is for general truths, advice and what will happen. For something that already happened, use -다 보니(까)."
+  ],
+  "examples": [
+   {
+    "context": "Encouraging a learner",
+    "chips": [
+     [
+      {
+       "t": "매일",
+       "g": "every day"
+      }
+     ],
+     [
+      {
+       "t": "조금씩",
+       "g": "little by little"
+      }
+     ],
+     [
+      {
+       "t": "연습하",
+       "g": "practice",
+       "base": "연습하다"
+      },
+      {
+       "t": "다",
+       "g": "keep (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보면",
+       "g": "if, as you go",
+       "p": true,
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "실력",
+       "g": "skill"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늘",
+       "g": "improve",
+       "base": "늘다"
+      }
+     ],
+     [
+      {
+       "t": "거예요",
+       "g": "will (polite)",
+       "base": "것이다"
+      }
+     ]
+    ],
+    "en": "If you keep practicing a little every day, you'll get better."
+   },
+   {
+    "context": "Comforting a friend",
+    "chips": [
+     [
+      {
+       "t": "살",
+       "g": "live",
+       "base": "살다"
+      },
+      {
+       "t": "다",
+       "g": "keep (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보면",
+       "g": "if, as you go",
+       "p": true,
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "이런",
+       "g": "this kind of"
+      }
+     ],
+     [
+      {
+       "t": "날",
+       "g": "day"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있는",
+       "g": "there is",
+       "base": "있다"
+      }
+     ],
+     [
+      {
+       "t": "거야",
+       "g": "that's how it is (casual)",
+       "base": "것이다"
+      }
+     ]
+    ],
+    "en": "Days like this just happen in life."
+   },
+   {
+    "context": "About K-dramas",
+    "chips": [
+     [
+      {
+       "t": "드라마",
+       "g": "drama"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "watch",
+       "base": "보다"
+      },
+      {
+       "t": "다",
+       "g": "keep (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보면",
+       "g": "if, as you go",
+       "p": true,
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "끝까지",
+       "g": "to the end"
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "watch",
+       "base": "보다"
+      },
+      {
+       "t": "게",
+       "g": "(so that)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "돼요",
+       "g": "end up (polite)",
+       "base": "되다"
+      }
+     ]
+    ],
+    "en": "Once you start watching a drama, you end up watching to the end."
+   },
+   {
+    "context": "Giving directions",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "길",
+       "g": "road"
+      },
+      {
+       "t": "로",
+       "g": "along",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "쭉",
+       "g": "straight"
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "다",
+       "g": "keep (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보면",
+       "g": "if, as you go",
+       "p": true,
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "왼쪽",
+       "g": "left"
+      },
+      {
+       "t": "에",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "편의점",
+       "g": "convenience store"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보일",
+       "g": "be seen",
+       "base": "보이다"
+      }
+     ],
+     [
+      {
+       "t": "거예요",
+       "g": "will (polite)",
+       "base": "것이다"
+      }
+     ]
+    ],
+    "en": "Keep going straight along this road and you'll see a convenience store on your left."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-다가는",
+    "note": "A warning: keep doing this and something bad will happen. -다 보면 is usually neutral or positive."
+   },
+   {
+    "form": "-다 보니(까)",
+    "note": "Looks back at a result that already happened: 하다 보니 익숙해졌어요. -다 보면 looks ahead."
+   },
+   {
+    "form": "-(으)면",
+    "note": "A plain \"if\", with no sense of doing something over time."
+   }
+  ],
+  "mistakes": [
+   "Putting past tense on the first verb: 했다 보면 is wrong. Say 하다 보면.",
+   "Using it for a one-time action: 문을 열다 보면 sounds odd. For a single action, use -(으)면."
+  ],
+  "related": [
+   "da-boni-as-i-kept",
+   "daganeun-if-you-keep",
+   "daga-while-then",
+   "ge-doeda-end-up"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -다 보면 and -다가는?",
+    "a": "-다 보면 says what naturally happens if you keep going, often something good. -다가는 warns that something bad will happen."
+   },
+   {
+    "q": "What is the difference between -다 보면 and -다 보니?",
+    "a": "-다 보면 is about what will happen. -다 보니 is about what did happen as you kept doing something."
+   }
+  ]
+ },
+ {
+  "slug": "da-boni-as-i-kept",
+  "form": "-다 보니(까)",
+  "roman": "-da boni(kka)",
+  "meaning": "as I kept doing, I found",
+  "category": "linking",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "-다 보니(까)",
+   "-다 보니",
+   "-다 보니까",
+   "-다가 보니",
+   "-다가 보니까"
+  ],
+  "intro": "-다 보니(까) (-da boni(kka)) means \"as I kept doing\" something, a result came about or I noticed something. 자꾸 먹다 보니 좋아졌어요 means \"I kept eating it, and now I like it\". It looks back at how something happened.",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 다 보니(까)",
+    "example": "먹다 → 먹다 보니, 걷다 → 걷다 보니"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "+ 다 보니(까)",
+    "example": "일하다 → 일하다 보니"
+   },
+   {
+    "when": "Adjective stem",
+    "rule": "+ 다 보니(까)",
+    "example": "바쁘다 → 바쁘다 보니"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 이다 보니(까)",
+    "example": "주말 → 주말이다 보니"
+   }
+  ],
+  "usage": [
+   "A-다 보니 B: you did A again and again or for a while, and B is the result or something you realized. B is usually past or present, often with -게 되었다.",
+   "With adjectives and nouns it gives a reason based on an ongoing situation: 바쁘다 보니 연락을 못 했어요 (I've been so busy that I couldn't get in touch).",
+   "-다 보니 and -다 보니까 mean the same. -다 보면 talks about what will happen; -다 보니 talks about what did happen."
+  ],
+  "examples": [
+   {
+    "context": "How you started understanding Korean",
+    "chips": [
+     [
+      {
+       "t": "한국",
+       "g": "Korea"
+      }
+     ],
+     [
+      {
+       "t": "드라마",
+       "g": "drama"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "계속",
+       "g": "continuously"
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "watch",
+       "base": "보다"
+      },
+      {
+       "t": "다",
+       "g": "keep (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보니",
+       "g": "as I did, I found",
+       "p": true,
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "한국어",
+       "g": "Korean"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "조금",
+       "g": "a little"
+      }
+     ],
+     [
+      {
+       "t": "들리",
+       "g": "be heard",
+       "base": "들리다"
+      },
+      {
+       "t": "기",
+       "g": "-ing (noun form)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시작했어요",
+       "g": "started (polite)",
+       "base": "시작하다"
+      }
+     ]
+    ],
+    "en": "As I kept watching Korean dramas, I started to understand a little Korean."
+   },
+   {
+    "context": "Apologizing for not calling",
+    "chips": [
+     [
+      {
+       "t": "요즘",
+       "g": "lately"
+      }
+     ],
+     [
+      {
+       "t": "바쁘",
+       "g": "busy",
+       "base": "바쁘다"
+      },
+      {
+       "t": "다",
+       "g": "(being)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보니",
+       "g": "so, as it went",
+       "p": true,
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "연락",
+       "g": "contact"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "못",
+       "g": "couldn't"
+      }
+     ],
+     [
+      {
+       "t": "했어",
+       "g": "did (casual)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "I've been so busy lately that I haven't been in touch."
+   },
+   {
+    "context": "A long chat",
+    "chips": [
+     [
+      {
+       "t": "이야기하",
+       "g": "talk",
+       "base": "이야기하다"
+      },
+      {
+       "t": "다",
+       "g": "keep (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보니까",
+       "g": "as we did, I found",
+       "p": true,
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "벌써",
+       "g": "already"
+      }
+     ],
+     [
+      {
+       "t": "열두",
+       "g": "twelve"
+      }
+     ],
+     [
+      {
+       "t": "시",
+       "g": "o'clock"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "넘었네요",
+       "g": "is past (polite, noticing)",
+       "base": "넘다"
+      }
+     ]
+    ],
+    "en": "We got talking, and now it's already past midnight."
+   },
+   {
+    "context": "A crowded cafe",
+    "chips": [
+     [
+      {
+       "t": "주말",
+       "g": "weekend"
+      },
+      {
+       "t": "이",
+       "g": "is",
+       "p": true,
+       "base": "이다"
+      },
+      {
+       "t": "다",
+       "g": "(being)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보니",
+       "g": "so, as it is",
+       "p": true,
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "people"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많네요",
+       "g": "there are many (polite, noticing)",
+       "base": "많다"
+      }
+     ]
+    ],
+    "en": "It's the weekend, so there are a lot of people."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-다 보면",
+    "note": "Looks ahead: if you keep doing it, this will happen. -다 보니 looks back at what happened."
+   },
+   {
+    "form": "-아/어서",
+    "note": "A plain reason: 바빠서 연락을 못 했어요. -다 보니 adds the sense that it built up over time."
+   },
+   {
+    "form": "-더니",
+    "note": "Reports a change you watched happen, often in someone else: 동생이 열심히 하더니 붙었어요."
+   }
+  ],
+  "mistakes": [
+   "Using it for a future result: 연습하다 보니 잘할 거예요 is wrong. For the future, say 연습하다 보면 잘할 거예요.",
+   "Putting past tense on the first verb: 봤다 보니 is wrong. Say 보다 보니."
+  ],
+  "related": [
+   "da-bomyeon-keep-doing",
+   "deoni",
+   "ge-doeda-end-up",
+   "aseo-geureonji"
+  ],
+  "faq": [
+   {
+    "q": "Is there a difference between -다 보니 and -다 보니까?",
+    "a": "No. 까 is optional, as in -(으)니 and -(으)니까. Both are common in speech."
+   },
+   {
+    "q": "What is the difference between -다 보니 and -다 보면?",
+    "a": "-다 보니 describes a result that already happened. -다 보면 predicts a result if you keep going."
+   }
+  ]
+ },
+ {
+  "slug": "neun-moyangida-looks-like",
+  "form": "-는 모양이다",
+  "roman": "-neun moyangida",
+  "meaning": "it looks like (judging from)",
+  "category": "expressing",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "-는 모양이다",
+   "-는 모양이에요",
+   "-(으)ㄴ 모양이다",
+   "-ㄴ 모양이다",
+   "-은 모양이다",
+   "-(으)ㄹ 모양이다",
+   "-인 모양이다"
+  ],
+  "intro": "-는 모양이다 (-neun moyangida) means \"it looks like\" or \"apparently\", a guess based on something you saw or heard. 모양 means \"shape\" or \"look\". It is close to -나 보다 and works in both speech and writing.",
+  "formation": [
+   {
+    "when": "Action verb, now",
+    "rule": "+ 는 모양이다",
+    "example": "자다 → 자는 모양이에요, 있다 → 있는 모양이에요"
+   },
+   {
+    "when": "Verb, past",
+    "rule": "+ (으)ㄴ 모양이다",
+    "example": "오다 → 온 모양이에요, 먹다 → 먹은 모양이에요"
+   },
+   {
+    "when": "Adjective",
+    "rule": "+ (으)ㄴ 모양이다",
+    "example": "바쁘다 → 바쁜 모양이에요, 좋다 → 좋은 모양이에요"
+   },
+   {
+    "when": "About to happen",
+    "rule": "+ (으)ㄹ 모양이다",
+    "example": "오다 → 올 모양이에요"
+   },
+   {
+    "when": "Noun",
+    "rule": "+ 인 모양이다",
+    "example": "학생 → 학생인 모양이에요"
+   }
+  ],
+  "usage": [
+   "Use it when you draw a conclusion from evidence: you hear music and laughing next door and say 파티를 하는 모양이에요 (they must be having a party).",
+   "Like -나 보다, it is not used for your own feelings, because you don't need evidence for those.",
+   "-(으)ㄹ 모양이다 is a guess about what is about to happen: 하늘을 보니 눈이 올 모양이에요 (judging by the sky, it's going to snow)."
+  ],
+  "examples": [
+   {
+    "context": "Noise from next door",
+    "chips": [
+     [
+      {
+       "t": "옆집",
+       "g": "next door"
+      },
+      {
+       "t": "에서",
+       "g": "at, from",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "파티",
+       "g": "party"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do, have",
+       "base": "하다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "모양이에요",
+       "g": "it looks like (polite)",
+       "p": true,
+       "base": "모양이다"
+      }
+     ]
+    ],
+    "en": "It sounds like the neighbors are having a party."
+   },
+   {
+    "context": "Wet streets in the morning",
+    "chips": [
+     [
+      {
+       "t": "밤사이",
+       "g": "overnight"
+      },
+      {
+       "t": "에",
+       "g": "during",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "비",
+       "g": "rain"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "온",
+       "g": "came (past describing form)",
+       "base": "오다"
+      }
+     ],
+     [
+      {
+       "t": "모양이에요",
+       "g": "it looks like (polite)",
+       "p": true,
+       "base": "모양이다"
+      }
+     ]
+    ],
+    "en": "It looks like it rained a lot overnight."
+   },
+   {
+    "context": "A coworker humming at her desk",
+    "chips": [
+     [
+      {
+       "t": "민수",
+       "g": "Minsu"
+      }
+     ],
+     [
+      {
+       "t": "씨",
+       "g": "(polite title)"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "기분",
+       "g": "mood"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "좋은",
+       "g": "good",
+       "base": "좋다"
+      }
+     ],
+     [
+      {
+       "t": "모양이야",
+       "g": "it looks like (casual)",
+       "p": true,
+       "base": "모양이다"
+      }
+     ]
+    ],
+    "en": "Minsu seems to be in a good mood today."
+   },
+   {
+    "context": "Dark clouds",
+    "chips": [
+     [
+      {
+       "t": "구름",
+       "g": "clouds"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "see",
+       "base": "보다"
+      },
+      {
+       "t": "니",
+       "g": "since, as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "곧",
+       "g": "soon"
+      }
+     ],
+     [
+      {
+       "t": "눈",
+       "g": "snow"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "올",
+       "g": "will come",
+       "base": "오다"
+      }
+     ],
+     [
+      {
+       "t": "모양이다",
+       "g": "it looks like",
+       "p": true,
+       "base": "모양이다"
+      }
+     ]
+    ],
+    "en": "Judging by the clouds, it's going to snow soon."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-나 보다",
+    "note": "Almost the same meaning. -나 보다 is more casual and conversational; -는 모양이다 also fits writing and reports."
+   },
+   {
+    "form": "-는 것 같다",
+    "note": "Broader: it works for guesses and for your own opinions. -는 모양이다 is only a guess from evidence."
+   }
+  ],
+  "mistakes": [
+   "Using it about yourself: 제가 배고픈 모양이에요 sounds strange. Say 배고파요 or 배고픈 것 같아요.",
+   "Using 는 after an adjective: 좋는 모양이에요 is wrong. Adjectives take (으)ㄴ: 좋은 모양이에요."
+  ],
+  "related": [
+   "na-boda-seems",
+   "neun-geot-gatda-i-think",
+   "neun-deuthada-seems",
+   "eul-jido-moreuda-might"
+  ],
+  "guide": "korean-guessing-geot-gatda-na-boda",
+  "faq": [
+   {
+    "q": "What is the difference between -는 모양이다 and -나 보다?",
+    "a": "Both are guesses from a clue. -나 보다 is the everyday spoken choice, and -는 모양이다 sounds a little more serious and also appears in writing."
+   },
+   {
+    "q": "Does 모양 mean \"shape\" here?",
+    "a": "As a noun 모양 means shape or appearance (하트 모양, a heart shape). In this pattern it means \"how things look\", so the whole pattern means \"it seems\"."
+   }
+  ]
+ },
+ {
+  "slug": "giman-hada-only",
+  "form": "-기만 하다",
+  "roman": "-giman hada",
+  "meaning": "only, just keep doing",
+  "category": "expressing",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "-기만 하다",
+   "-기만 해요",
+   "-기만 해",
+   "-기만 했다",
+   "-기만 했어요"
+  ],
+  "intro": "-기만 하다 (-giman hada) means \"to only do\" or \"to just keep doing\" one thing and nothing else. 하루 종일 자기만 했어요 means \"I did nothing but sleep all day\". With adjectives it means \"just, simply\": 좋기만 해요 (\"it's simply great\").",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 기만 하다",
+    "example": "자다 → 자기만 해요, 웃다 → 웃기만 해요"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "+ 기만 하다",
+    "example": "걱정하다 → 걱정하기만 해요"
+   },
+   {
+    "when": "Adjective stem",
+    "rule": "+ 기만 하다",
+    "example": "좋다 → 좋기만 해요, 무섭다 → 무섭기만 해요"
+   },
+   {
+    "when": "Past",
+    "rule": "+ 기만 했다",
+    "example": "듣다 → 듣기만 했어요"
+   }
+  ],
+  "usage": [
+   "With verbs it means someone does one thing and nothing else, often with a note of complaint: 대답은 안 하고 웃기만 해요 (he won't answer, he just keeps smiling).",
+   "With adjectives it means a state is entirely one way: 처음에는 힘들기만 했어요 (at first it was just hard).",
+   "Don't confuse it with -기만 하면, which means \"whenever\" or \"as long as\": 그 노래를 듣기만 하면 울어요 (she cries whenever she hears that song)."
+  ],
+  "examples": [
+   {
+    "context": "Complaining about a sibling",
+    "chips": [
+     [
+      {
+       "t": "동생",
+       "g": "younger sibling"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "주말",
+       "g": "weekend"
+      }
+     ],
+     [
+      {
+       "t": "내내",
+       "g": "all through"
+      }
+     ],
+     [
+      {
+       "t": "누워",
+       "g": "lying down",
+       "base": "눕다"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "be (in a state)",
+       "base": "있다"
+      },
+      {
+       "t": "기만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해요",
+       "g": "does (polite)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "My younger brother just lies around all weekend."
+   },
+   {
+    "context": "A friend won't answer",
+    "chips": [
+     [
+      {
+       "t": "왜",
+       "g": "why"
+      }
+     ],
+     [
+      {
+       "t": "물어보",
+       "g": "ask",
+       "base": "물어보다"
+      },
+      {
+       "t": "면",
+       "g": "when",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "웃",
+       "g": "smile",
+       "base": "웃다"
+      },
+      {
+       "t": "기만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do (casual)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "Why do you just smile when I ask?"
+   },
+   {
+    "context": "Remembering a first solo trip",
+    "chips": [
+     [
+      {
+       "t": "처음",
+       "g": "first"
+      }
+     ],
+     [
+      {
+       "t": "혼자",
+       "g": "alone"
+      }
+     ],
+     [
+      {
+       "t": "여행",
+       "g": "trip"
+      }
+     ],
+     [
+      {
+       "t": "갔을",
+       "g": "went",
+       "base": "가다"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "무섭",
+       "g": "scared",
+       "base": "무섭다"
+      },
+      {
+       "t": "기만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "했어요",
+       "g": "was (polite)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "The first time I traveled alone, I was just scared."
+   },
+   {
+    "context": "After a meeting",
+    "chips": [
+     [
+      {
+       "t": "회의",
+       "g": "meeting"
+      },
+      {
+       "t": "에서",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아무",
+       "g": "any"
+      }
+     ],
+     [
+      {
+       "t": "말",
+       "g": "word"
+      },
+      {
+       "t": "도",
+       "g": "(not) even",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "do",
+       "base": "하다"
+      },
+      {
+       "t": "고",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "듣",
+       "g": "listen",
+       "base": "듣다"
+      },
+      {
+       "t": "기만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "했어요",
+       "g": "did (polite)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "I didn't say a word at the meeting, I just listened."
+   }
+  ],
+  "compare": [
+   {
+    "form": "만",
+    "note": "\"Only\" after a noun: 물만 마셔요 (I only drink water). -기만 하다 puts \"only\" on a verb or adjective."
+   },
+   {
+    "form": "-기만 하면",
+    "note": "Means \"whenever\" or \"as long as\": 보기만 하면 웃어요 (he laughs whenever he sees it)."
+   },
+   {
+    "form": "-(으)ㄹ 뿐이다",
+    "note": "A more written \"only, merely\": 최선을 다할 뿐이에요."
+   }
+  ],
+  "mistakes": [
+   "Putting 만 straight on a verb stem: 자만 해요 is wrong. Say 자기만 해요.",
+   "Reading -기만 하면 as \"only if you\": 보기만 하면 웃어요 means \"he laughs whenever he sees it\"."
+  ],
+  "related": [
+   "man-only",
+   "eul-ppunida-only",
+   "gido-hada-also",
+   "gin-hada-do-but"
+  ],
+  "faq": [
+   {
+    "q": "What does -기만 하면 mean?",
+    "a": "\"Whenever\" or \"as long as\": 먹기만 하면 배가 아파요 (my stomach hurts whenever I eat)."
+   },
+   {
+    "q": "Is 게임만 해요 the same as 게임하기만 해요?",
+    "a": "Almost. N만 하다 puts \"only\" on the noun, and -기만 하다 puts it on the action. Both mean he only plays games."
+   }
+  ]
+ },
+ {
+  "slug": "neun-de-for-doing",
+  "form": "-는 데(에)",
+  "roman": "-neun de(e)",
+  "meaning": "for, in (doing)",
+  "category": "linking",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "-는 데(에)",
+   "-는 데에",
+   "-는 데 좋다",
+   "-는 데 도움이 되다",
+   "-는 데 쓰다",
+   "-는 데 걸리다",
+   "-는 데 필요하다",
+   "-는 데 들다"
+  ],
+  "intro": "-는 데(에) (-neun de(e)) means \"for\" or \"in (doing)\". Words like 좋다, 도움이 되다, 쓰다, 필요하다 and 걸리다 follow it: 이 앱은 단어를 외우는 데 좋아요 (\"this app is good for memorizing words\"). 데 means \"case\" or \"situation\", and 에 is usually dropped.",
+  "formation": [
+   {
+    "when": "Verb stem",
+    "rule": "+ 는 데",
+    "example": "외우다 → 외우는 데, 읽다 → 읽는 데"
+   },
+   {
+    "when": "Stem ending in ㄹ",
+    "rule": "drop ㄹ, + 는 데",
+    "example": "만들다 → 만드는 데"
+   },
+   {
+    "when": "하다 verb",
+    "rule": "+ 는 데",
+    "example": "준비하다 → 준비하는 데"
+   },
+   {
+    "when": "Time or cost",
+    "rule": "-는 데 + 걸리다 / 들다",
+    "example": "만들다 → 만드는 데 한 시간 걸려요"
+   }
+  ],
+  "usage": [
+   "A-는 데 B: B tells you how useful, necessary or costly A is. 이 칼은 고기를 자르는 데 써요 (we use this knife for cutting meat).",
+   "With 걸리다 and 들다 it gives the time or money needed: 집을 사는 데 돈이 많이 들어요 (buying a house costs a lot).",
+   "Write it with a space: -는 데. Without the space, -는데 is a different ending meaning \"but\" or \"and so\": 비가 오는데 나갈 거예요?"
+  ],
+  "examples": [
+   {
+    "context": "Recommending an app",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "앱",
+       "g": "app"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "단어",
+       "g": "word"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "외우",
+       "g": "memorize",
+       "base": "외우다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "데",
+       "g": "for (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "도움",
+       "g": "help"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "돼요",
+       "g": "becomes (polite)",
+       "base": "되다"
+      }
+     ]
+    ],
+    "en": "This app helps with memorizing words."
+   },
+   {
+    "context": "Talking about a commute",
+    "chips": [
+     [
+      {
+       "t": "회사",
+       "g": "work, office"
+      },
+      {
+       "t": "까지",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "go",
+       "base": "가다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "데",
+       "g": "in (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "시간",
+       "g": "hour"
+      },
+      {
+       "t": "쯤",
+       "g": "about",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "걸려요",
+       "g": "takes (polite)",
+       "base": "걸리다"
+      }
+     ]
+    ],
+    "en": "It takes about an hour to get to work."
+   },
+   {
+    "context": "In the kitchen",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "그릇",
+       "g": "bowl, dish"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "반찬",
+       "g": "side dish"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "담",
+       "g": "put in, serve",
+       "base": "담다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "데",
+       "g": "for (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "써요",
+       "g": "use (polite)",
+       "base": "쓰다"
+      }
+     ]
+    ],
+    "en": "We use this dish for side dishes."
+   },
+   {
+    "context": "Wedding planning",
+    "chips": [
+     [
+      {
+       "t": "결혼",
+       "g": "wedding"
+      }
+     ],
+     [
+      {
+       "t": "준비하",
+       "g": "prepare",
+       "base": "준비하다"
+      },
+      {
+       "t": "는",
+       "g": "describing form",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "데",
+       "g": "in (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "돈",
+       "g": "money"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "생각",
+       "g": "thought"
+      },
+      {
+       "t": "보다",
+       "g": "than",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "들었어요",
+       "g": "cost (polite)",
+       "base": "들다"
+      }
+     ]
+    ],
+    "en": "Getting ready for the wedding cost more than I expected."
+   }
+  ],
+  "compare": [
+   {
+    "form": "-는데",
+    "note": "No space: \"but\", \"and so\", or background for what comes next. -는 데 with a space means \"for, in doing\"."
+   },
+   {
+    "form": "-기 위해서",
+    "note": "\"In order to\", the purpose of an action: 살을 빼기 위해서 운동해요. -는 데 is about what something is good or used for."
+   },
+   {
+    "form": "N에 좋다",
+    "note": "With a noun, just use 에: 건강에 좋아요 (good for your health)."
+   }
+  ],
+  "mistakes": [
+   "Writing it without a space: 외우는데 좋아요 looks like the \"but\" ending. Write 외우는 데 좋아요.",
+   "Keeping ㄹ in ㄹ verbs: 만들는 데 is wrong. Say 만드는 데."
+  ],
+  "related": [
+   "gi-wihaeseo-in-order-to",
+   "neun-dedaga-on-top-of",
+   "euryeomyeon-if-you-want-to",
+   "eun-ji-since"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between -는 데 and -는데?",
+    "a": "-는 데 (with a space) is a noun phrase meaning \"in doing, for doing\". -는데 (no space) is a linking ending meaning \"but\" or \"and so\". They sound the same, so spacing and context tell them apart."
+   },
+   {
+    "q": "Can I keep 에 and say -는 데에?",
+    "a": "Yes. -는 데에 is the full form and sounds more written. In speech 에 is usually dropped."
+   }
+  ]
+ },
+ {
+  "slug": "e-bihae-compared-to",
+  "form": "에 비해(서)",
+  "roman": "e bihae(seo)",
+  "meaning": "compared to",
+  "category": "particles",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "에 비해(서)",
+   "에 비해",
+   "에 비해서",
+   "에 비하면",
+   "에 비하여"
+  ],
+  "intro": "에 비해(서) (e bihae(seo)) means \"compared to\". Put it after the thing you compare with: 작년에 비해 (\"compared to last year\"). It is a little more formal than 보다 and common in news, reports and TOPIK writing, but you hear it in speech too.",
+  "formation": [
+   {
+    "when": "Noun",
+    "rule": "+ 에 비해(서)",
+    "example": "작년 → 작년에 비해, 가격 → 가격에 비해서"
+   },
+   {
+    "when": "\"If you compare\"",
+    "rule": "+ 에 비하면",
+    "example": "어제 → 어제에 비하면"
+   },
+   {
+    "when": "Verb or adjective",
+    "rule": "-(으)ㄴ/는 것 + 에 비해",
+    "example": "노력하다 → 노력한 것에 비해"
+   },
+   {
+    "when": "Formal writing",
+    "rule": "+ 에 비하여",
+    "example": "전년 → 전년에 비하여"
+   }
+  ],
+  "usage": [
+   "A는 B에 비해 C: compared to B, A is C. 이 동네는 서울에 비해 조용해요 (this neighborhood is quiet compared to Seoul).",
+   "It often goes with words of change like 늘다 and 줄다: 작년에 비해 관광객이 많이 늘었어요 (tourists increased a lot compared to last year).",
+   "에 비하면 means \"if you compare it with\", often to say something isn't so bad: 어제에 비하면 오늘은 따뜻한 편이에요."
+  ],
+  "examples": [
+   {
+    "context": "Talking about where you live",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "동네",
+       "g": "neighborhood"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "서울",
+       "g": "Seoul"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "비해",
+       "g": "compared",
+       "p": true,
+       "base": "비하다"
+      }
+     ],
+     [
+      {
+       "t": "집값",
+       "g": "housing prices"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싼",
+       "g": "cheap",
+       "base": "싸다"
+      }
+     ],
+     [
+      {
+       "t": "편이에요",
+       "g": "is fairly (polite)",
+       "base": "편이다"
+      }
+     ]
+    ],
+    "en": "Compared to Seoul, housing here is fairly cheap."
+   },
+   {
+    "context": "A news report",
+    "chips": [
+     [
+      {
+       "t": "올해",
+       "g": "this year"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "작년",
+       "g": "last year"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "비해",
+       "g": "compared",
+       "p": true,
+       "base": "비하다"
+      }
+     ],
+     [
+      {
+       "t": "관광객",
+       "g": "tourists"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "두",
+       "g": "two"
+      }
+     ],
+     [
+      {
+       "t": "배",
+       "g": "times"
+      },
+      {
+       "t": "로",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늘었습니다",
+       "g": "increased (formal)",
+       "base": "늘다"
+      }
+     ]
+    ],
+    "en": "This year the number of tourists doubled compared to last year."
+   },
+   {
+    "context": "Reviewing a restaurant",
+    "chips": [
+     [
+      {
+       "t": "가격",
+       "g": "price"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "비해서",
+       "g": "compared",
+       "p": true,
+       "base": "비하다"
+      }
+     ],
+     [
+      {
+       "t": "양",
+       "g": "portion"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많아요",
+       "g": "is a lot (polite)",
+       "base": "많다"
+      }
+     ]
+    ],
+    "en": "The portions are big for the price."
+   },
+   {
+    "context": "Checking the weather",
+    "chips": [
+     [
+      {
+       "t": "어제",
+       "g": "yesterday"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "비하면",
+       "g": "if compared",
+       "p": true,
+       "base": "비하다"
+      }
+     ],
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "별로",
+       "g": "not really"
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "추워요",
+       "g": "cold (polite)",
+       "base": "춥다"
+      }
+     ]
+    ],
+    "en": "Compared to yesterday, today isn't that cold."
+   }
+  ],
+  "compare": [
+   {
+    "form": "보다",
+    "note": "\"Than\", the everyday way to compare: 서울보다 조용해요. 에 비해 sounds a little more formal and works well with numbers and trends."
+   },
+   {
+    "form": "치고",
+    "note": "\"For a\": 겨울치고 따뜻해요 (warm for winter). It says the result is surprising for that kind of thing."
+   }
+  ],
+  "mistakes": [
+   "Using 을/를 or 와/과: 작년을 비해 is wrong. Use 에: 작년에 비해.",
+   "Leaving out what you compare with: 비해서 좋아요 is incomplete. Say 전에 비해서 좋아요."
+  ],
+  "related": [
+   "boda-than",
+   "chigo-for-a",
+   "e-ttareumyeon-according-to",
+   "e-daehae-about"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between 에 비해 and 보다?",
+    "a": "Both compare. 보다 is the basic everyday choice. 에 비해 is a bit more formal and common with statistics, trends and written reports."
+   },
+   {
+    "q": "Is there a difference between 에 비해 and 에 비해서?",
+    "a": "No. 서 is optional. 에 비해 is slightly more common in writing, and 에 비해서 in speech."
+   }
+  ]
+ },
+ {
+  "slug": "e-daehae-about",
+  "form": "에 대해(서)",
+  "roman": "e daehae(seo)",
+  "meaning": "about",
+  "category": "particles",
+  "level": "Beginner",
+  "topik": 2,
+  "match": [
+   "에 대해(서)",
+   "에 대해",
+   "에 대해서",
+   "에 대한",
+   "에 대하여",
+   "에 대해서는"
+  ],
+  "intro": "에 대해(서) (e daehae(seo)) means \"about\". Put it after a noun to say what you talk, think, write or ask about: 한국 문화에 대해 이야기했어요 (\"we talked about Korean culture\"). Before a noun it becomes 에 대한: 한국에 대한 책 (\"a book about Korea\").",
+  "formation": [
+   {
+    "when": "Noun",
+    "rule": "+ 에 대해(서)",
+    "example": "여행 → 여행에 대해서, 날씨 → 날씨에 대해"
+   },
+   {
+    "when": "Before a noun",
+    "rule": "+ 에 대한",
+    "example": "역사 → 역사에 대한 책"
+   },
+   {
+    "when": "Formal writing",
+    "rule": "+ 에 대하여",
+    "example": "환경 문제 → 환경 문제에 대하여"
+   },
+   {
+    "when": "Verb or adjective",
+    "rule": "-(으)ㄴ/는 것 + 에 대해",
+    "example": "늦다 → 늦은 것에 대해 사과했어요"
+   }
+  ],
+  "usage": [
+   "Use it with verbs of talking and thinking: 말하다, 이야기하다, 생각하다, 묻다, 알다, 쓰다, 배우다.",
+   "When it describes a noun, change 대해 to 대한: 영화에 대한 리뷰 (a review of the movie). 영화에 대해 리뷰 is wrong.",
+   "에 대해 and 에 대해서 mean the same. 에 대하여 is the formal written version, used in essays, titles and official writing."
+  ],
+  "examples": [
+   {
+    "context": "After class",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한국",
+       "g": "Korea"
+      }
+     ],
+     [
+      {
+       "t": "음식",
+       "g": "food"
+      },
+      {
+       "t": "에",
+       "g": "(about)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대해",
+       "g": "about",
+       "p": true,
+       "base": "대하다"
+      }
+     ],
+     [
+      {
+       "t": "배웠어요",
+       "g": "learned (polite)",
+       "base": "배우다"
+      }
+     ]
+    ],
+    "en": "Today we learned about Korean food."
+   },
+   {
+    "context": "Asking a friend",
+    "chips": [
+     [
+      {
+       "t": "그",
+       "g": "that"
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "matter"
+      },
+      {
+       "t": "에",
+       "g": "(about)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대해서",
+       "g": "about",
+       "p": true,
+       "base": "대하다"
+      }
+     ],
+     [
+      {
+       "t": "아는",
+       "g": "that you know",
+       "base": "알다"
+      }
+     ],
+     [
+      {
+       "t": "거",
+       "g": "thing"
+      }
+     ],
+     [
+      {
+       "t": "있어",
+       "g": "is there (casual)",
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "Do you know anything about that?"
+   },
+   {
+    "context": "At a bookstore",
+    "chips": [
+     [
+      {
+       "t": "우주",
+       "g": "space"
+      },
+      {
+       "t": "에",
+       "g": "(about)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대한",
+       "g": "about (before a noun)",
+       "p": true,
+       "base": "대하다"
+      }
+     ],
+     [
+      {
+       "t": "책",
+       "g": "book"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "찾",
+       "g": "look for",
+       "base": "찾다"
+      },
+      {
+       "t": "고",
+       "g": "-ing",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있어요",
+       "g": "am (polite)",
+       "p": true,
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "I'm looking for a book about space."
+   },
+   {
+    "context": "Apologizing",
+    "chips": [
+     [
+      {
+       "t": "어제",
+       "g": "yesterday"
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "what happened"
+      },
+      {
+       "t": "에",
+       "g": "(about)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대해서는",
+       "g": "about (topic)",
+       "p": true,
+       "base": "대하다"
+      }
+     ],
+     [
+      {
+       "t": "정말",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "미안해",
+       "g": "sorry (casual)",
+       "base": "미안하다"
+      }
+     ]
+    ],
+    "en": "I'm really sorry about what happened yesterday."
+   }
+  ],
+  "compare": [
+   {
+    "form": "에 관해(서)",
+    "note": "Same meaning, a bit more formal: 환경 문제에 관해 이야기했어요. 에 대해 is more common."
+   },
+   {
+    "form": "에 따르면",
+    "note": "\"According to\", which introduces a source of information, not a topic."
+   }
+  ],
+  "mistakes": [
+   "Using 에 대해 before a noun: 한국에 대해 책 is wrong. Say 한국에 대한 책.",
+   "Using 을/를: 여행을 대해 이야기했어요 is wrong. Say 여행에 대해 이야기했어요."
+  ],
+  "related": [
+   "e-bihae-compared-to",
+   "e-ttareumyeon-according-to",
+   "neunji-whether",
+   "ui-possessive"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between 에 대해 and 에 대한?",
+    "a": "에 대해 goes before a verb: 영화에 대해 이야기했어요. 에 대한 goes before a noun: 영화에 대한 이야기 (a story about the movie)."
+   },
+   {
+    "q": "Does 대하다 mean anything else?",
+    "a": "As a full verb, 대하다 means \"to treat (someone)\": 손님을 친절하게 대해요 (we treat customers kindly). That meaning takes 을/를."
+   }
+  ]
+ },
+ {
+  "slug": "euroseo-eurosseo-as-by",
+  "form": "(으)로서/(으)로써",
+  "roman": "(eu)roseo/(eu)rosseo",
+  "meaning": "as (a role) / by means of",
+  "category": "particles",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "(으)로서",
+   "(으)로써",
+   "으로서",
+   "로서",
+   "으로써",
+   "로써"
+  ],
+  "intro": "(으)로서 ((eu)roseo) means \"as\", in the role of something: 부모로서 (\"as a parent\"). (으)로써 ((eu)rosseo) means \"by means of\" or \"through\": 대화로써 (\"through dialogue\"). They sound almost the same, and even native speakers mix up the spelling.",
+  "formation": [
+   {
+    "when": "Noun ending in a vowel or ㄹ",
+    "rule": "+ 로서 / 로써",
+    "example": "친구 → 친구로서, 대화 → 대화로써, 말 → 말로써"
+   },
+   {
+    "when": "Noun ending in another consonant",
+    "rule": "+ 으로서 / 으로써",
+    "example": "학생 → 학생으로서, 노력 → 노력으로써"
+   },
+   {
+    "when": "Verb (by doing)",
+    "rule": "+ (으)ㅁ으로써",
+    "example": "노력하다 → 노력함으로써, 읽다 → 읽음으로써"
+   }
+  ],
+  "usage": [
+   "(으)로서 marks a role, position or status: 선배로서 조언할게 (I'll give you some advice as your senior). Ask yourself: \"in the role of?\"",
+   "(으)로써 marks a means, tool or method, like a formal (으)로: 대화로써 문제를 해결했다 (we solved the problem through dialogue). After -(으)ㅁ it means \"by doing\": 매일 운동함으로써.",
+   "Both sound formal. In everyday speech people often just say (으)로: 친구로 지내요 (we're just friends), 말로 설명했어요 (I explained in words)."
+  ],
+  "examples": [
+   {
+    "context": "Giving advice to a junior",
+    "chips": [
+     [
+      {
+       "t": "선배",
+       "g": "senior (at school or work)"
+      },
+      {
+       "t": "로서",
+       "g": "as (a role)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한마디",
+       "g": "a word"
+      },
+      {
+       "t": "만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "할게",
+       "g": "I'll say (casual)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "Let me say just one thing as your senior."
+   },
+   {
+    "context": "A parent talking",
+    "chips": [
+     [
+      {
+       "t": "부모",
+       "g": "parent"
+      },
+      {
+       "t": "로서",
+       "g": "as (a role)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "에게",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "좋은",
+       "g": "good",
+       "base": "좋다"
+      }
+     ],
+     [
+      {
+       "t": "모습",
+       "g": "example, image"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보여",
+       "g": "show",
+       "base": "보이다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "for someone",
+       "p": true,
+       "base": "주다"
+      },
+      {
+       "t": "고",
+       "g": "(links to 싶다)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싶어요",
+       "g": "want to (polite)",
+       "p": true,
+       "base": "싶다"
+      }
+     ]
+    ],
+    "en": "As a parent, I want to set a good example for my child."
+   },
+   {
+    "context": "An opinion essay",
+    "chips": [
+     [
+      {
+       "t": "대화",
+       "g": "dialogue"
+      },
+      {
+       "t": "로써",
+       "g": "by means of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "갈등",
+       "g": "conflict"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해결해",
+       "g": "solve",
+       "base": "해결하다"
+      },
+      {
+       "t": "야",
+       "g": "must",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한다",
+       "g": "(plain)",
+       "p": true,
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "Conflicts should be solved through dialogue."
+   },
+   {
+    "context": "A health article",
+    "chips": [
+     [
+      {
+       "t": "매일",
+       "g": "every day"
+      }
+     ],
+     [
+      {
+       "t": "꾸준히",
+       "g": "steadily"
+      }
+     ],
+     [
+      {
+       "t": "운동함",
+       "g": "exercising",
+       "base": "운동하다"
+      },
+      {
+       "t": "으로써",
+       "g": "by (doing)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "체력",
+       "g": "stamina"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "기를",
+       "g": "build",
+       "base": "기르다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "ability",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있다",
+       "g": "can",
+       "p": true,
+       "base": "있다"
+      }
+     ]
+    ],
+    "en": "You can build stamina by exercising steadily every day."
+   }
+  ],
+  "compare": [
+   {
+    "form": "(으)로",
+    "note": "The everyday particle for \"by, with, as, toward\": 버스로 가요, 친구로 지내요. (으)로서 and (으)로써 are its formal, more precise versions."
+   },
+   {
+    "form": "(으)로 인해(서)",
+    "note": "\"Due to\", a cause: 태풍으로 인해. (으)로써 is a means you use on purpose."
+   }
+  ],
+  "mistakes": [
+   "Mixing up the spelling: 학생으로써 is wrong for \"as a student\". A role takes 서: 학생으로서.",
+   "Using them in very casual talk: 친구로서 놀자 sounds stiff. Say 친구로 or just drop it."
+  ],
+  "related": [
+   "euro-by-toward",
+   "euro-inhae-due-to",
+   "euro-malmiama-due-to",
+   "chigo-for-a"
+  ],
+  "faq": [
+   {
+    "q": "How do I remember which is which?",
+    "a": "Think of 써 as in 써요 from 쓰다 (to use): (으)로써 is the tool or method you use. (으)로서 is the role or status."
+   },
+   {
+    "q": "Do they sound different?",
+    "a": "로써 has a tense ㅆ and 로서 a plain ㅅ, but in fast speech they are hard to tell apart. That is why the spelling gets mixed up so often."
+   }
+  ]
+ },
+ {
+  "slug": "irado-at-least",
+  "form": "(이)라도",
+  "roman": "(i)rado",
+  "meaning": "even if it's just, at least",
+  "category": "particles",
+  "level": "Intermediate",
+  "topik": 3,
+  "match": [
+   "(이)라도",
+   "이라도",
+   "라도"
+  ],
+  "intro": "(이)라도 ((i)rado) means \"even if it's just\" or \"at least\". It marks a second-best choice: 커피라도 마실래요? (\"would you like a coffee at least?\") suggests you can't offer a meal, but coffee is better than nothing. With question words it means \"any\": 언제라도 (\"anytime\").",
+  "formation": [
+   {
+    "when": "Noun ending in a vowel",
+    "rule": "+ 라도",
+    "example": "커피 → 커피라도, 전화 → 전화라도"
+   },
+   {
+    "when": "Noun ending in a consonant",
+    "rule": "+ 이라도",
+    "example": "물 → 물이라도, 지금 → 지금이라도"
+   },
+   {
+    "when": "Question word",
+    "rule": "+ (이)라도",
+    "example": "누구 → 누구라도, 언제 → 언제라도, 뭐 → 뭐라도"
+   },
+   {
+    "when": "Amount words",
+    "rule": "+ (이)라도",
+    "example": "조금 → 조금이라도, 잠깐 → 잠깐이라도"
+   }
+  ],
+  "usage": [
+   "Use it when the best option isn't possible and you settle for less: 못 오면 문자라도 보내 (if you can't come, at least send a text).",
+   "With question words it means \"any\" or \"no matter\": 궁금한 거 있으면 언제라도 연락하세요 (if you have questions, contact me anytime).",
+   "지금이라도 means \"even now, late as it is\": 지금이라도 사과해 (apologize, even if it's late)."
+  ],
+  "examples": [
+   {
+    "context": "A friend drops by",
+    "chips": [
+     [
+      {
+       "t": "먹을",
+       "g": "to eat",
+       "base": "먹다"
+      }
+     ],
+     [
+      {
+       "t": "게",
+       "g": "thing (subject)",
+       "base": "것이"
+      }
+     ],
+     [
+      {
+       "t": "없는데",
+       "g": "there isn't, but",
+       "base": "없다"
+      }
+     ],
+     [
+      {
+       "t": "라면",
+       "g": "ramyeon"
+      },
+      {
+       "t": "이라도",
+       "g": "at least",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "끓여",
+       "g": "cook (by boiling)",
+       "base": "끓이다"
+      }
+     ],
+     [
+      {
+       "t": "줄까",
+       "g": "shall I (for you)",
+       "p": true,
+       "base": "주다"
+      }
+     ]
+    ],
+    "en": "There isn't much to eat, but should I make you some ramyeon at least?"
+   },
+   {
+    "context": "A friend is too busy to meet",
+    "chips": [
+     [
+      {
+       "t": "바쁘",
+       "g": "busy",
+       "base": "바쁘다"
+      },
+      {
+       "t": "면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "전화",
+       "g": "phone call"
+      },
+      {
+       "t": "라도",
+       "g": "at least",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do (casual)",
+       "base": "하다"
+      }
+     ]
+    ],
+    "en": "If you're busy, at least give me a call."
+   },
+   {
+    "context": "At a shop counter",
+    "chips": [
+     [
+      {
+       "t": "궁금한",
+       "g": "curious",
+       "base": "궁금하다"
+      }
+     ],
+     [
+      {
+       "t": "점",
+       "g": "point"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "there is",
+       "base": "있다"
+      },
+      {
+       "t": "으면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "언제",
+       "g": "when"
+      },
+      {
+       "t": "라도",
+       "g": "any(time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "물어보세요",
+       "g": "please ask",
+       "base": "물어보다"
+      }
+     ]
+    ],
+    "en": "If you have any questions, feel free to ask anytime."
+   },
+   {
+    "context": "Starting something new",
+    "chips": [
+     [
+      {
+       "t": "지금",
+       "g": "now"
+      },
+      {
+       "t": "이라도",
+       "g": "even (now)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시작하",
+       "g": "start",
+       "base": "시작하다"
+      },
+      {
+       "t": "면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늦",
+       "g": "late",
+       "base": "늦다"
+      },
+      {
+       "t": "지",
+       "g": "(not)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않아요",
+       "g": "is not (polite)",
+       "p": true,
+       "base": "않다"
+      }
+     ]
+    ],
+    "en": "It's not too late if you start now."
+   }
+  ],
+  "compare": [
+   {
+    "form": "도",
+    "note": "\"Also\" or \"even\", with no sense of settling for less: 커피도 마셔요 (I drink coffee too)."
+   },
+   {
+    "form": "(이)나",
+    "note": "Also softens a suggestion, more offhand: 커피나 마실까? (shall we just get coffee or something?). (이)라도 stresses \"at least\"."
+   },
+   {
+    "form": "-더라도",
+    "note": "\"Even if\", attached to verbs and adjectives: 비가 오더라도 갈 거예요."
+   }
+  ],
+  "mistakes": [
+   "Using it for your first choice: 저는 커피라도 좋아해요 is wrong. 라도 means \"at least\", so coffee sounds like a poor option. Say 커피를 좋아해요.",
+   "Forgetting 이 after a consonant: 물라도 is wrong. Say 물이라도."
+  ],
+  "related": [
+   "na-or",
+   "do-also",
+   "deorado-even-if",
+   "ado-eodo-even-if"
+  ],
+  "faq": [
+   {
+    "q": "What is the difference between (이)라도 and (이)나?",
+    "a": "Both can soften a suggestion. 커피라도 means \"at least coffee\". 커피나 means \"coffee or something\", more casual and offhand."
+   },
+   {
+    "q": "What does 누구라도 mean?",
+    "a": "\"Anyone at all\": 누구라도 할 수 있어요 (anyone can do it)."
+   }
+  ]
+ },
+ {
+  "slug": "chigo-for-a",
+  "form": "치고",
+  "roman": "chigo",
+  "meaning": "for a, considering",
+  "category": "particles",
+  "level": "Intermediate",
+  "topik": 4,
+  "match": [
+   "치고",
+   "치고는",
+   "치곤"
+  ],
+  "intro": "치고 (chigo) goes after a noun and means \"for a\" or \"considering it's\": 겨울치고 따뜻해요 (\"it's warm for winter\"). With a negative it means \"every, without exception\": 이 동네 식당치고 맛없는 데가 없어요 (\"there isn't a bad restaurant in this neighborhood\").",
+  "formation": [
+   {
+    "when": "Noun",
+    "rule": "+ 치고(는)",
+    "example": "겨울 → 겨울치고, 초보 → 초보치고는"
+   },
+   {
+    "when": "Verb or adjective",
+    "rule": "-(으)ㄴ/는 것 + 치고",
+    "example": "싸다 → 싼 것치고, 처음 하다 → 처음 한 것치고"
+   },
+   {
+    "when": "No exceptions",
+    "rule": "N치고 + negative",
+    "example": "아이 → 아이치고 단 거 싫어하는 애는 없어요"
+   },
+   {
+    "when": "Spoken short form",
+    "rule": "치곤",
+    "example": "처음 → 처음치곤"
+   }
+  ],
+  "usage": [
+   "N치고(는) means the result is surprising compared with what you'd expect from N: 겨울치고는 따뜻하네요 (it's warm for winter).",
+   "With a negative it makes a strong general statement: 아이치고 단 거 싫어하는 애는 없어요 (there's no kid who dislikes sweets).",
+   "It is a particle, so write it attached to the noun. 치고는 adds emphasis, and in speech it shortens to 치곤."
+  ],
+  "examples": [
+   {
+    "context": "A mild winter day",
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "겨울",
+       "g": "winter"
+      },
+      {
+       "t": "치고는",
+       "g": "for (a)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "따뜻하",
+       "g": "warm",
+       "base": "따뜻하다"
+      },
+      {
+       "t": "네요",
+       "g": "(I notice) (polite)",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It's warm today for winter."
+   },
+   {
+    "context": "Praising a first try",
+    "chips": [
+     [
+      {
+       "t": "처음",
+       "g": "first time"
+      }
+     ],
+     [
+      {
+       "t": "해",
+       "g": "do",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "본",
+       "g": "tried",
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "거",
+       "g": "thing"
+      },
+      {
+       "t": "치고는",
+       "g": "for (a)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "잘했어",
+       "g": "did well (casual)",
+       "base": "잘하다"
+      }
+     ]
+    ],
+    "en": "You did great for a first try!"
+   },
+   {
+    "context": "A cheap bag",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "가방",
+       "g": "bag"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싼",
+       "g": "cheap",
+       "base": "싸다"
+      }
+     ],
+     [
+      {
+       "t": "거",
+       "g": "thing"
+      },
+      {
+       "t": "치고",
+       "g": "for (a)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "튼튼해요",
+       "g": "sturdy (polite)",
+       "base": "튼튼하다"
+      }
+     ]
+    ],
+    "en": "This bag is sturdy for a cheap one."
+   },
+   {
+    "context": "Bragging about your neighborhood",
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "동네",
+       "g": "neighborhood"
+      }
+     ],
+     [
+      {
+       "t": "식당",
+       "g": "restaurant"
+      },
+      {
+       "t": "치고",
+       "g": "of all (no exceptions)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "맛없는",
+       "g": "not tasty",
+       "base": "맛없다"
+      }
+     ],
+     [
+      {
+       "t": "데",
+       "g": "place"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "없어요",
+       "g": "there is no (polite)",
+       "base": "없다"
+      }
+     ]
+    ],
+    "en": "There isn't a single bad restaurant in this neighborhood."
+   }
+  ],
+  "compare": [
+   {
+    "form": "에 비해(서)",
+    "note": "\"Compared to\", a neutral comparison with something specific: 작년에 비해 따뜻해요. 치고 compares with what you expect from a type."
+   },
+   {
+    "form": "-답다",
+    "note": "\"Living up to\" what N should be: 겨울답게 추워요 (it's cold, as winter should be). 치고 is for results that don't match."
+   }
+  ],
+  "mistakes": [
+   "Putting it on a verb stem: 싸치고 is wrong. Make a noun phrase first: 싼 거치고.",
+   "Using it when nothing is surprising: 겨울치고 추워요 sounds odd, because winter is supposed to be cold. 치고 needs a contrast."
+  ],
+  "related": [
+   "e-bihae-compared-to",
+   "dapda-like",
+   "irado-at-least",
+   "euroseo-eurosseo-as-by"
+  ],
+  "faq": [
+   {
+    "q": "Is there a difference between 치고 and 치고는?",
+    "a": "In the \"for a\" meaning they are the same, and 치고는 is very common. For the \"no exceptions\" meaning, people use plain 치고."
+   },
+   {
+    "q": "Is 치고 the verb 치다?",
+    "a": "It is related to 치다 in the sense \"to count as\", but here it works as a particle and is written attached to the noun."
+   }
+  ]
  }
 ]
