@@ -201,7 +201,7 @@
    "dagoyo-i-said",
    "neun-geoya-its-that"
   ],
-  "guide": "korean-neyo-vs-jiyo",
+  "guide": "korean-janhayo-vs-geodeunyo",
   "faq": [
    {
     "q": "What does 잖아 mean in Korean?",
@@ -426,7 +426,7 @@
    "gi-ttaemune-because",
    "neun-geoya-its-that"
   ],
-  "guide": "korean-aseo-eoseo-because",
+  "guide": "korean-janhayo-vs-geodeunyo",
   "faq": [
    {
     "q": "What does 거든요 mean?",
@@ -5462,6 +5462,7 @@
    "neun-baramne-because",
    "neun-dongan-while"
   ],
+  "guide": "korean-neurago-vs-neun-barame",
   "faq": [
    {
     "q": "Is 느라 the same as 느라고?",
@@ -5760,6 +5761,7 @@
    "gi-ttaemune-because",
    "go-malda-end-up"
   ],
+  "guide": "korean-neurago-vs-neun-barame",
   "faq": [
    {
     "q": "Why is it -는 바람에 even for past events?",
@@ -6222,7 +6224,7 @@
    "deoni",
    "neun-dongan-while"
   ],
-  "guide": "korean-go-and-then",
+  "guide": "korean-daga-vs-go-naseo",
   "faq": [
    {
     "q": "What is the difference between -다가 and -고?",
@@ -7209,7 +7211,7 @@
    "gi-jeone-before",
    "jamaja-as-soon-as"
   ],
-  "guide": "korean-go-and-then",
+  "guide": "korean-daga-vs-go-naseo",
   "faq": [
    {
     "q": "What is the difference between -고 나서 and -고?",
@@ -9103,7 +9105,7 @@
    "do-also",
    "damyeon-if"
   ],
-  "guide": "korean-present-tense-a-yo-eo-yo",
+  "guide": "korean-ado-deorado-neundedo",
   "faq": [
    {
     "q": "What does 아무리 -아도 mean?",
@@ -9336,7 +9338,7 @@
    "gin-hada-do-but",
    "deonde"
   ],
-  "guide": "korean-neunde",
+  "guide": "korean-ado-deorado-neundedo",
   "faq": [
    {
     "q": "What is the difference between -는데도 and -아도?",
@@ -29101,6 +29103,7 @@
    "deora-i-noticed",
    "eul-riga-eopda-no-way"
   ],
+  "guide": "korean-ado-deorado-neundedo",
   "faq": [
    {
     "q": "What is the difference between -더라도 and -아도?",

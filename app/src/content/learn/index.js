@@ -37,6 +37,10 @@ import * as passive from './korean-passive-verbs-i-hi-ri-gi';
 import * as causative from './korean-causative-verbs-i-hi-ri-gi-u-chu';
 import * as gajigo from './korean-a-eo-gajigo';
 import * as eotdeon from './korean-at-eot-deon-vs-deon';
+import * as dagaGoNaseo from './korean-daga-vs-go-naseo';
+import * as neuragoBarame from './korean-neurago-vs-neun-barame';
+import * as janhaGeodeun from './korean-janhayo-vs-geodeunyo';
+import * as evenIf from './korean-ado-deorado-neundedo';
 
 // In reading order: the hub's "next for you" picks and each article's
 // "Keep going" follow this list, so keep Beginner before Intermediate.
@@ -47,6 +51,7 @@ export const articles = [
     neunde, eunikka, modifiers, honorific, tryBoda, inOrderTo, neyoJiyo,
     geDoeda, guessing, beorida, reported, deorago,
     passive, causative, gajigo, eotdeon,
+    dagaGoNaseo, neuragoBarame, janhaGeodeun, evenIf,
 ];
 
 // meta.level is one of these, meta.topic one of the TOPICS keys.
