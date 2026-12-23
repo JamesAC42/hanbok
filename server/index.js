@@ -224,6 +224,14 @@ app.get('/api/tracking-config', (req, res) => {
     res.json({ metaPixelId: /^\d{6,20}$/.test(id) ? id : null });
 });
 
+// Card asking Android website visitors to join the Google Play closed test
+// (components/home/AndroidTestCard.jsx). ANDROID_TEST_CARD=true turns it on;
+// set it to false once about 20 testers have joined.
+app.get('/api/android-test-config', (req, res) => {
+    res.set('Cache-Control', 'public, max-age=300');
+    res.json({ on: (process.env.ANDROID_TEST_CARD || '').trim() === 'true' });
+});
+
 // Printable workbook sale card on Korean word pages (signed-out visitors).
 // WORKBOOK_URL empty = no card. WORKBOOK_SALE_END is the real end of the launch
 // price (ISO time); the card counts down to it and switches to the full price after.

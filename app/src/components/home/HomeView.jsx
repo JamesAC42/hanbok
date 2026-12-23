@@ -22,6 +22,7 @@ import { CHROME_EXTENSION_URL, isDesktopChrome, useExtensionInstalled } from '@/
 import styles from '@/styles/home/dashboardhome.module.scss';
 import { sentenceHref } from '@/lib/sentenceLink';
 import { track } from '@/lib/analytics';
+import AndroidTestCard from '@/components/home/AndroidTestCard';
 
 const SECONDS_PER_CARD = 8;
 
@@ -907,6 +908,7 @@ const HomeView = () => {
                     <RecentWork items={recent} />
                 </div>
                 <div className={styles.column}>
+                    <AndroidTestCard where="home" />
                     {composeIsNew && !tryOnTop && (compose.starter
                         ? <ComposeTry stats={compose} language={language} />
                         : <ComposePromo stats={compose} language={language} />)}

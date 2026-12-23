@@ -1380,3 +1380,20 @@ a.statTile {
 
     @media (min-width: 900px) { width: 8rem; }
 }
+
+// Android closed-test card (components/home/AndroidTestCard.jsx)
+.extensionCard .testSteps {
+    margin: 0 0 .9rem;
+    padding-left: 1.2rem;
+    font-size: .92rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--bp-ink2);
+}
+
+.extensionCard .testFine {
+    margin: .75rem 0 0;
+    font-size: .8rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
