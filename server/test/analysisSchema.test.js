@@ -179,3 +179,25 @@ test('breakdowns can suggest a more natural version, with examples for the right
     assert.doesNotMatch(ja, /그 사람/);
     assert.match(ja, /\d+\. Natural: .*その人/);
 });
+
+test('a plain check spots 아 where 어 belongs, and leaves names and right endings alone', () => {
+    const { harmonySlips } = require('../llm/mistakesRule');
+    assert.deepEqual(harmonySlips('저는 매일 책을 읽아요.'), ['읽아요']);
+    assert.deepEqual(harmonySlips('손을 씻아서 먹어요'), ['씻아서']);
+    assert.deepEqual(harmonySlips('어제 학교에 갔아요'), ['갔아요']);
+    assert.deepEqual(harmonySlips('종이를 접았어요'), ['접았어요']);
+    assert.deepEqual(harmonySlips('좋아요 많아요 괜찮아요 얇아요 앉아요 같아서 알았어요 있잖아요'), []);
+    assert.deepEqual(harmonySlips('읽어요 넣어요 싫어요 있어서 없어도'), []);
+    assert.deepEqual(harmonySlips('얘들아 준석아 단어도 일본어요'), []);
+    assert.deepEqual(harmonySlips(''), []);
+    assert.deepEqual(harmonySlips(undefined), []);
+});
+
+test('only the Korean prompt passes those words to the model', () => {
+    const ko = require('../llm/prompt').ANALYSIS_PROMPT;
+    const ja = require('../llm/prompt_japanese').ANALYSIS_PROMPT;
+    assert.match(ko('ko', 'en', '책을 읽아요.'), /flagged these words for 아\/어 vowel harmony: 읽아요\./);
+    assert.doesNotMatch(ko('ko', 'en', '책을 읽어요.'), /flagged these words/);
+    assert.doesNotMatch(ko('ko', 'en'), /flagged these words/);
+    assert.doesNotMatch(ja('ja', 'en', '本を読みます'), /flagged these words/);
+});

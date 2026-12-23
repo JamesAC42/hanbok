@@ -555,7 +555,7 @@ const submitSentence = async (req, res) => {
             // Generate new analysis
             // The browser gives up after 100 s, so don't retry past that.
             parsedResponse = await generateResponse(
-                prompt(originalLanguage, translationLanguage) + text, 
+                prompt(originalLanguage, translationLanguage, text) + text, 
                 'geminiAnalysis',
                 {
                     deadlineMs: 90000,

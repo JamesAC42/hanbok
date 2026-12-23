@@ -63,7 +63,7 @@ const buildContext = (reading, index) => {
 };
 
 const buildPrompt = (originalLanguage, translationLanguage, context, sentenceText) => {
-    const basePrompt = getSentenceAnalysisPrompt(originalLanguage)(originalLanguage, translationLanguage);
+    const basePrompt = getSentenceAnalysisPrompt(originalLanguage)(originalLanguage, translationLanguage, sentenceText);
     const indicator = `${SupportedLanguages[originalLanguage]} text to analyze: `;
     if (basePrompt.includes(indicator)) {
         return basePrompt.replace(
