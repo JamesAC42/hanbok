@@ -87,4 +87,21 @@ const restorePlan = async (db, stripe, user) => {
     return newTier;
 };
 
-module.exports = { fixCardUrl, retryPayment, failingSubscription, restorePlan };
+// A failed charge paid some other way (Stripe's emailed update-card page, or a
+// Stripe retry after the customer added a card) leaves the declined card on the
+// subscription, so the next renewal would fail again. When a past-due
+// subscription turns active, make the card that paid it the subscription's card.
+// Returns the payment method id set, or null when nothing changed.
+const adoptPayingCard = async (stripe, subscription) => {
+    const idOf = (x) => (typeof x === 'string' ? x : x?.id);
+    const invoiceId = idOf(subscription?.latest_invoice);
+    if (!invoiceId) return null;
+    const invoice = await stripe.invoices.retrieve(invoiceId, { expand: ['payment_intent'] });
+    if (invoice?.status !== 'paid') return null;
+    const paidWith = idOf(invoice.payment_intent?.payment_method);
+    if (!paidWith || paidWith === idOf(subscription.default_payment_method)) return null;
+    await stripe.subscriptions.update(subscription.id, { default_payment_method: paidWith });
+    return paidWith;
+};
+
+module.exports = { fixCardUrl, retryPayment, failingSubscription, restorePlan, adoptPayingCard };

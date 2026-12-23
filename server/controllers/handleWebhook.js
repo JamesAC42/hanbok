@@ -7,6 +7,7 @@ const { sendCheckoutRecovery } = require('../services/checkoutRecovery');
 // Events we care about and want to log
 const { failedInvoiceSubscription } = require('../utils/stripeInvoice');
 const { livePriceId } = require('../utils/stripeTestPrices');
+const { adoptPayingCard } = require('../utils/fixCard');
 
 const IMPORTANT_EVENTS = [
     'checkout.session.completed',
@@ -178,6 +179,15 @@ const handleWebhook = async (req, res) => {
                 // Handle subscription updates (upgrades/downgrades/status changes)
                 if (!isDeleted && subscription.status === 'active') {
                     await handleSubscriptionUpdate(subscription);
+                    // Back from a failed charge: keep the card that paid it for renewals.
+                    if (event.data.previous_attributes?.status === 'past_due') {
+                        try {
+                            const card = await adoptPayingCard(stripe, subscription);
+                            if (card) console.log(`Subscription ${subscription.id}: renewals now use the card that paid the failed invoice`);
+                        } catch (err) {
+                            console.error('Could not move the subscription to the paying card:', err.message);
+                        }
+                    }
                 }
                 
                 // Downgrade if subscription is in a failed/cancelled state
