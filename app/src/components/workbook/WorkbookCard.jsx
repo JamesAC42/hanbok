@@ -52,7 +52,9 @@ const withUtm = (url, slug) => {
     }
 };
 
-export default function WorkbookCard({ page, slug, slim = false }) {
+// `from` (ISO time) keeps the card hidden until then, so a page under a live
+// test can get it the moment the test is read without a second deploy.
+export default function WorkbookCard({ page, slug, slim = false, from }) {
     const spot = slim ? 'top' : 'body';
     const { user, loading } = useAuth();
     const [config, setConfig] = useState(null);
@@ -78,7 +80,7 @@ export default function WorkbookCard({ page, slug, slim = false }) {
 
     // Never inside the Google Play app: nothing is sold there (Play billing rules).
     const playApp = usePlayStoreApp();
-    const show = !loading && !user && !playApp && config?.url && now != null;
+    const show = !loading && !user && !playApp && config?.url && now != null && (!from || now >= Date.parse(from));
 
     useEffect(() => {
         const el = ref.current;
