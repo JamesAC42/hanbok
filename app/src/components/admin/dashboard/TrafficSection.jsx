@@ -7,6 +7,7 @@ import { PanelSkeleton, SectionError, toWeeks } from './OverviewPanel';
 import { countryLabel, eventLabel, EVENTS, fmt, fmtDuration, pct } from './format';
 
 const EVENT_ORDER = Object.keys(EVENTS);
+const BOT_COLOR = 'color-mix(in srgb, var(--bp-gray) 45%, transparent)';
 const DEVICE_LABELS = { mobile: 'Phone', desktop: 'Computer', laptop: 'Laptop', tablet: 'Tablet' };
 
 // Site traffic from Umami: who visits, what they look at, where they come from,
@@ -21,11 +22,21 @@ export default function TrafficSection({ days, tz, refreshKey, onForbidden, sign
     }, [refreshKey]);
 
     const t = traffic.data;
+    // Likely bots (laptops from the US or Singapore with no referrer, an
+    // estimate) sit on top of each column so a bot wave doesn't read as people.
+    const hasBots = !!t?.available && t.series.some((d) => d.likelyBots !== undefined);
     const points = useMemo(() => {
         if (!t?.available) return [];
-        if (t.series.length > 120) return toWeeks(t.series, 'visitors');
-        return t.series.map((d) => ({ key: d.date, value: d.visitors, note: `${fmt(d.pageviews)} page views` }));
-    }, [t]);
+        if (t.series.length > 120) {
+            const weeks = toWeeks(t.series, 'visitors');
+            if (!hasBots) return weeks;
+            const bots = toWeeks(t.series.map((d) => ({ ...d, likelyBots: d.likelyBots || 0 })), 'likelyBots');
+            return weeks.map((w, i) => ({ ...w, top: bots[i].value, note: `${fmt(w.value - bots[i].value)} people, ~${fmt(bots[i].value)} likely bots · ${w.note}` }));
+        }
+        return t.series.map((d) => (hasBots
+            ? { key: d.date, value: d.visitors, top: d.likelyBots, note: `${fmt(d.visitors - d.likelyBots)} people, ~${fmt(d.likelyBots)} likely bots · ${fmt(d.pageviews)} page views` }
+            : { key: d.date, value: d.visitors, note: `${fmt(d.pageviews)} page views` }));
+    }, [t, hasBots]);
 
     if (!t) return traffic.error ? <SectionError error={traffic.error} onRetry={traffic.reload} /> : <PanelSkeleton />;
     if (!t.available) return <TrafficSetup reason={t.reason} />;
@@ -43,6 +54,7 @@ export default function TrafficSection({ days, tz, refreshKey, onForbidden, sign
             <div className={styles.tiles}>
                 <StatTile label="Site visitors" accent="var(--bp-und)" value={fmt(c.visitors)}>
                     <Delta value={c.visitors} prev={p.visitors} />
+                    {t.likelyBots && <span>about {fmt(t.likelyBots.visitors)} likely bots</span>}
                 </StatTile>
                 <StatTile label="Page views" accent="var(--bp-und)" value={fmt(c.pageviews)}>
                     <Delta value={c.pageviews} prev={p.pageviews} />
@@ -59,7 +71,10 @@ export default function TrafficSection({ days, tz, refreshKey, onForbidden, sign
                 <header className={styles.cardHead}>
                     <div>
                         <h2>Visitors per day</h2>
-                        <p>Everyone who opened the site, signed in or not. From Umami.</p>
+                        <p>
+                            Everyone who opened the site, signed in or not. From Umami.
+                            {hasBots && ' Likely bots are an estimate: laptops in the US or Singapore that arrived with no link.'}
+                        </p>
                     </div>
                     <div className={styles.headActions}>
                         {t.activeNow !== null && (
@@ -68,7 +83,14 @@ export default function TrafficSection({ days, tz, refreshKey, onForbidden, sign
                         <a className={styles.ghostButton} href={t.dashboardUrl} target="_blank" rel="noreferrer">Open Umami ↗</a>
                     </div>
                 </header>
-                <ColumnChart points={points} label="Visitors" color="var(--bp-und)" />
+                {hasBots && (
+                    <div className={styles.splitLegend} aria-hidden="true">
+                        <span><i style={{ background: 'var(--bp-und)' }} />People</span>
+                        <span><i style={{ background: BOT_COLOR }} />Likely bots (estimate)</span>
+                    </div>
+                )}
+                <ColumnChart points={points} label="Visitors" color="var(--bp-und)"
+                    topColor={BOT_COLOR} topLabel={hasBots ? 'Likely bots (estimate)' : undefined} />
             </section>
 
             <div className={styles.twoCol}>

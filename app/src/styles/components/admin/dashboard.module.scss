@@ -382,6 +382,26 @@
     border-radius: 4px 4px 0 0;
     transition: filter .12s ease;
   }
+
+  .stacked {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    b { display: block; flex-basis: 0; min-height: 0; }
+  }
+}
+
+.splitLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem 1rem;
+  margin: 0 0 .75rem;
+  font-size: .85rem;
+  color: var(--bp-gray-d);
+
+  span { display: inline-flex; align-items: center; gap: .4rem; }
+  i { width: .8rem; height: .8rem; border-radius: 3px; display: inline-block; }
 }
 
 .barActive {
