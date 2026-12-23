@@ -1,7 +1,5 @@
 'use client';
-import {useState, useEffect, useRef, Suspense} from 'react';
-import { LoadingScreen } from '@/components/StatusScreen';
-import {useSearchParams} from 'next/navigation';
+import {useState, useEffect, useRef} from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import Link from 'next/link';
 import styles from '@/styles/sentenceanalyzer.module.scss';
@@ -21,8 +19,14 @@ import { playFinishedSound } from '@/lib/finishedSound';
 
 // initialSentence: { analysis, originalLanguage, translationLanguage } that the
 // /sentence/<id> page fetched on the server, so the breakdown is in the HTML.
+// ?id= and ?text= arrive only on full page loads (the extension, links that
+// open a new tab), so they are read once in an effect. useSearchParams would
+// make Next skip this whole component in the server HTML and show a loading
+// screen until the JavaScript ran: on /analyze, the page most people open,
+// that put the largest paint after hydration (LCP 6.7 s in Lighthouse mobile).
+const queryParam = (key) => new URLSearchParams(window.location.search).get(key);
+
 const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }) => {    
-    const searchParams = useSearchParams();
     const { loadSentence, isAuthenticated, loading: authLoading } = useAuth();
     const { t, language, nativeLanguage, supportedLanguages } = useLanguage();
 
@@ -79,7 +83,7 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
     useEffect(() => {
         // First check for prop sentenceId (from /sentence/[id] route)
         // Then fall back to query param (from /?id= route)
-        const idToLoad = propSentenceId || searchParams.get('id');
+        const idToLoad = propSentenceId || queryParam('id');
         if (idToLoad) {
             loadSavedSentence(idToLoad);
         }
@@ -87,7 +91,7 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
         // Check for pending analysis from localStorage (from tutor examples),
         // or ?text= from the browser extension on pages it can't run on.
         // A link only fills the input, so it never spends anyone's quota.
-        const textParam = searchParams.get('text')?.slice(0, 1000);
+        const textParam = queryParam('text')?.slice(0, 1000);
         const pendingAnalysis = localStorage.getItem('pendingAnalysis') || textParam;
         if (pendingAnalysis) {
             // Clear the localStorage item
@@ -111,7 +115,7 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
             }
         }
 
-    }, [searchParams, propSentenceId]);
+    }, [propSentenceId]);
 
     // Fetch again when someone signs in or out on this page. The first session
     // answer after a page load is not a change: the fetch above already went
@@ -122,7 +126,7 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
         const before = settledAuth.current;
         settledAuth.current = isAuthenticated;
         if (before === null || before === isAuthenticated) return;
-        const idToLoad = propSentenceId || searchParams.get('id');
+        const idToLoad = propSentenceId || queryParam('id');
         if (idToLoad) loadSavedSentence(idToLoad);
     }, [authLoading, isAuthenticated]);
     
@@ -281,19 +285,7 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
     )
 }
 
-// useSearchParams needs a Suspense boundary of its own; the root layout no
-// longer wraps every page in one (it hid each page behind a loading screen
-// for the first paint, see app/layout.jsx).
-export default function SentenceAnalyzerWithParams(props) {
-    return (
-        <Suspense fallback={<LoadingScreen />}>
-            <SentenceAnalyzer {...props} />
-        </Suspense>
-    );
-}
+export default SentenceAnalyzer;
 
-// Without the Suspense boundary, for pages rendered per request (they never
-// suspend on the query string). A server-rendered breakdown is large, and
-// React sends a large Suspense boundary after its fallback and reveals it at
-// least 300 ms later, so the loading screen would flash before every breakdown.
+// Older name, kept for the /sentence/<id> page's import.
 export { SentenceAnalyzer as SentenceAnalyzerInline };

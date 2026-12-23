@@ -166,7 +166,15 @@ def cjk_plan(cmap, exact, top, block, size):
     return plan
 
 
+# Ideographs and kana in the Korean fonts: left to the system CJK font. A
+# Japanese or Chinese page (or a reviewer named W映月) otherwise pulled 1.5 to
+# 2 MB of Korean-style hanja pieces, and Korean glyph shapes are the wrong
+# ones for Chinese and Japanese text anyway.
+NOT_IN_KOREAN = (set(range(0x3400, 0xA000)) | set(range(0xF900, 0xFB00)) | set(range(0x20000, 0x30000)) | KANA)
+
+
 def korean_plan(cmap):
+    cmap = cmap - NOT_IN_KOREAN
     top = set([cp for cp in content_frequency(0xAC00, 0xD7A3) if cp in cmap][:700])
     return cjk_plan(cmap, [('punct', CJK_MARKS), ('jamo', HANGUL_COMPAT_JAMO), ('oldjamo', OLD_HANGUL_JAMO)], top, (0xAC00, 0xD7A3), 350)
 
