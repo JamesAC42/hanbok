@@ -113,7 +113,7 @@ const REASON_MESSAGES = {
     unknown: "That isn't a plan we sell.",
     none: "You don't have a subscription to change.",
     same: "You're already on that plan.",
-    past_due: 'Your last payment failed. Update your card in Manage subscription on your profile first.',
+    past_due: 'Your last payment didn\'t go through. Update your card first.',
 };
 
 module.exports = { liveSubscriptionFor, planSwitch, previewSwitch, switchPlan, SUBSCRIPTION_PRICES, REASON_MESSAGES };

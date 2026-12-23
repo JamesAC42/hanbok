@@ -105,3 +105,20 @@
 .wide {
     @media (max-width: 40rem) { display: none; }
 }
+
+// Last charge failed (components/PaymentFailedBanner).
+.alert {
+    --tone: var(--bp-flame);
+    --tone-d: var(--bp-flame-d);
+    --tone-soft: var(--bp-flame-soft);
+    --tone-line: var(--bp-flame-line);
+}
+
+button.cta {
+    border: 0;
+    font: inherit;
+    font-weight: 800;
+    cursor: pointer;
+
+    &:disabled { opacity: .7; cursor: default; }
+}

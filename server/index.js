@@ -275,6 +275,9 @@ app.post('/api/account/delete', deleteAccountLimit, isAuthenticated, (req, res) 
 
 // Staging only (404 on the live site): delete your test account to sign up again.
 app.post('/api/staging/delete-me', (req, res) => require('./controllers/stagingTools').deleteMe(req, res));
+app.post('/api/staging/end-trial', (req, res) => require('./controllers/stagingTools').endTrial(req, res));
+app.post('/api/staging/card-trial', (req, res) => require('./controllers/stagingTools').cardTrial(req, res));
+app.post('/api/staging/set-card', (req, res) => require('./controllers/stagingTools').setCard(req, res));
 
 // Password reset routes
 app.post('/api/request-password-reset', passwordResetLimit, (req, res) => {
@@ -534,6 +537,9 @@ app.get('/api/progress', isAuthenticated, async (req, res) => {
 app.post('/api/create-checkout-session', isAuthenticated, createCheckoutSession);
 app.post('/api/subscription/switch-preview', isAuthenticated, (req, res) => require('./controllers/planSwitchRoute').preview(req, res));
 app.post('/api/subscription/switch', isAuthenticated, (req, res) => require('./controllers/planSwitchRoute').change(req, res));
+// A payer whose last charge failed: Stripe's card page, then pay the open invoice (utils/fixCard).
+app.post('/api/subscription/fix-card', isAuthenticated, (req, res) => require('./controllers/fixCardRoute').open(req, res));
+app.post('/api/subscription/retry-payment', isAuthenticated, (req, res) => require('./controllers/fixCardRoute').retry(req, res));
 app.get('/api/checkout-result', isAuthenticated, (req, res) => require('./controllers/checkoutResultRoute')(req, res));
 app.get('/api/pricing/offer', require('./controllers/pricingOffer'));
 app.get('/api/daily-sentence', (req, res) => {
