@@ -10,6 +10,7 @@ import styles from '@/styles/home/dashboardhome.module.scss';
 // the app can go public). Never shown inside the Play app or an installed copy.
 // Turned on and off by ANDROID_TEST_CARD in server/config/flags.*.env.
 export const TESTER_GROUP_URL = 'https://groups.google.com/g/hanbok-android-testers';
+export const TESTER_OPTIN_URL = 'https://play.google.com/apps/testing/com.hanbokstudy.app';
 const DISMISS_KEY = 'hanbokAndroidTestCardDismissed';
 
 let configPromise = null;
@@ -57,11 +58,13 @@ const AndroidTestCard = ({ where = 'home' }) => {
                 </p>
                 <ol className={styles.testSteps}>
                     <li>Join the tester group with the Google account on this phone.</li>
-                    <li>Google is checking the test app now. As soon as it&apos;s approved, usually within a few days, we&apos;ll email the group the install link.</li>
+                    <li>Open the test link, tap Become a tester, then install Hanbok from Google Play.</li>
                 </ol>
                 <div className={styles.extensionActions}>
                     <a href={TESTER_GROUP_URL} target="_blank" rel="noopener noreferrer" className={styles.extensionButton}
                         onClick={() => track('android_test_card_click', { where, step: 'group' })}>Join the tester group</a>
+                    <a href={TESTER_OPTIN_URL} target="_blank" rel="noopener noreferrer" className={styles.extensionLink}
+                        onClick={() => track('android_test_card_click', { where, step: 'optin' })}>Open the test link</a>
                     <button type="button" className={styles.extensionDismiss} onClick={dismiss}>Not now</button>
                 </div>
                 <p className={styles.testFine}>Open everywhere except the EU, Iceland, Liechtenstein and Norway.</p>
