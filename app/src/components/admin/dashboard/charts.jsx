@@ -15,7 +15,9 @@ const niceMax = (value) => {
 
 // Single-series column chart with a hover/keyboard readout. Points are
 // { key, value }; key is a date string unless xLabel says otherwise.
-export function ColumnChart({ points, label, color = 'var(--bp-read)', format = fmt, xLabel = fmtDate, height = 200 }) {
+// A point with `top` draws its column in two parts: the bottom (value - top)
+// in `color` and the top part in `topColor`, e.g. people under likely bots.
+export function ColumnChart({ points, label, color = 'var(--bp-read)', topColor = 'var(--bp-gray)', topLabel, format = fmt, xLabel = fmtDate, height = 200 }) {
     const plotRef = useRef(null);
     const [active, setActive] = useState(null);
     const n = points.length;
@@ -65,7 +67,14 @@ export function ColumnChart({ points, label, color = 'var(--bp-read)', format = 
                     <div className={styles.bars} style={{ gap: n > 120 ? 0 : n > 45 ? 1 : 3 }}>
                         {points.map((p, i) => (
                             <span key={p.key} className={i === active ? styles.barActive : undefined}>
-                                <i style={{ height: p.value ? `max(3px, ${(p.value / max) * 100}%)` : 0, background: color }} />
+                                {p.top ? (
+                                    <i className={styles.stacked} style={{ height: `max(3px, ${(p.value / max) * 100}%)` }}>
+                                        <b style={{ flexGrow: p.top, background: topColor }} />
+                                        <b style={{ flexGrow: p.value - p.top, background: color }} />
+                                    </i>
+                                ) : (
+                                    <i style={{ height: p.value ? `max(3px, ${(p.value / max) * 100}%)` : 0, background: color }} />
+                                )}
                             </span>
                         ))}
                     </div>
@@ -86,10 +95,10 @@ export function ColumnChart({ points, label, color = 'var(--bp-read)', format = 
             <details className={styles.dataTable}>
                 <summary>See the numbers</summary>
                 <table>
-                    <thead><tr><th>Date</th><th>{label}</th></tr></thead>
+                    <thead><tr><th>Date</th><th>{label}</th>{topLabel && <th>{topLabel}</th>}</tr></thead>
                     <tbody>
                         {[...points].reverse().map((p) => (
-                            <tr key={p.key}><td>{xLabel(p.key)}</td><td>{format(p.value)}</td></tr>
+                            <tr key={p.key}><td>{xLabel(p.key)}</td><td>{format(p.value)}</td>{topLabel && <td>{format(p.top || 0)}</td>}</tr>
                         ))}
                     </tbody>
                 </table>

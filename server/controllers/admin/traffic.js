@@ -113,24 +113,35 @@ const optional = (promise) => promise.catch((error) => {
 // people there who typed the address in are counted as bots too; small next to
 // the ~1,000 a week this removes.
 const BOT_COUNTRIES = ['US', 'SG'];
-const likelyBots = async (c, range, totalVisitors) => {
+// The daily split is an estimate: each country's laptop visitors per day,
+// times that country's no-referrer share over the whole range (Umami has no
+// per-day "no referrer" count without one call per day).
+const likelyBots = async (c, range, totalVisitors, { tz, dayKeys } = {}) => {
     const site = `/websites/${c.websiteId}`;
     const perCountry = await Promise.all(BOT_COUNTRIES.map(async (country) => {
         const filter = { ...range, device: 'laptop', country };
-        const [stats, referred] = await Promise.all([
+        const [stats, referred, series] = await Promise.all([
             umamiGet(`${site}/stats`, filter, c),
             metric(c, filter, ['referrer'], 100),
+            dayKeys ? optional(umamiGet(`${site}/pageviews`, { ...filter, unit: 'day', timezone: tz }, c)) : Promise.resolve(null),
         ]);
         const visitors = normalizeStats(stats).visitors;
         const fromReferrers = referred.reduce((sum, row) => sum + row.value, 0);
-        return { country, visitors, direct: Math.max(0, visitors - fromReferrers) };
+        const direct = Math.max(0, visitors - fromReferrers);
+        const share = visitors ? direct / visitors : 0;
+        const daily = series ? toDailySeries(series.sessions, dayKeys).map((v) => v * share) : null;
+        return { country, visitors, direct, daily };
     }));
     // An Umami that ignored the filters answers with the whole site's numbers.
     if (perCountry.reduce((sum, row) => sum + row.visitors, 0) > totalVisitors) return null;
+    const daily = dayKeys && perCountry.every((row) => row.daily)
+        ? dayKeys.map((_, i) => Math.round(perCountry.reduce((sum, row) => sum + row.daily[i], 0)))
+        : null;
     return {
         visitors: perCountry.reduce((sum, row) => sum + row.direct, 0),
         rule: 'laptop visitors from US or SG with no referrer',
-        byCountry: perCountry,
+        byCountry: perCountry.map(({ country, visitors, direct }) => ({ country, visitors, direct })),
+        daily,
     };
 };
 
@@ -155,7 +166,7 @@ const buildTraffic = async ({ days, tz, now = new Date(), pageLimit = 12, eventL
         optional(metric(c, range, ['device'], 5)),
         optional(metric(c, range, ['event'], eventLimit)),
         optional(umamiGet(`${site}/active`, {}, c)),
-        withBots ? optional(likelyBots(c, range, normalizeStats(current).visitors)) : Promise.resolve(null),
+        withBots ? optional(likelyBots(c, range, normalizeStats(current).visitors, { tz, dayKeys })) : Promise.resolve(null),
     ]);
 
     const pageviews = toDailySeries(series?.pageviews, dayKeys);
@@ -167,7 +178,14 @@ const buildTraffic = async ({ days, tz, now = new Date(), pageLimit = 12, eventL
         range: { days, from, to: now, tz },
         stats: { current: normalizeStats(current), prev: normalizeStats(prev) },
         activeNow: active ? num(active.visitors ?? active.x ?? active) : null,
-        series: dayKeys.map((date, i) => ({ date, pageviews: pageviews[i], visitors: visitors[i] })),
+        // likelyBots: estimated bot visitors that day (never more than the day's
+        // visitors), or absent when the bot numbers couldn't be read.
+        series: dayKeys.map((date, i) => ({
+            date,
+            pageviews: pageviews[i],
+            visitors: visitors[i],
+            ...(bots?.daily ? { likelyBots: Math.min(visitors[i], bots.daily[i]) } : {}),
+        })),
         pages: pages || [],
         referrers: referrers || [],
         countries: countries || [],
@@ -234,7 +252,7 @@ const getTraffic = async (req, res) => {
     const days = parseDays(req.query.days);
     const tz = parseTimeZone(req.query.tz);
     try {
-        const { value, cachedAt } = await trafficCache.get(`${days}|${tz}`, () => buildTraffic({ days, tz }), { fresh: req.query.fresh === '1' });
+        const { value, cachedAt } = await trafficCache.get(`${days}|${tz}`, () => buildTraffic({ days, tz, withBots: true }), { fresh: req.query.fresh === '1' });
         res.json({ success: true, cachedAt: new Date(cachedAt), ...value });
     } catch (error) {
         console.error('Admin traffic failed:', error.message);
