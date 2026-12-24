@@ -10,6 +10,7 @@ import { PLAN_PRICES, BASIC_FOR_SALE, dealYearlyPrice, formatPrice, dealAmountLa
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 import { readWaitingSentence } from '@/lib/waitingSentence';
+import { LIMIT_REVIEW } from '@/lib/reviews';
 
 // The server resets the free week on Sunday at midnight (server time, UTC).
 const resetLabel = (now = new Date()) => {
@@ -188,6 +189,13 @@ const WeeklyLimitPopup = ({ onClose }) => {
                     {cta}
                 </button>
                 <p data-upsell className={`${styles.fine} ${styles.ctaNote}`}>{ctaNote}</p>
+                {/* Under the button so it stays on a phone's first screen. */}
+                {LIMIT_REVIEW && (
+                    <figure className={styles.review}>
+                        <blockquote>&ldquo;{LIMIT_REVIEW.quote}&rdquo;</blockquote>
+                        <figcaption>{LIMIT_REVIEW.name}</figcaption>
+                    </figure>
+                )}
 
                 <p data-upsell className={styles.fine}>
                     <button
