@@ -13,9 +13,11 @@ const PLATFORMS = ['android', 'ios', 'desktop'];
 const SHELLS = ['browser', 'pwa', 'twa'];
 const FROM = ['card', 'app_page'];
 const VISITOR_ID = /^[A-Za-z0-9-]{8,64}$/;
+// Two-letter country from the CF-IPCountry header; XX and T1 (Tor) mean unknown.
+const countryOf = (c) => (typeof c === 'string' && /^[A-Z]{2}$/.test(c) && c !== 'XX' ? c : null);
 
 // Pure: the row to store, or null when the body doesn't make sense.
-const buildEvent = (body, { userId = null, group = 'anon', now = new Date() } = {}) => {
+const buildEvent = (body, { userId = null, group = 'anon', country = null, now = new Date() } = {}) => {
     const { event, platform, shell, from, visitorId } = body || {};
     if (!EVENTS.includes(event)) return null;
     const vid = typeof visitorId === 'string' && VISITOR_ID.test(visitorId) ? visitorId : null;
@@ -28,6 +30,7 @@ const buildEvent = (body, { userId = null, group = 'anon', now = new Date() } = 
         userId: userId || null,
         visitorId: vid,
         group,
+        ...(countryOf(country) ? { country: countryOf(country) } : {}),
         at: now,
     };
 };
@@ -41,7 +44,7 @@ const saveAppInstallEvent = async (req, res) => {
         const user = userId
             ? await db.collection('users').findOne({ userId }, { projection: { tier: 1, autoTrial: 1, subscription: 1 } })
             : null;
-        const row = buildEvent(req.body, { userId, group: groupOf(user) });
+        const row = buildEvent(req.body, { userId, group: groupOf(user), country: req.headers?.['cf-ipcountry'] });
         if (!row) return res.status(400).json({ success: false, error: 'Nothing to save' });
         await db.collection('app_install_events').insertOne(row);
         res.json({ success: true });

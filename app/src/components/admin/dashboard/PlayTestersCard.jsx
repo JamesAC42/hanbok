@@ -15,6 +15,7 @@ const STATUS = {
 };
 
 const day = (d) => new Date(d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+const dayTime = (d) => new Date(d).toLocaleString(undefined, { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 export default function PlayTestersCard({ refreshKey, onForbidden, onOpenUser }) {
     const { data, error, loading, reload } = useAdminData('/api/admin/play-testers', { onForbidden });
@@ -71,6 +72,36 @@ export default function PlayTestersCard({ refreshKey, onForbidden, onOpenUser })
                     </table>
                 </div>
             ) : <p className={styles.empty}>Nobody has opened the test app signed in yet.</p>}
+
+            {data.signedOut?.length > 0 && (
+                <details className={styles.cardNote}>
+                    <summary>
+                        {fmt(t.signedOutDevices)} signed-out {t.signedOutDevices === 1 ? 'phone' : 'phones'}
+                        {t.signedOutBeforeTest > 0 && `, ${fmt(t.signedOutBeforeTest)} from before the test opened`}
+                    </summary>
+                    <p className={styles.muted}>
+                        Phones that opened the app but never signed in. Ones from before the test opened can only be
+                        Google&apos;s review and test devices, or your own. One short session that never comes back also
+                        looks like a test device. Country is only known for sessions from Dec 24 on.
+                    </p>
+                    <div className={styles.tableWrap}>
+                        <table className={styles.table}>
+                            <thead><tr><th>First opened</th><th>Last opened</th><th>Sessions</th><th>Country</th><th></th></tr></thead>
+                            <tbody>
+                                {data.signedOut.map((d, i) => (
+                                    <tr key={i}>
+                                        <td>{dayTime(d.firstLaunch)}</td>
+                                        <td>{timeAgo(d.lastLaunch)}</td>
+                                        <td>{fmt(d.sessions)} · {fmt(d.daysUsed)} {d.daysUsed === 1 ? 'day' : 'days'}</td>
+                                        <td>{d.country || '–'}</td>
+                                        <td>{d.beforeTest && <span className={styles.chip}>Before test</span>}</td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            )}
 
             <p className={styles.cardNote}>
                 &quot;Check&quot; means they haven&apos;t opened the app for 3+ days, or not since day 14. They may still have it

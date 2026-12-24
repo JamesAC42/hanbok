@@ -41,6 +41,7 @@ const buildPlayTesters = ({ launches = [], linkRows = [], users = [], adminEmail
 
     const byAccount = new Map();
     const unlinked = new Map(); // visitorId -> dates
+    const countryOf = new Map(); // visitorId -> last known country
     for (const r of launches) {
         const at = toDate(r.at);
         if (!at) continue;
@@ -50,6 +51,7 @@ const buildPlayTesters = ({ launches = [], linkRows = [], users = [], adminEmail
             if (r.visitorId) {
                 if (!unlinked.has(r.visitorId)) unlinked.set(r.visitorId, []);
                 unlinked.get(r.visitorId).push(at);
+                if (r.country) countryOf.set(r.visitorId, r.country);
             }
             continue;
         }
@@ -97,7 +99,12 @@ const buildPlayTesters = ({ launches = [], linkRows = [], users = [], adminEmail
     const order = { done: 0, check: 1, onTrack: 2 };
     people.sort((a, b) => order[a.status] - order[b.status] || a.firstLaunch - b.firstLaunch);
 
-    const signedOut = [...unlinked.values()].map(summarize);
+    // Phones that never signed in. Ones first opened before the test went
+    // live can only be Google's review and test devices (or James's own).
+    const signedOut = [...unlinked.entries()].map(([vid, dates]) => {
+        const s = summarize(dates);
+        return { ...s, country: countryOf.get(vid) || null, beforeTest: s.firstLaunch < TEST_START };
+    });
     const count = (s) => people.filter((p) => p.status === s).length;
     return {
         goalDays: GOAL_DAYS,
@@ -108,6 +115,7 @@ const buildPlayTesters = ({ launches = [], linkRows = [], users = [], adminEmail
             onTrack: count('onTrack'),
             check: count('check'),
             signedOutDevices: signedOut.length,
+            signedOutBeforeTest: signedOut.filter((d) => d.beforeTest).length,
             skippedAdmin,
         },
         people,
@@ -134,7 +142,7 @@ const findPlayTesters = async (db, { now = new Date(), adminEmails = [] } = {}) 
     const events = db.collection('app_install_events');
     const launches = await events.find(
         { event: 'launch', shell: 'twa', at: { $gte: new Date(TEST_START.getTime() - 7 * DAY) } },
-        { projection: { _id: 0, userId: 1, visitorId: 1, at: 1 } },
+        { projection: { _id: 0, userId: 1, visitorId: 1, at: 1, country: 1 } },
     ).toArray();
     const visitors = [...new Set(launches.filter((r) => !r.userId && r.visitorId).map((r) => r.visitorId))];
     const linkRows = visitors.length
