@@ -95,6 +95,18 @@ const withWall = (event, data) => {
     }
 };
 
+// Listen-first test side (lib/listenTest) on sign-up events, so sign-ups can
+// be split by side.
+const withListenTest = (event, data) => {
+    if (typeof window === 'undefined' || !FOLLOW_EVENTS.includes(event)) return data;
+    try {
+        const lv = localStorage.getItem('hanbokListenTest');
+        return lv ? { ...(data || {}), lv } : data;
+    } catch (e) {
+        return data;
+    }
+};
+
 // Same idea for Meta ads (MetaPixel.jsx defines window.fbq once the pixel ID is set).
 const META_EVENTS = { signup: 'CompleteRegistration', checkout_start: 'InitiateCheckout', purchase: 'Purchase' };
 
@@ -142,7 +154,7 @@ export const track = (event, data) => {
         sendReddit(event);
         sendMeta(event, data);
     }
-    const props = withAdTags(event, withWall(event, withTrySource(event, data)));
+    const props = withAdTags(event, withListenTest(event, withWall(event, withTrySource(event, data))));
     send('track', props ? [event, props] : [event]);
 };
 
