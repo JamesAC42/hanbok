@@ -55,6 +55,10 @@ const buildPlayTesters = ({ launches = [], linkRows = [], users = [], adminEmail
             }
             continue;
         }
+        // Before the test went live nobody outside Google could have the app.
+        // Older rows came from links tapped in Gmail and other apps, which
+        // the site mistook for the Play app until Dec 24.
+        if (at < TEST_START) continue;
         for (const id of ids) {
             if (!byAccount.has(id)) byAccount.set(id, []);
             byAccount.get(id).push(at);

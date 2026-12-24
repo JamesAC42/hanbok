@@ -59,3 +59,16 @@ test('signed-out phones carry country and whether they opened before the test', 
     assert.strictEqual(r.totals.signedOutBeforeTest, 1);
     assert.deepStrictEqual(r.signedOut.map((d) => [d.beforeTest, d.country]), [[true, null], [false, 'GB']]);
 });
+
+test('account launches from before the test opened are left out', () => {
+    const r = buildPlayTesters({
+        now: new Date('2026-12-24T12:00:00Z'),
+        launches: [
+            { userId: 5, at: new Date('2026-12-21T10:00:00Z') },
+            { userId: 6, at: new Date('2026-12-21T10:00:00Z') },
+            { userId: 6, at: new Date('2026-12-23T10:00:00Z') },
+        ],
+        users: [{ userId: 5, email: 'e@x.com' }, { userId: 6, email: 'f@x.com' }],
+    });
+    assert.deepStrictEqual(r.people.map((p) => [p.userId, p.sessions]), [['6', 1]]);
+});
