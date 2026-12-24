@@ -131,6 +131,44 @@ const NEXT_SENTENCES = {
 };
 const LANGUAGE_NAMES = { ko: 'Korean', ja: 'Japanese', zh: 'Chinese' };
 
+// Up to two words from someone's own breakdown worth keeping: content words
+// (nouns, verbs, adjectives, adverbs) in dictionary form, with a short meaning.
+// Names, pronouns, particles, endings and helper words are skipped, and so are
+// the most common first-week words when anything else is left. Longer words
+// win (they are rarely the basic ones); they are listed in sentence order.
+const KEEP_TYPE = /noun|verb|adjective|adverb/i;
+const SKIP_TYPE = /proper|pronoun|auxiliary|bound|dependent|copula|particle|ending/i;
+const COMMON_WORDS = new Set([
+    '오늘', '내일', '어제', '지금', '시간', '사람', '친구', '것', '거', '때', '집', '일', '말', '저', '나', '우리',
+    '하다', '있다', '없다', '되다', '이다', '아니다', '가다', '오다', '보다', '먹다', '좋다', '싫다', '많다',
+    '알다', '모르다', '주다', '싶다', '같다', '너무', '정말', '진짜', '아주', '잘', '안', '못', '좀', '다', '또',
+    '今日', '明日', '昨日', '今', '時間', '人', '友達', 'こと', 'もの', '私', 'する', 'いる', 'ある', 'なる',
+    '行く', '来る', '見る', '言う', '食べる', 'いい', '良い', 'とても', '本当',
+]);
+const keepWordsFrom = (components, max = 2) => {
+    const found = [];
+    for (const c of Array.isArray(components) ? components : []) {
+        const type = String(c?.type || '');
+        if (!KEEP_TYPE.test(type) || SKIP_TYPE.test(type)) continue;
+        const word = String(c.dictionary_form || c.text || '').trim();
+        const raw = typeof c.meaning === 'string' ? c.meaning : c.meaning?.description;
+        const meaning = String(raw || '').replace(/\([^)]*\)/g, '').split(/[,;]/)
+            .map((m) => m.trim()).filter(Boolean).slice(0, 2).join(', ');
+        if (!word || !meaning || Array.from(word).length > 12 || found.some((w) => w.word === word)) continue;
+        found.push({ word, meaning: meaning.length > 40 ? `${meaning.slice(0, 39).trimEnd()}…` : meaning, at: found.length });
+    }
+    const rarer = found.filter((w) => !COMMON_WORDS.has(w.word));
+    return (rarer.length ? rarer : found)
+        .sort((a, b) => Array.from(b.word).length - Array.from(a.word).length || a.at - b.at)
+        .slice(0, max)
+        .sort((a, b) => a.at - b.at)
+        .map(({ word, meaning }) => ({ word, meaning }));
+};
+const clipText = (text, max) => {
+    const chars = Array.from(String(text || '').trim());
+    return chars.length > max ? `${chars.slice(0, max - 1).join('').trimEnd()}…` : chars.join('');
+};
+
 const nextSentenceFor = (userId, language) => {
     const lang = NEXT_SENTENCES[String(language || '').slice(0, 2)] ? String(language).slice(0, 2) : 'ko';
     const list = NEXT_SENTENCES[lang];
@@ -208,7 +246,30 @@ const COPY = {
         button: { label: 'See plans', path: '/pricing' },
     }),
     // Plain, so it reads like a note from a person and lands in Primary.
-    next: (name, { count = 0, sentence = nextSentenceFor(0, 'ko'), paid = false } = {}) => ({
+    // With one breakdown, it is about their own sentence: the stock-sentence
+    // version reached 21 people and none came back within 3 days (Dec 24).
+    next: (name, { count = 0, sentence = nextSentenceFor(0, 'ko'), paid = false, first = null } = {}) => (first ? {
+        plain: true,
+        subject: first.words.length
+            ? `${first.words.map((w) => w.word).join(' and ')}, from your sentence`
+            : `Your sentence on Hanbok: ${clipText(first.text, 40)}`,
+        intro: `Hi ${name},`,
+        paragraphs: [
+            'You broke down this sentence on Hanbok:',
+            clipText(first.text, 200),
+            ...(first.words.length
+                ? [first.words.length === 1 ? 'One word from it worth keeping:' : 'Two words from it worth keeping:',
+                    ...first.words.map((w) => `${w.word}: ${w.meaning}`)]
+                : []),
+            'A word sticks when you see it again. Your breakdown is saved, with a button that keeps its new words as flashcards.',
+            paid
+                ? 'Your plan has no weekly limit, so break down as many as you like.'
+                : `Your free account has ${WEEKLY_FREE_LIMIT} breakdowns a week, and they come back every Sunday.`,
+        ],
+        button: { label: 'Open my breakdown', path: `/sentence/${encodeURIComponent(first.key)}` },
+        links: [{ label: `Or try a new one, ${sentence.text} (${sentence.en})`, path: `/analyze?text=${encodeURIComponent(sentence.text)}` }],
+        ...(paid && { footer: "You're getting this because you have a Hanbok account." }),
+    } : {
         plain: true,
         subject: `Try this one: ${sentence.text}`,
         intro: `Hi ${name},`,
@@ -634,6 +695,19 @@ const findCandidates = async (db, now = new Date()) => {
         'lifecycleEmails.next': { $exists: false },
     }).project(USER_PROJECTION).toArray();
     const nextStats = await sentenceStats(db, nextUsers.map((u) => u.userId));
+    // Their one breakdown so far, for the email about their own sentence
+    const oneIds = nextUsers.filter((u) => (nextStats.get(u.userId)?.count || 0) === 1).map((u) => u.userId);
+    const firstDocs = oneIds.length === 0 ? [] : await db.collection('sentences').find(
+        { userId: { $in: oneIds } },
+        { projection: { userId: 1, text: 1, publicId: 1, sentenceId: 1, 'analysis.components': 1 } },
+    ).toArray();
+    const firstByUser = new Map(firstDocs.map((d) => [d.userId, d]));
+    const firstFor = (userId) => {
+        const doc = firstByUser.get(userId);
+        const key = doc && (doc.publicId || doc.sentenceId);
+        if (!doc || !doc.text || key == null) return null;
+        return { text: doc.text, key: String(key), words: keepWordsFrom(doc.analysis?.components) };
+    };
     const next = nextUsers
         // Asked for a line every morning (services/morningEmails.js): that email does this job
         .filter((u) => !(u.onboarding?.state === 'done' && u.onboarding.morningEmail === true))
@@ -643,7 +717,7 @@ const findCandidates = async (db, now = new Date()) => {
             // Their own line for today when they set up a plan, else a stock one
             const planLine = lineFor(u, now);
             const sentence = planLine ? { lang: planLine.lang, text: planLine.text, en: planLine.en } : nextSentenceFor(u.userId, nextStats.get(u.userId)?.lang);
-            return { ...u, emailData: { count, sentence, paid: (u.tier || 0) > 0 } };
+            return { ...u, emailData: { count, sentence, paid: (u.tier || 0) > 0, first: count === 1 ? firstFor(u.userId) : null } };
         });
 
     // day3: accounts created 3-7 days ago that haven't had it
@@ -864,6 +938,7 @@ module.exports = {
     isEligibleForLimit,
     isEligibleForNext,
     nextSentenceFor,
+    keepWordsFrom,
     isEligibleForDay3,
     isEligibleForWinback,
     withUtm,
