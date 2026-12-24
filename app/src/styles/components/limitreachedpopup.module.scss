@@ -392,6 +392,30 @@
 
 .ctaNote { margin-top: .7rem !important; }
 
+// A learner's words, under the button.
+.review {
+    margin: .9rem 0 .2rem;
+    padding: .75rem .95rem;
+    text-align: left;
+    border: 2px solid var(--bp-line);
+    border-radius: 14px;
+    background: var(--bp-soft);
+
+    blockquote {
+        margin: 0;
+        font-size: .92rem;
+        font-weight: 700;
+        line-height: 1.45;
+        color: var(--foreground);
+    }
+    figcaption {
+        margin-top: .3rem;
+        font-size: .8rem;
+        font-weight: 700;
+        color: var(--bp-ink2);
+    }
+}
+
 // Phones: keep both plans side by side so the button stays on the first screen.
 @media (max-width: 30rem) {
     .wide .art { display: none; }
