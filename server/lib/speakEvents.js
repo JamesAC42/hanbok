@@ -17,6 +17,11 @@ const EVENT_TYPES = {
     call_connected: 'call',
     mic_denied: 'call',
     connect_failed: 'call',
+    // The call's "can't hear you" check (once per call each) and the mic picker
+    mic_silent: 'call',
+    mic_unheard: 'call',
+    mic_problem: 'call',
+    mic_switch: 'call',
     assist_change: 'call',
     help_tap: 'call',
     script_open: 'call',
@@ -46,7 +51,7 @@ const EVENT_TYPES = {
     start_failed: 'server',
 };
 
-const META_KEYS = ['where', 'scene', 'assist', 'from', 'reason', 'on', 'left'];
+const META_KEYS = ['where', 'scene', 'assist', 'from', 'reason', 'on', 'left', 'device', 'engine', 'mic', 'mics', 'bursts', 'problem', 'inApp'];
 
 const cleanMeta = (meta) => {
     if (!meta || typeof meta !== 'object') return undefined;
