@@ -37,10 +37,6 @@ async function expectSignedIn(page, email, what) {
 test('email sign-up from a phrase page', async ({ page, profile }, testInfo) => {
     test.skip(!['desktop-chrome', 'iphone-instagram'].includes(profile.name), 'Runs in Desktop Chrome and Instagram on iPhone');
     const email = newEmail(testInfo);
-    // The deck's button side of the email-box test (components/auth/EmailStart).
-    await page.addInitScript(() => {
-        try { localStorage.setItem('hanbokKeepVariant', 'ask1'); } catch { /* ignore */ }
-    });
     await page.goto(`/phrases/kamsahamnida?${UTM}`);
     const card = signupCard(page, ['deck']);
     await expect(card, 'deck card shows').toBeVisible({ timeout: 30_000 });
@@ -55,15 +51,13 @@ test('email sign-up from a phrase page', async ({ page, profile }, testInfo) => 
     await testInfo.attach('signed in', { body: await page.screenshot(), contentType: 'image/png' });
 });
 
-// Phrase page "Break this down" -> breakdown -> the Keep card's email-only
-// sign-up (no password, /api/email-start). If this run's IP is already past
-// its free tries, the sign-up wall's email button is the way in instead.
+// Phrase page "Break this down" -> breakdown -> the Keep card's email sign-up.
+// Since the Dec 24 read everyone gets the button side (ask1); the email-box
+// branch below only runs if a page forces ?keep=email1. If this run's IP is
+// already past its free tries, the sign-up wall's email button is the way in.
 test('email sign-up under a breakdown', async ({ page, profile }, testInfo) => {
     test.skip(profile.name !== 'android-facebook', 'Runs in Facebook on Android');
     const email = newEmail(testInfo);
-    await page.addInitScript(() => {
-        try { localStorage.setItem('hanbokKeepVariant', 'email1'); } catch { /* ignore */ }
-    });
     await page.goto(`/phrases/kamsahamnida?v=one&${UTM}`);
     await clickThrough(page, page.getByRole('button', { name: 'Break this down' }).first(), 'Phrase page "Break this down"');
     await expect(signupCard(page, ['phrase-keep', 'keep', 'wall']), 'breakdown Keep card or sign-up wall shows').toBeVisible({ timeout: 90_000 });
