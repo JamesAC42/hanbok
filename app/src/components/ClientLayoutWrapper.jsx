@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { captureAttribution } from '@/lib/analytics';
+import { captureAttribution, trackEmailClick } from '@/lib/analytics';
 import Interstitials from '@/components/interstitials/Interstitials';
 import TrialBanner from '@/components/TrialBanner';
 import PaymentFailedBanner from '@/components/PaymentFailedBanner';
@@ -27,6 +27,7 @@ function ClientLayoutWrapper({ children }) {
 
   useEffect(() => {
     captureAttribution();
+    trackEmailClick();
   }, []);
 
   // Marks the page so globals.scss can hide every link to /pricing and every

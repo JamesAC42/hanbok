@@ -10,6 +10,7 @@ const {
     isEligibleForLimit,
     isEligibleForNext,
     nextSentenceFor,
+    keepWordsFrom,
     isEligibleForDay3,
     isEligibleForWinback,
     renderEmail,
@@ -172,6 +173,7 @@ const fakeDb = ({ users, rateLimits = [], sentences = [] }) => {
         },
         rate_limits: { find: (f) => cursor(rateLimits.filter((r) => matches(r, f))) },
         sentences: {
+            find: (f) => cursor(sentences.filter((s) => matches(s, f))),
             aggregate: (pipeline) => {
                 let rows = sentences.filter((s) => matches(s, pipeline[0].$match));
                 const groups = new Map();
@@ -292,4 +294,58 @@ test('run sends only the enabled types', async () => {
     assert.deepEqual(sent, []);
     assert.equal(summary.day3, 0);
     assert.equal(users[0].lifecycleEmails, undefined, 'nothing claimed for a paused type');
+});
+
+
+test('next: picks up to two content words from their own breakdown', () => {
+    const components = [
+        { text: '저는', dictionary_form: '저', type: 'pronoun', meaning: { description: 'I (humble)' } },
+        { text: '민수랑', dictionary_form: '민수', type: 'proper noun', meaning: { description: 'Minsu (name)' } },
+        { text: '배고파서', dictionary_form: '배고프다', type: 'descriptive_verb', meaning: { description: 'to be hungry, starving; also used loosely' } },
+        { text: '라면을', dictionary_form: '라면', type: 'noun', meaning: { description: 'ramyeon (instant noodles)' } },
+        { text: '먹을', dictionary_form: '먹다', type: 'action_verb', meaning: { description: 'to eat' } },
+        { text: '거예요', dictionary_form: '거', type: 'bound noun', meaning: { description: 'thing' } },
+    ];
+    assert.deepEqual(keepWordsFrom(components), [
+        { word: '배고프다', meaning: 'to be hungry, starving' },
+        { word: '라면', meaning: 'ramyeon' },
+    ]);
+    const easy = (w, type = 'noun') => ({ dictionary_form: w, type, meaning: { description: `meaning of ${w}` } });
+    assert.deepEqual(keepWordsFrom([easy('오늘'), easy('친구'), easy('떡볶이'), easy('먹다', 'action_verb')]).map((w) => w.word), ['떡볶이'],
+        'common first-week words are dropped when a rarer one is there');
+    assert.deepEqual(keepWordsFrom([easy('오늘'), easy('친구'), easy('먹다', 'action_verb')]).map((w) => w.word), ['오늘', '친구'],
+        'only common words: still shows two');
+    assert.deepEqual(keepWordsFrom(undefined), []);
+    assert.deepEqual(keepWordsFrom([{ type: 'noun', dictionary_form: '집' }]), [], 'no meaning, no word');
+});
+
+test('next: with one breakdown, the email is about their own sentence and links back to it', () => {
+    const sentence = nextSentenceFor(1, 'ko');
+    const first = { text: '배고파서 라면을 먹을 거예요.', key: 'AbCdEfGhIjKl', words: [{ word: '배고프다', meaning: 'to be hungry' }, { word: '라면', meaning: 'ramyeon' }] };
+    const mail = renderEmail('next', { name: 'Mina Park', userId: 1, secret: SECRET, data: { count: 1, sentence, first } });
+    assert.equal(mail.subject, '배고프다 and 라면, from your sentence');
+    assert.ok(mail.text.includes('배고파서 라면을 먹을 거예요.'));
+    assert.ok(mail.text.includes('배고프다: to be hungry'));
+    const open = new URL(mail.text.match(/Open my breakdown: (\S+)/)[1]);
+    assert.equal(open.pathname, '/sentence/AbCdEfGhIjKl');
+    assert.equal(open.searchParams.get('utm_campaign'), 'next');
+    assert.ok(mail.text.includes(`Or try a new one, ${sentence.text}`));
+    const noWords = renderEmail('next', { name: 'x', userId: 1, secret: SECRET, data: { count: 1, sentence, first: { ...first, words: [] } } });
+    assert.match(noWords.subject, /^Your sentence on Hanbok: /);
+    assert.doesNotMatch(noWords.text, /worth keeping/);
+});
+
+test('run: the one-breakdown email uses their own sentence', async () => {
+    const hoursAgo = (h) => new Date(NOW.getTime() - h * 60 * 60 * 1000);
+    const users = [freeUser({ userId: 7, email: 'one@example.com', dateCreated: hoursAgo(30) })];
+    const db = fakeDb({ users, sentences: [{
+        userId: 7, dateCreated: hoursAgo(29), text: '라면 먹고 싶어요.', publicId: 'ZyXwVuTsRqPo',
+        analysis: { components: [{ text: '라면', dictionary_form: '라면', type: 'noun', meaning: { description: 'ramyeon' } }] },
+    }] });
+    const sent = [];
+    await runLifecycleEmails({ db, now: NOW, delayMs: 0, secret: SECRET, types: ['next'], send: async (m) => sent.push(m) });
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0].subject, '라면, from your sentence');
+    assert.ok(sent[0].text.includes('/sentence/ZyXwVuTsRqPo'));
+    assert.ok(sent[0].text.includes('라면: ramyeon'));
 });

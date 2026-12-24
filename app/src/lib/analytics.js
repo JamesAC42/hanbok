@@ -159,6 +159,26 @@ export const identifyUser = (user) => {
 };
 
 // Stores the first UTM/referrer we see so it can be attached to the account at signup.
+// Someone opened a link from one of our emails. Every email link carries
+// utm_source=email and utm_campaign=<email type> (server/services/lifecycleEmails.js
+// withUtm), so this tells "nobody clicked" apart from "clicked, then left".
+// Once per tab per email type, so a reload doesn't count twice.
+export const trackEmailClick = () => {
+    if (typeof window === 'undefined') return;
+    try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('utm_source') !== 'email') return;
+        const campaign = String(params.get('utm_campaign') || 'unknown').slice(0, 30);
+        const key = `hanbokEmailClick:${campaign}`;
+        if (sessionStorage.getItem(key)) return;
+        sessionStorage.setItem(key, '1');
+        const page = window.location.pathname.split('/')[1] || 'home';
+        track('email_click', { campaign, page: page.slice(0, 30) });
+    } catch (e) {
+        // sessionStorage can be unavailable (private mode); best-effort
+    }
+};
+
 export const captureAttribution = () => {
     if (typeof window === 'undefined') return;
     try {
