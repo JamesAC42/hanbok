@@ -8,9 +8,17 @@ export const ASHTON_REVIEW = {
     name: 'Ashton',
 };
 
+// Toni agreed (Dec 2026) to this being used with their first name only. A free
+// account: never label them a Plus member. Word for word; the "…" marks where
+// the start of their sentence was cut.
+export const TONI_REVIEW = {
+    quote: '…if everything goes well I can see myself deleting all of the other Korean learning apps that I currently have. I love the way this breaks down the sentences.',
+    name: 'Toni',
+};
+
 export const REVIEWS = [
     { quote: "Wow, this is incredible. I don't know how something like this even gets made. This will be my new go-to over AI LLMs for sure!", name: '/u/Kiolvor', source: 'reddit' },
-    { quote: "Oh my god! It's exactly what I need!! I'm a highly visual person and the interface is so pretty.", name: '/u/FuriaDC', source: 'reddit' },
+    TONI_REVIEW,
     ASHTON_REVIEW,
     { quote: "I use your tool nearly everyday and honestly I can't thank you enough!!!", name: '/u/Alternative-Part-436', source: 'reddit' },
     { quote: 'I use this tool for Chinese, it is very helpful to understand how sentences are built.', name: 'Sergio Hernández González' },
@@ -36,6 +44,7 @@ export const FEATURED_REVIEW = {
 // that used to live in components/AboutHome.jsx). Shown on the review wall.
 export const ALL_REVIEWS = [
     ASHTON_REVIEW,
+    TONI_REVIEW,
     { quote: 'I loveeee this site!! the translations are super helpful and has boosted my understanding of Korean sentence structure and grammar!', name: 'W映月' },
     { quote: 'Incredibly helpful when learning Korean, helps me a lot to understand which part of the sentence comes next!', name: 'Alex Crossan' },
     { quote: 'The UI is clean and clear, and the explanations are succinct and understandable.', name: 'Daniel Sanchez' },
