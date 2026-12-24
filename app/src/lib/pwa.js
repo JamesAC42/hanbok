@@ -50,13 +50,16 @@ export const isStandalone = () => {
 };
 
 // The Play Store app opens /home?source=twa and Android reports it as the
-// referrer. Remember it for the session so later pages know too.
+// referrer. Remember it for the session so later pages know too. Only our own
+// package counts: a link tapped in Gmail, Discord or Reddit also arrives with
+// an android-app:// referrer, and those visitors are in Chrome, not our app.
+const PLAY_APP_REFERRER = 'android-app://com.hanbokstudy.app';
 export const isPlayStoreApp = () => {
     if (typeof window === 'undefined') return false;
     try {
         if (sessionStorage.getItem('hanbokShell') === 'twa') return true;
         const fromTwa = new URLSearchParams(window.location.search).get('source')?.startsWith('twa')
-            || document.referrer.startsWith('android-app://');
+            || document.referrer === PLAY_APP_REFERRER || document.referrer.startsWith(`${PLAY_APP_REFERRER}/`);
         if (fromTwa) sessionStorage.setItem('hanbokShell', 'twa');
         return fromTwa;
     } catch {
