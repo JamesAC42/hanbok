@@ -50,3 +50,11 @@ test('summarizeAppInstalls counts people, not events, inside the range', () => {
     assert.strictEqual(s.daily.length, 30);
     assert.strictEqual(s.daily.reduce((n, d) => n + d.sessions, 0), 3);
 });
+
+test('buildEvent keeps a two-letter country and drops unknown ones', () => {
+    const body = { event: 'launch', shell: 'twa', visitorId: 'abcdefgh1' };
+    assert.strictEqual(buildEvent(body, { country: 'US' }).country, 'US');
+    assert.strictEqual(buildEvent(body, { country: 'XX' }).country, undefined);
+    assert.strictEqual(buildEvent(body, { country: '<script>' }).country, undefined);
+    assert.strictEqual(buildEvent(body, {}).country, undefined);
+});

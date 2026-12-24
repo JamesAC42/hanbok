@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
 import { SpeakCall, micErrorKind } from '@/lib/speakClient';
 import { isInAppBrowser, useInAppBrowser } from '@/lib/inAppBrowser';
+import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import { speakEvent } from '@/lib/speakEvents';
 import { characterOf, spriteSrc, ASSISTS } from '@/components/speak/characters';
@@ -66,13 +67,16 @@ const sounds = (a, b) => {
 const platform = () => {
     const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent || '';
     if (/iPhone|iPad|iPod/i.test(ua)) return /CriOS/i.test(ua) ? 'ios_chrome' : 'ios';
-    if (/Android/i.test(ua)) return 'android';
+    // The Google Play app runs in Chrome with no address bar, so the
+    // browser steps don't work there.
+    if (/Android/i.test(ua)) return isPlayStoreApp() ? 'play' : 'android';
     return 'desktop';
 };
 const MIC_DENIED = {
     ios: 'Hanbok needs your microphone for calls. Tap aA in the address bar, then Website Settings, and set Microphone to Allow. Then try again.',
     ios_chrome: 'Hanbok needs your microphone for calls. Open your iPhone Settings, tap Chrome, and turn on Microphone. Then try again.',
     android: 'Hanbok needs your microphone for calls. Tap the icon left of the address bar, then Permissions, and allow Microphone. Then try again.',
+    play: "Hanbok needs your microphone for calls. Close the app, press and hold the Hanbok icon, tap Site settings, and allow Microphone. If it's already allowed, open your phone's Settings, then Apps, Chrome, Permissions, and allow Microphone. Then open Hanbok and try again.",
     desktop: 'Hanbok needs your microphone for calls. Click the icon left of the address bar, allow the microphone, and try again.',
 };
 const micErrorText = (kind, e) => {

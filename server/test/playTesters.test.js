@@ -46,3 +46,16 @@ test('planOf', () => {
     assert.strictEqual(planOf({ tier: 0 }), 'Free');
     assert.strictEqual(planOf({ tier: 2, subscription: { stripeSubscriptionId: 's', status: 'trialing' } }), 'Plus trial');
 });
+
+test('signed-out phones carry country and whether they opened before the test', () => {
+    const r = buildPlayTesters({
+        now: new Date('2026-12-24T12:00:00Z'),
+        launches: [
+            { userId: null, visitorId: 'vid-review01', at: new Date('2026-12-20T10:00:00Z') },
+            { userId: null, visitorId: 'vid-tester01', at: new Date('2026-12-24T09:00:00Z'), country: 'GB' },
+        ],
+    });
+    assert.strictEqual(r.totals.signedOutDevices, 2);
+    assert.strictEqual(r.totals.signedOutBeforeTest, 1);
+    assert.deepStrictEqual(r.signedOut.map((d) => [d.beforeTest, d.country]), [[true, null], [false, 'GB']]);
+});
