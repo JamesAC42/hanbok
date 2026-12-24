@@ -11,21 +11,16 @@ import styles from '@/styles/components/emailstart.module.scss';
 // word deck (DeckCard): a visitor gets the same side of the test in both.
 // Dec 18 test, 50/50 per visitor: ask1 = Google button + "Sign up with email"
 // link; email1 = one email box that makes the account right there (no password,
-// server/controllers/auth/startEmail.js), Google under it. ?keep= forces one.
+// server/controllers/auth/startEmail.js), Google under it. Read Dec 24: email1
+// got 0.9% clicks on 327 card views vs ask1 1.7%, so everyone gets ask1 now.
+// ?keep=email1 still forces the email box for testing.
 const KEEP_VARIANTS = ['ask1', 'email1'];
-const KEEP_KEY = 'hanbokKeepVariant';
 export const useKeepVariant = () => {
     const [v, setV] = useState('ask1');
     useEffect(() => {
         try {
             const want = new URLSearchParams(window.location.search).get('keep');
-            if (KEEP_VARIANTS.includes(want)) { setV(want); return; }
-            let kept = localStorage.getItem(KEEP_KEY);
-            if (!KEEP_VARIANTS.includes(kept)) {
-                kept = KEEP_VARIANTS[Math.floor(Math.random() * KEEP_VARIANTS.length)];
-                localStorage.setItem(KEEP_KEY, kept);
-            }
-            setV(kept);
+            if (KEEP_VARIANTS.includes(want)) setV(want);
         } catch { /* private mode: the control */ }
     }, []);
     return v;
