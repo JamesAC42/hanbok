@@ -1,10 +1,17 @@
 // Real reviews, credited the way the About page credits them (Reddit handles
 // where they came from Reddit). Never add a quote that isn't real.
 // `source: 'reddit'` links the handle to its Reddit profile.
+// Ashton agreed (Dec 2026) to this being used with their first name only.
+// Word for word, trimmed to whole sentences. Don't add anything that identifies them.
+export const ASHTON_REVIEW = {
+    quote: 'It explains the conjugation and corrects grammar conflicts in sentences which aligns really well with what works for me when it comes to learning and committing things to memory.',
+    name: 'Ashton',
+};
+
 export const REVIEWS = [
     { quote: "Wow, this is incredible. I don't know how something like this even gets made. This will be my new go-to over AI LLMs for sure!", name: '/u/Kiolvor', source: 'reddit' },
     { quote: "Oh my god! It's exactly what I need!! I'm a highly visual person and the interface is so pretty.", name: '/u/FuriaDC', source: 'reddit' },
-    { quote: 'I was amazed when I discovered this site. I have no words, really great site', name: 'Luigi Cozzolino' },
+    ASHTON_REVIEW,
     { quote: "I use your tool nearly everyday and honestly I can't thank you enough!!!", name: '/u/Alternative-Part-436', source: 'reddit' },
     { quote: 'I use this tool for Chinese, it is very helpful to understand how sentences are built.', name: 'Sergio Hernández González' },
     { quote: 'This is such an insanely useful tool. Especially that you can see the vocabulary listed at the end.', name: '/u/tatamigalaxy_', source: 'reddit' },
@@ -13,6 +20,10 @@ export const REVIEWS = [
 // The one quote on the Plus trial sheet (components/CardTrialOffer): short, and
 // about using Hanbok every day, which is what Plus is for.
 export const PAYWALL_REVIEW = REVIEWS.find((r) => r.name === '/u/Alternative-Part-436');
+
+// On the weekly-limit popup (components/WeeklyLimitPopup): a learner saying
+// what Hanbok does for them, at the moment someone decides whether to pay.
+export const LIMIT_REVIEW = ASHTON_REVIEW;
 
 // The strongest one gets the big card on the landing pages.
 export const FEATURED_REVIEW = {
@@ -24,6 +35,7 @@ export const FEATURED_REVIEW = {
 // Every review we have, word for word as people wrote them (the full list
 // that used to live in components/AboutHome.jsx). Shown on the review wall.
 export const ALL_REVIEWS = [
+    ASHTON_REVIEW,
     { quote: 'I loveeee this site!! the translations are super helpful and has boosted my understanding of Korean sentence structure and grammar!', name: 'W映月' },
     { quote: 'Incredibly helpful when learning Korean, helps me a lot to understand which part of the sentence comes next!', name: 'Alex Crossan' },
     { quote: 'The UI is clean and clear, and the explanations are succinct and understandable.', name: 'Daniel Sanchez' },
