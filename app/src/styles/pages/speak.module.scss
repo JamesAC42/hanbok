@@ -324,6 +324,27 @@ $horang: #FF8A00;
 .suggestRoman { font-size: 13px; font-weight: 700; color: #0E8C80; }
 .suggestMeaning { font-size: 13px; font-weight: 600; color: #3A3F58; }
 
+.micHint {
+    display: flex; flex-direction: column; gap: 4px;
+    background: #FFF6E5; border: 2px solid #F0A020; border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, .1);
+    animation: bp-pop-in .25s ease;
+}
+.micHintTitle { margin: 0; font-size: 14px; font-weight: 800; color: #8A4B00; }
+.micHintText { margin: 0; font-size: 13px; font-weight: 600; line-height: 1.4; color: #3A3F58; }
+.micHintRow { display: flex; align-items: flex-end; gap: 8px; margin-top: 2px;
+    > button:not(.micHintClose) { min-height: 36px; padding: 0 14px; border-radius: 10px; border: 2px solid #F0A020; background: #fff; font: 800 13px var(--font-display); color: #8A4B00; cursor: pointer; }
+}
+.micPick { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px;
+    span { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #8A4B00; }
+    select { width: 100%; min-height: 36px; border-radius: 10px; border: 2px solid #F3D9A6; background: #fff; font: 700 13px var(--font-display); color: #1F2340; padding: 0 8px; }
+}
+.micHintClose { margin-left: auto; width: 36px; height: 36px; flex: none; border: 0; border-radius: 10px; background: transparent; color: #8A4B00; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+    svg { width: 18px; height: 18px; }
+}
+.readyWarn { margin: 0; font-size: 13px; font-weight: 700; line-height: 1.4; color: #8A4B00; background: #FFF6E5; border: 2px solid #F3D9A6; border-radius: 12px; padding: 8px 10px; text-align: center; }
+
 .dialogue {
     background: #fff;
     border: 4px solid var(--accent);
@@ -430,7 +451,7 @@ $horang: #FF8A00;
 .assistRowOn { border-color: var(--accent); background: var(--accent-soft); }
 
 @media (prefers-reduced-motion: reduce) {
-    .spriteTalk, .heroSora, .heroHorang, .card, .suggest, .goals .goalDone, .pending { animation: none; }
+    .spriteTalk, .heroSora, .heroHorang, .card, .suggest, .micHint, .goals .goalDone, .pending { animation: none; }
 }
 
 // Shown while the character says goodbye, before the results.

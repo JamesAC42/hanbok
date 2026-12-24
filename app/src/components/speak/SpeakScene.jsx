@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import Link from 'next/link';
-import { SpeakCall } from '@/lib/speakClient';
+import { SpeakCall, micErrorKind } from '@/lib/speakClient';
+import { isInAppBrowser, useInAppBrowser } from '@/lib/inAppBrowser';
 import { track } from '@/lib/analytics';
 import { speakEvent } from '@/lib/speakEvents';
 import { characterOf, spriteSrc, ASSISTS } from '@/components/speak/characters';
@@ -61,6 +62,40 @@ const sounds = (a, b) => {
     return (2 * hit) / total >= 0.5;
 };
 
+// What to tell someone whose microphone couldn't start, in the steps for their device.
+const platform = () => {
+    const ua = typeof navigator === 'undefined' ? '' : navigator.userAgent || '';
+    if (/iPhone|iPad|iPod/i.test(ua)) return /CriOS/i.test(ua) ? 'ios_chrome' : 'ios';
+    if (/Android/i.test(ua)) return 'android';
+    return 'desktop';
+};
+const MIC_DENIED = {
+    ios: 'Hanbok needs your microphone for calls. Tap aA in the address bar, then Website Settings, and set Microphone to Allow. Then try again.',
+    ios_chrome: 'Hanbok needs your microphone for calls. Open your iPhone Settings, tap Chrome, and turn on Microphone. Then try again.',
+    android: 'Hanbok needs your microphone for calls. Tap the icon left of the address bar, then Permissions, and allow Microphone. Then try again.',
+    desktop: 'Hanbok needs your microphone for calls. Click the icon left of the address bar, allow the microphone, and try again.',
+};
+const micErrorText = (kind, e) => {
+    if (kind === 'denied') return MIC_DENIED[platform()];
+    if (kind === 'none') return "We couldn't find a microphone. Plug one in, or try Speak on your phone.";
+    if (kind === 'busy') return 'Another app is using your microphone, like a video call. Close it and try again.';
+    if (kind === 'unsupported') {
+        return isInAppBrowser()
+            ? "This app's browser can't use your microphone. Open hanbokstudy.com/speak in Safari or Chrome to talk."
+            : "This browser can't use your microphone. Try the latest Chrome, Safari or Edge.";
+    }
+    return e?.message || 'Could not start the call.';
+};
+
+// The "can't hear you" check: how loud counts as sound from the mic, and how
+// long the learner's turn can stay that quiet before the screen says so.
+const MIC_SOUND = 0.04;
+const MIC_QUIET_MS = 12000;
+// Voice bursts since the character last talked, with no words coming back
+// for at least this long, before the screen says that instead.
+const UNHEARD_BURSTS = 4;
+const UNHEARD_MS = 8000;
+
 const lineSize = (text) => (text.length > 110 ? styles.lineSmall : text.length > 60 ? styles.lineMedium : '');
 
 export default function SpeakScene({ scenario, level, assist: initialAssist, language, nativeLanguage, nativeName, tier, beta = true, onDone, onLimit }) {
@@ -87,6 +122,12 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
     const [sheet, setSheet] = useState(null); // 'script' | 'assist'
     const [assist, setAssist] = useState(initialAssist);
     const [timeLeft, setTimeLeft] = useState(null);
+    // null, or why the learner may not be getting through: silent | unheard | ended
+    const [micHint, setMicHint] = useState(null);
+    const [mics, setMics] = useState([]);
+    const [micId, setMicId] = useState('');
+    const inApp = useInAppBrowser();
+    const micWatch = useRef({});
     const state = useRef({ goals: [], transcript: [], phrases: [], tips: [], summary: '', startedAt: 0, finished: false, notes: {} });
 
     const caption = useCallback(async (key, text) => {
@@ -136,6 +177,8 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
     const start = () => {
         const s = state.current;
         setStatus('connecting');
+        micWatch.current = { heardAt: 0, charAt: 0, liveAt: 0, logged: {}, hint: null };
+        setMicHint(null);
         const showCard = (card) => {
             setCards((c) => [card, ...c].slice(0, 2));
             setTimeout(() => setCards((c) => c.filter((x) => x.key !== card.key)), 9000);
@@ -230,8 +273,17 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
             if (t.d.end && allDone && !/[?？]\s*$/.test(t.text)) onTool('end_scene', t.d.end);
         };
         const call = new SpeakCall({
-            onSpeaking: setSpeaking,
-            onListening: (on) => { setListening(on); if (on) setYouLine('…'); },
+            onSpeaking: (on) => { setSpeaking(on); micWatch.current.talking = on; if (on) micWatch.current.charAt = Date.now(); },
+            onListening: (on) => {
+                setListening(on);
+                if (on) { setYouLine('…'); micWatch.current.gotWords = true; if (micWatch.current.hint !== 'ended') showHint(null); }
+            },
+            onMicProblem: (problem) => {
+                if (problem) {
+                    showHint('ended');
+                    logMic('mic_problem', { problem });
+                } else if (micWatch.current.hint === 'ended') showHint(null);
+            },
             // A new line from the character: the last "Try saying" is stale until they finish.
             onLineStart: () => {
                 s.talking = true;
@@ -263,6 +315,7 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
             },
             onYouText: ({ id, text }) => {
                 if (!text.trim()) return;
+                micWatch.current.gotWords = true;
                 setYouLine(text);
                 setSuggestion(null);
                 s.heardAfter = true;
@@ -281,6 +334,8 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
         call.start({ scenarioId: scenario.id, level, assist, language, nativeLanguage })
             .then((data) => {
                 s.startedAt = Date.now();
+                micWatch.current.liveAt = Date.now();
+                call.listMics().then((list) => { micWatch.current.mics = list.length; setMics(list); setMicId(call.currentMicId() || ''); });
                 s.notes = data.assistNotes || {};
                 s.assist = assist;
                 setTimeLeft(data.maxSeconds);
@@ -291,12 +346,48 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
             })
             .catch((e) => {
                 if (e.reachedLimit) { onLimit?.(e.allowance); return; }
-                speakEvent(e.name === 'NotAllowedError' ? 'mic_denied' : 'connect_failed', { scene: scenario.id, reason: String(e.name || e.message || '').slice(0, 40) });
+                const kind = micErrorKind(e);
+                speakEvent(kind === 'denied' ? 'mic_denied' : 'connect_failed', {
+                    scene: scenario.id, reason: String(e.name || e.message || '').slice(0, 40),
+                    ...(kind ? { mic: kind, device: platform() } : {}), ...(inApp ? { inApp: true } : {}),
+                });
                 setStatus('error');
-                setError(e.name === 'NotAllowedError'
-                    ? 'Hanbok needs your microphone for this. Allow it in your browser (the icon next to the address bar) and try again.'
-                    : (e.message || 'Could not start the call.'));
+                setError(micErrorText(kind, e));
             });
+    };
+
+    const showHint = (hint) => {
+        micWatch.current.hint = hint;
+        setMicHint(hint);
+    };
+
+    // Hidden by hand: the quiet timer starts over, and "no words" stays hidden.
+    const dismissHint = () => {
+        const w = micWatch.current;
+        if (w.hint === 'unheard') w.gotWords = true;
+        w.heardAt = Date.now();
+        showHint(null);
+    };
+
+    // Once per call for each kind, so the admin Speak tab can count calls where the mic failed.
+    const logMic = (type, meta = {}) => {
+        const w = micWatch.current;
+        w.logged = w.logged || {};
+        if (w.logged[type]) return;
+        w.logged[type] = true;
+        speakEvent(type, { device: platform(), engine: callRef.current?.engine || null, ...meta }, callRef.current?.sessionId);
+    };
+
+    const pickMic = async (id) => {
+        if (id) setMicId(id);
+        try {
+            await callRef.current?.switchMic(id);
+            micWatch.current.heardAt = Date.now();
+            showHint(null);
+            speakEvent('mic_switch', { mics: mics.length }, callRef.current?.sessionId);
+        } catch {
+            showHint('ended');
+        }
     };
 
     // Leaving the page ends the call.
@@ -343,8 +434,31 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
         if (status !== 'live') return undefined;
         let raf;
         const tick = () => {
-            const v = callRef.current?.level() || 0;
+            const call = callRef.current;
+            const v = call?.level() || 0;
             if (micRingRef.current) micRingRef.current.style.setProperty('--level', String(v));
+            // Nothing from the mic for a while on the learner's turn: say so, instead
+            // of leaving them talking to a call that can't hear them.
+            const w = micWatch.current;
+            const now = Date.now();
+            if (v > MIC_SOUND) w.heardAt = now;
+            if (w.talking) { w.charAt = now; w.burstBase = call?.voiceBursts || 0; }
+            if (call && !call.muted && call.meterReady() && w.liveAt) {
+                const quietFor = now - Math.max(w.heardAt || 0, w.charAt || 0, w.liveAt);
+                if (quietFor > MIC_QUIET_MS && !w.hint) {
+                    showHint('silent');
+                    logMic('mic_silent', { mics: w.mics || 0 });
+                } else if (v > MIC_SOUND && w.hint === 'silent') {
+                    showHint(null);
+                }
+                // Sound reaches the mic again and again, but no words ever come back.
+                const bursts = (call.voiceBursts || 0) - (w.burstBase || 0);
+                if (!w.gotWords && bursts >= UNHEARD_BURSTS && now - (w.charAt || w.liveAt) > UNHEARD_MS
+                    && (!w.hint || w.hint === 'silent')) {
+                    showHint('unheard');
+                    logMic('mic_unheard', { bursts: call.voiceBursts });
+                }
+            }
             raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
@@ -391,8 +505,9 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
     const assistLabel = ASSISTS.find((a) => a.id === assist)?.label;
     const sceneStyle = { backgroundImage: `url(/images/speak/bg/${scenario.background}.webp)`, '--accent': ch.color, '--accent-soft': ch.soft };
 
+    // Any tap wakes the level meter if the phone suspended it.
     return (
-        <div className={styles.scene} style={sceneStyle}>
+        <div className={styles.scene} style={sceneStyle} onPointerDown={() => callRef.current?.resumeMeter()}>
             <img
                 className={`${styles.sprite} ${ch.side === 'left' ? styles.spriteLeft : styles.spriteRight} ${speaking ? styles.spriteTalk : ''}`}
                 src={sprite}
@@ -455,6 +570,7 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
                         </div>
                         <p className={styles.assistBlurb}>{ASSISTS.find((a) => a.id === assist)?.blurb}</p>
                         <button type="button" className={styles.startBtn} onClick={start}>{Icon.mic} Start talking</button>
+                        {inApp && <p className={styles.readyWarn}>This app&apos;s browser may block your microphone. If the call can&apos;t hear you, open hanbokstudy.com/speak in Safari or Chrome.</p>}
                         <p className={styles.readyNote}>Headphones help {ch.name} hear you clearly.</p>
                         {beta && <p className={styles.readyNote}>Speak is in beta. If anything goes wrong, tell us after the call and you&apos;ll get the minutes back.</p>}
                     </div>
@@ -465,12 +581,37 @@ export default function SpeakScene({ scenario, level, assist: initialAssist, lan
                 {status === 'error' && (
                     <div className={styles.dialogue}>
                         <p className={styles.errorText}>{error}</p>
-                        <button type="button" className={styles.startBtn} onClick={() => onDone(null)}>Back to scenes</button>
+                        <button type="button" className={styles.startBtn} onClick={start}>Try again</button>
+                        <button type="button" className={styles.linkBtn} onClick={() => onDone(null)}>Back to scenes</button>
                     </div>
                 )}
 
                 {status === 'live' && (
                     <>
+                        {micHint && (
+                            <div className={styles.micHint} role="status">
+                                <p className={styles.micHintTitle}>{micHint === 'unheard' ? 'No words coming through' : micHint === 'ended' ? 'Your microphone stopped' : "Can't hear you yet"}</p>
+                                <p className={styles.micHintText}>
+                                    {micHint === 'unheard'
+                                        ? 'Your mic picks up sound, but no words reach ' + ch.name + '. Talk a little closer to it, or try headphones with a mic.'
+                                        : micHint === 'ended'
+                                            ? 'Another app may have taken it, like a phone or video call. Close it, then tap Try again.'
+                                            : "If you're talking, check your microphone isn't muted" + (mics.length > 1 ? ', or pick another one below.' : '.')}
+                                </p>
+                                <div className={styles.micHintRow}>
+                                    {mics.length > 1 && micHint !== 'ended' && (
+                                        <label className={styles.micPick}>
+                                            <span>Microphone</span>
+                                            <select value={micId} onChange={(e) => pickMic(e.target.value)}>
+                                                {mics.map((m) => <option key={m.id} value={m.id}>{m.label}</option>)}
+                                            </select>
+                                        </label>
+                                    )}
+                                    {micHint === 'ended' && <button type="button" onClick={() => pickMic(micId || null)}>Try again</button>}
+                                    <button type="button" className={styles.micHintClose} onClick={dismissHint} aria-label="Hide">{Icon.close}</button>
+                                </div>
+                            </div>
+                        )}
                         {suggestion && (
                             <div className={styles.suggest}>
                                 <span className={styles.suggestLabel}>Try saying</span>

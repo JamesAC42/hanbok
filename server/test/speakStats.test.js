@@ -132,3 +132,12 @@ test('summarizeSpeak averages call ratings without counting them as problem answ
     assert.strictEqual(s.recent.find((r) => r.userId === 1).feedback, null);
     assert.strictEqual(s.recent.find((r) => r.userId === 1).rating, 5);
 });
+
+test('cleanEvent keeps the microphone check events and their details', () => {
+    const doc = cleanEvent({ type: 'mic_silent', sessionId: 'abcdef0123456789abcdef01', userId: 5, meta: { device: 'ios', engine: 'live', mics: 1, label: 'AirPods' } });
+    assert.strictEqual(doc.type, 'mic_silent');
+    assert.deepStrictEqual(doc.meta, { device: 'ios', engine: 'live', mics: 1 });
+    for (const type of ['mic_unheard', 'mic_problem', 'mic_switch']) assert.ok(cleanEvent({ type }), type);
+    const failed = cleanEvent({ type: 'connect_failed', meta: { reason: 'NotReadableError', mic: 'busy', device: 'desktop', inApp: true } });
+    assert.deepStrictEqual(failed.meta, { reason: 'NotReadableError', mic: 'busy', device: 'desktop', inApp: true });
+});

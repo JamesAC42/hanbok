@@ -23,6 +23,17 @@ const joinPiece = (text, piece) => {
 // Speech-to-text marks noises like "[cough]", sometimes without the closing bracket.
 export const cleanSpoken = (t) => String(t || '').replace(/\[[^\]\n]*(\]|$)/g, ' ').replace(/\s{2,}/g, ' ').trim();
 
+// Why a microphone couldn't start, as a short code for the call screen and
+// the logs. Browsers name the same failure differently (Firefox, old Chrome).
+export const micErrorKind = (e) => {
+    const name = String(e?.name || '');
+    if (name === 'NoMediaDevices') return 'unsupported';
+    if (name === 'NotAllowedError' || name === 'PermissionDeniedError' || name === 'SecurityError') return 'denied';
+    if (name === 'NotFoundError' || name === 'DevicesNotFoundError' || name === 'OverconstrainedError') return 'none';
+    if (name === 'NotReadableError' || name === 'TrackStartError' || name === 'AbortError') return 'busy';
+    return null;
+};
+
 const waitForIce = (pc) => new Promise((resolve) => {
     if (pc.iceGatheringState === 'complete') return resolve();
     const done = () => { if (pc.iceGatheringState === 'complete') resolve(); };
@@ -76,22 +87,98 @@ export class SpeakCall {
         this.voiceTick = now;
         if (v > 0.15 && !this.outLoud()) {
             this.voiceRun = (this.voiceRun || 0) + dt;
-            if (this.voiceRun >= 250) { if (!(this.voiceAt > now - 1000)) this.note('v'); this.voiceAt = now; }
+            if (this.voiceRun >= 250) {
+                // A new burst of voice (the "can't hear you" check counts them).
+                if (!(this.voiceAt > now - 1000)) { this.note('v'); this.voiceBursts = (this.voiceBursts || 0) + 1; }
+                this.voiceAt = now;
+            }
         } else this.voiceRun = 0;
     }
 
-    async start({ scenarioId, level, assist, language, nativeLanguage }) {
-        this.mic = await navigator.mediaDevices.getUserMedia({
-            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    // Feeds a microphone stream to the level meter (and the "can't hear you" check).
+    meter(stream) {
+        try {
+            if (!this.ctx) return;
+            this.micSource?.disconnect();
+            this.analyser = this.analyser || this.ctx.createAnalyser();
+            this.analyser.fftSize = 512;
+            this.micSource = this.ctx.createMediaStreamSource(stream);
+            this.micSource.connect(this.analyser);
+            this.levelBuf = new Uint8Array(this.analyser.fftSize);
+        } catch { this.analyser = null; }
+    }
+
+    watchTrack(track) {
+        // The system took the microphone away (a phone call, another app) or it was unplugged.
+        track.onended = () => { this.note('mic', 'ended'); if (!this.ended) this.emit('onMicProblem', 'ended'); };
+        track.onmute = () => { this.note('mic', 'muted'); if (!this.ended) this.emit('onMicProblem', 'muted'); };
+        track.onunmute = () => { this.note('mic', 'unmuted'); this.emit('onMicProblem', null); };
+    }
+
+    // True when the level meter can be trusted: on iPhones an audio context
+    // that wasn't started by a tap stays suspended and reads as silence.
+    meterReady() {
+        return !!this.analyser && this.ctx?.state === 'running';
+    }
+
+    // Wakes the audio context again (call from a tap).
+    resumeMeter() {
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+    }
+
+    async listMics() {
+        try {
+            const all = await navigator.mediaDevices.enumerateDevices();
+            return all.filter((d) => d.kind === 'audioinput' && d.deviceId)
+                .map((d, i) => ({ id: d.deviceId, label: d.label || `Microphone ${i + 1}` }));
+        } catch { return []; }
+    }
+
+    currentMicId() {
+        return this.mic?.getAudioTracks()[0]?.getSettings?.().deviceId || null;
+    }
+
+    // Swaps the microphone mid-call without hanging up (no id: the default one).
+    async switchMic(deviceId) {
+        const next = await navigator.mediaDevices.getUserMedia({
+            audio: { ...(deviceId ? { deviceId: { exact: deviceId } } : {}), echoCancellation: true, noiseSuppression: true, autoGainControl: true },
         });
+        const track = next.getAudioTracks()[0];
+        track.enabled = !this.muted;
+        await this.sender?.replaceTrack(track);
+        this.mic?.getTracks().forEach((t) => { t.onended = null; t.onmute = null; t.onunmute = null; t.stop(); });
+        this.mic = next;
+        this.watchTrack(track);
+        this.meter(next);
+        this.note('mic', 'switched');
+    }
+
+    async start({ scenarioId, level, assist, language, nativeLanguage }) {
+        // Made before anything is awaited, so it counts as part of the tap that
+        // started the call: iPhones keep an audio context made later suspended.
         try {
             const Ctx = window.AudioContext || window.webkitAudioContext;
             this.ctx = new Ctx();
-            this.analyser = this.ctx.createAnalyser();
-            this.analyser.fftSize = 512;
-            this.ctx.createMediaStreamSource(this.mic).connect(this.analyser);
-            this.levelBuf = new Uint8Array(this.analyser.fftSize);
-        } catch { /* the level meter is optional */ }
+            this.ctx.resume?.().catch(() => {});
+        } catch { this.ctx = null; /* the level meter is optional */ }
+        if (!navigator.mediaDevices?.getUserMedia) {
+            // In-app browsers (Instagram, Facebook, TikTok) and pages not on https.
+            this.stopLocal();
+            const err = new Error('This browser can\'t use the microphone');
+            err.name = 'NoMediaDevices';
+            throw err;
+        }
+        try {
+            this.mic = await navigator.mediaDevices.getUserMedia({
+                audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+            });
+        } catch (e) {
+            this.stopLocal();
+            throw e;
+        }
+        this.watchTrack(this.mic.getAudioTracks()[0]);
+        this.meter(this.mic);
+        this.note('mic', `ctx ${this.ctx?.state || 'none'}`);
         const pc = new RTCPeerConnection();
         this.pc = pc;
         this.audio = new Audio();
@@ -106,7 +193,7 @@ export class SpeakCall {
                 this.ctx.createMediaStreamSource(e.streams[0]).connect(this.outAnalyser);
             } catch { this.outAnalyser = null; }
         };
-        pc.addTrack(this.mic.getAudioTracks()[0], this.mic);
+        this.sender = pc.addTrack(this.mic.getAudioTracks()[0], this.mic);
         pc.onconnectionstatechange = () => {
             if (['failed', 'disconnected', 'closed'].includes(pc.connectionState) && !this.ended) {
                 this.emit('onDrop', pc.connectionState);
