@@ -157,7 +157,7 @@ export default async function PhrasePage({ params }) {
                             <p className={styles.phraseWord}><b lang="ko">{p.ko}</b><span>{p.roman}</span></p>
                             <p className={styles.phraseMeaning}>{p.meaning}</p>
                             <div className={styles.phraseMeta}>
-                                <SayIt text={p.ko} sentence={shortest(presets)} />
+                                <SayIt text={p.ko} sentence={shortest(presets)} test />
                                 <SaveWord ko={p.ko} en={p.meaning} />
                                 <span className={styles.register}>{REGISTER[p.register]}</span>
                             </div>
