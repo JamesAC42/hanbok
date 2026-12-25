@@ -204,8 +204,27 @@
     &:hover { background: #ff4449; }
 }
 
+.slimActions {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.slimSample {
+    color: #1d2433;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    white-space: nowrap;
+    &:hover { color: #e0393e; }
+}
+
 @media (max-width: 480px) {
     .slim { flex-wrap: wrap; gap: 10px; }
+    .slimActions { width: 100%; }
     .slimText { flex-basis: calc(100% - 60px); }
     .slimButton { width: 100%; text-align: center; }
 }

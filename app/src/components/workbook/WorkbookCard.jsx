@@ -39,12 +39,12 @@ const left = (end, now) => {
 // Umami event data can't split by device, so the card says which it is.
 const device = () => (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 767px)').matches ? 'phone' : 'desktop');
 
-const withUtm = (url, slug) => {
+const withUtm = (url, slug, medium = 'card', campaign = 'kdrama_wb') => {
     try {
         const u = new URL(url);
         u.searchParams.set('utm_source', 'hanbok');
-        u.searchParams.set('utm_medium', 'card');
-        u.searchParams.set('utm_campaign', 'kdrama_wb');
+        u.searchParams.set('utm_medium', medium);
+        u.searchParams.set('utm_campaign', campaign);
         u.searchParams.set('utm_content', slug);
         return u.toString();
     } catch {
@@ -105,6 +105,10 @@ export default function WorkbookCard({ page, slug, slim = false, from, word }) {
     const href = withUtm(config.url, slug);
     const off = Math.round((1 - LAUNCH / SEPARATELY) * 100);
     const click = () => track('workbook_card_click', { page, slug, sale: onSale ? 1 : 0, device: device(), spot, inBook });
+    // Free sample (WORKBOOK_SAMPLE_URL): a no-cost first step for visitors
+    // not ready to pay. Its last page links to the set.
+    const sampleHref = config.sampleUrl ? withUtm(config.sampleUrl, slug, 'site', 'wb_sample') : null;
+    const sampleClick = () => track('workbook_sample_click', { page, slug, device: device(), spot, inBook });
 
     // Slim strip near the top of a page: one line, so the try box and
     // sign-up card below it barely move.
@@ -123,9 +127,16 @@ export default function WorkbookCard({ page, slug, slim = false, from, word }) {
                         {onSale && <> <s>${SEPARATELY}</s></>}
                     </p>
                 </div>
-                <a className={styles.slimButton} href={href} target="_blank" rel="noopener" onClick={click}>
-                    {onSale ? `Get ${off}% off` : 'See the set'}
-                </a>
+                <div className={styles.slimActions}>
+                    <a className={styles.slimButton} href={href} target="_blank" rel="noopener" onClick={click}>
+                        {onSale ? `Get ${off}% off` : 'See the set'}
+                    </a>
+                    {sampleHref && (
+                        <a className={styles.slimSample} href={sampleHref} target="_blank" rel="noopener" onClick={sampleClick}>
+                            Free 18-page sample
+                        </a>
+                    )}
+                </div>
             </aside>
         );
     }
