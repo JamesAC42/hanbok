@@ -54,8 +54,10 @@ const withUtm = (url, slug) => {
 
 // `from` (ISO time) keeps the card hidden until then, so a page under a live
 // test can get it the moment the test is read without a second deploy.
-export default function WorkbookCard({ page, slug, slim = false, from }) {
+export default function WorkbookCard({ page, slug, slim = false, from, word }) {
     const spot = slim ? 'top' : 'body';
+    // `word`: the page's Korean word, passed only when it is in the book.
+    const inBook = word ? 1 : 0;
     const { user, loading } = useAuth();
     const [config, setConfig] = useState(null);
     const [now, setNow] = useState(null);
@@ -88,13 +90,13 @@ export default function WorkbookCard({ page, slug, slim = false, from }) {
         const io = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !seen.current) {
                 seen.current = true;
-                track('workbook_card_view', { page, slug, sale: onSale ? 1 : 0, device: device(), spot });
+                track('workbook_card_view', { page, slug, sale: onSale ? 1 : 0, device: device(), spot, inBook });
                 io.disconnect();
             }
         }, { threshold: 0.5 });
         io.observe(el);
         return () => io.disconnect();
-    }, [show, page, slug, onSale, spot]);
+    }, [show, page, slug, onSale, spot, inBook]);
 
     if (!show) return null;
 
@@ -102,7 +104,7 @@ export default function WorkbookCard({ page, slug, slim = false, from }) {
     const t = onSale ? left(end, now) : null;
     const href = withUtm(config.url, slug);
     const off = Math.round((1 - LAUNCH / SEPARATELY) * 100);
-    const click = () => track('workbook_card_click', { page, slug, sale: onSale ? 1 : 0, device: device(), spot });
+    const click = () => track('workbook_card_click', { page, slug, sale: onSale ? 1 : 0, device: device(), spot, inBook });
 
     // Slim strip near the top of a page: one line, so the try box and
     // sign-up card below it barely move.
@@ -115,7 +117,10 @@ export default function WorkbookCard({ page, slug, slim = false, from }) {
                         {onSale ? <>New Year sale · ends in {t.d > 0 && `${t.d}d `}{t.h}h {t.d === 0 && `${t.m}m`}</> : 'Printable workbook'}
                     </p>
                     <p className={styles.slimTitle}>
-                        Print the 90 K-drama words: 4 PDFs for ${price}{onSale && <> <s>${SEPARATELY}</s></>}
+                        {word
+                            ? <><b lang="ko">{word}</b> is in the K-drama workbook. Trace it, hear it, test yourself: 4 PDFs for ${price}</>
+                            : <>Print the 90 K-drama words: 4 PDFs for ${price}</>}
+                        {onSale && <> <s>${SEPARATELY}</s></>}
                     </p>
                 </div>
                 <a className={styles.slimButton} href={href} target="_blank" rel="noopener" onClick={click}>
