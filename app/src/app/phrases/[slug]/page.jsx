@@ -11,6 +11,7 @@ import TryCard from '@/components/phrases/TryCard';
 import SayIt from '@/components/phrases/SayIt';
 import DeckCard from '@/components/phrases/DeckCard';
 import WorkbookCard from '@/components/workbook/WorkbookCard';
+import { WORKBOOK_SLUGS } from '@/components/workbook/workbookWords';
 import RememberPhrase from '@/components/phrases/RememberPhrase';
 import { phrasePresets, richest, shortest, whyFor, deckWords } from '@/components/phrases/presets';
 import PasteBox from '@/components/adlanding/PasteBox';
@@ -176,8 +177,7 @@ export default async function PhrasePage({ params }) {
                     <div className={styles.phraseMain}>
                         <div className={styles.answer}><p>{p.intro}</p></div>
                         {alsoSpelled(p).length > 0 && <p className={styles.alsoSpelled}>Also spelled {alsoSpelled(p).join(', ')}</p>}
-                        {/* Starts after the Dec 24 phrase-page test read. */}
-                        <WorkbookCard page="phrase" slug={p.slug} slim from="2026-12-24T19:00:00Z" />
+                        <WorkbookCard page="phrase" slug={p.slug} slim word={WORKBOOK_SLUGS.has(p.slug) ? p.ko : undefined} />
                         <WordCardFigure src={`${phraseHref(p)}/opengraph-image`} alt={`${p.ko} (${p.roman}) means ${p.meaning.toLowerCase()} in Korean`} />
 
                         <section className={styles.phraseSection}>

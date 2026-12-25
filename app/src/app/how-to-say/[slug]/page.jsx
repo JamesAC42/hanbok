@@ -165,8 +165,7 @@ export default async function SayingPage({ params }) {
                 <div className={al.phraseBody}>
                     <div className={al.phraseMain}>
                         <div className={al.answer}><p>{s.intro}</p></div>
-                        {/* Starts after the Dec 24 phrase-page test read. */}
-                        <WorkbookCard page="how_to_say" slug={s.slug} slim from="2026-12-24T19:00:00Z" />
+                        <WorkbookCard page="how_to_say" slug={s.slug} slim />
                         <WordCardFigure src={`${sayingHref(s)}/opengraph-image`} alt={`"${s.english}" in Korean is ${s.answer.ko} (${s.answer.roman})`} />
 
                         <section className={al.phraseSection}>
