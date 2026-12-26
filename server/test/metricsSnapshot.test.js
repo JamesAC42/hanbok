@@ -212,3 +212,30 @@ test('next email numbers: follow-ups by breakdowns at send, and one-breakdown we
     assert.equal(current.complete, false);
     assert.equal(current.oneFirstDay, 1);
 });
+
+test('event breakdown finds a rare event below the top of Umami\'s ranked list', async () => {
+    const { buildEventBreakdown } = require('../controllers/admin/traffic');
+    const saved = { fetch: global.fetch, key: process.env.UMAMI_API_KEY, url: process.env.UMAMI_URL };
+    process.env.UMAMI_API_KEY = 'k';
+    process.env.UMAMI_URL = 'https://umami.test';
+    // 120 busy events, then a click that happened once. Umami ranks by count
+    // and cuts the list at `limit`, as the real API does.
+    const ranked = [...Array.from({ length: 120 }, (_, i) => ({ x: `busy_${i}`, y: 500 - i })), { x: 'workbook_card_click', y: 1 }];
+    global.fetch = async (href) => {
+        const q = Object.fromEntries(new URL(href).searchParams);
+        const body = q.type === 'event' ? ranked.slice(0, Number(q.limit) || 10) : [];
+        return { ok: true, status: 200, json: async () => body };
+    };
+    try {
+        const from = new Date('2026-12-25T05:00:00Z');
+        const out = await buildEventBreakdown({ event: 'workbook_card_click', from, to: new Date('2026-12-26T05:00:00Z') });
+        assert.strictEqual(out.total, 1);
+        const days = await buildEventBreakdown({ event: 'workbook_card_click', from, to: new Date('2026-12-27T05:00:00Z'), bucketHours: 24 });
+        assert.deepStrictEqual(days.buckets.map((b) => b.count), [1, 1]);
+    } finally {
+        global.fetch = saved.fetch;
+        for (const [k, v] of [['UMAMI_API_KEY', saved.key], ['UMAMI_URL', saved.url]]) {
+            if (v === undefined) delete process.env[k]; else process.env[k] = v;
+        }
+    }
+});

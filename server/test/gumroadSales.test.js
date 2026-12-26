@@ -164,8 +164,18 @@ test('snapshot funnel: card views, clicks and card sales', () => {
     const p = summarize([recordFromPing(parseForm(body()), NOW)], NOW);
     const week = { events: [{ label: 'workbook_card_view', value: 400 }, { label: 'workbook_card_click', value: 10 }] };
     const out = printablesFrom(p, week, null);
-    assert.deepEqual(out.funnel['7d'], { cardViews: 400, cardClicks: 10, cardSales: 1, clickRate: 2.5, buyRate: 10 });
-    assert.deepEqual(out.funnel['30d'], { cardViews: null, cardClicks: null, cardSales: 1, clickRate: null, buyRate: null });
+    assert.deepEqual(out.funnel['7d'], { cardViews: 400, cardClicks: 10, sampleClicks: null, cardSales: 1, clickRate: 2.5, buyRate: 10 });
+    assert.deepEqual(out.funnel['30d'], { cardViews: null, cardClicks: null, sampleClicks: null, cardSales: 1, clickRate: null, buyRate: null });
+});
+
+test('snapshot funnel uses the per-event totals, so a rare click is not lost', () => {
+    const p = summarize([recordFromPing(parseForm(body()), NOW)], NOW);
+    // The top-100 traffic list has the views but has cut the single click.
+    const week = { events: [{ label: 'workbook_card_view', value: 345 }] };
+    const cardTotals = { '7d': { views: 345, clicks: 1, sampleClicks: 0 }, '30d': { views: 345, clicks: 1, sampleClicks: 0 } };
+    const out = printablesFrom(p, week, week, { now: NOW, cardTotals });
+    assert.deepEqual(out.funnel['7d'], { cardViews: 345, cardClicks: 1, sampleClicks: 0, cardSales: 1, clickRate: 0.3, buyRate: 100 });
+    assert.equal(printablesFrom(p, week, week, { now: NOW }).funnel['7d'].cardClicks, null);
 });
 
 test('days: the last 7 New York days with card views, clicks and sales', () => {
@@ -181,12 +191,12 @@ test('days: the last 7 New York days with card views, clicks and sales', () => {
     assert.equal(start.toISOString(), '2026-12-22T05:00:00.000Z');
     assert.equal(nyMidnight(new Date('2026-07-04T12:00:00Z')).toISOString(), '2026-07-04T04:00:00.000Z');
     const bucket = (d, count) => ({ from: new Date(start.getTime() + d * 86400000), count });
-    const cardDays = { views: [0, 1, 2, 3, 4, 5, 6].map((d) => bucket(d, 10 + d)), clicks: [bucket(5, 2)] };
+    const cardDays = { views: [0, 1, 2, 3, 4, 5, 6].map((d) => bucket(d, 10 + d)), clicks: [bucket(5, 2)], sampleClicks: [bucket(5, 1)] };
     const days = printablesFrom(p, null, null, { now: NOW, cardDays }).days;
     assert.equal(days.length, 7);
     assert.deepEqual(days.map((d) => d.day), ['2026-12-22', '2026-12-23', '2026-12-24', '2026-12-25', '2026-12-26', '2026-12-27', '2026-12-28']);
-    assert.deepEqual(days[5], { day: '2026-12-27', cardViews: 15, cardClicks: 2, sales: 2, grossCents: 1800 });
-    assert.deepEqual(days[6], { day: '2026-12-28', cardViews: 16, cardClicks: null, sales: 1, grossCents: 900 });
+    assert.deepEqual(days[5], { day: '2026-12-27', cardViews: 15, cardClicks: 2, sampleClicks: 1, sales: 2, grossCents: 1800 });
+    assert.deepEqual(days[6], { day: '2026-12-28', cardViews: 16, cardClicks: null, sampleClicks: null, sales: 1, grossCents: 900 });
     const noUmami = printablesFrom(p, null, null, { now: NOW }).days;
     assert.equal(noUmami[5].cardViews, null);
     assert.equal(noUmami[5].sales, 2);
