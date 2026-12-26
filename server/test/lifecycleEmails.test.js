@@ -11,6 +11,7 @@ const {
     isEligibleForNext,
     nextSentenceFor,
     keepWordsFrom,
+    sendNewUserEmailTest,
     isEligibleForDay3,
     isEligibleForWinback,
     renderEmail,
@@ -348,4 +349,15 @@ test('run: the one-breakdown email uses their own sentence', async () => {
     assert.equal(sent[0].subject, '라면, from your sentence');
     assert.ok(sent[0].text.includes('/sentence/ZyXwVuTsRqPo'));
     assert.ok(sent[0].text.includes('라면: ramyeon'));
+});
+
+test('send-test: every new-learner email goes once to the admin, marked as a test', async () => {
+    const got = [];
+    const r = await sendNewUserEmailTest({ to: 'me@x.com', userId: 1, name: 'James', secret: SECRET, send: async (m) => got.push(m) });
+    assert.equal(r.sent, 7);
+    assert.equal(got.length, 7);
+    assert.ok(got.every((m) => m.to === 'me@x.com' && m.subject.startsWith('[test] ') && m.html && m.text));
+    assert.ok(got.some((m) => m.subject.includes('from your sentence')), 'has the own-sentence day-after email');
+    assert.ok(got.some((m) => m.subject.includes('streak')), 'has the streak control');
+    await assert.rejects(sendNewUserEmailTest({ to: 'me@x.com', secret: '' , send: async () => {} }));
 });

@@ -679,6 +679,19 @@ app.get('/api/admin/lifecycle-emails/preview/:type', isAuthenticated, requireAdm
         res.status(500).type('text').send('Preview failed');
     }
 });
+// Every new-learner email (day-after, day 3, limit, review, morning, plus streak
+// as a control) sent once to the signed-in admin's own address, to see which
+// inbox tab each lands in. Marks nothing as sent.
+app.get('/api/admin/lifecycle-emails/send-test', isAuthenticated, requireAdmin, async (req, res) => {
+    try {
+        const me = await getDb().collection('users').findOne({ userId: req.session.user.userId }, { projection: { email: 1, userId: 1, name: 1 } });
+        const result = await lifecycleEmails.sendNewUserEmailTest({ to: me.email, userId: me.userId, name: me.name || 'James' });
+        res.type('text').send(`Sent ${result.sent} test emails to ${me.email}:\n${result.subjects.join('\n')}\n\nCheck which tab each one landed in (Primary, Promotions, Updates or Spam).`);
+    } catch (error) {
+        console.error('Lifecycle email test failed:', error);
+        res.status(500).type('text').send(`Test send failed: ${error.message}`);
+    }
+});
 // One-time founder email (services/founderEmail.js): progress, and a test send of
 // every version to the signed-in admin's own address (marks nothing as sent).
 app.get('/api/admin/founder-email/status', isAuthenticated, requireAdmin, async (req, res) => {
