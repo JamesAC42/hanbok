@@ -242,10 +242,13 @@ app.get('/api/android-test-config', (req, res) => {
 // price (ISO time); the card counts down to it and switches to the full price after.
 app.get('/api/workbook-config', (req, res) => {
     const url = (process.env.WORKBOOK_URL || '').trim();
+    const sample = (process.env.WORKBOOK_SAMPLE_URL || '').trim();
     const end = Date.parse((process.env.WORKBOOK_SALE_END || '').trim());
+    const ok = (u) => /^https:\/\/[^\s"'<>]+$/.test(u);
     res.set('Cache-Control', 'public, max-age=300');
     res.json({
-        url: /^https:\/\/[^\s"'<>]+$/.test(url) ? url : null,
+        url: ok(url) ? url : null,
+        sampleUrl: ok(sample) ? sample : null,
         saleEnd: Number.isFinite(end) ? new Date(end).toISOString() : null,
     });
 });
