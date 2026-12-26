@@ -69,23 +69,31 @@ test('ignored reminders space out, stop after four, and start again after a revi
     assert.strictEqual(skipReason(user, facts({ lastSaved: later, oldestDue: ago(DAY, later), lastReview: reviewedAt }), later), null);
 });
 
-test('the email lists the words without meanings and links straight into review', () => {
+test('v2: asks about one word, with the sentence it came from, and no meanings', () => {
     const mail = renderEmail('review', {
         name: 'Ana Kim', userId: 7, secret: 's',
-        data: { language: 'Korean', due: 8, words: ['밤', '잠', '오늘', '보다', '자다'], path: '/cards/12/study', stopUrl: 'https://hanbokstudy.com/api/email/review-off?u=7&t=abc' },
+        data: {
+            language: 'Korean', due: 8, words: ['밤', '잠', '오늘', '보다', '자다'],
+            first: { word: '밤', wordId: 10, sentence: '밤에 잠이 안 와요.' },
+            path: '/cards/12/study?word=10', stopUrl: 'https://hanbokstudy.com/api/email/review-off?u=7&t=abc',
+        },
     });
-    assert.strictEqual(mail.subject, "8 Korean words you're about to forget");
+    assert.strictEqual(mail.subject, 'Do you still remember 밤?');
     assert.match(mail.text, /^Hi Ana,/);
-    assert.match(mail.text, /밤, 잠, 오늘, 보다, 자다 \(and 3 more\)/);
-    assert.match(mail.text, /Review my words: https:\/\/hanbokstudy\.com\/cards\/12\/study\?utm_source=email&utm_medium=lifecycle&utm_campaign=review/);
+    assert.match(mail.text, /You saved 밤 on Hanbok, from this sentence:\n\n밤에 잠이 안 와요\./);
+    assert.match(mail.text, /7 more words are due after it/);
+    assert.match(mail.text, /Check my answer: https:\/\/hanbokstudy\.com\/cards\/12\/study\?word=10&utm_source=email&utm_medium=lifecycle&utm_campaign=review/);
+    assert.match(mail.html, /<a href="https:\/\/hanbokstudy\.com\/cards\/12\/study\?word=10&amp;utm_source=email[^"]*"[^>]*>Check my answer<\/a>/);
     assert.match(mail.text, /Stop review reminders: https:\/\/hanbokstudy\.com\/api\/email\/review-off\?u=7&t=abc/);
     assert.match(mail.html, /Stop review reminders<\/a> or <a [^>]*>unsubscribe from all/);
     assert.ok(mail.headers['List-Unsubscribe'].includes('/api/email/unsubscribe?u=7'));
     assert.doesNotMatch(mail.text, /night|sleep/);
 
+    // No saved-from sentence, one word due
     const one = renderEmail('review', { name: '', userId: 7, secret: 's', data: { language: 'Japanese', due: 1, words: ['夜'] } });
-    assert.strictEqual(one.subject, "A Japanese word you're about to forget");
-    assert.match(one.text, /You saved this Japanese word on Hanbok, and it's due for review:/);
+    assert.strictEqual(one.subject, 'Do you still remember 夜?');
+    assert.match(one.text, /You saved the Japanese word 夜 on Hanbok\./);
+    assert.match(one.text, /It takes a few seconds\./);
     assert.match(one.text, /^Hi there,/);
     assert.match(one.text, /\/cards\?utm_source=email/);
 });
@@ -186,7 +194,7 @@ test('the run picks the language with the most due words, sends once, logs it, a
             learner({ userId: 4, email: 'four@example.com', lifecycleEmails: { next: ago(3 * HOUR) } }),
         ],
         words: [
-            { userId: 1, wordId: 10, originalWord: '밤', translatedWord: 'night', dateSaved: ago(2 * DAY) },
+            { userId: 1, wordId: 10, originalWord: '밤', translatedWord: 'night', sentenceId: 500, dateSaved: ago(2 * DAY) },
             { userId: 1, wordId: 11, originalWord: '잠', translatedWord: 'sleep', dateSaved: ago(2 * DAY) },
             { userId: 1, wordId: 12, originalWord: '夜', translatedWord: 'night', dateSaved: ago(2 * DAY) },
             { userId: 2, wordId: 20, originalWord: '보다', translatedWord: 'to see', dateSaved: ago(3 * DAY) },
@@ -199,6 +207,7 @@ test('the run picks the language with the most due words, sends once, logs it, a
             card(2, 20, 'ko', 3 * DAY), card(3, 30, 'ko', 3 * DAY), card(4, 40, 'ko', 3 * DAY),
         ],
         flashcard_decks: [{ userId: 1, language: 'ko', deckId: 55 }],
+        sentences: [{ sentenceId: 500, userId: 1, text: '밤에 잠이 안 와요.' }],
         study_progress: [],
         email_log: [],
     });
@@ -214,9 +223,10 @@ test('the run picks the language with the most due words, sends once, logs it, a
     assert.deepStrictEqual(first, { sent: 1, failed: 1, skipped: 0 });
     assert.strictEqual(sent.length, 1);
     assert.strictEqual(sent[0].to, 'one@example.com');
-    assert.strictEqual(sent[0].subject, "2 Korean words you're about to forget");
-    assert.match(sent[0].text, /밤, 잠\n/);
-    assert.match(sent[0].text, /\/cards\/55\/study\?utm_source=email/);
+    assert.strictEqual(sent[0].subject, 'Do you still remember 밤?'); // the most overdue word
+    assert.match(sent[0].text, /from this sentence:\n\n밤에 잠이 안 와요\./);
+    assert.match(sent[0].text, /1 more word is due after it/);
+    assert.match(sent[0].text, /\/cards\/55\/study\?word=10&utm_source=email/);
     assert.match(sent[0].text, /review-off\?u=1&t=[0-9a-f]{64}/);
     const users = db.data.users;
     assert.deepStrictEqual(users[0].reviewEmail, { day: '2026-12-22', sentAt: EVENING, ignored: 1 });
@@ -224,6 +234,7 @@ test('the run picks the language with the most due words, sends once, logs it, a
     assert.strictEqual(db.data.email_log.length, 1);
     assert.strictEqual(db.data.email_log[0].userId, 1);
     assert.strictEqual(db.data.email_log[0].type, 'review');
+    assert.strictEqual(db.data.email_log[0].v, 2);
 
     // The next run (still 6pm there): the failed one goes, nobody gets a second email
     const second = await runReviewEmails({ db, now: new Date(EVENING.getTime() + 20 * 60 * 1000), delayMs: 0, secret: 's', send: async (m) => sent.push(m) });
@@ -244,7 +255,7 @@ test('snapshot: review reminders sent, and how many were followed by a review wi
         ],
         email_log: [
             { type: 'review', userId: 1, sentAt: at(3 * HOUR) },
-            { type: 'review', userId: 1, sentAt: at(3 * DAY) },   // reviewed 20h later
+            { type: 'review', userId: 1, sentAt: at(3 * DAY), v: 2 },   // reviewed 20h later
             { type: 'review', userId: 3, sentAt: at(4 * DAY) },   // reviewed 3 days later: too late
             { type: 'review', userId: 3, sentAt: at(12 * DAY) },  // too old for either count
         ],
@@ -257,5 +268,9 @@ test('snapshot: review reminders sent, and how many were followed by a review wi
     assert.strictEqual(sent['24h'].review, 1);
     assert.strictEqual(sent['7d'].review, 3);
     assert.strictEqual(sent['24h'].next, 1);
-    assert.deepStrictEqual(review, { enabled: false, people7d: 2, reviewedIn48h: { sent: 2, reviewed: 1 }, stopped: 1 });
+    assert.deepStrictEqual(review, {
+        enabled: false, people7d: 2,
+        reviewedIn48h: { sent: 2, reviewed: 1, byVersion: { 1: { sent: 1, reviewed: 0 }, 2: { sent: 1, reviewed: 1 } } },
+        stopped: 1,
+    });
 });

@@ -179,13 +179,28 @@ const dueWords = async (db, userId, now) => {
     const langFilter = lang ? { ...filter, tags: lang } : filter;
     const first = await cards.find(langFilter).sort({ nextReviewDate: 1 }).limit(MAX_WORDS).project({ contentId: 1 }).toArray();
     const rows = await db.collection('words').find({ userId, wordId: { $in: first.map((c) => c.contentId) } })
-        .project({ wordId: 1, originalWord: 1 }).toArray();
-    const word = new Map(rows.map((w) => [w.wordId, w.originalWord]));
-    const words = first.map((c) => word.get(c.contentId)).filter(Boolean);
-    if (words.length === 0) return null;
+        .project({ wordId: 1, originalWord: 1, sentenceId: 1 }).toArray();
+    const byId = new Map(rows.map((w) => [w.wordId, w]));
+    const found = first.map((c) => byId.get(c.contentId)).filter((w) => w && w.originalWord);
+    if (found.length === 0) return null;
+    // The email asks about the first one, with the sentence it was saved from
+    const lead = found[0];
+    const source = lead.sentenceId != null
+        ? await db.collection('sentences').findOne({ sentenceId: lead.sentenceId }, { projection: { text: 1 } })
+        : null;
     const deck = lang ? await db.collection('flashcard_decks').findOne({ userId, language: lang }, { projection: { deckId: 1 } }) : null;
-    return { lang, due: byLang[0].due, words, deckId: deck?.deckId ?? null };
+    return {
+        lang,
+        due: byLang[0].due,
+        words: found.map((w) => w.originalWord),
+        first: { word: lead.originalWord, wordId: lead.wordId, sentence: source?.text || null },
+        deckId: deck?.deckId ?? null,
+    };
 };
+
+// Which copy went out (email_log.v), so the snapshot can compare versions.
+// 1: "N words you're about to forget" list. 2 (Dec 26): one word as a question.
+const REVIEW_COPY_VERSION = 2;
 
 const claimSend = async (db, user, ignored, now) => {
     const { day } = localParts(now, timeZoneOf(user));
@@ -233,15 +248,16 @@ const runReviewEmails = async ({
             const mail = renderEmail('review', {
                 name: user.name, userId: user.userId, secret,
                 data: {
-                    language: languageName(review.lang), due: review.due, words: review.words,
-                    path: review.deckId != null ? `/cards/${review.deckId}/study` : '/cards',
+                    language: languageName(review.lang), due: review.due, words: review.words, first: review.first,
+                    // The study page puts this word first (?word=)
+                    path: review.deckId != null ? `/cards/${review.deckId}/study?word=${review.first.wordId}` : '/cards',
                     stopUrl: stopUrl(user.userId, secret),
                 },
             });
             await sendMail({ to: user.email, ...mail });
             summary.sent++;
             db.collection('email_log').insertOne({
-                type: 'review', userId: user.userId, sentAt: now, due: review.due, lang: review.lang, nth: ignored + 1,
+                type: 'review', userId: user.userId, sentAt: now, due: review.due, lang: review.lang, nth: ignored + 1, v: REVIEW_COPY_VERSION,
             }).catch(() => {});
         } catch (error) {
             summary.failed++;

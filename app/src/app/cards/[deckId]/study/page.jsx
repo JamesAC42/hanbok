@@ -3,6 +3,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
 import { rememberNext } from '@/lib/anonSentences';
+import { putWordFirst } from '@/lib/studyOrder';
 import styles from '@/styles/components/pagelayout.module.scss';
 import studyStyles from '@/styles/components/study.module.scss';
 import Image from 'next/image';
@@ -203,6 +204,10 @@ const StudyView = ({ params }) => {
                 }
 
                 console.log('Study data:', studyData);
+
+                // A review reminder email asks about one word (?word=<wordId>):
+                // show that card first so "Check my answer" lands on it
+                putWordFirst(studyData.studySession?.cards, new URLSearchParams(window.location.search).get('word'));
 
                 // Initialize the study session
                 setStudySession(studyData.studySession);
