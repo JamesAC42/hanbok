@@ -832,6 +832,8 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
         const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data });
         result.emails[type] = { subject, html };
     }
+    // The day-after email for someone with one breakdown: about their own sentence
+    result.emails.nextOwn = (({ subject, html }) => ({ subject, html }))(renderEmail('next', { name: 'Alex', userId: 0, secret, data: SAMPLE_NEXT_OWN }));
     // The trial emails (services/trialEmails.js), with sample numbers
     const sample = { sentences: 14, words: 22, offer: { percentOff: 40, duration: 'once', endsAt: new Date(now.getTime() + 72 * 60 * 60 * 1000).toISOString() } };
     for (const type of ['trialEnding', 'trialEnded', 'freeWeek']) {
@@ -863,6 +865,50 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
     const { SAMPLE_WORKBOOK } = require('./workbookEmail');
     result.emails.workbookSale = (({ subject, html }) => ({ subject, html }))(renderEmail('workbookSale', { name: 'Alex', userId: 0, secret, data: SAMPLE_WORKBOOK }));
     return result;
+};
+
+// ---------- test send ----------
+
+const SAMPLE_NEXT_OWN = {
+    count: 1,
+    sentence: nextSentenceFor(3, 'ko'),
+    first: {
+        text: '저는 주말마다 도서관에서 한국어를 공부해요.',
+        key: 'sample',
+        words: [{ word: '도서관', meaning: 'library' }, { word: '공부하다', meaning: 'to study' }],
+    },
+};
+
+// Every email a new learner can get in their first weeks, with sample data.
+// The streak email is in as a control: it is the one people do click.
+const NEW_USER_TEST = [
+    ['next', SAMPLE_NEXT_OWN],
+    ['next', { count: 0, sentence: nextSentenceFor(0, 'ko') }],
+    ['day3', undefined],
+    ['limit', undefined],
+    ['review', { language: 'Korean', due: 8, words: ['밤', '잠', '오늘', '보다', '자다'], path: '/cards', stopUrl: `${SITE_URL}/api/email/review-off?u=0&t=test` }],
+    ['morning', { line: { text: '오늘 날씨가 좋네요.', en: "The weather's nice today.", lang: 'ko' }, stopUrl: `${SITE_URL}/api/email/morning-off?u=0&t=test` }],
+    ['streak', { streak: 3, sentence: { text: '오늘 뭐 해요?', gist: 'What are you doing today?' } }],
+];
+
+// Admin: sends each of them to one address (the admin's own) to see which
+// inbox tab they land in. Marks nothing as sent and works with the flags off.
+const sendNewUserEmailTest = async ({ to, userId = 0, name = 'James', secret = getUnsubscribeSecret(), send } = {}) => {
+    if (!send && process.env.EMAIL_ENABLED !== 'true') throw new Error('EMAIL_ENABLED is not true');
+    if (!secret) throw new Error('No unsubscribe secret configured');
+    let sendMail = send;
+    if (!sendMail) {
+        const { createTransporter } = require('../utils/emailService');
+        const transporter = createTransporter();
+        sendMail = (mail) => transporter.sendMail({ from: `"Hanbok Study" <${process.env.EMAIL_USER}>`, ...mail });
+    }
+    const subjects = [];
+    for (const [type, data] of NEW_USER_TEST) {
+        const mail = renderEmail(type, { name, userId, secret, data });
+        await sendMail({ to, ...mail, subject: `[test] ${mail.subject}` });
+        subjects.push(`${type}: ${mail.subject}`);
+    }
+    return { sent: subjects.length, subjects };
 };
 
 // ---------- unsubscribe route ----------
@@ -927,6 +973,7 @@ const startLifecycleEmailScheduler = () => {
 
 module.exports = {
     EMAIL_TYPES,
+    sendNewUserEmailTest,
     WEEKLY_FREE_LIMIT,
     getUnsubscribeSecret,
     isEnabled,
