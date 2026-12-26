@@ -510,6 +510,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
     ]);
     const printables = await section('printables', gumroadSales.buildPrintables(db, now));
     const cardDays = umamiConfigured() ? await section('printablesCardDays', buildCardDays(now)) : null;
+    const cardTotals = umamiConfigured() ? await section('printablesCardTotals', buildCardTotals(now)) : null;
     const signupDays = await section('signupDays', buildSignupDays(db, now));
     const emails = await section('emails', buildEmails(db, now));
     const onboarding = await section('onboarding', buildOnboarding(db, now));
@@ -557,7 +558,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         lifetime,
         // Printable K-Drama set on Gumroad (sent by Gumroad Ping): sales, refunds,
         // money, where buyers came from, and the sale card's views and clicks.
-        printables: printables ? printablesFrom(printables, trafficWeek, trafficMonth, { now, cardDays }) : null,
+        printables: printables ? printablesFrom(printables, trafficWeek, trafficMonth, { now, cardDays, cardTotals }) : null,
         // Lifecycle emails: whether the hourly sender is on, and how many of each went out.
         emails,
         // First-run questions: answered/skipped, picks, morning email, came back on a later day.
@@ -613,6 +614,10 @@ const getSnapshot = async (req, res) => {
 
 // The workbook sale card funnel: card views and clicks (Umami events, counted
 // per view, not per person) next to the Gumroad sales the card brought.
+// The traffic event lists are only the top 100 names, so a rare event such as
+// a card click is missing from them; cardTotals asks Umami for each event on
+// its own, and the lists are only a fallback.
+const CARD_EVENTS = { views: 'workbook_card_view', clicks: 'workbook_card_click', sampleClicks: 'workbook_sample_click' };
 const eventCount = (traffic, name) => (traffic?.events || []).find((e) => e.label === name)?.value ?? null;
 // Midnight in New York on the day of `date`, as a UTC instant (EST or EDT).
 const nyMidnight = (date) => {
@@ -624,9 +629,21 @@ const CARD_DAYS = 7;
 // Card views and clicks per New York day (one Umami call per day per event).
 const buildCardDays = async (now) => {
     const from = nyMidnight(new Date(now.getTime() - (CARD_DAYS - 1) * DAY));
-    const [views, clicks] = await Promise.all(['workbook_card_view', 'workbook_card_click']
-        .map((event) => buildEventBreakdown({ event, from, to: now, bucketHours: 24 })));
-    return { views: views.buckets, clicks: clicks.buckets };
+    const keys = Object.keys(CARD_EVENTS);
+    const results = await Promise.all(keys.map((k) => buildEventBreakdown({ event: CARD_EVENTS[k], from, to: now, bucketHours: 24 })));
+    return Object.fromEntries(keys.map((k, i) => [k, results[i].buckets]));
+};
+// Card views, clicks and sample clicks over the last 7 and 30 days.
+const buildCardTotals = async (now) => {
+    const windows = { '7d': 7, '30d': 30 };
+    const keys = Object.keys(CARD_EVENTS);
+    const out = {};
+    await Promise.all(Object.entries(windows).map(async ([name, days]) => {
+        const from = new Date(now.getTime() - days * DAY);
+        const results = await Promise.all(keys.map((k) => buildEventBreakdown({ event: CARD_EVENTS[k], from, to: now })));
+        out[name] = Object.fromEntries(keys.map((k, i) => [k, results[i].total]));
+    }));
+    return out;
 };
 // The last 7 New York days, oldest first: card views, clicks and paid sales.
 const printablesDaysFrom = (printables, { now, cardDays }) => {
@@ -641,18 +658,21 @@ const printablesDaysFrom = (printables, { now, cardDays }) => {
         day,
         cardViews: countOn(cardDays?.views, day),
         cardClicks: countOn(cardDays?.clicks, day),
+        sampleClicks: countOn(cardDays?.sampleClicks, day),
         sales: printables.byDay30d?.[day]?.sales || 0,
         grossCents: printables.byDay30d?.[day]?.grossCents || 0,
     }));
 };
 
-const printablesFrom = (printables, trafficWeek, trafficMonth, { now = new Date(), cardDays = null } = {}) => {
-    const funnel = (traffic, cardSales) => {
-        const views = eventCount(traffic, 'workbook_card_view');
-        const clicks = eventCount(traffic, 'workbook_card_click');
+const printablesFrom = (printables, trafficWeek, trafficMonth, { now = new Date(), cardDays = null, cardTotals = null } = {}) => {
+    const funnel = (traffic, cardSales, totals) => {
+        const views = totals ? totals.views : eventCount(traffic, CARD_EVENTS.views);
+        const clicks = totals ? totals.clicks : eventCount(traffic, CARD_EVENTS.clicks);
         return {
             cardViews: views,
             cardClicks: clicks,
+            // Free sample link under the strip's button (downloads = zeroPriceRows).
+            sampleClicks: totals ? totals.sampleClicks : eventCount(traffic, CARD_EVENTS.sampleClicks),
             cardSales,
             clickRate: views ? Math.round((clicks || 0) / views * 1000) / 10 : null,
             buyRate: clicks ? Math.round(cardSales / clicks * 1000) / 10 : null,
@@ -661,8 +681,8 @@ const printablesFrom = (printables, trafficWeek, trafficMonth, { now = new Date(
     return {
         ...printables,
         funnel: {
-            '7d': funnel(trafficWeek, printables.cardSales['7d']),
-            '30d': funnel(trafficMonth, printables.cardSales['30d']),
+            '7d': funnel(trafficWeek, printables.cardSales['7d'], cardTotals?.['7d']),
+            '30d': funnel(trafficMonth, printables.cardSales['30d'], cardTotals?.['30d']),
         },
         days: printablesDaysFrom(printables, { now, cardDays }),
     };
