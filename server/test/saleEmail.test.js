@@ -61,8 +61,10 @@ test('both versions name the sale price, the list price and the end date', () =>
 // Minimal fake of the users collection for the run.
 const fakeDb = (users) => {
     const matches = (u, q) => Object.entries(q).every(([k, v]) => {
+        if (k === '$or') return v.some((sub) => matches(u, sub));
         const val = k.split('.').reduce((o, part) => (o == null ? undefined : o[part]), u);
         if (v && typeof v === 'object' && !(v instanceof Date)) {
+            if ('$nin' in v && v.$nin.includes(val ?? null)) return false;
             if ('$exists' in v) return (val !== undefined) === v.$exists;
             if ('$ne' in v) return val !== v.$ne;
             if ('$type' in v) return typeof val === v.$type;
@@ -73,7 +75,11 @@ const fakeDb = (users) => {
     });
     return {
         collection: () => ({
-            find: (q) => ({ project: () => ({ sort: () => ({ limit: () => ({ toArray: async () => users.filter((u) => matches(u, q)) }) }) }) }),
+            // Newest first and limited, like the real query.
+            find: (q) => ({ project: () => ({ sort: () => ({ limit: (n) => ({ toArray: async () => users
+                .filter((u) => matches(u, q))
+                .sort((a, b) => (b.dateCreated || 0) - (a.dateCreated || 0))
+                .slice(0, n) }) }) }) }),
             updateOne: async (q, update) => {
                 const u = users.find((x) => matches(x, q));
                 if (!u) return { modifiedCount: 0 };
@@ -124,4 +130,18 @@ test('test send works before the sale starts, with sample numbers', async () => 
     } finally {
         if (prev === undefined) delete process.env.EMAIL_ENABLED; else process.env.EMAIL_ENABLED = prev;
     }
+});
+
+test('unverified email accounts never crowd out the batch', async () => {
+    // 100 newer unverified accounts, then 50 verified ones: a run of 40 must
+    // still send 40 (it sent 5-8 when only the newest 80 were looked at).
+    const users = [];
+    for (let i = 0; i < 100; i++) users.push(user({ userId: 1000 + i, verified: false, dateCreated: new Date(NOW.getTime() - i * 1000) }));
+    for (let i = 0; i < 50; i++) users.push(user({ userId: 2000 + i, verified: true, dateCreated: new Date(NOW.getTime() - 10000000 - i * 1000) }));
+    users.push(user({ userId: 3000, verified: false, googleId: 'g-1', dateCreated: new Date(NOW.getTime() - 50000) }));
+    const sent = [];
+    const run = await runSaleEmails({ db: fakeDb(users), now: NOW, cap: 40, delayMs: 0, secret: 's', offer: OFFER, send: async (m) => { sent.push(m); } });
+    assert.equal(run.free, 40);
+    assert.ok(users.find((u) => u.userId === 3000).lifecycleEmails?.[KEY], 'Google accounts count as verified');
+    assert.ok(users.filter((u) => u.userId < 2000).every((u) => !u.lifecycleEmails?.[KEY]));
 });
