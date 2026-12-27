@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import Mascot from '@/components/Mascot';
 import InterstitialFrame from '@/components/interstitials/InterstitialFrame';
@@ -20,9 +20,12 @@ const MAX_SHOWS = 3;
 const GAP_MS = 3 * 24 * 60 * 60 * 1000;
 const COLD_ASKS = false;
 // The ask right after sign-up (and its $1 test) ended Dec 21 by James's call:
-// 0 taps in ~30 views since Dec 18 at $0 or $1. The weekly limit and the
-// pricing page are the only trial asks now. SIGNUP_ASK = true brings it back.
-const SIGNUP_ASK = false;
+// 0 taps in ~30 views since Dec 18 at $0 or $1. Card trials then went from 4
+// per 74 sign-ups to 0 per 56, so from Dec 27 it is back as a split: accounts
+// the server marks signupSheet 'on' (half of new ones, utils/signupSheet) get
+// it right after sign-up, or after the first-run plan's breakdown; 'off' and
+// older accounts don't. The first-run plan opens once it closes (OnboardingHost).
+const sheetHalf = (user) => (user?.signupSheet === 'on' ? 'on' : 'off');
 const DELAY_MS = 6000;
 export const WELCOME_KEY = 'hanbok_trial_after_welcome';
 const RETRY_MS = 3000;
@@ -36,8 +39,11 @@ const MAX_WAIT_MS = 120000;
 // after sign-up the list works (2 checkouts in 3 views, Dec 15-17), so new
 // accounts are split 50/50, kept per browser. Events carry v=timeline|list.
 const VARIANT_KEY = 'hanbok_trial_sheet_v';
+// During the sign-up split (Dec 27) everyone gets 'timeline', so the split
+// tests one thing: the sheet or no sheet.
+const ONE_DESIGN = true;
 const pickVariant = (why) => {
-    if (why === 'breakdown') return 'timeline';
+    if (why === 'breakdown' || ONE_DESIGN) return 'timeline';
     try {
         let v = localStorage.getItem(VARIANT_KEY);
         if (v !== 'timeline' && v !== 'list') {
@@ -97,6 +103,9 @@ const Icon = ({ name }) => (
 export default function CardTrialOffer() {
     const { user } = useAuth();
     const days = user?.plusCardTrialDays || 0;
+    // Read inside the listeners, so a session that loads late still counts.
+    const userRef = useRef(user);
+    userRef.current = user;
     const [open, setOpen] = useState(false);
     const [busy, setBusy] = useState(false);
     const [trigger, setTrigger] = useState('breakdown');
@@ -130,8 +139,9 @@ export default function CardTrialOffer() {
                 }
                 try { localStorage.setItem(KEY, JSON.stringify({ count: state.count + 1, last: Date.now() })); } catch {}
                 const v = pickVariant(why);
-                const price = why === 'signup' ? pickPrice() : 'free';
-                track('card_trial_view', { shown: state.count + 1, trigger: why, left: why === 'breakdown' ? lastLeft : undefined, v, price });
+                // The $1 test ended Dec 21 (server PAID_TRIAL_CENTS=0): always $0 today.
+                const price = 'free';
+                track('card_trial_view', { shown: state.count + 1, trigger: why, left: why === 'breakdown' ? lastLeft : undefined, v, price, sheet: sheetHalf(userRef.current) });
                 setVariant(v);
                 setPriceV(price);
                 setTrigger(why);
@@ -144,7 +154,11 @@ export default function CardTrialOffer() {
         // after sign-up and in the weekly-limit popup. COLD_ASKS = true brings it back.
         const onDone = async () => {
             if (!COLD_ASKS) {
-                try { sessionStorage.removeItem(WELCOME_KEY); } catch {}
+                // A new account's first breakdown from the first-run plan: the
+                // sign-up ask, for the 'on' half only.
+                let welcome = false;
+                try { welcome = sessionStorage.getItem(WELCOME_KEY) === '1'; sessionStorage.removeItem(WELCOME_KEY); } catch {}
+                if (welcome && sheetHalf(userRef.current) === 'on') show('welcome', DELAY_MS);
                 return;
             }
             // A new account's first breakdown, from the welcome sheet: ask now.
@@ -164,7 +178,7 @@ export default function CardTrialOffer() {
         };
         // Right after sign-up from a breakdown (WelcomeFirstBreakdown).
         const onAsk = (e) => {
-            if (!SIGNUP_ASK) return;
+            if (sheetHalf(userRef.current) !== 'on') return;
             show(e?.detail?.trigger || 'signup', 0);
         };
         window.addEventListener('hanbok:breakdown-done', onDone);

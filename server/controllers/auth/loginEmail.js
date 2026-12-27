@@ -170,6 +170,7 @@ const loginEmail = async (req, res, redisClient) => {
                 remainingImageExtracts: user.remainingImageExtracts,
                 remainingSentenceAnalyses: user.remainingSentenceAnalyses || 0,
                 hasUsedFreeTrial: user.hasUsedFreeTrial || false,
+                signupSheet: user.signupSheet || null,
                 weekSentencesUsed,
                 weekSentencesTotal,
                 weekSentencesRemaining,
