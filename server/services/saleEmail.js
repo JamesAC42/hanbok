@@ -86,11 +86,16 @@ const USER_PROJECTION = {
     dateCreated: 1, lifecycleEmails: 1, lifetime: 1, 'subscription.status': 1,
 };
 
+// Mirrors skipReason in the query itself. The verified rule used to be checked
+// only after the query, so unverified email accounts (never sent, never marked)
+// piled up at the top of the newest-first list and filled each fetched page:
+// runs sent 5-8 instead of 40 (Dec 26-27).
 const candidateFilter = (key) => ({
     email: { $type: 'string' },
     'emailPrefs.marketing': { $ne: false },
     'lifetime.purchasedAt': { $exists: false },
     [`lifecycleEmails.${key}`]: { $exists: false },
+    $or: [{ googleId: { $exists: true, $nin: [null, ''] } }, { verified: { $ne: false } }],
 });
 
 const findCandidates = async (db, key, limit = MAX_BATCH) => {
