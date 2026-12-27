@@ -196,11 +196,13 @@ const saleEmailStatus = async ({ db = getDb(), offer } = {}) => {
     const sale = saleData(offer === undefined ? await loadOffer().catch(() => null) : offer);
     if (!sale) return { enabled: isEnabled(), batchPerHour: batchSize(), sale: null };
     const key = keyFor(sale.couponId);
-    const [waiting, sent] = await Promise.all([
+    const [waiting, sent, sentPaying] = await Promise.all([
         db.collection('users').countDocuments(candidateFilter(key)),
         db.collection('users').countDocuments({ [`lifecycleEmails.${key}`]: { $exists: true } }),
+        // Roughly the paid version: accounts that pay now (Basic or Plus).
+        db.collection('users').countDocuments({ [`lifecycleEmails.${key}`]: { $exists: true }, tier: { $gt: 0 } }),
     ]);
-    return { enabled: isEnabled(), batchPerHour: batchSize(), sale, waiting, sent };
+    return { enabled: isEnabled(), batchPerHour: batchSize(), sale, waiting, sent, sentPaying, sentFree: sent - sentPaying };
 };
 
 const startSaleEmailScheduler = () => {

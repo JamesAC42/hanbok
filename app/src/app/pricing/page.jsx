@@ -95,6 +95,22 @@ const FAQ_ITEMS = [
     }
 ];
 
+
+// Which email brought them (utm_campaign on email links, e.g. lifetimeSaleFree /
+// lifetimeSalePaid), kept for the visit so a checkout started after a reload
+// still counts. Lets the sale email be read by free vs paying accounts.
+const FROM_KEY = 'hanbok_pricing_from';
+const emailCampaign = () => {
+    try {
+        const params = new URLSearchParams(window.location.search);
+        const campaign = params.get('utm_source') === 'email' ? params.get('utm_campaign') : null;
+        if (campaign && /^[A-Za-z0-9_-]{1,40}$/.test(campaign)) sessionStorage.setItem(FROM_KEY, campaign);
+        return sessionStorage.getItem(FROM_KEY) || undefined;
+    } catch {
+        return undefined;
+    }
+};
+
 const Pricing = () => {
     const { user, loading: authLoading } = useAuth();
     // Public shell on the server and while auth is still loading (user is null).
@@ -135,7 +151,7 @@ const Pricing = () => {
     }, [nativeLanguage]);
 
     useEffect(() => {
-        track('pricing_view');
+        track('pricing_view', { from: emailCampaign() });
     }, []);
 
     useEffect(() => {
@@ -176,7 +192,7 @@ const Pricing = () => {
 
     const handlePurchase = async (priceId, planName) => {
         const plan = planName || PLAN_BY_PRICE_ID[priceId] || 'unknown';
-        track('checkout_start', { plan, loggedIn: !!user, trial: !!trialOffer && plan.startsWith('PLUS_SUBSCRIPTION'), carryOver: !!carryOverEnd });
+        track('checkout_start', { plan, loggedIn: !!user, trial: !!trialOffer && plan.startsWith('PLUS_SUBSCRIPTION'), carryOver: !!carryOverEnd, from: emailCampaign() });
         if (!user) {
             // Sign up first, then checkout continues on its own (components/ResumeCheckout).
             rememberCheckout(priceId, { lifetime: plan === 'LIFETIME' });

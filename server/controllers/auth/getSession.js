@@ -133,6 +133,7 @@ const getSession = async (req, res) => {
             remainingImageExtracts: user.remainingImageExtracts ? user.remainingImageExtracts : 0,
             remainingSentenceAnalyses: user.remainingSentenceAnalyses ? user.remainingSentenceAnalyses : 0,
             hasUsedFreeTrial: user.hasUsedFreeTrial || false,
+            signupSheet: user.signupSheet || null,
             weekSentencesUsed,
             weekSentencesTotal,
             weekSentencesRemaining,

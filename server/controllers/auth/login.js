@@ -8,6 +8,7 @@ const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { sanitizeAttribution } = require('../../utils/attribution');
 const { autoTrialFields, expireIfDue, trialEndsAt, trialEndedAt, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
 const { onboardingStatus } = require('../../utils/onboarding');
+const { signupSheetFields } = require('../../utils/signupSheet');
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -124,7 +125,8 @@ const login = async (req, res, redisClient) => {
                 feedbackAudioCreditRedeemed: false,
                 remainingImageExtracts: 20,
                 remainingSentenceAnalyses: 0,
-                ...autoTrialFields()
+                ...autoTrialFields(),
+                ...signupSheetFields()
             };
 
             const cleanAttribution = sanitizeAttribution(attribution);
@@ -265,6 +267,7 @@ const login = async (req, res, redisClient) => {
                 remainingImageExtracts: user.remainingImageExtracts,
                 remainingSentenceAnalyses: user.remainingSentenceAnalyses || 0,
                 hasUsedFreeTrial: user.hasUsedFreeTrial || false,
+                signupSheet: user.signupSheet || null,
                 weekSentencesUsed,
                 weekSentencesTotal,
                 weekSentencesRemaining,

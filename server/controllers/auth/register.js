@@ -5,6 +5,7 @@ const { sendVerificationEmail } = require('../../utils/emailService');
 const polyfillData = require('../../migrations/user_polyfill');
 const { sanitizeAttribution } = require('../../utils/attribution');
 const { autoTrialFields } = require('../../utils/autoTrial');
+const { signupSheetFields } = require('../../utils/signupSheet');
 
 const register = async (req, res, redisClient) => {
     const { email, password, name, attribution } = req.body;
@@ -88,7 +89,8 @@ const register = async (req, res, redisClient) => {
             feedbackAudioCreditRedeemed: false,
             remainingImageExtracts: 20,
             remainingSentenceAnalyses: 0,
-            ...autoTrialFields()
+            ...autoTrialFields(),
+            ...signupSheetFields()
         };
 
         const cleanAttribution = sanitizeAttribution(attribution);

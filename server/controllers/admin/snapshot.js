@@ -435,7 +435,7 @@ const buildOnboarding = async (db, now = new Date()) => {
     const since30 = new Date(now.getTime() - 30 * DAY);
     const users = await db.collection('users').find(
         { dateCreated: { $gte: since30 } },
-        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1 } },
+        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1, signupSheet: 1, hasUsedFreeTrial: 1, tier: 1 } },
     ).toArray();
     const ids = users.map((u) => u.userId);
     const [sentences, words, reviews] = ids.length === 0 ? [[], [], []] : await Promise.all([
@@ -488,6 +488,19 @@ const buildOnboarding = async (db, now = new Date()) => {
             (bySource[key] = bySource[key] || []).push(u);
         }
         returned.doneBySource = Object.fromEntries(Object.entries(bySource).map(([k, group]) => [k, count(group)]));
+        // Trial sheet after sign-up split (utils/signupSheet): sign-ups, card trials
+        // started, now paying, and came back (1+ day old / whole first week in) per half.
+        const bySheet = {};
+        for (const half of ['on', 'off']) {
+            const group = list.filter((u) => u.signupSheet === half);
+            bySheet[half] = {
+                signups: group.length,
+                cardTrials: group.filter((u) => u.hasUsedFreeTrial === true).length,
+                paying: group.filter((u) => (u.tier || 0) > 0).length,
+                returned: count(group.filter((u) => old.includes(u))),
+                fullWeek: count(group.filter((u) => week.includes(u))),
+            };
+        }
         return {
             signups: list.length,
             states: tally(list.map(stateOf)),
@@ -498,6 +511,7 @@ const buildOnboarding = async (db, now = new Date()) => {
             // done or skipped, by where the questions opened
             sources: tally(list.filter((u) => stateOf(u) !== 'none').map((u) => `${stateOf(u)}:${u.onboarding.source || 'unknown'}`)),
             returned,
+            bySheet,
         };
     };
     const morningSince = (ms) => users.filter((u) => u.morningEmail?.sentAt && new Date(u.morningEmail.sentAt) >= new Date(now.getTime() - ms)).length;
