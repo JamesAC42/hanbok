@@ -278,14 +278,15 @@ const buildEmails = async (db, now = new Date()) => {
         sent['24h'][type] = counts[i * 2];
         sent['7d'][type] = counts[i * 2 + 1];
     });
-    const [review, next] = await Promise.all([
+    const [review, next, day3] = await Promise.all([
         buildReviewEmails(db, now),
-        // Never let this newer read hide the send counts above
+        // Never let these newer reads hide the send counts above
         buildNextEmail(db, now).catch((error) => ({ error: error.message })),
+        buildDay3Email(db, now).catch((error) => ({ error: error.message })),
     ]);
     sent['24h'].review = review.sent24h;
     sent['7d'].review = review.sent7d;
-    return { enabled: lifecycleEmails.isEnabled(), sent, review: review.detail, next };
+    return { enabled: lifecycleEmails.isEnabled(), sent, review: review.detail, next, day3 };
 };
 
 // Do people come back for a second breakdown? (services/lifecycleEmails.js
@@ -357,6 +358,33 @@ const buildNextEmail = async (db, now = new Date()) => {
     return nextEmailFrom({ emailed, cohort, sentences, now });
 };
 
+// Day-3 email (services/lifecycleEmails.js): of those sent 3 to 10 days ago,
+// by copy version (users.lifecycleVersions.day3; none = 1), how many made a
+// breakdown within 72 hours of it.
+const day3EmailFrom = ({ emailed, sentences }) => {
+    const followUp = {};
+    for (const u of emailed) {
+        const at = new Date(u.lifecycleEmails.day3).getTime();
+        const v = String(u.lifecycleVersions?.day3 || 1);
+        const row = followUp[v] || (followUp[v] = { sent: 0, brokeDownIn72h: 0 });
+        row.sent++;
+        if (sentences.some((s) => s.userId === u.userId && new Date(s.dateCreated).getTime() > at
+            && new Date(s.dateCreated).getTime() <= at + 3 * DAY)) row.brokeDownIn72h++;
+    }
+    return { followUp };
+};
+const buildDay3Email = async (db, now = new Date()) => {
+    const emailed = await db.collection('users').find(
+        { 'lifecycleEmails.day3': { $gte: new Date(now.getTime() - 10 * DAY), $lt: new Date(now.getTime() - 3 * DAY) } },
+        { projection: { userId: 1, lifecycleEmails: 1, lifecycleVersions: 1 } },
+    ).toArray();
+    const sentences = emailed.length === 0 ? [] : await db.collection('sentences').find(
+        { userId: { $in: emailed.map((u) => u.userId) }, dateCreated: { $gte: new Date(now.getTime() - 10 * DAY) } },
+        { projection: { userId: 1, dateCreated: 1 } },
+    ).toArray();
+    return day3EmailFrom({ emailed, sentences });
+};
+
 // Review reminders (services/reviewEmails.js), from email_log (one row per send,
 // so these count emails, not people). reviewedIn48h: of the reminders sent 2 to
 // 9 days ago, how many were followed by a review within 48 hours. stopped:
@@ -368,23 +396,30 @@ const buildReviewEmails = async (db, now = new Date()) => {
         log.countDocuments({ type: 'review', sentAt: { $gte: at(DAY) } }),
         log.countDocuments({ type: 'review', sentAt: { $gte: at(7 * DAY) } }),
         log.distinct('userId', { type: 'review', sentAt: { $gte: at(7 * DAY) } }).then((ids) => ids.length),
-        log.find({ type: 'review', sentAt: { $gte: at(9 * DAY), $lt: at(2 * DAY) } }, { projection: { userId: 1, sentAt: 1 } }).toArray(),
+        log.find({ type: 'review', sentAt: { $gte: at(9 * DAY), $lt: at(2 * DAY) } }, { projection: { userId: 1, sentAt: 1, v: 1 } }).toArray(),
         db.collection('users').countDocuments({ 'emailPrefs.reviewReminders': false }),
     ]);
     let reviewed = 0;
+    // The same split by copy version (email_log.v; rows before v2 have none = 1)
+    const byVersion = {};
     if (settled.length > 0) {
         const reviews = await db.collection('study_progress').find(
             { userId: { $in: [...new Set(settled.map((r) => r.userId))] }, lastUpdated: { $gte: at(9 * DAY) } },
             { projection: { userId: 1, lastUpdated: 1 } },
         ).toArray();
-        reviewed = settled.filter((r) => reviews.some((p) => p.userId === r.userId
-            && new Date(p.lastUpdated) > new Date(r.sentAt)
-            && new Date(p.lastUpdated) - new Date(r.sentAt) <= 2 * DAY)).length;
+        for (const r of settled) {
+            const hit = reviews.some((p) => p.userId === r.userId
+                && new Date(p.lastUpdated) > new Date(r.sentAt)
+                && new Date(p.lastUpdated) - new Date(r.sentAt) <= 2 * DAY);
+            const row = byVersion[r.v || 1] || (byVersion[r.v || 1] = { sent: 0, reviewed: 0 });
+            row.sent++;
+            if (hit) { row.reviewed++; reviewed++; }
+        }
     }
     return {
         sent24h,
         sent7d,
-        detail: { enabled: reviewEmails.isEnabled(), people7d, reviewedIn48h: { sent: settled.length, reviewed }, stopped },
+        detail: { enabled: reviewEmails.isEnabled(), people7d, reviewedIn48h: { sent: settled.length, reviewed, byVersion }, stopped },
     };
 };
 
@@ -696,4 +731,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, weekStartUtc };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, weekStartUtc };

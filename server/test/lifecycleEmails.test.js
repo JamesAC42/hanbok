@@ -121,7 +121,8 @@ test('templates carry the unsubscribe link, header and UTM tags', () => {
     assert.ok(limit.text.includes('Sunday'));
     assert.ok(limit.html.includes('https://hanbokstudy.com/pricing?utm_source=email'));
     const day3 = renderEmail('day3', { name: 'x', userId: 1, secret: SECRET });
-    for (const path of ['/library', '/my-grammar', '/extension']) assert.ok(day3.text.includes(`https://hanbokstudy.com${path}?`), path);
+    assert.ok(day3.text.includes('https://hanbokstudy.com/home?'), 'day3 without a sentence opens Home');
+    assert.ok(!/\/library|\/my-grammar|\/extension/.test(day3.text), 'day3 v2 is no longer a feature list');
     assert.ok(renderEmail('winback', { name: 'x', userId: 1, secret: SECRET }).text.includes('https://hanbokstudy.com/learn?'));
 });
 
@@ -360,4 +361,44 @@ test('send-test: every new-learner email goes once to the admin, marked as a tes
     assert.ok(got.some((m) => m.subject.includes('from your sentence')), 'has the own-sentence day-after email');
     assert.ok(got.some((m) => m.subject.includes('streak')), 'has the streak control');
     await assert.rejects(sendNewUserEmailTest({ to: 'me@x.com', secret: '' , send: async () => {} }));
+});
+
+test('day3 v2: a plain note from James with one question and a link back to their last breakdown', () => {
+    const prev = process.env.EMAIL_USER;
+    process.env.EMAIL_USER = 'hello@example.com';
+    try {
+        const mail = renderEmail('day3', { name: 'Mina Park', userId: 1, secret: SECRET, data: { lang: 'ja', last: { text: '毎日日本語を勉強しています。', key: 'p1' } } });
+        assert.equal(mail.subject, 'What are you learning Japanese for?');
+        assert.equal(mail.from, '"James from Hanbok" <hello@example.com>');
+        assert.match(mail.text, /^Hi Mina,/);
+        assert.match(mail.text, /Just reply with a line/);
+        assert.match(mail.text, /毎日日本語を勉強しています。/);
+        assert.match(mail.text, /Open my last breakdown: https:\/\/hanbokstudy\.com\/sentence\/p1\?utm_source=email&utm_medium=lifecycle&utm_campaign=day3/);
+        assert.match(mail.html, /<a href="https:\/\/hanbokstudy\.com\/sentence\/p1\?[^"]*"[^>]*>Open my last breakdown<\/a>/);
+        assert.ok(!/Hanbok<\/p>/.test(mail.html.split('Hi Mina')[0]), 'no logo header');
+        // Other emails keep the default sender
+        assert.equal(renderEmail('limit', { name: 'x', userId: 1, secret: SECRET }).from, undefined);
+    } finally {
+        if (prev === undefined) delete process.env.EMAIL_USER; else process.env.EMAIL_USER = prev;
+    }
+});
+
+test('day3 run: sends v2 with their latest sentence and records the version', async () => {
+    const now = new Date('2026-12-30T12:00:00Z');
+    const H = 60 * 60 * 1000;
+    const users = [{ userId: 5, name: 'Ana', email: 'ana@example.com', verified: true, tier: 0, dateCreated: new Date(now - 4 * 24 * H), lifecycleEmails: { next: new Date(now - 3 * 24 * H) } }];
+    const db = fakeDb({
+        users,
+        sentences: [
+            { userId: 5, text: '첫 문장이에요.', publicId: 'a1', originalLanguage: 'ko', dateCreated: new Date(now - 4 * 24 * H) },
+            { userId: 5, text: '두 번째 문장이에요.', publicId: 'a2', originalLanguage: 'ko', dateCreated: new Date(now - 3 * 24 * H) },
+        ],
+    });
+    const sent = [];
+    const summary = await runLifecycleEmails({ db, now, delayMs: 0, secret: SECRET, types: ['day3'], send: async (m) => sent.push(m) });
+    assert.equal(summary.day3, 1);
+    assert.equal(sent[0].subject, 'What are you learning Korean for?');
+    assert.match(sent[0].text, /두 번째 문장이에요\./);
+    assert.match(sent[0].text, /\/sentence\/a2\?/);
+    assert.equal(users[0].lifecycleVersions.day3, 2);
 });

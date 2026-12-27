@@ -286,24 +286,28 @@ const COPY = {
         button: { label: 'Break it down', path: `/analyze?text=${encodeURIComponent(sentence.text)}` },
         ...(paid && { footer: "You're getting this because you have a Hanbok account." }),
     }),
-    day3: (name) => ({
-        subject: 'Three things to try in Hanbok',
-        intro: `Hi ${name},`,
-        paragraphs: [
-            "Thanks for trying Hanbok this week. Now that you've analyzed your first sentences, here are three things that help most people:",
-        ],
-        list: [
-            { title: 'Review your words.', body: 'Words you save go to your Library, where you can study them as flashcards.', link: { label: 'Open your Library', path: '/library' } },
-            { title: 'Follow the grammar review path.', body: 'Grammar points from your sentences are collected so you can review them in order.', link: { label: 'Go to My Grammar', path: '/my-grammar' } },
-            { title: 'Add the Chrome extension.', body: 'Analyze Korean text on any web page without copying and pasting.', link: { label: 'Get the extension', path: '/extension' } },
-        ],
-        after: [
-            planPrices().basicForSale
-                ? `If you find yourself wanting more than ${WEEKLY_FREE_LIMIT} analyses a week, Basic is $40 a year (about $3.33 a month) for unlimited analyses. No pressure; the free plan is yours to keep.`
-                : `If you find yourself wanting more than ${WEEKLY_FREE_LIMIT} analyses a week, Plus is ${planPrices().plusYearlyLabel} a year (about ${planPrices().plusPerMonthLabel} a month) for unlimited analyses. No pressure; the free plan is yours to keep.`,
-        ],
-        button: { label: 'Open Hanbok', path: '/' },
-    }),
+    // v2 (Dec 26): a plain note from James with one question to reply to and a
+    // link back to their last breakdown. v1 was a branded list of three
+    // features (Library, My Grammar, extension): it landed in Gmail's
+    // Promotions tab and got no clicks (Dec 24-26).
+    day3: (name, { lang = 'ko', last = null } = {}) => {
+        const language = LANGUAGE_NAMES[lang] || 'Korean';
+        return {
+            plain: true,
+            anchor: true,
+            fromName: 'James from Hanbok',
+            subject: `What are you learning ${language} for?`,
+            intro: `Hi ${name},`,
+            paragraphs: [
+                `I'm James, and I make Hanbok. You tried it a few days ago, so I wanted to ask: what are you learning ${language} for? A trip, a show, a class, family, something else?`,
+                'Just reply with a line. It comes straight to me, and it helps me decide what to make next.',
+                ...(last ? ["And if you want to pick up where you left off, here's your last sentence:", clipText(last.text, 200)] : []),
+            ],
+            button: last
+                ? { label: 'Open my last breakdown', path: `/sentence/${encodeURIComponent(last.key)}` }
+                : { label: 'Open Hanbok', path: '/home' },
+        };
+    },
     // Sent by services/streakEmails.js, not by the lifecycle run
     streak: (name, { streak, sentence }) => ({
         subject: `Your ${streak}-day streak ends at midnight`,
@@ -341,23 +345,29 @@ const COPY = {
     }),
     // Sent by services/reviewEmails.js when saved words are due for review.
     // Words only, no meanings: the point is to wonder if you still know them.
-    review: (name, { language = null, due = 1, words = [], path = '/cards', stopUrl } = {}) => {
+    // v2 (Dec 26): one word as a question, with the sentence it came from, and
+    // no answer until they tap. v1 listed up to five words under "N words
+    // you're about to forget": it reached Primary but 2 of 81 reminders led to
+    // a review within 48 hours, and none were clicked (Dec 24-26).
+    review: (name, { language = null, due = 1, words = [], first = null, path = '/cards', stopUrl } = {}) => {
         const kind = language ? `${language} ` : '';
-        const rest = due - words.length;
+        const word = first?.word || words[0] || '';
+        const others = Math.max(0, due - 1);
         return {
             plain: true,
-            subject: due === 1 ? `A ${kind}word you're about to forget` : `${due} ${kind}words you're about to forget`,
+            anchor: true,
+            subject: word ? `Do you still remember ${word}?` : `Your ${kind}words are due for review`,
             intro: `Hi ${name},`,
             paragraphs: [
-                due === 1
-                    ? `You saved this ${kind}word on Hanbok, and it's due for review:`
-                    : `You saved these ${kind}words on Hanbok, and they're due for review:`,
-                `${words.join(', ')}${rest > 0 ? ` (and ${rest} more)` : ''}`,
-                due === 1
-                    ? 'Do you still remember what it means? A quick review now is what makes it stick. It takes about a minute.'
-                    : 'Do you still remember what they mean? A quick review now is what makes them stick. It takes about a minute.',
+                ...(first?.sentence
+                    ? [`You saved ${word} on Hanbok, from this sentence:`, clipText(first.sentence, 200)]
+                    : [`You saved the ${kind}word ${word} on Hanbok.`]),
+                'Do you remember what it means? Think of it first, then check.',
+                others > 0
+                    ? `${others} more ${others === 1 ? 'word is' : 'words are'} due after it. The whole review takes about a minute.`
+                    : 'It takes a few seconds.',
             ],
-            button: { label: 'Review my words', path },
+            button: { label: 'Check my answer', path },
             footer: "You're getting this because you saved words on Hanbok.",
             stop: stopUrl ? { label: 'Stop review reminders', url: stopUrl } : null,
         };
@@ -566,7 +576,9 @@ const renderEmail = (type, { name, userId, secret, data }) => {
 <div style="max-width:600px;">
 <p style="${pp}">${escapeHtml(copy.intro)}</p>
 ${copy.paragraphs.map((t) => `<p style="${pp}">${escapeHtml(t)}</p>`).join('\n')}
-<p style="${pp}">${escapeHtml(copy.button.label)}: <a href="${escapeHtml(buttonUrl)}">${escapeHtml(buttonUrl.split('?')[0])}</a></p>
+${copy.anchor
+    ? `<p style="${pp}"><a href="${escapeHtml(buttonUrl)}" style="font-size:17px;font-weight:bold;">${escapeHtml(copy.button.label)}</a></p>`
+    : `<p style="${pp}">${escapeHtml(copy.button.label)}: <a href="${escapeHtml(buttonUrl)}">${escapeHtml(buttonUrl.split('?')[0])}</a></p>`}
 ${extraLinks.map((l) => `<p style="${pp}">${escapeHtml(l.label)}: <a href="${escapeHtml(l.url)}">${escapeHtml(l.url.split('?')[0])}</a></p>`).join('\n')}
 <p style="${pp}">James</p>
 <p style="margin:24px 0 0;font-size:12px;color:#888;">${escapeHtml(footer)} ${copy.stop
@@ -582,6 +594,8 @@ ${extraLinks.map((l) => `<p style="${pp}">${escapeHtml(l.label)}: <a href="${esc
         ].join('\n\n');
         return {
             subject: copy.subject, html, text,
+            // A person's name as the sender, for the notes written as James
+            ...(copy.fromName && process.env.EMAIL_USER && { from: `"${copy.fromName}" <${process.env.EMAIL_USER}>` }),
             headers: { 'List-Unsubscribe': `<${unsub}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' },
         };
     }
@@ -727,7 +741,23 @@ const findCandidates = async (db, now = new Date()) => {
         'lifecycleEmails.day3': { $exists: false },
     }).project(USER_PROJECTION).toArray();
     const day3Stats = await sentenceStats(db, day3Users.map((u) => u.userId));
-    const day3 = day3Users.filter((u) => isEligibleForDay3(u, day3Stats.get(u.userId)?.count || 0, now));
+    const day3Eligible = day3Users.filter((u) => isEligibleForDay3(u, day3Stats.get(u.userId)?.count || 0, now));
+    // Their latest breakdown, for the link back to it
+    const lastDocs = day3Eligible.length === 0 ? [] : await db.collection('sentences').find(
+        { userId: { $in: day3Eligible.map((u) => u.userId) } },
+        { projection: { userId: 1, text: 1, publicId: 1, sentenceId: 1, dateCreated: 1 } },
+    ).toArray();
+    const lastByUser = new Map();
+    for (const d of lastDocs) {
+        const seen = lastByUser.get(d.userId);
+        if (!seen || new Date(d.dateCreated) > new Date(seen.dateCreated)) lastByUser.set(d.userId, d);
+    }
+    const lastFor = (userId) => {
+        const doc = lastByUser.get(userId);
+        const key = doc && (doc.publicId || doc.sentenceId);
+        return doc && doc.text && key != null ? { text: doc.text, key: String(key) } : null;
+    };
+    const day3 = day3Eligible.map((u) => ({ ...u, emailData: { lang: day3Stats.get(u.userId)?.lang || 'ko', last: lastFor(u.userId) } }));
 
     // winback: users whose latest sentence in the last 60 days is 14+ days old
     const recent = await db.collection('sentences').aggregate([
@@ -749,6 +779,10 @@ const findCandidates = async (db, now = new Date()) => {
     return { limit, next, day3, winback };
 };
 
+// Which copy went out, kept on the user (lifecycleVersions.<type>) so the
+// metrics snapshot can compare versions. Types not listed are version 1.
+const COPY_VERSIONS = { day3: 2 };
+
 // Atomically marks the email as sent. Returns true only for the run that wins
 // the claim; the filter repeats the skip rules so a just-upgraded or
 // just-unsubscribed user is never claimed.
@@ -761,7 +795,7 @@ const claimSend = async (db, userId, type, now) => {
         : { [`lifecycleEmails.${type}`]: { $exists: false } };
     const result = await db.collection('users').updateOne(
         { userId, ...userFilterFor(type), ...notYetSent },
-        { $set: { [`lifecycleEmails.${type}`]: now } }
+        { $set: { [`lifecycleEmails.${type}`]: now, ...(COPY_VERSIONS[type] && { [`lifecycleVersions.${type}`]: COPY_VERSIONS[type] }) } }
     );
     return result.modifiedCount === 1;
 };
@@ -811,7 +845,7 @@ const runLifecycleEmails = async ({
                     { userId: user.userId },
                     previous
                         ? { $set: { [`lifecycleEmails.${type}`]: previous } }
-                        : { $unset: { [`lifecycleEmails.${type}`]: '' } }
+                        : { $unset: { [`lifecycleEmails.${type}`]: '', [`lifecycleVersions.${type}`]: '' } }
                 ).catch(() => {});
             }
             if (delayMs > 0) await sleep(delayMs);
@@ -828,7 +862,9 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
     for (const type of EMAIL_TYPES) {
         result.counts[type] = candidates[type].length;
         result.samples[type] = candidates[type].slice(0, 5).map((u) => ({ userId: u.userId, name: u.name }));
-        const data = type === 'next' ? { count: 1, sentence: nextSentenceFor(0, 'ko') } : undefined;
+        const data = type === 'next' ? { count: 1, sentence: nextSentenceFor(0, 'ko') }
+            : type === 'day3' ? { lang: 'ko', last: { text: '저는 주말마다 도서관에서 한국어를 공부해요.', key: 'sample' } }
+            : undefined;
         const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data });
         result.emails[type] = { subject, html };
     }
@@ -843,7 +879,7 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
     // The review reminder (services/reviewEmails.js)
     result.emails.review = (({ subject, html }) => ({ subject, html }))(renderEmail('review', {
         name: 'Alex', userId: 0, secret,
-        data: { language: 'Korean', due: 8, words: ['밤', '잠', '오늘', '보다', '자다'], path: '/cards', stopUrl: `${SITE_URL}/api/email/review-off?u=0&t=preview` },
+        data: { language: 'Korean', due: 8, words: ['밤', '잠', '오늘', '보다', '자다'], first: { word: '밤', sentence: '밤에 잠이 안 와요.' }, path: '/cards', stopUrl: `${SITE_URL}/api/email/review-off?u=0&t=preview` },
     }));
     // The one-time founder email (services/founderEmail.js), in each version
     const founder = {
@@ -884,9 +920,9 @@ const SAMPLE_NEXT_OWN = {
 const NEW_USER_TEST = [
     ['next', SAMPLE_NEXT_OWN],
     ['next', { count: 0, sentence: nextSentenceFor(0, 'ko') }],
-    ['day3', undefined],
+    ['day3', { lang: 'ko', last: { text: '저는 주말마다 도서관에서 한국어를 공부해요.', key: 'sample' } }],
     ['limit', undefined],
-    ['review', { language: 'Korean', due: 8, words: ['밤', '잠', '오늘', '보다', '자다'], path: '/cards', stopUrl: `${SITE_URL}/api/email/review-off?u=0&t=test` }],
+    ['review', { language: 'Korean', due: 8, words: ['도서관', '잠', '오늘', '보다', '자다'], first: { word: '도서관', sentence: '저는 주말마다 도서관에서 한국어를 공부해요.' }, path: '/cards', stopUrl: `${SITE_URL}/api/email/review-off?u=0&t=test` }],
     ['morning', { line: { text: '오늘 날씨가 좋네요.', en: "The weather's nice today.", lang: 'ko' }, stopUrl: `${SITE_URL}/api/email/morning-off?u=0&t=test` }],
     ['streak', { streak: 3, sentence: { text: '오늘 뭐 해요?', gist: 'What are you doing today?' } }],
 ];
@@ -973,6 +1009,7 @@ const startLifecycleEmailScheduler = () => {
 
 module.exports = {
     EMAIL_TYPES,
+    COPY_VERSIONS,
     sendNewUserEmailTest,
     WEEKLY_FREE_LIMIT,
     getUnsubscribeSecret,
