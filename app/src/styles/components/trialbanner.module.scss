@@ -101,10 +101,65 @@
     color: var(--tone);
 }
 
-// Extra words dropped on phones to keep the strip to two lines.
+// Before the countdown starts (server render, hydration): same width, unseen.
+.clockWaiting { visibility: hidden; }
+
+// Extra words dropped on phones to keep the strip to two lines; .narrow is
+// the short form that takes their place.
 .wide {
     @media (max-width: 40rem) { display: none; }
 }
+
+.narrow {
+    display: none;
+    @media (max-width: 40rem) { display: inline; }
+}
+
+.narrow s {
+    color: var(--bp-ink2);
+    font-weight: 600;
+}
+
+.ends {
+    white-space: nowrap;
+    @media (max-width: 40rem) {
+        display: block;
+        font-weight: 600;
+    }
+}
+
+// Pages with the public header (components/HeaderNav): the stack joins the
+// page flow above the header instead of sitting over it.
+.stackInFlow {
+    position: relative;
+    z-index: auto;
+}
+
+// A strip in the page flow (the stack above, or components/SaleStrip): there
+// is no app menu button to make room for, and on phones the text, button and
+// close sit on one row.
+.stackInFlow .banner,
+.banner.inFlow {
+    @media (max-width: 62.5rem) {
+        padding-left: 1rem;
+    }
+
+    @media (max-width: 40rem) {
+        flex-wrap: nowrap;
+        gap: .6rem;
+        padding: .5rem 2.4rem .5rem 1rem;
+        font-size: .9rem;
+        line-height: 1.35;
+
+        .text { flex: 1 1 auto; min-width: 0; }
+        .cta { padding: .3rem .75rem; font-size: .85rem; white-space: nowrap; }
+        .close { right: .35rem; }
+    }
+}
+
+// Drawn on the server (components/SaleStrip): the inline script there adds
+// this class before paint when the learner closed the strip today.
+:global(html.hb-sale-hidden) .pageStrip { display: none; }
 
 // Last charge failed (components/PaymentFailedBanner).
 .alert {

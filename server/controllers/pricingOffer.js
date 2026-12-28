@@ -4,7 +4,8 @@ const { plusTrialDays, isTrialEligible } = require('../utils/plusTrial');
 const { getYearlyDeal, isDealEligible } = require('../utils/yearlyDeal');
 const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEndOffer');
 const { carryOverTrialEnd } = require('../utils/autoTrial');
-const { getLifetimeOffer, hasLifetime, lifetimePriceId } = require('../utils/lifetime');
+const { getLifetimeOffer, previewLifetimeOffer, hasLifetime, lifetimePriceId } = require('../utils/lifetime');
+const { stagingToolsOn } = require('./stagingTools');
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const retrieveCoupon = (id) => stripe.coupons.retrieve(id);
@@ -24,7 +25,9 @@ const getPricingOffer = async (req, res) => {
         // Lifetime Plus while LIFETIME_PRICE_ID is set: { amount, currency, sale, owned }
         lifetime: null
     };
-    const lifetime = await getLifetimeOffer({ retrievePrice, retrieveCoupon });
+    // Staging only: a fake sale so the sale strip can be checked (utils/lifetime).
+    const preview = stagingToolsOn() ? previewLifetimeOffer() : null;
+    const lifetime = preview || await getLifetimeOffer({ retrievePrice, retrieveCoupon });
     if (lifetime) {
         const { sale, ...rest } = lifetime;
         offer.lifetime = { ...rest, priceId: lifetimePriceId(), sale: sale ? (({ couponId, ...shown }) => shown)(sale) : null, owned: false };

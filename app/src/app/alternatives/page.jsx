@@ -8,6 +8,7 @@ import al from '@/styles/pages/adlanding.module.scss';
 import s from '@/styles/pages/compare.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 import { PLAN_PRICES, formatPrice } from '@/lib/plans';
+import { getSaleOffer } from '@/lib/saleOffer';
 
 // The comparison hub: every tool learners weigh against Hanbok, grouped by the
 // job it does, with an honest note on where Hanbok fits and where it doesn't.
@@ -63,7 +64,8 @@ const faq = [
 
 const byKind = (kind) => competitors.filter((c) => c.kind === kind);
 
-export default function AlternativesPage() {
+export default async function AlternativesPage() {
+    const sale = await getSaleOffer();
     const structuredData = [
         {
             '@context': 'https://schema.org',
@@ -84,7 +86,7 @@ export default function AlternativesPage() {
     ];
 
     return (
-        <LearnShell bleed>
+        <LearnShell bleed sale={sale}>
             <JsonLd data={structuredData} />
             <div className={al.page}>
                 <Hero

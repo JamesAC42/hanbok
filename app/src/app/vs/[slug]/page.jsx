@@ -10,6 +10,7 @@ import { competitors, getCompetitor, compareHref, tableRows, CHECKED_LABEL, ONE_
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import al from '@/styles/pages/adlanding.module.scss';
 import s from '@/styles/pages/compare.module.scss';
+import { getSaleOffer } from '@/lib/saleOffer';
 
 // "Hanbok vs X" pages. The answer comes first (who should pick which), then the
 // side-by-side table, where each one is better, a live demo, questions and the
@@ -43,6 +44,7 @@ export default async function ComparePage({ params }) {
     const url = `${SITE_URL}${compareHref(c)}`;
     const rows = tableRows(c);
     const ja = c.lang === 'ja';
+    const sale = await getSaleOffer();
     const lang = ja ? 'ja' : 'ko';
     const source = `vs_${c.slug.replace(/-/g, '_')}`;
     // Same language first, then the rest.
@@ -68,7 +70,7 @@ export default async function ComparePage({ params }) {
     ];
 
     return (
-        <LearnShell bleed>
+        <LearnShell bleed sale={sale}>
             <JsonLd data={structuredData} />
             <div className={al.page}>
                 <Hero

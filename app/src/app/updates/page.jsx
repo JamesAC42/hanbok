@@ -3,6 +3,7 @@ import UpdatesShell from '@/components/updates/UpdatesShell';
 import Mascot from '@/components/Mascot';
 import { updates, changelog, formatChangelogDate } from '@/content/updates';
 import styles from '@/styles/pages/updates.module.scss';
+import { getSaleOffer } from '@/lib/saleOffer';
 
 export const metadata = {
     title: "What's new in Hanbok",
@@ -10,9 +11,10 @@ export const metadata = {
     alternates: { canonical: '/updates' },
 };
 
-export default function UpdatesIndex() {
+export default async function UpdatesIndex() {
+    const sale = await getSaleOffer();
     return (
-        <UpdatesShell>
+        <UpdatesShell sale={sale}>
             <div className={styles.column}>
                 <header className={styles.indexHeader}>
                     <Mascot pose="speak" size={96} motion="bob" />

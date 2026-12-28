@@ -66,6 +66,23 @@ const salePrice = (amount, sale) => {
 
 // What the site may say about lifetime right now, or null when it's off.
 // { amount, currency, sale: { couponId, percentOff, amountOff, endsAt, price, name } | null }
+// Staging has no live Lifetime price or sale coupon, so the sale strip can't
+// be seen there. LIFETIME_PREVIEW="amount|salePrice|endsAt|name" (staging
+// flags only; the caller also checks STAGING_TOOLS + a test Stripe key) fakes
+// the signed-out offer for /api/pricing/offer. Null once endsAt has passed.
+const previewLifetimeOffer = (env = process.env, now = Date.now()) => {
+    const [amount, price, ends, name] = String(env.LIFETIME_PREVIEW || '').split('|').map((part) => (part || '').trim());
+    const full = Number(amount);
+    const discounted = Number(price);
+    const endsAt = Date.parse(ends);
+    if (!(full > 0) || !(discounted > 0) || discounted >= full || !Number.isFinite(endsAt) || endsAt <= now) return null;
+    return {
+        amount: full,
+        currency: 'usd',
+        sale: { couponId: 'preview', percentOff: null, amountOff: Math.round((full - discounted) * 100) / 100, endsAt: new Date(endsAt).toISOString(), price: discounted, name: name || null },
+    };
+};
+
 const getLifetimeOffer = async ({ retrievePrice, retrieveCoupon }, env = process.env, now = Date.now()) => {
     const priceId = lifetimePriceId(env);
     if (!priceId) return null;
@@ -106,6 +123,6 @@ const subscriptionAfterLifetime = (subscription) => {
 
 module.exports = {
     lifetimePriceId, parseSales, scheduledSale, saleCouponId, saleName, isLifetimePrice, hasLifetime,
-    amountFromPrice, salePrice, getLifetimeOffer, resetLifetimeCache,
+    amountFromPrice, salePrice, getLifetimeOffer, previewLifetimeOffer, resetLifetimeCache,
     lifetimeUpdate, subscriptionAfterLifetime,
 };
