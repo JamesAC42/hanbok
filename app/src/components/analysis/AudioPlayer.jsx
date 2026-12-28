@@ -13,6 +13,8 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import Mascot from '@/components/Mascot';
+import { prefersSlow, setPrefersSlow } from '@/lib/audioSpeed';
+import { track } from '@/lib/analytics';
 
 const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyric }) => {
 
@@ -33,6 +35,11 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
     const [popupType, setPopupType] = useState(null);
 
     const { user, decrementRemainingAudioGenerations } = useAuth();
+    // Signed-in learners who turned Slow on before start in Slow (lib/audioSpeed).
+    // After mount, so a server-drawn page matches its first render.
+    useEffect(() => {
+      if (user && prefersSlow()) setPlaybackMode('slow');
+    }, [user?.userId]);
 
     const [showPopup, setShowPopup] = useState(false);
 
@@ -331,6 +338,8 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
       audioRefs.voice2?.pause();
       setIsPlaying(false);
 
+      setPrefersSlow(!isSlowMode);
+      track('audio_speed', { slow: isSlowMode ? 0 : 1, where: 'breakdown' });
       if (isSlowMode) {
         setPlaybackMode('normal');
       } else {
@@ -485,7 +494,7 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
               onClick={togglePlaybackMode}
               disabled={shouldLock() || loadingSlowAudio}
               aria-pressed={isSlowMode}
-              title={isSlowMode ? t('audioPlayer.slowOn', 'Slow speed is on (0.7x). Tap for normal speed.') : t('audioPlayer.slowOff', 'Play at slow speed (0.7x)')}
+              title={isSlowMode ? t('audioPlayer.slowOn', 'Slow speed is on (0.7x) and stays on. Tap for normal speed.') : t('audioPlayer.slowOff', 'Play at slow speed (0.7x)')}
             >
               {isSlowMode && loadingSlowAudio ? <SvgSpinnersRingResize /> : <MaterialSymbolsTurtle />}
               <span>{t('audioPlayer.slow', 'Slow')}</span>

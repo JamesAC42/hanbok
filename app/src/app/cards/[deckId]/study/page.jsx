@@ -24,6 +24,8 @@ import Confetti from '@/components/celebrate/Confetti';
 import useProgress from '@/hooks/useProgress';
 import { markStage } from '@/lib/todayLoop';
 import { track } from '@/lib/analytics';
+import { prefersSlow, setPrefersSlow, applySpeed } from '@/lib/audioSpeed';
+import { MaterialSymbolsTurtle } from '@/components/icons/Turtle';
 
 const FOUR_BUTTONS_KEY = 'studyFourButtons';
 
@@ -79,6 +81,9 @@ const StudyView = ({ params }) => {
     const ratingLockRef = useRef(false);
     const [cardIndex, setCardIndex] = useState(0);
     const [muted, setMuted] = useState(false);
+    // Slow card audio, remembered with the breakdown's Slow (lib/audioSpeed)
+    const [slow, setSlow] = useState(false);
+    useEffect(() => { setSlow(prefersSlow()); }, []);
     const [audioError, setAudioError] = useState(false);
     
     // Enhanced state for better UX
@@ -270,12 +275,14 @@ const StudyView = ({ params }) => {
             const timer = setTimeout(() => {
                 if (audioRef.current) {
                     console.log('Attempting to play audio on answer reveal:', currentCard.audioUrl);
+                    applySpeed(audioRef.current, slow);
                     audioRef.current.play().catch(handleAudioError);
                 }
             }, 300);
             
             return () => clearTimeout(timer);
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [showAnswer, currentCard, muted]);
 
     // Reset audio error state for new cards
@@ -360,6 +367,7 @@ const StudyView = ({ params }) => {
         // If currently muted and toggling to unmuted, play the audio
         if (muted && currentCard && currentCard.audioUrl && audioRef.current) {
             setAudioError(false);
+            applySpeed(audioRef.current, slow);
             audioRef.current.play().catch(handleAudioError);
         }
     };
@@ -367,6 +375,22 @@ const StudyView = ({ params }) => {
     const handlePlayAudio = () => {
         if (currentCard && currentCard.audioUrl && audioRef.current) {
             setAudioError(false);
+            applySpeed(audioRef.current, slow);
+            audioRef.current.play().catch(handleAudioError);
+        }
+    };
+
+    // Turning Slow on replays the card at the new speed once its answer shows
+    const handleToggleSlow = () => {
+        const next = !slow;
+        setSlow(next);
+        setPrefersSlow(next);
+        track('audio_speed', { slow: next ? 1 : 0, where: 'cards' });
+        if (showAnswer && !muted && currentCard?.audioUrl && audioRef.current) {
+            setAudioError(false);
+            audioRef.current.pause();
+            audioRef.current.currentTime = 0;
+            applySpeed(audioRef.current, next);
             audioRef.current.play().catch(handleAudioError);
         }
     };
@@ -583,6 +607,16 @@ const StudyView = ({ params }) => {
                         <i style={{ width: `${Math.max(pctDone, 3)}%` }} />
                     </div>
                     <span className={studyStyles.left}>{remaining} left</span>
+                    <button
+                        type="button"
+                        className={`${studyStyles.iconButton} ${studyStyles.slowButton} ${slow ? studyStyles.slowOn : ''}`}
+                        onClick={handleToggleSlow}
+                        aria-pressed={slow}
+                        title={slow ? 'Slow audio is on. Tap for normal speed.' : 'Play card audio slower'}
+                    >
+                        <MaterialSymbolsTurtle />
+                        <span>Slow</span>
+                    </button>
                     <button
                         type="button"
                         className={studyStyles.iconButton}

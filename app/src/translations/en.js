@@ -560,7 +560,7 @@ export const en = {
         playAudio: 'Play Audio',
         slow: 'Slow',
         slowOff: 'Play at slow speed (0.7x)',
-        slowOn: 'Slow speed is on (0.7x). Tap for normal speed.',
+        slowOn: 'Slow speed is on (0.7x) and stays on. Tap for normal speed.',
         speakerImages: {
             female: 'girl',
             male: 'boy'
