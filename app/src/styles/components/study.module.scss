@@ -61,6 +61,29 @@
     flex: 1;
 }
 
+// Slow card audio (lib/audioSpeed): wider than the other icon buttons, with
+// its label, and lit while on.
+.slowButton {
+    width: auto;
+    padding: 0 .65rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .3rem;
+    font-family: var(--font-display);
+    font-size: .85rem;
+    font-weight: 800;
+
+    svg { font-size: 1.2rem; }
+}
+
+.slowOn {
+    color: var(--bp-und-d);
+    border-color: var(--bp-und-line);
+    box-shadow: 0 3px 0 var(--bp-und-line);
+    background: var(--bp-und-soft);
+}
+
 .left {
     flex: none;
     font-size: .8rem;
