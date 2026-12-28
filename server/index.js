@@ -1,6 +1,16 @@
 require('dotenv').config();
 // Feature flags from server/config/flags.<target>.env win over api.env (lib/flags.js).
 require('./lib/flags').applyFlags();
+
+// Log a rejected promise nobody handled instead of letting Node stop the whole
+// API. Routes call async controllers without awaiting them, so one controller
+// that throws inside its own catch (for example replying to a request that was
+// already answered) would otherwise kill every request in flight. That
+// happened on Dec 28 2026 at 18:47 UTC, when MongoDB answered after a
+// 5-minute stall.
+process.on('unhandledRejection', (reason) => {
+    console.error('[unhandledRejection] kept the API running after:', reason);
+});
 const express = require('express');
 const cors = require('cors');
 const app = express();
