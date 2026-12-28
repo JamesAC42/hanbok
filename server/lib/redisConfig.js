@@ -2,13 +2,12 @@
 // for a managed, TLS-only Redis/Valkey) wins; otherwise localhost:6379 with
 // REDIS_PW, as before.
 
-const reconnectStrategy = (retries) => {
-    if (retries > 10) {
-        console.error('Redis connection failed after multiple retries');
-        return false;
-    }
-    return Math.min(retries * 100, 3000);
-};
+// Wait a little longer after each failed try, up to 3 seconds, and never give
+// up. Once this returns false, node-redis closes the client for good: every
+// later command (sessions, logins, /api/health) fails until the API restarts,
+// so a Valkey drop of more than a few seconds (failover, maintenance, network
+// blip) would keep the site down until someone restarted it by hand.
+const reconnectStrategy = (retries) => Math.min((retries + 1) * 200, 3000);
 
 // Options for node-redis createClient().
 const redisClientOptions = (env = process.env) => ({
@@ -32,4 +31,4 @@ const bullRedis = (env = process.env) => {
     };
 };
 
-module.exports = { redisClientOptions, bullRedis };
+module.exports = { redisClientOptions, bullRedis, reconnectStrategy };

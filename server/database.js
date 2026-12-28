@@ -8,10 +8,26 @@ const mongoUrl = process.env.MONGODB_URI || `mongodb://${process.env.MONGODB_USE
 
 let db;
 
+// One line in the API log whenever a database server stops answering or comes
+// back (e.g. "RSPrimary -> Unknown (connection timed out)"), so an outage shows
+// whether MongoDB was the side that failed.
+function logTopologyChanges(client) {
+  client.on('serverDescriptionChanged', (event) => {
+    const before = event.previousDescription && event.previousDescription.type;
+    const after = event.newDescription && event.newDescription.type;
+    if (before === after) return;
+    const error = event.newDescription && event.newDescription.error;
+    console.log(`[mongo] ${event.address}: ${before} -> ${after}${error ? ` (${error.message || error})` : ''}`);
+  });
+  client.on('connectionPoolCleared', (event) => {
+    console.log(`[mongo] ${event.address}: connection pool cleared`);
+  });
+}
+
 async function connectToDatabase() {
   try {
     console.log('Connecting to MongoDB database:', process.env.MONGODB_DB);
-    const client = await MongoClient.connect(mongoUrl, process.env.MONGODB_URI ? {} : {
+    const client = new MongoClient(mongoUrl, process.env.MONGODB_URI ? {} : {
       useNewUrlParser: true,
       useUnifiedTopology: true,
       authSource: 'admin',
@@ -20,6 +36,8 @@ async function connectToDatabase() {
         password: process.env.MONGODB_PASSWORD
       }
     });
+    logTopologyChanges(client);
+    await client.connect();
     
     console.log('Connected to MongoDB');
     db = client.db(process.env.MONGODB_DB);
