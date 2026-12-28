@@ -54,6 +54,7 @@ export const FEATURED_REVIEW = {
 
 // From the public feedback page (hanbokstudy.com/feedback), word for word,
 // trimmed to whole sentences. Each backs up one section of the home page.
+// Feedback post #9 is a friend's joke, not a review: never use it.
 export const ONE_SITE_REVIEW = {
     quote: 'This website has everything I need for learning Korean. Before I had multiple websites with multiple jobs, but after finding this website, I only have to use one!',
     name: 'ycc4sho',
@@ -62,11 +63,6 @@ export const ONE_SITE_REVIEW = {
 export const OWN_INTERESTS_REVIEW = {
     quote: 'I find myself learning quicker than any textbook could teach, as I’m learning grammar points and things related to my own interests!',
     name: 'Kocei Illust',
-    source: 'feedback',
-};
-export const PAID_REVIEW = {
-    quote: 'Very helpful. My Japanese wife and I can finally communicate after 2 years of marriage. I even paid for premium because it helps her understand what I’m trying to say.',
-    name: 'Enis Aras',
     source: 'feedback',
 };
 
@@ -96,7 +92,6 @@ export const ALL_REVIEWS = [
     { quote: 'Absolutely love it!', name: '/u/Late_Bag_4044', source: 'reddit' },
     ONE_SITE_REVIEW,
     OWN_INTERESTS_REVIEW,
-    PAID_REVIEW,
     { quote: 'This is very good at analyzing sentences, I personally use it for Japanese study and it has been wonderful, the breaking down helped me with nuances that I would have missed cuz I understood it literallly', name: 'paulmortal', source: 'feedback' },
     { quote: 'As a long time student of the Korean language, I find your app incredibly helpful.', name: 'twc57', source: 'feedback' },
     { quote: 'This website is amazing! It\'s helped me a lot with reading and understanding Chinese.', name: 'Red', source: 'feedback' },
