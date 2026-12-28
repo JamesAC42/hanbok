@@ -239,3 +239,60 @@ test('event breakdown finds a rare event below the top of Umami\'s ranked list',
         }
     }
 });
+
+test('firstDay: first-24-hour habits split by whether the account came back in week 1', () => {
+    const { firstDayFrom } = require('../controllers/admin/snapshot');
+    const now = new Date('2026-12-28T12:00:00Z');
+    const H = 60 * 60 * 1000;
+    const D = 24 * H;
+    const made = (daysAgo) => new Date(now.getTime() - daysAgo * D);
+    const users = [
+        // came back: 2 breakdowns and a saved word on day 0, a review 2 days later
+        { userId: 1, dateCreated: made(10), googleId: 'g', onboarding: { state: 'done', morningEmail: true }, attribution: { utm_source: 'meta', landingPath: '/phrases/yeobo' } },
+        // didn't: 3 breakdowns within 5 minutes, then nothing
+        { userId: 2, dateCreated: made(10), attribution: { referrer: 'https://www.google.com/', landingPath: '/korean-sentence-analyzer' } },
+        // first week not over, did nothing
+        { userId: 3, dateCreated: made(3) },
+        // made today: can't have come back yet, left out
+        { userId: 4, dateCreated: new Date(now.getTime() - H) },
+    ];
+    const at = (u, ms) => new Date(users[u - 1].dateCreated.getTime() + ms);
+    const out = firstDayFrom({
+        users,
+        sentences: [
+            { userId: 1, dateCreated: at(1, -10 * 60000), originalLanguage: 'ko' }, // signed out, just before sign-up
+            { userId: 1, dateCreated: at(1, 2 * H), originalLanguage: 'ko', fromImage: true },
+            { userId: 2, dateCreated: at(2, 60000), originalLanguage: 'ja' },
+            { userId: 2, dateCreated: at(2, 2 * 60000), originalLanguage: 'ja' },
+            { userId: 2, dateCreated: at(2, 4 * 60000), originalLanguage: 'ja' },
+            { userId: 2, dateCreated: at(2, 9 * D), originalLanguage: 'ja' }, // day 9: too late to count
+        ],
+        words: [{ userId: 1, dateSaved: at(1, 2 * H + 60000) }],
+        reviews: [{ userId: 1, reviewHistory: [{ date: at(1, 2 * D + H) }] }],
+        compose: [], speak: [], tutor: [{ userId: 1, dateCreated: at(1, 3 * H) }],
+        now,
+    });
+    assert.strictEqual(out.all.users, 3);
+    assert.strictEqual(out.all.cameBack, 1);
+    assert.deepStrictEqual(out.all.comebackDay, { '2-3': 1 });
+    assert.deepStrictEqual(out.all.comebackVia, { review: 1 });
+    const t = out.all.byFirstDay;
+    assert.deepStrictEqual(t.breakdowns, { 2: { users: 1, cameBack: 1 }, 3: { users: 1, cameBack: 0 }, 0: { users: 1, cameBack: 0 } });
+    assert.deepStrictEqual(t.savedWords['1-2'], { users: 1, cameBack: 1 });
+    assert.deepStrictEqual(t.sessions, { '2+': { users: 1, cameBack: 1 }, 1: { users: 1, cameBack: 0 }, 0: { users: 1, cameBack: 0 } });
+    assert.deepStrictEqual(t.minutesActive['<5'], { users: 1, cameBack: 0 });
+    assert.deepStrictEqual(t.minutesActive['20+'], { users: 1, cameBack: 1 });
+    assert.deepStrictEqual(t.brokeDownBeforeSignup.yes, { users: 1, cameBack: 1 });
+    assert.deepStrictEqual(t.photo.yes, { users: 1, cameBack: 1 });
+    assert.deepStrictEqual(t.tutor.yes, { users: 1, cameBack: 1 });
+    assert.deepStrictEqual(t.language, { ko: { users: 1, cameBack: 1 }, ja: { users: 1, cameBack: 0 }, none: { users: 1, cameBack: 0 } });
+    assert.deepStrictEqual(t.source, { meta: { users: 1, cameBack: 1 }, google: { users: 1, cameBack: 0 }, unknown: { users: 1, cameBack: 0 } });
+    assert.deepStrictEqual(t.landing, { phrases: { users: 1, cameBack: 1 }, analyzer: { users: 1, cameBack: 0 }, unknown: { users: 1, cameBack: 0 } });
+    assert.deepStrictEqual(t.signup.google, { users: 1, cameBack: 1 });
+    assert.deepStrictEqual(t.morningEmail.on, { users: 1, cameBack: 1 });
+    // Only the two 10-day-old accounts have a whole first week in
+    assert.strictEqual(out.fullWeek.users, 2);
+    assert.strictEqual(out.fullWeek.cameBack, 1);
+    // No ids or text anywhere in the output
+    assert.ok(!/userId|"text"/.test(JSON.stringify(out)));
+});

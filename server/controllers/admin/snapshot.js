@@ -523,6 +523,161 @@ const buildOnboarding = async (db, now = new Date()) => {
     };
 };
 
+// What new accounts did in their first 24 hours, split by whether they came
+// back on days 1 to 7 (a breakdown, saved word or review on a later UTC day,
+// the same test as onboarding.returned). Accounts made 1 to 45 days ago;
+// fullWeek only counts those whose first 7 days are over. Every bucket is
+// { users, cameBack }. Aggregates only: no ids, names or text.
+const FIRST_DAY_WINDOW = 45;
+const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor, now }) => {
+    const HOUR = 60 * 60 * 1000;
+    const byUser = (rows, field) => {
+        const map = new Map();
+        for (const r of rows) {
+            const t = new Date(r[field]).getTime();
+            if (Number.isNaN(t)) continue;
+            if (!map.has(r.userId)) map.set(r.userId, []);
+            map.get(r.userId).push({ t, row: r });
+        }
+        return map;
+    };
+    const S = byUser(sentences, 'dateCreated');
+    const W = byUser(words, 'dateSaved');
+    const R = new Map();
+    for (const card of reviews) {
+        for (const entry of card.reviewHistory || []) {
+            const t = new Date(entry?.date).getTime();
+            if (Number.isNaN(t)) continue;
+            if (!R.has(card.userId)) R.set(card.userId, []);
+            R.get(card.userId).push({ t });
+        }
+    }
+    const C = byUser(compose, 'createdAt');
+    const P = byUser(speak, 'startedAt');
+    const T = byUser(tutor, 'dateCreated');
+    const get = (map, u) => map.get(u.userId) || [];
+    // First 24 hours, plus the hour before sign-up for breakdowns made signed out and claimed
+    const first = (map, u) => {
+        const c = new Date(u.dateCreated).getTime();
+        return get(map, u).filter((x) => x.t >= c - HOUR && x.t < c + 24 * HOUR);
+    };
+    const comeback = (u) => {
+        const d0 = utcDay(u.dateCreated);
+        const later = [
+            ...get(S, u).map((x) => ({ d: utcDay(x.t), via: 'breakdown' })),
+            ...get(W, u).map((x) => ({ d: utcDay(x.t), via: 'savedWord' })),
+            ...get(R, u).map((x) => ({ d: utcDay(x.t), via: 'review' })),
+        ].filter((x) => x.d > d0 && x.d <= d0 + 7).sort((a, b) => a.d - b.d);
+        return later[0] ? { day: later[0].d - d0, via: later[0].via } : null;
+    };
+    const bucketCount = (n, edges) => {
+        for (const [label, max] of edges) if (n <= max) return label;
+        return edges[edges.length - 1][0];
+    };
+    const hostOf = (value) => {
+        try { return new URL(value).hostname.replace(/^www\./, ''); } catch { return ''; }
+    };
+    const sourceOf = (u) => {
+        const a = u.attribution || {};
+        const utm = (a.utm_source || '').toLowerCase();
+        const host = hostOf(a.referrer || '');
+        const text = `${utm} ${host}`;
+        if (/meta|facebook|instagram|fb\b|ig\b/.test(text)) return 'meta';
+        if (/google/.test(text)) return 'google';
+        if (/bing|duckduckgo|brave|yahoo|ecosia|yandex|coccoc|startpage/.test(text)) return 'otherSearch';
+        if (/reddit/.test(text)) return 'reddit';
+        if (/chatgpt|openai|perplexity|gemini|claude/.test(text)) return 'ai';
+        if (/tiktok|youtube/.test(text)) return 'video';
+        if (/email/.test(utm)) return 'email';
+        return utm || host ? 'other' : 'unknown';
+    };
+    const landingOf = (u) => {
+        const path = (u.attribution?.landingPath || '').split('?')[0];
+        if (!path) return 'unknown';
+        if (path === '/') return 'home';
+        const top = path.split('/')[1] || '';
+        if (/analyzer$/.test(top) || top === 'analyze') return 'analyzer';
+        if (['phrases', 'lyrics', 'grammar', 'learn', 'korean-words', 'japanese-words', 'how-to-say', 'japanese', 'sentence', 'vs', 'alternatives'].includes(top)) return top;
+        return 'other';
+    };
+
+    const features = (u) => {
+        const s = first(S, u);
+        const w = first(W, u);
+        const all = [...s, ...w, ...first(R, u), ...first(C, u), ...first(P, u), ...first(T, u)].map((x) => x.t).sort((a, b) => a - b);
+        const span = all.length ? (all[all.length - 1] - all[0]) / 60000 : null;
+        let sessions = all.length ? 1 : 0;
+        for (let i = 1; i < all.length; i++) if (all[i] - all[i - 1] > 30 * 60000) sessions++;
+        const lang = s[0]?.row.originalLanguage;
+        const c = new Date(u.dateCreated).getTime();
+        return {
+            breakdowns: bucketCount(s.length, [['0', 0], ['1', 1], ['2', 2], ['3', 3], ['4+', Infinity]]),
+            savedWords: bucketCount(w.length, [['0', 0], ['1-2', 2], ['3+', Infinity]]),
+            reviewed: first(R, u).length > 0 ? 'yes' : 'no',
+            composed: first(C, u).length > 0 ? 'yes' : 'no',
+            spoke: first(P, u).length > 0 ? 'yes' : 'no',
+            tutor: first(T, u).length > 0 ? 'yes' : 'no',
+            minutesActive: span == null ? 'none' : bucketCount(span, [['0', 0.5], ['<5', 5], ['5-20', 20], ['20+', Infinity]]),
+            sessions: bucketCount(sessions, [['0', 0], ['1', 1], ['2+', Infinity]]),
+            brokeDownBeforeSignup: s.some((x) => x.t < c) ? 'yes' : 'no',
+            photo: s.some((x) => x.row.fromImage) ? 'yes' : 'no',
+            language: !lang ? 'none' : ['ko', 'ja', 'zh'].includes(lang) ? lang : 'other',
+            plan: u.onboarding?.state || 'none',
+            morningEmail: u.onboarding?.morningEmail === true ? 'on' : 'off',
+            signup: u.googleId ? 'google' : 'email',
+            trialOrPaid: (u.tier || 0) > 0 || u.hasUsedFreeTrial === true ? 'yes' : 'no',
+            source: sourceOf(u),
+            landing: landingOf(u),
+        };
+    };
+    const tableFor = (list) => {
+        const out = { users: list.length, cameBack: 0, comebackDay: {}, comebackVia: {}, byFirstDay: {} };
+        for (const u of list) {
+            const back = comeback(u);
+            if (back) {
+                out.cameBack++;
+                const day = back.day === 1 ? '1' : back.day <= 3 ? '2-3' : '4-7';
+                out.comebackDay[day] = (out.comebackDay[day] || 0) + 1;
+                out.comebackVia[back.via] = (out.comebackVia[back.via] || 0) + 1;
+            }
+            for (const [name, value] of Object.entries(features(u))) {
+                const table = out.byFirstDay[name] || (out.byFirstDay[name] = {});
+                const row = table[value] || (table[value] = { users: 0, cameBack: 0 });
+                row.users++;
+                if (back) row.cameBack++;
+            }
+        }
+        return out;
+    };
+    const today = utcDay(now);
+    const old = users.filter((u) => utcDay(u.dateCreated) < today);
+    return {
+        days: FIRST_DAY_WINDOW,
+        all: tableFor(old),
+        fullWeek: tableFor(old.filter((u) => utcDay(u.dateCreated) + 7 < today)),
+    };
+};
+const buildFirstDay = async (db, now = new Date()) => {
+    const since = new Date(now.getTime() - FIRST_DAY_WINDOW * DAY);
+    const before = new Date(since.getTime() - DAY);
+    const users = await db.collection('users').find(
+        { dateCreated: { $gte: since } },
+        { projection: { userId: 1, dateCreated: 1, onboarding: 1, attribution: 1, googleId: 1, tier: 1, hasUsedFreeTrial: 1 } },
+    ).toArray();
+    const ids = users.map((u) => u.userId);
+    if (ids.length === 0) return firstDayFrom({ users, sentences: [], words: [], reviews: [], compose: [], speak: [], tutor: [], now });
+    const mine = { userId: { $in: ids } };
+    const [sentences, words, reviews, compose, speak, tutor] = await Promise.all([
+        db.collection('sentences').find({ ...mine, dateCreated: { $gte: before } }, { projection: { userId: 1, dateCreated: 1, originalLanguage: 1, fromImage: 1 } }).toArray(),
+        db.collection('words').find({ ...mine, dateSaved: { $gte: before } }, { projection: { userId: 1, dateSaved: 1 } }).toArray(),
+        db.collection('flashcards').find({ ...mine, 'reviewHistory.0': { $exists: true } }, { projection: { userId: 1, 'reviewHistory.date': 1 } }).toArray(),
+        db.collection('compose_attempts').find({ ...mine, createdAt: { $gte: before } }, { projection: { userId: 1, createdAt: 1 } }).toArray(),
+        db.collection('speak_sessions').find({ ...mine, startedAt: { $gte: before } }, { projection: { userId: 1, startedAt: 1 } }).toArray(),
+        db.collection('conversations').find({ ...mine, dateCreated: { $gte: before } }, { projection: { userId: 1, dateCreated: 1 } }).toArray(),
+    ]);
+    return firstDayFrom({ users, sentences, words, reviews, compose, speak, tutor, now });
+};
+
 const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
     const errors = [];
     const section = (name, promise) => promise.catch((error) => {
@@ -563,6 +718,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
     const signupDays = await section('signupDays', buildSignupDays(db, now));
     const emails = await section('emails', buildEmails(db, now));
     const onboarding = await section('onboarding', buildOnboarding(db, now));
+    const firstDay = await section('firstDay', buildFirstDay(db, now));
     const appFrom = (days) => {
         const a = summarizeAppInstalls(appInstallRows, { now, days });
         return { installs: a.installs, card: a.card, appUse: a.appUse };
@@ -612,6 +768,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         emails,
         // First-run questions: answered/skipped, picks, morning email, came back on a later day.
         onboarding,
+        // First 24 hours of new accounts (last 45 days), split by whether they came back in week 1.
+        firstDay,
         // Compose (writing practice): use, the plan limits in force, and what happens at the limit.
         compose: {
             limits: composePlans(),
@@ -745,4 +903,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, weekStartUtc };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, weekStartUtc };
