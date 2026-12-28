@@ -13,7 +13,8 @@ import styles from '@/styles/pages/learn.module.scss';
 // Largest Contentful Paint. Signed-in readers now see the public header for a
 // moment before the app shell instead.
 // `bleed` drops the page padding so a page can paint edge-to-edge bands.
-const LearnShell = ({ children, bleed = false }) => {
+// `sale`: the signed-out Lifetime offer from lib/saleOffer, for the sale strip.
+const LearnShell = ({ children, bleed = false, sale }) => {
     const { user } = useAuth();
     const isPublic = !user;
     // bleed: the page draws its own full-width bands (the ad landing pages).
@@ -23,7 +24,7 @@ const LearnShell = ({ children, bleed = false }) => {
 
     if (user) return <Dashboard>{body}</Dashboard>;
     return (
-        <ContentPage>
+        <ContentPage sale={sale}>
             {body}
             <Footer />
         </ContentPage>

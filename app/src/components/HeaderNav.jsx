@@ -5,6 +5,9 @@ import { usePathname } from 'next/navigation';
 import styles from '@/styles/components/headernav.module.scss';
 import Mascot from '@/components/Mascot';
 import { useAuth } from '@/contexts/AuthContext';
+import SaleStrip from '@/components/SaleStrip';
+import { useSaleOffer } from '@/components/SaleOfferContext';
+import { useMarkOnPage } from '@/lib/publicHeader';
 
 const LINKS = [
     { href: '/lyrics', label: 'Lyrics' },
@@ -15,7 +18,14 @@ const LINKS = [
 
 // Header for the public pages (landing, lyrics, learn, pricing, login).
 // Signed-in learners get one button back into the app instead of log in / sign up.
-function HeaderNav() {
+// `sale`: the signed-out Lifetime offer a server page fetched (lib/saleOffer),
+// as a prop or from a layout's SaleOfferProvider. With it, the sale strip is
+// drawn above the header in the page's HTML. Without it, the promo stack
+// (ClientLayoutWrapper) puts its strips above the header instead of over it.
+function HeaderNav({ sale: saleProp }) {
+    useMarkOnPage('header');
+    const fromLayout = useSaleOffer();
+    const sale = saleProp !== undefined ? saleProp : fromLayout;
     const pathname = usePathname();
     const { isAuthenticated, loading } = useAuth();
     const [open, setOpen] = useState(false);
@@ -49,6 +59,8 @@ function HeaderNav() {
     );
 
     return (
+        <>
+        {sale !== undefined && <SaleStrip initial={sale} />}
         <header className={`${styles.header} ${scrolled || open ? styles.raised : ''}`}>
             <div className={styles.inner}>
                 <Link href="/" className={styles.wordmark} aria-label="Hanbok home">
@@ -85,6 +97,7 @@ function HeaderNav() {
             </div>
             {open && <button type="button" className={styles.scrim} aria-label="Close menu" onClick={() => setOpen(false)} />}
         </header>
+        </>
     );
 }
 

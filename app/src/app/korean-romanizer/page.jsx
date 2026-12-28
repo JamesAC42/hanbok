@@ -7,6 +7,7 @@ import { Hero, Faq, FinalCta } from '@/components/adlanding/LandingParts';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import styles from '@/styles/pages/adlanding.module.scss';
 import tool from '@/components/tools/Romanizer.module.scss';
+import { getSaleOffer } from '@/lib/saleOffer';
 
 const TITLE = 'Korean Romanizer: Hangul to English Letters, Free';
 const DESCRIPTION = 'Type or paste Korean and see it in English letters, spelled the way it sounds (Revised Romanization). Free, instant, no sign-up. Plus the rules behind it.';
@@ -63,7 +64,8 @@ const faq = [
     },
 ];
 
-export default function KoreanRomanizer() {
+export default async function KoreanRomanizer() {
+    const sale = await getSaleOffer();
     const url = `${SITE_URL}/korean-romanizer`;
     const structuredData = [
         {
@@ -86,7 +88,7 @@ export default function KoreanRomanizer() {
     ];
 
     return (
-        <LearnShell bleed>
+        <LearnShell bleed sale={sale}>
             <JsonLd data={structuredData} />
             <div className={styles.page}>
                 <Hero

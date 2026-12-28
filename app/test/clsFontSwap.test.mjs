@@ -8,7 +8,12 @@ const appRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repoRoot = join(appRoot, '..');
 const read = (rel) => readFileSync(join(appRoot, rel), 'utf8');
 
-const sale = read('src/components/SaleBanner.jsx');
+// The sale strip's rules live in lib/lifetimeSale.js (shared by the fixed
+// strip, components/SaleBanner, and the server-drawn one, components/SaleStrip).
+const sale = read('src/lib/lifetimeSale.js');
+const saleBanner = read('src/components/SaleBanner.jsx');
+const saleStrip = read('src/components/SaleStrip.jsx');
+const headerNav = read('src/components/HeaderNav.jsx');
 const trial = read('src/components/TrialBanner.jsx');
 const layout = read('src/components/ClientLayoutWrapper.jsx');
 const bannerCss = read('src/styles/components/trialbanner.module.scss');
@@ -87,7 +92,26 @@ test('indexable content routes skip promo banners and app flows do not', () => {
     assert.match(trial, /hanbokTrialBannerHidden/);
     assert.match(sale, /HIDDEN_ON = \/\^\\\/\(admin\|pricing\|success\|login\)/);
     assert.match(trial, /HIDDEN_ON = \/\^\\\/\(admin\|pricing\|success\|login\)/);
-    assert.match(sale, /AD_TEST_PAGES/);
+    assert.match(saleBanner, /useLifetimeSale/);
+});
+
+test('on pages with the public header the strips sit above it, not over it', () => {
+    // The public header marks itself on the page; the promo stack then joins
+    // the page flow instead of covering the logo and nav.
+    assert.match(headerNav, /useMarkOnPage\('header'\)/);
+    assert.match(layout, /useIsOnPage\('header'\)/);
+    assert.match(layout, /styles\.stackInFlow/);
+    const inFlow = bannerCss.match(/\.stackInFlow\s*\{([^}]*)\}/);
+    assert.ok(inFlow, 'missing .stackInFlow');
+    assert.match(inFlow[1], /position:\s*relative/);
+    // A page that fetched the offer on the server draws the strip in its HTML,
+    // hides it before paint if it was closed today, and the fixed one stands down.
+    assert.match(headerNav, /<SaleStrip initial=\{sale\} \/>/);
+    assert.match(saleStrip, /HIDE_IF_DISMISSED_SCRIPT/);
+    assert.match(saleStrip, /useMarkOnPage\('saleStrip'\)/);
+    assert.match(saleBanner, /enabled: !pageStrip/);
+    assert.match(sale, /hb-sale-hidden/);
+    assert.match(bannerCss, /:global\(html\.hb-sale-hidden\) \.pageStrip/);
 });
 
 test('promo strips are a fixed overlay and the banner stylesheet introduces no px', () => {

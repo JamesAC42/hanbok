@@ -4,6 +4,7 @@ import Mascot from '@/components/Mascot';
 import { updates } from '@/content/updates';
 import { JsonLd, SITE_URL } from '@/lib/seo';
 import styles from '@/styles/pages/updates.module.scss';
+import { getSaleOffer } from '@/lib/saleOffer';
 
 const post = updates.find(u => u.slug === 'speak');
 
@@ -32,9 +33,10 @@ const Shot = ({ src, alt, width, height, narrow }) => (
     </figure>
 );
 
-export default function SpeakPost() {
+export default async function SpeakPost() {
+    const sale = await getSaleOffer();
     return (
-        <UpdatesShell>
+        <UpdatesShell sale={sale}>
             <JsonLd data={{
                 '@context': 'https://schema.org',
                 '@type': 'BlogPosting',
