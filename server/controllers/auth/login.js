@@ -7,9 +7,10 @@ const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { sanitizeAttribution } = require('../../utils/attribution');
 const { autoTrialFields, expireIfDue, trialEndsAt, trialEndedAt, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
+const { giftEndsAt } = require('../../utils/giftPlus');
 const { onboardingStatus } = require('../../utils/onboarding');
-const { signupSheetFields } = require('../../utils/signupSheet');
-const { dailyBonusFields, bonusLastDay } = require('../../utils/dailyBonus');
+const { findInviter, newAccountFields, recordInvite } = require('../../utils/invites');
+const { bonusLastDay } = require('../../utils/dailyBonus');
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -112,6 +113,9 @@ const login = async (req, res, redisClient) => {
                 { upsert: true, returnDocument: 'after' }
             );
 
+            const cleanAttribution = sanitizeAttribution(attribution);
+            const inviter = await findInviter(db, cleanAttribution);
+
             // Create new user
             user = {
                 userId: counterDoc.seq,
@@ -127,16 +131,15 @@ const login = async (req, res, redisClient) => {
                 remainingImageExtracts: 20,
                 remainingSentenceAnalyses: 0,
                 ...autoTrialFields(),
-                ...signupSheetFields(),
-                ...dailyBonusFields()
+                ...newAccountFields(inviter)
             };
 
-            const cleanAttribution = sanitizeAttribution(attribution);
             if (cleanAttribution) {
                 user.attribution = cleanAttribution;
             }
 
             await usersCollection.insertOne(user);
+            await recordInvite(db, user);
             isNewUser = true;
             
             // Check if we have rate limit data for this IP and migrate it to the new user account
@@ -266,6 +269,10 @@ const login = async (req, res, redisClient) => {
                 // Same as /api/session, so offers work right after signing in
                 plusTrialWaitingDays: trialWaitingDays(user),
                 plusCardTrialDays: cardTrialDays(user),
+                // Free Plus from inviting a friend: when it ends (utils/giftPlus)
+                plusGiftEndsAt: giftEndsAt(user),
+                // Signed up through a friend's invite link (utils/invites)
+                invited: !!user.referredBy,
                 remainingImageExtracts: user.remainingImageExtracts,
                 remainingSentenceAnalyses: user.remainingSentenceAnalyses || 0,
                 hasUsedFreeTrial: user.hasUsedFreeTrial || false,

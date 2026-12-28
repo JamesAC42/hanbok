@@ -1,5 +1,6 @@
 import { onPrivatePage } from '@/lib/privatePages';
 import { inAppKind } from '@/lib/inAppBrowser';
+import { clearInviteCode, readInviteCode } from '@/lib/inviteCode';
 // Thin wrapper around Umami custom events plus first-touch attribution capture.
 // Every call is a no-op when Umami hasn't loaded (ad blockers, local dev).
 
@@ -147,6 +148,15 @@ const withAdTags = (event, data) => {
     }
 };
 
+// Sign-ups through a friend's invite link (lib/inviteCode). The code is used
+// up by the sign-up, so a second account on this browser isn't invited too.
+const INVITE_EVENTS = ['signup', 'signup_wall'];
+const withInvite = (event, data) => {
+    if (typeof window === 'undefined' || !INVITE_EVENTS.includes(event) || !readInviteCode()) return data;
+    if (event === 'signup') clearInviteCode();
+    return { ...(data || {}), invited: true };
+};
+
 // Daily extra breakdown split (lib/dailyBonus): the signed-in learner's half
 // on the events read per half (limit popup, card trial offer, checkout).
 const BONUS_EVENTS = ['limit_hit', 'checkout_start', 'card_trial_view'];
@@ -162,7 +172,7 @@ export const track = (event, data) => {
         sendReddit(event);
         sendMeta(event, data);
     }
-    const props = withBonus(event, withAdTags(event, withListenTest(event, withWall(event, withTrySource(event, data)))));
+    const props = withBonus(event, withInvite(event, withAdTags(event, withListenTest(event, withWall(event, withTrySource(event, data))))));
     send('track', props ? [event, props] : [event]);
 };
 
@@ -225,7 +235,14 @@ export const captureAttribution = () => {
         if (referrer && !referrer.startsWith(window.location.origin)) {
             attribution.referrer = referrer;
         }
-        attribution.landingPath = window.location.pathname;
+        // An invite link is its own source, and its code stays out of the path:
+        // it says who invited them (sent apart, as `friend`).
+        const invited = window.location.pathname.startsWith('/invite/');
+        if (invited && !attribution.utm_source) {
+            attribution.utm_source = 'invite';
+            attribution.utm_medium = 'referral';
+        }
+        attribution.landingPath = invited ? '/invite' : window.location.pathname;
         attribution.firstSeen = new Date().toISOString();
         localStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(attribution));
     } catch (e) {
@@ -233,7 +250,7 @@ export const captureAttribution = () => {
     }
 };
 
-export const getAttribution = () => {
+const readAttribution = () => {
     if (typeof window === 'undefined') return null;
     try {
         const stored = localStorage.getItem(ATTRIBUTION_KEY);
@@ -243,12 +260,20 @@ export const getAttribution = () => {
     }
 };
 
+// What sign-up sends: the stored first touch, plus the friend whose invite link
+// this visitor opened, if any.
+export const getAttribution = () => {
+    const attribution = readAttribution();
+    const friend = typeof window === 'undefined' ? null : readInviteCode();
+    return friend ? { ...(attribution || {}), friend } : attribution;
+};
+
 // Records the signup form's "How did you hear about us?" answer alongside the stored
 // attribution, so it is sent with both email registration and Google sign-in.
 export const setHeardFrom = (heardFrom) => {
     if (typeof window === 'undefined') return;
     try {
-        const attribution = getAttribution() || {};
+        const attribution = readAttribution() || {};
         if (heardFrom) attribution.heardFrom = heardFrom;
         else delete attribution.heardFrom;
         localStorage.setItem(ATTRIBUTION_KEY, JSON.stringify(attribution));

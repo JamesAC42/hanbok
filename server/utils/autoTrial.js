@@ -1,7 +1,8 @@
 // No-card Plus trial: new accounts start on Plus for PLUS_TRIAL_DAYS and drop
 // back to Free when it ends, unless they subscribed in the meantime. OFF unless
 // AUTO_TRIAL_ENABLED=true. Existing trials still expire if the flag is turned off.
-const { plusTrialDays, isTrialEligible } = require('./plusTrial');
+const { plusTrialDays, trialDaysFor, isTrialEligible } = require('./plusTrial');
+const { giftEndsAt, expireGifts, expireGiftIfDue, ON_GIFT_EXPR } = require('./giftPlus');
 
 const DAY = 24 * 60 * 60 * 1000;
 const SWEEP_INTERVAL_MS = 10 * 60 * 1000;
@@ -100,7 +101,9 @@ const expireAutoTrials = async (db, now = new Date()) => {
 
 // Ends this user's trial right away if it is due, so the page they load is
 // accurate without waiting for the sweep. Returns the user as it now is.
-const expireIfDue = async (db, user, now = new Date()) => {
+const expireIfDue = async (db, account, now = new Date()) => {
+    // Free Plus from an invite (utils/giftPlus) runs out the same way.
+    const user = await expireGiftIfDue(db, account, now);
     const trial = user?.autoTrial;
     if (!trial || trial.expiredAt || user.subscription?.stripeSubscriptionId || user.lifetime?.purchasedAt) return user;
     if (new Date(trial.endsAt) > now) return user;
@@ -118,10 +121,11 @@ const trialEndsAt = (user) => {
 // Subscribing during the trial keeps the days left: checkout starts the
 // subscription as a Stripe trial ending when this one would have, so nobody
 // loses free days by paying early. Stripe Checkout needs trial_end at least 48
-// hours out, so with less left than that they're simply charged now.
+// hours out, so with less left than that they're simply charged now. The same
+// goes for free Plus earned by inviting a friend (utils/giftPlus).
 const MIN_CARRY_OVER_MS = 49 * 60 * 60 * 1000;
 const carryOverTrialEnd = (user, now = Date.now()) => {
-    const endsAt = trialEndsAt(user);
+    const endsAt = trialEndsAt(user) || giftEndsAt(user);
     if (!endsAt) return null;
     const end = new Date(endsAt);
     return end.getTime() - now >= MIN_CARRY_OVER_MS ? end : null;
@@ -134,9 +138,10 @@ const trialEndedAt = (user) => {
     return trial.expiredAt;
 };
 
-// Paid tier from a real subscription, not a running trial. Use these anywhere
-// tier > 0 is read as "paying" (admin stats, affiliates, the snapshot).
-const isPaying = (user) => user?.tier > 0 && !trialEndsAt(user);
+// Paid tier from a real subscription, not a running trial or a free month from
+// an invite. Use these anywhere tier > 0 is read as "paying" (admin stats,
+// affiliates, the snapshot).
+const isPaying = (user) => user?.tier > 0 && !trialEndsAt(user) && !giftEndsAt(user);
 const missing = (field) => ({ $eq: [{ $type: field }, 'missing'] });
 const ON_TRIAL_EXPR = { $and: [
     { $not: [missing('$autoTrial.endsAt')] },
@@ -144,14 +149,21 @@ const ON_TRIAL_EXPR = { $and: [
     missing('$subscription.stripeSubscriptionId'),
     missing('$lifetime.purchasedAt'),
 ] };
-const PAYING_EXPR = { $and: [{ $gt: ['$tier', 0] }, { $not: [ON_TRIAL_EXPR] }] };
+// Plus without paying: a no-card trial or a free month from an invite.
+const ON_FREE_PLUS_EXPR = { $or: [ON_TRIAL_EXPR, ON_GIFT_EXPR] };
+const PAYING_EXPR = { $and: [{ $gt: ['$tier', 0] }, { $not: [ON_FREE_PLUS_EXPR] }] };
 // Fields isPaying needs in a projection.
-const PAYING_PROJECTION = { tier: 1, autoTrial: 1, 'subscription.stripeSubscriptionId': 1, 'lifetime.purchasedAt': 1 };
+const PAYING_PROJECTION = { tier: 1, autoTrial: 1, giftPlus: 1, 'subscription.stripeSubscriptionId': 1, 'subscription.status': 1, 'lifetime.purchasedAt': 1 };
 
 const startAutoTrialExpiry = (getDb) => {
-    const tick = () => expireAutoTrials(getDb())
-        .then((count) => { if (count) console.log(`Auto trial: ${count} trial(s) ended`); })
-        .catch((error) => console.error('Auto trial expiry failed:', error.message));
+    const tick = () => {
+        expireAutoTrials(getDb())
+            .then((count) => { if (count) console.log(`Auto trial: ${count} trial(s) ended`); })
+            .catch((error) => console.error('Auto trial expiry failed:', error.message));
+        expireGifts(getDb())
+            .then((count) => { if (count) console.log(`Invite months: ${count} ended`); })
+            .catch((error) => console.error('Invite month expiry failed:', error.message));
+    };
     tick();
     const timer = setInterval(tick, SWEEP_INTERVAL_MS);
     timer.unref?.();
@@ -159,11 +171,12 @@ const startAutoTrialExpiry = (getDb) => {
 };
 
 // Card-required trial: with the no-card trial off (AUTO_TRIAL_ENABLED not true),
-// accounts that never had a trial or a subscription can start PLUS_TRIAL_DAYS of
-// Plus through Stripe Checkout (card taken, charged when it ends). 0 when not.
+// accounts that never had a trial or a subscription can start PLUS_TRIAL_DAYS
+// (INVITE_TRIAL_DAYS when a friend invited them) of Plus through Stripe Checkout
+// (card taken, charged when it ends). 0 when not.
 const cardTrialDays = (user, env = process.env) => {
     if (isAutoTrialEnabled(env) || !user) return 0;
-    return isTrialEligible(user) ? plusTrialDays() : 0;
+    return isTrialEligible(user) ? trialDaysFor(user) : 0;
 };
 
 module.exports = {
@@ -171,5 +184,5 @@ module.exports = {
     isAutoTrialEnabled, autoTrialFields, expireAutoTrials, expireIfDue, trialEndsAt, trialEndedAt, carryOverTrialEnd, startAutoTrialExpiry,
     isReturningTrialEnabled, isReturningTrialEligible, returningTrialFilter, startReturningTrialIfEligible,
     isTrialAtFirstBreakdown, startTrialAtFirstBreakdown, trialWaitingDays,
-    isPaying, ON_TRIAL_EXPR, PAYING_EXPR, PAYING_PROJECTION,
+    isPaying, ON_TRIAL_EXPR, ON_FREE_PLUS_EXPR, PAYING_EXPR, PAYING_PROJECTION,
 };

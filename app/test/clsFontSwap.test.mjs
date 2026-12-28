@@ -90,7 +90,7 @@ test('indexable content routes skip promo banners and app flows do not', () => {
     // Dismiss-until-tomorrow and the pricing/checkout hides stay in place.
     assert.match(sale, /hanbokSaleBannerHidden/);
     assert.match(trial, /hanbokTrialBannerHidden/);
-    assert.match(sale, /HIDDEN_ON = \/\^\\\/\(admin\|pricing\|success\|login\)/);
+    assert.match(sale, /HIDDEN_ON = \/\^\\\/\(admin\|pricing\|success\|login\|invite\)/);
     assert.match(trial, /HIDDEN_ON = \/\^\\\/\(admin\|pricing\|success\|login\)/);
     assert.match(saleBanner, /useLifetimeSale/);
 });

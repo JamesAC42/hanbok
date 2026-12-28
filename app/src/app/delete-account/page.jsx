@@ -28,7 +28,7 @@ const DeleteAccountPage = () => {
 
     const Shell = user ? Dashboard : ContentPage;
     const ready = typed.trim().toUpperCase() === CONFIRM;
-    const paying = user && (user.tier === 1 || user.tier === 2) && !user.plusTrialEndsAt && !user.lifetime;
+    const paying = user && (user.tier === 1 || user.tier === 2) && !user.plusTrialEndsAt && !user.plusGiftEndsAt && !user.lifetime;
 
     const remove = async () => {
         if (!ready || busy) return;

@@ -4,7 +4,7 @@
 const { getDb } = require('../../database');
 const { createTtlCache } = require('../../lib/ttlCache');
 const { mongoTimeZone } = require('../../lib/progressSeries');
-const { isPaying, ON_TRIAL_EXPR, PAYING_EXPR, PAYING_PROJECTION } = require('../../utils/autoTrial');
+const { isPaying, ON_FREE_PLUS_EXPR, PAYING_EXPR, PAYING_PROJECTION } = require('../../utils/autoTrial');
 
 const DAY = 24 * 60 * 60 * 1000;
 const WEEK = 7 * DAY;
@@ -141,8 +141,8 @@ const buildOverview = async (db, { days, tz }) => {
         db.collection('users')
             .find({ dateCreated: { $gte: from, $lt: now } }, { projection: { _id: 0, userId: 1, attribution: 1, ...PAYING_PROJECTION } })
             .toArray(),
-        // Running no-card trials count under 'trial', not Plus.
-        db.collection('users').aggregate([{ $group: { _id: { $cond: [ON_TRIAL_EXPR, 'trial', '$tier'] }, count: { $sum: 1 } } }]).toArray(),
+        // Running no-card trials and free months from invites count under 'trial', not Plus.
+        db.collection('users').aggregate([{ $group: { _id: { $cond: [ON_FREE_PLUS_EXPR, 'trial', '$tier'] }, count: { $sum: 1 } } }]).toArray(),
         db.collection('users').aggregate([
             { $group: {
                 _id: { $ifNull: ['$attribution.heardFrom', null] },

@@ -4,8 +4,7 @@ const { sendVerificationEmail } = require('../../utils/emailService');
 const polyfillData = require('../../migrations/user_polyfill');
 const { sanitizeAttribution } = require('../../utils/attribution');
 const { autoTrialFields } = require('../../utils/autoTrial');
-const { signupSheetFields } = require('../../utils/signupSheet');
-const { dailyBonusFields } = require('../../utils/dailyBonus');
+const { findInviter, newAccountFields, recordInvite } = require('../../utils/invites');
 const { carriedWeekSentences } = require('../../utils/sentenceQuota');
 const nameFromEmail = require('../../utils/nameFromEmail');
 
@@ -37,6 +36,8 @@ const startEmail = async (req, res, redisClient) => {
             { upsert: true, returnDocument: 'after' }
         );
         const name = nameFromEmail(email);
+        const attribution = sanitizeAttribution(req.body?.attribution);
+        const inviter = await findInviter(db, attribution);
 
         let user = {
             userId: counter.seq,
@@ -55,10 +56,8 @@ const startEmail = async (req, res, redisClient) => {
             remainingImageExtracts: 20,
             remainingSentenceAnalyses: 0,
             ...autoTrialFields(),
-            ...signupSheetFields(),
-            ...dailyBonusFields()
+            ...newAccountFields(inviter)
         };
-        const attribution = sanitizeAttribution(req.body?.attribution);
         if (attribution) user.attribution = attribution;
 
         try {
@@ -70,6 +69,7 @@ const startEmail = async (req, res, redisClient) => {
             }
             throw error;
         }
+        await recordInvite(db, user);
 
         // This week's signed-out tries carry over, capped like login.js does.
         const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;

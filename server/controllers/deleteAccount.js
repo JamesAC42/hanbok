@@ -65,6 +65,13 @@ const deleteUserData = async ({ db, stripe, userId, log = console }) => {
         .map((c) => c.conversationId).filter((id) => id !== undefined && id !== null);
     if (conversationIds.length) await db.collection('conversation_messages').deleteMany({ conversationId: { $in: conversationIds } });
 
+    // Invites (utils/invites): the ones this account sent go. The one it came
+    // from keeps no link to it, only that a friend joined, so the person who
+    // invited them keeps a month they earned.
+    await db.collection('invites').deleteMany({ inviterId: userId });
+    await db.collection('invites').updateMany({ friendId: userId }, { $unset: { friendId: '' } });
+    await db.collection('users').updateMany({ 'referredBy.userId': userId }, { $unset: { 'referredBy.userId': '', 'referredBy.code': '' } });
+
     // 3. Everything owned by userId, then the user.
     const counts = {};
     for (const name of OWNED) {

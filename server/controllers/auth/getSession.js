@@ -4,6 +4,7 @@ const polyfillData = require('../../migrations/user_polyfill');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { expireIfDue, trialEndsAt, trialEndedAt, startReturningTrialIfEligible, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
+const { giftEndsAt } = require('../../utils/giftPlus');
 const { onboardingStatus } = require('../../utils/onboarding');
 const { recordDevice } = require('../../utils/devices');
 const { bonusLastDay } = require('../../utils/dailyBonus');
@@ -131,6 +132,10 @@ const getSession = async (req, res) => {
             plusTrialWaitingDays: trialWaitingDays(user),
             // Days of Plus a card trial at checkout would give (no-card trial off); 0 when none
             plusCardTrialDays: cardTrialDays(user),
+            // Free Plus from inviting a friend: when it ends (utils/giftPlus)
+            plusGiftEndsAt: giftEndsAt(user),
+            // Signed up through a friend's invite link (utils/invites)
+            invited: !!user.referredBy,
             remainingImageExtracts: user.remainingImageExtracts ? user.remainingImageExtracts : 0,
             remainingSentenceAnalyses: user.remainingSentenceAnalyses ? user.remainingSentenceAnalyses : 0,
             hasUsedFreeTrial: user.hasUsedFreeTrial || false,

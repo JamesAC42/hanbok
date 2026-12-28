@@ -11,7 +11,9 @@ const { buildPayers } = require('./payers');
 const { lifetimeNeedsAttention } = require('../../utils/lifetimeCheckout');
 const { buildCompose, snapshotFrom: composeFrom, planTable: composePlans } = require('./composeStats');
 const { summarizeAppInstalls } = require('./appInstallStats');
-const { PAYING_EXPR } = require('../../utils/autoTrial');
+const { PAYING_EXPR, PAYING_PROJECTION, isPaying } = require('../../utils/autoTrial');
+const { giftEndsAt } = require('../../utils/giftPlus');
+const { invitesEnabled, cardAudience } = require('../../utils/invites');
 const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = require('./traffic');
 const lifecycleEmails = require('../../services/lifecycleEmails');
 const morningEmails = require('../../services/morningEmails');
@@ -246,11 +248,11 @@ const buildUsageDepth = async (db, now) => {
     const ids = [...new Set(weekRows.map((r) => r.userId))];
     const docs = await db.collection('users').find(
         { userId: { $in: ids } },
-        { projection: { userId: 1, tier: 1, autoTrial: 1, 'subscription.stripeSubscriptionId': 1 } },
+        { projection: { userId: 1, ...PAYING_PROJECTION } },
     ).toArray();
     const users = new Map(docs.map((u) => {
         const onTrial = u.autoTrial && !u.autoTrial.expiredAt && new Date(u.autoTrial.endsAt) > now && !u.subscription?.stripeSubscriptionId;
-        return [u.userId, onTrial ? 'trial' : u.tier > 0 ? 'paying' : 'free'];
+        return [u.userId, onTrial || giftEndsAt(u) ? 'trial' : u.tier > 0 ? 'paying' : 'free'];
     }));
     const ended = await db.collection('users').find(
         { 'autoTrial.expiredAt': { $gte: new Date(now.getTime() - 30 * DAY) } },
@@ -435,7 +437,7 @@ const buildOnboarding = async (db, now = new Date()) => {
     const since30 = new Date(now.getTime() - 30 * DAY);
     const users = await db.collection('users').find(
         { dateCreated: { $gte: since30 } },
-        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1, signupSheet: 1, dailyBonus: 1, dailyBonusUsed: 1, hasUsedFreeTrial: 1, tier: 1 } },
+        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1, signupSheet: 1, dailyBonus: 1, dailyBonusUsed: 1, hasUsedFreeTrial: 1, ...PAYING_PROJECTION } },
     ).toArray();
     const ids = users.map((u) => u.userId);
     const [sentences, words, reviews] = ids.length === 0 ? [[], [], []] : await Promise.all([
@@ -496,7 +498,7 @@ const buildOnboarding = async (db, now = new Date()) => {
             bySheet[half] = {
                 signups: group.length,
                 cardTrials: group.filter((u) => u.hasUsedFreeTrial === true).length,
-                paying: group.filter((u) => (u.tier || 0) > 0).length,
+                paying: group.filter(isPaying).length,
                 returned: count(group.filter((u) => old.includes(u))),
                 fullWeek: count(group.filter((u) => week.includes(u))),
             };
@@ -510,7 +512,7 @@ const buildOnboarding = async (db, now = new Date()) => {
             byBonus[half] = {
                 signups: group.length,
                 cardTrials: group.filter((u) => u.hasUsedFreeTrial === true).length,
-                paying: group.filter((u) => (u.tier || 0) > 0).length,
+                paying: group.filter(isPaying).length,
                 usedBonus: group.filter((u) => (u.dailyBonusUsed || 0) > 0).length,
                 bonusBreakdowns: group.reduce((n, u) => n + (u.dailyBonusUsed || 0), 0),
                 returned: count(group.filter((u) => old.includes(u))),
@@ -645,7 +647,7 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
             plan: u.onboarding?.state || 'none',
             morningEmail: u.onboarding?.morningEmail === true ? 'on' : 'off',
             signup: u.googleId ? 'google' : 'email',
-            trialOrPaid: (u.tier || 0) > 0 || u.hasUsedFreeTrial === true ? 'yes' : 'no',
+            trialOrPaid: ((u.tier || 0) > 0 && !giftEndsAt(u)) || u.hasUsedFreeTrial === true ? 'yes' : 'no',
             source: sourceOf(u),
             landing: landingOf(u),
         };
@@ -682,7 +684,7 @@ const buildFirstDay = async (db, now = new Date()) => {
     const before = new Date(since.getTime() - DAY);
     const users = await db.collection('users').find(
         { dateCreated: { $gte: since } },
-        { projection: { userId: 1, dateCreated: 1, onboarding: 1, attribution: 1, googleId: 1, tier: 1, hasUsedFreeTrial: 1 } },
+        { projection: { userId: 1, dateCreated: 1, onboarding: 1, attribution: 1, googleId: 1, tier: 1, giftPlus: 1, hasUsedFreeTrial: 1 } },
     ).toArray();
     const ids = users.map((u) => u.userId);
     if (ids.length === 0) return firstDayFrom({ users, sentences: [], words: [], reviews: [], compose: [], speak: [], tutor: [], now });
@@ -696,6 +698,54 @@ const buildFirstDay = async (db, now = new Date()) => {
         db.collection('conversations').find({ ...mine, dateCreated: { $gte: before } }, { projection: { userId: 1, dateCreated: 1 } }).toArray(),
     ]);
     return firstDayFrom({ users, sentences, words, reviews, compose, speak, tutor, now });
+};
+
+// Refer a friend (utils/invites): links made, the card under a breakdown, the
+// friends who joined, and the free months given. Counts only.
+const buildInvites = async (db, now = new Date()) => {
+    const users = db.collection('users');
+    const [links, shared, cardRows, invites, friends, onGift] = await Promise.all([
+        users.countDocuments({ inviteCode: { $exists: true } }),
+        users.countDocuments({ 'inviteCard.sharedAt': { $exists: true } }),
+        users.find({ 'inviteCard.seen': { $gte: 1 } }, { projection: { inviteCard: 1 } }).toArray(),
+        db.collection('invites').find({}, { projection: { joinedAt: 1, status: 1, waiting: 1, reason: 1, reward: 1, inviterId: 1 } }).toArray(),
+        users.find({ referredBy: { $exists: true } }, { projection: { userId: 1, hasUsedFreeTrial: 1, ...PAYING_PROJECTION } }).toArray(),
+        users.find({ 'giftPlus.endsAt': { $gt: now } }, { projection: PAYING_PROJECTION }).toArray(),
+    ]);
+    const since = (days) => invites.filter((i) => new Date(i.joinedAt) >= new Date(now.getTime() - days * DAY)).length;
+    const given = invites.filter((i) => i.status === 'given');
+    const credits = given.filter((i) => i.reward?.kind === 'credit');
+    return {
+        enabled: invitesEnabled(),
+        cardFor: cardAudience(),
+        links,
+        // Copied or shared their link at least once
+        shared,
+        card: {
+            people: cardRows.length,
+            shows: cardRows.reduce((n, u) => n + (u.inviteCard.seen || 0), 0),
+            dismissed: cardRows.filter((u) => u.inviteCard.dismissedAt).length,
+        },
+        friends: {
+            joined7d: since(7),
+            joined30d: since(30),
+            joined: invites.length,
+            inviters: new Set(invites.map((i) => i.inviterId)).size,
+            cardTrials: friends.filter((u) => u.hasUsedFreeTrial === true).length,
+            onAPlan: friends.filter(isPaying).length,
+            status: tally(invites.map((i) => i.status)),
+        },
+        rewards: {
+            given: given.length,
+            // Money off bills: invoices these cover show as $0 paid in revenue
+            credits: credits.length,
+            creditCents: credits.reduce((n, i) => n + (i.reward.cents || 0), 0),
+            giftMonths: given.length - credits.length,
+            onGiftNow: onGift.filter(giftEndsAt).length,
+            waiting: tally(invites.filter((i) => i.status === 'earned').map((i) => i.waiting || 'next run')),
+            sameCard: invites.filter((i) => i.reason === 'same_card').length,
+        },
+    };
 };
 
 const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
@@ -739,6 +789,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
     const emails = await section('emails', buildEmails(db, now));
     const onboarding = await section('onboarding', buildOnboarding(db, now));
     const firstDay = await section('firstDay', buildFirstDay(db, now));
+    const invites = await section('invites', buildInvites(db, now));
     const appFrom = (days) => {
         const a = summarizeAppInstalls(appInstallRows, { now, days });
         return { installs: a.installs, card: a.card, appUse: a.appUse };
@@ -790,6 +841,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         onboarding,
         // What new accounts (last 45 days) did on their sign-up day, split by whether they came back in week 1.
         firstDay,
+        // Refer a friend: links, friends who joined, free months given.
+        invites,
         // Compose (writing practice): use, the plan limits in force, and what happens at the limit.
         compose: {
             limits: composePlans(),
@@ -923,4 +976,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, weekStartUtc };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, weekStartUtc, buildInvites };

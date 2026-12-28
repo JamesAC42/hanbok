@@ -27,7 +27,7 @@ const defaultSend = () => {
 
 const sendCheckoutRecovery = async ({ db, session, send, secret, env = process.env, now = new Date() }) => {
     const { getUnsubscribeSecret, renderEmail } = require('./lifecycleEmails');
-    const { isTrialEligible, plusTrialDays } = require('../utils/plusTrial');
+    const { isTrialEligible, trialDaysFor } = require('../utils/plusTrial');
     const unsubSecret = secret || getUnsubscribeSecret(env);
     if (env.EMAIL_ENABLED !== 'true' || !unsubSecret) return 'disabled';
 
@@ -49,7 +49,7 @@ const sendCheckoutRecovery = async ({ db, session, send, secret, env = process.e
             name: user.name,
             userId: user.userId,
             secret: unsubSecret,
-            data: { days: plusTrialDays() },
+            data: { days: trialDaysFor(user) },
         });
         await (send || defaultSend())({ to: user.email, ...mail });
         return 'sent';
