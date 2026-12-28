@@ -514,6 +514,21 @@ const COPY = {
         footer: "You're getting this because you have a Hanbok account.",
         plain: true,
     }),
+    // Sent by services/saleLastDayEmail.js on a sale's last day, to free
+    // learners who used Hanbok recently. data: as lifetimeSaleFree, plus
+    // closes: 'midnight Eastern time (9 PM Pacific)'
+    lifetimeSaleLastDay: (name, { name: sale = 'sale', price, was, closes } = {}) => ({
+        subject: `Last day: Lifetime Plus is ${price} until tonight`,
+        intro: `Hi ${name},`,
+        paragraphs: [
+            `It's James from Hanbok. Today is the last day of the ${sale}: Lifetime Plus is ${price} instead of ${was} until tonight at ${closes || 'midnight'}.`,
+            'You pay once and keep Plus for good: unlimited sentence breakdowns, audio for every sentence, text from photos, and unlimited flashcards and grammar practice. There is no subscription and nothing to renew.',
+            "This is the only reminder I'll send. If you have a question, just reply. I read every reply.",
+        ],
+        button: { label: 'Get Lifetime Plus', path: '/pricing#lifetime' },
+        footer: "You're getting this because you have a Hanbok account.",
+        plain: true,
+    }),
     // Sent once by services/workbookEmail.js while the workbook's launch price runs.
     // data: { url, launch: '$9', after: '$19', separately: '$42', ends: 'January 5' }
     workbookSale: (name, { url, launch = '$9', after = '$19', separately = '$42', ends = 'January 5' } = {}) => ({
@@ -893,7 +908,8 @@ const previewLifecycleEmails = async ({ db = getDb(), now = new Date() } = {}) =
     }
     // The Lifetime Plus sale email (services/saleEmail.js), with sample numbers
     const { SAMPLE_SALE } = require('./saleEmail');
-    for (const [type, data] of [['lifetimeSaleFree', SAMPLE_SALE], ['lifetimeSalePaid', { ...SAMPLE_SALE, plan: 'Plus' }]]) {
+    const { SAMPLE_LAST_DAY } = require('./saleLastDayEmail');
+    for (const [type, data] of [['lifetimeSaleFree', SAMPLE_SALE], ['lifetimeSalePaid', { ...SAMPLE_SALE, plan: 'Plus' }], ['lifetimeSaleLastDay', SAMPLE_LAST_DAY]]) {
         const { subject, html } = renderEmail(type, { name: 'Alex', userId: 0, secret, data });
         result.emails[type] = { subject, html };
     }

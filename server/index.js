@@ -126,6 +126,7 @@ const trialEmails = require('./services/trialEmails');
 const freeWeekEmail = require('./services/freeWeekEmail');
 const founderEmail = require('./services/founderEmail');
 const saleEmail = require('./services/saleEmail');
+const saleLastDayEmail = require('./services/saleLastDayEmail');
 const workbookEmail = require('./services/workbookEmail');
 const gumroadSales = require('./services/gumroadSales');
 const { startAutoTrialExpiry } = require('./utils/autoTrial');
@@ -716,7 +717,7 @@ app.get('/api/admin/founder-email/send-test', isAuthenticated, requireAdmin, asy
 // sale, and a test send of both versions to the signed-in admin's own address.
 app.get('/api/admin/sale-email/status', isAuthenticated, requireAdmin, async (req, res) => {
     try {
-        res.json({ success: true, ...(await saleEmail.saleEmailStatus()) });
+        res.json({ success: true, ...(await saleEmail.saleEmailStatus()), lastDay: await saleLastDayEmail.lastDayStatus().catch((error) => ({ error: error.message })) });
     } catch (error) {
         console.error('Sale email status failed:', error);
         res.status(500).json({ success: false, error: 'Status failed' });
@@ -1219,6 +1220,7 @@ async function startServer() {
     // One-time founder email to every account; does nothing unless FOUNDER_EMAIL_ENABLED=true
     founderEmail.startFounderEmailScheduler();
     saleEmail.startSaleEmailScheduler();
+    saleLastDayEmail.startLastDayEmailScheduler();
     // One workbook launch email; does nothing unless WORKBOOK_EMAIL_ENABLED=true
     workbookEmail.startWorkbookEmailScheduler();
     // Publishes top-voted song suggestions; does nothing unless LYRIC_AUTOPUBLISH_ENABLED=true

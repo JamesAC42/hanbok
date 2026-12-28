@@ -25,6 +25,10 @@ test('sale data comes from the running offer; none without a sale', () => {
     assert.equal(saleData({ amount: 199, sale: null }), null);
     assert.equal(saleData(null), null);
     assert.equal(endLabel(null), null);
+    // The real New Year coupon stops at 05:59Z (12:59 AM Eastern on Jan 3):
+    // its last day is still January 2.
+    assert.equal(endLabel('2027-01-03T05:59:00.000Z'), 'January 2');
+    assert.equal(endLabel('2027-01-03T17:00:00.000Z'), 'January 3');
     assert.equal(keyFor('ab$c'), 'sale_abc');
 });
 
@@ -125,7 +129,8 @@ test('test send works before the sale starts, with sample numbers', async () => 
     try {
         const sent = [];
         const result = await sendSaleTest({ to: 'me@example.com', secret: 's', offer: null, send: async (m) => { sent.push(m); } });
-        assert.deepEqual(result, { sent: 2, sample: true });
+        assert.deepEqual(result, { sent: 3, sample: true });
+        assert.match(sent[2].subject, /Last day/);
         assert.ok(sent.every((m) => m.subject.startsWith('[test] ')));
     } finally {
         if (prev === undefined) delete process.env.EMAIL_ENABLED; else process.env.EMAIL_ENABLED = prev;

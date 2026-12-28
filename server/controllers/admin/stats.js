@@ -651,4 +651,6 @@ module.exports = {
     parseDays,
     parseTimeZone,
     listDays,
+    // shared with services/saleLastDayEmail.js
+    distinctActiveUsers,
 };

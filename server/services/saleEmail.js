@@ -36,13 +36,17 @@ const batchSize = (env = process.env) => {
 // lifecycleEmails key for one sale, so the next sale can email again.
 const keyFor = (couponId) => `sale_${String(couponId).replace(/[^A-Za-z0-9_-]/g, '')}`;
 
-// "January 2", in US Eastern time (most payers are in the US).
+// "January 2": the sale's last day, in US Eastern time (most payers are in the
+// US). Redeem-by is the first moment after the sale, and it is often set a
+// little after midnight (the New Year coupon stops at 05:59Z, 12:59 AM Eastern
+// on January 3), so step back 6 hours before reading the date: otherwise the
+// email names a day when the sale is already over.
+const LAST_DAY_STEP_BACK_MS = 6 * 60 * 60 * 1000;
 const endLabel = (endsAt) => {
     if (!endsAt) return null;
     const date = new Date(endsAt);
     if (Number.isNaN(date.getTime())) return null;
-    // Redeem-by is the first moment after the sale: show the last full day.
-    return new Date(date.getTime() - 1000).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'America/New_York' });
+    return new Date(date.getTime() - LAST_DAY_STEP_BACK_MS).toLocaleDateString('en-US', { month: 'long', day: 'numeric', timeZone: 'America/New_York' });
 };
 
 const money = (amount) => `$${Number.isInteger(amount) ? amount : amount.toFixed(2)}`;
@@ -184,11 +188,15 @@ const SAMPLE_SALE = { couponId: 'sample', name: 'New Year sale', price: '$149', 
 const sendSaleTest = async ({ to, userId = 0, secret = getUnsubscribeSecret(), offer, send } = {}) => {
     if (process.env.EMAIL_ENABLED !== 'true') throw new Error('EMAIL_ENABLED is not true');
     if (!secret) throw new Error('No unsubscribe secret configured');
-    const sale = saleData(offer === undefined ? await loadOffer().catch(() => null) : offer) || SAMPLE_SALE;
+    const loaded = offer === undefined ? await loadOffer().catch(() => null) : offer;
+    const sale = saleData(loaded) || SAMPLE_SALE;
     const sendMail = send || await makeSender();
+    const { SAMPLE_LAST_DAY, closesLabel } = require('./saleLastDayEmail');
+    const closes = sale === SAMPLE_SALE ? SAMPLE_LAST_DAY.closes : closesLabel(loaded.sale.endsAt);
     const versions = [
         ['lifetimeSaleFree', sale],
         ['lifetimeSalePaid', { ...sale, plan: 'Plus' }],
+        ['lifetimeSaleLastDay', { ...sale, closes }],
     ];
     for (const [type, data] of versions) {
         const mail = renderEmail(type, { name: 'James', userId, secret, data });
@@ -237,6 +245,11 @@ const startSaleEmailScheduler = () => {
 
 module.exports = {
     SAMPLE_SALE,
+    FROM_NAME,
+    LAST_DAY_STEP_BACK_MS,
+    candidateFilter,
+    makeSender,
+    loadOffer,
     isEnabled,
     batchSize,
     keyFor,
