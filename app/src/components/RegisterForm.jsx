@@ -112,9 +112,11 @@ const RegisterForm = ({ showHeardFrom = true }) => {
                     confirmPassword: ''
                 });
             } else {
+                track('signin_failed', { method: 'register', status: String(response.status) });
                 setError(data.message);
             }
         } catch (error) {
+            track('signin_failed', { method: 'register', status: 'network' });
             console.error('Registration error:', error);
             setError('Registration failed. Please try again.');
         } finally {

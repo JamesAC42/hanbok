@@ -240,6 +240,35 @@ test('event breakdown finds a rare event below the top of Umami\'s ranked list',
     }
 });
 
+test('event breakdown fails when Umami fails, instead of answering 0', async () => {
+    const { buildEventBreakdown } = require('../controllers/admin/traffic');
+    const saved = { fetch: global.fetch, key: process.env.UMAMI_API_KEY, url: process.env.UMAMI_URL };
+    process.env.UMAMI_API_KEY = 'k';
+    process.env.UMAMI_URL = 'https://umami.test';
+    let broken = 'event';
+    global.fetch = async (href) => {
+        const kind = href.includes('/event-data/') ? 'values' : 'event';
+        if (kind === broken) return { ok: false, status: 500, json: async () => ({}) };
+        return { ok: true, status: 200, json: async () => (kind === 'event' ? [{ x: 'signup', y: 3 }] : [{ value: 'google', total: 3 }]) };
+    };
+    const query = { event: 'signup', property: 'method', from: new Date('2026-12-24T00:00:00Z'), to: new Date('2027-01-03T00:00:00Z'), bucketHours: 24 };
+    try {
+        await assert.rejects(buildEventBreakdown(query), /returned 500/);
+        broken = 'values';
+        await assert.rejects(buildEventBreakdown(query), /returned 500/);
+        broken = null;
+        const out = await buildEventBreakdown(query);
+        assert.strictEqual(out.buckets.length, 10); // more than one batch, in order
+        assert.strictEqual(out.total, 30);
+        assert.strictEqual(out.buckets[9].from.toISOString(), '2027-01-02T00:00:00.000Z');
+    } finally {
+        global.fetch = saved.fetch;
+        for (const [k, v] of [['UMAMI_API_KEY', saved.key], ['UMAMI_URL', saved.url]]) {
+            if (v === undefined) delete process.env[k]; else process.env[k] = v;
+        }
+    }
+});
+
 test('firstDay: sign-up-day habits split by whether the account came back in week 1', () => {
     const { firstDayFrom } = require('../controllers/admin/snapshot');
     const now = new Date('2026-12-28T12:00:00Z');

@@ -9,6 +9,7 @@ import PaymentFailedBanner from '@/components/PaymentFailedBanner';
 import SaleBanner, { isIndexableContentPath } from '@/components/SaleBanner';
 import styles from '@/styles/components/trialbanner.module.scss';
 import GoogleOneTap from '@/components/GoogleOneTap';
+import SignInError from '@/components/SignInError';
 import PendingSaves from '@/components/PendingSaves';
 import ResumeCheckout from '@/components/ResumeCheckout';
 import WelcomeFirstBreakdown from '@/components/WelcomeFirstBreakdown';
@@ -57,6 +58,8 @@ function ClientLayoutWrapper({ children }) {
       <Interstitials />
       {/* Google one-tap sign-up for signed-out visitors */}
       <GoogleOneTap />
+      {/* Says so when a Google sign-in fails */}
+      <SignInError />
       {/* Words saved before signing up land in the new account */}
       <PendingSaves />
       {/* A plan picked before signing up goes on to checkout once signed in */}
