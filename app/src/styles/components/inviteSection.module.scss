@@ -1,0 +1,167 @@
+@import '../variables.module.scss';
+
+// "Invite a friend" on the Profile page (components/invite/InviteSection).
+
+.section {
+  @include bp-card;
+  border-radius: 22px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1rem;
+  color: var(--foreground);
+  // Clears the fixed top bar when a link lands on #invite.
+  scroll-margin-top: 5rem;
+
+  @media screen and (max-width: 560px) {
+    padding: 1.1rem;
+    border-radius: 20px;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.title {
+  @include bp-title;
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+.lead {
+  margin: .4rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--bp-ink2);
+}
+
+.art {
+  flex: none;
+
+  @media screen and (max-width: 560px) { width: 4.4rem; height: auto; }
+}
+
+.linkRow {
+  display: flex;
+  gap: .6rem;
+  margin-top: 1rem;
+
+  input {
+    @include bp-input;
+    flex: 1;
+    min-width: 0;
+    background: var(--bp-soft);
+    text-overflow: ellipsis;
+  }
+
+  button {
+    @include bp-press(var(--bp-read), var(--bp-read-d));
+    flex: none;
+    min-width: 8.6rem;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  @media screen and (max-width: 480px) {
+    flex-direction: column;
+    input { padding: .75rem .65rem; letter-spacing: -.02em; }
+  }
+}
+
+.copyToo {
+  margin-top: .5rem;
+  padding: .5rem .1rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: .92rem;
+  font-weight: 700;
+  color: var(--bp-read);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.steps {
+  list-style: none;
+  margin: 1.3rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+
+  li {
+    display: flex;
+    gap: .7rem;
+    padding: .9rem;
+    border-radius: 16px;
+    background: var(--bp-soft);
+  }
+
+  span {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    background: var(--bp-keep);
+    color: var(--bp-keep-ink);
+    font-family: var(--font-lilita);
+    font-size: 1.05rem;
+  }
+
+  strong { font-size: .98rem; font-weight: 800; }
+
+  p {
+    margin: .2rem 0 0;
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--bp-ink2);
+  }
+
+  @media screen and (max-width: 720px) { grid-template-columns: 1fr; gap: .5rem; }
+}
+
+.tally {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+  margin: 1rem 0 0;
+
+  strong {
+    padding: .4rem .85rem;
+    border-radius: 99px;
+    background: var(--bp-und-soft);
+    color: var(--bp-und-d);
+    font-size: .88rem;
+    font-weight: 800;
+  }
+}
+
+.reward {
+  margin: 1rem 0 0;
+  font-size: .96rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.fine {
+  margin: .5rem 0 0;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--bp-ink2);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

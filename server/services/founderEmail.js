@@ -14,6 +14,7 @@
 
 const { getUnsubscribeSecret, renderEmail } = require('./lifecycleEmails');
 const { isTrialEligible } = require('../utils/plusTrial');
+const { giftEndsAt } = require('../utils/giftPlus');
 
 const TYPE = 'founder';
 const DEFAULT_BATCH = 40;
@@ -47,7 +48,8 @@ const skipReason = (user) => {
 
 // Which version and what goes in it
 const emailFor = (user) => {
-    if ((user.tier || 0) > 0) {
+    // A free month from an invite isn't a plan they pay for.
+    if ((user.tier || 0) > 0 && !giftEndsAt(user)) {
         return { type: 'founderPaid', data: { plan: user.tier >= 2 ? 'Plus' : 'Basic' } };
     }
     return { type: 'founderFree', data: { trialEligible: isTrialEligible(user) } };
@@ -59,7 +61,7 @@ const getDb = () => require('../database').getDb();
 
 const USER_PROJECTION = {
     userId: 1, name: 1, email: 1, verified: 1, googleId: 1, tier: 1, emailPrefs: 1,
-    autoTrial: 1, hasUsedFreeTrial: 1, dateCreated: 1, lifecycleEmails: 1,
+    autoTrial: 1, giftPlus: 1, hasUsedFreeTrial: 1, dateCreated: 1, lifecycleEmails: 1,
     'subscription.stripeSubscriptionId': 1,
 };
 

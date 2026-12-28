@@ -417,6 +417,25 @@ const COPY = {
         button: { label: 'Start my free days', path: '/pricing' },
         footer: "You're getting this because you started a Plus trial checkout on Hanbok.",
     }),
+    // Sent by services/inviteRewards.js when a friend they invited has paid for
+    // Plus. data: { kind: 'credit', interval, cents } | { kind: 'gift', endsAt }.
+    // It says a friend, never which one.
+    inviteReward: (name, { kind = 'gift', interval = 'month', cents = 999, endsAt = null } = {}) => ({
+        subject: kind === 'credit' && interval === 'year' ? `You have $${(cents / 100).toFixed(2)} off your next renewal` : 'Your free month of Plus is here',
+        intro: `Hi ${name},`,
+        paragraphs: [
+            'A friend you invited just became a paying Plus member. Thank you for sharing Hanbok.',
+            kind === 'credit'
+                ? interval === 'year'
+                    ? `A free month of Plus, $${(cents / 100).toFixed(2)}, will come off your next yearly renewal. You don't need to do anything.`
+                    : "Your next monthly bill is covered. You don't need to do anything."
+                : `Plus is on for your account now, free until ${new Date(endsAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}. We didn't ask for a card, so there is nothing to cancel. After that you go back to the free plan.`,
+            'You get another free month each time a friend you invite does the same.',
+        ],
+        button: { label: 'Your invite link', path: '/profile#invite' },
+        footer: "You're getting this because someone joined Hanbok through your invite link.",
+        plain: true,
+    }),
     // monthly = the cheap-first-month offer (TRIAL_END_MONTHLY_COUPON_ID) or null
     trialEnded: (name, { sentences = 0, words = 0, offer = null, monthly = null } = {}) => ({
         subject: offer ? `Your Plus trial ended. Here's ${offerLabel(offer)} until ${offerDeadline(offer)}` : 'Your Plus trial has ended',

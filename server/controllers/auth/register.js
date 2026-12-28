@@ -5,8 +5,7 @@ const { sendVerificationEmail } = require('../../utils/emailService');
 const polyfillData = require('../../migrations/user_polyfill');
 const { sanitizeAttribution } = require('../../utils/attribution');
 const { autoTrialFields } = require('../../utils/autoTrial');
-const { signupSheetFields } = require('../../utils/signupSheet');
-const { dailyBonusFields } = require('../../utils/dailyBonus');
+const { findInviter, newAccountFields, recordInvite } = require('../../utils/invites');
 
 const register = async (req, res, redisClient) => {
     const { email, password, name, attribution } = req.body;
@@ -74,6 +73,9 @@ const register = async (req, res, redisClient) => {
         // Generate verification code
         const verificationCode = uuidv4();
 
+        const cleanAttribution = sanitizeAttribution(attribution);
+        const inviter = await findInviter(db, cleanAttribution);
+
         // Create new user (unverified)
         let user = {
             userId: counterDoc.seq,
@@ -91,16 +93,15 @@ const register = async (req, res, redisClient) => {
             remainingImageExtracts: 20,
             remainingSentenceAnalyses: 0,
             ...autoTrialFields(),
-            ...signupSheetFields(),
-            ...dailyBonusFields()
+            ...newAccountFields(inviter)
         };
 
-        const cleanAttribution = sanitizeAttribution(attribution);
         if (cleanAttribution) {
             user.attribution = cleanAttribution;
         }
 
         await usersCollection.insertOne(user);
+        await recordInvite(db, user);
 
         // Store verification code in Redis (expires in 24 hours)
         const verificationKey = `verification:${verificationCode}`;

@@ -309,3 +309,73 @@ li:last-child .check {
 
     &:hover { text-decoration: underline; }
 }
+
+// "Know someone learning Korean?" after a saved word (components/analysis/InviteCard)
+.invite {
+    @include bp-card;
+    display: flex;
+    align-items: flex-start;
+    gap: .8rem;
+    padding: 1rem 1.1rem 1.1rem;
+    color: var(--foreground);
+}
+
+.inviteArt { flex: none; }
+
+.inviteBody {
+    flex: 1;
+    min-width: 0;
+}
+
+.inviteTitle {
+    @include bp-title;
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.inviteText {
+    margin: .4rem 0 0;
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bp-ink2);
+
+    a { color: var(--bp-read); font-weight: 800; }
+}
+
+.inviteLink {
+    @include bp-input;
+    box-sizing: border-box;
+    width: 100%;
+    margin-top: .6rem;
+    padding: .5rem .7rem;
+    font-size: .85rem;
+}
+
+.inviteActions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .8rem;
+    margin-top: .8rem;
+}
+
+.inviteButton {
+    @include bp-press-ghost(var(--bp-read));
+    text-transform: none;
+    letter-spacing: 0;
+    padding: .55rem 1rem;
+}
+
+.inviteNo {
+    border: 0;
+    background: none;
+    padding: .5rem .3rem;
+    font: inherit;
+    font-size: .86rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+}

@@ -302,6 +302,7 @@ app.post('/api/staging/delete-me', (req, res) => require('./controllers/stagingT
 app.post('/api/staging/end-trial', (req, res) => require('./controllers/stagingTools').endTrial(req, res));
 app.post('/api/staging/card-trial', (req, res) => require('./controllers/stagingTools').cardTrial(req, res));
 app.post('/api/staging/set-card', (req, res) => require('./controllers/stagingTools').setCard(req, res));
+app.post('/api/staging/run-invites', (req, res) => require('./controllers/stagingTools').runInvites(req, res));
 
 // Password reset routes
 app.post('/api/request-password-reset', passwordResetLimit, (req, res) => {
@@ -578,6 +579,13 @@ app.post('/api/subscription/fix-card', isAuthenticated, (req, res) => require('.
 app.post('/api/subscription/retry-payment', isAuthenticated, (req, res) => require('./controllers/fixCardRoute').retry(req, res));
 app.get('/api/checkout-result', isAuthenticated, (req, res) => require('./controllers/checkoutResultRoute')(req, res));
 app.get('/api/pricing/offer', require('./controllers/pricingOffer'));
+// Refer a friend (utils/invites): the link, the card under a breakdown, the invite page.
+const invites = require('./controllers/invites');
+const inviteLookupLimit = authLimit({ name: 'invite-lookup', ip: { max: 60, windowSeconds: 10 * MINUTE } });
+app.get('/api/invites/me', isAuthenticated, invites.getMine);
+app.get('/api/invites/card', isAuthenticated, invites.getCard);
+app.post('/api/invites/event', isAuthenticated, invites.postEvent);
+app.get('/api/invites/code/:code', inviteLookupLimit, invites.getInvite);
 app.get('/api/daily-sentence', (req, res) => {
     const { text, gist, date } = require('./utils/dailySentence').dailySentence();
     res.set('Cache-Control', 'public, max-age=600');
@@ -1245,6 +1253,8 @@ async function startServer() {
     require('./services/lyricAutoPublish').startLyricAutoPublishScheduler();
     // Ends no-card Plus trials that have run out (AUTO_TRIAL_ENABLED grants them)
     startAutoTrialExpiry(getDb);
+    // Hourly: free months for people whose friend has paid for Plus
+    require('./services/inviteRewards').startInviteRewards(getDb);
     // Hourly: deletes the text of free tutor questions nobody claimed in a day
     require('./services/tutorTryCleanup').startTutorTryCleanup();
     
