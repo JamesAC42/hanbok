@@ -6,6 +6,7 @@ const polyfillData = require('../../migrations/user_polyfill');
 const { sanitizeAttribution } = require('../../utils/attribution');
 const { autoTrialFields } = require('../../utils/autoTrial');
 const { signupSheetFields } = require('../../utils/signupSheet');
+const { dailyBonusFields } = require('../../utils/dailyBonus');
 
 const register = async (req, res, redisClient) => {
     const { email, password, name, attribution } = req.body;
@@ -90,7 +91,8 @@ const register = async (req, res, redisClient) => {
             remainingImageExtracts: 20,
             remainingSentenceAnalyses: 0,
             ...autoTrialFields(),
-            ...signupSheetFields()
+            ...signupSheetFields(),
+            ...dailyBonusFields()
         };
 
         const cleanAttribution = sanitizeAttribution(attribution);

@@ -5,6 +5,7 @@ const polyfillData = require('../../migrations/user_polyfill');
 const { sanitizeAttribution } = require('../../utils/attribution');
 const { autoTrialFields } = require('../../utils/autoTrial');
 const { signupSheetFields } = require('../../utils/signupSheet');
+const { dailyBonusFields } = require('../../utils/dailyBonus');
 const { carriedWeekSentences } = require('../../utils/sentenceQuota');
 const nameFromEmail = require('../../utils/nameFromEmail');
 
@@ -54,7 +55,8 @@ const startEmail = async (req, res, redisClient) => {
             remainingImageExtracts: 20,
             remainingSentenceAnalyses: 0,
             ...autoTrialFields(),
-            ...signupSheetFields()
+            ...signupSheetFields(),
+            ...dailyBonusFields()
         };
         const attribution = sanitizeAttribution(req.body?.attribution);
         if (attribution) user.attribution = attribution;

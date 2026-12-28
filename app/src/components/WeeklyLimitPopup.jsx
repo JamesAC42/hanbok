@@ -11,6 +11,7 @@ import styles from '@/styles/components/limitreachedpopup.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 import { readWaitingSentence } from '@/lib/waitingSentence';
 import { LIMIT_REVIEW } from '@/lib/reviews';
+import { bonusTomorrow } from '@/lib/dailyBonus';
 
 // The server resets the free week on Sunday at midnight (server time, UTC).
 const resetLabel = (now = new Date()) => {
@@ -54,6 +55,9 @@ const WeeklyLimitPopup = ({ onClose }) => {
     const [billing, setBilling] = useState('yearly');
     const [touched, setTouched] = useState(false);
     const [waiting, setWaiting] = useState(null);
+    // Daily extra breakdown half (lib/dailyBonus): say there's one tomorrow,
+    // unless the whole week comes back tomorrow anyway
+    const bonusLine = bonusTomorrow(user) && resetLabel() !== 'tomorrow';
 
     // The session can load after the popup opens: preselect Plus once we know
     // they can trial, unless they already picked.
@@ -64,7 +68,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
     useEffect(() => {
         const saved = readWaitingSentence(user?.userId);
         setWaiting(saved);
-        track('limit_hit', { type: 'sentence-analyses', trialOffered: trialDays ? 1 : 0, waiting: saved ? 1 : 0 });
+        track('limit_hit', { type: 'sentence-analyses', trialOffered: trialDays ? 1 : 0, waiting: saved ? 1 : 0, bonusLine: bonusLine ? 1 : 0 });
         let cancelled = false;
         fetch('/api/pricing/offer', { credentials: 'include' })
             .then((res) => (res.ok ? res.json() : null))
@@ -132,6 +136,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
                     They come back {resetLabel()}. Or keep going now, with no limit.
                     {deal && <> <strong className={styles.dealLine}>{dealAmountLabel(deal)} yearly plans{ends(deal)}.</strong></>}
                 </p>
+                {bonusLine && <p className={styles.bonusLine}>Come back tomorrow for 1 more free breakdown.</p>}
 
                 <div className={styles.billing} role="radiogroup" aria-label="Billing">
                     {['yearly', 'monthly'].map((b) => (

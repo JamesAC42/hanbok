@@ -147,6 +147,14 @@ const withAdTags = (event, data) => {
     }
 };
 
+// Daily extra breakdown split (lib/dailyBonus): the signed-in learner's half
+// on the events read per half (limit popup, card trial offer, checkout).
+const BONUS_EVENTS = ['limit_hit', 'checkout_start', 'card_trial_view'];
+let bonusSide = null;
+const withBonus = (event, data) => (
+    bonusSide && BONUS_EVENTS.includes(event) ? { ...(data || {}), dailyBonus: bonusSide } : data
+);
+
 export const track = (event, data) => {
     // Ad pixels report the page URL, so they stay silent on pages whose URL
     // holds a token (see lib/privatePages.js).
@@ -154,7 +162,7 @@ export const track = (event, data) => {
         sendReddit(event);
         sendMeta(event, data);
     }
-    const props = withAdTags(event, withListenTest(event, withWall(event, withTrySource(event, data))));
+    const props = withBonus(event, withAdTags(event, withListenTest(event, withWall(event, withTrySource(event, data)))));
     send('track', props ? [event, props] : [event]);
 };
 
@@ -163,6 +171,7 @@ export const track = (event, data) => {
 const PLANS = ['Free', 'Basic', 'Plus'];
 let identified = null;
 export const identifyUser = (user) => {
+    bonusSide = user?.dailyBonus === 'on' || user?.dailyBonus === 'off' ? user.dailyBonus : null;
     if (!user) return;
     const plan = PLANS[user.tier] || 'Free';
     if (identified === plan) return;

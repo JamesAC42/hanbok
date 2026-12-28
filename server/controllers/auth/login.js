@@ -9,6 +9,7 @@ const { sanitizeAttribution } = require('../../utils/attribution');
 const { autoTrialFields, expireIfDue, trialEndsAt, trialEndedAt, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
 const { onboardingStatus } = require('../../utils/onboarding');
 const { signupSheetFields } = require('../../utils/signupSheet');
+const { dailyBonusFields, bonusLastDay } = require('../../utils/dailyBonus');
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -126,7 +127,8 @@ const login = async (req, res, redisClient) => {
                 remainingImageExtracts: 20,
                 remainingSentenceAnalyses: 0,
                 ...autoTrialFields(),
-                ...signupSheetFields()
+                ...signupSheetFields(),
+                ...dailyBonusFields()
             };
 
             const cleanAttribution = sanitizeAttribution(attribution);
@@ -268,6 +270,8 @@ const login = async (req, res, redisClient) => {
                 remainingSentenceAnalyses: user.remainingSentenceAnalyses || 0,
                 hasUsedFreeTrial: user.hasUsedFreeTrial || false,
                 signupSheet: user.signupSheet || null,
+                dailyBonus: user.dailyBonus || null,
+                dailyBonusLastDay: bonusLastDay(user),
                 weekSentencesUsed,
                 weekSentencesTotal,
                 weekSentencesRemaining,
