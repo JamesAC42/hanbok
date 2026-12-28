@@ -25,6 +25,8 @@ const FALLBACK = {
 // Already analyzing, or on the way to pay: leave them be.
 const SKIP_PATHS = ['/analyze', '/sentence', '/pricing', '/extended-text'];
 const onSkipPath = (path) => SKIP_PATHS.some((p) => (path || '').startsWith(p));
+// A friend's invite page asks about the trial itself, so nothing opens over it.
+const onInvitePage = (path) => /^\/invite(\/|$)/.test(path || '');
 
 // Broke down a sentence while signed out (lib/anonSentences): they already
 // know what a breakdown is, and are usually on their way back to it.
@@ -43,15 +45,21 @@ export default function WelcomeFirstBreakdown() {
         if (!user?.userId) return;
         if (!takeNewSignup()) return;
         try { if (localStorage.getItem('hanbok_pending_checkout')) return; } catch {}
+        // The plan questions wait for their first breakdown or Home (OnboardingHost).
+        const planLater = () => { if (user.onboarding?.ask && isOnboardingLang(language)) markAfterSignup(); };
+        if (onInvitePage(pathname)) {
+            planLater();
+            return;
+        }
         if (onSkipPath(pathname) || analyzedSignedOut()) {
-            // The plan follows once the trial sheet is closed (OnboardingHost).
-            if (user.onboarding?.ask && isOnboardingLang(language)) markAfterSignup();
+            // The plan follows once the trial sheet is closed.
+            planLater();
             // They have seen a breakdown already and just signed up to keep
             // going: the moment half of all payers buy. Ask about the trial
             // now (CardTrialOffer) instead of after their next breakdown.
             if ((user.plusCardTrialDays || 0) > 0 && !isPlayStoreApp()) {
                 const t = setTimeout(() => {
-                    if (window.location.pathname.startsWith('/pricing')) return;
+                    if (window.location.pathname.startsWith('/pricing') || onInvitePage(window.location.pathname)) return;
                     window.dispatchEvent(new CustomEvent('hanbok:offer-trial', { detail: { trigger: 'signup' } }));
                 }, 2500);
                 return () => clearTimeout(t);
@@ -69,6 +77,7 @@ export default function WelcomeFirstBreakdown() {
         // page they came from: check where they are by the time it would show.
         const timer = setTimeout(() => {
             if (onSkipPath(window.location.pathname)) return;
+            if (onInvitePage(window.location.pathname)) { planLater(); return; }
             // Korean, Japanese and Chinese learners get three questions and a
             // plan instead (components/onboarding); its first line runs the
             // same way and the trial offer still follows it.

@@ -73,6 +73,9 @@ export const canShowInterstitial = (now = Date.now()) => {
     return true;
 };
 
+// A popup has already opened on its own in this session.
+export const interstitialShownThisSession = () => typeof window !== 'undefined' && sessionGet() === 'shown';
+
 // When an id was last shown (ms), or 0.
 export const lastShown = (id) => read().seen?.[id] || 0;
 

@@ -119,6 +119,16 @@ async function connectToDatabase() {
       }
     };
 
+    // Invite links and the accounts made through them (utils/invites)
+    await safeCreateIndex('users', { inviteCode: 1 }, {
+      unique: true, partialFilterExpression: { inviteCode: { $type: 'string' } }, name: 'invite_code'
+    });
+    await safeCreateIndex('invites', { friendId: 1 }, {
+      unique: true, partialFilterExpression: { friendId: { $type: 'number' } }, name: 'invite_friend'
+    });
+    await safeCreateIndex('invites', { inviterId: 1 });
+    await safeCreateIndex('invites', { status: 1, givenAt: 1 });
+
     // Add indexes for feedback collection
     await safeCreateIndex('feedback', { dateCreated: -1 });
     await safeCreateIndex('feedback', { parentId: 1 });

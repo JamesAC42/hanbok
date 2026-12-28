@@ -440,7 +440,7 @@ const Pricing = () => {
                             <div className={pricingStyles.planFootnote}>
                                 {carryOverEnd && (
                                     <p className={pricingStyles.trialNote}>
-                                        {`You won't be charged until ${carryOverLabel(carryOverEnd)}, when your free trial ends. Cancel before then and you pay nothing.`}
+                                        {`You won't be charged until ${carryOverLabel(carryOverEnd)}, when your free ${user?.plusGiftEndsAt ? 'Plus' : 'trial'} ends. Cancel before then and you pay nothing.`}
                                     </p>
                                 )}
                                 {trialOffer && (
@@ -481,7 +481,7 @@ const Pricing = () => {
                             </button>
                             {carryOverEnd && (
                                 <p className={pricingStyles.trialNote}>
-                                    {`Billing starts ${carryOverLabel(carryOverEnd)}, when your free trial ends.`}
+                                    {`Billing starts ${carryOverLabel(carryOverEnd)}, when your free ${user?.plusGiftEndsAt ? 'Plus' : 'trial'} ends.`}
                                 </p>
                             )}
                         </div>

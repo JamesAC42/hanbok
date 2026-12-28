@@ -28,6 +28,11 @@ const fakeDb = (data) => {
                     if (i >= 0) rows().splice(i, 1);
                     return { deletedCount: i >= 0 ? 1 : 0 };
                 },
+                updateMany: async (f, { $unset }) => {
+                    const found = rows().filter((d) => matches(d, f));
+                    for (const d of found) for (const key of Object.keys($unset)) delete d[key];
+                    return { modifiedCount: found.length };
+                },
                 insertOne: async (doc) => { rows().push(doc); return { insertedId: 1 }; },
             };
         },
@@ -76,6 +81,18 @@ test('deletes the user, their data and linked rows, cancels the plan, keeps paym
     assert.strictEqual(db.data.transactions.length, 1);
     assert.strictEqual(db.data.account_deletions.length, 1);
     assert.strictEqual(db.data.account_deletions[0].userId, undefined);
+});
+
+test('invites this account sent go; the one it came from forgets who joined', async () => {
+    const { memoryDb } = require('./fixtures/memoryDb');
+    const db = memoryDb({
+        users: [{ userId: 7, tier: 0 }, { userId: 9, tier: 0, referredBy: { userId: 7, code: 'abcd2345', at: 1 } }],
+        invites: [{ friendId: 9, inviterId: 7, status: 'joined' }, { friendId: 7, inviterId: 5, status: 'given', reward: { kind: 'gift' } }],
+    });
+    await deleteUserData({ db, stripe: null, userId: 7, log: quiet });
+    assert.deepStrictEqual(db.data.invites, [{ inviterId: 5, status: 'given', reward: { kind: 'gift' } }]);
+    // The friend keeps the longer trial they were promised
+    assert.deepStrictEqual(db.data.users, [{ userId: 9, tier: 0, referredBy: { at: 1 } }]);
 });
 
 test('stops before deleting anything when Stripe fails', async () => {

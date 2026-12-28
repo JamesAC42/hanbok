@@ -28,6 +28,10 @@ const hiddenRecently = () => {
     try { return Date.now() - Number(localStorage.getItem(HIDE_KEY) || 0) < HIDE_MS; } catch { return false; }
 };
 
+// Whether the card is on the page for this account (the invite card stays away then).
+export const trialCardShows = (user) => (user?.plusCardTrialDays || 0) > 0
+    && (user?.weekSentencesUsed || 0) >= MIN_WEEK_BREAKDOWNS && !isPlayStoreApp() && !hiddenRecently();
+
 export default function TrialCard({ where }) {
     const { user } = useAuth();
     const days = user?.plusCardTrialDays || 0;
@@ -37,7 +41,7 @@ export default function TrialCard({ where }) {
     const ref = useRef(null);
 
     useEffect(() => {
-        setHidden(!days || used < MIN_WEEK_BREAKDOWNS || isPlayStoreApp() || hiddenRecently());
+        setHidden(!trialCardShows({ plusCardTrialDays: days, weekSentencesUsed: used }));
     }, [days, used]);
 
     useEffect(() => {
