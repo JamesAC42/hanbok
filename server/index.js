@@ -1,6 +1,16 @@
 require('dotenv').config();
 // Feature flags from server/config/flags.<target>.env win over api.env (lib/flags.js).
 require('./lib/flags').applyFlags();
+
+// Log a rejected promise nobody handled instead of letting Node stop the whole
+// API. Routes call async controllers without awaiting them, so one controller
+// that throws inside its own catch (for example replying to a request that was
+// already answered) would otherwise kill every request in flight. That
+// happened on Dec 28 2026 at 18:47 UTC, when MongoDB answered after a
+// 5-minute stall.
+process.on('unhandledRejection', (reason) => {
+    console.error('[unhandledRejection] kept the API running after:', reason);
+});
 const express = require('express');
 const cors = require('cors');
 const app = express();
@@ -22,6 +32,7 @@ const redisClient = createClient(redisClientOptions());
 // Handle Redis connection events
 redisClient.on('error', (err) => console.error('Redis Client Error:', err));
 redisClient.on('connect', () => console.log('Redis Client Connected'));
+redisClient.on('ready', () => console.log('Redis Client Ready'));
 
 // Initialize Redis store
 const redisStore = new RedisStore({ 
@@ -458,14 +469,26 @@ app.get('/api/grammar/point/:grammarId/lesson', isAuthenticated, grammarStudy.ge
 app.post('/api/grammar/point/:grammarId/lesson/complete', isAuthenticated, grammarStudy.completeGrammarLesson);
 
 // Health check for uptime monitors, load balancers and deploys: 200 only when
-// MongoDB and Redis both answer.
+// MongoDB and Redis both answer within 2 seconds. A failing check writes one
+// line to the API log saying which side failed and why.
 app.get('/api/health', async (req, res) => {
-    const check = (p) => Promise.race([p, new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 2000))])
-        .then(() => true, () => false);
-    const [mongo, redis] = await Promise.all([
-        check(Promise.resolve().then(() => getDb().command({ ping: 1 }))),
-        check(redisClient.ping()),
+    const started = Date.now();
+    const check = (name, run) => {
+        let timer;
+        const timeout = new Promise((_, reject) => { timer = setTimeout(() => reject(new Error('no answer in 2s')), 2000); });
+        return Promise.race([Promise.resolve().then(run), timeout])
+            .then(() => null, (err) => `${name}: ${(err && err.message) || err}`)
+            .finally(() => clearTimeout(timer));
+    };
+    const [mongoError, redisError] = await Promise.all([
+        check('mongo', () => getDb().command({ ping: 1 })),
+        check('redis', () => redisClient.ping()),
     ]);
+    const mongo = !mongoError;
+    const redis = !redisError;
+    if (!mongo || !redis) {
+        console.error(`[health] failing after ${Date.now() - started}ms: ${[mongoError, redisError].filter(Boolean).join('; ')} (redis client open=${redisClient.isOpen} ready=${redisClient.isReady})`);
+    }
     const { target, version } = require('./lib/flags').appliedFlags();
     res.status(mongo && redis ? 200 : 503).json({ ok: mongo && redis, mongo, redis, flags: target ? `${target}@${version}` : null });
 });
