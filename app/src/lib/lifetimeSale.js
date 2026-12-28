@@ -13,7 +13,8 @@ import { track } from '@/lib/analytics';
 export const SALE_DISMISS_KEY = 'hanbokSaleBannerHidden';
 const CACHE_KEY = 'hanbokSaleOffer';
 const CACHE_MS = 10 * 60 * 1000;
-const HIDDEN_ON = /^\/(admin|pricing|success|login)(\/|$)/;
+// (/invite makes its own offer: 14 free days from a friend.)
+const HIDDEN_ON = /^\/(admin|pricing|success|login|invite)(\/|$)/;
 
 // Indexable lesson, phrase, grammar, lyric and analyzer pages. The offer fetch
 // resolves after first paint, so a strip here would push the H1. App, checkout

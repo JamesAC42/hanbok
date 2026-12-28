@@ -5,6 +5,7 @@ const polyfillData = require('../../migrations/user_polyfill');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { expireIfDue, trialEndsAt, trialEndedAt, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
+const { giftEndsAt } = require('../../utils/giftPlus');
 const { onboardingStatus } = require('../../utils/onboarding');
 const { bonusLastDay } = require('../../utils/dailyBonus');
 
@@ -168,6 +169,10 @@ const loginEmail = async (req, res, redisClient) => {
                 // Same as /api/session, so offers work right after signing in
                 plusTrialWaitingDays: trialWaitingDays(user),
                 plusCardTrialDays: cardTrialDays(user),
+                // Free Plus from inviting a friend: when it ends (utils/giftPlus)
+                plusGiftEndsAt: giftEndsAt(user),
+                // Signed up through a friend's invite link (utils/invites)
+                invited: !!user.referredBy,
                 remainingImageExtracts: user.remainingImageExtracts,
                 remainingSentenceAnalyses: user.remainingSentenceAnalyses || 0,
                 hasUsedFreeTrial: user.hasUsedFreeTrial || false,

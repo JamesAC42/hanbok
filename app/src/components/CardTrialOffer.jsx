@@ -25,7 +25,10 @@ const COLD_ASKS = false;
 // the server marks signupSheet 'on' (half of new ones, utils/signupSheet) get
 // it right after sign-up, or after the first-run plan's breakdown; 'off' and
 // older accounts don't. The first-run plan opens once it closes (OnboardingHost).
-const sheetHalf = (user) => (user?.signupSheet === 'on' ? 'on' : 'off');
+// Accounts made through a friend's invite ('invited') get it too, unless they
+// were already asked on the invite page, and count in neither half.
+const sheetHalf = (user) => (['on', 'invited'].includes(user?.signupSheet) ? user.signupSheet : 'off');
+const getsSheet = (user) => sheetHalf(user) !== 'off';
 const DELAY_MS = 6000;
 export const WELCOME_KEY = 'hanbok_trial_after_welcome';
 const RETRY_MS = 3000;
@@ -155,10 +158,10 @@ export default function CardTrialOffer() {
         const onDone = async () => {
             if (!COLD_ASKS) {
                 // A new account's first breakdown from the first-run plan: the
-                // sign-up ask, for the 'on' half only.
+                // sign-up ask, for the 'on' half and invited accounts only.
                 let welcome = false;
                 try { welcome = sessionStorage.getItem(WELCOME_KEY) === '1'; sessionStorage.removeItem(WELCOME_KEY); } catch {}
-                if (welcome && sheetHalf(userRef.current) === 'on') show('welcome', DELAY_MS);
+                if (welcome && getsSheet(userRef.current)) show('welcome', DELAY_MS);
                 return;
             }
             // A new account's first breakdown, from the welcome sheet: ask now.
@@ -178,7 +181,7 @@ export default function CardTrialOffer() {
         };
         // Right after sign-up from a breakdown (WelcomeFirstBreakdown).
         const onAsk = (e) => {
-            if (sheetHalf(userRef.current) !== 'on') return;
+            if (!getsSheet(userRef.current)) return;
             show(e?.detail?.trigger || 'signup', 0);
         };
         window.addEventListener('hanbok:breakdown-done', onDone);

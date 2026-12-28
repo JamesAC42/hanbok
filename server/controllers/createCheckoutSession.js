@@ -1,7 +1,7 @@
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const { getDb } = require('../database');
 const { isStudentEligible, studentCouponId } = require('../utils/studentDiscount');
-const { plusTrialDays, isTrialEligible, isPlusPrice } = require('../utils/plusTrial');
+const { trialDaysFor, isTrialEligible, isPlusPrice } = require('../utils/plusTrial');
 const { getYearlyDeal, isDealEligible, isYearlyPrice } = require('../utils/yearlyDeal');
 const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEndOffer');
 const { isLifetimePrice, hasLifetime, getLifetimeOffer } = require('../utils/lifetime');
@@ -71,8 +71,9 @@ const createCheckoutSession = async (req, res) => {
             }
         }
 
-        // New subscribers get a free trial of Plus (monthly or yearly)
+        // New subscribers get a free trial of Plus (monthly or yearly), longer when a friend invited them
         const withTrial = isSubscription && isPlusPrice(priceId) && isTrialEligible(user);
+        const trialDays = trialDaysFor(user);
 
         // Base session configuration
         const sessionConfig = {
@@ -111,7 +112,7 @@ const createCheckoutSession = async (req, res) => {
             }
         }
 
-        // On the no-card trial: keep the free days they have left.
+        // On the no-card trial or a free month from an invite: keep the free days they have left.
         const carryOver = isSubscription && !withTrial ? carryOverTrialEnd(user) : null;
         if (carryOver) {
             sessionConfig.subscription_data = {
@@ -128,7 +129,7 @@ const createCheckoutSession = async (req, res) => {
 
         if (withTrial) {
             sessionConfig.subscription_data = {
-                trial_period_days: plusTrialDays(),
+                trial_period_days: trialDays,
                 trial_settings: {
                     end_behavior: {
                         missing_payment_method: 'cancel',
@@ -136,14 +137,15 @@ const createCheckoutSession = async (req, res) => {
                 },
             };
             sessionConfig.metadata.trial = 'true';
-            sessionConfig.custom_text = { submit: { message: trialCheckoutMessage(plusTrialDays()) } };
+            if (user?.referredBy) sessionConfig.metadata.invited = 'true';
+            sessionConfig.custom_text = { submit: { message: trialCheckoutMessage(trialDays) } };
             // The $1 version of the trial ask (CardTrialOffer price test): a
             // one-time line item, charged today on the trial's first invoice.
             const cents = req.body.paidTrial === true ? paidTrialCents() : 0;
             if (cents > 0) {
-                sessionConfig.line_items.push(paidTrialLineItem(cents, plusTrialDays()));
+                sessionConfig.line_items.push(paidTrialLineItem(cents, trialDays));
                 sessionConfig.metadata.paidTrial = String(cents);
-                sessionConfig.custom_text = { submit: { message: paidTrialCheckoutMessage(cents, plusTrialDays()) } };
+                sessionConfig.custom_text = { submit: { message: paidTrialCheckoutMessage(cents, trialDays) } };
             }
             // Expire unfinished trial checkouts early so the recovery email
             // (services/checkoutRecovery) goes out while they still remember us

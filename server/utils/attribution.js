@@ -11,6 +11,7 @@ const HEARD_FROM_OPTIONS = [
 ];
 
 const { normalizeCode } = require('../lib/affiliates');
+const { cleanInviteCode } = require('../lib/inviteCodes');
 
 const sanitizeAttribution = (raw) => {
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
@@ -26,6 +27,13 @@ const sanitizeAttribution = (raw) => {
     if (ref) clean.ref = ref;
     if (HEARD_FROM_OPTIONS.includes(raw.heardFrom)) {
         clean.heardFrom = raw.heardFrom;
+    }
+    // Invite code from a friend's /invite/<code> link. It also answers "How did
+    // you hear about us?", so they aren't asked.
+    const friend = cleanInviteCode(raw.friend);
+    if (friend) {
+        clean.friend = friend;
+        clean.heardFrom = clean.heardFrom || 'friend';
     }
     return Object.keys(clean).length ? clean : null;
 };

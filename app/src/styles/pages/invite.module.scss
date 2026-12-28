@@ -1,0 +1,366 @@
+@import '../variables.module.scss';
+
+// /invite/<code> (components/invite/InvitePage), Bright Path. Mobile first.
+
+$desk: 43.75rem;
+$wide: 62rem;
+
+.page {
+    font-family: var(--font-display);
+    color: var(--foreground);
+}
+
+// ===== Hero: the invitation, with the sign-up card over painted Seoul =====
+
+.hero {
+    position: relative;
+    overflow: hidden;
+    background-color: #1E2C7A;
+
+    @media (min-width: $desk) {
+        background-image:
+            linear-gradient(90deg, rgba(14, 22, 74, .9) 0%, rgba(14, 22, 74, .62) 40%, rgba(14, 22, 74, .12) 78%),
+            url('/images/hero/ko-desk.webp');
+        background-size: cover;
+        background-position: center 60%;
+    }
+}
+
+// Signed in, the hero is the whole page: fill the space under the top bar.
+.heroTall {
+    min-height: calc(100svh - 4.2rem);
+    display: grid;
+    align-items: center;
+
+    @media (max-width: 61.999rem) { align-items: start; }
+}
+
+.phoneArt {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    pointer-events: none;
+
+    @media (min-width: $desk) { display: none; }
+}
+
+.heroInner {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 1.6rem 1rem 2.4rem;
+    display: grid;
+    gap: 4rem;
+    background: linear-gradient(180deg, rgba(14, 22, 74, .82) 0%, rgba(14, 22, 74, .58) 40%, rgba(14, 22, 74, .2) 100%);
+    // The scrim reaches the bottom of a tall hero.
+    align-self: stretch;
+    align-content: start;
+
+    @media (min-width: $desk) {
+        background: none;
+        padding: 3rem 1.5rem 3.4rem;
+    }
+
+    @media (min-width: $wide) {
+        grid-template-columns: minmax(0, 1fr) 27rem;
+        gap: 3.5rem;
+        align-items: center;
+        align-content: center;
+        min-height: 36rem;
+        padding: 7rem 1.5rem 4rem;
+    }
+}
+
+.copy {
+    color: #fff;
+    text-shadow: 0 .125rem .9rem rgba(10, 16, 60, .5);
+}
+
+.from {
+    display: inline-flex;
+    align-items: center;
+    gap: .55rem;
+    margin: 0;
+    padding: .35rem 1rem .35rem .45rem;
+    border-radius: 99rem;
+    background: #fff;
+    color: #1B2559;
+    font-size: .98rem;
+    font-weight: 800;
+    text-shadow: none;
+    box-shadow: 0 .25rem 0 rgba(10, 16, 60, .35);
+}
+
+.title {
+    @include bp-title;
+    color: #fff;
+    font-size: 2.7rem;
+    line-height: 1.02;
+    margin: 1.1rem 0 .8rem;
+    text-wrap: balance;
+
+    em { font-style: normal; color: var(--bp-keep); }
+
+    @media (min-width: $desk) { font-size: 3.7rem; }
+    @media (min-width: $wide) { font-size: 4.4rem; }
+}
+
+.lead {
+    margin: 0;
+    max-width: 31rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: #E6EAFF;
+
+    @media (min-width: $wide) { font-size: 1.2rem; }
+}
+
+.cardWrap {
+    position: relative;
+    width: 100%;
+    max-width: 30rem;
+
+    @media (max-width: 61.999rem) { margin: 0 auto; }
+}
+
+.tiger {
+    position: absolute;
+    right: 1rem;
+    top: -3.65rem;
+    width: auto;
+    height: 4.1rem;
+    pointer-events: none;
+
+    @media (min-width: $wide) {
+        right: 1.4rem;
+        top: -5.7rem;
+        height: 6.3rem;
+    }
+}
+
+.card {
+    position: relative;
+    background: var(--bp-card);
+    border: 2px solid var(--bp-line);
+    border-radius: 24px;
+    box-shadow: 0 .375rem 0 var(--bp-line-strong), 0 1.8rem 3.6rem rgba(16, 22, 70, .28);
+    padding: 1.4rem 1.2rem 1.3rem;
+
+    @media (min-width: $desk) { padding: 1.7rem 1.7rem 1.5rem; }
+}
+
+.cardTitle {
+    @include bp-title;
+    margin: 0 0 1rem;
+    font-size: 1.7rem;
+    text-wrap: balance;
+}
+
+.cardText {
+    margin: 0 0 1.1rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.55;
+    color: var(--bp-ink2);
+}
+
+// Three stops on one line: today, the reminder, the first charge.
+.steps {
+    list-style: none;
+    margin: 0 0 1.3rem;
+    padding: 0;
+
+    li {
+        position: relative;
+        display: grid;
+        grid-template-columns: 4rem 1fr;
+        gap: .7rem;
+        padding: 0 0 .85rem 1.5rem;
+        font-size: .96rem;
+        font-weight: 600;
+        line-height: 1.4;
+        color: var(--bp-ink2);
+
+        &::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: .2rem;
+            width: .85rem;
+            height: .85rem;
+            border-radius: 50%;
+            box-sizing: border-box;
+            background: var(--bp-card);
+            border: 3px solid var(--bp-read);
+        }
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: .36rem;
+            top: 1.05rem;
+            bottom: -.2rem;
+            width: 2px;
+            background: var(--bp-read-line);
+        }
+
+        &:first-child::before { background: var(--bp-read); }
+        &:last-child { padding-bottom: 0; }
+        &:last-child::after { display: none; }
+    }
+
+    strong { font-weight: 800; color: var(--foreground); }
+}
+
+.signUp {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .7rem;
+}
+
+.email {
+    @include bp-press-ghost(var(--foreground));
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 25rem;
+    min-height: 2.75rem;
+    border-radius: 99rem;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: .95rem;
+}
+
+.primary {
+    @include bp-press(var(--bp-read), var(--bp-read-d));
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 3.1rem;
+}
+
+.quiet {
+    display: block;
+    width: 100%;
+    margin-top: .7rem;
+    padding: .6rem;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--bp-ink2);
+    cursor: pointer;
+
+    &:hover { text-decoration: underline; }
+}
+
+.error {
+    margin: .7rem 0 0;
+    font-size: .9rem;
+    font-weight: 700;
+    color: var(--bp-flame-d);
+}
+
+.fine {
+    margin: .9rem 0 0;
+    font-size: .84rem;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--bp-ink2);
+
+    & + & { margin-top: .25rem; }
+}
+
+// ===== Tap-a-word demo =====
+
+.heading {
+    @include bp-title;
+    margin: 0;
+    font-size: 2rem;
+
+    @media (min-width: $desk) { font-size: 2.6rem; }
+}
+
+.demo {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 3rem 1rem 1rem;
+    display: grid;
+    gap: 1.4rem;
+
+    @media (min-width: $desk) { padding: 4.5rem 1.5rem 1.5rem; }
+    @media (min-width: $wide) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+        gap: 3.5rem;
+        align-items: center;
+    }
+}
+
+.demoText p {
+    margin: .7rem 0 0;
+    max-width: 24rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--bp-ink2);
+}
+
+// ===== What Plus adds =====
+
+.perks {
+    max-width: 74rem;
+    margin: 0 auto;
+    padding: 3rem 1rem 4rem;
+
+    @media (min-width: $desk) { padding: 4rem 1.5rem 5.5rem; }
+
+    ul {
+        list-style: none;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        display: grid;
+        gap: 1rem;
+
+        @media (min-width: $desk) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    li {
+        @include bp-card;
+        padding: 1.3rem;
+
+        @media (max-width: 43.749rem) {
+            display: grid;
+            grid-template-columns: 4.5rem 1fr;
+            column-gap: 1rem;
+            align-items: center;
+
+            img { grid-row: span 2; width: 4.2rem; height: auto; }
+            h3 { align-self: end; }
+            p { align-self: start; }
+        }
+    }
+
+    h3 {
+        @include bp-title;
+        margin: 0;
+        font-size: 1.35rem;
+
+        @media (min-width: $desk) { margin-top: 1rem; }
+    }
+
+    p {
+        margin: .35rem 0 0;
+        font-size: .98rem;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--bp-ink2);
+    }
+}

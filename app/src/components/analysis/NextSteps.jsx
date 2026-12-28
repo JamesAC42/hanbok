@@ -18,6 +18,7 @@ import { composeEvent } from '@/lib/composeEvents';
 import { useComposeNew } from '@/lib/composeNew';
 import { MaterialSymbolsEditNoteRounded } from '@/components/icons/EditNote';
 import TrialCard from '@/components/analysis/TrialCard';
+import InviteCard from '@/components/analysis/InviteCard';
 import PastLimitNote from '@/components/analysis/PastLimitNote';
 import styles from '@/styles/components/sentenceanalyzer/nextsteps.module.scss';
 
@@ -204,6 +205,12 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                 onKept={(count) => count && setToast(`${plural(count, 'word')} added to your flashcards!`)}
             />}
 
+            <InviteCard
+                sentence={sentenceId}
+                language={words[0]?.originalLanguage}
+                saving={addingAll}
+                where={compact ? 'inline' : 'sidebar'}
+            />
             <TrialCard where={compact ? 'inline' : 'sidebar'} />
 
             {sentenceId && (

@@ -1,6 +1,6 @@
 const { getDb } = require('../database');
 const { isSchoolEmail, isStudentEligible, studentCouponId, studentDiscountPercent } = require('../utils/studentDiscount');
-const { plusTrialDays, isTrialEligible } = require('../utils/plusTrial');
+const { plusTrialDays, trialDaysFor, isTrialEligible } = require('../utils/plusTrial');
 const { getYearlyDeal, isDealEligible } = require('../utils/yearlyDeal');
 const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEndOffer');
 const { carryOverTrialEnd } = require('../utils/autoTrial');
@@ -17,7 +17,8 @@ const getPricingOffer = async (req, res) => {
     const offer = {
         student: { enabled, percent: studentDiscountPercent(), eligible: false, schoolEmail: false },
         trial: { days: plusTrialDays(), eligible: isTrialEligible(null) },
-        // On the no-card trial with 2+ days left: a plan bought now starts billing when the trial ends
+        // On the no-card trial, or free Plus from an invite, with 2+ days left: a plan
+        // bought now starts billing when it ends
         trialCarryOver: null,
         deal: null,
         // Cheap first month of Plus right after the no-card trial (TRIAL_END_MONTHLY_COUPON_ID)
@@ -42,9 +43,9 @@ const getPricingOffer = async (req, res) => {
     if (userId) {
         try {
             const user = await getDb().collection('users').findOne({ userId }, {
-                projection: { email: 1, verified: 1, googleId: 1, tier: 1, hasUsedFreeTrial: 1, autoTrial: 1, 'subscription.stripeSubscriptionId': 1, 'lifetime.purchasedAt': 1 }
+                projection: { email: 1, verified: 1, googleId: 1, tier: 1, hasUsedFreeTrial: 1, autoTrial: 1, giftPlus: 1, referredBy: 1, 'subscription.stripeSubscriptionId': 1, 'subscription.status': 1, 'lifetime.purchasedAt': 1 }
             });
-            offer.trial.eligible = isTrialEligible(user);
+            offer.trial = { days: trialDaysFor(user), eligible: isTrialEligible(user) };
             if (offer.lifetime) offer.lifetime.owned = hasLifetime(user);
             const carryOver = carryOverTrialEnd(user);
             if (carryOver) offer.trialCarryOver = { endsAt: carryOver.toISOString() };

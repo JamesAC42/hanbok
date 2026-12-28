@@ -8,6 +8,7 @@ const { sendCheckoutRecovery } = require('../services/checkoutRecovery');
 const { failedInvoiceSubscription } = require('../utils/stripeInvoice');
 const { livePriceId } = require('../utils/stripeTestPrices');
 const { adoptPayingCard } = require('../utils/fixCard');
+const { tierWithoutPlan } = require('../utils/giftPlus');
 
 const IMPORTANT_EVENTS = [
     'checkout.session.completed',
@@ -60,7 +61,8 @@ const handleWebhook = async (req, res) => {
                     { 'subscription.stripeSubscriptionId': subscriptionId },
                     { 
                         $set: { 
-                            tier: 0,
+                            // Free Plus days from an invite outlive a plan that was cancelled during them.
+                            tier: status === 'cancelled' ? tierWithoutPlan(user) : 0,
                             maxSavedSentences: 30,
                             maxSavedWords: 60,
                             remainingAudioGenerations: 10,

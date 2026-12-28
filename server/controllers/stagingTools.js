@@ -69,7 +69,7 @@ const saveCard = async (stripe, customer, card) => {
     return pm.id;
 };
 
-// POST /api/staging/card-trial { card: 'fail' | 'visa' }: the same 7-day Plus
+// POST /api/staging/card-trial { card: 'fail' | 'visa' }: the same Plus
 // trial Checkout makes, without the Checkout page (for scripted tests from
 // places that can't open checkout.stripe.com).
 const cardTrial = async (req, res) => {
@@ -78,11 +78,12 @@ const cardTrial = async (req, res) => {
     const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
     const { getDb } = require('../database');
     const { resolvePrice } = require('../utils/stripeTestPrices');
+    const { trialDaysFor } = require('../utils/plusTrial');
     try {
         const customer = await stripe.customers.create({ email: user.email, metadata: { userId: String(user.userId), staging: 'card-trial' } });
         const pm = await saveCard(stripe, customer.id, req.body?.card === 'visa' ? 'visa' : 'fail');
         const price = await resolvePrice(stripe, 'price_1QtBf2Dv6kE7Gatasq6pq1Tc');
-        const sub = await stripe.subscriptions.create({ customer: customer.id, items: [{ price }], trial_period_days: 7, default_payment_method: pm });
+        const sub = await stripe.subscriptions.create({ customer: customer.id, items: [{ price }], trial_period_days: trialDaysFor(user), default_payment_method: pm });
         await getDb().collection('users').updateOne({ userId: user.userId }, { $set: {
             tier: 2,
             hasUsedFreeTrial: true,
@@ -113,4 +114,24 @@ const setCard = async (req, res) => {
     }
 };
 
-module.exports = { deleteMe, endTrial, cardTrial, setCard, stagingToolsOn };
+// POST /api/staging/run-invites: the hourly invite reward run (services/inviteRewards),
+// now. Returns what it did, plus the signed-in account's invites.
+const runInvites = async (req, res) => {
+    const user = await signedInUser(req, res);
+    if (!user) return;
+    const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
+    const { getDb } = require('../database');
+    const { runInviteRewards } = require('../services/inviteRewards');
+    try {
+        const db = getDb();
+        const counts = await runInviteRewards({ db, stripe });
+        const invites = await db.collection('invites')
+            .find({ inviterId: user.userId }, { projection: { _id: 0, status: 1, waiting: 1, reason: 1, reward: 1, paidCents: 1 } }).toArray();
+        res.json({ success: true, counts, invites });
+    } catch (error) {
+        console.error('Staging run-invites failed:', error.message);
+        res.status(500).json({ error: error.message });
+    }
+};
+
+module.exports = { deleteMe, endTrial, cardTrial, setCard, runInvites, stagingToolsOn };

@@ -7,6 +7,7 @@ import profileStyles from '@/styles/components/profile.module.scss';
 import Link from 'next/link';
 import Dashboard from '@/components/Dashboard';
 import SwitchPlanSheet from '@/components/SwitchPlanSheet';
+import InviteSection from '@/components/invite/InviteSection';
 import { PRICE_IDS } from '@/lib/checkout';
 import { formatPrice } from '@/lib/plans';
 import { openFixCard, retryFailedPayment } from '@/lib/fixCard';
@@ -84,6 +85,8 @@ const Profile = () => {
 
     const userNotFree = user.tier === 1 || user.tier === 2;
     const onTrial = !!user.plusTrialEndsAt;
+    // A free month from inviting a friend: no card, no subscription.
+    const onGift = !!user.plusGiftEndsAt;
     const unlimited = t('profile.unlimited');
     const tierName =
         user.tier === 0 ? t('profile.tierTypes.free') :
@@ -187,6 +190,11 @@ const Profile = () => {
                             Your free Plus trial ends {new Date(user.plusTrialEndsAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}. Choose a plan on the pricing page to keep Plus after that.
                         </p>
                     )}
+                    {onGift && (
+                        <p className={profileStyles.planText}>
+                            Plus is free until {new Date(user.plusGiftEndsAt).toLocaleDateString(undefined, { month: 'long', day: 'numeric' })}, from inviting a friend. There is no card on file and nothing to cancel.
+                        </p>
+                    )}
                     {yearly && !playApp && (
                         <p className={profileStyles.planText}>
                             <strong>Pay yearly:</strong> {formatPrice(yearly.to.amount / 100)} a year for {yearly.to.plan}.{' '}
@@ -196,13 +204,15 @@ const Profile = () => {
                     {switchOpen && <SwitchPlanSheet priceId={yearlyPrice} from="profile" onClose={() => setSwitchOpen(false)} />}
                     <div className={profileStyles.planLinks}>
                         <Link href="/pricing">{t('profile.tierInfo.moreDetails')} Pricing page</Link>
-                        {!playApp && (user.paymentFailed || (userNotFree && !onTrial && (!user.lifetime || user.lifetimeOldPlanOpen))) && (
+                        {!playApp && (user.paymentFailed || (userNotFree && !onTrial && !onGift && (!user.lifetime || user.lifetimeOldPlanOpen))) && (
                             <a href="https://billing.stripe.com/p/login/fZe9EtgcAgFe6UU5kk" target="_blank" rel="noreferrer">
                                 {t('profile.manageSubscriptionLink')}
                             </a>
                         )}
                     </div>
                 </section>
+
+                {!playApp && <InviteSection />}
 
                 {user.tier != 2 && !user.feedbackAudioCreditRedeemed && (
                     <section className={profileStyles.bonusAlert}>

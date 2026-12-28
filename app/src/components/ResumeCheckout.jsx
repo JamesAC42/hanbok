@@ -15,7 +15,7 @@ export default function ResumeCheckout() {
         if (!user?.userId) return;
         const pending = takePendingCheckoutInfo();
         if (!pending) return;
-        const paying = user.tier > 0 && !user.plusTrialEndsAt;
+        const paying = user.tier > 0 && !user.plusTrialEndsAt && !user.plusGiftEndsAt;
         if (paying) return;
         setBusy(true);
         startCheckout(pending.priceId, { resumed: true, where: pending.where }).then((ok) => { if (!ok) setBusy(false); });
