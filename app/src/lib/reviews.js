@@ -16,6 +16,14 @@ export const TONI_REVIEW = {
     name: 'Toni',
 };
 
+// One sentence under the home page hero, word for word: the last sentence of
+// /u/Kiolvor's review below.
+export const HERO_REVIEW = {
+    quote: 'This will be my new go-to over AI LLMs for sure!',
+    name: '/u/Kiolvor',
+    source: 'reddit',
+};
+
 export const REVIEWS = [
     { quote: "Wow, this is incredible. I don't know how something like this even gets made. This will be my new go-to over AI LLMs for sure!", name: '/u/Kiolvor', source: 'reddit' },
     TONI_REVIEW,

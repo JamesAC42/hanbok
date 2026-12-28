@@ -13,7 +13,8 @@ import { Cast, SpeakSpotlight, NewFeatures } from '@/components/landing/Showcase
 import { apiGet, JsonLd } from '@/lib/seo';
 import { getSaleOffer } from '@/lib/saleOffer';
 import { HOME_DESCRIPTION, homeJsonLd } from '@/lib/structuredData';
-import { REVIEWS } from '@/lib/reviews';
+import { HERO_REVIEW, redditProfile } from '@/lib/reviews';
+import { Reviews, RedditIcon } from '@/components/adlanding/LandingParts';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 import { PLAN_PRICES, BASIC_FOR_SALE, formatPrice, perMonthPrice } from '@/lib/plans';
 
@@ -55,8 +56,6 @@ const FEATURES = [
     { key: 'typing', color: 'purple', icon: '⌨', title: 'Typing practice', text: 'Learn the Korean keyboard with drills, from single letters up to whole paragraphs.', href: '/typing', cta: 'Start typing' },
 ];
 
-const QUOTES = REVIEWS;
-
 const FAQ = [
     {
         q: 'Is Hanbok free?',
@@ -91,10 +90,56 @@ const FAQ = [
 const GENRE_COLORS = { kpop: 'pink', jpop: 'purple', anime: 'flame', other: 'read' };
 const GENRE_LABELS = { kpop: 'K-pop', jpop: 'J-pop', anime: 'Anime', other: 'Song' };
 
-// The video's thumbnail stands in for album art.
-const youtubeId = (url) => (typeof url === 'string' && url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1]) || null;
+// The video's thumbnail stands in for album art. /api/lyrics sends the bare
+// 11-character video id; older songs may still carry a full YouTube link.
+const youtubeId = (url) => {
+    if (typeof url !== 'string') return null;
+    if (/^[\w-]{11}$/.test(url.trim())) return url.trim();
+    return url.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/)?.[1] || null;
+};
 
 const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : null);
+
+// "1,900+" from 1,934: rounded down so the claim stays true as written.
+// Null for a count that didn't load or is too small to say out loud.
+const atLeast = (n, step) => (typeof n === 'number' && n >= step ? `${(Math.floor(n / step) * step).toLocaleString('en-US')}+` : null);
+
+// Initials of real reviewers (lib/reviews.js), for the little row of faces.
+const FACES = [
+    { letter: 'B', tone: 'read' },
+    { letter: 'T', tone: 'und' },
+    { letter: 'A', tone: 'keep' },
+    { letter: 'K', tone: 'rev' },
+    { letter: 'S', tone: 'purple' },
+];
+
+// Right under the paste box, so trust is on the first screen: how many
+// learners use Hanbok (live count) and one real review, linked to its author.
+function HeroProof({ stats }) {
+    const learners = atLeast(stats?.totalUsers, 100);
+    const sentences = atLeast(stats?.totalSentences, 1000);
+    return (
+        <div className={styles.heroProof}>
+            {learners && (
+                <div className={styles.heroProofRow}>
+                    <span className={styles.heroFaces} aria-hidden="true">
+                        {FACES.map((f) => <i key={f.letter} className={styles[`face_${f.tone}`]}>{f.letter}</i>)}
+                    </span>
+                    <p className={styles.heroProofCount}>
+                        <strong>{learners} learners</strong>
+                        {sentences && <> · <strong>{sentences}</strong> sentences broken down</>}
+                    </p>
+                </div>
+            )}
+            <p className={styles.heroProofQuote}>
+                &ldquo;{HERO_REVIEW.quote}&rdquo;{' '}
+                <a href={redditProfile(HERO_REVIEW.name)} target="_blank" rel="noopener noreferrer nofollow">
+                    <RedditIcon /> {HERO_REVIEW.name.replace('/', '')} on Reddit
+                </a>
+            </p>
+        </div>
+    );
+}
 
 export default async function Home() {
     const [statsRes, lyricsRes, saleOffer] = await Promise.all([
@@ -135,6 +180,7 @@ export default async function Home() {
                             behind it, then turns the words you want into flashcards. Japanese and Chinese too.
                         </p>
                         <HeroTry />
+                        <HeroProof stats={stats} />
                         <p className={styles.heroLogin}>
                             Already learning with us? <Link href="/login">Log in</Link>
                         </p>
@@ -156,15 +202,10 @@ export default async function Home() {
                     ))}
                 </section>
 
-                {/* ---------- The cast ---------- */}
-                <section className={`${styles.section} ${styles.sectionSoft}`} id="meet-the-cast">
-                    <header className={styles.sectionHead}>
-                        <span className={styles.kicker}>Meet the cast</span>
-                        <h2>You won&apos;t be studying alone</h2>
-                        <p>Four characters show you around Hanbok. You&apos;ll meet them in your breakdowns, your lessons and in Speak.</p>
-                    </header>
-                    <Cast />
-                </section>
+                {/* ---------- Reviews ---------- */}
+                {/* Real learners, right after the first screen: every review word
+                    for word, with where it came from (lib/reviews.js). */}
+                <Reviews stats={stats} showNumbers={false} id="reviews" />
 
                 {/* ---------- The loop ---------- */}
                 <section className={styles.section} id="how-it-works">
@@ -191,6 +232,16 @@ export default async function Home() {
                 {/* ---------- Speak ---------- */}
                 <section className={`${styles.section} ${styles.speakBand}`} id="speak">
                     <SpeakSpotlight />
+                </section>
+
+                {/* ---------- The cast ---------- */}
+                <section className={`${styles.section} ${styles.sectionSoft}`} id="meet-the-cast">
+                    <header className={styles.sectionHead}>
+                        <span className={styles.kicker}>Meet the cast</span>
+                        <h2>You won&apos;t be studying alone</h2>
+                        <p>Four characters show you around Hanbok. You&apos;ll meet them in your breakdowns, your lessons and in Speak.</p>
+                    </header>
+                    <Cast />
                 </section>
 
                 {/* ---------- New features ---------- */}
@@ -258,26 +309,8 @@ export default async function Home() {
                     </section>
                 )}
 
-                {/* ---------- Quotes ---------- */}
-                <section className={`${styles.section} ${styles.sectionSoft}`}>
-                    <header className={styles.sectionHead}>
-                        <span className={styles.kicker}>From learners</span>
-                        <h2>What learners say about Hanbok</h2>
-                    </header>
-                    <ul className={styles.quotes}>
-                        {QUOTES.map((q) => (
-                            <li key={q.name} className={styles.quote}>
-                                <blockquote>{q.quote}</blockquote>
-                                <span className={styles.quoteName}>
-                                    <i aria-hidden="true">{q.name.replace('/u/', '')[0].toUpperCase()}</i>{q.name}
-                                </span>
-                            </li>
-                        ))}
-                    </ul>
-                </section>
-
                 {/* ---------- Pricing teaser ---------- */}
-                <section className={styles.section}>
+                <section className={`${styles.section} ${styles.sectionSoft}`}>
                     <header className={styles.sectionHead}>
                         <span className={styles.kicker}>Pricing</span>
                         <h2>Start free. Upgrade when you&apos;re hooked.</h2>
@@ -321,7 +354,7 @@ export default async function Home() {
                 </section>
 
                 {/* ---------- FAQ ---------- */}
-                <section className={`${styles.section} ${styles.sectionSoft}`}>
+                <section className={styles.section}>
                     <header className={styles.sectionHead}>
                         <span className={styles.kicker}>Questions</span>
                         <h2>Good to know</h2>

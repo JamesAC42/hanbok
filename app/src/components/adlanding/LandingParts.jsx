@@ -138,7 +138,7 @@ export function AfterBreakdown({ word = '존맛', wordEn = 'insanely tasty', sen
     );
 }
 
-const RedditIcon = () => (
+export const RedditIcon = () => (
     <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
         <circle cx="10" cy="10" r="10" fill="#FF4500" />
         <path fill="#fff" d="M16.7 10a1.46 1.46 0 0 0-2.47-1 7.1 7.1 0 0 0-3.85-1.23l.65-3.08 2.14.45a1 1 0 1 0 .13-.61l-2.39-.5a.31.31 0 0 0-.37.24l-.73 3.44a7.14 7.14 0 0 0-3.9 1.23 1.46 1.46 0 1 0-1.61 2.39 2.87 2.87 0 0 0 0 .44c0 2.24 2.61 4.06 5.83 4.06s5.83-1.82 5.83-4.06a2.87 2.87 0 0 0 0-.44 1.46 1.46 0 0 0 .74-1.33zM7.27 11a1 1 0 1 1 1 1 1 1 0 0 1-1-1zm5.81 2.75a3.84 3.84 0 0 1-2.47.77 3.84 3.84 0 0 1-2.47-.77.27.27 0 0 1 .38-.38 3.27 3.27 0 0 0 2.08.63 3.28 3.28 0 0 0 2.09-.61.28.28 0 1 1 .39.4v-.04zm-.18-1.71a1 1 0 1 1 1-1 1 1 0 0 1-1.01 1.04l.01-.04z" />
@@ -172,8 +172,10 @@ const columnsOf = (items, n) => Array.from({ length: n }, (_, c) => items.filter
 
 // Social proof: live counts from the database, then every real review on an
 // endlessly scrolling wall (CSS only; it stops for reduced motion).
-export function Reviews({ stats }) {
-    const numbers = [
+// `showNumbers: false` when the page already shows the counts nearby (the
+// home page has its own number tiles right above). `id` lets a link jump here.
+export function Reviews({ stats, showNumbers = true, id }) {
+    const numbers = !showNumbers ? [] : [
         { value: count(stats?.totalSentences), label: 'sentences broken down', icon: '文' },
         { value: count(stats?.totalWords), label: 'words saved to flashcards', icon: '★' },
         { value: count(stats?.totalUsers), label: 'learner accounts', icon: '☺' },
@@ -181,7 +183,7 @@ export function Reviews({ stats }) {
     // Phones get one column with every review; wider screens get three.
     const cols = [{ items: MORE_REVIEWS, phone: true }, ...columnsOf(MORE_REVIEWS, 3).map((items) => ({ items }))];
     return (
-        <section className={`${styles.section} ${styles.sectionSoft}`} aria-labelledby="reviews-title">
+        <section className={`${styles.section} ${styles.sectionSoft}`} aria-labelledby="reviews-title" id={id}>
             <h2 className={styles.sectionTitle} id="reviews-title">Real learners use it every day</h2>
             {numbers.length > 0 && (
                 <ul className={styles.bigNumbers}>
