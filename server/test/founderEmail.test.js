@@ -34,6 +34,9 @@ test('respects opt-out, unverified signups and a previous send', () => {
 test('paying accounts get the thank-you version, free ones the trial line only if they can start it', () => {
     assert.deepEqual(emailFor(user({ tier: 2 })), { type: 'founderPaid', data: { plan: 'Plus' } });
     assert.deepEqual(emailFor(user({ tier: 1 })), { type: 'founderPaid', data: { plan: 'Basic' } });
+    // A free month from inviting a friend is not a paid plan.
+    const gift = { endsAt: new Date(Date.now() + 86400000) };
+    assert.equal(emailFor(user({ tier: 2, giftPlus: gift })).type, 'founderFree');
     assert.deepEqual(emailFor(user()), { type: 'founderFree', data: { trialEligible: true } });
     assert.deepEqual(emailFor(user({ hasUsedFreeTrial: true })), { type: 'founderFree', data: { trialEligible: false } });
 });

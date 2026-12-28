@@ -21,6 +21,7 @@ const rewardLine = (reward) => {
     if (reward.reason === 'lifetime') return 'You have Plus for life, so there is no month to add for you. Your friend still gets their free days.';
     if (reward.reason === 'cancelling') return 'Your plan is set to end. A free month would start after that, with nothing to pay.';
     if (reward.reason === 'past_due') return 'Your last payment didn\'t go through. Free months wait until that is sorted.';
+    if (reward.reason === 'currency') return 'Your plan isn\'t billed in US dollars, so the month isn\'t added automatically. Email us once your friend has paid and we\'ll sort it out.';
     if (reward.reason === 'trial') return 'Your free month starts when your trial ends.';
     if (reward.kind === 'gift') return 'You\'re on the free plan, so you get 30 days of Plus. No card needed, and it ends by itself.';
     return null;

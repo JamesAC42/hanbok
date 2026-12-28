@@ -137,7 +137,7 @@ const createCheckoutSession = async (req, res) => {
                 },
             };
             sessionConfig.metadata.trial = 'true';
-            if (user.referredBy) sessionConfig.metadata.invited = 'true';
+            if (user?.referredBy) sessionConfig.metadata.invited = 'true';
             sessionConfig.custom_text = { submit: { message: trialCheckoutMessage(trialDays) } };
             // The $1 version of the trial ask (CardTrialOffer price test): a
             // one-time line item, charged today on the trial's first invoice.

@@ -647,7 +647,7 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
             plan: u.onboarding?.state || 'none',
             morningEmail: u.onboarding?.morningEmail === true ? 'on' : 'off',
             signup: u.googleId ? 'google' : 'email',
-            trialOrPaid: (u.tier || 0) > 0 || u.hasUsedFreeTrial === true ? 'yes' : 'no',
+            trialOrPaid: ((u.tier || 0) > 0 && !giftEndsAt(u)) || u.hasUsedFreeTrial === true ? 'yes' : 'no',
             source: sourceOf(u),
             landing: landingOf(u),
         };
@@ -684,7 +684,7 @@ const buildFirstDay = async (db, now = new Date()) => {
     const before = new Date(since.getTime() - DAY);
     const users = await db.collection('users').find(
         { dateCreated: { $gte: since } },
-        { projection: { userId: 1, dateCreated: 1, onboarding: 1, attribution: 1, googleId: 1, tier: 1, hasUsedFreeTrial: 1 } },
+        { projection: { userId: 1, dateCreated: 1, onboarding: 1, attribution: 1, googleId: 1, tier: 1, giftPlus: 1, hasUsedFreeTrial: 1 } },
     ).toArray();
     const ids = users.map((u) => u.userId);
     if (ids.length === 0) return firstDayFrom({ users, sentences: [], words: [], reviews: [], compose: [], speak: [], tutor: [], now });
