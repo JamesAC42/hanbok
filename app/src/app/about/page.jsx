@@ -7,6 +7,7 @@ import { KO_PRESETS } from '@/content/adlanding/presets';
 import { getProof } from '@/lib/proof';
 import { ONE_LINER } from '@/lib/brand';
 import styles from '@/styles/pages/adlanding.module.scss';
+import { getSaleOffer } from '@/lib/saleOffer';
 
 // Server-rendered so the reviews and counts are in the HTML. Metadata lives in layout.jsx.
 export const revalidate = 900;
@@ -32,9 +33,9 @@ const CONTACT = [
 ];
 
 export default async function AboutPage() {
-    const { stats } = await getProof(revalidate);
+    const [{ stats }, sale] = await Promise.all([getProof(revalidate), getSaleOffer(revalidate)]);
     return (
-        <LearnShell bleed>
+        <LearnShell bleed sale={sale}>
             <div className={styles.page}>
                 <Hero
                     eyebrow="About Hanbok"

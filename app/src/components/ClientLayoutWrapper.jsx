@@ -15,15 +15,19 @@ import WelcomeFirstBreakdown from '@/components/WelcomeFirstBreakdown';
 import CardTrialOffer from '@/components/CardTrialOffer';
 import OnboardingHost from '@/components/onboarding/OnboardingHost';
 import { usePlayStoreApp } from '@/lib/pwa';
+import { useIsOnPage } from '@/lib/publicHeader';
 
 function ClientLayoutWrapper({ children }) {
   const pathname = usePathname() || '';
-  // Content URLs never mount the strips. Everywhere else they sit in a fixed
-  // stack, so a late offer still cannot push the page down.
+  // Content URLs never mount the strips. On app pages they sit in a fixed
+  // stack, so a late offer still cannot push the page down. On pages with the
+  // public header the stack joins the page flow above the header, because a
+  // fixed strip there covered the logo, the nav and the menu button.
   // Nothing is sold inside the Google Play app (Play billing rules), so the
   // sale and trial strips and the checkout resumer stay off there.
   const playApp = usePlayStoreApp();
   const showPromos = !isIndexableContentPath(pathname) && !playApp;
+  const publicHeader = useIsOnPage('header');
 
   useEffect(() => {
     captureAttribution();
@@ -39,7 +43,7 @@ function ClientLayoutWrapper({ children }) {
   return (
     <>
       {showPromos && (
-        <div className={styles.stack}>
+        <div className={`${styles.stack} ${publicHeader ? styles.stackInFlow : ''}`}>
           {/* "Your last payment didn't go through" for a payer whose charge failed */}
           <PaymentFailedBanner />
           {/* "Plus trial: 3 days left" strip for no-card trial users */}

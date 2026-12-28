@@ -1,4 +1,6 @@
 import { TUTOR_HINT_SCRIPT } from '@/lib/accountHint';
+import { getSaleOffer } from '@/lib/saleOffer';
+import { SaleOfferProvider } from '@/components/SaleOfferContext';
 
 export const metadata = {
     title: 'AI Korean, Japanese and Chinese Tutor',
@@ -8,11 +10,13 @@ export const metadata = {
 
 // The inline script hides the sales page before it paints for people who
 // will get the chat app (see lib/accountHint), so it doesn't flash.
-export default function Layout({ children }) {
+// The sale offer is for the public header's sale strip (see HeaderNav).
+export default async function Layout({ children }) {
+    const sale = await getSaleOffer();
     return (
-        <>
+        <SaleOfferProvider value={sale}>
             <script dangerouslySetInnerHTML={{ __html: TUTOR_HINT_SCRIPT }} />
             {children}
-        </>
+        </SaleOfferProvider>
     );
 }

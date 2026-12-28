@@ -7,6 +7,7 @@ import { Hero, Reviews, Faq, FinalCta } from '@/components/adlanding/LandingPart
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import { getProof } from '@/lib/proof';
 import styles from '@/styles/pages/adlanding.module.scss';
+import { getSaleOffer } from '@/lib/saleOffer';
 
 export const revalidate = 900;
 
@@ -58,7 +59,7 @@ const faq = [
 
 export default async function KoreanPhotoTranslator() {
     const url = `${SITE_URL}/korean-photo-translator`;
-    const { stats } = await getProof(revalidate);
+    const [{ stats }, sale] = await Promise.all([getProof(revalidate), getSaleOffer(revalidate)]);
 
     const structuredData = [
         {
@@ -81,7 +82,7 @@ export default async function KoreanPhotoTranslator() {
     ];
 
     return (
-        <LearnShell bleed>
+        <LearnShell bleed sale={sale}>
             <JsonLd data={structuredData} />
             <div className={styles.page}>
                 <Hero

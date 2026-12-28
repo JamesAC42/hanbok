@@ -11,6 +11,7 @@ import PromoVideo from '@/components/landing/PromoVideo';
 import SignedInRedirect from '@/components/landing/SignedInRedirect';
 import { Cast, SpeakSpotlight, NewFeatures } from '@/components/landing/Showcase';
 import { apiGet, JsonLd } from '@/lib/seo';
+import { getSaleOffer } from '@/lib/saleOffer';
 import { HOME_DESCRIPTION, homeJsonLd } from '@/lib/structuredData';
 import { REVIEWS } from '@/lib/reviews';
 import { FREE_WEEKLY } from '@/lib/freePlan';
@@ -96,9 +97,10 @@ const youtubeId = (url) => (typeof url === 'string' && url.match(/(?:youtu\.be\/
 const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : null);
 
 export default async function Home() {
-    const [statsRes, lyricsRes] = await Promise.all([
+    const [statsRes, lyricsRes, saleOffer] = await Promise.all([
         apiGet('/api/stats', { revalidate }),
         apiGet('/api/lyrics', { revalidate }),
+        getSaleOffer(revalidate),
     ]);
     const stats = statsRes?.success ? statsRes.stats : null;
     const songs = (lyricsRes?.lyrics || [])
@@ -114,7 +116,7 @@ export default async function Home() {
     ];
 
     return (
-        <ContentPage>
+        <ContentPage sale={saleOffer}>
             <SignedInRedirect />
             <JsonLd data={homeJsonLd(FAQ)} />
 

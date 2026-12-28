@@ -109,3 +109,25 @@ test('a scheduled sale shows only from its start until its coupon ends', async (
     fresh();
     assert.strictEqual((await getLifetimeOffer(deps, e, Date.parse('2027-01-04T00:00:00Z'))).sale, null);
 });
+
+test('staging preview offer: parsed from LIFETIME_PREVIEW and gone after its end', () => {
+    const { previewLifetimeOffer } = require('../utils/lifetime');
+    const e = { LIFETIME_PREVIEW: '199|149|2027-01-03T05:59:00Z|New Year sale' };
+    const before = Date.parse('2026-12-30T00:00:00Z');
+    const offer = previewLifetimeOffer(e, before);
+    assert.strictEqual(offer.amount, 199);
+    assert.strictEqual(offer.sale.price, 149);
+    assert.strictEqual(offer.sale.amountOff, 50);
+    assert.strictEqual(offer.sale.endsAt, '2027-01-03T05:59:00.000Z');
+    assert.strictEqual(offer.sale.name, 'New Year sale');
+    assert.strictEqual(previewLifetimeOffer(e, Date.parse('2027-01-03T06:00:00Z')), null);
+    assert.strictEqual(previewLifetimeOffer({}, before), null);
+    assert.strictEqual(previewLifetimeOffer({ LIFETIME_PREVIEW: '149|199|2027-01-03T05:59:00Z' }, before), null);
+});
+
+test('the staging preview is never in the production flags', () => {
+    const fs = require('node:fs');
+    const path = require('node:path');
+    const prod = fs.readFileSync(path.join(__dirname, '../config/flags.production.env'), 'utf8');
+    assert.doesNotMatch(prod, /^LIFETIME_PREVIEW=/m);
+});
