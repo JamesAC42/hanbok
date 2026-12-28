@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { captureAttribution, trackEmailClick } from '@/lib/analytics';
 import Interstitials from '@/components/interstitials/Interstitials';
@@ -18,17 +18,37 @@ import OnboardingHost from '@/components/onboarding/OnboardingHost';
 import { usePlayStoreApp } from '@/lib/pwa';
 import { useIsOnPage } from '@/lib/publicHeader';
 
+// Plain useLayoutEffect warns while the server draws the page.
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+
 function ClientLayoutWrapper({ children }) {
   const pathname = usePathname() || '';
-  // Content URLs never mount the strips. On app pages they sit in a fixed
-  // stack, so a late offer still cannot push the page down. On pages with the
-  // public header the stack joins the page flow above the header, because a
-  // fixed strip there covered the logo, the nav and the menu button.
+  // Content URLs never mount the strips. On app pages they sit in a stack
+  // pinned to the top, and the app shell starts below it (--promo-h). On pages
+  // with the public header the stack joins the page flow above the header.
+  // Either way a strip never covers the logo, the nav or the menu button.
   // Nothing is sold inside the Google Play app (Play billing rules), so the
   // sale and trial strips and the checkout resumer stay off there.
   const playApp = usePlayStoreApp();
   const showPromos = !isIndexableContentPath(pathname) && !playApp;
   const publicHeader = useIsOnPage('header');
+
+  // The pinned stack's height, for everything that has to start below it.
+  const stackRef = useRef(null);
+  const pinned = showPromos && !publicHeader;
+  useIsomorphicLayoutEffect(() => {
+    const stack = stackRef.current;
+    if (!pinned || !stack) return undefined;
+    const root = document.documentElement;
+    const measure = () => root.style.setProperty('--promo-h', `${stack.offsetHeight}px`);
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(stack);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty('--promo-h');
+    };
+  }, [pinned]);
 
   useEffect(() => {
     captureAttribution();
@@ -44,7 +64,7 @@ function ClientLayoutWrapper({ children }) {
   return (
     <>
       {showPromos && (
-        <div className={`${styles.stack} ${publicHeader ? styles.stackInFlow : ''}`}>
+        <div ref={stackRef} className={`${styles.stack} ${publicHeader ? styles.stackInFlow : ''}`}>
           {/* "Your last payment didn't go through" for a payer whose charge failed */}
           <PaymentFailedBanner />
           {/* "Plus trial: 3 days left" strip for no-card trial users */}

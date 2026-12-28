@@ -16,6 +16,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   position: relative;
+  // Room for the fixed promo strips (components/ClientLayoutWrapper), so they
+  // never sit on the page. Full-height boxes take the same amount off.
+  padding-top: var(--promo-h, 0px);
 }
 
 html,
