@@ -1,5 +1,6 @@
 const { getDb } = require('../../database');
 const { ObjectId } = require('mongodb');
+const { invalidateLyricsCache, invalidateLyricsMatching } = require('../../utils/lyricsCache');
 
 // Admin email with permission to manage lyrics
 const ADMIN_EMAILS = require('../../lib/adminEmails');
@@ -197,6 +198,9 @@ async function updateLyrics(req, res) {
       return res.status(409).json(duplicateSong(clash));
     }
     
+    // The page cache is keyed by the slug, which this edit can change.
+    const before = await db.collection('lyrics').findOne({ _id: new ObjectId(lyricId) }, { projection: { lyricId: 1 } });
+
     const updateResult = await db.collection('lyrics').updateOne(
       { _id: new ObjectId(lyricId) },
       {
@@ -221,6 +225,9 @@ async function updateLyrics(req, res) {
         message: 'Lyric not found'
       });
     }
+
+    await invalidateLyricsCache(before && before.lyricId);
+    if (newLyricId !== (before && before.lyricId)) await invalidateLyricsCache(newLyricId);
     
     return res.status(200).json({
       success: true,
@@ -274,6 +281,7 @@ async function deleteLyrics(req, res) {
     
     // Delete the view count record
     await db.collection('lyric_views').deleteOne({ lyricId: lyric.lyricId });
+    await invalidateLyricsCache(lyric.lyricId);
     
     return res.status(200).json({
       success: true,
@@ -327,6 +335,9 @@ async function togglePublished(req, res) {
         message: 'Lyric not found'
       });
     }
+
+    // Cached pages carry the published flag the page checks.
+    await invalidateLyricsMatching(db, { lyricId });
     
     return res.status(200).json({
       success: true,

@@ -9,6 +9,7 @@ const { generateSpeech } = require('../elevenlabs/generateSpeech');
 const { getJapaneseTextToRead } = require('../utils/sentenceAudio');
 
 const { redisClientOptions } = require('../lib/redisConfig');
+const { invalidateLyricsCache } = require('../utils/lyricsCache');
 
 // Create a Redis client to be reused
 let redisClient = null;
@@ -252,6 +253,8 @@ async function processLyricAnalysis(job) {
     
     // Insert the lyrics analysis document
     await db.collection('lyrics_analysis').insertOne(analysisEntry);
+    // The song page may be cached without its analysis.
+    await invalidateLyricsCache(lyric.lyricId);
     
     // Mark job as complete in Redis
     await storeProgress(clientId, {

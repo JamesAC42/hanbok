@@ -25,8 +25,22 @@ export async function apiGet(path, { revalidate = 0, timeoutMs = 0 } = {}) {
 // One fetch per request even though generateMetadata and the page both ask.
 // Cached for a few minutes. This GET does not increment lyric_views; the
 // page records the view with POST /api/lyrics/:lyricId/view after paint.
+//
+// Null only when the API says the song doesn't exist (404), so the page can
+// 404. Any other failure (API busy, timed out or down) throws instead, and
+// Next serves its error page: search engines retry an error later, while a
+// 404 can drop the song from the index. Next doesn't cache non-200 answers.
 export const getPublicLyric = cache(async (lyricId) => {
-    const data = await apiGet(`/api/lyrics/${encodeURIComponent(lyricId)}?language=en`, { revalidate: 300 });
+    const path = `/api/lyrics/${encodeURIComponent(lyricId)}?language=en`;
+    let res;
+    try {
+        res = await fetch(`${apiInternalUrl()}${path}`, { next: { revalidate: 300 } });
+    } catch (err) {
+        throw new Error(`Lyric API unreachable for ${path}: ${err.message}`);
+    }
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`Lyric API answered ${res.status} for ${path}`);
+    const data = await res.json();
     return data?.success && data.lyric?.published ? data.lyric : null;
 });
 
