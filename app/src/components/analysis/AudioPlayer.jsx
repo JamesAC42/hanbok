@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 import { MaterialSymbolsPlayArrowRounded } from '@/components/icons/Play';
 import { MaterialSymbolsPause } from '@/components/icons/Pause';
@@ -14,6 +14,7 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import Link from 'next/link';
 import Mascot from '@/components/Mascot';
 import { prefersSlow, setPrefersSlow } from '@/lib/audioSpeed';
+import { setClip } from '@/lib/audioClip';
 import { track } from '@/lib/analytics';
 
 const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyric }) => {
@@ -24,7 +25,9 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
 
     const [loadingAudio, setLoadingAudio] = useState(false);
     const [loadingSlowAudio, setLoadingSlowAudio] = useState(false);
-    const [isRefreshing, setIsRefreshing] = useState(false);
+    // While new links are on their way (busy), and for 2 seconds after, so a
+    // clip that keeps failing doesn't ask again and again
+    const refresh = useRef({ busy: false, paused: null });
 
     const [voices, setVoices] = useState({});
     const [playbackMode, setPlaybackMode] = useState('normal');
@@ -42,6 +45,8 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
     }, [user?.userId]);
 
     const [showPopup, setShowPopup] = useState(false);
+    // Listen was tapped before its clip was there: play once it arrives
+    const playWhenReady = useRef(false);
 
     const [audioRefs] = useState({
       voice1: typeof Audio !== 'undefined' ? new Audio() : null,
@@ -63,6 +68,7 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
       setShowPopup(false);
       setPopupType(null);
       setAutoRequested(false);
+      playWhenReady.current = false;
     }, [sentenceId]);
 
     const isSlowMode = playbackMode === 'slow';
@@ -83,7 +89,7 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
       }
 
       if (isSlowMode && !hasSlowAudio) {
-        refreshAudioUrls('slow');
+        refreshAudioUrls('slow', { thenPlay: true });
         return;
       }
 
@@ -99,26 +105,35 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
         setIsPlaying(false);
       } else {
         inactiveAudio?.pause();
-        if (activeAudio) {
-          activeAudio.play()
-            .catch(error => {
-              setIsPlaying(false);
-              // Check if the error is due to an expired URL (NotSupportedError or network error)
-              if (error.name === 'NotSupportedError' || error.name === 'NetworkError') {
-                refreshAudioUrls(playbackMode);
-              }
-            });
-          setIsPlaying(true);
-        }
+        startPlaying(activeAudio);
       }
     };
 
-    const refreshAudioUrls = (variant = playbackMode) => {
+    const startPlaying = (audio) => {
+      if (!audio) return;
+      setIsPlaying(true);
+      audio.play().catch(error => {
+        // Replaced by another play or pause: whatever did that set the button
+        if (error.name === 'AbortError') return;
+        setIsPlaying(false);
+        // Check if the error is due to an expired URL (NotSupportedError or network error)
+        if (error.name === 'NotSupportedError' || error.name === 'NetworkError') {
+          refreshAudioUrls(playbackMode, { thenPlay: true });
+        }
+      });
+    };
+
+    const refreshAudioUrls = (variant = playbackMode, { thenPlay = false } = {}) => {
       const id = sentenceId;
       const isSlowRequest = variant === 'slow';
-      if (!id || isRefreshing || loadingAudio || loadingSlowAudio) return;
+      if (refresh.current.busy) {
+        if (thenPlay) playWhenReady.current = true;
+        return true;
+      }
+      if (!id || refresh.current.paused === variant || loadingAudio || loadingSlowAudio) return false;
       
-      setIsRefreshing(true);
+      refresh.current = { busy: true, paused: null };
+      playWhenReady.current = thenPlay;
       if (isSlowRequest) {
         setLoadingSlowAudio(true);
       } else {
@@ -139,6 +154,8 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
         data: await response.json()
       }))
       .then(({ ok, data }) => {
+        if (!ok) playWhenReady.current = false;
+
         if (!ok && data?.code === 'SLOW_AUDIO_LOGIN_REQUIRED') {
           setAudioErrorCode(data.code);
           setPopupType('slow-login');
@@ -178,12 +195,11 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
             })
           }));
           
-          // Don't automatically play after refreshing URLs
-          setIsPlaying(false);
         } else {
           // No valid URLs: the stored audio files are gone, so make new ones
           console.log('No valid URLs returned, keys have been cleared on the server');
           if (!isSlowRequest) setAudioGone(true);
+          else playWhenReady.current = false;
           setVoices(prev => ({
             ...prev,
             ...(isSlowRequest ? {
@@ -198,6 +214,7 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
         }
       })
       .catch(() => {
+        playWhenReady.current = false;
         setIsPlaying(false);
       })
       .finally(() => {
@@ -207,10 +224,12 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
           setLoadingAudio(false);
         }
         // Reset the refreshing flag after a delay to prevent rapid consecutive calls
+        refresh.current = { busy: false, paused: variant };
         setTimeout(() => {
-          setIsRefreshing(false);
+          if (refresh.current.paused === variant) refresh.current.paused = null;
         }, 2000);
       });
+      return true;
     };
   
     const shouldLock = () => {
@@ -278,10 +297,12 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
         } else {
           setAudioErrorCode('GENERATION_FAILED');
         }
+        playWhenReady.current = false;
         return false;
       } catch (error) {
         console.error('Error generating audio', error);
         setAudioErrorCode('GENERATION_FAILED');
+        playWhenReady.current = false;
         return false;
       } finally {
         setLoadingAudio(false);
@@ -338,6 +359,7 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
       audioRefs.voice2?.pause();
       setIsPlaying(false);
 
+      playWhenReady.current = false;
       setPrefersSlow(!isSlowMode);
       track('audio_speed', { slow: isSlowMode ? 0 : 1, where: 'breakdown' });
       if (isSlowMode) {
@@ -356,29 +378,32 @@ const AudioPlayer = ({ sentenceId, voice1, voice2, voice1Slow, voice2Slow, isLyr
       setIsPlaying(false);
     }, [playbackMode]);
 
+    // Runs only when the clips change. It used to run on every loading flag
+    // too, which set the same link again and cut off a clip mid-sentence.
     useEffect(() => {
       const activeVoices = getActiveVoices();
-      if (activeVoices.voice1) {
-        audioRefs.voice1.src = `${activeVoices.voice1}`;
-        
-        // Add error event listener to detect expired URLs when loading
-        audioRefs.voice1.onerror = () => {
-          if (!isRefreshing && !loadingAudio && !loadingSlowAudio) {
-            refreshAudioUrls(playbackMode);
-          }
-        };
+      const active = activeSpeaker === 1 ? 'voice1' : 'voice2';
+      const swapped = {
+        voice1: setClip(audioRefs.voice1, activeVoices.voice1),
+        voice2: setClip(audioRefs.voice2, activeVoices.voice2)
+      };
+      if (!activeVoices[active]) return;
+      if (playWhenReady.current || (isPlaying && swapped[active])) {
+        playWhenReady.current = false;
+        startPlaying(audioRefs[active]);
       }
-      if (activeVoices.voice2) {
-        audioRefs.voice2.src = `${activeVoices.voice2}`;
-        
-        // Add error event listener to detect expired URLs when loading
-        audioRefs.voice2.onerror = () => {
-          if (!isRefreshing && !loadingAudio && !loadingSlowAudio) {
-            refreshAudioUrls(playbackMode);
-          }
+    }, [voices, playbackMode]);
+
+    // A clip that won't load usually has an expired link: get a new one. Set
+    // on every render so the handlers see the current speed and speaker.
+    useEffect(() => {
+      ['voice1', 'voice2'].forEach((voice, index) => {
+        if (!audioRefs[voice]) return;
+        audioRefs[voice].onerror = () => {
+          if (!refreshAudioUrls(playbackMode) && activeSpeaker === index + 1) setIsPlaying(false);
         };
-      }
-    }, [voices, playbackMode, loadingAudio, loadingSlowAudio, isRefreshing]);
+      });
+    });
   
     useEffect(() => {
       const handleAudioEnded = () => {
