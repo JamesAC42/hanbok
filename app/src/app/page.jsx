@@ -13,8 +13,8 @@ import { Cast, SpeakSpotlight, NewFeatures } from '@/components/landing/Showcase
 import { apiGet, JsonLd } from '@/lib/seo';
 import { getSaleOffer } from '@/lib/saleOffer';
 import { HOME_DESCRIPTION, homeJsonLd } from '@/lib/structuredData';
-import { HERO_REVIEW, redditProfile } from '@/lib/reviews';
-import { Reviews, RedditIcon } from '@/components/adlanding/LandingParts';
+import { HERO_REVIEW, ONE_SITE_REVIEW, OWN_INTERESTS_REVIEW, PAID_REVIEW, redditProfile } from '@/lib/reviews';
+import { ProofNote, Reviews, RedditIcon } from '@/components/adlanding/LandingParts';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 import { PLAN_PRICES, BASIC_FOR_SALE, formatPrice, perMonthPrice } from '@/lib/plans';
 
@@ -104,7 +104,8 @@ const fmt = (n) => (typeof n === 'number' ? n.toLocaleString('en-US') : null);
 // Null for a count that didn't load or is too small to say out loud.
 const atLeast = (n, step) => (typeof n === 'number' && n >= step ? `${(Math.floor(n / step) * step).toLocaleString('en-US')}+` : null);
 
-// Initials of real reviewers (lib/reviews.js), for the little row of faces.
+// Initials of real reviewers (lib/reviews.js), for the little row of faces:
+// Brief_Brush_8680, Toni, Ashton, Kiolvor and Sergio.
 const FACES = [
     { letter: 'B', tone: 'read' },
     { letter: 'T', tone: 'und' },
@@ -112,6 +113,12 @@ const FACES = [
     { letter: 'K', tone: 'rev' },
     { letter: 'S', tone: 'purple' },
 ];
+
+const Faces = () => (
+    <span className={styles.heroFaces} aria-hidden="true">
+        {FACES.map((f) => <i key={f.letter} className={styles[`face_${f.tone}`]}>{f.letter}</i>)}
+    </span>
+);
 
 // Right under the paste box, so trust is on the first screen: how many
 // learners use Hanbok (live count) and one real review, linked to its author.
@@ -122,9 +129,7 @@ function HeroProof({ stats }) {
         <div className={styles.heroProof}>
             {learners && (
                 <div className={styles.heroProofRow}>
-                    <span className={styles.heroFaces} aria-hidden="true">
-                        {FACES.map((f) => <i key={f.letter} className={styles[`face_${f.tone}`]}>{f.letter}</i>)}
-                    </span>
+                    <Faces />
                     <p className={styles.heroProofCount}>
                         <strong>{learners} learners</strong>
                         {sentences && <> · <strong>{sentences}</strong> sentences broken down</>}
@@ -152,6 +157,9 @@ export default async function Home() {
         .slice()
         .sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0))
         .slice(0, 6);
+    const learners = atLeast(stats?.totalUsers, 100);
+    const wordsSaved = atLeast(stats?.totalWords, 100);
+    const songViews = atLeast((lyricsRes?.lyrics || []).reduce((sum, song) => sum + (song.viewCount || 0), 0), 1000);
     // Only real numbers: an item whose count didn't load is left out.
     const PROOF = [
         { value: fmt(stats?.totalSentences), label: 'sentences broken down' },
@@ -226,6 +234,10 @@ export default async function Home() {
                             </li>
                         ))}
                     </ol>
+                    <ProofNote
+                        review={OWN_INTERESTS_REVIEW}
+                        stat={wordsSaved && { value: wordsSaved, label: 'words saved to flashcards' }}
+                    />
                     <PromoVideo />
                 </section>
 
@@ -275,6 +287,7 @@ export default async function Home() {
                             </article>
                         ))}
                     </div>
+                    <ProofNote review={ONE_SITE_REVIEW} />
                 </section>
 
                 {/* ---------- Songs ---------- */}
@@ -285,6 +298,7 @@ export default async function Home() {
                                 <span className={styles.kicker}>Learn with music</span>
                                 <h2>Study the songs you already love</h2>
                                 <p>Every line translated and broken down, so you know exactly what you&apos;re singing.</p>
+                                {songViews && <p className={styles.songViews}>Song pages opened <strong>{songViews}</strong> times</p>}
                             </header>
                             <Mascot pose="speak" size={110} label="Kkachi singing" className={styles.songsMascot} />
                         </div>
@@ -348,6 +362,7 @@ export default async function Home() {
                             <span className={styles.planTrial}>Free for your first 7 days. Or {formatPrice(PLAN_PRICES.plus.yearly)} a year.</span>
                         </div>
                     </div>
+                    <ProofNote review={PAID_REVIEW} />
                     <div className={styles.center}>
                         <Link href="/pricing" className={styles.ghostButton}>Compare plans</Link>
                     </div>
@@ -378,6 +393,12 @@ export default async function Home() {
                     <h2>Your first sentence is one paste away.</h2>
                     <p>No account, no credit card. Paste something you want to read and see what happens.</p>
                     <Link href="/analyze" className={styles.bigButton} data-cta="footer">Start reading for free</Link>
+                    {learners && (
+                        <div className={styles.finalProof}>
+                            <Faces />
+                            <p>Join <strong>{learners} learners</strong></p>
+                        </div>
+                    )}
                 </section>
             </main>
             <Footer />

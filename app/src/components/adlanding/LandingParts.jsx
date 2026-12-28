@@ -154,11 +154,39 @@ function Who({ r, i }) {
             <i className={styles[`av_${TONES[i % TONES.length]}`]} aria-hidden="true">{letter}</i>
             <span>
                 <b>{r.name}</b>
-                {r.source === 'reddit'
-                    ? <a href={redditProfile(r.name)} target="_blank" rel="noopener noreferrer nofollow" className={styles.whoSource}><RedditIcon /> on Reddit</a>
-                    : <small className={styles.whoSource}>Hanbok learner</small>}
+                <Source r={r} className={styles.whoSource} />
             </span>
         </span>
+    );
+}
+
+// Where a review came from, linked when it was posted in public so anyone can
+// check it: the reviewer's Reddit profile, or the site's feedback page.
+export function Source({ r, className, named = false }) {
+    const who = named ? <>{r.name.replace('/u/', 'u/')} </> : null;
+    const note = r.translated ? `, translated from ${r.translated}` : '';
+    if (r.source === 'reddit') {
+        return <a href={redditProfile(r.name)} target="_blank" rel="noopener noreferrer nofollow" className={className}><RedditIcon /> {who}on Reddit</a>;
+    }
+    if (r.source === 'feedback') {
+        return <Link href="/feedback" className={className}>{who}on our feedback page{note}</Link>;
+    }
+    return <small className={className}>{named ? `${r.name}, ` : ''}Hanbok learner</small>;
+}
+
+// One real review next to the part of a page it backs up, with an optional
+// live number above it. Used down the home page.
+export function ProofNote({ review, stat, className = '' }) {
+    const letter = review.name.replace('/u/', '').charAt(0).toUpperCase();
+    return (
+        <figure className={`${styles.proofNote} ${className}`}>
+            {stat && <p className={styles.proofNoteStat}><strong>{stat.value}</strong> {stat.label}</p>}
+            <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
+            <figcaption>
+                <i aria-hidden="true">{letter}</i>
+                <Source r={review} named />
+            </figcaption>
+        </figure>
     );
 }
 

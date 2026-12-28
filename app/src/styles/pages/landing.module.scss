@@ -809,6 +809,10 @@
   .sectionHead { margin-bottom: 2.5rem; }
 }
 
+.songViews {
+  strong { color: var(--foreground); font-weight: 800; }
+}
+
 .songsMascot {
   position: absolute;
   right: 2rem;
@@ -1086,6 +1090,16 @@
   padding: 1.1rem 2rem;
   box-shadow: 0 6px 0 rgba(0, 0, 0, .25);
   &:active { box-shadow: 0 0 0 rgba(0, 0, 0, .25); }
+}
+
+.finalProof {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  margin-top: 1.8rem;
+  p { margin: 0; font-family: var(--font-display); font-size: 1rem; opacity: 1; }
+  strong { font-weight: 800; }
 }
 
 .heroCopy { min-width: 0; }

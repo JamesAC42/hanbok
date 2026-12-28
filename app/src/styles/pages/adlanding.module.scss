@@ -1458,6 +1458,77 @@ $wide: 900px;
 
 a.whoSource:hover { text-decoration: underline; }
 
+/* One real review beside the section it backs up (home page). */
+.proofNote {
+    max-width: 44rem;
+    margin: 2.2rem auto 0;
+    text-align: center;
+
+    blockquote {
+        margin: 0;
+        font-size: 1.12rem;
+        font-weight: 600;
+        font-style: italic;
+        line-height: 1.5;
+        color: var(--foreground);
+        text-wrap: balance;
+    }
+
+    figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .55rem;
+        margin-top: .7rem;
+        font-size: .9rem;
+        font-weight: 700;
+        color: var(--bp-ink2);
+
+        > i {
+            display: grid;
+            place-items: center;
+            flex: 0 0 auto;
+            width: 1.9rem;
+            height: 1.9rem;
+            border-radius: 50%;
+            background: var(--bp-read);
+            color: #fff;
+            font-family: var(--font-display);
+            font-size: .85rem;
+            font-style: normal;
+            font-weight: 800;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            gap: .3rem;
+            color: var(--bp-read);
+            text-decoration: none;
+
+            &:hover { text-decoration: underline; }
+        }
+
+        small { font-size: inherit; }
+    }
+
+    @media (max-width: 600px) {
+        margin-top: 1.8rem;
+
+        blockquote { font-size: 1.02rem; }
+    }
+}
+
+.proofNoteStat {
+    margin: 0 0 .6rem;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+
+    strong { color: var(--foreground); font-weight: 800; }
+}
+
 .reviewsMore {
     text-align: center;
     margin: 1.2rem auto 0;
