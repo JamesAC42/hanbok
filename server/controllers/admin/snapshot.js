@@ -523,7 +523,7 @@ const buildOnboarding = async (db, now = new Date()) => {
     };
 };
 
-// What new accounts did in their first 24 hours, split by whether they came
+// What new accounts did on their sign-up day, split by whether they came
 // back on days 1 to 7 (a breakdown, saved word or review on a later UTC day,
 // the same test as onboarding.returned). Accounts made 1 to 45 days ago;
 // fullWeek only counts those whose first 7 days are over. Every bucket is
@@ -556,10 +556,13 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
     const P = byUser(speak, 'startedAt');
     const T = byUser(tutor, 'dateCreated');
     const get = (map, u) => map.get(u.userId) || [];
-    // First 24 hours, plus the hour before sign-up for breakdowns made signed out and claimed
+    // Day one = the rest of the sign-up day (UTC), plus the hour before sign-up for
+    // breakdowns made signed out and claimed. It stops where "came back" starts
+    // (a later UTC day), so a return the next morning never counts as a day-one habit.
     const first = (map, u) => {
         const c = new Date(u.dateCreated).getTime();
-        return get(map, u).filter((x) => x.t >= c - HOUR && x.t < c + 24 * HOUR);
+        const end = (utcDay(u.dateCreated) + 1) * DAY;
+        return get(map, u).filter((x) => x.t >= c - HOUR && x.t < end);
     };
     const comeback = (u) => {
         const d0 = utcDay(u.dateCreated);
@@ -768,7 +771,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         emails,
         // First-run questions: answered/skipped, picks, morning email, came back on a later day.
         onboarding,
-        // First 24 hours of new accounts (last 45 days), split by whether they came back in week 1.
+        // What new accounts (last 45 days) did on their sign-up day, split by whether they came back in week 1.
         firstDay,
         // Compose (writing practice): use, the plan limits in force, and what happens at the limit.
         compose: {

@@ -240,12 +240,13 @@ test('event breakdown finds a rare event below the top of Umami\'s ranked list',
     }
 });
 
-test('firstDay: first-24-hour habits split by whether the account came back in week 1', () => {
+test('firstDay: sign-up-day habits split by whether the account came back in week 1', () => {
     const { firstDayFrom } = require('../controllers/admin/snapshot');
     const now = new Date('2026-12-28T12:00:00Z');
     const H = 60 * 60 * 1000;
     const D = 24 * H;
-    const made = (daysAgo) => new Date(now.getTime() - daysAgo * D);
+    // Sign-ups at 08:00 UTC, so day one runs 16 more hours
+    const made = (daysAgo) => new Date(now.getTime() - daysAgo * D - 4 * H);
     const users = [
         // came back: 2 breakdowns and a saved word on day 0, a review 2 days later
         { userId: 1, dateCreated: made(10), googleId: 'g', onboarding: { state: 'done', morningEmail: true }, attribution: { utm_source: 'meta', landingPath: '/phrases/yeobo' } },
@@ -295,4 +296,18 @@ test('firstDay: first-24-hour habits split by whether the account came back in w
     assert.strictEqual(out.fullWeek.cameBack, 1);
     // No ids or text anywhere in the output
     assert.ok(!/userId|"text"/.test(JSON.stringify(out)));
+
+    // A return the next morning (within 24 hours, but a later UTC day) is not a day-one habit
+    const late = { userId: 9, dateCreated: new Date('2026-12-20T22:00:00Z') };
+    const next = firstDayFrom({
+        users: [late],
+        sentences: [
+            { userId: 9, dateCreated: new Date('2026-12-20T22:05:00Z'), originalLanguage: 'ko' },
+            { userId: 9, dateCreated: new Date('2026-12-21T09:00:00Z'), originalLanguage: 'ko' },
+        ],
+        words: [], reviews: [], compose: [], speak: [], tutor: [], now,
+    });
+    assert.strictEqual(next.all.cameBack, 1);
+    assert.deepStrictEqual(next.all.byFirstDay.breakdowns, { 1: { users: 1, cameBack: 1 } });
+    assert.deepStrictEqual(next.all.byFirstDay.sessions, { 1: { users: 1, cameBack: 1 } });
 });
