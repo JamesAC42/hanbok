@@ -13,7 +13,7 @@ import { Cast, SpeakSpotlight, NewFeatures } from '@/components/landing/Showcase
 import { apiGet, JsonLd } from '@/lib/seo';
 import { getSaleOffer } from '@/lib/saleOffer';
 import { HOME_DESCRIPTION, homeJsonLd } from '@/lib/structuredData';
-import { HERO_REVIEW, ONE_SITE_REVIEW, OWN_INTERESTS_REVIEW, PAID_REVIEW, redditProfile } from '@/lib/reviews';
+import { ASHTON_REVIEW, HERO_REVIEW, ONE_SITE_REVIEW, OWN_INTERESTS_REVIEW, redditProfile } from '@/lib/reviews';
 import { ProofNote, Reviews, RedditIcon } from '@/components/adlanding/LandingParts';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 import { PLAN_PRICES, BASIC_FOR_SALE, formatPrice, perMonthPrice } from '@/lib/plans';
@@ -362,7 +362,7 @@ export default async function Home() {
                             <span className={styles.planTrial}>Free for your first 7 days. Or {formatPrice(PLAN_PRICES.plus.yearly)} a year.</span>
                         </div>
                     </div>
-                    <ProofNote review={PAID_REVIEW} />
+                    <ProofNote review={ASHTON_REVIEW} />
                     <div className={styles.center}>
                         <Link href="/pricing" className={styles.ghostButton}>Compare plans</Link>
                     </div>
