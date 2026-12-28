@@ -160,13 +160,8 @@ app.post('/api/gumroad/ping/:key', express.raw({ type: () => true, limit: '64kb'
 
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true }));
-app.use((req, res, next) => {
-  res.setTimeout(300000, () => {
-    console.log('Request has timed out.');
-    res.status(408).send('Request has timed out.');
-  });
-  next();
-});
+// 5 minutes for most requests, 30 seconds for quick public reads (lib/requestTimeout.js)
+app.use(require('./lib/requestTimeout').requestTimeoutMiddleware);
 app.use(
   session({
     store: redisStore,

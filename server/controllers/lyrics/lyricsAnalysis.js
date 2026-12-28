@@ -2,6 +2,14 @@ const { getDb } = require('../../database');
 const { withoutOldVoiceAudio } = require('../../utils/sentenceAudio');
 const { isAdmin } = require('./adminLyrics');
 const { ObjectId } = require('mongodb');
+const { invalidateLyricsCache, invalidateLyricsMatching } = require('../../utils/lyricsCache');
+
+// lyrics_analysis.lyricId holds the song's _id as a string.
+const invalidateSongOfAnalysis = (db, analysis) => (
+  analysis && ObjectId.isValid(analysis.lyricId)
+    ? invalidateLyricsMatching(db, { _id: new ObjectId(analysis.lyricId) })
+    : Promise.resolve()
+);
 
 // Initialize lyrics analysis (admin only)
 async function initializeAnalysis(req, res) {
@@ -69,6 +77,7 @@ async function initializeAnalysis(req, res) {
     };
     
     await db.collection('lyrics_analysis').insertOne(newAnalysis);
+    await invalidateLyricsCache(lyric.lyricId);
     
     return res.status(201).json({
       success: true,
@@ -123,6 +132,8 @@ async function updateAnalysis(req, res) {
       { $set: updateFields },
       { returnDocument: 'after' }
     );
+    // Driver 6 returns the document itself; older drivers wrap it in .value.
+    await invalidateSongOfAnalysis(db, (result && result.value) || result);
     
     if (!result.value) {
       return res.status(404).json({
@@ -219,6 +230,7 @@ async function deleteAnalysis(req, res) {
         message: 'Failed to delete analysis'
       });
     }
+    await invalidateSongOfAnalysis(db, analysis);
     
     // Update the lyric to reflect that it no longer has analysis
     await db.collection('lyrics').updateOne(

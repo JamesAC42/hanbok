@@ -1,5 +1,5 @@
 const { getDb } = require('../../database');
-const { getCachedLyricsData, cacheLyricsData } = require('../../utils/lyricsCache');
+const { getCachedLyricsData, cacheLyricsData, isCachedLanguage } = require('../../utils/lyricsCache');
 const {isAdmin} = require("./adminLyrics");
 
 // Get all published lyrics
@@ -96,7 +96,9 @@ async function getPublishedLyrics(req, res) {
 async function getPublishedLyric(req, res) {
   try {
     const lyricId = req.params.lyricId;
-    const language = req.query.language || 'en'; // Default to English if not specified
+    // English unless a supported language is asked for. Any other value would
+    // make its own cache entry and a fresh MongoDB read on every request.
+    const language = isCachedLanguage(req.query.language) ? req.query.language : 'en';
     
     const db = getDb();
     
