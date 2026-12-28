@@ -76,7 +76,10 @@ export function useLifetimeSale({ initial = null, where, enabled = true } = {}) 
     const left = sale?.endsAt && now ? countdownLabel(sale.endsAt, now) : null;
     // Before mount there's no clock yet, so the sale counts as running.
     const over = !!sale?.endsAt && now !== null && !left;
+    // A failed payment comes first: only the "Update card" strip shows then
+    // (components/PaymentFailedBanner), even after it's closed for the day.
     const show = enabled && !!sale && !lifetime.owned && !user?.lifetime && !user?.plusTrialEndsAt
+        && !user?.paymentFailed
         && !over && !hidden && !HIDDEN_ON.test(pathname)
         && !isIndexableContentPath(pathname) && !isPrivatePath(pathname);
 
