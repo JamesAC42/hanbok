@@ -1,0 +1,40 @@
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    transform: translateX(-50%);
+    // Above the sign-up wall, which is where many people press Google
+    z-index: 10000000;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    box-sizing: border-box;
+    padding: .8rem 1rem .8rem 1.1rem;
+    border-radius: 14px;
+    background: var(--foreground);
+    color: var(--background);
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.35;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .18);
+}
+
+.link {
+    color: inherit;
+    text-decoration: underline;
+    white-space: nowrap;
+}
+
+.close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.4rem;
+    line-height: 1;
+    min-width: 32px;
+    min-height: 32px;
+    cursor: pointer;
+    opacity: .7;
+}

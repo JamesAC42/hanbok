@@ -5,6 +5,7 @@ import { claimAnonSentences } from '@/lib/anonSentences';
 import { markNewSignup } from '@/lib/firstBreakdown';
 import { reportExtensionInstalled } from '@/lib/extension';
 import { saveAccountHint } from '@/lib/accountHint';
+import { requestGoogleLogin } from '@/lib/googleLogin';
 
 const AuthContext = createContext();
 
@@ -13,6 +14,8 @@ export function AuthProvider({ children }) {
     // user object now includes: tier (0 for free, 1 for basic, 2 for plus), 
     // remainingAudioGenerations (number), and remainingImageExtracts (number)
     const [loading, setLoading] = useState(true);
+    const [signInError, setSignInError] = useState(null); // shown by components/SignInError
+    const clearSignInError = useCallback(() => setSignInError(null), []);
 
     useEffect(() => {
         identifyUser(user);
@@ -102,30 +105,20 @@ export function AuthProvider({ children }) {
     const login = useCallback(async (userDataOrGoogleResponse) => {
         // If the parameter has a 'credential' property, it's a Google OAuth response
         if (userDataOrGoogleResponse.credential) {
-            try {
-                const loginResponse = await fetch('/api/login', { 
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        token: userDataOrGoogleResponse.credential,
-                        attribution: getAttribution()
-                    })
-                });
-                const data = await loginResponse.json();
-                console.log("Login response:", data);
-                if(data.success) {
-                    if (data.isNewUser) {
-                        // select_by says how: 'btn' = the Google button, 'user_1tap'/'auto' = one-tap
-                        track('signup', { method: 'google', via: userDataOrGoogleResponse.select_by || 'unknown' });
-                        markNewSignup();
-                    }
-                    setUser(data.user);
-                }
-            } catch (error) {
-                console.error('Error logging in with Google:', error);
+            setSignInError(null);
+            const via = userDataOrGoogleResponse.select_by || 'unknown';
+            const result = await requestGoogleLogin(userDataOrGoogleResponse.credential, getAttribution());
+            if (!result.ok) {
+                track('signin_failed', { method: 'google', status: String(result.status), via });
+                setSignInError(result.message);
+                return;
             }
+            if (result.data.isNewUser) {
+                // select_by says how: 'btn' = the Google button, 'user_1tap'/'auto' = one-tap
+                track('signup', { method: 'google', via });
+                markNewSignup();
+            }
+            setUser(result.data.user);
         } else {
             // Otherwise, it's user data from email/password login
             setUser(userDataOrGoogleResponse);
@@ -169,6 +162,8 @@ export function AuthProvider({ children }) {
     const value = {
         user,
         loading,
+        signInError,
+        clearSignInError,
         login,
         fetchSession,
         logout,

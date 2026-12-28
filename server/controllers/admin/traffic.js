@@ -200,6 +200,7 @@ const buildTraffic = async ({ days, tz, now = new Date(), pageLimit = 12, eventL
 // time buckets. Used by the metrics query endpoint for questions like "which
 // analyze_error reasons fired before and after a fix".
 const MAX_BUCKETS = 96;
+const BUCKETS_AT_ONCE = 6;
 // Umami's event list is ranked by count and cut at `limit`, so a short list
 // silently drops rare events (a click that happened once read as 0). Ask for
 // far more names than the site has, so the event we want is always in it.
@@ -215,9 +216,9 @@ const buildEventBreakdown = async ({ event, property, from, to, bucketHours }) =
         const end = Math.min(start + step, to.getTime());
         const range = { startAt: start, endAt: end };
         const [events, values] = await Promise.all([
-            optional(metric(c, range, ['event'], EVENT_LIST_LIMIT)),
+            metric(c, range, ['event'], EVENT_LIST_LIMIT),
             property
-                ? optional(umamiGet(`${site}/event-data/values`, { ...range, event, eventName: event, propertyName: property }, c))
+                ? umamiGet(`${site}/event-data/values`, { ...range, event, eventName: event, propertyName: property }, c)
                 : Promise.resolve(null),
         ]);
         const rows = Array.isArray(values) ? values : values?.data || [];
@@ -231,7 +232,13 @@ const buildEventBreakdown = async ({ event, property, from, to, bucketHours }) =
         };
     };
 
-    const buckets = await Promise.all(starts.map(bucket));
+    // A failed Umami call used to count as 0, which read as "nobody signed up".
+    // Now the whole query fails instead. A few buckets at a time, because
+    // asking for all of them at once is what made Umami drop calls.
+    const buckets = [];
+    for (let i = 0; i < starts.length; i += BUCKETS_AT_ONCE) {
+        buckets.push(...await Promise.all(starts.slice(i, i + BUCKETS_AT_ONCE).map(bucket)));
+    }
     const totals = new Map();
     for (const b of buckets) for (const v of b.values) totals.set(v.value, (totals.get(v.value) || 0) + v.count);
     return {
