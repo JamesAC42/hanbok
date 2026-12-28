@@ -18,6 +18,7 @@ const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { weeklySentenceQuota, quotaExceededMessage, anonWeeklySentences, carriedWeekSentences } = require('../../utils/sentenceQuota');
 const { isDailySentence } = require('../../utils/dailySentence');
 const { isStarterLine } = require('../../utils/onboarding');
+const { bonusOpenToday, useDailyBonus } = require('../../utils/dailyBonus');
 const { startTrialAtFirstBreakdown } = require('../../utils/autoTrial');
 
 const { extractTextFromImage } = require('../../llm/analyzeImage');
@@ -51,9 +52,10 @@ const checkRateLimits = async (req, db, { fromPage = false } = {}) => {
     const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
     const weekStartDate = getPreviousSunday();
     
+    let user = null;
     // Skip rate limiting for paid users
     if (userId !== null) {
-        const user = await db.collection('users').findOne({ userId });
+        user = await db.collection('users').findOne({ userId });
         
         // Skip rate limiting for paid users (tier > 0)
         if (user && user.tier > 0) {
@@ -153,7 +155,11 @@ const checkRateLimits = async (req, db, { fromPage = false } = {}) => {
     }
     
     // Check if user has exceeded the weekly quota
-    const hasQuota = rateLimitRecord.weekSentences < weeklySentenceQuota(identifierType, { fromPage });
+    const weeklyLeft = rateLimitRecord.weekSentences < weeklySentenceQuota(identifierType, { fromPage });
+    // Free accounts in the daily bonus half get one more on each new day of
+    // their first week (utils/dailyBonus); it is marked used once it goes through
+    const dailyBonus = !weeklyLeft && identifierType === 'userId' && bonusOpenToday(user);
+    const hasQuota = weeklyLeft || dailyBonus;
     
     // Signed-out visitors are asked to make a free account; free accounts to upgrade
     const message = hasQuota ? null : quotaExceededMessage(identifierType);
@@ -166,14 +172,24 @@ const checkRateLimits = async (req, db, { fromPage = false } = {}) => {
         hasQuota,
         message,
         pastLimit,
-        rateLimitRecord
+        rateLimitRecord,
+        ...(dailyBonus ? { usedDailyBonus: true } : {})
     };
 };
 
 // Update rate limits after successful sentence generation and check for new notifications
-const incrementRateLimitsAndCheckNotifications = async (identifier, identifierType, db, usedPurchasedAnalysis = false) => {
+const incrementRateLimitsAndCheckNotifications = async (identifier, identifierType, db, usedPurchasedAnalysis = false, usedDailyBonus = false) => {
     // If the user used a purchased analysis, don't increment rate limits
     if (usedPurchasedAnalysis) {
+        return null;
+    }
+
+    // Today's extra breakdown (utils/dailyBonus) doesn't count toward the week
+    if (usedDailyBonus) {
+        await db.collection('rate_limits').updateOne(
+            { identifier, identifierType },
+            { $inc: { totalSentences: 1 }, $set: { lastUpdated: new Date() } }
+        );
         return null;
     }
     
@@ -649,8 +665,10 @@ const submitSentence = async (req, res) => {
         if ((!user || user.tier === 0) && !freeDailySentence) {
             const identifier = userId !== null ? userId.toString() : (req.headers['x-forwarded-for'] || req.socket.remoteAddress);
             const identifierType = userId !== null ? 'userId' : 'ipAddress';
+            // Today's extra breakdown is used now that it went through (utils/dailyBonus)
+            if (rateLimitCheck.usedDailyBonus) await useDailyBonus(db, userId);
             // Increment counters and check for new notifications
-            notification = await incrementRateLimitsAndCheckNotifications(identifier, identifierType, db, rateLimitCheck.usedPurchasedAnalysis);
+            notification = await incrementRateLimitsAndCheckNotifications(identifier, identifierType, db, rateLimitCheck.usedPurchasedAnalysis, rateLimitCheck.usedDailyBonus);
         }
 
         // Include rate limit notification if applicable
@@ -725,3 +743,5 @@ const submitSentence = async (req, res) => {
 }
 
 module.exports = submitSentence;
+// For tests
+module.exports.checkRateLimits = checkRateLimits;

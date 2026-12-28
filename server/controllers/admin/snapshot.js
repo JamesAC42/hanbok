@@ -435,7 +435,7 @@ const buildOnboarding = async (db, now = new Date()) => {
     const since30 = new Date(now.getTime() - 30 * DAY);
     const users = await db.collection('users').find(
         { dateCreated: { $gte: since30 } },
-        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1, signupSheet: 1, hasUsedFreeTrial: 1, tier: 1 } },
+        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1, signupSheet: 1, dailyBonus: 1, dailyBonusUsed: 1, hasUsedFreeTrial: 1, tier: 1 } },
     ).toArray();
     const ids = users.map((u) => u.userId);
     const [sentences, words, reviews] = ids.length === 0 ? [[], [], []] : await Promise.all([
@@ -501,6 +501,22 @@ const buildOnboarding = async (db, now = new Date()) => {
                 fullWeek: count(group.filter((u) => week.includes(u))),
             };
         }
+        // Daily extra breakdown split (utils/dailyBonus), drawn apart from the
+        // sheet: the same counts, plus how many used an extra breakdown and how many
+        // extra breakdowns they ran in all.
+        const byBonus = {};
+        for (const half of ['on', 'off']) {
+            const group = list.filter((u) => u.dailyBonus === half);
+            byBonus[half] = {
+                signups: group.length,
+                cardTrials: group.filter((u) => u.hasUsedFreeTrial === true).length,
+                paying: group.filter((u) => (u.tier || 0) > 0).length,
+                usedBonus: group.filter((u) => (u.dailyBonusUsed || 0) > 0).length,
+                bonusBreakdowns: group.reduce((n, u) => n + (u.dailyBonusUsed || 0), 0),
+                returned: count(group.filter((u) => old.includes(u))),
+                fullWeek: count(group.filter((u) => week.includes(u))),
+            };
+        }
         return {
             signups: list.length,
             states: tally(list.map(stateOf)),
@@ -512,6 +528,7 @@ const buildOnboarding = async (db, now = new Date()) => {
             sources: tally(list.filter((u) => stateOf(u) !== 'none').map((u) => `${stateOf(u)}:${u.onboarding.source || 'unknown'}`)),
             returned,
             bySheet,
+            byBonus,
         };
     };
     const morningSince = (ms) => users.filter((u) => u.morningEmail?.sentAt && new Date(u.morningEmail.sentAt) >= new Date(now.getTime() - ms)).length;

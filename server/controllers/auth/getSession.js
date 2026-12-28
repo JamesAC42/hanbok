@@ -6,6 +6,7 @@ const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { expireIfDue, trialEndsAt, trialEndedAt, startReturningTrialIfEligible, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
 const { onboardingStatus } = require('../../utils/onboarding');
 const { recordDevice } = require('../../utils/devices');
+const { bonusLastDay } = require('../../utils/dailyBonus');
 
 const getSession = async (req, res) => {
     
@@ -134,6 +135,8 @@ const getSession = async (req, res) => {
             remainingSentenceAnalyses: user.remainingSentenceAnalyses ? user.remainingSentenceAnalyses : 0,
             hasUsedFreeTrial: user.hasUsedFreeTrial || false,
             signupSheet: user.signupSheet || null,
+            dailyBonus: user.dailyBonus || null,
+            dailyBonusLastDay: bonusLastDay(user),
             weekSentencesUsed,
             weekSentencesTotal,
             weekSentencesRemaining,

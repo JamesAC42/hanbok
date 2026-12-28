@@ -6,6 +6,7 @@ const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_TIER_WEEKLY_ANALYSIS_LIMIT } = require('./extendedTextRateLimits');
 const { expireIfDue, trialEndsAt, trialEndedAt, trialWaitingDays, cardTrialDays } = require('../../utils/autoTrial');
 const { onboardingStatus } = require('../../utils/onboarding');
+const { bonusLastDay } = require('../../utils/dailyBonus');
 
 const loginEmail = async (req, res, redisClient) => {
     const { email, password } = req.body;
@@ -171,6 +172,8 @@ const loginEmail = async (req, res, redisClient) => {
                 remainingSentenceAnalyses: user.remainingSentenceAnalyses || 0,
                 hasUsedFreeTrial: user.hasUsedFreeTrial || false,
                 signupSheet: user.signupSheet || null,
+                dailyBonus: user.dailyBonus || null,
+                dailyBonusLastDay: bonusLastDay(user),
                 weekSentencesUsed,
                 weekSentencesTotal,
                 weekSentencesRemaining,

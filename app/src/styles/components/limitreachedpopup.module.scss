@@ -477,3 +477,17 @@
     .waitingText { font-size: 1rem !important; -webkit-line-clamp: 1; margin: 0.15rem 0 0 !important; }
     .waitingNote { display: none; }
 }
+
+// Daily extra breakdown half (lib/dailyBonus): one plain line above the plans.
+.bonusLine {
+    margin: 0 auto .6rem !important;
+    padding: .4rem .85rem;
+    width: fit-content;
+    max-width: 100%;
+    border: 2px solid var(--bp-und-line);
+    border-radius: 12px;
+    background: var(--bp-und-soft);
+    color: var(--bp-und-d) !important;
+    font-size: .92rem !important;
+    font-weight: 800;
+}
