@@ -148,8 +148,8 @@ function HeroProof({ stats }) {
 
 export default async function Home() {
     const [statsRes, lyricsRes, saleOffer] = await Promise.all([
-        apiGet('/api/stats', { revalidate }),
-        apiGet('/api/lyrics', { revalidate }),
+        apiGet('/api/stats', { revalidate, freshAfterDeploy: true }),
+        apiGet('/api/lyrics', { revalidate, freshAfterDeploy: true }),
         getSaleOffer(revalidate),
     ]);
     const stats = statsRes?.success ? statsRes.stats : null;
