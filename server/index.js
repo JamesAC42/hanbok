@@ -684,6 +684,9 @@ app.get('/api/admin/play-testers', isAuthenticated, requireAdmin, adminPlayTeste
 // Daily growth snapshot, fetched by the metrics job with METRICS_TOKEN (no login).
 app.get('/api/metrics/snapshot', requireMetricsToken, getSnapshot);
 app.get('/api/metrics/event', requireMetricsToken, getEventBreakdown);
+// Asks for lyric pages by name, no votes needed: { songs: [{ songName, artist, youtubeUrl }] }.
+// Run from the outbox "Add songs" workflow. An empty list only reports where songs stand.
+app.post('/api/metrics/lyric-queue', requireMetricsToken, require('./controllers/lyrics/lyricQueue').addToQueue);
 
 // Lifecycle (upgrade) emails: who would get them now, without sending anything
 app.get('/api/admin/lifecycle-emails/preview', isAuthenticated, requireAdmin, async (req, res) => {

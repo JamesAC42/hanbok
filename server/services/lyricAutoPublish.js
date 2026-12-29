@@ -20,6 +20,10 @@
 // A suggestion that fails is tried once more on a later run, then left for a
 // person (autoPublish.status = 'failed' with the reason).
 //
+// Songs can also be asked for by name, without votes: POST /api/metrics/lyric-queue
+// (queueSongs below). Those run first, back to back, up to LYRIC_QUEUE_PER_DAY in
+// 24 hours, and go through the same lyrics check and review as everything else.
+//
 // The same scheduler also writes the "About this song" notes for songs that
 // were published before this existed, a few per run (LYRIC_ABOUT_BACKFILL).
 
@@ -47,6 +51,7 @@ const intFlag = (value, fallback, max) => {
 };
 const perDay = (env = process.env) => intFlag(env.LYRIC_AUTOPUBLISH_PER_DAY, 2, 10);
 const minVotes = (env = process.env) => intFlag(env.LYRIC_AUTOPUBLISH_MIN_VOTES, 2, 1000);
+const queuePerDay = (env = process.env) => intFlag(env.LYRIC_QUEUE_PER_DAY, 10, 30);
 const reviewMode = (env = process.env) => (env.LYRIC_REVIEW_MODE === 'manual' ? 'manual' : 'ai');
 
 // ---------- matching (pure) ----------
@@ -254,17 +259,19 @@ const searchLrclib = async (suggestion, fetchImpl = fetch) => {
     return pickRecord(await get({ q: `${suggestion.artist} ${suggestion.songName}` }), suggestion);
 };
 
-// Songs the pipeline made in the last 24h, live or still in review.
-const madeInLastDay = (db, now) => db.collection('lyrics').countDocuments({
+// Songs the pipeline made in the last 24h, live or still in review. Requested
+// songs have their own limit, so they don't use up the voted ones' places.
+const madeInLastDay = (db, now, requested = false) => db.collection('lyrics').countDocuments({
     'autoPublished.createdAt': { $gte: new Date(now.getTime() - DAY_MS) },
+    'autoPublished.requested': requested ? true : { $ne: true },
 });
 
 // Claims the next suggestion so two runs never work on the same one.
-const claimNext = async (db, env, now) => {
+const claimNext = async (db, env, now, requested = false) => {
     const result = await db.collection('lyric_suggestions').findOneAndUpdate(
         {
             status: { $in: ['pending', 'approved'] },
-            upvotes: { $gte: minVotes(env) },
+            ...(requested ? { 'autoPublish.requested': true } : { upvotes: { $gte: minVotes(env) } }),
             'autoPublish.attempts': { $not: { $gte: MAX_ATTEMPTS } },
             $or: [
                 { 'autoPublish.status': { $nin: ['working', 'failed', 'duplicate', 'published', 'in_review', 'rejected'] } },
@@ -309,46 +316,59 @@ const publishSuggestion = async (db, suggestion, deps = {}) => {
     };
 
     try {
-        const library = await db.collection('lyrics').find({}).project({ _id: 1, lyricId: 1, title: 1, artist: 1, published: 1 }).toArray();
+        const library = await db.collection('lyrics').find({}).project({ _id: 1, lyricId: 1, title: 1, artist: 1, published: 1, autoPublished: 1, review: 1 }).toArray();
         const existing = findExisting(suggestion, library);
         if (existing && existing.published) {
             console.log(`[lyric-autopublish] ${tag}: already in the library as ${existing.lyricId}`);
             await markSuggestion(db, suggestion, { status: 'completed', lyricId: existing.lyricId, 'autoPublish.status': 'duplicate' });
             return { status: 'duplicate', lyricId: existing.lyricId };
         }
-        if (existing) return fail(`a draft already exists (${existing.lyricId}); publish or delete it in the admin`);
+        // A draft this suggestion left behind when its analysis failed or the server
+        // restarted: carry on with it. Any other draft is a person's.
+        const unfinished = existing && !existing.review && existing.autoPublished?.suggestionId === suggestion.suggestionId;
+        if (existing && !unfinished) return fail(`a draft already exists (${existing.lyricId}); publish or delete it in the admin`);
 
-        const record = await search(suggestion);
-        if (!record) return fail('no Korean or Japanese lyrics found on LRCLIB');
+        const requested = suggestion.autoPublish?.requested === true;
+        let lyric;
+        if (unfinished) {
+            lyric = await db.collection('lyrics').findOne({ _id: existing._id });
+            lyric.autoPublished = { ...lyric.autoPublished, requested, createdAt: now };
+            await db.collection('lyrics').updateOne({ _id: lyric._id }, { $set: { autoPublished: lyric.autoPublished } });
+            console.log(`[lyric-autopublish] ${tag}: picking up the unfinished draft ${lyric.lyricId}`);
+        } else {
+            const record = await search(suggestion);
+            if (!record) return fail('no Korean or Japanese lyrics found on LRCLIB');
 
-        const lyricsText = cleanLyrics(record.plainLyrics);
-        const lineCount = lyricsText.split('\n').filter(Boolean).length;
-        if (lineCount > MAX_LINES) return fail(`lyrics too long (${lineCount} lines)`);
-        const language = detectLanguage(lyricsText);
+            const lyricsText = cleanLyrics(record.plainLyrics);
+            const lineCount = lyricsText.split('\n').filter(Boolean).length;
+            if (lineCount > MAX_LINES) return fail(`lyrics too long (${lineCount} lines)`);
+            const language = detectLanguage(lyricsText);
 
-        const title = displayName(record.trackName, suggestion.songName);
-        const artist = displayName(record.artistName, suggestion.artist);
-        const lyricId = lyricIdFor(artist, title);
-        if (!hasLatin(title)) return fail(`no Latin title for the page address ("${title}"); add the lyrics by hand`);
-        if (library.some((l) => l.lyricId === lyricId)) return fail(`${lyricId} already exists`);
+            const title = displayName(record.trackName, suggestion.songName);
+            const artist = displayName(record.artistName, suggestion.artist);
+            const lyricId = lyricIdFor(artist, title);
+            if (!hasLatin(title)) return fail(`no Latin title for the page address ("${title}"); add the lyrics by hand`);
+            if (library.some((l) => l.lyricId === lyricId)) return fail(`${lyricId} already exists`);
 
-        const lyric = {
-            title,
-            artist,
-            anime: null,
-            genre: suggestion.genre || (language === 'ja' ? 'jpop' : 'kpop'),
-            youtubeUrl: youtubeId(suggestion.youtubeUrl),
-            published: false,
-            dateCreated: now,
-            lyricsText,
-            language,
-            isNew: true,
-            lyricId,
-            autoPublished: { suggestionId: suggestion.suggestionId, source: 'lrclib', lrclibId: record.id || null, upvotes: suggestion.upvotes, createdAt: now },
-        };
-        const { insertedId } = await db.collection('lyrics').insertOne(lyric);
-        lyric._id = insertedId;
-        console.log(`[lyric-autopublish] ${tag}: saved draft ${lyricId} (${lineCount} lines, ${language}), analyzing`);
+            lyric = {
+                title,
+                artist,
+                anime: null,
+                genre: suggestion.genre || (language === 'ja' ? 'jpop' : 'kpop'),
+                youtubeUrl: youtubeId(suggestion.youtubeUrl),
+                published: false,
+                dateCreated: now,
+                lyricsText,
+                language,
+                isNew: true,
+                lyricId,
+                autoPublished: { suggestionId: suggestion.suggestionId, source: 'lrclib', lrclibId: record.id || null, upvotes: suggestion.upvotes, requested, createdAt: now },
+            };
+            const { insertedId } = await db.collection('lyrics').insertOne(lyric);
+            lyric._id = insertedId;
+            console.log(`[lyric-autopublish] ${tag}: saved draft ${lyricId} (${lineCount} lines, ${language}), analyzing`);
+        }
+        const { lyricId } = lyric;
 
         try {
             await analyze(lyric, await analysisUserId(db));
@@ -383,7 +403,7 @@ const publishSuggestion = async (db, suggestion, deps = {}) => {
             ...(verdict && { ai: { approve: false, summary: verdict.summary, issues: verdict.issues } }),
             queuedAt: new Date(),
         };
-        await db.collection('lyrics').updateOne({ _id: insertedId }, { $set: { review } });
+        await db.collection('lyrics').updateOne({ _id: lyric._id }, { $set: { review } });
         await markSuggestion(db, suggestion, { 'autoPublish.status': 'in_review', lyricId });
         console.log(`[lyric-autopublish] ${tag}: ${lyricId} is waiting in the review queue${verdict ? ` (AI: ${verdict.issues.join('; ') || 'no reason'})` : ''}`);
         return { status: 'in_review', lyricId };
@@ -490,7 +510,132 @@ const backfillAbout = async (db, limit = ABOUT_BACKFILL_PER_RUN, generate = gene
     return written;
 };
 
+// ---------- songs asked for by name ----------
+
+const MAX_QUEUE_CALL = 20;
+const cleanText = (v) => (typeof v === 'string' && v.trim() && v.trim().length <= 120 ? v.trim() : null);
+
+// Puts songs at the front of the line without votes. Each song is
+// { songName, artist, youtubeUrl?, language? } or { suggestionId }. Reuses the
+// suggestion if someone already made one. Returns what happened to each.
+const queueSongs = async (db, songs, now = new Date()) => {
+    const library = await db.collection('lyrics').find({}).project({ lyricId: 1, title: 1, artist: 1, published: 1 }).toArray();
+    const suggestions = await db.collection('lyric_suggestions').find({}).toArray();
+    const results = [];
+    for (const song of songs) {
+        const songName = cleanText(song?.songName);
+        const artist = cleanText(song?.artist);
+        const byId = Number.isInteger(song?.suggestionId) ? song.suggestionId : null;
+        if (byId === null && !(songName && artist)) {
+            results.push({ status: 'invalid', reason: 'needs songName and artist, or a suggestionId' });
+            continue;
+        }
+        const same = suggestions.filter((s) => (byId !== null
+            ? s.suggestionId === byId
+            : titleMatches(s.songName, songName) && artistMatches(s.artist, artist)));
+        const open = same.find((s) => ['pending', 'approved'].includes(s.status));
+        if (byId !== null && !same.length) {
+            results.push({ suggestionId: byId, status: 'not_found' });
+            continue;
+        }
+        const wanted = byId !== null ? same[0] : { songName, artist };
+        const name = { songName: wanted.songName, artist: wanted.artist };
+        const live = findExisting(name, library.filter((l) => l.published));
+        if (live) {
+            results.push({ ...name, status: 'already_live', lyricId: live.lyricId });
+            continue;
+        }
+        // A person said no to this one, or is still to decide.
+        const settled = same.find((s) => s.status === 'rejected' || ['rejected', 'in_review'].includes(s.autoPublish?.status));
+        if (settled) {
+            results.push({ ...name, suggestionId: settled.suggestionId, status: settled.autoPublish?.status === 'in_review' ? 'in_review' : 'rejected' });
+            continue;
+        }
+        const video = youtubeId(song.youtubeUrl) ? song.youtubeUrl.trim() : null;
+        if (open) {
+            const working = open.autoPublish?.status === 'working';
+            await markSuggestion(db, open, {
+                'autoPublish.requested': true,
+                'autoPublish.requestedAt': now,
+                ...(!working && { 'autoPublish.status': 'queued', 'autoPublish.attempts': 0, 'autoPublish.reason': null }),
+                ...(video && { youtubeUrl: video }),
+            });
+            results.push({ ...name, suggestionId: open.suggestionId, status: working ? 'working' : 'queued' });
+            continue;
+        }
+        const { nextSuggestionId } = require('../controllers/lyrics/lyricSuggestions');
+        const suggestion = {
+            suggestionId: await nextSuggestionId(db),
+            songName: wanted.songName,
+            artist: wanted.artist,
+            userId: await analysisUserId(db),
+            dateCreated: now,
+            upvotes: 0,
+            genre: null,
+            youtubeUrl: video,
+            language: ['ko', 'ja'].includes(song.language) ? song.language : null,
+            status: 'approved',
+            autoPublish: { requested: true, requestedAt: now, status: 'queued', attempts: 0 },
+        };
+        await db.collection('lyric_suggestions').insertOne(suggestion);
+        suggestions.push(suggestion);
+        results.push({ ...name, suggestionId: suggestion.suggestionId, status: 'queued' });
+    }
+    return results;
+};
+
+// Where every requested song stands, with the reason when it isn't live.
+const queueStatus = async (db) => {
+    const rows = await db.collection('lyric_suggestions').find({ 'autoPublish.requested': true }).toArray();
+    const drafts = await db.collection('lyrics').find({ 'review.status': 'waiting' }).project({ lyricId: 1, review: 1 }).toArray();
+    const issues = new Map(drafts.map((d) => [d.lyricId, d.review?.ai?.issues || []]));
+    return rows.map((s) => ({
+        suggestionId: s.suggestionId,
+        songName: s.songName,
+        artist: s.artist,
+        status: s.autoPublish.status,
+        lyricId: s.lyricId || null,
+        reason: s.autoPublish.reason || (s.autoPublish.status === 'in_review' ? (issues.get(s.lyricId) || []).join('; ') : '') || null,
+        attempts: s.autoPublish.attempts || 0,
+    }));
+};
+
+// Works through the requested songs one after another until none is left or the
+// day's limit is reached.
+const drainQueue = async (db, env, publish = publishSuggestion) => {
+    const done = [];
+    for (;;) {
+        const now = new Date();
+        if (await madeInLastDay(db, now, true) >= queuePerDay(env)) break;
+        const suggestion = await claimNext(db, env, now, true);
+        if (!suggestion) break;
+        const result = await publish(db, suggestion, { now, env });
+        done.push({ suggestionId: suggestion.suggestionId, ...result });
+    }
+    if (done.length) console.log(`[lyric-autopublish] requested songs: ${JSON.stringify(done)}`);
+    return done;
+};
+
 let running = false;
+let queueWaiting = false;
+
+// Starts on the requested songs now, or right after the run in progress.
+const runQueue = async (env = process.env) => {
+    if (!isEnabled(env)) return;
+    if (running) { queueWaiting = true; return; }
+    running = true;
+    try {
+        do {
+            queueWaiting = false;
+            await drainQueue(getDb(), env);
+        } while (queueWaiting);
+    } catch (err) {
+        console.error('[lyric-autopublish] queue run failed:', err);
+    } finally {
+        running = false;
+    }
+};
+
 const runOnce = async (env = process.env, now = new Date()) => {
     if (running) return { skipped: 'busy' };
     running = true;
@@ -498,6 +643,7 @@ const runOnce = async (env = process.env, now = new Date()) => {
         const db = getDb();
         const result = {};
         if (isEnabled(env)) {
+            result.queue = await drainQueue(db, env);
             const done = await madeInLastDay(db, now);
             if (done >= perDay(env)) {
                 result.publish = `limit reached (${done}/${perDay(env)} in 24h)`;
@@ -516,6 +662,7 @@ const runOnce = async (env = process.env, now = new Date()) => {
         return { error: err.message };
     } finally {
         running = false;
+        if (queueWaiting) setImmediate(() => runQueue(env));
     }
 };
 
@@ -533,6 +680,12 @@ module.exports = {
     startLyricAutoPublishScheduler,
     runOnce,
     publishSuggestion,
+    queueSongs,
+    queueStatus,
+    drainQueue,
+    runQueue,
+    queuePerDay,
+    MAX_QUEUE_CALL,
     reviewLyric,
     aiReview,
     reviewMode,

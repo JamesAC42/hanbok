@@ -67,6 +67,59 @@ async function getSuggestions(req, res) {
   }
 }
 
+// Next suggestionId from the counter
+async function nextSuggestionId(db) {
+  let suggestionId = 1;
+  try {
+    // First make sure the counter exists, create it if it doesn't
+    const counterExists = await db.collection('counters').findOne({ _id: 'suggestionId' });
+    if (!counterExists) {
+      await db.collection('counters').insertOne({ _id: 'suggestionId', seq: 1 });
+      suggestionId = 1;
+    } else {
+      // Use findOneAndUpdate with returnDocument set to 'after'
+      const result = await db.collection('counters').findOneAndUpdate(
+        { _id: 'suggestionId' },
+        { $inc: { seq: 1 } },
+        { returnDocument: 'after' }
+      );
+      
+      // Check if result and result.value exist before accessing
+      if (result && result.value) {
+        suggestionId = result.value.seq;
+      } else {
+        // Fallback - get the current value
+        const current = await db.collection('counters').findOne({ _id: 'suggestionId' });
+        suggestionId = current ? current.seq : 1;
+      }
+    }
+  } catch (counterError) {
+    console.error('Error with suggestion counter:', counterError);
+    // Fallback strategy - find max existing ID and add 1
+    const highestSuggestion = await db.collection('lyric_suggestions')
+      .find({})
+      .sort({ suggestionId: -1 })
+      .limit(1)
+      .toArray();
+    
+    if (highestSuggestion.length > 0) {
+      suggestionId = highestSuggestion[0].suggestionId + 1;
+    }
+    
+    // Also try to fix the counter for next time
+    try {
+      await db.collection('counters').updateOne(
+        { _id: 'suggestionId' }, 
+        { $set: { seq: suggestionId } },
+        { upsert: true }
+      );
+    } catch (fixError) {
+      console.error('Could not fix counter:', fixError);
+    }
+  }
+  return suggestionId;
+}
+
 // Add a new lyric suggestion
 async function addSuggestion(req, res) {
   try {
@@ -90,56 +143,8 @@ async function addSuggestion(req, res) {
 
     const db = getDb();
     
-    // Get next suggestionId from counter
-    let suggestionId = 1;
-    try {
-      // First make sure the counter exists, create it if it doesn't
-      const counterExists = await db.collection('counters').findOne({ _id: 'suggestionId' });
-      if (!counterExists) {
-        await db.collection('counters').insertOne({ _id: 'suggestionId', seq: 1 });
-        suggestionId = 1;
-      } else {
-        // Use findOneAndUpdate with returnDocument set to 'after'
-        const result = await db.collection('counters').findOneAndUpdate(
-          { _id: 'suggestionId' },
-          { $inc: { seq: 1 } },
-          { returnDocument: 'after' }
-        );
-        
-        // Check if result and result.value exist before accessing
-        if (result && result.value) {
-          suggestionId = result.value.seq;
-        } else {
-          // Fallback - get the current value
-          const current = await db.collection('counters').findOne({ _id: 'suggestionId' });
-          suggestionId = current ? current.seq : 1;
-        }
-      }
-    } catch (counterError) {
-      console.error('Error with suggestion counter:', counterError);
-      // Fallback strategy - find max existing ID and add 1
-      const highestSuggestion = await db.collection('lyric_suggestions')
-        .find({})
-        .sort({ suggestionId: -1 })
-        .limit(1)
-        .toArray();
-      
-      if (highestSuggestion.length > 0) {
-        suggestionId = highestSuggestion[0].suggestionId + 1;
-      }
-      
-      // Also try to fix the counter for next time
-      try {
-        await db.collection('counters').updateOne(
-          { _id: 'suggestionId' }, 
-          { $set: { seq: suggestionId } },
-          { upsert: true }
-        );
-      } catch (fixError) {
-        console.error('Could not fix counter:', fixError);
-      }
-    }
-    
+    const suggestionId = await nextSuggestionId(db);
+
     // Create new suggestion
     const newSuggestion = {
       suggestionId,
@@ -371,6 +376,7 @@ async function deleteSuggestion(req, res) {
 }
 
 module.exports = {
+  nextSuggestionId,
   getSuggestions,
   addSuggestion,
   upvoteSuggestion,
