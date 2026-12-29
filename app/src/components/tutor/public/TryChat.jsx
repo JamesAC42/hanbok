@@ -2,7 +2,9 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Tiger from '@/components/Tiger';
-import MarkdownRenderer from '@/components/MarkdownRenderer';
+import { PartsProvider } from '@/components/tutor/parts/PartsContext';
+import TutorReply from '@/components/tutor/parts/TutorReply';
+import useReplyKit from '@/components/tutor/parts/useReplyKit';
 import { track } from '@/lib/analytics';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { streamTutorTry } from '@/lib/tutorStream';
@@ -44,6 +46,7 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
     const inputRef = useRef(null);
     const bodyRef = useRef(null);
     const followRef = useRef(true);
+    const kit = useReplyKit({ language: lang, canSave: false });
 
     // Has this visitor already used their free question this week?
     useEffect(() => {
@@ -84,7 +87,7 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
         const started = Date.now();
         track('tutor_try_ask', { lang, starter: STARTERS[lang].includes(question), account: account ? 'free' : 'none' });
         try {
-            const done = await streamTutorTry({ question, language: lang }, { onText: setAnswer });
+            const done = await streamTutorTry({ question, language: lang, parts: true }, { onText: setAnswer });
             setAnswer(done.content);
             // Signed out: kept for the claim after sign-up. A free account's
             // answer is already a chat in that account.
@@ -128,6 +131,28 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
         track('tutor_free_start', { pick: 'trial', where: 'tryChat' });
         const ok = await startCheckout(PRICE_IDS.PLUS_SUBSCRIPTION, { where: 'tutorPage', offer: 'tutorTry' });
         if (!ok) window.location.href = '/pricing';
+    };
+
+    // A suggested follow-up goes where they can ask it: their saved chat, or
+    // sign-up, which brings this chat along.
+    const followUp = () => {
+        if (account) {
+            track('tutor_try_continue', { saved: !!chatId, from: 'next' });
+            window.location.href = chatId ? `/tutor?conversation=${chatId}` : '/tutor?view=chats';
+        } else {
+            signUp('next');
+            window.location.href = loginHref(true);
+        }
+    };
+    const parts = {
+        language: lang,
+        play: kit.play,
+        playing: kit.playing,
+        save: null,
+        saved: kit.saved,
+        send: followUp,
+        canSend: state === 'done',
+        onDone: (kind, right) => track('tutor_try_part', { kind, right }),
     };
 
     const current = TRY_LANGUAGES.find((l) => l.code === lang);
@@ -194,7 +219,11 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
 
                 {asked && (state === 'asking' || state === 'done') && (
                     <HorangMessage answer>
-                        {answer ? <MarkdownRenderer content={answer} /> : null}
+                        {answer ? (
+                            <PartsProvider value={parts}>
+                                <TutorReply content={answer} streaming={state === 'asking'} />
+                            </PartsProvider>
+                        ) : null}
                         {state === 'asking' && (
                             <span className={styles.typing} aria-label="Horang is writing"><i /><i /><i /></span>
                         )}
@@ -224,7 +253,7 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
                     <button type="submit" disabled={text.trim().length < 2}>Ask</button>
                 </form>
             ) : state === 'asking' ? (
-                <div className={styles.askNote}>Horang is writing. Tap any example to break it down word by word.</div>
+                <div className={styles.askNote}>Horang is writing. Tap anything in color to try it.</div>
             ) : account && state === 'done' ? (
                 <div className={styles.keepGoing}>
                     {/* A full load, so /tutor opens the chat app on this conversation. */}

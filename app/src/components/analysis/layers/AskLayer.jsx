@@ -1,13 +1,19 @@
 'use client';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import Tiger from '@/components/Tiger';
-import MarkdownRenderer from '@/components/MarkdownRenderer';
+import { PartsProvider } from '@/components/tutor/parts/PartsContext';
+import useReplyKit, { wordsIn } from '@/components/tutor/parts/useReplyKit';
+import { tutorEvent } from '@/lib/tutorEvents';
 import { streamTutorReply } from '@/lib/tutorStream';
 import styles from '@/styles/components/sentenceanalyzer/layers.module.scss';
+
+// Only once someone asks: most breakdowns never open an answer.
+const TutorReply = dynamic(() => import('@/components/tutor/parts/TutorReply'));
 
 const FALLBACK_QUESTIONS = [
     'Why is this sentence built this way?',
@@ -21,8 +27,7 @@ const FALLBACK_QUESTIONS = [
 const AskLayer = ({ analysis, language, sentenceId }) => {
     const { user } = useAuth();
     const [question, setQuestion] = useState('');
-    const [asked, setAsked] = useState(null);
-    const [answer, setAnswer] = useState(null);
+    const [turns, setTurns] = useState([]); // [{ q, a }], a is null until Horangi starts
     const [conversationId, setConversationId] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
@@ -32,11 +37,17 @@ const AskLayer = ({ analysis, language, sentenceId }) => {
         : FALLBACK_QUESTIONS
     ).slice(0, 3);
 
-    const ask = async (text) => {
+    const words = useMemo(() => wordsIn(turns.map((turn) => (loading && turn === turns[turns.length - 1] ? '' : turn.a || ''))), [turns, loading]);
+    const sentence = useMemo(() => ({ sentenceId, text: analysis?.sentence?.original, analysis }), [sentenceId, analysis]);
+    const kit = useReplyKit({ language, words, sentence, canSave: !!user });
+
+    // from: 'next' or 'write' when it came from a part in the last answer.
+    const ask = async (text, from) => {
         const q = text.trim();
         if (!q || loading) return;
-        setAsked(q);
-        setAnswer(null);
+        if (from) tutorEvent(`part_${from}`, { where: 'breakdown' }, conversationId);
+        const answer = (a) => setTurns((list) => [...list.slice(0, -1), { q, a }]);
+        setTurns((list) => [...list.filter((turn) => turn.a), { q, a: null }]);
         setError('');
         setLoading(true);
         track('ask_inline', { suggested: suggestions.includes(q), followUp: !!conversationId, language });
@@ -70,14 +81,29 @@ const AskLayer = ({ analysis, language, sentenceId }) => {
                 targetLanguage: language,
                 responseLanguage: 'en',
                 isFirstMessage: !conversationId,
-            }, { onText: setAnswer });
-            setAnswer(reply.content);
+                parts: true,
+            }, { onText: answer });
+            answer(reply.content);
             setQuestion('');
         } catch (e) {
             setError(e.message);
         } finally {
             setLoading(false);
         }
+    };
+
+    const parts = {
+        language,
+        play: kit.play,
+        playing: kit.playing,
+        saved: kit.saved,
+        save: async (list) => {
+            const count = await kit.save(list);
+            if (count) tutorEvent('part_save', { where: 'breakdown', on: String(count) }, conversationId);
+        },
+        send: ask,
+        canSend: !loading,
+        onDone: (kind, right) => tutorEvent('part_done', { where: 'breakdown', on: kind, reason: right ? 'first_try' : 'retry' }, conversationId),
     };
 
     if (!user) {
@@ -119,18 +145,28 @@ const AskLayer = ({ analysis, language, sentenceId }) => {
                 <button type="submit" className={styles.askSend} disabled={loading || !question.trim()}>Ask</button>
             </form>
 
-            {asked && (
+            {turns.length > 0 && (
                 <div className={styles.askAnswer} aria-live="polite">
-                    <p className={styles.askQ}>{asked}</p>
-                    {loading && !answer && <p className={styles.muted}>Horangi is thinking…</p>}
-                    {answer && <MarkdownRenderer content={answer} />}
+                    <PartsProvider value={parts}>
+                        {turns.map((turn, i) => {
+                            const last = i === turns.length - 1;
+                            return (
+                                <div key={i} className={styles.askTurn}>
+                                    <p className={styles.askQ}>{turn.q}</p>
+                                    {turn.a ? <TutorReply content={turn.a} streaming={last && loading} latest={last} />
+                                        : last && loading && <p className={styles.muted}>Horangi is thinking…</p>}
+                                </div>
+                            );
+                        })}
+                    </PartsProvider>
+                    {kit.note && <p className={styles.wrong}>{kit.note}</p>}
                     {error && (
                         <p className={styles.wrong}>
                             {error}{' '}
                             {user.tier < 2 && /limit|quota|upgrade/i.test(error) && <Link href="/pricing">See plans</Link>}
                         </p>
                     )}
-                    {answer && !loading && conversationId && (
+                    {!loading && conversationId && turns[turns.length - 1].a && (
                         <Link href={`/tutor?conversation=${conversationId}`} className={styles.askMore}>Keep asking in Tutor</Link>
                     )}
                 </div>

@@ -1,7 +1,11 @@
 const SupportedLanguages = require('../supported_languages');
 const { chineseScriptRule } = require('./chineseScript');
+const { TUTOR_PARTS_PROMPT } = require('./prompt_tutor_parts');
 
-const TUTOR_PROMPT = (targetLanguage = 'ko', responseLanguage = 'en', context = null) => {
+// `parts`: the page can draw interactive parts (./prompt_tutor_parts).
+// `skip`: kinds of part that would be a dead end here, like a follow-up
+// question on the learner's last message.
+const TUTOR_PROMPT = (targetLanguage = 'ko', responseLanguage = 'en', context = null, { parts = false, skip = [] } = {}) => {
     const titleCase = (name) => (name || '').replace(/\b\w/g, (c) => c.toUpperCase());
     const targetLangName = titleCase(SupportedLanguages[targetLanguage] || SupportedLanguages.ko);
     const responseLangName = titleCase(SupportedLanguages[responseLanguage] || SupportedLanguages.en);
@@ -109,11 +113,11 @@ For Vocabulary Questions:
 - [Similar word 1]: [difference]
 - [Similar word 2]: [difference]"
 
-Remember: Every example sentence must be in <example></example> tags on a new line (NO BULLETS!), and your response should be formatted in clean, readable Markdown. Be encouraging and make learning feel approachable and fun!
+Remember: Every example sentence must be in <example></example> tags on a new line (NO BULLETS!), and your response should be formatted in clean, readable Markdown. Be encouraging and make learning feel approachable and fun!${parts ? TUTOR_PARTS_PROMPT(targetLanguage, targetLangName, responseLangName, { skip }) : ''}
 
 User's question or message: `;
 };
 
 module.exports = {
     TUTOR_PROMPT
-}; 
+};

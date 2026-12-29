@@ -1078,7 +1078,7 @@ export const en = {
             inputDisabled: 'Input disabled due to limits'
         },
         intro: {
-            title: 'Questions? - Ask Anything!',
+            title: 'What are you stuck on?',
             chooseLanguage: 'Choose your target language:',
             description: 'I\'m here to help you learn! Ask me about grammar rules, word meanings, pronunciation, cultural context, or anything else you\'re curious about.',
             tryAsking: 'Try asking:'

@@ -164,14 +164,12 @@ test('tutor links point at /tutor and stash the sentence id on click', () => {
 });
 
 test('tutor empty state has an h1 and the layout stays indexable at /tutor', () => {
-    const page = read('src/app/tutor/page.jsx');
-    const emptyAt = page.indexOf('styles.emptyState');
-    assert.ok(emptyAt !== -1);
-    const empty = page.slice(emptyAt, emptyAt + 800);
+    const empty = read('src/components/tutor/chat/Start.jsx');
+    const chat = read('src/components/tutor/chat/useTutorChat.js');
     assert.match(empty, /<h1>/);
     assert.doesNotMatch(empty, /<h2>/);
-    assert.match(page, /peekTutorSentence/);
-    assert.match(page, /forgetTutorSentence/);
+    assert.match(chat, /peekTutorSentence/);
+    assert.match(chat, /forgetTutorSentence/);
 
     const layout = read('src/app/tutor/layout.jsx');
     assert.match(layout, /canonical:\s*'\/tutor'/);

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import styles from '@/styles/components/admin/dashboard.module.scss';
-import MarkdownRenderer from '@/components/MarkdownRenderer';
+import TutorReply from '@/components/tutor/parts/TutorReply';
 import useAdminData from './useAdminData';
 import { ColumnChart, BarList, Delta, StatTile } from './charts';
 import { PanelSkeleton, SectionError } from './OverviewPanel';
@@ -30,6 +30,10 @@ const LABELS = {
     page_view: 'Opened the Tutor',
     new_chat: 'Clicked New chat',
     conversation_open: 'Opened a past conversation',
+    part_done: 'Finished an exercise in a reply',
+    part_write: 'Wrote a sentence to be checked',
+    part_next: 'Tapped a suggested question',
+    part_save: 'Saved words from a reply',
     conversation_delete: 'Deleted a conversation',
     language_change: 'Changed the language',
     view_analysis: 'Went to the sentence analysis',
@@ -452,7 +456,7 @@ function ConversationDrawer({ conversationId, onClose, onForbidden, onOpenUser }
                                         <b>{m.role === 'user' ? 'Learner' : 'Horang'}</b>
                                         {m.role === 'user'
                                             ? <span className={styles.tutorText}>{m.content}</span>
-                                            : <div className={styles.tutorReply}><MarkdownRenderer content={m.content} /></div>}
+                                            : <div className={styles.tutorReply}><TutorReply content={m.content} latest={false} /></div>}
                                         {m.role === 'assistant' && (m.feedback || m.replyMs) && (
                                             <span className={styles.muted}>
                                                 {m.feedback?.vote === 'up' ? '👍 ' : ''}

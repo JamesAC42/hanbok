@@ -28,6 +28,7 @@ const { clientIp } = require('../../utils/authRateLimit');
 const { logTutorEvent } = require('../../lib/tutorEvents');
 const SupportedLanguages = require('../../supported_languages');
 const { tutorModelConfig } = require('../../llm/tutorModel');
+const { wantsParts } = require('../../lib/tutorParts');
 
 const MAX_QUESTION = 300;
 const CLAIM_HOURS = 24;
@@ -202,7 +203,9 @@ async function askTry(req, res) {
                 res.write('data: [DONE]\n\n');
                 res.end();
             },
-            fail
+            fail,
+            // Follow-up questions lead into the account; a sentence to write would be lost.
+            { parts: wantsParts(req.body?.parts), skip: ['write'] }
         );
     } catch (error) {
         await fail(error);

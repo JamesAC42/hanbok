@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { languageName, startersFor } from '../src/content/tutor/starters.js';
 import { SPEAK_SCENARIOS } from '../src/content/speakScenarios.js';
 
 const require = createRequire(import.meta.url);
@@ -11,13 +12,6 @@ const { SCENARIOS, publicScenario } = require('../../server/speak/scenarios.js')
 
 const appRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (rel) => readFileSync(join(appRoot, rel), 'utf8');
-
-const QUESTIONS = [
-    'How do I use the particle 이/가?',
-    "What's the difference between は and が?",
-    'When do I use ser vs estar?',
-    'How do subjunctive verbs work?',
-];
 
 test('public speak scenarios match the server projection for Korean', () => {
     const expected = SCENARIOS.map((s) => publicScenario(s, 'ko'));
@@ -43,9 +37,8 @@ test('tutor serves a public document and keeps the signed-in chat', () => {
     // Signed out (and the server HTML) always gets the sales page; a free
     // account gets it too on a bare visit.
     assert.match(page, /const isPublic = !user \|\| \(isFreeAccount && appEntry === false\);/);
-    assert.match(page, /if \(isPublic\) \{\s*return \(\s*<ContentPage>\s*<TutorLanding/);
+    assert.match(page, /if \(isPublic\) \{\s*[\s\S]*?return \(\s*<ContentPage>\s*<TutorLanding/);
     assert.match(landing, /<h1 className=\{styles\.title\}>Stuck on something\? <em>Ask Horang\.<\/em><\/h1>/);
-    for (const question of QUESTIONS) assert.equal(page.includes(question), true, question);
     assert.match(tryChat, /href=\{loginHref\(true\)\}/);
     assert.match(tryChat, /rememberNext\('\/tutor'\)/);
     for (const src of [page, landing, tryChat]) {
@@ -55,10 +48,18 @@ test('tutor serves a public document and keeps the signed-in chat', () => {
     assert.equal(page.includes('router.replace'), false);
     assert.equal(/if \(loading \|\| !isAuthenticated\) return null/.test(page), false);
 
-    assert.match(page, /holdTutorSentence\(\)/);
-    assert.match(page, /peekTutorSentence\(window\.location\.search\)/);
-    assert.match(page, /forgetTutorSentence\(\)/);
-    assert.match(page, /<h1>\{t\('tutor\.intro\.title'\)\}<\/h1>/);
+    const chat = read('src/components/tutor/chat/useTutorChat.js');
+    const start = read('src/components/tutor/chat/Start.jsx');
+    assert.match(chat, /holdTutorSentence\(\)/);
+    assert.match(chat, /peekTutorSentence\(window\.location\.search\)/);
+    assert.match(chat, /forgetTutorSentence\(\)/);
+    assert.match(start, /<h1>\{t\('tutor\.intro\.title'\)\}<\/h1>/);
+    // Every language gets a full set of cards on a blank chat.
+    for (const code of ['ko', 'ja', 'zh', 'zh-TW', 'es', 'nl']) {
+        const cards = startersFor(code, languageName(code, { [code]: 'x' }));
+        assert.equal(cards.length, 6, code);
+        for (const card of cards) assert.ok(card.title && card.show && (card.q || card.fill), `${code} ${card.id}`);
+    }
 
     assert.match(layout, /canonical: '\/tutor'/);
     assert.equal(layout.includes('noindex'), false);

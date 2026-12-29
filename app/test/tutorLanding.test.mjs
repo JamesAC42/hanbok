@@ -42,11 +42,11 @@ test('saved example chats are whole Tutor replies with examples', () => {
 });
 
 test('the free question claims into the account and checkout is tagged', () => {
-    const page = read('src/app/tutor/page.jsx');
+    const chat = read('src/components/tutor/chat/useTutorChat.js');
     const tryChat = read('src/components/tutor/public/TryChat.jsx');
     const plans = read('src/components/tutor/public/TutorPlans.jsx');
     assert.match(tryChat, /rememberTutorTry\(done\.tryId\)/);
-    assert.match(page, /claimTutorTry\(\)/);
+    assert.match(chat, /claimTutorTry\(\)/);
     assert.match(plans, /rememberCheckout\(priceId, \{ where: 'tutorPage' \}\)/);
     const resume = read('src/components/ResumeCheckout.jsx');
     assert.match(resume, /where: pending\.where/);
@@ -79,7 +79,7 @@ test('paid accounts skip the sales page without a flash; free accounts get it', 
     assert.match(page, /classList\.remove\(TUTOR_APP_CLASS\)/);
     assert.ok(css.includes(`:global(html.${hint.TUTOR_APP_CLASS}) .page`));
     // Opening a chat or a sentence still goes to the app for free accounts.
-    assert.match(page, /params\.get\('conversation'\) \|\| params\.get\('view'\) === 'chats' \|\| currentSentenceId\(\) \|\| hasTutorTry\(\)/);
+    assert.match(page, /params\.get\('conversation'\) \|\| params\.get\('view'\) === 'chats' \|\| waitingSentenceId\(\) \|\| hasTutorTry\(\)/);
 });
 
 test('the hint script hides the page only for people who get the app', async () => {
