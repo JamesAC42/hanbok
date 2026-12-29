@@ -530,11 +530,11 @@ export const en = {
         messages: {
             'related-words': {
                 main: 'Create a free account to access word relationships and expand your vocabulary!',
-                sub: 'Join thousands of Korean learners using Hanbok to improve their language skills.'
+                sub: 'Join thousands of learners using Hanbok to improve their language skills.'
             },
             'audio': {
                 main: 'Create a free account to generate audio and hear lifelike pronunciation!',
-                sub: 'Join thousands of Korean learners using Hanbok to improve their speaking and listening.'
+                sub: 'Join thousands of learners using Hanbok to improve their speaking and listening.'
             },
             'sentence-analyses': {
                 title: 'Keep going with a free account',
@@ -547,7 +547,7 @@ export const en = {
             },
             'default': {
                 main: 'Create a free account to start saving {type} and track your learning progress!',
-                sub: 'Join thousands of Korean learners using Hanbok to improve their language skills.'
+                sub: 'Join thousands of learners using Hanbok to improve their language skills.'
             }
         },
         createAccount: 'Create Account',

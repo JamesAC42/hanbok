@@ -163,9 +163,16 @@
         overflow: hidden;
         display: none;
 
+        // --drag: how far a finger has pulled the sheet down (useSheetSwipe).
         &.active {
             display: flex;
+            transform: translateY(var(--drag, 0px));
+            transition: transform .2s ease-out;
             animation: slideUp 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+        }
+
+        &[data-dragging] {
+            transition: none;
         }
 
         &.closing {
@@ -357,7 +364,7 @@
 }
 
 @keyframes slideDown {
-    from { transform: translateY(0); }
+    from { transform: translateY(var(--drag, 0px)); }
     to { transform: translateY(100%); }
 }
 

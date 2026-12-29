@@ -502,15 +502,15 @@ export const nl = {
         messages: {
             'related-words': {
                 main: 'Maak een gratis account aan om toegang te krijgen tot woordrelaties en je woordenschat uit te breiden!',
-                sub: 'Doe mee met duizenden Koreaanse leerlingen die Hanbok gebruiken om hun taalvaardigheden te verbeteren.'
+                sub: 'Doe mee met duizenden leerlingen die Hanbok gebruiken om hun taalvaardigheden te verbeteren.'
             },
             'audio': {
                 main: 'Maak een gratis account aan om audio te genereren en native uitspraak te horen!',
-                sub: 'Doe mee met duizenden Koreaanse leerlingen die Hanbok gebruiken om hun spreek- en luistervaardigheden te verbeteren.'
+                sub: 'Doe mee met duizenden leerlingen die Hanbok gebruiken om hun spreek- en luistervaardigheden te verbeteren.'
             },
             'default': {
                 main: 'Maak een gratis account aan om te beginnen met het opslaan van {type} en je leerproces bij te houden!',
-                sub: 'Doe mee met duizenden Koreaanse leerlingen die Hanbok gebruiken om hun taalvaardigheden te verbeteren.'
+                sub: 'Doe mee met duizenden leerlingen die Hanbok gebruiken om hun taalvaardigheden te verbeteren.'
             },
             'image-extracts': {
                 main: 'Maak een gratis account aan om tekst uit afbeeldingen te extraheren!',

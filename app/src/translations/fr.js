@@ -504,11 +504,11 @@ export const fr = {
         messages: {
             'related-words': {
                 main: 'Créez un compte gratuit pour accéder aux relations entre les mots et enrichir votre vocabulaire !',
-                sub: 'Rejoignez des milliers d\'apprenants de coréen qui utilisent Hanbok pour améliorer leurs compétences linguistiques.'
+                sub: 'Rejoignez des milliers d\'apprenants qui utilisent Hanbok pour améliorer leurs compétences linguistiques.'
             },
             'audio': {
                 main: 'Créez un compte gratuit pour générer de l\'audio et entendre la prononciation native !',
-                sub: 'Rejoignez des milliers d\'apprenants de coréen qui utilisent Hanbok pour améliorer leur expression orale et leur compréhension.'
+                sub: 'Rejoignez des milliers d\'apprenants qui utilisent Hanbok pour améliorer leur expression orale et leur compréhension.'
             },
             'image-extracts': {
                 main: 'Créez un compte gratuit pour extraire du texte à partir d\'images !',
@@ -516,7 +516,7 @@ export const fr = {
             },
             'default': {
                 main: 'Créez un compte gratuit pour commencer à sauvegarder des {type} et suivre vos progrès !',
-                sub: 'Rejoignez des milliers d\'apprenants de coréen qui utilisent Hanbok pour améliorer leurs compétences linguistiques.'
+                sub: 'Rejoignez des milliers d\'apprenants qui utilisent Hanbok pour améliorer leurs compétences linguistiques.'
             }
         },
         createAccount: 'Créer un Compte',
