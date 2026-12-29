@@ -198,6 +198,11 @@ const planStep = (fromText, toText, piece) => {
 /* ---------- Frames ---------- */
 
 const clean = (text) => (typeof text === 'string' ? text.normalize('NFC').replace(/[-‐‑–—~〜()[\]{}"'“”‘’.,!?。、！？…]/g, '').replace(/\s+/g, ' ').trim() : '');
+// A caption is a few words. The rare long one keeps only its first sense.
+const cleanMeaning = (text) => {
+    const s = typeof text === 'string' ? text.trim() : '';
+    return s.length > 40 ? s.split(/[;,/(]/)[0].trim() || s : s;
+};
 const cleanTitle = (text) => (typeof text === 'string' ? text.replaceAll('_', ' ').trim() : '');
 
 const MAX_TILES = 14;
@@ -206,15 +211,18 @@ const MAX_TILES = 14;
 // something brings the next one, so the finished word shows who brought what.
 export const TONES = 5;
 
-// The part of the word that is different: 다 in 오다 → 오, か in 行く → 行か.
-const changed = (from, to, wantOld) => {
+// What the path under the word says for a step that adds no ending of its own:
+// −다 for 오다 → 오, く→か for 行く → 行か.
+const changeLabel = (from, to) => {
     const a = toChars(from); const b = toChars(to);
     let head = 0;
     while (head < a.length && head < b.length && a[head] === b[head]) head += 1;
     let tail = 0;
     while (tail < a.length - head && tail < b.length - head && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail += 1;
-    const side = wantOld ? a : b;
-    return side.slice(head, side.length - tail).join('') || to;
+    const old = a.slice(head, a.length - tail).join('');
+    const now = b.slice(head, b.length - tail).join('');
+    if (!old) return `+${now}`;
+    return now ? `${old}→${now}` : `−${old}`;
 };
 
 const kindOf = (from, to, plan) => {
@@ -245,13 +253,13 @@ const paint = (frames, steps) => {
 
 // wordInfo is one word of an analysis. Returns null when there is nothing to
 // build (no steps, or the word never changes), otherwise
-// { frames: [{ form, meaning, notes: [{ title, text }] , tiles, owners }],
+// { frames: [{ form, meaning, notes: [{ title, text }], tiles, owners }],
 //   steps: [{ plan, kind, tone, label }], width }.
 export const buildWord = (wordInfo, language) => {
     const raw = wordInfo?.grammar?.conjugation?.steps;
     if (!Array.isArray(raw) || !raw.length) return null;
     const steps = raw
-        .map((s) => (typeof s === 'string' ? { title: cleanTitle(s), text: '' } : { title: cleanTitle(s?.step), text: s?.explanation || '', form: clean(s?.form), piece: clean(s?.piece).replaceAll(' ', ''), meaning: s?.meaning || '' }))
+        .map((s) => (typeof s === 'string' ? { title: cleanTitle(s), text: '' } : { title: cleanTitle(s?.step), text: s?.explanation || '', form: clean(s?.form), piece: clean(s?.piece).replaceAll(' ', ''), meaning: cleanMeaning(s?.meaning) }))
         .filter((s) => s.title || s.text);
     const first = clean(wordInfo.dictionary_form) || clean(wordInfo.text);
     const last = clean(wordInfo.text) || first;
@@ -261,7 +269,7 @@ export const buildWord = (wordInfo, language) => {
     const told = steps.some((s) => s.form);
     const forms = told ? steps.map((s) => s.form) : formsFromText(steps, first, last, language);
 
-    const frames = [{ form: first, meaning: '', notes: [], piece: '' }];
+    const frames = [{ form: first, meaning: cleanMeaning(wordInfo.grammar.conjugation.base_meaning), notes: [], piece: '' }];
     // Every Korean verb loses -다 first. When the steps skip that, add it.
     const next = forms.find((form) => form && form !== first) || last;
     if (language === 'ko' && first.length > 1 && first.endsWith('다') && next !== first && !next.startsWith(first) && next !== first.slice(0, -1)) {
@@ -289,7 +297,7 @@ export const buildWord = (wordInfo, language) => {
     if (end.form !== last && end.form.toLowerCase() !== last.toLowerCase()) {
         const rest = last.startsWith(end.form) ? last.slice(end.form.length) : '';
         const particle = rest && (wordInfo.grammar.particles || []).find((p) => clean(p?.particle) === rest);
-        const notes = particle ? [...waiting, { title: '', text: particle.function || '' }] : waiting;
+        const notes = particle && !waiting.length ? [{ title: '', text: particle.function || '' }] : waiting;
         if (!rest && !told && frames.length > 1 && !notes.length) end.form = last;
         else frames.push({ form: last, meaning: '', notes, piece: rest });
         waiting = [];
@@ -301,7 +309,7 @@ export const buildWord = (wordInfo, language) => {
     const built = frames.slice(1).map((frame, i) => {
         const plan = planStep(frames[i].form, frame.form, frame.piece);
         const kind = kindOf(frames[i].form, frame.form, plan);
-        const label = kind === 'add' ? plan.piece : changed(frames[i].form, frame.form, kind === 'drop');
+        const label = kind === 'add' ? `+${plan.piece}` : changeLabel(frames[i].form, frame.form);
         return { plan, kind, label };
     });
     paint(frames, built);

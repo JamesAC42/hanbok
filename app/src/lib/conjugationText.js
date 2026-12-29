@@ -54,6 +54,7 @@ export const formsFromText = (steps, first, last, language) => {
     const belongs = (word) => {
         if (word.length > Math.max(first.length, last.length) + 1) return false;
         if (language !== 'ko') return word[0] === first[0] || word[0] === last[0];
+        if (/^[았었였겠]$/.test(word) && !last.startsWith(word)) return false; // the ending in "없 + 었"
         const w = letters(word);
         if (w.length < letters(stem).length - 1) return false; // 어 in 어리 + 어
         const need = Math.min(2, letters(stem).length);
@@ -65,13 +66,25 @@ export const formsFromText = (steps, first, last, language) => {
         return fresh[fresh.length - 1] || null;
     };
 
+    // Every step should bring the word closer to how it stands in the sentence.
+    const closer = (form, prev) => distance(form, last) <= distance(prev, last) + (prev === first ? 1 : 0);
+
+    const forms = [];
     let prev = first;
-    return steps.map((step) => {
+    steps.forEach((step, i) => {
         const result = (step.title.match(RESULT) || [''])[0];
-        const form = pick(result, prev) || pick(step.title.replace(result, ''), prev) || pick(step.text, prev);
-        // Every step should bring the word closer to how it stands in the sentence.
-        if (!form || distance(form, last) > distance(prev, last) + (prev === first ? 1 : 0)) return null;
-        prev = form;
-        return form;
+        // "어려 + 서" with no result names the word before this step, so it is
+        // what the step above made.
+        const before = result ? null : wordsIn((step.title.match(/^[^+]+(?=\+)/) || [''])[0], script).filter(belongs).pop();
+        if (before && before !== prev && before !== first && i > 0 && !forms[i - 1] && closer(before, prev)) {
+            forms[i - 1] = before;
+            prev = before;
+        }
+        const title = step.title.replace(result, '').slice(before ? step.title.indexOf('+') : 0);
+        const form = pick(result, prev) || pick(title, prev) || pick(step.text, prev);
+        const good = form && form !== before && closer(form, prev);
+        forms.push(good ? form : null);
+        if (good) prev = form;
     });
+    return forms;
 };

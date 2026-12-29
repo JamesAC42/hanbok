@@ -46,7 +46,7 @@ const Conjugation = ({
             {build ? (
                 <>
                     <div className={styles.header}>{t('analysis.conjugation.steps')}</div>
-                    <WordBuild key={`${wordInfo.dictionary_form}>${wordInfo.text}`} build={build} language={language} meaning={conjugation.base_meaning} showPronunciation={showPronunciation} />
+                    <WordBuild key={`${wordInfo.dictionary_form}>${wordInfo.text}`} build={build} language={language} showPronunciation={showPronunciation} />
                 </>
             ) : steps?.length > 0 && (
                 // Nothing changes shape (지, bring): just the notes.
