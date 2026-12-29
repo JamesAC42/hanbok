@@ -74,6 +74,27 @@ export default function PhraseKeep({ phrase = null, words, language = 'ko', past
         return () => io.disconnect();
     }, [source, deck.length, pastLimit, v]);
 
+    // The floating Horangi button steps aside while this card is in the strip
+    // at the bottom of the screen it floats over, so it never covers a sign-up
+    // button (.floatingChatButton in sentenceanalyzer.module.scss).
+    useEffect(() => {
+        const el = ref.current;
+        if (!el || !('IntersectionObserver' in window)) return undefined;
+        const clear = () => { delete document.body.dataset.keepCardLow; };
+        let io;
+        const watch = () => {
+            io?.disconnect();
+            io = new IntersectionObserver(([entry]) => {
+                if (entry.isIntersecting) document.body.dataset.keepCardLow = '1';
+                else clear();
+            }, { rootMargin: `-${Math.max(0, window.innerHeight - 80)}px 0px 0px 0px` });
+            io.observe(el);
+        };
+        watch();
+        window.addEventListener('resize', watch);
+        return () => { window.removeEventListener('resize', watch); io.disconnect(); clear(); };
+    }, [stage, deck.length]);
+
     if (deck.length === 0) return null;
 
     const start = () => {

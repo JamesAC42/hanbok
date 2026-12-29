@@ -252,6 +252,14 @@
     @media (max-width: 1200px) {
         display: flex;
     }
+
+    transition: opacity .15s ease, visibility .15s;
+
+    // The sign-up card is where this button floats (PhraseKeep.jsx).
+    :global(body[data-keep-card-low]) & {
+        opacity: 0;
+        visibility: hidden;
+    }
 }
 
 // Horangi's face on a white disc. The drawing has a rough white sticker edge
