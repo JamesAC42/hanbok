@@ -727,7 +727,7 @@ const submitSentence = async (req, res) => {
         }
 
         // Include translation information if translation was used
-        const translationInfo = translate || saidInstead ? {
+        const translationInfo = (translate || saidInstead) && text !== req.body.text ? {
             wasTranslated: true,
             originalText: req.body.text, // The text before translation
         } : {};

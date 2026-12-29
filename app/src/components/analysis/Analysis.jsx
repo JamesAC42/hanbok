@@ -45,9 +45,11 @@ const Analysis = ({
     doNotCache,
     onCacheStatusChange,
     isLyric,
-    inParagraph = false
+    inParagraph = false,
+    // What they typed, when we put it into the language they're learning first.
+    typedText = null
 }) => {
-    const { t, language } = useLanguage();
+    const { t, language, supportedAnalysisLanguages } = useLanguage();
     const { user, loading: authLoading } = useAuth();
     const { isAdmin } = useAdmin();
     const [prevWord, setPrevWord] = useState(null);
@@ -246,6 +248,11 @@ const Analysis = ({
                             </span>
                         </div>
                         
+                        {typedText && (
+                            <p className={styles.typedText}>
+                                {t('analysis.typedIn', { text: typedText, language: t(`languages.${supportedAnalysisLanguages[originalLanguage]}`) })}
+                            </p>
+                        )}
                         <div className={`${styles.sentence} ${getFontClass(originalLanguage)}`}>
                             {analysis.sentence.original}
                         </div>

@@ -75,6 +75,7 @@ test('a used-up free try still stops at the sign-up wall, before any translation
 test('"How do I say" text that is already Korean is broken down as it is', async () => {
     const sent = await submit({ text: '저는 학생이에요', translate: true });
     assert.equal(sent.message.isValid, true);
+    assert.equal(sent.wasTranslated, undefined);
     assert.equal(rows[0].text, '저는 학생이에요');
     assert.deepEqual(prompts.map((p) => p.provider), ['geminiAnalysis']);
 });

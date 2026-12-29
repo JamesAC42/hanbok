@@ -445,6 +445,7 @@ export const en = {
     },
     analysis: {
         pageTitle: 'Hanbok - Sentence: ',
+        typedIn: '“{text}” in {language}:',
         original: 'Original',
         translation: 'Translation',
         words: 'Words',

@@ -597,6 +597,7 @@ const SentenceForm = ({
                         voice2Key: data.voice2Key || null,
                         voice1SlowKey: data.voice1SlowKey || null,
                         voice2SlowKey: data.voice2SlowKey || null,
+                        typedText: data.wasTranslated ? data.originalText : null,
                     });
                     router.push(sentenceHref(data));
                     // Safety net in case the navigation never lands.
