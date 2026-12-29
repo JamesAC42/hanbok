@@ -122,10 +122,12 @@ const validateAnswers = (body = {}) => {
 // first, with ours as the second choice. Drawn once, when a plan is first made,
 // and kept with it so both halves can be compared (snapshot onboarding.byOwnLine).
 // OWN_LINE_TEST=true in the flags turns it on; plans made while it is off get no
-// field and end the old way.
-const ownLineFields = (env = process.env, rand = Math.random) => (
-    env.OWN_LINE_TEST === 'true' ? { ownLine: rand() < 0.5 ? 'on' : 'off' } : {}
-);
+// field and end the old way. 'all' puts every plan in the 'on' half (staging, so
+// anyone trying it sees it).
+const ownLineFields = (env = process.env, rand = Math.random) => {
+    if (env.OWN_LINE_TEST === 'all') return { ownLine: 'on' };
+    return env.OWN_LINE_TEST === 'true' ? { ownLine: rand() < 0.5 ? 'on' : 'off' } : {};
+};
 
 const isNewAccount = (user, now = new Date()) =>
     !!user?.dateCreated && now.getTime() - new Date(user.dateCreated).getTime() < NEW_ACCOUNT_DAYS * DAY_MS;

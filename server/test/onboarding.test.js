@@ -248,6 +248,7 @@ test('end of the plan split: no field while off, half and half while on', () => 
     assert.deepStrictEqual(ownLineFields({}), {});
     assert.deepStrictEqual(ownLineFields({ OWN_LINE_TEST: 'true' }, () => 0.2), { ownLine: 'on' });
     assert.deepStrictEqual(ownLineFields({ OWN_LINE_TEST: 'true' }, () => 0.7), { ownLine: 'off' });
+    assert.deepStrictEqual(ownLineFields({ OWN_LINE_TEST: 'all' }, () => 0.7), { ownLine: 'on' });
     assert.strictEqual(onboardingStatus({ onboarding: plan({ ownLine: 'on' }) }).ownLine, 'on');
     assert.strictEqual('ownLine' in onboardingStatus({ onboarding: plan() }), false);
 });
