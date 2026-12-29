@@ -7,11 +7,20 @@ import { apiInternalUrl } from '@/lib/apiInternalUrl';
 export const SITE_URL = 'https://hanbokstudy.com';
 export const SITE_NAME = 'Hanbok';
 
+// The image build can't reach the API, so a page drawn there has no live data
+// and would be served that way until its normal refresh time runs out.
+const BUILDING = process.env.NEXT_PHASE === 'phase-production-build';
+
 // timeoutMs: give up (and return null) after this long, for pages that can
 // fall back to fetching in the browser instead of waiting on a slow API.
-export async function apiGet(path, { revalidate = 0, timeoutMs = 0 } = {}) {
+// freshAfterDeploy: the copy drawn at build time expires after a second, so
+// the first visit after a deploy redraws the page with live data. Only for the
+// few pages that show it (counts, songs, the sale strip): every page using it
+// calls the API again after each deploy.
+export async function apiGet(path, { revalidate = 0, timeoutMs = 0, freshAfterDeploy = false } = {}) {
     try {
-        const init = revalidate ? { next: { revalidate } } : { cache: 'no-store' };
+        const seconds = freshAfterDeploy && BUILDING ? 1 : revalidate;
+        const init = seconds ? { next: { revalidate: seconds } } : { cache: 'no-store' };
         if (timeoutMs) init.signal = AbortSignal.timeout(timeoutMs);
         const res = await fetch(`${apiInternalUrl()}${path}`, init);
         if (!res.ok) return null;

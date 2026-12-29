@@ -5,7 +5,7 @@
     width:15.5rem;
     min-width:15.5rem;
     max-width:15.5rem;
-    height:100dvh;
+    height:calc(100dvh - var(--promo-h, 0px));
     overflow-y:auto;
     overflow-x:hidden;
     background:var(--background);
@@ -15,7 +15,7 @@
 
     @media (max-width: 1000px) {
         position:fixed;
-        top:0;
+        top:var(--promo-h, 0px);
         left:0;
         z-index:1000;
         transform:translateX(-100%);
@@ -303,7 +303,7 @@
     @media (max-width: 1000px) {
         display:flex;
         position:fixed;
-        top:.65rem;
+        top:calc(.65rem + var(--promo-h, 0px));
         left:.75rem;
         width:2.9rem;
         height:2.9rem;

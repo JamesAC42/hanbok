@@ -1,6 +1,6 @@
 .analysisContainer {
 
-    max-height:100dvh;
+    max-height:calc(100dvh - var(--promo-h, 0px));
     overflow-y:auto;
     flex-grow:1;
     @media screen and (max-width: 1000px) {

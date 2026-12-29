@@ -2,7 +2,7 @@
 
 .bookmarksContent {
   @include dashboard-page;
-  height: calc(100dvh - 5.2rem);
+  height: calc(100dvh - 5.2rem - var(--promo-h, 0px));
   overflow-y: auto;
   padding:2.5rem;
 
@@ -39,7 +39,7 @@
           border-radius: 0;
           box-shadow: none;
           transform: translateY(-1rem);
-          max-height: calc(100dvh - 5.2rem);
+          max-height: calc(100dvh - 5.2rem - var(--promo-h, 0px));
       }
   }
   @media screen and (max-width: 725px) {

@@ -1,7 +1,7 @@
 @import '../variables.module.scss';
 
 .screen {
-    min-height: 100dvh;
+    min-height: calc(100dvh - var(--promo-h, 0px));
     display: flex;
     flex-direction: column;
     align-items: center;

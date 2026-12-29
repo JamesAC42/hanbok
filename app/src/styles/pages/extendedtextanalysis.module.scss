@@ -345,7 +345,7 @@ $purple-text: color-mix(in srgb, var(--bp-purple) 68%, var(--foreground));
     max-width: 460px;
     position: sticky;
     top: 1rem;
-    max-height: calc(100dvh - 6rem);
+    max-height: calc(100dvh - 6rem - var(--promo-h, 0px));
     overflow-y: auto;
     @include bp-card;
     border-radius: 22px;

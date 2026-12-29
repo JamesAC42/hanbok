@@ -199,7 +199,7 @@ $horang: #FF8A00;
 
 .callShell {
     position: fixed;
-    inset: 0;
+    inset: var(--promo-h, 0px) 0 0;
     z-index: 50;
     background: #1C1838;
     display: flex;
@@ -212,7 +212,7 @@ $horang: #FF8A00;
     position: relative;
     width: 100%;
     max-width: 560px;
-    height: 100dvh;
+    height: calc(100dvh - var(--promo-h, 0px));
     overflow: hidden;
     background-color: #E9D9C2;
     background-size: cover;

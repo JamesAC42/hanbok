@@ -17,7 +17,7 @@ const SaleStrip = ({ initial }) => {
         <>
             {/* Hides the strip before paint for anyone who closed it today. */}
             <script dangerouslySetInnerHTML={{ __html: HIDE_IF_DISMISSED_SCRIPT }} />
-            <SaleText {...sale} className={`${styles.inFlow} ${styles.pageStrip}`} />
+            <SaleText {...sale} className={styles.pageStrip} />
         </>
     );
 };
