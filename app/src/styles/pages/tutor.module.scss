@@ -1,905 +1,596 @@
 @import '@/styles/variables.module.scss';
 
-// Tutor page, Bright Path. Stage color: flame orange. Horangi the tiger is
-// the tutor; user bubbles are soft blue, tutor bubbles are white cards.
+// The Tutor for signed-in learners (components/tutor/chat). Stage color: flame
+// orange. Horang's replies are plain text on the page; only the interactive
+// parts in them have a background. The signed-out page is
+// tutorlanding.module.scss.
+//
+// Room decides the layout, not the screen: the notebook gets its own column
+// first, then the list of chats. Until then they open over the chat.
+$notebook: 58rem;
+$chats: 84rem;
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(0.5rem);
-    }
+.frame {
+    position: relative;
+    height: 100%;
+    overflow: hidden;
+    container: tutor / size;
 }
 
-.tutorContainer {
-    --t-pink: color-mix(in srgb, var(--bp-pink) 72%, var(--foreground));
-    --t-read: color-mix(in srgb, var(--bp-read) 72%, var(--foreground));
-    --t-purple: color-mix(in srgb, var(--bp-purple) 72%, var(--foreground));
-    --t-rev: color-mix(in srgb, var(--bp-rev) 76%, var(--foreground));
-    --t-und: color-mix(in srgb, var(--bp-und) 68%, var(--foreground));
-    --t-keep: color-mix(in srgb, var(--bp-keep) 55%, var(--foreground));
-    --t-flame: color-mix(in srgb, var(--bp-flame) 70%, var(--foreground));
-
-    display: flex;
+.app {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     height: 100%;
-    min-height: 0;
-    overflow: hidden;
-    position: relative;
-    font-family: var(--font-display);
+    font: 500 1rem/1.6 var(--font-display), var(--font-kr-sans);
     color: var(--foreground);
     background: var(--background);
+
+    button, textarea, select { font-family: inherit; }
+
+    @container tutor (min-width: #{$notebook}) { grid-template-columns: minmax(0, 1fr) 19rem; }
+    @container tutor (min-width: #{$chats}) { grid-template-columns: 16rem minmax(0, 1fr) 21rem; }
 }
 
-// ===== Sidebar: conversation history =====
+// ===== Side panels =====
 
-.sidebar {
-    width: 20rem;
-    min-width: 20rem;
-    background: var(--background);
-    border-right: 2px solid var(--bp-line);
+.scrim {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: rgba(10, 14, 40, .45);
+    animation: bp-fade-in .2s ease-out;
+}
+
+.notebookScrim { @container tutor (min-width: #{$notebook}) { display: none; } }
+.chatsScrim { @container tutor (min-width: #{$chats}) { display: none; } }
+
+.chats, .notebook {
+    position: absolute;
+    z-index: 6;
     display: flex;
     flex-direction: column;
-    transition: margin-left 0.2s cubic-bezier(0.215, 0.61, 0.355, 1);
-    position: relative;
-
-    &.collapsed {
-        margin-left: -20rem;
-    }
-}
-
-.sidebarHeader {
-    padding: 1.1rem 1rem 0.6rem 1.25rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.75rem;
-
-    h3 {
-        @include bp-title;
-        margin: 0;
-        font-size: 1.4rem;
-    }
-}
-
-.toggleButton {
-    @include bp-press-ghost(var(--bp-ink2), 3px);
-    width: 2.6rem;
-    height: 2.6rem;
-    padding: 0;
-    font-size: 1.15rem;
-    flex-shrink: 0;
-}
-
-.newChatButton {
-    @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, 4px);
-    margin: 0.6rem 1rem 1rem;
-    padding: 0.85rem 1rem;
-    font-size: 0.95rem;
-}
-
-.rateLimitStatus {
-    margin: 0 1rem 0.9rem;
-    padding: 0.8rem 0.9rem;
-    border-radius: 16px;
-    border: 2px solid var(--bp-line);
-    background: var(--bp-soft);
-}
-
-.rateLimitInfo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.rateLimitLabel {
-    @include bp-label;
-}
-
-.rateLimitUsage {
-    font-family: var(--font-lilita);
-    font-size: 1.05rem;
-    color: var(--t-flame);
-}
-
-.rateLimitBar {
-    @include bp-bar(var(--bp-flame), 10px);
-    margin-top: 0.55rem;
-    background: var(--bp-line);
-}
-
-.tierNotice {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--bp-ink2);
-    margin-top: 0.55rem;
-    line-height: 1.4;
-}
-
-.limitWarning {
-    margin-top: 0.75rem;
-    padding: 0.65rem 0.8rem;
-    border-radius: 12px;
-    border: 2px solid var(--bp-rev-line);
-    background: var(--bp-rev-soft);
-    color: var(--t-rev);
-    font-size: 0.85rem;
-    font-weight: 700;
-    line-height: 1.4;
-}
-
-.conversationsList {
-    flex: 1;
     overflow-y: auto;
-    padding: 0.25rem 0.75rem 1rem;
-    border-top: 2px solid var(--bp-line);
-    padding-top: 0.75rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-
+    overscroll-behavior: contain;
+    padding: 1rem 1.1rem 1.4rem;
+    background: var(--background);
+    visibility: hidden;
+    transition: transform .25s ease-out, visibility 0s .25s;
     scrollbar-width: thin;
     scrollbar-color: var(--bp-line-strong) transparent;
+
+    &.open { visibility: visible; transition: transform .25s ease-out; }
 }
 
-.conversationItem {
-    padding: 0.7rem 0.6rem 0.7rem 0.85rem;
-    border-radius: 14px;
-    cursor: pointer;
-    border: 2px solid transparent;
-    color: var(--foreground);
-    transition: background 0.15s ease, border-color 0.15s ease;
-    animation: fadeIn 0.35s ease-out;
+.chats {
+    inset: 0 auto 0 0;
+    width: min(20rem, 86%);
+    transform: translateX(-100%);
 
-    &:hover {
-        background: var(--bp-soft);
+    &.open { transform: none; }
+
+    @container tutor (min-width: #{$chats}) {
+        position: static;
+        width: auto;
+        border-right: .125rem solid var(--bp-line);
+        visibility: visible;
+        transform: none;
+    }
+}
+
+.notebook {
+    inset: auto 0 0;
+    max-height: 82%;
+    border-radius: 1.5rem 1.5rem 0 0;
+    transform: translateY(100%);
+
+    // --drag: how far a finger has pulled the sheet down (useSheetSwipe).
+    &.open { transform: translateY(var(--drag, 0px)); }
+    &[data-dragging] { transition: none; }
+
+    &::before {
+        content: '';
+        flex: none;
+        width: 2.6rem;
+        height: .3rem;
+        margin: -.3rem auto .4rem;
+        border-radius: 1rem;
+        background: var(--bp-line-strong);
     }
 
-    &.active {
-        background: var(--bp-flame-soft);
-        border-color: var(--bp-flame-line);
+    @container tutor (min-width: #{$notebook}) {
+        position: static;
+        max-height: none;
+        min-height: 0;
+        border-radius: 0;
+        background: color-mix(in srgb, #F3EEE4 60%, var(--background));
+        visibility: visible;
+        transform: none;
+
+        &::before { display: none; }
     }
 }
 
-.conversationTitle {
-    font-weight: 700;
-    font-size: 0.98rem;
-    line-height: 1.35;
-    font-family: var(--font-display), var(--font-kr-sans);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
+:global(.theme-dark) .notebook { @container tutor (min-width: #{$notebook}) { background: var(--bp-soft); } }
 
-.conversationMeta {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--bp-ink2);
+.panelHead {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.1rem;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    margin-bottom: .8rem;
+
+    h2 { @include bp-title; margin: 0; font-size: 1.5rem; }
 }
 
-.conversationSentence {
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--bp-ink2);
-    margin-top: 0.15rem;
-    line-height: 1.4;
-    font-family: var(--font-kr-sans);
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-}
-
-.linkedLabel {
-    font-family: var(--font-display);
-    font-weight: 700;
-}
-
-.deleteButton {
-    display: inline-grid;
+.panelClose {
+    display: grid;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -.6rem;
+    border: 0;
     background: none;
-    border: none;
-    border-radius: 12px;
     color: var(--bp-ink2);
     cursor: pointer;
-    transition: color 0.15s ease, background 0.15s ease;
 
-    svg {
-        width: 1.25rem;
-        height: 1.25rem;
-    }
-
-    &:hover {
-        color: var(--t-rev);
-        background: var(--bp-rev-soft);
-    }
+    svg { width: 1.5rem; height: 1.5rem; }
+    .notebook & { @container tutor (min-width: #{$notebook}) { display: none; } }
+    .chats & { @container tutor (min-width: #{$chats}) { display: none; } }
 }
 
-.loadingConversations,
-.noConversations {
-    padding: 1.25rem 0.5rem;
-    text-align: center;
-    font-weight: 600;
-    color: var(--bp-ink2);
+.quiet { margin: .5rem 0 0; font-size: .92rem; font-weight: 600; line-height: 1.5; color: var(--bp-ink2); }
+
+// ===== Past chats =====
+
+.newChat { @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, .25rem); flex: none; width: 100%; }
+
+.month {
+    margin: 1.2rem .2rem .4rem;
+
+    p { margin: 0 0 .45rem; font-size: .9rem; font-weight: 600; color: var(--bp-ink2); }
+    b { color: var(--foreground); }
+    div { height: .5rem; border-radius: 1rem; background: var(--bp-line); overflow: hidden; }
+    i { display: block; height: 100%; border-radius: 1rem; background: var(--bp-flame); }
 }
 
-// ===== Main chat area =====
+.chatList {
+    list-style: none;
+    margin: .8rem -.6rem 0;
+    padding: 0;
 
-.mainContent {
+    li { display: flex; align-items: flex-start; border-radius: .9rem; }
+    li:hover { background: var(--bp-soft); }
+    .chatOn, .chatOn:hover { background: var(--bp-flame-soft); }
+}
+
+.chatOpen {
     flex: 1;
     min-width: 0;
+    padding: .65rem .2rem .65rem .75rem;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    line-height: 1.35;
+    cursor: pointer;
+
+    b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: .95rem; font-weight: 700; }
+    small { font-size: .82rem; font-weight: 600; color: var(--bp-ink2); }
+}
+
+.chatAbout { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .85rem; font-weight: 500; color: var(--bp-ink2); }
+
+.chatDelete {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.6rem;
+    height: 2.6rem;
+    border: 0;
+    background: none;
+    color: var(--bp-ink2);
+    cursor: pointer;
+
+    svg { width: 1.2rem; height: 1.2rem; }
+    &:hover { color: color-mix(in srgb, var(--bp-rev) 76%, var(--foreground)); }
+}
+
+// ===== Notebook =====
+
+.noteEmpty {
+    margin: auto 0;
+    padding: 1rem 0;
+    text-align: center;
+
+    img { display: block; margin: 0 auto; }
+    p { margin: .8rem auto 0; max-width: 16rem; font-size: .95rem; font-weight: 600; line-height: 1.5; color: var(--bp-ink2); }
+}
+
+.score {
+    margin-bottom: 1rem;
+
+    p { margin: 0 0 .5rem; font-weight: 800; }
+    div { display: flex; flex-wrap: wrap; gap: .35rem; }
+    i { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: var(--bp-flame-line); }
+    .dotOn { background: var(--bp-und); }
+}
+
+.noteWords {
+    list-style: none;
+    margin: 0 0 1.1rem;
+    padding: 0;
+
+    li { display: flex; align-items: center; gap: .6rem; border-top: .1rem solid color-mix(in srgb, var(--foreground) 10%, transparent); }
+}
+
+.noteWord {
+    flex: 1;
+    min-width: 0;
+    padding: .6rem 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    line-height: 1.35;
+    cursor: pointer;
+
+    b { display: block; font-size: 1.1rem; font-weight: 700; }
+    span { font-size: .9rem; font-weight: 500; }
+}
+
+.noteOn b { color: color-mix(in srgb, var(--bp-flame) 70%, var(--foreground)); }
+
+.noteSave {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -.6rem;
+    border: 0;
+    background: none;
+    cursor: pointer;
+
+    svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: color-mix(in srgb, var(--bp-keep) 55%, var(--foreground)); stroke-width: 2; stroke-linejoin: round; }
+}
+
+.noteSaved svg { fill: var(--bp-keep-d); stroke: var(--bp-keep-d); }
+
+.review {
+    @include bp-press(var(--bp-rev), var(--bp-rev-d), #fff, .25rem);
+    flex: none;
+    margin-top: auto;
+    text-align: center;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1rem;
+}
+
+// ===== Chat =====
+
+.main {
     display: flex;
     flex-direction: column;
-    background: var(--background);
-    position: relative;
-    // Lets tutor rows check whether the side gutter has room for Horang.
+    min-width: 0;
+    min-height: 0;
     container: tutor-chat / inline-size;
 }
 
-.mainTop {
+.bar {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    padding: 0.85rem 1.5rem;
-    border-bottom: 2px solid var(--bp-line);
-    min-height: 4.25rem;
+    gap: .4rem;
+    min-height: 3.6rem;
+    padding: .35rem .5rem;
+    border-bottom: .125rem solid var(--bp-line);
+
+    @container tutor-chat (min-width: 40rem) { min-height: 4.2rem; padding: .5rem 1.25rem; gap: .7rem; }
 }
 
-.collapsedToggle {
-    @include bp-press-ghost(var(--foreground), 3px);
-    padding: 0.55rem 0.9rem;
-    font-size: 0.78rem;
-    flex-shrink: 0;
-    min-height: 2.6rem;
+.barButton {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 0;
+    border-radius: .9rem;
+    background: none;
+    color: var(--foreground);
+    cursor: pointer;
 
-    svg {
-        width: 1.2rem;
-        height: 1.2rem;
-        color: var(--bp-flame);
-    }
+    svg { width: 1.6rem; height: 1.6rem; }
+    b { position: absolute; top: .1rem; right: .05rem; min-width: 1.2rem; padding: 0 .25rem; border-radius: 1rem; background: var(--bp-keep); color: var(--bp-keep-ink); font-size: .75rem; font-weight: 800; line-height: 1.2rem; }
+    &:hover { background: var(--bp-soft); }
 }
 
-.chatTitle {
-    @include bp-title;
-    margin: 0;
-    font-size: 1.45rem;
-    font-family: var(--font-lilita), var(--font-kr-sans);
+.chatsButton { @container tutor (min-width: #{$chats}) { display: none; } }
+.notebookButton { @container tutor (min-width: #{$notebook}) { display: none; } }
+
+.barTitle {
+    flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+
+    strong { font: 400 1.3rem var(--font-lilita); }
+    h1 { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1rem; font-weight: 800; }
+    @container tutor-chat (min-width: 40rem) { h1 { font-size: 1.1rem; } }
 }
 
-// Sentence banner shown before a sentence conversation starts
-.sentencePreview {
-    margin: 1.25rem auto 0;
-    width: calc(100% - 3rem);
-    max-width: 50rem;
-    padding: 1.1rem 1.3rem;
-    border-radius: 20px;
-    border: 2px solid var(--bp-flame-line);
-    box-shadow: 0 4px 0 var(--bp-flame-line);
-    background: color-mix(in srgb, var(--bp-flame) 5%, var(--background));
-    animation: fadeIn 0.35s ease-out;
-}
-
-.sentencePreviewHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 1rem;
-    margin-bottom: 0.6rem;
-
-    h3 {
-        @include bp-label;
-        margin: 0;
-        color: var(--t-flame);
-    }
-}
-
-.conversationStats {
+.barNew {
     display: inline-flex;
     align-items: center;
-    padding: 0.25rem 0.7rem;
-    border-radius: 99px;
+    gap: .4rem;
+    flex: none;
+    min-height: 2.6rem;
+    padding: 0 1rem 0 .75rem;
+    border: 0;
+    border-radius: 2rem;
     background: var(--bp-flame-soft);
-    color: var(--t-flame);
-    font-size: 0.72rem;
+    color: color-mix(in srgb, var(--bp-flame) 62%, var(--foreground));
+    font-size: .92rem;
     font-weight: 800;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    cursor: pointer;
+
+    svg { width: 1.25rem; height: 1.25rem; }
+    &:hover { background: var(--bp-flame-line); }
+    @container tutor (min-width: #{$chats}) { display: none; }
 }
 
-.sentenceText {
-    font-family: var(--font-kr-serif);
-    font-size: 1.3rem;
-    font-weight: 600;
-    line-height: 1.55;
+.language {
+    appearance: none;
+    flex: none;
+    max-width: 11rem;
+    min-height: 2.6rem;
+    padding: 0 2rem 0 1rem;
+    border: 0;
+    border-radius: 2rem;
+    background: var(--bp-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23888' stroke-width='2'/%3E%3C/svg%3E") right .9rem center / .7rem no-repeat;
     color: var(--foreground);
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+
+    option { background: var(--background); color: var(--foreground); }
 }
 
-.sentenceTranslation {
-    margin-top: 0.35rem;
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: var(--bp-ink2);
-    line-height: 1.5;
-}
-
-// Sentence context inside an active conversation
-.activeSentenceContext {
-    margin: 1rem auto 0;
-    width: calc(100% - 3rem);
-    max-width: 50rem;
-    padding: 0.9rem 1.1rem;
-    border-radius: 18px;
-    border: 2px solid var(--bp-line);
-    background: var(--bp-soft);
-    animation: fadeIn 0.35s ease-out;
-}
-
-.activeSentenceHeader {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5rem 1rem;
-    flex-wrap: wrap;
-    margin-bottom: 0.45rem;
-}
-
-.contextLabel {
-    @include bp-label;
-}
-
-.viewAnalysisLink {
-    @include bp-press-ghost(var(--t-read), 3px);
-    padding: 0.5rem 0.9rem;
-    font-size: 0.74rem;
-}
-
-.activeSentenceText {
-    font-family: var(--font-kr-serif);
-    font-size: 1.12rem;
-    font-weight: 600;
-    line-height: 1.5;
-    color: var(--foreground);
-}
-
-.activeSentenceTranslation {
-    margin-top: 0.25rem;
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--bp-ink2);
-    line-height: 1.45;
-}
-
-// ===== Messages =====
-
-.chatMessages {
+.body {
     flex: 1;
+    min-height: 0;
+    position: relative;
     overflow-y: auto;
-    padding: 1.5rem max(1.25rem, calc((100% - 50rem) / 2)) 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 1.1rem;
-
+    overscroll-behavior: contain;
+    container: tutor-body / size;
     scrollbar-width: thin;
     scrollbar-color: var(--bp-line-strong) transparent;
 }
 
-.messageWrapper {
-    display: flex;
-    align-items: flex-end;
-    gap: 0.6rem;
-    animation: fadeIn 0.3s ease-out;
-    max-width: 100%;
-
-    &.user {
-        flex-direction: row-reverse;
-        align-self: flex-end;
-        max-width: min(85%, 36rem);
-    }
-
-    // Horang's bubble starts at the column's left edge, even with the
-    // right edge of the user's bubbles. Narrow columns put him above it.
-    &.assistant {
-        align-self: flex-start;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.4rem;
-    }
-
-    &.system {
-        align-self: center;
-        justify-content: center;
-    }
-}
-
-.tutorBubble {
-    width: 2.75rem;
-    height: 2.75rem;
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: grid;
-    place-items: center;
-    background: var(--bp-flame-soft);
-    border: 2px solid var(--bp-flame-line);
-
-    .messageWrapper.assistant & {
-        width: 2.25rem;
-        height: 2.25rem;
-        img { width: 30px; height: auto; }
-    }
-}
-
-// Wide enough for the avatar to sit in the gutter left of the column
-// (50rem column + avatar and gap on each side).
-@container tutor-chat (min-width: 58rem) {
-    .messageWrapper.assistant {
-        flex-direction: row;
-        align-items: flex-end;
-        gap: 0.6rem;
-        margin-left: -3.35rem;
-        max-width: calc(100% + 3.35rem);
-    }
-
-    .messageWrapper.assistant .tutorBubble {
-        width: 2.75rem;
-        height: 2.75rem;
-        margin-bottom: 1.4rem;
-        img { width: 38px; }
-    }
-}
-
-.message {
-    max-width: 100%;
-    padding: 0.85rem 1.1rem 0.6rem;
-    border-radius: 20px;
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.6;
-    min-width: 0;
-    overflow-wrap: break-word;
-    word-break: keep-all;
-
-    .messageWrapper.user & {
-        background: var(--bp-read-soft);
-        border: 2px solid var(--bp-read-line);
-        color: var(--foreground);
-        border-bottom-right-radius: 6px;
-        font-weight: 600;
-    }
-
-    .messageWrapper.assistant & {
-        background: var(--bp-card);
-        border: 2px solid var(--bp-line);
-        box-shadow: 0 3px 0 var(--bp-line);
-        color: var(--foreground);
-        border-bottom-left-radius: 6px;
-        max-width: 100%;
-    }
-
-    .messageWrapper.system & {
-        background: var(--bp-soft);
-        color: var(--bp-ink2);
-        font-size: 0.875rem;
-        max-width: 90%;
-        text-align: center;
-    }
-
-    // Markdown inside tutor replies
-    p { margin: 0 0 0.6rem; }
-    p:last-child { margin-bottom: 0; }
-    ul, ol { margin: 0.35rem 0 0.6rem; padding-left: 1.3rem; }
-    li { margin: 0.2rem 0; }
-    code {
-        font-family: var(--font-kr-sans), monospace;
-        background: var(--bp-soft);
-        border: 1.5px solid var(--bp-line);
-        border-radius: 6px;
-        padding: 0 0.3rem;
-    }
-    h1, h2, h3, h4 {
-        font-family: var(--font-display);
-        font-weight: 800;
-        font-size: 1.05rem;
-        margin: 0.75rem 0 0.35rem;
-    }
-}
-
-.messageTimestamp {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--bp-ink2);
-    margin-top: 0.35rem;
-    letter-spacing: 0.02em;
-}
-
-.loadingMessage {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    padding: 0.85rem 1.1rem;
-    margin-bottom: 1.4rem;
-    background: var(--bp-card);
-    border: 2px solid var(--bp-line);
-    box-shadow: 0 3px 0 var(--bp-line);
-    border-radius: 20px;
-    border-bottom-left-radius: 6px;
-    font-weight: 700;
-    color: var(--bp-ink2);
-}
-
-.loadingDots {
-    display: flex;
-    gap: 0.3rem;
-
-    span {
-        width: 0.45rem;
-        height: 0.45rem;
-        background: var(--bp-flame);
-        border-radius: 50%;
-        animation: pulse 1.4s ease-in-out infinite both;
-
-        &:nth-child(1) { animation-delay: -0.32s; }
-        &:nth-child(2) { animation-delay: -0.16s; }
-        &:nth-child(3) { animation-delay: 0s; }
-    }
-}
-
-.streaming {
-    border-color: var(--bp-flame-line) !important;
-}
-
-.streamingIndicator {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    margin-top: 0.5rem;
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--t-flame);
-}
-
-@keyframes pulse {
-    0%, 80%, 100% {
-        opacity: 0.3;
-        transform: scale(0.8);
-    }
-    40% {
-        opacity: 1;
-        transform: scale(1);
-    }
-}
-
-// ===== Empty state: meet Horangi =====
-
-.emptyState {
-    flex: 1;
-    overflow-y: auto;
+.thread {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 2rem 1.5rem;
-    color: var(--foreground);
+    gap: 1.6rem;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem 1rem 0;
 }
 
-.tutorIntro {
-    margin: auto 0;
+.turn { display: flex; flex-direction: column; gap: 1.2rem; }
+
+// Leaves room under the newest question so it can sit at the top.
+.newest { min-height: calc(100cqh - 1.5rem); padding-bottom: 1.5rem; }
+
+.me {
+    align-self: flex-end;
+    max-width: 88%;
+    padding: .65rem 1rem;
+    border-radius: 1.2rem 1.2rem .35rem 1.2rem;
+    background: var(--bp-read);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
+
+.who {
     display: flex;
-    align-items: flex-start;
-    gap: 2rem;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .45rem;
+
+    strong { font-size: .95rem; font-weight: 800; }
+}
+
+// With room beside the column, his face moves into the margin.
+.horang {
+    @container tutor-chat (min-width: 53rem) {
+        position: relative;
+
+        .who { position: absolute; top: -.1rem; left: -3.1rem; strong { display: none; } }
+    }
+}
+
+.typing {
+    display: inline-flex;
+    gap: .3rem;
+    padding: .5rem 0;
+
+    i { width: .5rem; height: .5rem; border-radius: 50%; background: var(--bp-flame); animation: bp-bob .9s infinite; }
+    i:nth-child(2) { animation-delay: .15s; }
+    i:nth-child(3) { animation-delay: .3s; }
+}
+
+// The sentence this chat is about.
+.context {
+    display: block;
+    padding: .8rem 1rem;
+    border-radius: 1.1rem;
+    background: var(--bp-soft);
+    color: inherit;
+    text-decoration: none;
+    line-height: 1.45;
+
+    b { display: block; font-size: 1.1rem; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
+    span { display: block; font-size: .95rem; font-weight: 500; color: var(--bp-ink2); }
+    em { display: block; margin-top: .3rem; font-style: normal; font-size: .9rem; font-weight: 800; color: color-mix(in srgb, var(--bp-read) 72%, var(--foreground)); }
+    &:hover em { text-decoration: underline; text-underline-offset: .2em; }
+}
+
+// ===== Question box =====
+
+.foot {
     width: 100%;
     max-width: 46rem;
+    margin: 0 auto;
+    padding: .5rem .75rem .75rem;
+
+    @container tutor-chat (min-width: 40rem) { padding: .5rem 1rem 1rem; }
 }
 
-.tutorCharacter {
-    flex-shrink: 0;
-    width: 9.5rem;
-    height: 9.5rem;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: var(--bp-flame-soft);
-    border: 2px solid var(--bp-flame-line);
-    box-shadow: 0 5px 0 var(--bp-flame-line);
+.notice, .left { margin: 0 0 .5rem; padding: 0 .4rem; font-size: .92rem; font-weight: 600; line-height: 1.45; text-align: center; }
+.left { color: var(--bp-ink2); }
+
+.notice {
+    color: color-mix(in srgb, var(--bp-rev) 76%, var(--foreground));
+
+    a, button { padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
 }
 
-.tutorIntroText {
-    flex: 1;
-    min-width: 0;
-    text-align: left;
-
-    h1 {
-        @include bp-title;
-        margin: 0.25rem 0 0;
-        font-size: 2.1rem;
-    }
-
-    p {
-        margin: 0.9rem 0 0;
-        font-size: 1.02rem;
-        font-weight: 500;
-        line-height: 1.65;
-        color: var(--bp-ink2);
-    }
-}
-
-.languageSwitcher {
-    margin-top: 1.1rem;
+.composer {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.5rem 0.8rem;
-}
+    align-items: flex-end;
+    gap: .4rem;
+    padding: .3rem .3rem .3rem 1rem;
+    border: .125rem solid var(--bp-line-strong);
+    border-radius: 1.7rem;
+    background: var(--bp-card);
 
-.languageLabel {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--foreground);
-}
+    &:focus-within { border-color: var(--bp-flame); }
 
-.languageSelect {
-    @include bp-input;
-    padding: 0.6rem 2.4rem 0.6rem 0.9rem;
-    font-weight: 700;
-    cursor: pointer;
-    min-height: 2.75rem;
-    appearance: none;
-    background-image:
-        linear-gradient(45deg, transparent 50%, var(--bp-ink2) 50%),
-        linear-gradient(135deg, var(--bp-ink2) 50%, transparent 50%);
-    background-position: calc(100% - 1.15rem) 50%, calc(100% - 0.8rem) 50%;
-    background-size: 0.35rem 0.35rem;
-    background-repeat: no-repeat;
+    textarea {
+        flex: 1;
+        min-width: 0;
+        max-height: 8rem;
+        padding: .6rem 0;
+        border: 0;
+        outline: 0;
+        resize: none;
+        background: none;
+        color: var(--foreground);
+        font-size: 1.02rem;
+        font-weight: 600;
+        line-height: 1.45;
+        field-sizing: content;
 
-    &:focus { border-color: var(--bp-flame); box-shadow: 0 0 0 4px var(--bp-flame-soft); }
-}
+        &::placeholder { color: var(--bp-ink2); }
+    }
 
-.exampleQuestions {
-    margin-top: 1.5rem;
+    button {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 2.75rem;
+        height: 2.75rem;
+        border: 0;
+        border-radius: 50%;
+        background: var(--bp-flame);
+        color: #fff;
+        cursor: pointer;
 
-    strong {
-        @include bp-label;
-        display: block;
-        margin-bottom: 0.6rem;
+        svg { width: 1.4rem; height: 1.4rem; }
+        &:disabled { background: var(--bp-line); cursor: default; }
     }
 }
 
-.exampleList {
-    list-style: none;
-    margin: 0;
-    padding: 0;
+// ===== Blank chat =====
+
+.start {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-}
-
-.exampleItem {
-    display: flex;
-    align-items: center;
-    gap: 0.7rem;
-    padding: 0.65rem 0.9rem;
-    border-radius: 14px;
-    background: var(--bp-soft);
-    border: 2px solid var(--bp-line);
-    font-family: var(--font-display), var(--font-kr-sans);
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--foreground);
-}
-
-.exampleIcon {
-    width: 1.5rem;
-    height: 1.5rem;
-    flex-shrink: 0;
-    display: inline-flex;
     align-items: center;
     justify-content: center;
+    min-height: 100%;
+    max-width: 50rem;
+    margin: 0 auto;
+    padding: 1rem .9rem 1.2rem;
 
-    svg { width: 1.4rem; height: 1.4rem; }
+    h1 { @include bp-title; margin: .6rem 0 1.1rem; font-size: 1.9rem; text-align: center; }
+
+    @container tutor-chat (min-width: 40rem) { h1 { margin-bottom: 1.6rem; font-size: 2.6rem; } }
 }
 
-// ===== Composer =====
+.startArt {
+    width: auto;
+    height: 6.5rem;
 
-.chatInput {
-    padding: 0.9rem max(1.25rem, calc((100% - 50rem) / 2)) 1.1rem;
-    border-top: 2px solid var(--bp-line);
-    background: var(--background);
+    @container tutor-chat (min-width: 40rem) { height: 9rem; }
 }
 
-.inputDisableMessage {
-    margin-bottom: 0.75rem;
-    padding: 0.7rem 0.9rem;
-    border-radius: 14px;
-    border: 2px solid var(--bp-rev-line);
-    background: var(--bp-rev-soft);
-    color: var(--t-rev);
-    font-size: 0.9rem;
+.about { width: 100%; margin-bottom: 1.4rem; text-align: center; img { display: block; margin: 0 auto; } }
+
+.aboutText {
+    margin: .7rem auto 0;
+    max-width: 38rem;
+    font-size: 1.45rem;
     font-weight: 700;
-    text-align: center;
     line-height: 1.45;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+
+    @container tutor-chat (min-width: 40rem) { font-size: 1.8rem; }
 }
 
-.inputContainer {
-    display: flex;
-    gap: 0.75rem;
-    align-items: stretch;
-}
+.aboutMeaning { margin: .3rem auto 0; max-width: 38rem; font-weight: 600; color: var(--bp-ink2); }
 
-.messageInput {
-    @include bp-input;
-    flex: 1;
-    min-width: 0;
-    min-height: 3.2rem;
-    max-height: 8rem;
-    resize: none;
-    line-height: 1.45;
+.starters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+    width: 100%;
 
-    &:focus {
-        border-color: var(--bp-flame);
-        box-shadow: 0 0 0 4px var(--bp-flame-soft);
-    }
-
-    &:disabled {
-        background: var(--bp-soft);
-        cursor: not-allowed;
-    }
-}
-
-.sendButton {
-    @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, 4px);
-    min-width: 7rem;
-    margin-bottom: 4px;
-}
-
-// ===== Responsive =====
-
-@media (max-width: 768px) {
-    .sidebar {
-        width: 100%;
-        min-width: 0;
-        position: absolute;
-        top: 0;
-        left: 0;
-        height: 100%;
-        z-index: 100;
-        border-right: none;
-
-        &.collapsed {
-            margin-left: -100%;
-        }
-    }
-
-    .mainTop {
-        padding: 0.7rem 1rem;
-        min-height: 3.75rem;
-    }
-
-    .chatTitle {
-        font-size: 1.2rem;
-    }
-
-    .sentencePreview,
-    .activeSentenceContext {
-        width: calc(100% - 2rem);
-    }
-
-    .chatMessages {
-        padding: 1rem;
-    }
-
-    .messageWrapper.user {
-        max-width: 90%;
-    }
-
-    .message {
-        padding: 0.75rem 0.95rem 0.55rem;
-    }
-
-    .tutorIntro {
+    button {
+        --c: var(--bp-read);
+        display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 1rem;
-    }
-
-    .tutorCharacter {
-        width: 7rem;
-        height: 7rem;
-        img { width: 104px; height: auto; }
-    }
-
-    .tutorIntroText {
-        text-align: center;
-
-        h1 { font-size: 1.7rem; }
-    }
-
-    .languageSwitcher {
-        justify-content: center;
-    }
-
-    .exampleQuestions {
+        gap: .3rem;
+        min-height: 6.6rem;
+        padding: .85rem .9rem;
+        border: 0;
+        border-radius: 1.1rem;
+        background: color-mix(in srgb, var(--c) 15%, var(--background));
+        box-shadow: 0 .25rem 0 color-mix(in srgb, var(--c) 40%, var(--background));
+        color: var(--foreground);
         text-align: left;
+        cursor: pointer;
+
+        &:active { transform: translateY(.25rem); box-shadow: none; }
+        &:disabled { opacity: .55; cursor: default; }
+
+        strong { font: 400 1.15rem/1.15 var(--font-lilita); color: color-mix(in srgb, var(--c) 66%, var(--foreground)); }
+        span { font-size: .92rem; font-weight: 600; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
     }
 
-    .emptyState {
-        padding: 1.25rem 1rem;
-    }
+    @each $n in rev, purple, read, und, keep, flame { [data-tone='#{$n}'] { --c: var(--bp-#{$n}); } }
 
-    .chatInput {
-        padding: 0.75rem 1rem 0.9rem;
-    }
+    @container tutor-chat (min-width: 40rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .9rem;
 
-    .inputContainer {
-        gap: 0.6rem;
-    }
-
-    .sendButton {
-        min-width: 0;
-        padding: 0.8rem 1.1rem;
-    }
-}
-
-// Free account on a bare /tutor visit: chats start from a breakdown, so this
-// card replaces the dead input box. (The signed-out page is tutorlanding.module.scss.)
-.freeStart {
-    max-width: 34rem;
-    margin: 2rem auto 0;
-    padding: 2rem 1.5rem;
-    text-align: center;
-    background: var(--bp-card);
-    border: 0.125rem solid var(--bp-line);
-    border-radius: 1.25rem;
-    box-shadow: 0 0.3rem 0 var(--bp-line);
-
-    > img {
-        display: block;
-        margin: 0 auto;
-    }
-
-    h1 {
-        @include bp-title;
-        font-size: 1.9rem;
-        margin: 0.6rem 0 0.6rem;
-    }
-
-    p {
-        margin: 0 auto;
-        max-width: 28rem;
-        font-weight: 600;
-        line-height: 1.55;
-        color: var(--bp-ink2);
+        button { min-height: 7.4rem; padding: 1.1rem 1.15rem; }
+        strong { font-size: 1.35rem !important; }
+        span { font-size: 1rem !important; }
     }
 }
 
-.freeStartButtons {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.7rem;
-    margin-top: 1.4rem;
-}
+.startersFour { @container tutor-chat (min-width: 40rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 38rem; } }
 
-.freeStartMain {
-    @include bp-press(var(--bp-read), var(--bp-read-d), #fff, 0.25rem);
-}
+.freeText { max-width: 30rem; margin: 0; text-align: center; font-weight: 600; color: var(--bp-ink2); }
+.freeButtons { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin: 1.4rem 0 .4rem; }
+.freeMain { @include bp-press(var(--bp-read), var(--bp-read-d), #fff, .25rem); }
+.freePlus { @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, .25rem); }
+.freeButtons + .quiet { max-width: 30rem; text-align: center; font-size: .85rem; }
 
-.freeStartPlus {
-    @include bp-press(var(--bp-flame), var(--bp-flame-d), #fff, 0.25rem);
-}
-
-p.freeStartFine {
-    margin-top: 0.9rem;
-    font-size: 0.8rem;
+@media (prefers-reduced-motion: reduce) {
+    .scrim, .chats, .notebook { animation: none; transition: none; }
 }

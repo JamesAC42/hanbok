@@ -9,9 +9,9 @@ const languageName = (code) => {
 };
 
 // System prompt, the last 10 turns of the chat, then the new question.
-const tutorMessages = (userMessage, targetLanguage, responseLanguage, context, conversationHistory = []) => {
+const tutorMessages = (userMessage, targetLanguage, responseLanguage, context, conversationHistory = [], options = {}) => {
     const messages = [
-        { role: 'system', content: TUTOR_PROMPT(targetLanguage, responseLanguage, context) }
+        { role: 'system', content: TUTOR_PROMPT(targetLanguage, responseLanguage, context, options) }
     ];
     for (const msg of (conversationHistory || []).slice(-10)) {
         if (msg.role === 'user' || msg.role === 'assistant') {
@@ -50,6 +50,7 @@ What would you like to learn about today?`;
  * @param {Function} onComplete - Called with the whole reply
  * @param {Function} onError - Called on failure. Without it, a canned reply is
  *   sent through onChunk/onComplete instead.
+ * @param {Object} options - { parts, skip }, see TUTOR_PROMPT
  * @returns {Promise<string|null>} - The reply in Markdown (null after onError)
  */
 const generateTutorResponseStream = async (
@@ -60,10 +61,11 @@ const generateTutorResponseStream = async (
     conversationHistory = [],
     onChunk = null,
     onComplete = null,
-    onError = null
+    onError = null,
+    options = {}
 ) => {
     try {
-        const messages = tutorMessages(userMessage, targetLanguage, responseLanguage, context, conversationHistory);
+        const messages = tutorMessages(userMessage, targetLanguage, responseLanguage, context, conversationHistory, options);
         const response = (await tutorModel.streamTutorModel(messages, onChunk)).trim();
         if (!response) throw new Error('Tutor model returned an empty reply');
         if (onComplete) await onComplete(response);

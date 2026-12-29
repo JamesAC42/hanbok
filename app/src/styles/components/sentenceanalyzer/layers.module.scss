@@ -511,23 +511,35 @@ span.askChip {
 }
 
 .askAnswer {
+    --part-plain: var(--bp-card);
     display: flex;
     flex-direction: column;
-    gap: .5rem;
-    padding: .85rem 1rem;
-    border-radius: 14px;
-    background: var(--bp-card);
-    border: 2px solid var(--bp-line);
-    font-size: .95rem;
+    gap: 1.2rem;
+    margin-top: .3rem;
+    font-size: 1rem;
     font-weight: 500;
-    line-height: 1.55;
+    line-height: 1.6;
     min-width: 0;
     overflow-wrap: anywhere;
 }
 
+.askTurn {
+    display: flex;
+    flex-direction: column;
+    gap: .9rem;
+    min-width: 0;
+}
+
 .askQ {
+    align-self: flex-end;
+    max-width: 88%;
     margin: 0;
-    font-weight: 800;
+    padding: .6rem 1rem;
+    border-radius: 1.1rem 1.1rem .35rem 1.1rem;
+    background: var(--bp-read);
+    color: #fff;
+    font-weight: 600;
+    line-height: 1.45;
 }
 
 .askMore {

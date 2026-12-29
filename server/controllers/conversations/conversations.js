@@ -8,6 +8,7 @@ const { shouldAskRating } = require('./tutorFeedback');
 const { resolveTutorLanguage } = require('../../lib/tutorLanguage');
 // The server picks the tutor model (TUTOR_MODEL flag); clients can't choose.
 const { tutorModelConfig } = require('../../llm/tutorModel');
+const { wantsParts } = require('../../lib/tutorParts');
 
 // Helper function to get next sequence value
 async function getNextSequence(name) {
@@ -639,6 +640,7 @@ async function getConversations(req, res) {
             conversationId: 1, 
             title: 1, 
             sentenceId: 1, 
+            targetLanguage: 1,
             dateCreated: 1, 
             lastUpdated: 1, 
             messageCount: 1,
@@ -862,7 +864,7 @@ async function getConversationLimits(req, res) {
 async function addMessageStream(req, res) {
   try {
     const { conversationId } = req.params;
-    const { role, content, targetLanguage = 'ko', responseLanguage = 'en', isFirstMessage = false } = req.body;
+    const { role, content, targetLanguage = 'ko', responseLanguage = 'en', isFirstMessage = false, parts = false } = req.body;
     const userId = req.session.user.userId;
     const db = getDb();
 
@@ -900,12 +902,23 @@ async function addMessageStream(req, res) {
       return;
     }
 
+    // A question can already be in the chat with no answer yet: the first one,
+    // which is saved when the chat is created, or one whose reply failed and is
+    // being asked again. It is answered without being saved or counted twice.
+    const [last] = await db.collection('conversation_messages')
+      .find({ conversationId: parseInt(conversationId) })
+      .sort({ timestamp: -1 })
+      .limit(1)
+      .toArray();
+    const alreadySaved = role === 'user' && last?.role === 'user' && (isFirstMessage || last.content === content);
+
     // Check tier limits for user messages
+    let lastTurn = false;
     if (role === 'user') {
       const user = await db.collection('users').findOne({ userId });
       const tierLimits = TIER_LIMITS[user.tier];
       
-      if (conversation.userMessageCount >= tierLimits.maxUserMessages) {
+      if (!alreadySaved && conversation.userMessageCount >= tierLimits.maxUserMessages) {
         logTutorEvent(db, { type: 'limit_hit', conversationId: conversation.conversationId, userId, tier: user.tier || 0, meta: { reason: 'messages', where: 'server' } });
         res.write(`data: ${JSON.stringify({ 
           type: 'error',
@@ -915,13 +928,13 @@ async function addMessageStream(req, res) {
         res.end();
         return;
       }
+      lastTurn = conversation.userMessageCount + (alreadySaved ? 0 : 1) >= tierLimits.maxUserMessages;
     }
 
     let userMessageId;
     let now = new Date();
 
-    // Only create user message if it's not the first message (first message already created during conversation creation)
-    if (!isFirstMessage) {
+    if (!alreadySaved) {
       // Generate message ID
       userMessageId = await getNextSequence('messageId');
 
@@ -963,7 +976,7 @@ async function addMessageStream(req, res) {
       })}\n\n`);
       res.write(':keep-alive\n\n');
     } else {
-      // For first message, just send confirmation without creating new message
+      // Already saved: just confirm it
       res.write(`data: ${JSON.stringify({
         type: 'userMessage',
         message: {
@@ -985,15 +998,8 @@ async function addMessageStream(req, res) {
           .sort({ timestamp: 1 })
           .toArray();
 
-        // Prepare conversation history for AI (exclude current user message if it was just added)
-        let historyForAI;
-        if (isFirstMessage) {
-          // For first message, use all existing history (should be just the initial user message)
-          historyForAI = conversationHistory;
-        } else {
-          // For subsequent messages, exclude the user message we just added
-          historyForAI = conversationHistory.slice(0, -1);
-        }
+        // The last message is the question itself, which goes to the model separately.
+        const historyForAI = conversationHistory.slice(0, -1);
 
         console.log('Conversation history for AI:', historyForAI.length, 'messages');
         console.log('History contents:', historyForAI.map(m => ({ role: m.role, content: m.content.substring(0, 50) + '...' })));
@@ -1103,7 +1109,8 @@ async function addMessageStream(req, res) {
             })}\n\n`);
             res.write('data: [DONE]\n\n');
             res.end();
-          }
+          },
+          { parts: wantsParts(parts), skip: lastTurn ? ['write', 'next'] : [] }
         );
 
       } catch (aiError) {

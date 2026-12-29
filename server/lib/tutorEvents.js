@@ -12,6 +12,11 @@ const EVENT_TYPES = {
     conversation_delete: 'page',
     language_change: 'page',
     view_analysis: 'page',
+    // Interactive parts in a reply
+    part_done: 'page', // meta.on: check or build, meta.reason: first_try, retry
+    part_write: 'page', // sent a sentence for Horang to check
+    part_next: 'page', // tapped a suggested follow-up question
+    part_save: 'page', // saved words from a reply
     // Logged by the server
     chat_start: 'server', // meta.from: sentence, open; meta.on: language
     reply_failed: 'server', // meta.reason

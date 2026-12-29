@@ -373,6 +373,7 @@ $wide: 62rem;
 
 // Horang's answers come through MarkdownRenderer; tighten its spacing for a bubble.
 .answer {
+    width: 100%;
     max-width: 100%;
     min-width: 0;
 
