@@ -474,7 +474,7 @@ const WordInfo = ({wordInfo, shouldAnimate, language, translationLanguage, showP
                     }
 
                     {
-                        (wordInfo.grammar?.conjugation) && <Conjugation language={language} wordInfo={wordInfo} />
+                        (wordInfo.grammar?.conjugation) && <Conjugation language={language} wordInfo={wordInfo} showPronunciation={showPronunciation} />
                     }
                     </div>
                     )}

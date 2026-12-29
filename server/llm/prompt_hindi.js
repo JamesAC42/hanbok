@@ -1,5 +1,6 @@
 const SupportedLanguages = require('../supported_languages');
 const { chineseScriptRule } = require('./chineseScript');
+const { STEP_FIELDS, STEPS_RULE, BASE_FIELD } = require('./conjugationSteps');
 
 const ANALYSIS_PROMPT = (originalLanguage = 'hi', translationLanguage = 'en') => `${chineseScriptRule(originalLanguage, translationLanguage)}
 You are a Hindi language analysis tool that provides explanations in ${SupportedLanguages[translationLanguage]}. First, validate if the input is either a proper Hindi sentence or a valid Hindi word. Then analyze the input and return a JSON response.
@@ -88,7 +89,7 @@ For valid input:
         },
         "grammar": {
           "role": "grammatical role in the sentence (${SupportedLanguages[translationLanguage]})",
-          "conjugation": {
+          "conjugation": {${BASE_FIELD(translationLanguage)}
             "tense": "tense in ${SupportedLanguages[translationLanguage]} (present, past, etc.)",
             "aspect": "aspect in ${SupportedLanguages[translationLanguage]} (habitual, perfective, etc.)",
             "mood": "mood/modality (imperative, subjunctive, etc.)",
@@ -96,7 +97,7 @@ For valid input:
             "steps": [
               {
                 "step": "conjugation step in ${SupportedLanguages[translationLanguage]}",
-                "explanation": "detailed explanation in ${SupportedLanguages[translationLanguage]}"
+                "explanation": "detailed explanation in ${SupportedLanguages[translationLanguage]}"${STEP_FIELDS(originalLanguage, translationLanguage)}
               }
             ]
           },
@@ -150,7 +151,7 @@ NOTE: DO NOT INCLUDE BACKTICKS (e.g. \`\`\`json) IN RESPONSE! ONLY the JSON obje
 
 Important notes for the response:
 1. Script Use: Use correct Devanagari spellings with diacritics (matras).
-2. Verb Conjugation: Provide detailed explanation of tense, aspect, mood, and agreement.
+2. Verb Conjugation: Provide detailed explanation of tense, aspect, mood, and agreement.${STEPS_RULE(originalLanguage)}
 3. Postposition Usage: Clearly explain function and role of postpositions (e.g., से, को, में).
 4. Compound Verbs: Identify light verb constructions and explain their function.
 5. Politeness: Explain level of formality and pronoun/form choice (e.g., तू vs तुम vs आप).

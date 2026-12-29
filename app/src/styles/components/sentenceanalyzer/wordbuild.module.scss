@@ -1,0 +1,296 @@
+@import '@/styles/variables.module.scss';
+
+// A word being built: letter tiles on a stage, Kkachi on a path under it, and
+// the explanation of the step he's on. One color per step, everywhere: the
+// letters it brought, its stretch of the path, its label and its number.
+.build {
+    // Mixed with the theme's own text color, so they read on light and dark.
+    --tone-0: color-mix(in srgb, var(--bp-read) 90%, var(--foreground));
+    --tone-1: color-mix(in srgb, var(--bp-und) 74%, var(--foreground));
+    --tone-2: color-mix(in srgb, var(--bp-flame) 80%, var(--foreground));
+    --tone-3: color-mix(in srgb, var(--bp-purple) 88%, var(--foreground));
+    --tone-4: color-mix(in srgb, var(--bp-pink) 78%, var(--foreground));
+    --tone-drop: color-mix(in srgb, var(--bp-rev) 86%, var(--foreground));
+    --tile: color-mix(in srgb, var(--foreground) 1%, var(--background));
+
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+}
+
+.stage {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--bp-line);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle, color-mix(in srgb, var(--foreground) 11%, transparent) 1.1px, transparent 1.3px) 50% 50% / 18px 18px,
+        color-mix(in srgb, var(--now) 7%, var(--background));
+    cursor: grab;
+    touch-action: pan-y; // sideways drags scrub the word, up and down still scrolls
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color .35s ease;
+
+    &:active { cursor: grabbing; }
+}
+
+.scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 13rem;
+    pointer-events: none;
+
+    text {
+        font-family: var(--font-display);
+        font-size: 58px;
+        font-weight: 700;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+
+    [data-language="ja"] & text {
+        font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', var(--font-kr-sans);
+    }
+
+    [data-landed] & {
+        animation: word-landed .55s cubic-bezier(.3, 1.6, .5, 1);
+    }
+}
+
+.captions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .1rem;
+    min-height: 1.4rem;
+    margin-top: -1.1rem;
+    padding: 0 1rem .85rem;
+    text-align: center;
+    pointer-events: none;
+
+    &:empty { display: none; }
+}
+
+.sound {
+    font-size: .88rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--bp-ink2);
+}
+
+.meaning {
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--foreground);
+    animation: word-meaning .25s ease-out;
+
+    &[data-stem] {
+        color: var(--bp-ink2);
+        font-weight: 700;
+    }
+}
+
+.controls {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    margin-top: .75rem;
+}
+
+.play {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--bp-und);
+    box-shadow: 0 3px 0 var(--bp-und-d);
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+
+    &:hover { filter: brightness(1.06); }
+
+    &:active {
+        transform: translateY(3px);
+        box-shadow: none;
+    }
+}
+
+// The whole band takes the finger, so a sideways drag never turns into the
+// sheet's swipe down to close (data-no-swipe, hooks/useSheetSwipe).
+.slider {
+    flex: 1;
+    min-width: 0;
+    padding: 0 1.35rem;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.rail {
+    position: relative;
+    height: 4.35rem;
+}
+
+.leg {
+    position: absolute;
+    top: 1.02rem;
+    height: .56rem;
+    background: var(--bp-line);
+    overflow: hidden;
+
+    i {
+        display: block;
+        height: 100%;
+        background: var(--tone);
+        box-shadow: inset 0 .14rem 0 rgba(255, 255, 255, .28);
+    }
+}
+
+.stop {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 100%;
+
+    i {
+        position: absolute;
+        top: 1.3rem;
+        left: 0;
+        width: 1.05rem;
+        height: 1.05rem;
+        border: 3px solid var(--bp-line-strong);
+        border-radius: 50%;
+        background: var(--background);
+        transform: translate(-50%, -50%);
+        transition: border-color .15s ease, background .15s ease;
+    }
+
+    em {
+        position: absolute;
+        top: 2.75rem;
+        left: 0;
+        transform: translateX(-50%);
+        font-family: var(--font-kr-sans), var(--font-display);
+        font-size: .98rem;
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+        color: var(--bp-ink2);
+        transition: color .15s ease;
+    }
+
+    &[data-edge="start"] em { left: -1.2rem; transform: none; }
+    &[data-edge="end"] em { left: auto; right: -1.2rem; transform: none; }
+
+    &[data-reached] {
+        i { border-color: var(--tone); background: var(--tone); }
+        em { color: var(--tone); }
+    }
+
+    &[data-now] em { font-weight: 800; }
+}
+
+.knob {
+    position: absolute;
+    top: 1.3rem;
+    display: grid;
+    place-items: center;
+    width: 2.7rem;
+    height: 2.7rem;
+    border: 3px solid var(--now);
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 3px 0 color-mix(in srgb, var(--now) 75%, #000);
+    transform: translate(-50%, -54%);
+    cursor: grab;
+    transition: border-color .2s ease, box-shadow .2s ease, scale .15s ease;
+
+    [data-held] & {
+        cursor: grabbing;
+        scale: 1.12;
+    }
+}
+
+.notes {
+    display: grid;
+    margin-top: .35rem;
+}
+
+.note {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(6px);
+
+    &[data-now] {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity .2s ease, transform .2s ease;
+    }
+
+    > div + div { margin-top: .6rem; }
+
+    strong {
+        display: flex;
+        align-items: flex-start;
+        gap: .5rem;
+        font-size: 1.02rem;
+        font-weight: 800;
+        line-height: 1.4;
+        color: var(--foreground);
+    }
+
+    p {
+        margin: .3rem 0 0;
+        font-size: .95rem;
+        font-weight: 500;
+        line-height: 1.55;
+        color: var(--foreground);
+    }
+
+    b {
+        font-family: var(--font-kr-sans), var(--font-display);
+        font-weight: 700;
+        color: var(--tone);
+    }
+}
+
+.count {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 8px;
+    background: var(--tone);
+    color: var(--background);
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+@keyframes word-landed {
+    0% { transform: none; }
+    40% { transform: translateY(-7%) scale(1.03); }
+    100% { transform: none; }
+}
+
+@keyframes word-meaning {
+    from { opacity: 0; transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scene, .meaning, .note { animation: none !important; transition: none !important; }
+}

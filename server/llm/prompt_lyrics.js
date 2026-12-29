@@ -1,5 +1,6 @@
 const SupportedLanguages = require('../supported_languages');
 const { chineseScriptRule, isChinese } = require('./chineseScript');
+const { STEP_FIELDS, STEPS_RULE, BASE_FIELD } = require('./conjugationSteps');
 
 const LYRICS_ANALYSIS_PROMPT = (originalLanguage = 'ko', translationLanguage = 'en') => `${chineseScriptRule(originalLanguage, translationLanguage)}You are a ${SupportedLanguages[originalLanguage]} song lyrics analysis tool that provides explanations in ${SupportedLanguages[translationLanguage]}. First, validate if the input is a proper ${SupportedLanguages[originalLanguage]} song lyric segment or line. Then analyze the input in the context of the full lyrics and return a JSON response.
 
@@ -78,13 +79,13 @@ For valid input:
         },
         "grammar": {
           "role": "Brief description of the role of this word in the lyric line, MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
-          "conjugation": {
+          "conjugation": {${BASE_FIELD(translationLanguage)}
             "tense": "tense in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
             "formality": "formality in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
             "steps": [
               {
                 "step": "conjugation step MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
-                "explanation": "detailed explanation MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)"
+                "explanation": "detailed explanation MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)"${STEP_FIELDS(originalLanguage, translationLanguage)}
               }
             ]
           },
@@ -158,7 +159,7 @@ Important notes for the response:
 3. Omit any fields that aren't applicable rather than using null or empty values.
 4. Include all relevant grammatical and cultural information in the details.
 5. For single words, still include at least one grammar point (this can be about word formation, conjugation pattern, or usage).
-6. Make sure to break down any conjugated forms into their individual steps.
+6. Make sure to break down any conjugated forms into their individual steps.${STEPS_RULE(originalLanguage)}
 7. For single words with particles, analyze both the root word and the particle.
 8. The combined text of the components must exactly match the original input.
 9. It is EXTREMELY important that the text and dictionary_form fields are populated for every single component.

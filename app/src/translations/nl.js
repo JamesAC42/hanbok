@@ -453,7 +453,12 @@ export const nl = {
             person: 'Persoon',
             number: 'Getal',
             gender: 'Geslacht',
-            mood: 'Wijs'
+            mood: 'Wijs',
+            dictionaryForm: 'Woordenboekvorm',
+            takeOff: 'Haal {ending} weg',
+            stem: 'stam',
+            play: 'Speel de stappen af',
+            pause: 'Pauze'
         },
         hoverExplanation: 'Zweef over een woord voor uitleg.',
         sentenceNotes: {

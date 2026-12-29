@@ -1,5 +1,6 @@
 const SupportedLanguages = require('../supported_languages');
 const { chineseScriptRule } = require('./chineseScript');
+const { STEP_FIELDS, STEPS_RULE, BASE_FIELD } = require('./conjugationSteps');
 
 const ANALYSIS_PROMPT = (originalLanguage = 'ru', translationLanguage = 'en') => `${chineseScriptRule(originalLanguage, translationLanguage)}You are a ${SupportedLanguages[originalLanguage]} language analysis tool that provides explanations in ${SupportedLanguages[translationLanguage]}. First, validate if the input is either a proper ${SupportedLanguages[originalLanguage]} sentence or a valid ${SupportedLanguages[originalLanguage]} word. Then analyze the input and return a JSON response.
 
@@ -91,7 +92,7 @@ For valid input:
             "name": "case name for nouns/adjectives/pronouns (e.g., nominative, genitive) in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
             "function": "function of this case in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)"
           },
-          "conjugation": {
+          "conjugation": {${BASE_FIELD(translationLanguage)}
             "aspect": "aspect for verbs (perfective/imperfective) in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
             "tense": "tense for verbs in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
             "person": "person for verbs (1st/2nd/3rd) in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
@@ -101,7 +102,7 @@ For valid input:
             "steps": [
               {
                 "step": "conjugation/declension step MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
-                "explanation": "detailed explanation MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)"
+                "explanation": "detailed explanation MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)"${STEP_FIELDS(originalLanguage, translationLanguage)}
               }
             ]
           }
@@ -158,7 +159,7 @@ Important notes for the response:
 1. Cyrillic and Transliteration: Always include accurate transliteration for all Russian text to help learners with pronunciation.
 2. Case Analysis: For nouns, adjectives, and pronouns, clearly identify the case and explain its function in the sentence.
 3. Aspect Analysis: For verbs, always identify whether they are perfective or imperfective and explain the significance.
-4. Verb Conjugation: Provide detailed analysis of verb forms including tense, person, number, and gender (for past tense).
+4. Verb Conjugation: Provide detailed analysis of verb forms including tense, person, number, and gender (for past tense).${STEPS_RULE(originalLanguage)}
 5. Word Stress: When relevant, indicate which syllable is stressed in words.
 6. Motion Verbs: For verbs of motion, explain the distinction between unidirectional and multidirectional verbs.
 7. Prefixed Verbs: For verbs with prefixes, explain how the prefix modifies the meaning of the base verb.

@@ -456,7 +456,12 @@ export const fr = {
             person: 'Personne',
             number: 'Nombre',
             gender: 'Genre',
-            mood: 'Mode'
+            mood: 'Mode',
+            dictionaryForm: 'Forme du dictionnaire',
+            takeOff: 'Enlever {ending}',
+            stem: 'radical',
+            play: 'Lire les étapes',
+            pause: 'Pause'
         },
         variants: {
             title: 'Variantes',
