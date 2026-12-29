@@ -1388,15 +1388,18 @@ $wide: 900px;
     }
 }
 
-// Two big quotes above the wall: a short one and a longer one, side by side
-// on wide screens with the names lined up at the bottom.
+// Big quotes above the wall. On wide screens the two short ones sit side by
+// side with the names lined up at the bottom, and the long one goes under them.
 .featuredRow {
     display: grid;
     gap: 1rem;
     max-width: 62rem;
     margin: 0 auto 1rem;
 
-    @media (min-width: $wide) { grid-template-columns: 2fr 3fr; }
+    @media (min-width: $wide) {
+        grid-template-columns: 1fr 1fr;
+        > :last-child { grid-column: 1 / -1; }
+    }
 }
 
 .featured {
