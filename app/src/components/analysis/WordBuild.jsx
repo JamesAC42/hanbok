@@ -173,7 +173,7 @@ const WordBuild = ({ build, language, showPronunciation }) => {
         track('word_build', { how, language, steps: last });
     };
 
-    // Plays once when it comes into view.
+    // Plays once when it comes into view, unless someone got there first.
     useEffect(() => {
         const el = root.current;
         if (!el) return undefined;
@@ -181,6 +181,7 @@ const WordBuild = ({ build, language, showPronunciation }) => {
         const seen = new IntersectionObserver(([entry]) => {
             if (!entry.isIntersecting) return;
             seen.disconnect();
+            if (used.current) return; // already being played with: don't take it over
             setPlaying(true);
             setGlide(true);
             raf.current = requestAnimationFrame(() => run(last, { pace: STEP_MS, hold: HOLD_MS }));
