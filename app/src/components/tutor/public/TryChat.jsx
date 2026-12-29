@@ -9,6 +9,7 @@ import { streamTutorTry } from '@/lib/tutorStream';
 import { rememberTutorTry } from '@/lib/tutorTry';
 import { PRICE_IDS, startCheckout } from '@/lib/checkout';
 import { TUTOR_PLAN_LIMITS } from '@/lib/tutorPlans';
+import HorangMessage from './HorangMessage';
 import styles from '@/styles/pages/tutorlanding.module.scss';
 
 export const TRY_LANGUAGES = [
@@ -167,16 +168,13 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
                 onWheel={() => { followRef.current = false; }}
                 onTouchMove={() => { followRef.current = false; }}
             >
-                <div className={styles.msgRow}>
-                    <Tiger pose="happy" size={34} label="" className={styles.msgAvatar} />
-                    <div className={`${styles.bubble} ${styles.bubbleHo}`}>
-                        {account ? (
-                            <p><span lang={lang}>{current.hello}</span> I&apos;m Horang. Ask me anything about {current.name}. Your free question this week gets saved to your chats, so you can ask follow-ups.</p>
-                        ) : (
-                            <p><span lang={lang}>{current.hello}</span> I&apos;m Horang. Ask me one question about {current.name} and I&apos;ll answer it right here. You don&apos;t need an account.</p>
-                        )}
-                    </div>
-                </div>
+                <HorangMessage>
+                    {account ? (
+                        <p><span lang={lang}>{current.hello}</span> I&apos;m Horang. Ask me anything about {current.name}. Your free question this week gets saved to your chats, so you can ask follow-ups.</p>
+                    ) : (
+                        <p><span lang={lang}>{current.hello}</span> I&apos;m Horang. Ask me one question about {current.name} and I&apos;ll answer it right here. You don&apos;t need an account.</p>
+                    )}
+                </HorangMessage>
 
                 {state === 'idle' && (
                     <div className={styles.starters}>
@@ -195,22 +193,16 @@ export default function TryChat({ prefill, onLanguage, account = null }) {
                 )}
 
                 {asked && (state === 'asking' || state === 'done') && (
-                    <div className={styles.msgRow}>
-                        <Tiger pose="happy" size={34} label="" className={styles.msgAvatar} />
-                        <div className={`${styles.bubble} ${styles.bubbleHo} ${styles.answer}`}>
-                            {answer ? <MarkdownRenderer content={answer} /> : null}
-                            {state === 'asking' && (
-                                <span className={styles.typing} aria-label="Horang is writing"><i /><i /><i /></span>
-                            )}
-                        </div>
-                    </div>
+                    <HorangMessage answer>
+                        {answer ? <MarkdownRenderer content={answer} /> : null}
+                        {state === 'asking' && (
+                            <span className={styles.typing} aria-label="Horang is writing"><i /><i /><i /></span>
+                        )}
+                    </HorangMessage>
                 )}
 
                 {(state === 'blocked' || state === 'error') && note && (
-                    <div className={styles.msgRow}>
-                        <Tiger pose="think" size={34} label="" className={styles.msgAvatar} />
-                        <div className={`${styles.bubble} ${styles.bubbleHo}`}><p>{note}</p></div>
-                    </div>
+                    <HorangMessage pose="think"><p>{note}</p></HorangMessage>
                 )}
             </div>
 
