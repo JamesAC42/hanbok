@@ -111,7 +111,6 @@ export default async function WordListPage({ params }) {
                 </Hero>
 
                 <div className={al.answer}><p>{list.intro}</p></div>
-                <WorkbookCard page="korean_words" slug={list.slug} slim />
 
                 <div className={al.articleBody}>
                     <article className={styles.article}>

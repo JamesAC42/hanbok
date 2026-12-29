@@ -99,7 +99,8 @@ const withWall = (event, data) => {
 // Listen-first test side (lib/listenTest) on sign-up events, so sign-ups can
 // be split by side.
 const withListenTest = (event, data) => {
-    if (typeof window === 'undefined' || !FOLLOW_EVENTS.includes(event)) return data;
+    const phraseTry = event === 'seo_try' && String(data?.source || '').startsWith('phrase_page');
+    if (typeof window === 'undefined' || !(phraseTry || FOLLOW_EVENTS.includes(event))) return data;
     try {
         const lv = localStorage.getItem('hanbokListenTest');
         return lv ? { ...(data || {}), lv } : data;
