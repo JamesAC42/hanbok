@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Mascot from '@/components/Mascot';
 import Tiger from '@/components/Tiger';
-import { FEATURED_REVIEW, MORE_REVIEWS, redditProfile } from '@/lib/reviews';
+import { FEATURED_REVIEWS, MORE_REVIEWS, redditProfile } from '@/lib/reviews';
 import SignUpLine from '@/components/adlanding/SignUpLine';
 import styles from '@/styles/pages/adlanding.module.scss';
 import HeroArtPreload from '@/components/adlanding/HeroArtPreload';
@@ -224,10 +224,14 @@ export function Reviews({ stats, showNumbers = true, id }) {
                     ))}
                 </ul>
             )}
-            <figure className={styles.featured}>
-                <blockquote>{FEATURED_REVIEW.quote}</blockquote>
-                <figcaption><Who r={FEATURED_REVIEW} i={0} /></figcaption>
-            </figure>
+            <div className={styles.featuredRow}>
+                {FEATURED_REVIEWS.map((r, i) => (
+                    <figure key={r.name} className={styles.featured}>
+                        <blockquote>{r.quote}</blockquote>
+                        <figcaption><Who r={r} i={i} /></figcaption>
+                    </figure>
+                ))}
+            </div>
             <div className={styles.wall}>
                 {cols.map((col, c) => (
                     <div key={c} className={`${styles.wallCol} ${col.phone ? styles.wallPhone : styles.wallWide} ${c === 2 ? styles.wallDown : ''}`}>
