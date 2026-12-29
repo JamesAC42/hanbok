@@ -10,6 +10,11 @@
     font-family: var(--font-display);
     color: var(--foreground);
 
+    @media screen and (max-width: 725px) {
+        margin-top: .8rem;
+        padding-top: .8rem;
+    }
+
     .tags {
         display: flex;
         flex-wrap: wrap;

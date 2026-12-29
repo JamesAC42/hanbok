@@ -20,10 +20,12 @@
         z-index:1000;
         transform:translateX(-100%);
         transition:transform .2s cubic-bezier(.455, .03, .515, .955);
-        box-shadow:.5rem 0 2rem rgba(0, 0, 0, .2);
 
+        // The shadow only while the menu is open: shut, it still reached onto
+        // the page and left a gray band down its left edge.
         &:not(.collapsed) {
             transform:translateX(0);
+            box-shadow:.5rem 0 2rem rgba(0, 0, 0, .2);
         }
     }
 }
@@ -224,6 +226,7 @@
     @media (max-width: 1000px) {
         transform:translateX(-100%);
         transition:none;
+        box-shadow:none;
     }
 }
 
@@ -314,6 +317,15 @@
         z-index:1001;
         cursor:pointer;
         @include flex-center;
+
+        // Centered in the shorter top bar.
+        @media (max-width: 725px) {
+            top:calc(.42rem + var(--promo-h, 0px));
+            left:.6rem;
+            width:2.45rem;
+            height:2.45rem;
+            border-radius:12px;
+        }
 
         &:active { transform:translateY(3px); box-shadow:none; }
 

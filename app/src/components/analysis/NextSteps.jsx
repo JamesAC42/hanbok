@@ -183,7 +183,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
     }, [toast]);
 
     return (
-        <section className={`${styles.nextSteps} ${className}`} aria-label="Next steps">
+        <section className={`${styles.nextSteps} ${compact ? styles.compact : ''} ${className}`} aria-label="Next steps">
             {!compact && (
                 <div className={styles.railHead}>
                     <Mascot pose="point" size={88} />
@@ -215,7 +215,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
 
             {sentenceId && (
                 <Link href="/tutor" className={styles.alt} onClick={() => rememberTutorSentence(sentenceId)}>
-                    <Tiger size={48} />
+                    <Tiger size={compact ? 40 : 48} />
                     <span>
                         <b>Ask Horangi about this sentence</b>
                         <small>Why is it built this way? How else could I say it?</small>

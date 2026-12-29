@@ -1222,6 +1222,10 @@
     align-items: center;
     gap: .6rem;
     padding: .2rem 1.1rem 1.1rem;
+
+    @media screen and (max-width: 725px) {
+        padding: .2rem 0 0;
+    }
 }
 
 .saveButton {

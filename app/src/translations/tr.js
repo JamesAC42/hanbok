@@ -502,15 +502,15 @@ export const tr = {
         messages: {
             'related-words': {
                 main: 'Kelime ilişkilerine erişmek ve kelime dağarcığınızı genişletmek için ücretsiz bir hesap oluşturun!',
-                sub: 'Dil becerilerini geliştirmek için Hanbok kullanan binlerce Korece öğrenen kişiye katılın.'
+                sub: 'Dil becerilerini geliştirmek için Hanbok kullanan binlerce öğrenciye katılın.'
             },
             'audio': {
                 main: 'Ses üretmek ve ana dilde telaffuzu duymak için ücretsiz bir hesap oluşturun!',
-                sub: 'Konuşma ve dinleme becerilerini geliştirmek için Hanbok kullanan binlerce Korece öğrenen kişiye katılın.'
+                sub: 'Konuşma ve dinleme becerilerini geliştirmek için Hanbok kullanan binlerce öğrenciye katılın.'
             },
             'default': {
                 main: '{type} kaydetmeye başlamak ve öğrenme ilerlemenizi takip etmek için ücretsiz bir hesap oluşturun!',
-                sub: 'Dil becerilerini geliştirmek için Hanbok kullanan binlerce Korece öğrenen kişiye katılın.'
+                sub: 'Dil becerilerini geliştirmek için Hanbok kullanan binlerce öğrenciye katılın.'
             },
             'image-extracts': {
                 main: 'Görüntülerden metin çıkarmak için ücretsiz bir hesap oluşturun!',

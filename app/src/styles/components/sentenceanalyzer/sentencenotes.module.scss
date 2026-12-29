@@ -31,7 +31,10 @@
     }
 
     @media screen and (max-width: 725px) {
+        margin: 0;
+
         .sentenceNotesHeader {
+            margin-bottom: .7rem;
             font-size: 1.45rem;
         }
         .sentenceNotesGrid {

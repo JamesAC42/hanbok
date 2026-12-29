@@ -56,6 +56,8 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
     const [loadingSentence, setLoadingSentence] = useState(!!propSentenceId && !shown);
 
     const [translationMode, setTranslationMode] = useState(false);
+    // Scrolled into the breakdown: the Horangi button folds to just the face.
+    const [reading, setReading] = useState(false);
 
     const handleExampleClick = (sentence) => {
         if (window.setInputText) {
@@ -188,7 +190,10 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
     };
 
     return (
-        <div className={`${styles.container} ${analysis ? styles.containerWithAnalysis : ''}`}>
+        <div
+            className={`${styles.container} ${analysis ? styles.containerWithAnalysis : ''}`}
+            onScroll={(e) => { if (e.target === e.currentTarget) setReading(e.currentTarget.scrollTop > 120); }}
+        >
     
             { 
                 !analysis && false && (
@@ -267,12 +272,13 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
             {analysis && loadedIds && (
                 <Link 
                     href="/tutor"
-                    className={styles.floatingChatButton}
+                    className={`${styles.floatingChatButton} ${reading ? styles.chatFolded : ''}`}
                     title={t('sentenceForm.askAIHelp')}
+                    aria-label="Ask Horangi"
                     onClick={() => rememberTutorSentence(loadedIds.publicId || loadedIds.sentenceId)}
                 >
-                    <Tiger size={34} />
-                    <span>Ask Horangi</span>
+                    <span className={styles.chatFace}><Tiger size={30} label="" /></span>
+                    <span className={styles.chatLabel}>Ask<span className={styles.chatName}> Horangi</span></span>
                 </Link>
             )}
 

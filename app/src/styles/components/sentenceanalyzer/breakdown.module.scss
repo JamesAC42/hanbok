@@ -145,6 +145,10 @@
 }
 
 @media screen and (max-width: 725px) {
+    .breakdown {
+        margin-top: 1.2rem;
+    }
+
     .breakdownContent {
         gap: .7rem .45rem;
     }

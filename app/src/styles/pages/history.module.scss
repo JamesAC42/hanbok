@@ -8,7 +8,7 @@ $purple-text: color-mix(in srgb, var(--bp-purple) 68%, var(--foreground));
 
 .historyContainer {
     @include dashboard-page;
-    height: calc(100dvh - 5.2rem - var(--promo-h, 0px));
+    height: calc(100dvh - var(--nav-h, 4.2rem) - var(--promo-h, 0px));
     overflow-y: auto;
     color: var(--foreground);
 }

@@ -190,6 +190,7 @@ const WordInfo = ({wordInfo, shouldAnimate, language, translationLanguage, showP
             >
                 <div className={styles.mobileHandle} onClick={onClose}>
                     <div className={styles.handleBar}></div>
+                    <button type="button" className={styles.sheetClose} aria-label="Close">×</button>
                 </div>
                 <div className={styles.wordInfoBackground}></div>
                 <div className={styles.wordInfoContainerInner}>

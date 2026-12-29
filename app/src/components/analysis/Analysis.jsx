@@ -28,6 +28,7 @@ import MistakesCard from '@/components/analysis/MistakesCard';
 import ReportBreakdown from './ReportBreakdown';
 import AnalysisLayers from '@/components/analysis/layers/AnalysisLayers';
 import useSavedWords from '@/hooks/useSavedWords';
+import useSheetSwipe from '@/hooks/useSheetSwipe';
 import { markStage } from '@/lib/todayLoop';
 
 const Analysis = ({
@@ -176,6 +177,9 @@ const Analysis = ({
         }, 200);
     }
 
+    // Phones and tablets: word details are a sheet you can swipe down to close.
+    const sheetRef = useSheetSwipe(!!wordInfo, handleCloseWordInfo);
+
     const handleMarkDoNotCache = async () => {
         if (!sentenceId || cacheUpdating || doNotCache) {
             return;
@@ -228,7 +232,7 @@ const Analysis = ({
             </nav>
             )}
 
-            {!isLyric && <QuotaDisplay smallScreensOnly />}
+            {!isLyric && <QuotaDisplay smallScreensOnly onResult />}
 
             <div className={styles.mainGrid}>
                 <div className={styles.contentColumn}>
@@ -284,7 +288,7 @@ const Analysis = ({
                             analysis={analysis} 
                             language={originalLanguage}
                             setWordInfo={setWordInfo}
-                            resetLockedWord={showTransition}
+                            resetLockedWord={showTransition || isClosing}
                             shouldAnimate={shouldAnimate}
                             showPronunciation={showPronunciation}
                             savedWords={user && !savedWordsState.loading ? savedWordsState.savedWords : null} />
@@ -356,7 +360,7 @@ const Analysis = ({
                 </div>
 
                 {/* Sidebar / Bottom Sheet for Word Info */}
-                <div className={`${styles.sidebarColumn} ${wordInfo ? styles.active : ''} ${isClosing ? styles.closing : ''}`}>
+                <div ref={sheetRef} className={`${styles.sidebarColumn} ${wordInfo ? styles.active : ''} ${isClosing ? styles.closing : ''}`}>
                     {wordInfo ? (
                          <WordInfo 
                             wordInfo={wordInfo}

@@ -29,15 +29,15 @@
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	justify-content: center;
-	min-height:calc(100dvh - 4.5rem - var(--promo-h, 0px));
-	max-height:calc(100dvh - 4.5rem - var(--promo-h, 0px));
+	// "safe": when the form is taller than the screen, start at the top
+	// instead of cutting the top off.
+	justify-content: safe center;
+	min-height:calc(100dvh - var(--nav-h, 4.2rem) - var(--promo-h, 0px));
+	max-height:calc(100dvh - var(--nav-h, 4.2rem) - var(--promo-h, 0px));
 
 	width:100%;
 
-	padding:0 1rem;
-
-	padding-bottom:2rem;
+	padding:.75rem 1rem 2rem;
 
 	position:relative;
 
@@ -46,7 +46,10 @@
 	&.containerWithAnalysis {
 		display: block;
 
+		// Phones: sections run edge to edge and bring their own side padding
+		// (analysis.module.scss). Room at the end for the Horangi button.
 		@media screen and (max-width: 725px) {
+			padding: 0 0 5rem;
 		}
 	}
 }
@@ -240,10 +243,6 @@
     letter-spacing: .05em;
     text-transform: uppercase;
 
-    img {
-        margin: -4px 0;
-    }
-
     &:active {
         transform: translateY(4px);
         box-shadow: 0 0 0 var(--bp-flame-d);
@@ -253,6 +252,57 @@
     @media (max-width: 1200px) {
         display: flex;
     }
+
+    transition: opacity .15s ease, visibility .15s;
+
+    // The sign-up card is where this button floats (PhraseKeep.jsx).
+    :global(body[data-keep-card-low]) & {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+// Horangi's face on a white disc. The drawing has a rough white sticker edge
+// that showed against the orange; on white it disappears. White in every theme.
+.chatFace {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.chatLabel {
+    overflow: hidden;
+    max-width: 10rem;
+    white-space: nowrap;
+    transition: max-width .2s ease, opacity .15s ease;
+}
+
+// Phones: just "Ask", so it covers less of the page.
+.chatName {
+    @media (max-width: 725px) {
+        display: none;
+    }
+}
+
+// Once someone is reading on a phone, only the face stays.
+.chatFolded {
+    @media (max-width: 725px) {
+        gap: 0;
+        padding: .35rem;
+
+        .chatLabel {
+            max-width: 0;
+            opacity: 0;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chatLabel { transition: none; }
 }
 
 // Shown on /sentence/<id> while its analysis loads.

@@ -16,7 +16,9 @@
 
 .navigation {
     position: sticky;
-    top: .75rem;
+    // The room above it is the scrolling container's own padding. An offset
+    // here pushed the bar down over whatever came next.
+    top: 0;
     z-index: 100;
     display: flex;
     align-items: center;
@@ -29,8 +31,14 @@
     background: var(--background);
     box-shadow: 0 4px 0 var(--bp-line);
 
+    // Phones: a plain bar right under the site's top bar.
     @media screen and (max-width: 725px) {
-        margin: 0 .25rem 1rem;
+        gap: .25rem;
+        margin: 0;
+        padding: .3rem .4rem .3rem .6rem;
+        border-width: 0 0 2px;
+        border-radius: 0;
+        box-shadow: none;
     }
 }
 
@@ -41,6 +49,14 @@
     scrollbar-width: none;
     min-width: 0;
     &::-webkit-scrollbar { display: none; }
+
+    // Where the tabs don't all fit, the last one fades out instead of being
+    // cut mid-letter, so the row reads as something to swipe.
+    @media screen and (max-width: 480px) {
+        gap: 0;
+        padding-right: .5rem;
+        mask-image: linear-gradient(to right, #000 calc(100% - .75rem), transparent);
+    }
 
     button {
         flex: none;
@@ -70,13 +86,15 @@
 
         @media screen and (max-width: 725px) {
             padding: .45rem .65rem;
-            font-size: .72rem;
+            font-size: .82rem;
+            letter-spacing: 0;
+            text-transform: none;
         }
 
+        // All four tabs and the three icons fit a 390px screen.
         @media screen and (max-width: 480px) {
-            padding: .45rem .5rem;
-            font-size: .68rem;
-            letter-spacing: .03em;
+            padding: .45rem .38rem;
+            font-size: .78rem;
         }
     }
 }
@@ -87,7 +105,13 @@
     flex-shrink: 0;
 
     @media screen and (max-width: 480px) {
-        gap: .2rem;
+        gap: 0;
+
+        button {
+            width: 2.1rem;
+            height: 2.4rem;
+            font-size: 1.3rem;
+        }
     }
 }
 
@@ -109,6 +133,10 @@
     flex-direction: column;
     gap: 1.5rem;
     min-width: 0;
+
+    @media screen and (max-width: 725px) {
+        gap: 0;
+    }
 }
 
 .sidebarColumn {
@@ -135,9 +163,16 @@
         overflow: hidden;
         display: none;
 
+        // --drag: how far a finger has pulled the sheet down (useSheetSwipe).
         &.active {
             display: flex;
+            transform: translateY(var(--drag, 0px));
+            transition: transform .2s ease-out;
             animation: slideUp 0.2s cubic-bezier(0.075, 0.82, 0.165, 1);
+        }
+
+        &[data-dragging] {
+            transition: none;
         }
 
         &.closing {
@@ -153,9 +188,15 @@
     padding: 1.5rem 1.75rem;
     scroll-margin-top: 6rem;
 
+    // Phones: no box inside a box. Sections run edge to edge with a soft band
+    // between them; --gut is their side padding (panels that bring their own
+    // set it lower: the paragraph reader, song pages).
     @media screen and (max-width: 725px) {
-        margin: 0 .25rem;
-        padding: 1.1rem 1rem;
+        padding: 1.1rem var(--gut, 1rem) 1.3rem;
+        border: 0;
+        border-bottom: 8px solid color-mix(in srgb, var(--foreground) 7%, var(--background));
+        border-radius: 0;
+        scroll-margin-top: 3.2rem;
     }
 }
 
@@ -165,11 +206,20 @@
     text-align: center;
     padding: 1.4rem 1.75rem 1.6rem;
 
+    @media screen and (max-width: 725px) {
+        padding: 1rem var(--gut, 1rem) 1.1rem;
+    }
+
     .heroTop {
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: .75rem;
+
+        // Phones open on the sentence itself.
+        @media screen and (max-width: 725px) {
+            display: none;
+        }
     }
 
     .stageTag {
@@ -205,12 +255,17 @@
         line-height: 1.5;
         color: var(--foreground);
 
+        // Korean breaks at its spaces, never inside a word (한강 / 에서).
         &:global(.korean) {
             font-family: var(--font-kr-sans);
+            word-break: keep-all;
+            overflow-wrap: anywhere;
         }
 
         @media screen and (max-width: 725px) {
+            margin: 0 0 .25rem;
             font-size: 1.6rem;
+            line-height: 1.4;
         }
     }
 
@@ -253,6 +308,10 @@
         justify-content: center;
         gap: 1rem;
         margin-top: 1.1rem;
+
+        @media screen and (max-width: 725px) {
+            margin-top: .85rem;
+        }
     }
 }
 
@@ -265,6 +324,10 @@
     font-size: .78rem;
     font-weight: 700;
     color: var(--bp-ink2);
+
+    @media screen and (max-width: 725px) {
+        margin-top: 1rem;
+    }
 
     span {
         display: inline-flex;
@@ -301,7 +364,7 @@
 }
 
 @keyframes slideDown {
-    from { transform: translateY(0); }
+    from { transform: translateY(var(--drag, 0px)); }
     to { transform: translateY(100%); }
 }
 
@@ -325,6 +388,11 @@
         display: block;
         padding: 0 .25rem;
     }
+
+    @media screen and (max-width: 725px) {
+        padding: 1rem 0 0;
+        border-bottom: 8px solid color-mix(in srgb, var(--foreground) 7%, var(--background));
+    }
 }
 
 // Sign-up ask under the breakdown for visitors from a phrase page (PhraseKeep).
@@ -338,6 +406,14 @@
     box-shadow: 0 4px 0 var(--bp-keep-line);
     background: color-mix(in srgb, var(--bp-keep) 8%, var(--background));
     text-align: left;
+
+    @media screen and (max-width: 725px) {
+        gap: .75rem;
+        margin-top: 1rem;
+        padding: .85rem .9rem .9rem;
+        border-radius: 16px;
+        box-shadow: none;
+    }
 
     @media (min-width: 760px) {
         grid-template-columns: 1fr auto;

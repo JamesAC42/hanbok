@@ -158,24 +158,46 @@
         }
     }
 
+    // Phones: the point's name is a tinted strip and the rest is plain text
+    // at the section's own width, not a card inside the section.
     @media screen and (max-width: 725px) {
+        margin: 0;
+
+        .grammarListTop {
+            margin-bottom: .8rem;
+        }
+
         .grammarListHeader {
             font-size: 1.45rem;
         }
 
+        .grammarListContainer {
+            gap: 1.6rem;
+        }
+
         .grammarListItem {
+            border: 0;
+            border-radius: 0;
+            box-shadow: none;
+            overflow: visible;
+
             .grammarListItemPattern {
                 font-size: 1.12rem;
-                padding: .75rem .9rem;
+                padding: .6rem .8rem;
+                border-radius: 12px;
             }
 
             .grammarListItemExplanation {
                 font-size: .96rem;
-                padding: .85rem .9rem .3rem;
+                padding: .7rem 0 .2rem;
             }
 
             .grammarListItemExamples {
-                padding: .3rem .9rem .9rem;
+                padding: .3rem 0 .6rem;
+
+                .grammarListItemExample {
+                    padding: .55rem .8rem;
+                }
             }
         }
     }

@@ -26,6 +26,55 @@
     color: var(--foreground);
 }
 
+// Phones: the boxes keep the section's side padding and the "other ways to go"
+// become one list with thin lines between rows.
+@media screen and (max-width: 725px) {
+    .compact {
+        gap: 0;
+
+        > .keep,
+        > .trial,
+        > .invite {
+            margin: 0 var(--gut, 1rem) 1rem;
+        }
+
+        > .alt {
+            gap: .75rem;
+            padding: .75rem var(--gut, 1rem);
+            border: 0;
+            border-top: 1px solid var(--bp-line);
+            border-radius: 0;
+            box-shadow: none;
+            background: none;
+
+            &:active { transform: none; background: var(--bp-soft); }
+
+            // The arrow says the row opens another page.
+            &::after {
+                content: "";
+                flex: none;
+                width: .5rem;
+                height: .5rem;
+                margin: 0 .2rem 0 auto;
+                border: solid var(--bp-ink2);
+                border-width: 2px 2px 0 0;
+                transform: rotate(45deg);
+            }
+        }
+
+        // Nothing above the list: no line and no gap there either.
+        > .alt:first-child { border-top: 0; }
+
+        .altIcon,
+        .altFace {
+            width: 40px;
+            height: 40px;
+        }
+
+        .altIcon { border-radius: 12px; }
+    }
+}
+
 // Keep
 
 .keep {

@@ -115,21 +115,23 @@ const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, au
 
     return (
         <section className={styles.layers} aria-label="Go deeper">
-            <div className={styles.layerRow} role="tablist">
+            <div className={styles.layerBar}>
                 <span className={styles.rowLabel}>Go deeper</span>
-                {layers.map(l => (
-                    <button
-                        key={l.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={open === l.id}
-                        className={`${styles.layerTab} ${open === l.id ? styles.layerTabOpen : ''}`}
-                        onClick={() => toggle(l.id)}
-                    >
-                        {l.label}
-                        {l.plus && !hasPlus && <span className={styles.plusBadge}>Plus</span>}
-                    </button>
-                ))}
+                <div className={styles.layerRow} role="tablist">
+                    {layers.map(l => (
+                        <button
+                            key={l.id}
+                            type="button"
+                            role="tab"
+                            aria-selected={open === l.id}
+                            className={`${styles.layerTab} ${open === l.id ? styles.layerTabOpen : ''}`}
+                            onClick={() => toggle(l.id)}
+                        >
+                            {l.label}
+                            {l.plus && !hasPlus && <span className={styles.plusBadge}>Plus</span>}
+                        </button>
+                    ))}
+                </div>
             </div>
             {open === 'sound' && <SoundLayer analysis={analysis} hasPlus={hasPlus} sentenceId={sentenceId} auto={auto} />}
             {open === 'map' && <MapLayer analysis={analysis} language={language} hasPlus={layerPlus('map')} auto={auto} />}

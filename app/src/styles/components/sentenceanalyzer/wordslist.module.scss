@@ -4,6 +4,10 @@
     margin: .25rem 0 1rem;
     font-family: var(--font-display);
 
+    @media screen and (max-width: 725px) {
+        margin: 0;
+    }
+
     .wordsListHeader {
         @include bp-title;
         font-size: 1.7rem;
@@ -146,21 +150,33 @@
             font-size: 1.45rem;
         }
 
+        // A list with thin lines, not a stack of boxes: the word on the left,
+        // Add on the right.
         .wordListItem {
-            padding: .7rem .8rem;
+            margin: 0;
+            padding: .7rem 0;
+            border: 0;
+            border-bottom: 1px solid var(--bp-line);
+            border-radius: 0;
+            flex-wrap: nowrap;
+
+            .wordInfo {
+                gap: .1rem .6rem;
+            }
 
             .wordListItemActions .wordListItemAction {
                 min-width: 0;
-                padding: .5rem .7rem;
+                padding: .45rem .65rem;
             }
 
-            .wordInfo {
-                flex-basis: 100%;
+            .showRelatedButton {
+                margin-left: 0;
+                padding: .35rem 0;
             }
+        }
 
-            .wordListItemActions {
-                order: 3;
-            }
+        .wordsListContainer > :last-child > .wordListItem:last-child {
+            border-bottom: 0;
         }
     }
 }
@@ -338,26 +354,10 @@
         }
     }
 
-    // Phones: the button sits under the word, so put the tip beside the
-    // button (centered on it) with the arrow pointing left, instead of
-    // above it where it would cover the word.
-    @media (max-width: 600px) {
-        left: calc(100% + 1.1rem);
-        bottom: auto;
-        top: 50%;
-        transform: translateY(-50%);
-        max-width: calc(100vw - 9.5rem);
-
-        .addWordTooltipInner .addWordTooltipIcon {
-            left: -0.9rem;
-            top: 50%;
-            bottom: auto;
-            transform: translate(-100%, -50%) rotate(45deg);
-
-            svg {
-                font-size: 1.5rem;
-            }
-        }
+    // Phones: no room for it beside the button, and the line above the list
+    // (or the sign-up box) already says these become flashcards.
+    @media (max-width: 725px) {
+        display: none;
     }
 
 }
