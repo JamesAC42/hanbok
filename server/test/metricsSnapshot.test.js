@@ -340,3 +340,31 @@ test('firstDay: sign-up-day habits split by whether the account came back in wee
     assert.deepStrictEqual(next.all.byFirstDay.breakdowns, { 1: { users: 1, cameBack: 1 } });
     assert.deepStrictEqual(next.all.byFirstDay.sessions, { 1: { users: 1, cameBack: 1 } });
 });
+
+test('snapshot: first day tells a learner\'s own sentence from one of ours', () => {
+    const { firstDayFrom, markCommon } = require('../controllers/admin/snapshot');
+    const day = (d, h) => new Date(Date.UTC(2026, 11, d, h));
+    const rows = [
+        { userId: 1, text: 'ours', dateCreated: day(10, 9) },
+        { userId: 1, text: 'mine', dateCreated: day(12, 9) }, // back on day 2 with their own
+        { userId: 2, text: 'ours', dateCreated: day(10, 9) },
+        { userId: 2, text: 'ours', dateCreated: day(11, 9) }, // back on day 1 with ours again
+        { userId: 3, text: 'mine twice', dateCreated: day(10, 9) },
+    ];
+    const marked = markCommon(rows, [
+        { _id: { text: 'ours', userId: 1 }, n: 1 },
+        { _id: { text: 'ours', userId: 2 }, n: 2 },
+        { _id: { text: 'ours', userId: null }, n: 40 },
+        { _id: { text: 'mine', userId: 1 }, n: 1 },
+        { _id: { text: 'mine twice', userId: 3 }, n: 5 }, // their own repeats don't make it common
+        { _id: { text: 'mine twice', userId: null }, n: 1 }, // nor does one signed-out try
+    ]);
+    assert.deepStrictEqual(marked.map((r) => r.common), [true, false, true, true, false]);
+    assert.ok(marked.every((r) => !('text' in r)));
+    const out = firstDayFrom({
+        users: [1, 2, 3].map((userId) => ({ userId, dateCreated: day(10, 8) })),
+        sentences: marked, words: [], reviews: [], compose: [], speak: [], tutor: [], now: day(28, 12),
+    });
+    assert.deepStrictEqual(out.all.byFirstDay.sentence, { common: { users: 2, cameBack: 2 }, own: { users: 1, cameBack: 0 } });
+    assert.deepStrictEqual(out.all.comebackSentence, { own: 1, common: 1 });
+});

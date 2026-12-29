@@ -590,7 +590,11 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
             ...get(W, u).map((x) => ({ d: utcDay(x.t), via: 'savedWord' })),
             ...get(R, u).map((x) => ({ d: utcDay(x.t), via: 'review' })),
         ].filter((x) => x.d > d0 && x.d <= d0 + 7).sort((a, b) => a.d - b.d);
-        return later[0] ? { day: later[0].d - d0, via: later[0].via } : null;
+        if (!later[0]) return null;
+        // Did that first day back include a sentence of their own, or only ones we show people?
+        const texts = get(S, u).filter((x) => utcDay(x.t) === later[0].d);
+        const own = texts.some((x) => !x.row.common) ? 'own' : 'common';
+        return { day: later[0].d - d0, via: later[0].via, ...(texts.length ? { sentence: own } : {}) };
     };
     const bucketCount = (n, edges) => {
         for (const [label, max] of edges) if (n <= max) return label;
@@ -642,6 +646,8 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
             minutesActive: span == null ? 'none' : bucketCount(span, [['0', 0.5], ['<5', 5], ['5-20', 20], ['20+', Infinity]]),
             sessions: bucketCount(sessions, [['0', 0], ['1', 1], ['2+', Infinity]]),
             brokeDownBeforeSignup: s.some((x) => x.t < c) ? 'yes' : 'no',
+            // own = a sentence hardly anyone else has broken down; common = our examples, phrases and daily lines
+            sentence: !s.length ? 'none' : s.some((x) => !x.row.common) ? 'own' : 'common',
             photo: s.some((x) => x.row.fromImage) ? 'yes' : 'no',
             language: !lang ? 'none' : ['ko', 'ja', 'zh'].includes(lang) ? lang : 'other',
             plan: u.onboarding?.state || 'none',
@@ -653,7 +659,7 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
         };
     };
     const tableFor = (list) => {
-        const out = { users: list.length, cameBack: 0, comebackDay: {}, comebackVia: {}, byFirstDay: {} };
+        const out = { users: list.length, cameBack: 0, comebackDay: {}, comebackVia: {}, comebackSentence: {}, byFirstDay: {} };
         for (const u of list) {
             const back = comeback(u);
             if (back) {
@@ -661,6 +667,7 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
                 const day = back.day === 1 ? '1' : back.day <= 3 ? '2-3' : '4-7';
                 out.comebackDay[day] = (out.comebackDay[day] || 0) + 1;
                 out.comebackVia[back.via] = (out.comebackVia[back.via] || 0) + 1;
+                if (back.sentence) out.comebackSentence[back.sentence] = (out.comebackSentence[back.sentence] || 0) + 1;
             }
             for (const [name, value] of Object.entries(features(u))) {
                 const table = out.byFirstDay[name] || (out.byFirstDay[name] = {});
@@ -679,6 +686,22 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
         fullWeek: tableFor(old.filter((u) => utcDay(u.dateCreated) + 7 < today)),
     };
 };
+// Marks sentences that at least 2 other breakdowns share the text of: our
+// examples, phrase pages and daily lines, not something a learner found. The
+// text itself is dropped here, so it can't reach the snapshot.
+const COMMON_TEXT_OTHERS = 2;
+const markCommon = (sentences, counts) => {
+    const total = new Map();
+    const own = new Map();
+    for (const { _id, n } of counts) {
+        total.set(_id.text, (total.get(_id.text) || 0) + n);
+        own.set(`${_id.userId}\n${_id.text}`, n);
+    }
+    return sentences.map(({ text, ...row }) => ({
+        ...row,
+        common: (total.get(text) || 0) - (own.get(`${row.userId}\n${text}`) || 0) >= COMMON_TEXT_OTHERS,
+    }));
+};
 const buildFirstDay = async (db, now = new Date()) => {
     const since = new Date(now.getTime() - FIRST_DAY_WINDOW * DAY);
     const before = new Date(since.getTime() - DAY);
@@ -690,14 +713,19 @@ const buildFirstDay = async (db, now = new Date()) => {
     if (ids.length === 0) return firstDayFrom({ users, sentences: [], words: [], reviews: [], compose: [], speak: [], tutor: [], now });
     const mine = { userId: { $in: ids } };
     const [sentences, words, reviews, compose, speak, tutor] = await Promise.all([
-        db.collection('sentences').find({ ...mine, dateCreated: { $gte: before } }, { projection: { userId: 1, dateCreated: 1, originalLanguage: 1, fromImage: 1 } }).toArray(),
+        db.collection('sentences').find({ ...mine, dateCreated: { $gte: before } }, { projection: { userId: 1, dateCreated: 1, originalLanguage: 1, fromImage: 1, text: 1 } }).toArray(),
         db.collection('words').find({ ...mine, dateSaved: { $gte: before } }, { projection: { userId: 1, dateSaved: 1 } }).toArray(),
         db.collection('flashcards').find({ ...mine, 'reviewHistory.0': { $exists: true } }, { projection: { userId: 1, 'reviewHistory.date': 1 } }).toArray(),
         db.collection('compose_attempts').find({ ...mine, createdAt: { $gte: before } }, { projection: { userId: 1, createdAt: 1 } }).toArray(),
         db.collection('speak_sessions').find({ ...mine, startedAt: { $gte: before } }, { projection: { userId: 1, startedAt: 1 } }).toArray(),
         db.collection('conversations').find({ ...mine, dateCreated: { $gte: before } }, { projection: { userId: 1, dateCreated: 1 } }).toArray(),
     ]);
-    return firstDayFrom({ users, sentences, words, reviews, compose, speak, tutor, now });
+    const texts = [...new Set(sentences.map((s) => s.text).filter(Boolean))];
+    const counts = texts.length === 0 ? [] : await db.collection('sentences').aggregate([
+        { $match: { text: { $in: texts } } }, // index sentence_cache_lookup
+        { $group: { _id: { text: '$text', userId: '$userId' }, n: { $sum: 1 } } },
+    ]).toArray();
+    return firstDayFrom({ users, sentences: markCommon(sentences, counts), words, reviews, compose, speak, tutor, now });
 };
 
 // Refer a friend (utils/invites): links made, the card under a breakdown, the
@@ -976,4 +1004,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, weekStartUtc, buildInvites };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, markCommon, weekStartUtc, buildInvites };
