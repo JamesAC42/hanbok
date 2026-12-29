@@ -1,7 +1,8 @@
 @import "../variables.module.scss";
 
-// Out of document flow, so a banner that appears after the offer fetch cannot
-// push the H1. pointer-events stay off the empty box and on the strip itself.
+// App pages: pinned to the top, with its height kept in --promo-h so the app
+// shell starts below it (components/ClientLayoutWrapper). pointer-events stay
+// off the empty box and on the strip itself.
 .stack {
     position: fixed;
     top: 0;
@@ -31,17 +32,18 @@
     background: var(--tone-soft);
     pointer-events: auto;
 
-    // The sidebar's fixed menu button sits at the top left on tablets and
-    // phones (sidebar.module.scss .mobileMenuButton), so leave room for it.
-    // 62.5rem matches that tablet breakpoint at the default root font size.
-    @media (max-width: 62.5rem) {
-        padding-left: 4.25rem;
-    }
-
+    // Phones: text, button and close on one row.
     @media (max-width: 40rem) {
+        flex-wrap: nowrap;
         justify-content: flex-start;
-        font-size: .95rem;
-        padding: .55rem 2.75rem .55rem 4.25rem;
+        gap: .6rem;
+        padding: .5rem 2.4rem .5rem 1rem;
+        font-size: .9rem;
+        line-height: 1.35;
+
+        .text { flex: 1 1 auto; min-width: 0; }
+        .cta { padding: .3rem .75rem; font-size: .85rem; white-space: nowrap; }
+        .close { right: .35rem; }
     }
 }
 
@@ -133,28 +135,6 @@
 .stackInFlow {
     position: relative;
     z-index: auto;
-}
-
-// A strip in the page flow (the stack above, or components/SaleStrip): there
-// is no app menu button to make room for, and on phones the text, button and
-// close sit on one row.
-.stackInFlow .banner,
-.banner.inFlow {
-    @media (max-width: 62.5rem) {
-        padding-left: 1rem;
-    }
-
-    @media (max-width: 40rem) {
-        flex-wrap: nowrap;
-        gap: .6rem;
-        padding: .5rem 2.4rem .5rem 1rem;
-        font-size: .9rem;
-        line-height: 1.35;
-
-        .text { flex: 1 1 auto; min-width: 0; }
-        .cta { padding: .3rem .75rem; font-size: .85rem; white-space: nowrap; }
-        .close { right: .35rem; }
-    }
 }
 
 // Drawn on the server (components/SaleStrip): the inline script there adds

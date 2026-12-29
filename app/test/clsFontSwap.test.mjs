@@ -95,6 +95,22 @@ test('indexable content routes skip promo banners and app flows do not', () => {
     assert.match(saleBanner, /useLifetimeSale/);
 });
 
+test('on app pages the shell starts below the pinned strips', () => {
+    // The stack publishes its height and gives it back when it empties.
+    assert.match(layout, /setProperty\('--promo-h', `\$\{stack\.offsetHeight\}px`\)/);
+    assert.match(layout, /removeProperty\('--promo-h'\)/);
+    assert.match(layout, /new ResizeObserver\(measure\)/);
+    assert.match(read('src/styles/globals.scss'), /padding-top: var\(--promo-h, 0px\)/);
+    // Everything pinned to the top or as tall as the window makes room for it.
+    const sidebar = read('src/styles/components/sidebar.module.scss');
+    assert.match(sidebar, /height:calc\(100dvh - var\(--promo-h, 0px\)\)/);
+    assert.match(sidebar, /top:var\(--promo-h, 0px\)/);
+    assert.match(sidebar, /top:calc\(\.65rem \+ var\(--promo-h, 0px\)\)/);
+    const shell = read('src/styles/components/Dashboard.module.scss');
+    assert.doesNotMatch(shell, /height:\s*100dvh/);
+    assert.equal(shell.match(/calc\(100dvh - var\(--promo-h, 0px\)\)/g).length, 2);
+});
+
 test('on pages with the public header the strips sit above it, not over it', () => {
     // The public header marks itself on the page; the promo stack then joins
     // the page flow instead of covering the logo and nav.

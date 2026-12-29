@@ -19,7 +19,7 @@
     box-shadow: 0 5px 0 var(--bp-line);
     display: flex;
     flex-direction: column;
-    max-height: calc(100vh - 12rem);
+    max-height: calc(100vh - 12rem - var(--promo-h, 0px));
     overflow: hidden;
     font-family: var(--font-display);
 

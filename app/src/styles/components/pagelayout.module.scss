@@ -1,5 +1,5 @@
 .pageContainer {
-    height: 100dvh;
+    height: calc(100dvh - var(--promo-h, 0px));
     width: 100dvw;
     overflow-x: hidden;
     overflow-y: auto;

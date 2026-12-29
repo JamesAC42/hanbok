@@ -5,6 +5,6 @@ import { apiGet } from '@/lib/seo';
 // (components/SaleStrip) and never pushes the page down after load. Null when
 // there is no Lifetime price or the API didn't answer.
 export async function getSaleOffer(revalidate = 900) {
-    const res = await apiGet('/api/pricing/offer', { revalidate });
+    const res = await apiGet('/api/pricing/offer', { revalidate, freshAfterDeploy: true });
     return res?.success ? res.lifetime || null : null;
 }
