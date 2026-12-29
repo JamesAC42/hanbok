@@ -14,6 +14,7 @@ const { summarizeAppInstalls } = require('./appInstallStats');
 const { PAYING_EXPR, PAYING_PROJECTION, isPaying } = require('../../utils/autoTrial');
 const { giftEndsAt } = require('../../utils/giftPlus');
 const { markCommon } = require('../../utils/commonText');
+const { isStarterLine } = require('../../utils/onboarding');
 const { invitesEnabled, cardAudience } = require('../../utils/invites');
 const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = require('./traffic');
 const lifecycleEmails = require('../../services/lifecycleEmails');
@@ -443,7 +444,7 @@ const buildOnboarding = async (db, now = new Date()) => {
     ).toArray();
     const ids = users.map((u) => u.userId);
     const [sentences, words, reviews] = ids.length === 0 ? [[], [], []] : await Promise.all([
-        db.collection('sentences').find({ userId: { $in: ids }, dateCreated: { $gte: since30 } }, { projection: { userId: 1, dateCreated: 1 } }).toArray(),
+        db.collection('sentences').find({ userId: { $in: ids }, dateCreated: { $gte: since30 } }, { projection: { userId: 1, dateCreated: 1, text: 1, originalLanguage: 1 } }).toArray(),
         db.collection('words').find({ userId: { $in: ids }, dateSaved: { $gte: since30 } }, { projection: { userId: 1, dateSaved: 1 } }).toArray(),
         db.collection('study_progress').find({ userId: { $in: ids }, lastUpdated: { $gte: since30 } }, { projection: { userId: 1, lastUpdated: 1 } }).toArray(),
     ]);
@@ -465,6 +466,15 @@ const buildOnboarding = async (db, now = new Date()) => {
     }
     const savedDay0 = (u) => savedDays.get(u.userId)?.has(utcDay(u.dateCreated)) || false;
     const stateOf = (u) => u.onboarding?.state || 'none';
+    // Broke down something other than the plan's lines after making the plan, that day
+    const byId = new Map(users.map((u) => [u.userId, u]));
+    const ranOwn = new Set();
+    for (const s of sentences) {
+        const u = byId.get(s.userId);
+        const at = u?.onboarding?.ownLine && u.onboarding.at;
+        if (!at || new Date(s.dateCreated) < new Date(at) || utcDay(s.dateCreated) !== utcDay(at)) continue;
+        if (!isStarterLine(u, s.text, s.originalLanguage)) ranOwn.add(s.userId);
+    }
     const forDays = (days) => {
         const list = users.filter((u) => new Date(u.dateCreated) >= new Date(now.getTime() - days * DAY));
         const done = list.filter((u) => stateOf(u) === 'done');
@@ -521,6 +531,21 @@ const buildOnboarding = async (db, now = new Date()) => {
                 fullWeek: count(group.filter((u) => week.includes(u))),
             };
         }
+        // End of the plan split (utils/onboarding ownLineFields): asked for their own
+        // line first, or handed one of ours. ranOwn = broke down a sentence that isn't
+        // one of the plan's lines, on the day they made the plan.
+        const byOwnLine = {};
+        for (const half of ['on', 'off']) {
+            const group = done.filter((u) => u.onboarding.ownLine === half);
+            byOwnLine[half] = {
+                plans: group.length,
+                ranOwn: group.filter((u) => ranOwn.has(u.userId)).length,
+                cardTrials: group.filter((u) => u.hasUsedFreeTrial === true).length,
+                paying: group.filter(isPaying).length,
+                returned: count(group.filter((u) => old.includes(u))),
+                fullWeek: count(group.filter((u) => week.includes(u))),
+            };
+        }
         return {
             signups: list.length,
             states: tally(list.map(stateOf)),
@@ -533,6 +558,7 @@ const buildOnboarding = async (db, now = new Date()) => {
             returned,
             bySheet,
             byBonus,
+            byOwnLine,
         };
     };
     const morningSince = (ms) => users.filter((u) => u.morningEmail?.sentAt && new Date(u.morningEmail.sentAt) >= new Date(now.getTime() - ms)).length;
