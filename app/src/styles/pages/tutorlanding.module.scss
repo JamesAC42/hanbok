@@ -4,6 +4,7 @@
 // rem only (test/tutorLanding.test.mjs checks for px).
 
 $desk: 43.75rem;
+$phone: 43.7rem;
 $wide: 62rem;
 
 @mixin heading {
@@ -316,7 +317,7 @@ $wide: 62rem;
 
 .msgRow {
     display: flex;
-    align-items: flex-end;
+    align-items: flex-start;
     gap: .55rem;
 }
 
@@ -324,10 +325,25 @@ $wide: 62rem;
     justify-content: flex-end;
 }
 
+.msgWho {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    // Lines the face up with the first line of the bubble.
+    padding-top: .3rem;
+}
+
 .msgAvatar {
     flex: none;
     border-radius: 50%;
     background: var(--bp-flame-soft);
+}
+
+.msgName {
+    display: none;
+    font-size: .88rem;
+    font-weight: 800;
 }
 
 .bubble {
@@ -352,12 +368,13 @@ $wide: 62rem;
 .bubbleHo {
     background: var(--bp-card);
     border: 0.125rem solid var(--bp-line);
-    border-bottom-left-radius: .35rem;
+    border-top-left-radius: .35rem;
 }
 
 // Horang's answers come through MarkdownRenderer; tighten its spacing for a bubble.
 .answer {
-    max-width: 92%;
+    max-width: 100%;
+    min-width: 0;
 
     // markdown.module.scss styles `.markdown .h1`; [class] outweighs it.
     h1[class], h2[class], h3[class] { font-size: 1.1rem; margin: .9rem 0 .4rem; }
@@ -994,4 +1011,44 @@ $wide: 62rem;
 
 .yellowBtn {
     @include bp-press(var(--bp-keep), var(--bp-keep-d), var(--bp-keep-ink), 0.25rem);
+}
+
+// ===== Chat on phones =====
+
+// Phones: Horang's face goes above his message and the words take the whole
+// width of the chat, with no bubble inside the chat card.
+@media (max-width: $phone) {
+    .chatBody {
+        padding: 1rem .95rem 1.2rem;
+        gap: 1.1rem;
+        background: var(--bp-card);
+    }
+
+    .turn { gap: 1.1rem; }
+
+    .msgHo {
+        flex-direction: column;
+        align-items: stretch;
+        gap: .4rem;
+    }
+
+    .msgWho { padding-top: 0; }
+    .msgName { display: inline; }
+
+    .msgAvatar {
+        width: 1.9rem;
+        height: auto;
+    }
+
+    .bubbleHo,
+    .bubbleHo.answer {
+        max-width: none;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
+        font-size: 1rem;
+    }
+
+    .starters { padding-left: 0; }
 }

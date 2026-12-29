@@ -4,6 +4,7 @@ import Tiger from '@/components/Tiger';
 import MarkdownRenderer from '@/components/MarkdownRenderer';
 import { track } from '@/lib/analytics';
 import { TUTOR_EXAMPLES } from '@/content/tutor/examples';
+import HorangMessage from './HorangMessage';
 import styles from '@/styles/pages/tutorlanding.module.scss';
 
 // Saved Horang conversations, follow-ups included, so a visitor can read a
@@ -50,12 +51,9 @@ export default function ExampleChats() {
                             <div className={`${styles.msgRow} ${styles.msgMe}`}>
                                 <div className={`${styles.bubble} ${styles.bubbleMe}`} lang={open.lang}>{t.q}</div>
                             </div>
-                            <div className={styles.msgRow}>
-                                <Tiger pose="happy" size={34} label="" className={styles.msgAvatar} />
-                                <div className={`${styles.bubble} ${styles.bubbleHo} ${styles.answer}`}>
-                                    <MarkdownRenderer content={t.a} />
-                                </div>
-                            </div>
+                            <HorangMessage answer>
+                                <MarkdownRenderer content={t.a} />
+                            </HorangMessage>
                         </div>
                     ))}
                 </div>
