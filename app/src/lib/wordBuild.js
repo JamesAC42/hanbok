@@ -252,7 +252,8 @@ const paint = (frames, steps) => {
 };
 
 // The breakdown may say the learner got this word wrong (듣었어요 → 들었어요).
-// Returns null when it didn't, otherwise a test for the right form.
+// Returns null when it didn't, otherwise a test for the right form. soft: the
+// word is fine and the fix only adds respect (mistakeMarks mistakesForBuild).
 const correction = (text, mistakes) => {
     const tight = (s) => clean(s).replaceAll(' ', '');
     const word = tight(text);
@@ -261,9 +262,9 @@ const correction = (text, mistakes) => {
         if (!word || !wrong || !fix || wrong === fix) continue;
         if (word.includes(wrong)) { // the word, or just the part that's off (듣었 → 들었)
             const right = word.replace(wrong, fix);
-            return (form) => tight(form) === right;
+            return { soft: !!m.soft, isRight: (form) => tight(form) === right };
         }
-        if (wrong.includes(word) && !fix.includes(word)) return (form) => fix.includes(tight(form)); // a longer phrase
+        if (wrong.includes(word) && !fix.includes(word)) return { soft: !!m.soft, isRight: (form) => fix.includes(tight(form)) }; // a longer phrase
     }
     return null;
 };
@@ -273,7 +274,8 @@ const correction = (text, mistakes) => {
 // changes, or it is misspelled and the steps don't lead to the right form),
 // otherwise { frames: [{ form, meaning, notes: [{ title, text }], tiles, owners }],
 //   steps: [{ plan, kind, tone, label }], width, instead }. instead is the
-// learner's spelling when the build ends on a corrected one.
+// learner's spelling when the build ends on a corrected one, soft whether that
+// spelling was fine (갔어, built into the respectful 가셨어).
 export const buildWord = (wordInfo, language, mistakes) => {
     const raw = wordInfo?.grammar?.conjugation?.steps;
     if (!Array.isArray(raw) || !raw.length) return null;
@@ -284,11 +286,12 @@ export const buildWord = (wordInfo, language, mistakes) => {
     const written = clean(wordInfo.text) || first;
     if (!steps.length || !first) return null;
     let last = written;
-    const isRight = correction(written, mistakes);
-    if (isRight) {
+    const fixed = correction(written, mistakes);
+    if (fixed) {
         const told = steps.filter((s) => s.form).at(-1)?.form;
-        if (!told || !isRight(told)) return null; // never teach the mistake
-        last = told;
+        const asWritten = fixed.soft && (!told || told === written); // 갔어 is fine as it is
+        if (!asWritten && (!told || !fixed.isRight(told))) return null; // never teach the mistake
+        if (!asWritten) last = told;
     }
 
     // Analyses from before Dec 2026 have no form per step: read it out of the text.
@@ -340,5 +343,5 @@ export const buildWord = (wordInfo, language, mistakes) => {
     });
     paint(frames, built);
     const width = Math.max(...frames.map((f) => f.tiles.length), ...built.map((s) => s.plan.source.length));
-    return { frames, steps: built, width, instead: last !== written ? written : '' };
+    return { frames, steps: built, width, instead: last !== written ? written : '', soft: !!fixed?.soft };
 };
