@@ -37,7 +37,22 @@
 
     .header {
         @include bp-label;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .2rem .8rem;
         margin-bottom: .6rem;
+    }
+
+    .fixed {
+        font-family: var(--font-kr-sans), var(--font-display);
+        font-size: .95rem;
+        letter-spacing: 0;
+        text-transform: none;
+
+        s { color: var(--bp-rev); }
+        b { color: var(--und-ink); }
     }
 
     .plain {

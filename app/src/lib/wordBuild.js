@@ -251,19 +251,45 @@ const paint = (frames, steps) => {
     });
 };
 
-// wordInfo is one word of an analysis. Returns null when there is nothing to
-// build (no steps, or the word never changes), otherwise
-// { frames: [{ form, meaning, notes: [{ title, text }], tiles, owners }],
-//   steps: [{ plan, kind, tone, label }], width }.
-export const buildWord = (wordInfo, language) => {
+// The breakdown may say the learner got this word wrong (듣었어요 → 들었어요).
+// Returns null when it didn't, otherwise a test for the right form.
+const correction = (text, mistakes) => {
+    const tight = (s) => clean(s).replaceAll(' ', '');
+    const word = tight(text);
+    for (const m of Array.isArray(mistakes) ? mistakes : []) {
+        const wrong = tight(m?.wrong); const fix = tight(m?.fix);
+        if (!word || !wrong || !fix || wrong === fix) continue;
+        if (word.includes(wrong)) { // the word, or just the part that's off (듣었 → 들었)
+            const right = word.replace(wrong, fix);
+            return (form) => tight(form) === right;
+        }
+        if (wrong.includes(word) && !fix.includes(word)) return (form) => fix.includes(tight(form)); // a longer phrase
+    }
+    return null;
+};
+
+// wordInfo is one word of an analysis, mistakes the list from its sentence.
+// Returns null when there is nothing to build (no steps, the word never
+// changes, or it is misspelled and the steps don't lead to the right form),
+// otherwise { frames: [{ form, meaning, notes: [{ title, text }], tiles, owners }],
+//   steps: [{ plan, kind, tone, label }], width, instead }. instead is the
+// learner's spelling when the build ends on a corrected one.
+export const buildWord = (wordInfo, language, mistakes) => {
     const raw = wordInfo?.grammar?.conjugation?.steps;
     if (!Array.isArray(raw) || !raw.length) return null;
     const steps = raw
         .map((s) => (typeof s === 'string' ? { title: cleanTitle(s), text: '' } : { title: cleanTitle(s?.step), text: s?.explanation || '', form: clean(s?.form), piece: clean(s?.piece).replaceAll(' ', ''), meaning: cleanMeaning(s?.meaning) }))
         .filter((s) => s.title || s.text);
     const first = clean(wordInfo.dictionary_form) || clean(wordInfo.text);
-    const last = clean(wordInfo.text) || first;
+    const written = clean(wordInfo.text) || first;
     if (!steps.length || !first) return null;
+    let last = written;
+    const isRight = correction(written, mistakes);
+    if (isRight) {
+        const told = steps.filter((s) => s.form).at(-1)?.form;
+        if (!told || !isRight(told)) return null; // never teach the mistake
+        last = told;
+    }
 
     // Analyses from before Dec 2026 have no form per step: read it out of the text.
     const told = steps.some((s) => s.form);
@@ -314,5 +340,5 @@ export const buildWord = (wordInfo, language) => {
     });
     paint(frames, built);
     const width = Math.max(...frames.map((f) => f.tiles.length), ...built.map((s) => s.plan.source.length));
-    return { frames, steps: built, width };
+    return { frames, steps: built, width, instead: last !== written ? written : '' };
 };

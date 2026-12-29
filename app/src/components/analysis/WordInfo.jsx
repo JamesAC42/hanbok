@@ -11,7 +11,7 @@ import renderPronunciation from '@/lib/pronunciation';
 import kpop from 'kpop';
 import getFontClass from '@/lib/fontClass';
 
-const WordInfo = ({wordInfo, shouldAnimate, language, translationLanguage, showPronunciation, onClose}) => {
+const WordInfo = ({wordInfo, mistakes, shouldAnimate, language, translationLanguage, showPronunciation, onClose}) => {
     const { t } = useLanguage();
     const [audioUrl, setAudioUrl] = useState(null);
     const [isAudioLoading, setIsAudioLoading] = useState(false);
@@ -474,7 +474,7 @@ const WordInfo = ({wordInfo, shouldAnimate, language, translationLanguage, showP
                     }
 
                     {
-                        (wordInfo.grammar?.conjugation) && <Conjugation language={language} wordInfo={wordInfo} showPronunciation={showPronunciation} />
+                        (wordInfo.grammar?.conjugation) && <Conjugation language={language} wordInfo={wordInfo} mistakes={mistakes} showPronunciation={showPronunciation} />
                     }
                     </div>
                     )}

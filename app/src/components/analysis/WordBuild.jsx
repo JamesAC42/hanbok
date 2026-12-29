@@ -70,7 +70,8 @@ const SCRIPTS = { ko: /([가-힣ㄱ-ㅎㅏ-ㅣ]+(?:[\s-]?[가-힣ㄱ-ㅎㅏ-ㅣ]
 const Marked = ({ text, language }) => {
     const script = SCRIPTS[language];
     if (!script || !text) return text || null;
-    return text.split(script).map((piece, i) => (i % 2 ? <b key={i}>{piece}</b> : piece));
+    // A word joiner keeps the hyphen of -어요 on the same line as its ending.
+    return text.replace(/-(?=[가-힣ㄱ-ㅣ\u3040-\u30ff])/g, '-\u2060').split(script).map((piece, i) => (i % 2 ? <b key={i}>{piece}</b> : piece));
 };
 
 // How many letter widths the path's labels need, so they can shrink to fit

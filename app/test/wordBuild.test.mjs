@@ -125,6 +125,29 @@ test('reads the forms out of breakdowns saved before steps had them', () => {
     assert.deepEqual(forms(buildWord(old('hablar', 'hablamos', ['Remove -ar', 'Add -amos']), 'es')), ['hablar', 'hablamos']);
 });
 
+test('a misspelled word builds into the right one, or not at all', () => {
+    const slip = (text, ...steps) => word('듣다', text, steps);
+    const right = [['듣', '다'], ['들었', '었', 'heard'], ['들었어요', '어요', 'heard (polite)']];
+    const wrong = [['듣', '다'], ['듣었', '었'], ['듣었어요', '어요']];
+    const listed = [{ wrong: '듣었어요', fix: '들었어요', why: 'ㄷ irregular' }];
+
+    const b = buildWord(slip('듣었어요', ...right), 'ko', listed);
+    assert.deepEqual(forms(b), ['듣다', '듣', '들었', '들었어요']);
+    assert.equal(b.instead, '듣었어요');
+    // The mistake is named by a part of the word, or inside a longer phrase.
+    assert.equal(buildWord(slip('듣었어요', ...right), 'ko', [{ wrong: '듣었', fix: '들었' }]).instead, '듣었어요');
+    assert.equal(buildWord(slip('듣었어요', ...right), 'ko', [{ wrong: '노래을 듣었어요', fix: '노래를 들었어요' }]).instead, '듣었어요');
+
+    // Steps that build the mistake are never shown, nor are old ones that don't say.
+    assert.equal(buildWord(slip('듣었어요', ...wrong), 'ko', listed), null);
+    assert.equal(buildWord({ text: '듣었어요', dictionary_form: '듣다', grammar: { conjugation: { steps: ['Remove 다', 'Add 었: 듣었', 'Add 어요: 듣었어요'] } } }, 'ko', listed), null);
+
+    // A mistake elsewhere in the sentence changes nothing, even right beside it.
+    const fine = buildWord(slip('들었어요', ...right), 'ko', [{ wrong: '음악을 들었어요', fix: '음악을 많이 들었어요' }, { wrong: '커피을', fix: '커피를' }]);
+    assert.deepEqual([forms(fine).at(-1), fine.instead], ['들었어요', '']);
+    assert.equal(buildWord(slip('들었어요', ...right), 'ko', 'odd').instead, '');
+});
+
 test('odd data never breaks the page', () => {
     assert.equal(buildWord(null, 'ko'), null);
     assert.equal(buildWord({ text: '지', grammar: { conjugation: { steps: 'none' } } }, 'ko'), null);

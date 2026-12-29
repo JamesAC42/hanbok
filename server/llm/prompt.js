@@ -155,7 +155,7 @@ Important notes for the response:
 3. Omit any fields that aren't applicable rather than using null or empty values.
 4. Include all relevant grammatical and cultural information in the details.
 5. For single words, still include at least one grammar point (this can be about word formation, conjugation pattern, or usage).
-6. Make sure to break down any conjugated forms into their individual steps.${STEPS_RULE(originalLanguage)}
+6. Make sure to break down any conjugated forms into their individual steps.${STEPS_RULE(originalLanguage, { fixesMistakes: true })}
 7. For single words with particles, analyze both the root word and the particle.
 8. The combined text of the components must exactly match the original input.
 9. It is EXTREMELY important that the text and dictionary_form fields are populated for every single component.

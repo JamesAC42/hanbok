@@ -300,6 +300,8 @@
         transition: opacity .2s ease, transform .2s ease;
     }
 
+    [data-language="ko"] & { word-break: keep-all; overflow-wrap: anywhere; } // Korean breaks at spaces
+
     > div + div { margin-top: .6rem; }
 
     strong {

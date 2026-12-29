@@ -17,7 +17,7 @@ describe('conjugation steps', () => {
     for (const [lang, prompt] of PROMPTS) {
         test(`${lang}: every step gives the word's form, its piece and its meaning`, () => {
             const text = prompt(lang, 'en');
-            assert.match(text, /form of the last step is the word exactly as it appears in the input/);
+            assert.match(text, /form of the last step is the word (exactly )?as it appears in the input, without particles/);
             const { schema } = getAnalysisSchema(`${text}sample`);
             const { conjugation } = schema.properties.analysis.properties.components.items.properties.grammar.properties;
             assert.ok(conjugation.properties.base_meaning);
@@ -27,6 +27,15 @@ describe('conjugation steps', () => {
             assert.ok(!step.required.includes('meaning'), 'a bare stem has no meaning');
         });
     }
+
+    test('a learner\'s misspelling builds into the right word, only where mistakes are listed', () => {
+        for (const [lang, prompt] of PROMPTS) {
+            const text = prompt(lang, 'en');
+            assert.equal(/or its fix if sentence\.mistakes corrects it/.test(text), /List every real mistake in sentence\.mistakes/.test(text), lang);
+        }
+        const lyrics = require('../llm/prompt_lyrics');
+        assert.doesNotMatch(Object.values(lyrics).find((f) => typeof f === 'function')('ko', 'en'), /its fix if/);
+    });
 
     test('lyrics prompts ask for the same', () => {
         for (const [lang, factory] of [['ko', require('../llm/prompt_lyrics')], ['ja', require('../llm/prompt_japanese_lyrics')]]) {
