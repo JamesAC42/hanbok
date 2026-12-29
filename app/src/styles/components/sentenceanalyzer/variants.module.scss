@@ -12,6 +12,15 @@
         font-size: 1.35rem;
         margin-bottom: .9rem;
     }
+
+    @media screen and (max-width: 725px) {
+        margin: 1.2rem 0 0;
+
+        .variantsHeader {
+            margin-bottom: .6rem;
+            font-size: 1.2rem;
+        }
+    }
 }
 
 .dial {
@@ -23,6 +32,14 @@
     border-radius: 18px;
     background: var(--background);
     box-shadow: 0 4px 0 var(--bp-line);
+
+    @media screen and (max-width: 725px) {
+        gap: .55rem;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
 }
 
 .dialTop {
@@ -55,6 +72,8 @@
 
     &:global(.korean) {
         font-family: var(--font-kr-sans);
+        word-break: keep-all;
+        overflow-wrap: anywhere;
     }
 }
 

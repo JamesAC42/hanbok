@@ -287,12 +287,12 @@ $word-types: (
   padding:2.25rem 3rem 4rem;
   font-family:var(--font-display);
 
-  max-height:calc(100dvh - 4.3rem - var(--promo-h, 0px));
+  max-height:calc(100dvh - var(--nav-h, 4.2rem) - var(--promo-h, 0px));
   flex-grow:1;
   overflow-y:auto;
 
   @media screen and (max-width: 725px) {
-    padding:1.25rem 1rem 3rem;
+    padding:.9rem .75rem 3rem;
   }
 
   .pageTitle {

@@ -12,11 +12,16 @@
     text-align: left;
 }
 
-.layerRow {
+.layerBar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: .5rem;
+}
+
+// The label and the tabs wrap together as one line of items.
+.layerRow {
+    display: contents;
 }
 
 .rowLabel {
@@ -32,14 +37,41 @@
 
 // Phones: one scrolling row of tabs instead of a stack of full-width rows,
 // so the open layer stays close to the breakdown.
+// They scroll to the screen's edge, and the open layer has no box around it:
+// its own rows are boxes already.
 @media (max-width: 40rem) {
+    .layers {
+        margin-top: 1.1rem;
+        padding-top: 1rem;
+        gap: .85rem;
+    }
+
+    .layerBar {
+        display: block;
+    }
+
+    .rowLabel {
+        display: block;
+        margin: 0 0 .55rem;
+    }
+
     .layerRow {
-        flex-wrap: nowrap;
+        display: flex;
+        align-items: center;
+        gap: .4rem;
         overflow-x: auto;
-        padding-bottom: .4rem;
+        margin: 0 calc(-1 * var(--gut, 1rem));
+        padding: 0 var(--gut, 1rem) .4rem;
         scrollbar-width: none;
 
         &::-webkit-scrollbar { display: none; }
+    }
+
+    .layers .layerBody {
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        background: none;
     }
 
     .rowLabel,
@@ -53,18 +85,9 @@
         font-size: .74rem;
     }
 
-    // The lock: mascot above the text so the copy gets the full width.
-    .gate {
-        flex-direction: column;
-        align-items: stretch;
-        gap: .6rem;
-
-        > :first-child { align-self: flex-start; }
-    }
-
+    // The lock: the button runs the width of the text beside the mascot.
     .gateBody {
-        width: 100%;
-        box-sizing: border-box;
+        flex: 1;
     }
 
     .gateButton {

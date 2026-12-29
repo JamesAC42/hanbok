@@ -46,6 +46,16 @@
     --bp-radius: 18px;
 }
 
+// Height of the app's top bar (DashboardTopNav). Anything that fills the
+// screen under it subtracts this, so the two never drift apart.
+:root {
+    --nav-h: 4.2rem;
+
+    @media (max-width: 725px) {
+        --nav-h: 3.4rem;
+    }
+}
+
 @keyframes bp-bob {
     50% { transform: translateY(-4px); }
 }

@@ -42,6 +42,10 @@
     font-weight: 700;
     color: var(--bp-ink2);
 
+    @media screen and (max-width: 725px) {
+        margin: 0 0 .5rem;
+    }
+
     a {
         color: var(--bp-purple-d);
         text-decoration: underline;

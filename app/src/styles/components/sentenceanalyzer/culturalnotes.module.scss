@@ -44,8 +44,26 @@
     }
 
     @media screen and (max-width: 725px) {
-        .culturalNotesItem .culturalNoteText {
-            font-size: .94rem;
+        gap: .6rem;
+        margin: .75rem 0;
+
+        .culturalNotesItem {
+            gap: .7rem;
+            padding: .75rem;
+            border: 0;
+            border-radius: 14px;
+
+            .culturalNoteIcon {
+                width: 1.9rem;
+                height: 1.9rem;
+                border-radius: 10px;
+
+                svg { width: 1.05rem; height: 1.05rem; }
+            }
+
+            .culturalNoteText {
+                font-size: .94rem;
+            }
         }
     }
 }

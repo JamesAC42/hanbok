@@ -39,6 +39,27 @@
         color: color-mix(in srgb, var(--type-color) 45%, var(--foreground));
     }
 
+    // The bar alone didn't say how to get back to the sentence.
+    .sheetClose {
+        position: absolute;
+        top: .5rem;
+        right: .75rem;
+        display: grid;
+        place-items: center;
+        width: 2.2rem;
+        height: 2.2rem;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: var(--bp-soft);
+        color: var(--bp-ink2);
+        font-family: var(--font-display);
+        font-size: 1.4rem;
+        font-weight: 600;
+        line-height: 1;
+        cursor: pointer;
+    }
+
     .mobileHandle {
         display: none;
         width: 100%;
@@ -267,6 +288,58 @@
 
         .wordInfoContainerInner {
             padding-bottom:5rem;
+        }
+    }
+
+    // Phones: a shorter sheet, so the sentence above it stays in view.
+    @media screen and (max-width: 725px) {
+        border-top-width: 6px;
+
+        .mobileHandle {
+            padding: .6rem 0 .35rem;
+        }
+
+        .wordInfoContainerInner {
+            gap: .6rem;
+            padding: 0 1rem 1.5rem;
+
+            .dictionaryForm {
+                padding-bottom: .7rem;
+
+                .dictionaryFormInner {
+                    font-size: 1.7rem;
+                }
+            }
+
+            .wordInfoContent {
+                ul li {
+                    margin-bottom: .5rem;
+
+                    span.notes {
+                        padding: .55rem .75rem;
+                    }
+                }
+
+                .grammarInfo {
+                    gap: .4rem;
+                    margin-top: .8rem;
+                    padding-top: .7rem;
+                }
+
+                .wordInfoParticles {
+                    margin-top: .8rem;
+                    padding-top: .8rem;
+
+                    .wordInfoParticlesHeader {
+                        margin-bottom: .5rem;
+                    }
+
+                    .wordInfoParticle {
+                        padding: .55rem .75rem;
+                        border: 0;
+                    }
+                }
+            }
         }
     }
 }

@@ -8,7 +8,7 @@
     align-items: center;
     gap: .6rem;
     padding: 0 1.5rem;
-    height: 4.2rem;
+    height: var(--nav-h, 4.2rem);
     background: var(--background);
     border-bottom: 2px solid var(--bp-line);
     font-family: var(--font-display);
@@ -17,11 +17,20 @@
         padding: 0 .9rem 0 4.25rem;
     }
 
+    @media (max-width: 725px) {
+        padding: 0 .6rem 0 3.7rem;
+
+        .settingsButton {
+            width: 2.35rem;
+            height: 2.35rem;
+        }
+    }
+
     // Narrow phones (360-400px): logo, two pills and the settings button
     // didn't fit, so the settings button was pushed off the right edge.
     @media (max-width: 420px) {
         gap: .4rem;
-        padding: 0 .6rem 0 3.9rem;
+        padding: 0 .6rem 0 3.6rem;
 
         .brand {
             font-size: 1.35rem;

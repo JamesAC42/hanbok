@@ -228,7 +228,7 @@ const Analysis = ({
             </nav>
             )}
 
-            {!isLyric && <QuotaDisplay smallScreensOnly />}
+            {!isLyric && <QuotaDisplay smallScreensOnly onResult />}
 
             <div className={styles.mainGrid}>
                 <div className={styles.contentColumn}>
@@ -284,7 +284,7 @@ const Analysis = ({
                             analysis={analysis} 
                             language={originalLanguage}
                             setWordInfo={setWordInfo}
-                            resetLockedWord={showTransition}
+                            resetLockedWord={showTransition || isClosing}
                             shouldAnimate={shouldAnimate}
                             showPronunciation={showPronunciation}
                             savedWords={user && !savedWordsState.loading ? savedWordsState.savedWords : null} />

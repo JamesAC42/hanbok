@@ -539,6 +539,7 @@ $purple-text: color-mix(in srgb, var(--bp-purple) 68%, var(--foreground));
 
     @media (max-width: 1000px) {
         padding: .75rem .5rem 2rem;
+        --gut: .5rem;
     }
 
     &::-webkit-scrollbar {

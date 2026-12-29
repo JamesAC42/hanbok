@@ -8,6 +8,12 @@
     border: 2px solid var(--bp-flame-line);
     background: var(--bp-flame-soft);
     box-shadow: 0 3px 0 var(--bp-flame-line);
+
+    @media (max-width: 725px) {
+        margin-top: .9rem;
+        padding: .8rem .85rem .85rem;
+        box-shadow: none;
+    }
 }
 
 .title {
@@ -131,6 +137,10 @@ mark.fix,
     border-color: var(--bp-read-line);
     background: var(--bp-read-soft);
     box-shadow: 0 3px 0 var(--bp-read-line);
+
+    @media (max-width: 725px) {
+        box-shadow: none;
+    }
 
     .title {
         color: var(--bp-read-d);
