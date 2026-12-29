@@ -8,6 +8,7 @@ import HeroDemo from '@/components/landing/HeroDemo';
 import HeroTry from '@/components/landing/HeroTry';
 import HeroArt from '@/components/landing/HeroArt';
 import PromoVideo from '@/components/landing/PromoVideo';
+import FounderNote from '@/components/landing/FounderNote';
 import SignedInRedirect from '@/components/landing/SignedInRedirect';
 import { Cast, SpeakSpotlight, NewFeatures } from '@/components/landing/Showcase';
 import { apiGet, JsonLd } from '@/lib/seo';
@@ -240,6 +241,9 @@ export default async function Home() {
                     />
                     <PromoVideo />
                 </section>
+
+                {/* ---------- Why I built it ---------- */}
+                <FounderNote />
 
                 {/* ---------- Speak ---------- */}
                 <section className={`${styles.section} ${styles.speakBand}`} id="speak">
