@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { track } from '@/lib/analytics';
+import { viaSource } from '@/lib/viaSource';
 import LiveDemo from '@/components/adlanding/LiveDemo';
 import { isPunct } from '@/components/learn/Example';
 import styles from '@/styles/pages/adlanding.module.scss';
@@ -149,7 +150,11 @@ export default function TryCard({ word, register, why, presets, start = 0, lines
             }
         } catch { /* private mode: keep the default */ }
         setVariant(v);
-        if (!seen.current) { seen.current = true; track('phrase_card_view', { variant: v, source }); }
+        if (!seen.current) {
+            seen.current = true;
+            const { pathname, search, hostname } = window.location;
+            track('phrase_card_view', { variant: v, source, page: pathname, via: viaSource(search, document.referrer, hostname) });
+        }
     }, [source]);
 
     if (variant === 'check' && !checked) {
