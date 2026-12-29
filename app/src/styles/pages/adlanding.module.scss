@@ -1388,11 +1388,24 @@ $wide: 900px;
     }
 }
 
+// Two big quotes above the wall: a short one and a longer one, side by side
+// on wide screens with the names lined up at the bottom.
+.featuredRow {
+    display: grid;
+    gap: 1rem;
+    max-width: 62rem;
+    margin: 0 auto 1rem;
+
+    @media (min-width: $wide) { grid-template-columns: 2fr 3fr; }
+}
+
 .featured {
     @include bp-card;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
     position: relative;
-    margin: 0 auto 1rem !important;
-    max-width: 62rem;
+    margin: 0 !important;
     padding: 1.3rem 1.2rem 1.1rem;
     border-color: var(--bp-read-line);
     box-shadow: 0 5px 0 var(--bp-read-line);

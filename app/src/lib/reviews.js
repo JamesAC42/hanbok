@@ -20,6 +20,13 @@ export const TONI_REVIEW = {
     name: 'Toni',
 };
 
+// JustJenny agreed (Dec 2026) to this line being used, credited by that name
+// and nothing else. Their words, with "Hanbok" capitalized.
+export const JENNY_REVIEW = {
+    quote: "It's difficult to get all the features in one app but Hanbok has it all.",
+    name: 'JustJenny',
+};
+
 // One sentence under the home page hero, word for word: the last sentence of
 // /u/Kiolvor's review below.
 export const HERO_REVIEW = {
@@ -45,12 +52,15 @@ export const PAYWALL_REVIEW = REVIEWS.find((r) => r.name === '/u/Alternative-Par
 // what Hanbok does for them, at the moment someone decides whether to pay.
 export const LIMIT_REVIEW = ASHTON_REVIEW;
 
-// The strongest one gets the big card on the landing pages.
+// The strongest one from Reddit.
 export const FEATURED_REVIEW = {
     quote: "I don't usually write post or reply on reddit but I just had to tell you that this is such an amazing website and by far the korean best translation tool I ever came across. Thank you so much for your work.",
     name: '/u/Brief_Brush_8680',
     source: 'reddit',
 };
+
+// The big cards above the review wall. The short one comes first.
+export const FEATURED_REVIEWS = [JENNY_REVIEW, FEATURED_REVIEW];
 
 // From the public feedback page (hanbokstudy.com/feedback), word for word,
 // trimmed to whole sentences. Each backs up one section of the home page.
@@ -69,6 +79,7 @@ export const OWN_INTERESTS_REVIEW = {
 // Every review we have, word for word as people wrote them (the full list
 // that used to live in components/AboutHome.jsx). Shown on the review wall.
 export const ALL_REVIEWS = [
+    JENNY_REVIEW,
     ASHTON_REVIEW,
     TONI_REVIEW,
     { quote: 'I loveeee this site!! the translations are super helpful and has boosted my understanding of Korean sentence structure and grammar!', name: 'W映月', source: 'feedback' },
@@ -100,6 +111,6 @@ export const ALL_REVIEWS = [
     { quote: 'Fantastic website and very helpful for translations and explanations!', name: 'Isabelle D.', source: 'feedback' },
 ];
 
-export const MORE_REVIEWS = ALL_REVIEWS.filter((r) => r.name !== FEATURED_REVIEW.name);
+export const MORE_REVIEWS = ALL_REVIEWS.filter((r) => !FEATURED_REVIEWS.some((f) => f.name === r.name));
 
 export const redditProfile = (name) => `https://www.reddit.com/user/${name.replace('/u/', '')}`;
