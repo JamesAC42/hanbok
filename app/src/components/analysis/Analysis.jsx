@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Breakdown from '@/components/analysis/Breakdown';
 import AudioPlayer from '@/components/analysis/AudioPlayer';
 import WordsList from '@/components/analysis/WordsList';
@@ -25,6 +25,7 @@ import { usePhraseBehindTry } from '@/lib/lastPhrase';
 import { usePastLimit } from '@/lib/pastLimit';
 import FitLine from '@/components/analysis/FitLine';
 import MistakesCard from '@/components/analysis/MistakesCard';
+import { mistakesForBuild } from '@/lib/mistakeMarks';
 import ReportBreakdown from './ReportBreakdown';
 import AnalysisLayers from '@/components/analysis/layers/AnalysisLayers';
 import useSavedWords from '@/hooks/useSavedWords';
@@ -61,6 +62,10 @@ const Analysis = ({
     const [cacheUpdating, setCacheUpdating] = useState(false);
     const [cacheMessage, setCacheMessage] = useState('');
     const [cacheError, setCacheError] = useState('');
+
+    // What was wrong in the learner's writing, for the word build in the sidebar
+    const sentence = analysis.sentence;
+    const wordFixes = useMemo(() => (isLyric ? undefined : mistakesForBuild(sentence, originalLanguage)), [isLyric, sentence, originalLanguage]);
 
     const savedWordsState = useSavedWords({
         analysis,
@@ -371,7 +376,7 @@ const Analysis = ({
                     {wordInfo ? (
                          <WordInfo 
                             wordInfo={wordInfo}
-                            mistakes={isLyric ? undefined : analysis.sentence?.mistakes}
+                            mistakes={wordFixes}
                             language={originalLanguage}
                             translationLanguage={translationLanguage}
                             shouldAnimate={shouldAnimate}

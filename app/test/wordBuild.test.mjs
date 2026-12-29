@@ -165,3 +165,13 @@ test('syllables split and join', () => {
         assert.equal(joinSyllable(s.cho, s.jung, s.jong), ch);
     });
 });
+
+test('a casual word that only lacks respect is never crossed out', () => {
+    const soft = [{ wrong: '갔어', fix: '가셨어', soft: true }];
+    const plain = word('가다', '갔어', [['가', '다'], ['갔', '았', 'went'], ['갔어', '어', 'went (casual)']]);
+    const respect = word('가다', '갔어', [['가', '다'], ['가시', '시'], ['가셨', '었'], ['가셨어', '어']]);
+    const a = buildWord(plain, 'ko', soft);
+    assert.deepEqual([a.frames.at(-1).form, a.instead], ['갔어', '']);
+    const b = buildWord(respect, 'ko', soft);
+    assert.deepEqual([b.frames.at(-1).form, b.instead, b.soft], ['가셨어', '갔어', true]);
+});
