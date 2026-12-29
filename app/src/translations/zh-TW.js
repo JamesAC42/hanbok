@@ -457,7 +457,12 @@ export const zhTW = {
             person: '人稱',
             number: '數',
             gender: '性別',
-            mood: '語氣'
+            mood: '語氣',
+            dictionaryForm: '辭典形',
+            takeOff: '去掉 {ending}',
+            stem: '詞幹',
+            play: '播放步驟',
+            pause: '暫停'
         },
         variants: {
             title: '變體',

@@ -455,7 +455,12 @@ export const es = {
             person: 'Persona',
             number: 'Número',
             gender: 'Género',
-            mood: 'Modo'
+            mood: 'Modo',
+            dictionaryForm: 'Forma del diccionario',
+            takeOff: 'Quita {ending}',
+            stem: 'raíz',
+            play: 'Reproducir los pasos',
+            pause: 'Pausar'
         },
         hoverExplanation: 'Pase el cursor sobre una palabra para ver la explicación.',
         variants: {

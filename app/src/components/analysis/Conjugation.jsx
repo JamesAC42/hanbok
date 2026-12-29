@@ -1,18 +1,23 @@
-import { Fragment } from 'react';
+import { useMemo } from 'react';
+import WordBuild from './WordBuild';
 import styles from '@/styles/components/sentenceanalyzer/conjugation.module.scss';
 import { useLanguage } from '@/contexts/LanguageContext';
 import getFontClass from '@/lib/fontClass';
+import { buildWord } from '@/lib/wordBuild';
 
 const Conjugation = ({
     wordInfo,
-    language
+    language,
+    mistakes,
+    showPronunciation = false
 }) => {
     const { t } = useLanguage();
+    const steps = wordInfo?.grammar?.conjugation?.steps;
+    const build = useMemo(() => buildWord(wordInfo, language, mistakes), [steps, wordInfo?.text, wordInfo?.dictionary_form, language, mistakes]); // eslint-disable-line react-hooks/exhaustive-deps
 
     if (!wordInfo || !wordInfo.grammar?.conjugation) return null;
 
     const { conjugation } = wordInfo.grammar;
-    const finalForm = wordInfo.text || wordInfo.dictionary_form;
 
     return (
         <div className={`${styles.conjugation} ${getFontClass(language)}`}>
@@ -39,38 +44,25 @@ const Conjugation = ({
                 )}
             </div>
             
-            {conjugation.steps && conjugation.steps.length > 0 && (
-                <div className={styles.formulaContainer}>
-                    <div className={styles.header}>{t('analysis.conjugation.steps')}:</div>
-                    <div className={styles.stepsList}>
-                        {conjugation.steps.map((step, index) => {
-                            const stepText = typeof step === 'string' ? step : step.step;
-                            const explanation = typeof step === 'string' ? null : step.explanation;
-
-                            return (
-                                <Fragment key={index}>
-                                    <div className={styles.stepItem}>
-                                        <div className={styles.stepContent}>
-                                            <div className={styles.stepNumber}><span className={styles.stepNumberText}>{index + 1}</span></div>
-                                            <div className={styles.stepText}>{stepText}</div>
-                                        </div>
-                                        {explanation && <div className={styles.stepExplanation}>{explanation}</div>}
-                                    </div>
-                                    {index < conjugation.steps.length - 1 && (
-                                        <div className={styles.arrow} aria-hidden="true">↓</div>
-                                    )}
-                                </Fragment>
-                            );
-                        })}
-                         <div className={styles.arrow} aria-hidden="true">↓</div>
-                         <div className={`${styles.stepItem} ${styles.finalResult}`}>
-                            <div className={styles.stepContent}>
-                                <div className={styles.stepText}>{finalForm}</div>
-                            </div>
-                            <div className={styles.stepExplanation}>Final Form</div>
-                        </div>
+            {build ? (
+                <>
+                    <div className={styles.header}>
+                        {t('analysis.conjugation.steps')}
+                        {/* Misspelled: the steps lead to the right word, so say which is which. */}
+                        {build.instead && <span className={styles.fixed}><s>{build.instead}</s> <b>{build.frames.at(-1).form}</b></span>}
                     </div>
-                </div>
+                    <WordBuild key={`${wordInfo.dictionary_form}>${wordInfo.text}`} build={build} language={language} showPronunciation={showPronunciation} />
+                </>
+            ) : steps?.length > 0 && (
+                // Nothing changes shape (지, bring): just the notes.
+                <ul className={styles.plain}>
+                    {steps.map((step, index) => (
+                        <li key={index}>
+                            <strong>{typeof step === 'string' ? step : step.step}</strong>
+                            {step.explanation && <p>{step.explanation}</p>}
+                        </li>
+                    ))}
+                </ul>
             )}
         </div>
     )

@@ -453,7 +453,12 @@ export const tr = {
             person: 'Şahıs',
             number: 'Sayı',
             gender: 'Cinsiyet',
-            mood: 'Kip'
+            mood: 'Kip',
+            dictionaryForm: 'Sözlük biçimi',
+            takeOff: '{ending} ekini çıkar',
+            stem: 'kök',
+            play: 'Adımları oynat',
+            pause: 'Duraklat'
         },
         hoverExplanation: 'Açıklama için bir kelimenin üzerine gelin.',
         sentenceNotes: {

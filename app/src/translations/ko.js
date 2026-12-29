@@ -455,7 +455,12 @@ export const ko = {
             person: '인칭',
             number: '수',
             gender: '성별',
-            mood: '서법'
+            mood: '서법',
+            dictionaryForm: '기본형',
+            takeOff: '{ending} 떼기',
+            stem: '어간',
+            play: '단계 재생',
+            pause: '일시 정지'
         },
         variants: {
             title: '변형',

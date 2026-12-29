@@ -457,7 +457,12 @@ export const zh = {
             person: '人称',
             number: '数',
             gender: '性别',
-            mood: '语气'
+            mood: '语气',
+            dictionaryForm: '词典形',
+            takeOff: '去掉 {ending}',
+            stem: '词干',
+            play: '播放步骤',
+            pause: '暂停'
         },
         variants: {
             title: '变体',

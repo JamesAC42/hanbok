@@ -1,0 +1,357 @@
+@import '@/styles/variables.module.scss';
+
+// A word being built: letter tiles on a stage, a path under it to scrub along,
+// and a sticky note that explains the step. One color per step, everywhere: the
+// letters it brought, its stretch of the path, its label and its number.
+.build {
+    // Mixed with the theme's own text color, so they read on light and dark.
+    --tone-0: color-mix(in srgb, var(--bp-read) 90%, var(--foreground));
+    --tone-1: color-mix(in srgb, var(--bp-und) 74%, var(--foreground));
+    --tone-2: color-mix(in srgb, var(--bp-flame) 80%, var(--foreground));
+    --tone-3: color-mix(in srgb, var(--bp-purple) 88%, var(--foreground));
+    --tone-4: color-mix(in srgb, var(--bp-pink) 78%, var(--foreground));
+    --tone-drop: color-mix(in srgb, var(--bp-rev) 86%, var(--foreground));
+    --tile: color-mix(in srgb, var(--foreground) 1%, var(--background));
+
+    display: flex;
+    flex-direction: column;
+    font-family: var(--font-display);
+}
+
+.stage {
+    position: relative;
+    overflow: hidden;
+    border: 2px solid var(--bp-line);
+    border-radius: 20px;
+    background:
+        radial-gradient(circle, color-mix(in srgb, var(--foreground) 11%, transparent) 1.1px, transparent 1.3px) 50% 50% / 18px 18px,
+        // lights up when a letter lands
+        radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--now) calc(var(--hit, 0) * 46%), transparent), transparent 68%),
+        color-mix(in srgb, var(--now) 7%, var(--background));
+    cursor: grab;
+    touch-action: pan-y; // sideways drags scrub the word, up and down still scrolls
+    user-select: none;
+    -webkit-user-select: none;
+    transition: background-color .35s ease;
+
+    &:active { cursor: grabbing; }
+}
+
+.scene {
+    display: block;
+    width: 100%;
+    height: 8.6rem;
+    margin-top: 1rem;
+    overflow: visible; // a dropped tile falls behind the captions
+    pointer-events: none;
+
+    text {
+        font-family: var(--font-display);
+        font-size: 58px;
+        font-weight: 700;
+        text-anchor: middle;
+        dominant-baseline: central;
+    }
+
+    [data-language="ja"] & text {
+        font-family: 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', var(--font-kr-sans);
+    }
+}
+
+.captions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: .1rem;
+    min-height: 1.4rem;
+    position: relative;
+    margin-top: .55rem;
+    padding: 0 1rem .85rem;
+    text-align: center;
+    pointer-events: none;
+
+    &:empty { display: none; }
+}
+
+.sound {
+    font-size: .88rem;
+    font-weight: 700;
+    letter-spacing: .02em;
+    color: var(--bp-ink2);
+}
+
+.meaning {
+    font-size: 1.12rem;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--foreground);
+    animation: word-meaning .25s ease-out;
+
+    &[data-stem] {
+        color: var(--bp-ink2);
+        font-weight: 700;
+    }
+}
+
+.controls {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+    margin-top: .75rem;
+}
+
+.play {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 0;
+    border-radius: 14px;
+    background: var(--bp-und);
+    box-shadow: 0 3px 0 var(--bp-und-d);
+    color: #fff;
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: transform .08s ease, box-shadow .08s ease, filter .15s ease;
+
+    &:hover { filter: brightness(1.06); }
+
+    &:active {
+        transform: translateY(3px);
+        box-shadow: none;
+    }
+}
+
+// The whole band takes the finger, so a sideways drag never turns into the
+// sheet's swipe down to close (data-no-swipe, hooks/useSheetSwipe).
+.slider {
+    flex: 1;
+    min-width: 0;
+    padding: 0 1.35rem;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.rail {
+    position: relative;
+    container-type: inline-size;
+    height: 4.35rem;
+}
+
+.leg {
+    position: absolute;
+    top: .9rem;
+    height: .8rem;
+    background: color-mix(in srgb, var(--foreground) 13%, var(--background));
+    box-shadow: inset 0 .16rem 0 color-mix(in srgb, var(--foreground) 9%, transparent);
+    overflow: hidden;
+
+    &:first-child { margin-left: -.4rem; padding-left: .4rem; border-radius: .4rem 0 0 .4rem; box-sizing: content-box; }
+
+    i {
+        display: block;
+        height: 100%;
+        background: var(--tone);
+        box-shadow: inset 0 .2rem 0 rgba(255, 255, 255, .3);
+    }
+
+    &:first-child i { margin-left: -.4rem; padding-left: .4rem; }
+}
+
+.stop {
+    position: absolute;
+    top: 0;
+    width: 0;
+    height: 100%;
+
+    i {
+        position: absolute;
+        top: 1.3rem;
+        left: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: .28rem solid var(--background);
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--foreground) 20%, var(--background));
+        transform: translate(-50%, -50%);
+        transition: background .15s ease;
+    }
+
+    em {
+        position: absolute;
+        top: 2.75rem;
+        left: 0;
+        transform: translateX(-50%);
+        font-family: var(--font-kr-sans), var(--font-display);
+        font-size: clamp(.66rem, calc(100cqw / var(--need)), .98rem);
+        font-style: normal;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+        color: var(--bp-ink2);
+        transform-origin: 50% 0;
+        transition: color .15s ease, opacity .15s ease, scale .25s cubic-bezier(.3, 1.8, .5, 1);
+    }
+
+    &[data-edge="start"] em { left: -1.2rem; transform: none; transform-origin: 0 0; }
+    &[data-edge="end"] em { left: auto; right: -1.2rem; transform: none; transform-origin: 100% 0; }
+
+    &[data-reached] {
+        i { background: var(--tone); animation: word-stop .4s cubic-bezier(.3, 1.8, .5, 1); }
+        em { color: var(--tone); }
+    }
+
+    // Too many or too long to fit side by side: only the current one shows.
+    [data-tight] &:not([data-now]) em { opacity: 0; }
+
+    &[data-now] em { color: var(--tone); font-weight: 800; scale: 1.1; }
+}
+
+// A chunky handle in the color of the step.
+.knob {
+    position: absolute;
+    top: 1.3rem;
+    width: 2.15rem;
+    height: 2.15rem;
+    border: .2rem solid var(--background);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 .34rem, transparent .4rem), var(--now);
+    box-shadow: 0 .22rem 0 color-mix(in srgb, var(--now) 72%, #000), 0 0 0 1px color-mix(in srgb, var(--now) 35%, transparent);
+    transform: translate(-50%, -54%);
+    cursor: grab;
+    transition: background-color .2s ease, box-shadow .2s ease, scale .2s cubic-bezier(.3, 1.8, .5, 1);
+
+    &:focus { outline: none; }
+    &:focus-visible { outline: 3px solid color-mix(in srgb, var(--now) 45%, transparent); outline-offset: 3px; }
+
+    [data-held] & {
+        cursor: grabbing;
+        scale: 1.16;
+    }
+}
+
+// The explanation, on a sticky note: paper stays pale yellow in the dark theme
+// too, so its colors are mixed with ink instead of the theme's text color.
+.notes {
+    --ink: #2f2a17;
+    --paper: #ffeda0;
+    --tone-0: color-mix(in srgb, var(--bp-read) 78%, var(--ink));
+    --tone-1: color-mix(in srgb, var(--bp-und) 58%, var(--ink));
+    --tone-2: color-mix(in srgb, var(--bp-flame) 62%, #7a1f00);
+    --tone-3: color-mix(in srgb, var(--bp-purple) 78%, var(--ink));
+    --tone-4: color-mix(in srgb, var(--bp-pink) 62%, var(--ink));
+    --tone-drop: color-mix(in srgb, var(--bp-rev) 72%, var(--ink));
+
+    position: relative;
+    display: grid;
+    margin: .55rem .2rem .6rem;
+    padding: 1rem 1.05rem 1.25rem;
+    color: var(--ink);
+    transform: rotate(-.7deg);
+    transform-origin: 50% 0;
+    animation: word-note-a .38s cubic-bezier(.3, 1.5, .5, 1);
+
+    &[data-flip="1"] { animation-name: word-note-b; }
+
+    // The sheet, with its bottom corner folded up.
+    &::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background: linear-gradient(180deg, color-mix(in srgb, var(--paper) 88%, #c79a1c) 0, var(--paper) 1.5rem);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.5rem), calc(100% - 1.5rem) 100%, 0 100%);
+        border-radius: 3px;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        bottom: 0;
+        width: 1.5rem;
+        height: 1.5rem;
+        background: linear-gradient(135deg, color-mix(in srgb, var(--paper) 74%, #b98a12) 50%, transparent 50%);
+        border-top-left-radius: 5px;
+    }
+
+    filter: drop-shadow(0 3px 3px rgba(60, 45, 0, .2));
+
+    :global(.theme-dark) & { --paper: #f0dc8c; }
+}
+
+.note {
+    position: relative;
+    z-index: 1;
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(6px);
+
+    &[data-now] {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+        transition: opacity .2s ease, transform .2s ease;
+    }
+
+    [data-language="ko"] & { word-break: keep-all; overflow-wrap: anywhere; } // Korean breaks at spaces
+
+    > div + div { margin-top: .6rem; }
+
+    strong {
+        display: flex;
+        align-items: flex-start;
+        gap: .5rem;
+        font-size: 1.02rem;
+        font-weight: 800;
+        line-height: 1.4;
+        color: var(--ink);
+    }
+
+    p {
+        margin: .3rem 0 0;
+        font-size: .95rem;
+        font-weight: 500;
+        line-height: 1.55;
+        color: var(--ink);
+    }
+
+    b {
+        font-family: var(--font-kr-sans), var(--font-display);
+        font-weight: 700;
+        color: var(--tone);
+    }
+}
+
+.count {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 8px;
+    background: var(--tone);
+    color: var(--paper);
+    font-size: .8rem;
+    font-weight: 800;
+}
+
+// The same slap twice, so changing the name plays it again.
+@keyframes word-note-a { from { transform: rotate(-3.2deg) translateY(-7px) scale(1.025); } }
+@keyframes word-note-b { from { transform: rotate(2.2deg) translateY(-7px) scale(1.025); } }
+
+@keyframes word-stop { from { scale: .5; } }
+
+@keyframes word-meaning {
+    from { opacity: 0; transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .meaning, .note, .notes, .stop i, .stop em, .knob { animation: none !important; transition: none !important; }
+}

@@ -1,6 +1,6 @@
 @import '@/styles/variables.module.scss';
 
-// How a word is built: tags, then numbered steps down to the final form.
+// How a word is built: tags, then the build itself (wordbuild.module.scss).
 .conjugation {
     // Teal text that stays readable on both light and dark themes.
     --und-ink: color-mix(in srgb, var(--bp-und-d) 70%, var(--foreground));
@@ -35,94 +35,32 @@
         }
     }
 
-    .formulaContainer {
-        .header {
-            @include bp-label;
-            margin-bottom: .75rem;
-        }
+    .header {
+        @include bp-label;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: .2rem .8rem;
+        margin-bottom: .6rem;
+    }
 
-        .stepsList {
-            display: flex;
-            flex-direction: column;
-            align-items: stretch;
-            gap: .25rem;
-        }
+    .fixed {
+        font-family: var(--font-kr-sans), var(--font-display);
+        font-size: .95rem;
+        letter-spacing: 0;
+        text-transform: none;
 
-        .stepItem {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: .25rem;
-            padding: .7rem .9rem;
-            border: 2px solid var(--bp-line);
-            border-radius: 14px;
-            background: var(--bp-soft);
-            color: var(--foreground);
-            text-align: left;
+        s { color: var(--bp-rev); }
+        b { color: var(--und-ink); }
+    }
 
-            .stepContent {
-                display: flex;
-                align-items: center;
-                gap: .6rem;
-            }
+    .plain {
+        display: grid;
+        gap: .5rem;
 
-            .stepNumber {
-                flex: none;
-                display: grid;
-                place-items: center;
-                width: 1.6rem;
-                height: 1.6rem;
-                border-radius: 8px;
-                background: var(--bp-und);
-                color: #fff;
-                font-size: .8rem;
-                font-weight: 800;
-                box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .14);
-            }
-
-            .stepText {
-                font-family: var(--font-kr-sans), var(--font-display);
-                font-size: 1.12rem;
-                font-weight: 700;
-                line-height: 1.35;
-                color: var(--foreground);
-            }
-
-            .stepExplanation {
-                font-size: .9rem;
-                font-weight: 600;
-                line-height: 1.45;
-                color: var(--bp-ink2);
-            }
-
-            &.finalResult {
-                align-items: center;
-                text-align: center;
-                padding: .9rem 1rem;
-                border-color: var(--bp-und-line);
-                background: var(--bp-und-soft);
-                box-shadow: 0 3px 0 var(--bp-und-line);
-
-                .stepText {
-                    font-size: 1.6rem;
-                    font-weight: 800;
-                    color: var(--und-ink);
-                }
-
-                .stepExplanation {
-                    @include bp-label;
-                    color: var(--und-ink);
-                }
-            }
-        }
-
-        .arrow {
-            align-self: center;
-            color: var(--bp-line-strong);
-            font-size: 1.1rem;
-            font-weight: 800;
-            line-height: 1;
-            margin: .1rem 0;
-        }
+        li { margin: 0; }
+        strong { font-weight: 800; }
+        p { margin: .1rem 0 0; font-size: .95rem; font-weight: 500; color: var(--bp-ink2); }
     }
 }

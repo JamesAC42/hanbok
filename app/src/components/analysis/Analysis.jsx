@@ -371,6 +371,7 @@ const Analysis = ({
                     {wordInfo ? (
                          <WordInfo 
                             wordInfo={wordInfo}
+                            mistakes={isLyric ? undefined : analysis.sentence?.mistakes}
                             language={originalLanguage}
                             translationLanguage={translationLanguage}
                             shouldAnimate={shouldAnimate}

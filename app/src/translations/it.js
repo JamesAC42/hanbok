@@ -457,7 +457,12 @@ export const it = {
             person: 'Persona',
             number: 'Numero',
             gender: 'Genere',
-            mood: 'Modo'
+            mood: 'Modo',
+            dictionaryForm: 'Forma del dizionario',
+            takeOff: 'Togli {ending}',
+            stem: 'radice',
+            play: 'Riproduci i passaggi',
+            pause: 'Pausa'
         },
         variants: {
             title: 'Varianti',

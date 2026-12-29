@@ -457,7 +457,12 @@ export const ru = {
             person: 'Лицо',
             number: 'Число',
             gender: 'Род',
-            mood: 'Наклонение'
+            mood: 'Наклонение',
+            dictionaryForm: 'Словарная форма',
+            takeOff: 'Убрать {ending}',
+            stem: 'основа',
+            play: 'Показать шаги',
+            pause: 'Пауза'
         },
         hoverExplanation: 'Наведите курсор на слово для объяснения.',
         sentenceNotes: {

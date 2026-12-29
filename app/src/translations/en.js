@@ -480,7 +480,12 @@ export const en = {
             person: 'Person',
             number: 'Number',
             gender: 'Gender',
-            mood: 'Mood'
+            mood: 'Mood',
+            dictionaryForm: 'Dictionary form',
+            takeOff: 'Take off {ending}',
+            stem: 'stem',
+            play: 'Play the steps',
+            pause: 'Pause'
         },
         hoverExplanation: 'Hover over a word for explanation.',
         sentenceNotes: {

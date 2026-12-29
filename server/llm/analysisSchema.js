@@ -14,7 +14,9 @@ const TEMPLATE_MARKER = 'For valid input:';
 const REQUIRED = {
     analysis: ['sentence', 'components', 'grammar_points'],
     sentence: ['translation', 'original'],
-    components: ['text', 'dictionary_form', 'reading', 'transliteration', 'type', 'meaning']
+    components: ['text', 'dictionary_form', 'reading', 'transliteration', 'type', 'meaning'],
+    // Each conjugation step says what the word looks like after it.
+    steps: ['form']
 };
 
 const COMPONENT_TEXT_RULE = 'Exact text of this word as it appears in the input, INCLUDING any particles or endings attached to it. Concatenating every component\'s text in order (ignoring spaces and punctuation) must reproduce the input exactly.';
@@ -67,7 +69,7 @@ const isMapTemplate = (node) => {
 const SHORT_STRING_KEYS = new Set([
     'text', 'dictionary_form', 'reading', 'transliteration', 'type', 'type_translated',
     'original', 'translation', 'label', 'particle', 'step', 'pattern', 'formality',
-    'tense', 'importance', 'role', 'register', 'standard_form', 'gloss'
+    'tense', 'importance', 'role', 'register', 'standard_form', 'gloss', 'form', 'piece', 'base_meaning'
 ]);
 const SHORT_STRING_MAX = 600;
 const LONG_STRING_MAX = 2000;

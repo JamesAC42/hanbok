@@ -34,6 +34,8 @@ export default function useSheetSwipe(open, onClose) {
         };
         const onStart = (e) => {
             touch = null;
+            // A slider inside the sheet keeps its own touches.
+            if (e.target.closest?.('[data-no-swipe]')) return;
             if (e.touches.length !== 1 || !window.matchMedia(SHEET).matches || scrolledInside(e.target, sheet)) return;
             const { clientX: x, clientY: y } = e.touches[0];
             touch = { x, y, at: e.timeStamp, down: 0, pulling: false };

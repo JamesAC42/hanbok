@@ -458,7 +458,12 @@ export const ja = {
             person: '人称',
             number: '数',
             gender: '性別',
-            mood: '法'
+            mood: '法',
+            dictionaryForm: '辞書形',
+            takeOff: '{ending}を取る',
+            stem: '語幹',
+            play: '手順を再生',
+            pause: '一時停止'
         },
         variants: {
             title: 'バリエーション',

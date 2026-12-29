@@ -1,4 +1,5 @@
 const SupportedLanguages = require('../supported_languages');
+const { STEP_FIELDS, STEPS_RULE, BASE_FIELD } = require('./conjugationSteps');
 const { MISTAKES_FIELDS, MISTAKES_RULE, NATURAL_FIELDS, NATURAL_RULE } = require('./mistakesRule');
 const { chineseScriptRule } = require('./chineseScript');
 
@@ -89,14 +90,14 @@ For valid input:
         },
         "grammar": {
           "role": "Brief description of the role of this word in the sentence, MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
-          "conjugation": {
+          "conjugation": {${BASE_FIELD(translationLanguage)}
             "form": "conjugation form (e.g., masu_form, te_form, etc.) in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
             "tense": "tense in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
             "politeness": "politeness level in ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
             "steps": [
               {
                 "step": "conjugation step MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)",
-                "explanation": "detailed explanation MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)"
+                "explanation": "detailed explanation MUST BE IN ${SupportedLanguages[translationLanguage]} (not English unless translationLanguage is English)"${STEP_FIELDS(originalLanguage, translationLanguage)}
               }
             ]
           },
@@ -164,7 +165,7 @@ Example of what to return:
 Important notes for the response:
 1. Writing System Analysis: For each component, analyze the use of kanji, hiragana, and katakana appropriately.
 2. Reading Information: Always include accurate readings in hiragana/katakana for all components, especially for kanji.
-3. Verb and Adjective Conjugation: Provide detailed step-by-step conjugation analysis for all verbs and adjectives.
+3. Verb and Adjective Conjugation: Provide detailed step-by-step conjugation analysis for all verbs and adjectives.${STEPS_RULE(originalLanguage, { fixesMistakes: true })}
 4. Particle Usage: Clearly explain the function of all particles in the sentence.
 5. Politeness Levels: Analyze the politeness level of the sentence and explain appropriate contexts.
 6. Sentence Structure: Comment on the overall structure (SOV order, embedded clauses, etc.).
