@@ -372,7 +372,7 @@ const Analysis = ({
                 </div>
 
                 {/* Sidebar / Bottom Sheet for Word Info */}
-                <div ref={sheetRef} className={`${styles.sidebarColumn} ${wordInfo ? styles.active : ''} ${isClosing ? styles.closing : ''}`}>
+                <div ref={sheetRef} data-word-open={wordInfo ? '' : undefined} className={`${styles.sidebarColumn} ${wordInfo ? styles.active : ''} ${isClosing ? styles.closing : ''}`}>
                     {wordInfo ? (
                          <WordInfo 
                             wordInfo={wordInfo}
