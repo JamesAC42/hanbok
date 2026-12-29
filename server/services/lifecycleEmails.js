@@ -549,18 +549,19 @@ const COPY = {
         plain: true,
     }),
     // Sent once by services/workbookEmail.js while the workbook's launch price runs.
-    // data: { url, launch: '$9', after: '$19', separately: '$42', ends: 'January 5' }
-    workbookSale: (name, { url, launch = '$9', after = '$19', separately = '$42', ends = 'January 5' } = {}) => ({
+    // data: { url, sample (free sample link, or null), launch: '$9', after: '$19', separately: '$42', ends: 'January 5' }
+    workbookSale: (name, { url, sample, launch = '$9', after = '$19', separately = '$42', ends = 'January 5' } = {}) => ({
         subject: `I made a printable K-drama Korean workbook (${launch} until ${ends})`,
         intro: `Hi ${name},`,
         paragraphs: [
             "It's James from Hanbok. I made something you can print: a workbook of the 90 Korean words you keep hearing in K-dramas, like 사랑해, 오빠 and 대박.",
-            'Each word gets a page with what it really means, how polite it is, an example sentence, and lines to practice writing it. Every word has a QR code you can scan to hear it said. Each unit ends with practice and a short scene to read.',
+            'For each word you get what it really means, how polite it is, an example sentence, and lines to practice writing it. Every word has a QR code you can scan to hear it said. Each unit ends with practice and a short scene to read.',
             'It comes as a set with a Hangul writing pack, 90 flashcards and two wall charts on what to call people. 4 PDFs, 123 pages, US Letter.',
             `The whole set is ${launch} until ${ends}. After that it goes to ${after}, and the four PDFs on their own add up to ${separately}.`,
             "If you have a question about it, just reply. I read every reply.",
         ],
         button: { label: 'See the workbook', path: url || 'https://hanbokmaster.gumroad.com/l/kdrama-korean-set' },
+        links: sample ? [{ label: 'Or print 18 pages free first', path: sample }] : [],
         footer: "You're getting this because you have a Hanbok account.",
         plain: true,
     }),

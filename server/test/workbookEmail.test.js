@@ -2,7 +2,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const {
     KEY, SAMPLE_WORKBOOK, config, isEnabled, batchSize, inWindow, endLabel, studiesKorean, skipReason,
-    byRecentActivity, runWorkbookEmails, sendWorkbookTest, workbookEmailStatus,
+    byRecentActivity, emailData, runWorkbookEmails, sendWorkbookTest, workbookEmailStatus,
 } = require('../services/workbookEmail');
 const { renderEmail } = require('../services/lifecycleEmails');
 
@@ -27,10 +27,10 @@ test('switch needs its flag, EMAIL_ENABLED, a secret and the Gumroad link', () =
 
 test('sends only inside the window and never after the launch price ends', () => {
     const cfg = config(ENV);
-    assert.equal(cfg.from.toISOString(), '2027-01-03T05:00:00.000Z');
+    assert.equal(cfg.from.toISOString(), '2027-01-03T14:00:00.000Z');
     assert.equal(cfg.until.toISOString(), '2027-01-05T17:00:00.000Z');
-    assert.equal(inWindow(new Date('2027-01-03T04:59:00Z'), cfg), false);
-    assert.equal(inWindow(new Date('2027-01-03T05:00:00Z'), cfg), true);
+    assert.equal(inWindow(new Date('2027-01-03T13:59:00Z'), cfg), false);
+    assert.equal(inWindow(new Date('2027-01-03T14:00:00Z'), cfg), true);
     assert.equal(inWindow(DURING, cfg), true);
     assert.equal(inWindow(new Date('2027-01-05T17:00:00Z'), cfg), false);
     // A late UNTIL still stops at the sale end.
@@ -70,6 +70,35 @@ test('the email names the price, the end date, the later price and links with ut
     assert.ok(mail.text.includes(`${URL_SET}?utm_source=email&utm_medium=lifecycle&utm_campaign=workbookSale`));
     assert.ok(mail.headers['List-Unsubscribe']);
     assert.doesNotMatch(mail.text, /\u2014/);
+});
+
+test('links the free sample only when its link is set', () => {
+    const SAMPLE_URL = 'https://hanbokmaster.gumroad.com/l/kdrama-korean-sample';
+    const render = (env) => renderEmail('workbookSale', { name: 'Mina', userId: 7, secret: 's', data: emailData(config(env)) });
+    const withSample = render({ ...ENV, WORKBOOK_SAMPLE_URL: SAMPLE_URL });
+    assert.ok(withSample.text.includes(`Or print 18 pages free first: ${SAMPLE_URL}?utm_source=email`));
+    assert.ok(withSample.html.includes(SAMPLE_URL));
+    assert.doesNotMatch(render(ENV).text, /18 pages free/);
+    assert.doesNotMatch(render({ ...ENV, WORKBOOK_SAMPLE_URL: 'http://example.com' }).text, /18 pages free/);
+});
+
+test('waits 48 hours after a Lifetime last-day sale email', async () => {
+    const saleLast = new Date('2027-01-02T16:00:00Z');
+    const users = [
+        user({ userId: 1, email: 'a@example.com', lifecycleEmails: { saleLast_abc: saleLast } }),
+        user({ userId: 2, email: 'b@example.com', lifecycleEmails: { sale_abc: new Date('2026-12-28T12:00:00Z') } }),
+    ];
+    assert.equal(skipReason(users[0], new Set(['ko']), new Date('2027-01-03T15:00:00Z')), 'recent-sale-email');
+    const sent = [];
+    const db = fakeDb(users);
+    const run = (at) => runWorkbookEmails({ db, env: ENV, now: new Date(at), delayMs: 0, send: async (m) => { sent.push(m.to); } });
+
+    const status = await workbookEmailStatus({ db, env: ENV, now: new Date('2027-01-03T15:00:00Z') });
+    assert.deepEqual([status.waiting, status.held], [2, 1]);
+    await run('2027-01-03T15:00:00Z');
+    assert.deepEqual(sent, ['b@example.com']);
+    await run('2027-01-04T17:00:00Z');
+    assert.deepEqual(sent, ['b@example.com', 'a@example.com']);
 });
 
 // Minimal fake of the users and sentences collections.
