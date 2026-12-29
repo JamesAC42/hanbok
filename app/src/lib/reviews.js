@@ -27,6 +27,13 @@ export const JENNY_REVIEW = {
     name: 'JustJenny',
 };
 
+// Boglárka agreed (Dec 2026) to their words being used with their first name
+// only. A free account: never label them a Plus member. Word for word.
+export const BOGLARKA_REVIEW = {
+    quote: 'I absolutely love the app! It has made learning Korean so much fun.',
+    name: 'Boglárka',
+};
+
 // One sentence under the home page hero, word for word: the last sentence of
 // /u/Kiolvor's review below.
 export const HERO_REVIEW = {
@@ -59,8 +66,9 @@ export const FEATURED_REVIEW = {
     source: 'reddit',
 };
 
-// The big cards above the review wall. The short one comes first.
-export const FEATURED_REVIEWS = [JENNY_REVIEW, FEATURED_REVIEW];
+// The big cards above the review wall: two short ones, then the long one,
+// which takes the whole second row on wide screens.
+export const FEATURED_REVIEWS = [JENNY_REVIEW, BOGLARKA_REVIEW, FEATURED_REVIEW];
 
 // From the public feedback page (hanbokstudy.com/feedback), word for word,
 // trimmed to whole sentences. Each backs up one section of the home page.
@@ -80,6 +88,7 @@ export const OWN_INTERESTS_REVIEW = {
 // that used to live in components/AboutHome.jsx). Shown on the review wall.
 export const ALL_REVIEWS = [
     JENNY_REVIEW,
+    BOGLARKA_REVIEW,
     ASHTON_REVIEW,
     TONI_REVIEW,
     { quote: 'I loveeee this site!! the translations are super helpful and has boosted my understanding of Korean sentence structure and grammar!', name: 'W映月', source: 'feedback' },
