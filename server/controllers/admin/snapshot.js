@@ -18,6 +18,7 @@ const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = req
 const lifecycleEmails = require('../../services/lifecycleEmails');
 const morningEmails = require('../../services/morningEmails');
 const reviewEmails = require('../../services/reviewEmails');
+const { workbookEmailStatus } = require('../../services/workbookEmail');
 const gumroadSales = require('../../services/gumroadSales');
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -783,6 +784,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         section('lifetime', buildLifetime(db)),
     ]);
     const printables = await section('printables', gumroadSales.buildPrintables(db, now));
+    const workbookEmail = await section('workbookEmail', buildWorkbookEmail(db, now));
     const cardDays = umamiConfigured() ? await section('printablesCardDays', buildCardDays(now)) : null;
     const cardTotals = umamiConfigured() ? await section('printablesCardTotals', buildCardTotals(now)) : null;
     const signupDays = await section('signupDays', buildSignupDays(db, now));
@@ -834,7 +836,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         lifetime,
         // Printable K-Drama set on Gumroad (sent by Gumroad Ping): sales, refunds,
         // money, where buyers came from, and the sale card's views and clicks.
-        printables: printables ? printablesFrom(printables, trafficWeek, trafficMonth, { now, cardDays, cardTotals }) : null,
+        printables: printables ? printablesFrom(printables, trafficWeek, trafficMonth, { now, cardDays, cardTotals, email: workbookEmail }) : null,
         // Lifecycle emails: whether the hourly sender is on, and how many of each went out.
         emails,
         // First-run questions: answered/skipped, picks, morning email, came back on a later day.
@@ -944,7 +946,14 @@ const printablesDaysFrom = (printables, { now, cardDays }) => {
     }));
 };
 
-const printablesFrom = (printables, trafficWeek, trafficMonth, { now = new Date(), cardDays = null, cardTotals = null } = {}) => {
+// The one workbook launch email: how many people got it, how many still wait
+// (held = of those, too soon after a sale email), and whether it is sending now.
+const buildWorkbookEmail = async (db, now = new Date(), env = process.env) => {
+    const { enabled, sendingNow, from, until, waiting, held, sent } = await workbookEmailStatus({ db, env, now });
+    return { enabled, sendingNow, from, until, sent, waiting, held };
+};
+
+const printablesFrom = (printables, trafficWeek, trafficMonth, { now = new Date(), cardDays = null, cardTotals = null, email = null } = {}) => {
     const funnel = (traffic, cardSales, totals) => {
         const views = totals ? totals.views : eventCount(traffic, CARD_EVENTS.views);
         const clicks = totals ? totals.clicks : eventCount(traffic, CARD_EVENTS.clicks);
@@ -965,6 +974,7 @@ const printablesFrom = (printables, trafficWeek, trafficMonth, { now = new Date(
             '30d': funnel(trafficMonth, printables.cardSales['30d'], cardTotals?.['30d']),
         },
         days: printablesDaysFrom(printables, { now, cardDays }),
+        email,
     };
 };
 
@@ -976,4 +986,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, weekStartUtc, buildInvites };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, weekStartUtc, buildInvites, buildWorkbookEmail };

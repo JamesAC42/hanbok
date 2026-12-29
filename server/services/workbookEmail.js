@@ -218,10 +218,9 @@ const sendWorkbookTest = async ({ to, userId = 0, env = process.env, secret = ge
 
 const workbookEmailStatus = async ({ db = getDb(), env = process.env, now = new Date() } = {}) => {
     const cfg = config(env);
-    const all = Number.MAX_SAFE_INTEGER;
-    const [ready, candidates, sent] = await Promise.all([
-        findCandidates(db, all, now),
-        findCandidates(db, all, new Date(now.getTime() + SALE_GAP_MS)),
+    const [candidates, sent] = await Promise.all([
+        // As if the gap had passed, so people still inside it are counted too.
+        findCandidates(db, Number.MAX_SAFE_INTEGER, new Date(now.getTime() + SALE_GAP_MS)),
         db.collection('users').countDocuments({ [`lifecycleEmails.${KEY}`]: { $exists: true } }),
     ]);
     return {
@@ -234,7 +233,7 @@ const workbookEmailStatus = async ({ db = getDb(), env = process.env, now = new 
         batchPerHour: batchSize(env),
         waiting: candidates.length,
         // of those, still inside the gap after a last-day sale email
-        held: candidates.length - ready.length,
+        held: candidates.filter((user) => hadSaleEmail(user, now)).length,
         sent,
     };
 };

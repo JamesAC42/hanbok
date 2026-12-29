@@ -183,6 +183,23 @@ test('a run sends once to each Korean learner, most active first, only in the wi
     assert.equal(status.sendingNow, true);
 });
 
+test('the metrics snapshot gets the counts, without the link', async () => {
+    const { buildWorkbookEmail, printablesFrom } = require('../controllers/admin/snapshot');
+    const users = [
+        user({ userId: 1, lifecycleEmails: { [KEY]: new Date('2027-01-03T14:05:00Z') } }),
+        user({ userId: 2, lifecycleEmails: { saleLast_abc: new Date('2027-01-02T16:00:00Z') } }),
+        user({ userId: 3 }),
+    ];
+    const email = await buildWorkbookEmail(fakeDb(users), new Date('2027-01-03T15:00:00Z'), ENV);
+    assert.deepEqual(email, {
+        enabled: true, sendingNow: true, from: '2027-01-03T14:00:00.000Z', until: '2027-01-05T17:00:00.000Z',
+        sent: 1, waiting: 2, held: 1,
+    });
+    const printables = { cardSales: { '7d': 0, '30d': 0 } };
+    assert.deepEqual(printablesFrom(printables, null, null, { email }).email, email);
+    assert.equal(printablesFrom(printables, null, null).email, null);
+});
+
 test('no Gumroad link, no emails', async () => {
     const sent = [];
     const r = await runWorkbookEmails({ db: fakeDb([user()]), env: { ...ENV, WORKBOOK_URL: '' }, now: DURING, delayMs: 0, send: async (m) => { sent.push(m); } });
