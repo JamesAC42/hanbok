@@ -263,7 +263,8 @@ const SentenceAnalyzer = ({ sentenceId: propSentenceId, initialSentence = null }
                     sentenceId={loadedIds?.sentenceId ?? null}
                     shareKey={loadedIds ? (loadedIds.publicId || loadedIds.sentenceId) : null}
                     doNotCache={doNotCache}
-                    onCacheStatusChange={setDoNotCache} />
+                    onCacheStatusChange={setDoNotCache}
+                    typedText={handoff?.typedText || null} />
                 </>
             )
             }

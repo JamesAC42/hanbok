@@ -36,13 +36,9 @@ export function lengthBucket(text = '') {
     return 'long';
 }
 
-// Languages written in their own script, where Latin-letter input is English
-// (or the language spelled out by sound) and "How do I say" can turn it into
-// the real thing.
+// Languages written in their own script. Latin letters there are English, or the
+// language spelled by sound ("saranghae"): the server turns either into the real
+// thing and breaks that down (server/utils/typedScript.js has the same rule).
 const OWN_SCRIPT = new Set(['ko', 'ja', 'zh', 'zh-TW', 'ru', 'hi']);
 
-export function canSayItInstead(language, text, errorType) {
-    return OWN_SCRIPT.has(language)
-        && /^not_/.test(errorType || '')
-        && inputScript(text) === 'latin';
-}
+export const willSayIt = (language, text) => OWN_SCRIPT.has(language) && inputScript(text) === 'latin';

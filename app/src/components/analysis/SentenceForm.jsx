@@ -31,7 +31,7 @@ import { markPastLimit } from '@/lib/pastLimit';
 import { saveWallSentence, takeWallSentence } from '@/lib/wallSentence';
 import { takePendingImage, saveWallImage, takeWallImage } from '@/lib/wallImage';
 import { saveWaitingSentence, clearWaitingSentenceIf } from '@/lib/waitingSentence';
-import { inputScript, lengthBucket, canSayItInstead } from '@/lib/inputScript';
+import { inputScript, lengthBucket, willSayIt } from '@/lib/inputScript';
 
 const MAX_IMAGE_SIZE = 2 * 1024 * 1024; // 2MB
 
@@ -58,6 +58,8 @@ const SentenceForm = ({
     const [loading, setLoading] = useState(false);
     // The analysis so far, while the server streams it (STREAM_ANALYSIS).
     const [streamPreview, setStreamPreview] = useState(null);
+    // English or romanized input the server is putting into Korean first.
+    const [sayingIt, setSayingIt] = useState(false);
     // The analysis is back and we're moving to its page.
     const [opening, setOpening] = useState(false);
     const [error, setError] = useState(null);
@@ -436,6 +438,8 @@ const SentenceForm = ({
             const fromPage = !isAuthenticated && !imagePreview && !translationMode && pageTryRef.current === text && !paidVisit;
             pageTryRef.current = null;
 
+            const autoSayIt = !translationMode && !imagePreview && willSayIt(language, text);
+            setSayingIt(autoSayIt);
             playStartSound();
             const startedAt = performance.now();
             setStreamPreview(null);
@@ -451,6 +455,7 @@ const SentenceForm = ({
                     translate: translationMode,
                     translationContext: textContext,
                     ...(fromPage && { fromPage: true }),
+                    ...(autoSayIt && { autoSayIt: true }),
                     // The server streams only when STREAM_ANALYSIS is on.
                     stream: true
                 }),
@@ -570,7 +575,7 @@ const SentenceForm = ({
                     }, 500);
                 }
                 
-                track('analyze', { language, source, signedIn: isAuthenticated, ...(data.pageTryPastLimit && { pastLimit: 1 }) });
+                track('analyze', { language, source, signedIn: isAuthenticated, ...(autoSayIt && { autoSayIt: 1 }), ...(data.pageTryPastLimit && { pastLimit: 1 }) });
                 if (!isAuthenticated) rememberAnonSentence(data.publicId);
                 if (data.pageTryPastLimit) markPastLimit(data.sentenceId);
                 
@@ -592,6 +597,7 @@ const SentenceForm = ({
                         voice2Key: data.voice2Key || null,
                         voice1SlowKey: data.voice1SlowKey || null,
                         voice2SlowKey: data.voice2SlowKey || null,
+                        typedText: data.wasTranslated ? data.originalText : null,
                     });
                     router.push(sentenceHref(data));
                     // Safety net in case the navigation never lands.
@@ -605,19 +611,16 @@ const SentenceForm = ({
                 playFinishedSound();
             } else {
                 const reason = data.message.error?.type || 'other';
-                // English or romanized input in the Korean box: offer "How do I say" instead.
-                const sayItInstead = !translationMode && !imagePreview && canSayItInstead(language, text, reason);
                 track('analyze_error', {
                     reason,
                     script: imagePreview ? 'image' : inputScript(text),
                     length: lengthBucket(text),
                     translate: translationMode ? 1 : 0,
-                    sayItInstead: sayItInstead ? 1 : 0,
+                    autoSayIt: autoSayIt ? 1 : 0,
                 });
                 setError({
                     type: reason,
-                    message: data.message.error?.message,
-                    sayItInstead
+                    message: data.message.error?.message
                 });
             }
 
@@ -642,13 +645,6 @@ const SentenceForm = ({
         }
     };
     
-    const sayItInstead = () => {
-        track('say_it_instead_click', { language });
-        setError(null);
-        setTranslationMode(true);
-        setAutoRun(true);
-    };
-
     const getErrorMessage = (error) => {
         if (!error) return '';
         
@@ -671,6 +667,8 @@ const SentenceForm = ({
                 return error.message;
             case 'rate_limit_notification':
                 return error.notification?.message || '';
+            case 'cannot_say':
+                return t('sentenceForm.errors.cannot_say', { language: t(`languages.${supportedAnalysisLanguages[language]}`) });
             case 'purchased_analysis_used':
                 return error.message || t('sentenceForm.errors.purchased_analysis_used');
             default:
@@ -842,7 +840,9 @@ const SentenceForm = ({
                     <div className={styles.loading} role="status">
                         <Mascot pose="cards" size={64} motion="bob" />
                         <div className={`${styles.loadingText} ${styles.fadeTransition}`}>
-                            {opening ? t('sentenceForm.opening') : loadingMessages[loadingMessageIndex]}
+                            {opening ? t('sentenceForm.opening')
+                                : sayingIt ? t('sentenceForm.sayingIt', { language: t(`languages.${supportedAnalysisLanguages[language]}`) })
+                                : loadingMessages[loadingMessageIndex]}
                         </div>
                     </div>
                 )
@@ -851,14 +851,6 @@ const SentenceForm = ({
                 error && (
                     <div className={error.type === 'purchased_analysis_used' ? styles.infoMessage : styles.error}>
                         {getErrorMessage(error)}
-                        {error.sayItInstead && (
-                            <div className={styles.errorAction}>
-                                <span>{t('sentenceForm.sayItInstead.prompt', { language: t(`languages.${supportedAnalysisLanguages[language]}`) })}</span>
-                                <button type="button" onClick={sayItInstead}>
-                                    {t('sentenceForm.sayItInstead.button', { language: t(`languages.${supportedAnalysisLanguages[language]}`) })}
-                                </button>
-                            </div>
-                        )}
                     </div>
                 )
             }
