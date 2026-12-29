@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { inputScript, lengthBucket, canSayItInstead } from '../src/lib/inputScript.js';
+import { inputScript, lengthBucket, willSayIt } from '../src/lib/inputScript.js';
 
 test('names the main writing system', () => {
     assert.equal(inputScript('I love you'), 'latin');
@@ -23,12 +23,13 @@ test('buckets length', () => {
     assert.equal(lengthBucket('저는 한국어를 공부하는 것을 좋아하지만 너무 어려워서 가끔 포기하고 싶어요. 그래도 계속 할 거예요.'), 'long');
 });
 
-test('offers "say it in Korean" only for Latin text refused as not the language', () => {
-    assert.equal(canSayItInstead('ko', 'I love you', 'not_korean'), true);
-    assert.equal(canSayItInstead('ko', 'saranghae', 'not_korean'), true);
-    assert.equal(canSayItInstead('ja', 'arigatou', 'not_japanese'), true);
-    assert.equal(canSayItInstead('ko', 'ありがとう', 'not_korean'), false);
-    assert.equal(canSayItInstead('ko', 'asdkjh', 'nonsensical'), false);
-    assert.equal(canSayItInstead('vi', 'hello', 'not_vietnamese'), false);
-    assert.equal(canSayItInstead('ko', 'I love you', undefined), false);
+test('Latin letters become the learned language only where it has its own script', () => {
+    assert.equal(willSayIt('ko', 'I love you'), true);
+    assert.equal(willSayIt('ko', 'saranghae'), true);
+    assert.equal(willSayIt('ja', 'arigatou'), true);
+    assert.equal(willSayIt('ko', '사랑해'), false);
+    assert.equal(willSayIt('ko', 'BTS 진짜 최고야'), false);
+    assert.equal(willSayIt('ko', 'ありがとう'), false);
+    assert.equal(willSayIt('vi', 'hello'), false);
+    assert.equal(willSayIt('ko', '123'), false);
 });

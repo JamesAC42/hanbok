@@ -10,6 +10,7 @@ const indonesianPrompt = require('../../llm/prompt_indonesian');
 const vietnamesePrompt = require('../../llm/prompt_vietnamese');
 const hindiPrompt = require('../../llm/prompt_hindi');
 const { translateText } = require('../../llm/translate');
+const { typedInLatin } = require('../../utils/typedScript');
 const { getDb } = require('../../database');
 const { isLongSentenceAudioRestricted } = require('../../utils/audioAccess');
 const { needsNewVoices } = require('../../elevenlabs/voices');
@@ -326,7 +327,9 @@ const submitSentence = async (req, res) => {
                         isValid: false,
                         error: {
                             type: "translation_error",
-                            message: translationResult.error?.message || "Failed to translate the text"
+                            // processing_error carries the model's raw error text
+                            message: (translationResult.error?.type !== 'processing_error' && translationResult.error?.message)
+                                || "Failed to translate the text"
                         }
                     }
                 });
@@ -351,6 +354,7 @@ const submitSentence = async (req, res) => {
     if (translate === true) timing.mark('translate');
 
     let isImageSubmission = false;
+    let saidInstead = false;
     let user = null;
     
     if(userId !== null) {
@@ -496,6 +500,26 @@ const submitSentence = async (req, res) => {
                     }
                 }
             });
+        }
+
+        // English, or the language spelled by sound ("saranghae"), typed into the
+        // analyzer: put it in the language being learned and break that down.
+        // Only for browsers that ask for it, so the extension keeps its own reply.
+        if (!translate && req.body?.autoSayIt === true && typedInLatin(text, originalLanguage)) {
+            const said = await translateText(text, translationLanguage, originalLanguage, '');
+            if (!said?.isValid || !said.translation) {
+                return res.json({
+                    message: {
+                        isValid: false,
+                        error: said?.error?.type === 'processing_error'
+                            ? { type: 'other', message: 'Failed to analyze the sentence. Please try again.' }
+                            : { type: 'cannot_say' }
+                    }
+                });
+            }
+            text = said.translation;
+            saidInstead = true;
+            timing.mark('translate');
         }
     }
 
@@ -703,7 +727,7 @@ const submitSentence = async (req, res) => {
         }
 
         // Include translation information if translation was used
-        const translationInfo = translate ? {
+        const translationInfo = translate || saidInstead ? {
             wasTranslated: true,
             originalText: req.body.text, // The text before translation
         } : {};

@@ -418,14 +418,12 @@ export const en = {
             elements: 'Processing language elements...',
             breakdown: 'Preparing detailed breakdown...'
         },
-        sayItInstead: {
-            prompt: 'Want to see how to say it in {language}?',
-            button: 'Say it in {language}',
-        },
+        sayingIt: 'Putting that into {language}...',
         errors: {
             not_korean: 'Please enter a sentence using Korean characters (Hangul).',
             invalid_grammar: 'This sentence appears to have grammatical errors.',
             nonsensical: "This input doesn't form a meaningful Korean sentence.",
+            cannot_say: "We couldn't read that. Try a word or sentence in {language} or English.",
             timeout: 'The request took too long. Please try again.',
             other: 'There was an error analyzing your input.',
             empty: 'Please enter a sentence.',
