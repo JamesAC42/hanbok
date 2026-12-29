@@ -1303,12 +1303,26 @@
     text-wrap: pretty;
     @media (max-width: 725px) { font-size: 1.08rem; }
   }
-  .founderSign {
-    margin: 1.5rem 0 0;
-    line-height: 1.3;
-    strong { display: block; @include bp-title; font-size: 1.5rem; }
-    span { font-size: 1rem; }
+}
+
+.founderSign {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  img {
+    flex: 0 0 auto;
+    box-sizing: content-box;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 3px solid var(--bp-card);
+    border-radius: 50%;
+    box-shadow: 0 4px 0 var(--bp-line);
+    object-fit: cover;
   }
+  p { margin: 0; line-height: 1.3; }
+  strong { display: block; @include bp-title; font-size: 1.5rem; }
+  span { font-size: 1rem; }
 }
 
 .founderCard {

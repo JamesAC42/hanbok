@@ -25,10 +25,15 @@ const FounderNote = () => (
                     built Hanbok to help her study. Learners on r/Korean picked it up, and I&apos;ve been improving it
                     ever since.
                 </p>
-                <p className={styles.founderSign}>
-                    <strong>James</strong>
-                    <span>creator of Hanbok</span>
-                </p>
+                <div className={styles.founderSign}>
+                    {/* The original is only 200px wide, so keep the circle at 72px or it turns soft on phones. */}
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src="/images/landing/james.webp" alt="James, creator of Hanbok" width={200} height={200} loading="lazy" decoding="async" />
+                    <p>
+                        <strong>James</strong>
+                        <span>creator of Hanbok</span>
+                    </p>
+                </div>
             </div>
             {/* "Let's study Korean together", laid out the way she wanted. */}
             <figure className={styles.founderCard}>
