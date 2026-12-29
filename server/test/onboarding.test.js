@@ -3,7 +3,7 @@ const test = require('node:test');
 const assert = require('node:assert');
 const STARTER_LINES = require('../data/starterLines');
 const {
-    poolFor, linesFor, lineFor, planDay, isStarterLine, validateAnswers, onboardingStatus, REASONS, LEVELS,
+    poolFor, linesFor, lineFor, planDay, isStarterLine, validateAnswers, onboardingStatus, ownLineFields, REASONS, LEVELS,
 } = require('../utils/onboarding');
 const { skipReason, runMorningEmails, localParts } = require('../services/morningEmails');
 const { renderEmail } = require('../services/lifecycleEmails');
@@ -242,4 +242,78 @@ test('snapshot splits plan-makers by source and counts the no-plan group in full
         after_signup: { users: 1, cameBack: 1 }, signup: { users: 1, cameBack: 0 }, unknown: { users: 1, cameBack: 0 },
     });
     assert.deepStrictEqual(out.returned.fullWeek.none, { users: 2, cameBack: 1 });
+});
+
+test('end of the plan split: no field while off, half and half while on', () => {
+    assert.deepStrictEqual(ownLineFields({}), {});
+    assert.deepStrictEqual(ownLineFields({ OWN_LINE_TEST: 'true' }, () => 0.2), { ownLine: 'on' });
+    assert.deepStrictEqual(ownLineFields({ OWN_LINE_TEST: 'true' }, () => 0.7), { ownLine: 'off' });
+    assert.deepStrictEqual(ownLineFields({ OWN_LINE_TEST: 'all' }, () => 0.7), { ownLine: 'on' });
+    assert.strictEqual(onboardingStatus({ onboarding: plan({ ownLine: 'on' }) }).ownLine, 'on');
+    assert.strictEqual('ownLine' in onboardingStatus({ onboarding: plan() }), false);
+});
+
+test('saving a plan draws a half once; saving it again keeps it, and an older plan never gets one', async (t) => {
+    const database = require('../database');
+    let doc = { userId: 7, dateCreated: new Date() };
+    t.mock.method(database, 'getDb', () => ({ collection: () => ({
+        findOne: async () => doc,
+        updateOne: async (_, u) => { doc = { ...doc, ...u.$set }; return { matchedCount: 1 }; },
+    }) }));
+    delete require.cache[require.resolve('../controllers/auth/onboarding')];
+    const { saveOnboarding } = require('../controllers/auth/onboarding');
+    const old = process.env.OWN_LINE_TEST;
+    process.env.OWN_LINE_TEST = 'true';
+    t.after(() => { if (old === undefined) delete process.env.OWN_LINE_TEST; else process.env.OWN_LINE_TEST = old; });
+    const save = async () => {
+        let sent;
+        await saveOnboarding(
+            { session: { user: { userId: 7 } }, body: { action: 'done', lang: 'ko', reasons: ['shows'], level: 'new', goal: 1, source: 'signup' } },
+            { json: (b) => { sent = b; }, status() { return this; } },
+        );
+        return sent;
+    };
+    const first = await save();
+    assert.ok(['on', 'off'].includes(first.onboarding.ownLine));
+    assert.ok(first.today.lines.length === 1);
+    for (let i = 0; i < 12; i++) assert.strictEqual((await save()).onboarding.ownLine, first.onboarding.ownLine);
+    doc = { userId: 7, dateCreated: new Date(), onboarding: plan() };
+    assert.strictEqual('ownLine' in (await save()).onboarding, false);
+});
+
+test('snapshot counts each half of the plan split, and who ran a line that is not ours that day', async () => {
+    const { buildOnboarding } = require('../controllers/admin/snapshot');
+    const now = new Date('2027-01-20T12:00:00Z');
+    const made = (days, ms = 0) => new Date(now.getTime() - days * DAY_MS + ms);
+    const min = 60 * 1000;
+    const p = (days, ownLine) => plan({ at: made(days), ownLine });
+    const ours = poolFor(plan())[0].text;
+    const users = [
+        { userId: 1, dateCreated: made(10), onboarding: p(10, 'on') },
+        { userId: 2, dateCreated: made(10), onboarding: p(10, 'on') },
+        { userId: 3, dateCreated: made(3), onboarding: p(3, 'off') },
+        { userId: 4, dateCreated: made(3), onboarding: plan({ at: made(3) }) },
+    ];
+    const rows = {
+        users,
+        sentences: [
+            { userId: 1, text: '내 문장이에요', originalLanguage: 'ko', dateCreated: made(10, 5 * min) }, // own, right after the plan
+            { userId: 1, text: '또 왔어요', originalLanguage: 'ko', dateCreated: made(8) }, // came back
+            { userId: 2, text: '가입 전 문장', originalLanguage: 'ko', dateCreated: made(10, -5 * min) }, // before the plan
+            { userId: 2, text: ours, originalLanguage: 'ko', dateCreated: made(10, 5 * min) }, // one of ours
+            { userId: 3, text: ours, originalLanguage: 'ko', dateCreated: made(3, 5 * min) },
+            { userId: 4, text: '내 문장이에요', originalLanguage: 'ko', dateCreated: made(3, 5 * min) },
+        ],
+        words: [],
+        study_progress: [],
+    };
+    const db = { collection: (name) => ({ find: () => ({ toArray: async () => rows[name] || [] }) }) };
+    const out = (await buildOnboarding(db, now))['30d'].byOwnLine;
+    assert.deepStrictEqual(out.on, {
+        plans: 2, ranOwn: 1, cardTrials: 0, paying: 0, returned: { users: 2, cameBack: 1 }, fullWeek: { users: 2, cameBack: 1 },
+    });
+    assert.deepStrictEqual(out.off, {
+        plans: 1, ranOwn: 0, cardTrials: 0, paying: 0, returned: { users: 1, cameBack: 0 }, fullWeek: { users: 0, cameBack: 0 },
+    });
+    assert.ok(!/문장|userId/.test(JSON.stringify(out)));
 });

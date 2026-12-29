@@ -7,9 +7,10 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { track } from '@/lib/analytics';
 import {
-    FIRST_LINE_KEY, GOALS, LEVEL_HINT, langName, levelPhrase, levelsFor, queueBreakdown,
-    reasonsFor, reasonsPhrase, saveOnboarding, skipOnboarding,
+    FIRST_LINE_KEY, GOALS, LEVEL_HINT, langName, levelPhrase, levelsFor, OWN_LINE_MAX, ownLineIdeas,
+    queueBreakdown, reasonsFor, reasonsPhrase, saveOnboarding, showOwnLine, skipOnboarding,
 } from '@/lib/onboarding';
+import { inputScript } from '@/lib/inputScript';
 import styles from '@/styles/components/onboarding.module.scss';
 
 // Three questions after sign-up, then a plan and the first line, picked from
@@ -37,7 +38,11 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
     const [saving, setSaving] = useState(false);
     const [error, setError] = useState('');
     const [today, setToday] = useState(null);
+    const [ownText, setOwnText] = useState('');
+    const ownRef = useRef(null);
     const cardRef = useRef(null);
+    // Half of new plans end by asking for a line of their own (server: ownLineFields)
+    const askOwn = showOwnLine(user);
     const firstName = user?.name ? user.name.split(' ')[0] : '';
     // Signed up from a breakdown and just read it (OnboardingHost)
     const afterBreakdown = source === 'after_signup';
@@ -53,7 +58,10 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
     useEffect(() => {
         cardRef.current?.scrollTo?.(0, 0);
         cardRef.current?.focus();
-        if (step !== 'welcome') track('onboarding_step', { step, source });
+        if (step !== 'welcome') track('onboarding_step', { step, source, ...(step === 'plan' && { ownLine: askOwn ? 1 : 0 }) });
+        // Ready to type on a computer; on a phone the keyboard would cover the page
+        if (step === 'plan' && askOwn && window.matchMedia('(pointer: fine)').matches) ownRef.current?.focus();
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [step, source]);
 
     const index = STEPS.indexOf(step);
@@ -92,11 +100,13 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
     };
 
     const first = today?.lines?.[0];
-    const run = () => {
-        if (!first) return;
-        track('onboarding_run', { source, lang });
-        if (first.lang && first.lang !== language) setLanguage(first.lang);
-        queueBreakdown(first.text);
+    // line: 'ours' (the plan's first line) or 'own' (typed on the last step)
+    const run = (line = 'ours') => {
+        const text = line === 'own' ? ownText.trim() : first?.text;
+        if (!text) return;
+        track('onboarding_run', { source, lang, line, ownLine: askOwn ? 1 : 0, ...(line === 'own' && { script: inputScript(text) }) });
+        if (first?.lang && first.lang !== language) setLanguage(first.lang);
+        queueBreakdown(text);
         try {
             sessionStorage.setItem(FIRST_LINE_KEY, '1');
             // Right after sign-up the trial offer follows this breakdown, as it
@@ -273,7 +283,58 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
                     </>
                 )}
 
-                {step === 'plan' && first && (
+                {step === 'plan' && first && askOwn && (
+                    <>
+                        <div className={styles.body}>
+                            <div className={`${styles.planHead} ${styles.ownHead}`}>
+                                <Mascot pose="celebrate" size={84} />
+                                <div>
+                                    <span className={styles.ready}>Plan ready: {lines === 1 ? '1 line a day' : `${lines} lines a day`}</span>
+                                    <h2 id="onboarding-title" className={styles.title}>Got a line you want to understand?</h2>
+                                </div>
+                            </div>
+                            <form
+                                className={styles.own}
+                                onSubmit={(e) => { e.preventDefault(); run('own'); }}
+                            >
+                                <label htmlFor="onboarding-own-line">{ownLineIdeas(lang, reasons)}</label>
+                                <textarea
+                                    id="onboarding-own-line"
+                                    ref={ownRef}
+                                    value={ownText}
+                                    onChange={(e) => setOwnText(e.target.value)}
+                                    onKeyDown={(e) => {
+                                        // Not while an IME is still putting a syllable together
+                                        if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
+                                            e.preventDefault();
+                                            run('own');
+                                        }
+                                    }}
+                                    rows={2}
+                                    maxLength={OWN_LINE_MAX}
+                                    enterKeyHint="go"
+                                    placeholder={`In ${langName(lang)} or English`}
+                                />
+                                <button type="submit" className={styles.primary} disabled={!ownText.trim()}>Break it down</button>
+                            </form>
+                            <div className={styles.ours}>
+                                <span className={styles.label}>Or start with one of ours</span>
+                                <button type="button" className={styles.oursLine} onClick={() => run('ours')}>
+                                    <span className={styles.rowText}>
+                                        <strong lang={first.lang}>{first.text}</strong>
+                                        <small>{first.en}</small>
+                                    </span>
+                                    <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 4l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div className={styles.foot}>
+                            <button type="button" className={styles.textButton} onClick={later}>{afterBreakdown ? 'Back to my sentence' : 'Later'}</button>
+                        </div>
+                    </>
+                )}
+
+                {step === 'plan' && first && !askOwn && (
                     <>
                         <div className={styles.body}>
                             <div className={styles.planHead}>
@@ -316,7 +377,7 @@ export default function OnboardingFlow({ source = 'home', onClose }) {
                             </div>
                         </div>
                         <div className={styles.foot}>
-                            <button type="button" className={styles.primary} onClick={run} autoFocus>Break it down</button>
+                            <button type="button" className={styles.primary} onClick={() => run('ours')} autoFocus>Break it down</button>
                             <button type="button" className={styles.textButton} onClick={later}>{afterBreakdown ? 'Back to my sentence' : 'Later'}</button>
                         </div>
                     </>

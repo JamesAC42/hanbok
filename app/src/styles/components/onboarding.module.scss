@@ -510,6 +510,74 @@
     font-weight: 800;
 }
 
+// The narrowest phones: smaller bird, and the tag wraps instead of running off
+.ownHead {
+    > div { min-width: 0; }
+
+    @media (max-width: 360px) {
+        gap: .75rem;
+        > :first-child { flex: none; width: 60px; height: auto; }
+        .ready { white-space: normal; }
+        .title { font-size: 1.6rem; }
+    }
+}
+
+.own {
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    margin-top: .25rem;
+
+    label {
+        font-size: 1.05rem;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--bp-ink2);
+    }
+
+    textarea {
+        width: 100%;
+        min-height: 5.5rem;
+        padding: .9rem 1.05rem;
+        border: 2px solid var(--bp-read-line);
+        border-radius: 18px;
+        background: var(--bp-card);
+        color: var(--foreground);
+        font-family: var(--font-display), var(--font-kr-sans);
+        font-size: 1.3rem;
+        font-weight: 600;
+        line-height: 1.4;
+        resize: none;
+
+        &::placeholder { color: var(--bp-gray-d); opacity: 1; }
+        &:focus { outline: none; border-color: var(--bp-read); box-shadow: 0 0 0 4px var(--bp-read-soft); }
+    }
+
+    .primary { max-width: none; }
+}
+
+.ours {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+    margin-top: .6rem;
+}
+
+.oursLine {
+    @include bp-press-card;
+    display: flex;
+    align-items: center;
+    gap: .9rem;
+    width: 100%;
+    padding: .8rem 1rem;
+    font-family: var(--font-display);
+    color: var(--foreground);
+    text-align: left;
+
+    strong { font-family: var(--font-display), var(--font-kr-sans); font-size: 1.15rem; }
+    svg { flex: none; color: var(--bp-gray-d); }
+}
+
 @keyframes onbFade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes onbIn { from { opacity: 0; transform: translateY(14px) scale(.98); } to { opacity: 1; transform: none; } }
 

@@ -1,6 +1,6 @@
 const { getDb } = require('../../database');
 const { isValidTimeZone } = require('../../lib/progressSeries');
-const { validateAnswers, onboardingStatus, linesFor, validSource } = require('../../utils/onboarding');
+const { validateAnswers, onboardingStatus, linesFor, validSource, ownLineFields } = require('../../utils/onboarding');
 
 // POST /api/user/onboarding
 // { action: 'done', lang, reasons, level, goal, morningEmail, source?, timeZone } or { action: 'skip', source? }
@@ -29,6 +29,9 @@ const saveOnboarding = async (req, res) => {
             if (again) {
                 if (before.onboarding.source) set.onboarding.source = before.onboarding.source;
                 else delete set.onboarding.source;
+                if (before.onboarding.ownLine) set.onboarding.ownLine = before.onboarding.ownLine;
+            } else {
+                Object.assign(set.onboarding, ownLineFields());
             }
         }
 

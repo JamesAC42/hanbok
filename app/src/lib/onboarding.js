@@ -88,6 +88,35 @@ export const GOALS = [
     { value: 5, name: 'Serious', detail: '5 lines a day, about 10 minutes' },
 ];
 
+// ---- the last step: a line of their own ----
+
+// Same as the analyzer's box
+export const OWN_LINE_MAX = 200;
+
+// The half that is asked for their own line (user.onboarding.ownLine 'on').
+// Their own line uses a free breakdown and ours don't, so anyone with none left
+// this week keeps the old last step instead of running into the limit.
+export const showOwnLine = (user) => {
+    if (user?.onboarding?.ownLine !== 'on') return false;
+    if ((user.tier || 0) > 0 || (user.remainingSentenceAnalyses || 0) > 0) return true;
+    return user.weekSentencesRemaining === undefined || user.weekSentencesRemaining > 0;
+};
+
+const OWN_IDEAS = {
+    shows: 'a line from a show',
+    songs: 'a song lyric',
+    travel: 'words on a sign or a menu',
+    love: 'a message from someone you love',
+    texting: 'a text from a friend',
+    school: 'a sentence from class',
+};
+// "Try a line from a show, or a song lyric." from the first two things they picked.
+export const ownLineIdeas = (lang, reasons = []) => {
+    const ideas = reasonsFor(lang).filter((r) => reasons.includes(r.key)).map((r) => OWN_IDEAS[r.key]).filter(Boolean).slice(0, 2);
+    if (ideas.length === 0) return 'Try a line you saw or heard.';
+    return `Try ${ideas.join(', or ')}.`;
+};
+
 // ---- events between the pieces ----
 
 export const OPEN_EVENT = 'hanbok:open-onboarding';

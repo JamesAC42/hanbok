@@ -6,7 +6,8 @@
 // line from your own list is free, like the sentence of the day.
 //
 // Stored on the user doc as `onboarding`:
-//   { state: 'done'|'skipped', at, lang, reasons[], level, goal, morningEmail }
+//   { state: 'done'|'skipped', at, lang, reasons[], level, goal, morningEmail,
+//     source, ownLine: 'on'|'off' (only while OWN_LINE_TEST is on) }
 
 const STARTER_LINES = require('../data/starterLines');
 const { isValidTimeZone } = require('../lib/progressSeries');
@@ -114,6 +115,20 @@ const validateAnswers = (body = {}) => {
     };
 };
 
+// Split test (Dec 2026): the plan used to end by handing people one of our lines,
+// and nearly everyone ran it. Over 45 days, accounts whose sign-up day included a
+// sentence of their own came back in week 1 twice as often as those who only ran
+// ours (19 of 94 against 8 of 89). The 'on' half is asked for their own line
+// first, with ours as the second choice. Drawn once, when a plan is first made,
+// and kept with it so both halves can be compared (snapshot onboarding.byOwnLine).
+// OWN_LINE_TEST=true in the flags turns it on; plans made while it is off get no
+// field and end the old way. 'all' puts every plan in the 'on' half (staging, so
+// anyone trying it sees it).
+const ownLineFields = (env = process.env, rand = Math.random) => {
+    if (env.OWN_LINE_TEST === 'all') return { ownLine: 'on' };
+    return env.OWN_LINE_TEST === 'true' ? { ownLine: rand() < 0.5 ? 'on' : 'off' } : {};
+};
+
 const isNewAccount = (user, now = new Date()) =>
     !!user?.dateCreated && now.getTime() - new Date(user.dateCreated).getTime() < NEW_ACCOUNT_DAYS * DAY_MS;
 
@@ -129,6 +144,7 @@ const onboardingStatus = (user, now = new Date(), env = process.env) => {
         return {
             ask: false, state: 'done', lang: plan.lang, reasons: plan.reasons, level: plan.level,
             goal: plan.goal, morningEmail: !!plan.morningEmail, emailOffer,
+            ...(plan.ownLine ? { ownLine: plan.ownLine } : {}),
         };
     }
     if (plan?.state === 'skipped') return { ask: false, state: 'skipped', emailOffer };
@@ -150,6 +166,7 @@ module.exports = {
     lineFor,
     isStarterLine,
     validateAnswers,
+    ownLineFields,
     isNewAccount,
     morningEmailOffered,
     onboardingStatus,
