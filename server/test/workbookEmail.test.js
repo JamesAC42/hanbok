@@ -1,5 +1,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+
+process.env.MONGODB_DB = process.env.MONGODB_DB || 'test';
+
 const {
     KEY, SAMPLE_WORKBOOK, config, isEnabled, batchSize, inWindow, endLabel, studiesKorean, skipReason,
     byRecentActivity, emailData, runWorkbookEmails, sendWorkbookTest, workbookEmailStatus,
