@@ -24,6 +24,9 @@ async function getRedisClient() {
   return redisClient;
 }
 
+// How many line groups a song may lose before its page isn't worth making.
+const maxSkipped = (totalGroups) => Math.max(1, Math.floor(totalGroups * 0.15));
+
 /**
  * Process a lyric analysis job
  * @param {Object} job - The Bull job object
@@ -87,6 +90,7 @@ async function processLyricAnalysis(job) {
     const groups = segments.groups;
     const totalGroups = groups.length;
     let processedGroups = 0;
+    const skipped = [];
     
     // Array to store group-to-sentenceId mappings
     const analysisMapping = [];
@@ -123,18 +127,19 @@ async function processLyricAnalysis(job) {
 
       if(!existingSentence) {
         console.log("Analyzing sentence:", sentence);
-        const parsedResponse = await generateResponse(
-          prompt + sentence, 
-          'geminiLyricAnalysis'
-        );
-        
-        if(!parsedResponse || !parsedResponse.isValid) {
-          console.log(parsedResponse);
-          throw new Error('Invalid response from Gemini.');
-        }
-        
-        if(!parsedResponse.analysis) {
-          throw new Error('No analysis found in the response');
+        // One bad line (ad-libs, a nonsense hook) shouldn't lose the whole song: ask
+        // twice, then leave the line without a breakdown, like an English line.
+        const usable = (r) => !!(r && r.isValid && r.analysis);
+        let parsedResponse = await generateResponse(prompt + sentence, 'geminiLyricAnalysis');
+        if (!usable(parsedResponse)) parsedResponse = await generateResponse(prompt + sentence, 'geminiLyricAnalysis');
+        if (!usable(parsedResponse)) {
+          skipped.push(sentence.trim());
+          console.log(`Skipping a line of lyric ${lyricId} that can't be analyzed:`, sentence, parsedResponse);
+          if (skipped.length > maxSkipped(totalGroups)) {
+            throw new Error(`Too many lines can't be analyzed (${skipped.length} of ${totalGroups}), for example "${sentence.trim().slice(0, 60)}"`);
+          }
+          processedGroups++;
+          continue;
         }
         
         const analysis = parsedResponse.analysis;
