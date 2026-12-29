@@ -342,7 +342,8 @@ test('firstDay: sign-up-day habits split by whether the account came back in wee
 });
 
 test('snapshot: first day tells a learner\'s own sentence from one of ours', () => {
-    const { firstDayFrom, markCommon } = require('../controllers/admin/snapshot');
+    const { firstDayFrom } = require('../controllers/admin/snapshot');
+    const { markCommon } = require('../utils/commonText');
     const day = (d, h) => new Date(Date.UTC(2026, 11, d, h));
     const rows = [
         { userId: 1, text: 'ours', dateCreated: day(10, 9) },

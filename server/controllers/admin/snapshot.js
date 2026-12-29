@@ -13,6 +13,7 @@ const { buildCompose, snapshotFrom: composeFrom, planTable: composePlans } = req
 const { summarizeAppInstalls } = require('./appInstallStats');
 const { PAYING_EXPR, PAYING_PROJECTION, isPaying } = require('../../utils/autoTrial');
 const { giftEndsAt } = require('../../utils/giftPlus');
+const { markCommon } = require('../../utils/commonText');
 const { invitesEnabled, cardAudience } = require('../../utils/invites');
 const { buildTraffic, buildEventBreakdown, isConfigured: umamiConfigured } = require('./traffic');
 const lifecycleEmails = require('../../services/lifecycleEmails');
@@ -686,22 +687,6 @@ const firstDayFrom = ({ users, sentences, words, reviews, compose, speak, tutor,
         fullWeek: tableFor(old.filter((u) => utcDay(u.dateCreated) + 7 < today)),
     };
 };
-// Marks sentences that at least 2 other breakdowns share the text of: our
-// examples, phrase pages and daily lines, not something a learner found. The
-// text itself is dropped here, so it can't reach the snapshot.
-const COMMON_TEXT_OTHERS = 2;
-const markCommon = (sentences, counts) => {
-    const total = new Map();
-    const own = new Map();
-    for (const { _id, n } of counts) {
-        total.set(_id.text, (total.get(_id.text) || 0) + n);
-        own.set(`${_id.userId}\n${_id.text}`, n);
-    }
-    return sentences.map(({ text, ...row }) => ({
-        ...row,
-        common: (total.get(text) || 0) - (own.get(`${row.userId}\n${text}`) || 0) >= COMMON_TEXT_OTHERS,
-    }));
-};
 const buildFirstDay = async (db, now = new Date()) => {
     const since = new Date(now.getTime() - FIRST_DAY_WINDOW * DAY);
     const before = new Date(since.getTime() - DAY);
@@ -1004,4 +989,4 @@ async function buildLifetime(db) {
     return { buyers, needsAttention };
 }
 
-module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, markCommon, weekStartUtc, buildInvites };
+module.exports = { getSnapshot, getEventBreakdown, requireMetricsToken, buildSnapshot, scorecardFrom, seoFrom, revenueFrom, usageDepthFrom, trafficFrom, buildEmails, buildOnboarding, printablesFrom, nyMidnight, nextEmailFrom, day3EmailFrom, firstDayFrom, weekStartUtc, buildInvites };
