@@ -14,6 +14,7 @@ $chats: 84rem;
     position: relative;
     height: 100%;
     overflow: hidden;
+    overflow: clip; // The closed notebook waits below: focus must not scroll to it
     container: tutor / size;
 }
 
