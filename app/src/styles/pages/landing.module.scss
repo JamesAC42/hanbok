@@ -1247,6 +1247,112 @@
 
 // ---------- Speak ----------
 
+// ---------- Why I built Hanbok ----------
+
+// James's note on the left, a painted village at sunrise on the right that
+// fades into the page under the text.
+.founder {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bp-soft);
+  border-top: 2px solid var(--bp-line);
+}
+
+.founderArt {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 62%;
+  mix-blend-mode: multiply;
+  -webkit-mask-image: linear-gradient(to right, transparent 24%, #000 60%);
+  mask-image: linear-gradient(to right, transparent 24%, #000 60%);
+  @media (max-width: 960px) {
+    // Stacked layout: the painting fills the bottom, behind the card.
+    top: auto;
+    height: 60%;
+    object-position: 85% bottom;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 60%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 60%);
+  }
+}
+
+.founderInner {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 4rem;
+  align-items: center;
+  @media (max-width: 960px) { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; }
+  @media (max-width: 725px) { padding: 3.5rem 1rem 3rem; }
+}
+
+.founderCopy {
+  h2 { @include bp-title; font-size: clamp(2rem, 4vw, 2.9rem); margin: 0 0 1.25rem; }
+  p {
+    margin: 0 0 1rem;
+    max-width: 36rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.65;
+    text-wrap: pretty;
+    @media (max-width: 725px) { font-size: 1.08rem; }
+  }
+}
+
+.founderSign {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  img {
+    flex: 0 0 auto;
+    box-sizing: content-box;
+    width: 4.5rem;
+    height: 4.5rem;
+    border: 3px solid var(--bp-card);
+    border-radius: 50%;
+    box-shadow: 0 4px 0 var(--bp-line);
+    object-fit: cover;
+  }
+  p { margin: 0; line-height: 1.3; }
+  strong { display: block; @include bp-title; font-size: 1.5rem; }
+  span { font-size: 1rem; }
+}
+
+.founderCard {
+  @include bp-card;
+  justify-self: center;
+  margin: 0;
+  padding: 1.5rem 1.6rem 1.25rem;
+  box-shadow: 0 5px 0 var(--bp-line);
+  ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 1.1rem; }
+  li { display: grid; gap: .5rem; text-align: center; }
+  b {
+    padding-bottom: .35rem;
+    border-bottom: 4px solid var(--tone);
+    font-family: var(--font-kr-sans), sans-serif;
+    font-size: 1.75rem;
+    font-weight: 900;
+    line-height: 1.2;
+    white-space: nowrap;
+    @media (max-width: 725px) { font-size: 1.45rem; }
+  }
+  li span { font-size: .92rem; font-weight: 800; color: var(--bp-ink2); }
+  figcaption {
+    margin-top: 1rem;
+    padding-top: .9rem;
+    border-top: 2px dashed var(--bp-line);
+    text-align: center;
+    font-weight: 700;
+  }
+}
+
 .speakBand {
   background:
     radial-gradient(circle, color-mix(in srgb, var(--bp-purple) 22%, transparent) 1.4px, transparent 1.6px) 0 0 / 24px 24px,
