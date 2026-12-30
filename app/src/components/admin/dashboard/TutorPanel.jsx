@@ -425,7 +425,7 @@ function ConversationDrawer({ conversationId, onClose, onForbidden, onOpenUser }
                 <header className={styles.drawerHead}>
                     <div className={styles.drawerTitle}>
                         <h2>{c ? c.title : error ? 'Could not load' : 'Loading…'}</h2>
-                        {c && <span>{fmtDateTime(c.dateCreated)} · {c.userMessageCount || 0} questions{c.targetLanguage ? ` · ${languageLabel(c.targetLanguage)}` : ''}{c.isDeleted ? ' · deleted by the learner' : ''}</span>}
+                        {c && <span>{fmtDateTime(c.dateCreated)} · {c.userMessageCount || 0} {c.userMessageCount === 1 ? 'question' : 'questions'}{c.targetLanguage ? ` · ${languageLabel(c.targetLanguage)}` : ''}{c.isDeleted ? ' · deleted by the learner' : ''}</span>}
                     </div>
                     <button ref={closeRef} type="button" className={styles.iconButton} onClick={onClose} aria-label="Close">×</button>
                 </header>
@@ -461,7 +461,7 @@ function ConversationDrawer({ conversationId, onClose, onForbidden, onOpenUser }
                                             <span className={styles.muted}>
                                                 {m.feedback?.vote === 'up' ? '👍 ' : ''}
                                                 {m.feedback?.vote === 'down' ? `👎 ${(m.feedback.reasons || []).map((r) => REASONS[r] || r).join(', ')}${m.feedback.note ? ` · "${m.feedback.note}"` : ''} ` : ''}
-                                                {m.replyMs ? `· ${(m.replyMs / 1000).toFixed(1)}s` : ''}
+                                                {m.replyMs ? `${m.feedback?.vote ? '· ' : ''}${(m.replyMs / 1000).toFixed(1)}s` : ''}
                                             </span>
                                         )}
                                     </li>

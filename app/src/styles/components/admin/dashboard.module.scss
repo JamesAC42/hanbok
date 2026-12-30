@@ -1185,7 +1185,7 @@ div.toolCard:active { transform: none; box-shadow: 0 4px 0 var(--bp-line); }
   display: flex;
   flex-direction: column;
   gap: .4rem;
-  li {
+  > li {
     padding: .45rem .7rem;
     border-radius: 12px;
     background: var(--bp-soft);
@@ -1197,7 +1197,7 @@ div.toolCard:active { transform: none; box-shadow: 0 4px 0 var(--bp-line); }
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
-  b { text-transform: capitalize; margin-right: .3rem; color: var(--bp-ink2); font-size: .78rem; }
+  > li > b { text-transform: capitalize; margin-right: .3rem; color: var(--bp-ink2); font-size: .78rem; }
   .callYou { align-self: flex-end; background: var(--bp-purple-soft); border-color: var(--bp-purple-line); }
 }
 
@@ -1453,9 +1453,12 @@ button.event {
 
 // ---------- Tutor ----------
 
-.tutorScript li { display: flex; flex-direction: column; gap: .2rem; max-width: 92%; }
+.tutorScript > li { display: flex; flex-direction: column; gap: .2rem; max-width: 92%; }
 .tutorText { white-space: pre-wrap; }
-.tutorReply { font-size: .88rem; line-height: 1.45; max-height: 22rem; overflow-y: auto; }
+// TutorReply lays its parts out by its own width (a size container), so it
+// gives a shrink-to-fit bubble no width at all. Horang's side has to stretch.
+.tutorScript > li:not(.callYou) { align-self: stretch; }
+.tutorReply { font-size: .88rem; line-height: 1.45; }
 
 // ---------- AI costs ----------
 
