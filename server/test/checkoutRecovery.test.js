@@ -40,7 +40,8 @@ test('email says nothing was charged and links back to plans', () => {
     const mail = renderEmail('checkoutRecovery', { name: 'Mina Park', userId: 7, secret: 's', data: { days: 7 } });
     assert.match(mail.subject, /7 free days/);
     assert.match(mail.text, /nothing was charged/);
-    assert.match(mail.text, /\/pricing/);
+    assert.match(mail.text, /\/pricing\?billing=monthly&/);
+    assert.match(mail.text, /then \$[\d.]+ a month if you keep it/);
 });
 
 test('sends once, only with email on', async () => {

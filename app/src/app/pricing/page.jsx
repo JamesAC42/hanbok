@@ -142,6 +142,10 @@ const Pricing = () => {
         if (wanted && PLAN_BY_PRICE_ID[wanted]) setSwitchTo(wanted);
     }, [authLoading, user]);
     useEffect(() => { setPlayApp(isPlayStoreApp()); }, []);
+    // Links that quote the monthly price (the unfinished-checkout email) open on it.
+    useEffect(() => {
+        if (new URLSearchParams(window.location.search).get('billing') === 'monthly') setIsYearly(false);
+    }, []);
     const { t, nativeLanguage } = useLanguage();
     // Newer lines fall back to English until they're translated.
     const tl = (key, fallback) => { const value = t(key); return !value || value === key ? fallback : value; };

@@ -411,10 +411,11 @@ const COPY = {
         paragraphs: [
             "You started a free Plus trial on Hanbok but didn't finish checking out. That's fine, nothing was charged.",
             `Your ${days} free days are still waiting: unlimited sentence breakdowns, audio for every sentence, and unlimited flashcards and grammar practice.`,
-            "It's $0 today. We email you 3 days before the trial ends, and you can cancel anytime from your profile.",
+            `It's $0 today, then ${planPrices().plusMonthlyLabel} a month if you keep it. We email you 3 days before the trial ends, and you can cancel anytime from your profile.`,
             'If something got in the way at checkout, just reply and tell me. I read every reply.',
         ],
-        button: { label: 'Start my free days', path: '/pricing' },
+        // Opens the pricing page on monthly, the price the email quotes.
+        button: { label: 'Start my free days', path: '/pricing?billing=monthly' },
         footer: "You're getting this because you started a Plus trial checkout on Hanbok.",
     }),
     // Sent by services/inviteRewards.js when a friend they invited has paid for
