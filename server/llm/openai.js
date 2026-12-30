@@ -1,19 +1,20 @@
 const OpenAI = require("openai");
 const { recordAiUsage } = require('../lib/aiUsage');
+const { FAST_MODEL, quickSettings } = require('./openaiModels');
 
-const MODEL = "gpt-4.1";
 const openai = new OpenAI({
     apiKey: process.env.OPENAI_API_KEY,
 });
 
 const prompt_openai = async (text, { feature = 'other' } = {}) => {
     const response = await openai.chat.completions.create({
-        model: MODEL,
+        model: FAST_MODEL,
+        ...quickSettings(FAST_MODEL),
         messages: [
             {role: "user", content: text}
         ]
     });
-    recordAiUsage(feature, MODEL, response.usage);
+    recordAiUsage(feature, FAST_MODEL, response.usage);
 
     return response.choices[0].message.content;
 }

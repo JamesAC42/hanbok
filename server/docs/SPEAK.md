@@ -32,7 +32,8 @@ and microphone, not only on gaps (see `startLiveLine` in `speakClient.js`).
 | `SPEAK_PLUS_MINUTES` | 120 | per 30 days |
 | `SPEAK_ENGINE` | live | `live` = GPT-Live (`gpt-live-1`, $0.05/min, screen driven by `/api/speak/coach`); `realtime` = Realtime API with tool calls |
 | `SPEAK_LIVE_MODEL` | gpt-live-1 | |
-| `SPEAK_COACH_MODEL` | gpt-4.1 | Live only: reads the transcript after each line for captions, goals, cards, mood and the end of the scene |
+| `SPEAK_COACH_MODEL` | gpt-6-luna | Live only: reads the transcript after each line for captions, goals, cards, mood and the end of the scene |
+| `SPEAK_RECAP_MODEL` | gpt-6.1-terra | the recap after a call |
 | `SPEAK_MODEL_FREE` / `_BASIC` / `_PLUS` | gpt-realtime-2.1 | the mini model sounded off in testing, so every plan uses the full one |
 | `SPEAK_MAX_SESSION_SECONDS` | 600 | longest single call |
 | `SPEAK_VOICE_HORANG` | ripple | Horang's GPT-Live voice |
@@ -40,7 +41,7 @@ and microphone, not only on gaps (see `startLiveLine` in `speakClient.js`).
 | `SPEAK_VOICE_SORA` | marin | Sora's GPT-Live voice |
 | `SPEAK_REALTIME_VOICE_SORA` | marin | Sora's voice on the Realtime fallback |
 | `SPEAK_TRANSCRIBE_MODEL` | gpt-4o-transcribe | captions of what the learner says, with a mixed-language hint |
-| `SPEAK_TRANSLATE_MODEL` | gpt-4.1 | translation and romanization under the character's lines |
+| `SPEAK_TRANSLATE_MODEL` | gpt-6-luna | translation and romanization under the character's lines |
 | `SPEAK_BETA` | on | `off` hides the Beta labels and stops giving minutes back |
 | `SPEAK_BETA_REFUNDS` | 3 | reported calls per plan period that get their minutes back |
 | `SPEAK_REPORT_EMAIL` | (unset) | when set, each problem report is emailed here |

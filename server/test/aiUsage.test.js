@@ -59,8 +59,10 @@ test('every model the server is set to use has a price', () => {
         require('../grammar/llm').LESSON_MODEL,
         require('../llm/tutorModel').DEFAULT_MODEL,
         require('../speak/coach').COACH_MODEL,
+        require('../speak/coach').RECAP_MODEL,
         ...['GRADE_MODEL', 'FALLBACK_MODEL', 'PROMPT_MODEL'].map((k) => require('../compose/llm')[k]),
-        'gemini-flash-lite-latest', 'gemini-3.1-flash-lite', 'gpt-4.1',
+        'gemini-flash-lite-latest', 'gemini-3.1-flash-lite',
+        require('../llm/openaiModels').FAST_MODEL, require('../llm/openaiModels').CAREFUL_MODEL,
     ];
     for (const model of models) assert.ok(priceFor(model), `${model} needs a price in lib/aiPrices.js`);
 });

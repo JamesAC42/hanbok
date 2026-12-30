@@ -2,8 +2,7 @@ require('dotenv').config();
 const { EXTRACT_TEXT_PROMPT } = require('./prompt_extractText');
 const {openai} = require("./openai");
 const { recordAiUsage } = require('../lib/aiUsage');
-
-const MODEL = "gpt-4.1";
+const { CAREFUL_MODEL, quickSettings } = require('./openaiModels');
 
 const analyzeImage = async (imageData, targetLanguage = 'ko') => {
 
@@ -23,7 +22,8 @@ const analyzeImage = async (imageData, targetLanguage = 'ko') => {
         
         const result = await Promise.race([
             openai.chat.completions.create({
-                model: MODEL,
+                model: CAREFUL_MODEL,
+                ...quickSettings(CAREFUL_MODEL),
                 messages: [
                     {
                         role: "user",
@@ -41,7 +41,7 @@ const analyzeImage = async (imageData, targetLanguage = 'ko') => {
                 ]
             }).then((response) => {
                 // Counted even when the answer comes after the time limit.
-                recordAiUsage('photoText', MODEL, response.usage);
+                recordAiUsage('photoText', CAREFUL_MODEL, response.usage);
                 return response;
             }),
             timeoutPromise
