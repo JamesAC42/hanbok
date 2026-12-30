@@ -30,7 +30,7 @@ const freeLevels = (ways, current) => {
     return new Set([first, second]);
 };
 
-const RegistersLayer = ({ language, sentenceKey, hasPlus, auto = false }) => {
+const RegistersLayer = ({ language, sentenceKey, hasPlus, auto = false, unlockKey = null }) => {
     const [data, setData] = useState(undefined); // undefined loading, null failed
     const [playing, setPlaying] = useState(null);
     const audioRef = useRef(null);
@@ -127,7 +127,7 @@ const RegistersLayer = ({ language, sentenceKey, hasPlus, auto = false }) => {
                 })}
             </ol>
             {locked > 0 && (
-                <PlusGate layer="registers" auto={auto} title={`See all ${data.ways.length} ways to say it`}>
+                <PlusGate layer="registers" auto={auto} unlockKey={unlockKey} title={`See all ${data.ways.length} ways to say it`}>
                     Plus rewrites every sentence you analyze for a friend, a stranger and a boss, with audio.
                 </PlusGate>
             )}

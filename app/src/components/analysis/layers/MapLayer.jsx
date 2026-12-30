@@ -10,7 +10,7 @@ const TONES = ['purple', 'keep', 'und', 'read', 'rev', 'flame'];
 // "Sentence map": the sentence split into the phrases a native speaker hears,
 // each labelled with its job. Free shows the groups and the first meaning;
 // Plus shows every meaning.
-const MapLayer = ({ analysis, language, hasPlus, auto = false }) => {
+const MapLayer = ({ analysis, language, hasPlus, auto = false, unlockKey = null }) => {
     const groups = useMemo(() => buildMap(analysis), [analysis]);
     const [active, setActive] = useState(0);
     const font = getFontClass(language);
@@ -72,7 +72,7 @@ const MapLayer = ({ analysis, language, hasPlus, auto = false }) => {
             )}
 
             {!hasPlus && groups.length > 1 && (
-                <PlusGate layer="map" auto={auto} title={`See what all ${groups.length} phrases do`}>
+                <PlusGate layer="map" auto={auto} unlockKey={unlockKey} title={`See what all ${groups.length} phrases do`}>
                     Plus explains each part of the sentence map, on every sentence you analyze.
                 </PlusGate>
             )}

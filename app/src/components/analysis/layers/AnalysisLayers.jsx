@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import PlusGate from '@/components/analysis/layers/PlusGate';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
@@ -9,6 +9,7 @@ import MapLayer from '@/components/analysis/layers/MapLayer';
 import AskLayer from '@/components/analysis/layers/AskLayer';
 import RegistersLayer from '@/components/analysis/layers/RegistersLayer';
 import { buildMap } from '@/lib/sentenceMap';
+import { claimFreeLook, isFreeLookHeld } from '@/lib/freeLook';
 import styles from '@/styles/components/sentenceanalyzer/layers.module.scss';
 
 const PLAN_NAMES = ['free', 'basic', 'plus'];
@@ -38,18 +39,6 @@ const usePreviewBucket = () => {
 // map, else how it's said), so they see what Plus adds without hunting for a
 // tab: in Nov-Dec 2026 tabs were opened on ~2% of breakdowns. `autoPreview`
 // is off on lyric pages.
-// One free look per day, kept on the same sentence if they come back to it.
-const LOOK_KEY = 'hanbok_free_look';
-const claimFreeLook = (key) => {
-    try {
-        const day = new Date().toISOString().slice(0, 10);
-        const saved = JSON.parse(localStorage.getItem(LOOK_KEY) || 'null');
-        if (saved?.day === day) return saved.key === key;
-        localStorage.setItem(LOOK_KEY, JSON.stringify({ day, key }));
-        return true;
-    } catch { return false; }
-};
-
 const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, autoPreview = false }) => {
     const { user, loading } = useAuth();
     // Analyses made before sentence maps existed (all Japanese ones before
@@ -99,12 +88,21 @@ const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, au
     // preview got 0 clicks in 100+ views (Dec 2026); this tests whether
     // seeing the whole thing first does better.
     const [freeLookKey, setFreeLookKey] = useState(null);
-    const lookKey = `${sentenceKey || savedId || ''}`;
+    // Wait for the saved id. A /sentence/ page is drawn before its id arrives,
+    // and claiming under the sentence's text used up the day's look at once.
+    const lookKey = savedId ? `${sentenceKey || savedId}` : '';
+    const canLook = ['map', 'registers'].includes(autoId) && !!lookKey;
+    const section = useRef(null);
     useEffect(() => {
-        if (!user || hasPlus || !autoId || !['map', 'registers'].includes(autoId) || !lookKey) { setFreeLookKey(null); return; }
+        if (!user || hasPlus || !canLook) { setFreeLookKey(null); return; }
+        // They signed up to see this one: bring them back to it.
+        const held = isFreeLookHeld(lookKey);
         setFreeLookKey(claimFreeLook(lookKey) ? lookKey : null);
-    }, [user, hasPlus, autoId, lookKey]);
-    const freeLook = freeLookKey === lookKey && open === autoId;
+        if (held) requestAnimationFrame(() => section.current?.scrollIntoView({ block: 'center' }));
+    }, [user, hasPlus, canLook, lookKey]);
+    const freeLook = !!lookKey && freeLookKey === lookKey && open === autoId;
+    // Signed out, the same layer opens in full once they make an account.
+    const unlockKey = !loading && !user && canLook && open === autoId ? lookKey : null;
     const layerPlus = (id) => hasPlus || (freeLook && open === id);
 
     const toggle = (id) => {
@@ -114,7 +112,7 @@ const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, au
     };
 
     return (
-        <section className={styles.layers} aria-label="Go deeper">
+        <section className={styles.layers} aria-label="Go deeper" ref={section}>
             <div className={styles.layerBar}>
                 <span className={styles.rowLabel}>Go deeper</span>
                 <div className={styles.layerRow} role="tablist">
@@ -134,9 +132,9 @@ const AnalysisLayers = ({ analysis: given, language, sentenceKey, sentenceId, au
                 </div>
             </div>
             {open === 'sound' && <SoundLayer analysis={analysis} hasPlus={hasPlus} sentenceId={sentenceId} auto={auto} />}
-            {open === 'map' && <MapLayer analysis={analysis} language={language} hasPlus={layerPlus('map')} auto={auto} />}
+            {open === 'map' && <MapLayer analysis={analysis} language={language} hasPlus={layerPlus('map')} auto={auto} unlockKey={unlockKey} />}
             {open === 'registers' && (
-                <RegistersLayer language={language} sentenceKey={sentenceKey || savedId} hasPlus={layerPlus('registers')} auto={auto} />
+                <RegistersLayer language={language} sentenceKey={sentenceKey || savedId} hasPlus={layerPlus('registers')} auto={auto} unlockKey={unlockKey} />
             )}
             {freeLook && (
                 <PlusGate layer={open} auto={auto} variant="freeLook" title="That was today's free look at Plus">
