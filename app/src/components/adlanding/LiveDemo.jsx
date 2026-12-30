@@ -27,7 +27,7 @@ const isPhotoVisit = (photoFor) => {
 };
 const STEP_MS = 2300;
 
-const glossOf = (word) => word.gloss || word.parts.find((p) => !p.particle && !isPunct(p))?.g || '';
+const glossOf = (word) => word.gloss || (word.parts.find((p) => !p.particle && !isPunct(p)) || word.parts.find((p) => !isPunct(p)))?.g || '';
 
 export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo', cta = 'Break it down', start = 0, trackProps, tabsLabel = 'Example sentences', photoFor = null }) {
     const router = useRouter();
@@ -166,7 +166,7 @@ export default function LiveDemo({ presets, lang = 'ko', source, id = 'live-demo
                     {word.parts.filter((p) => !isPunct(p)).map((p, j) => (
                         <div key={j} className={styles.demoRow}>
                             <span className={p.particle ? styles.ending : undefined} lang={lang}>
-                                {p.particle ? `-${p.t}` : p.base || p.t}
+                                {p.particle && j > 0 ? `-${p.t}` : p.base || p.t}
                             </span>
                             <span>{p.g}</span>
                         </div>
