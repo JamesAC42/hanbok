@@ -1,5 +1,6 @@
 require('dotenv').config();
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { recordAiUsage } = require('../lib/aiUsage');
 
 // Grammar practice runs on the same Flash-Lite model as sentence analysis:
 // fast and cheap, and every response is checked in code before it's stored.
@@ -20,7 +21,7 @@ const getModel = (name) => {
 };
 
 // One JSON call with a response schema. Retries once on a bad response.
-const callJson = async (prompt, schema, { attempts = 2, timeoutMs = TIMEOUT_MS, model = GRAMMAR_MODEL } = {}) => {
+const callJson = async (prompt, schema, { attempts = 2, timeoutMs = TIMEOUT_MS, model = GRAMMAR_MODEL, feature = 'grammar' } = {}) => {
     let lastError = null;
     for (let i = 0; i < attempts; i++) {
         try {
@@ -32,6 +33,7 @@ const callJson = async (prompt, schema, { attempts = 2, timeoutMs = TIMEOUT_MS, 
                     maxOutputTokens: MAX_OUTPUT_TOKENS,
                 },
             }, { timeout: timeoutMs });
+            recordAiUsage(feature, model, result.response.usageMetadata);
             return JSON.parse(result.response.text());
         } catch (error) {
             lastError = error;

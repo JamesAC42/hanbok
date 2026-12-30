@@ -3,6 +3,7 @@
 // character's face, "Try saying" and phrase cards, pronunciation tips,
 // the end of the scene, and the caption under the last line.
 const { characterFor, nameOf } = require('./prompt');
+const { recordAiUsage } = require('../lib/aiUsage');
 
 const COACH_MODEL = process.env.SPEAK_COACH_MODEL || 'gpt-4.1';
 const NON_LATIN = new Set(['ko', 'ja', 'zh', 'zh-TW', 'ru', 'hi']);
@@ -71,6 +72,7 @@ const coachTurn = async ({ scenario, assist, language, nativeLanguage, transcrip
     });
     const out = await r.json();
     if (!r.ok) throw new Error(out?.error?.message || `HTTP ${r.status}`);
+    recordAiUsage('speakCoach', COACH_MODEL, out.usage);
     const parsed = JSON.parse(out.choices?.[0]?.message?.content || '{}');
     parsed.goals_done = (parsed.goals_done || []).filter((g) => Number.isInteger(g) && g >= 1 && g <= scenario.goals.length);
     return parsed;
@@ -147,6 +149,7 @@ const recapCall = async ({ scenario, language, nativeLanguage, level, transcript
     });
     const out = await r.json();
     if (!r.ok) throw new Error(out?.error?.message || `HTTP ${r.status}`);
+    recordAiUsage('speakCoach', COACH_MODEL, out.usage);
     const parsed = JSON.parse(out.choices?.[0]?.message?.content || '{}');
     return {
         grammar: (parsed.grammar || []).slice(0, 3).map((g) => ({ ...g, level: Math.min(5, Math.max(1, g.level || 2)) })),

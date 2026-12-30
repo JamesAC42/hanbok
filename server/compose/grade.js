@@ -178,6 +178,7 @@ const gradeAnswer = async ({ language, nativeLanguage, level = 'beginner', nativ
     if (match) return { result: perfectResult(answer, match, nativeLanguage), model: 'exact' };
     const { data, model } = await gradeCall({
         name: 'grade',
+        feature: 'composeGrade',
         schema: GRADE_SCHEMA,
         system: gradeSystem({ language, nativeLanguage, level }),
         user: gradeUser({ native, references, answer, input, focus }),

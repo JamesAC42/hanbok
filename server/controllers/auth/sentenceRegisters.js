@@ -8,7 +8,7 @@ const registersService = () => {
         const generateResponse = require('../../llm/generateResponse');
         service = createSentenceRegisters({
             getDb,
-            generate: (prompt) => generateResponse(prompt, 'geminiThinking', { deadlineMs: 25000, attemptMs: 12000 }),
+            generate: (prompt) => generateResponse(prompt, 'geminiThinking', { deadlineMs: 25000, attemptMs: 12000, feature: 'registers' }),
         });
     }
     return service;

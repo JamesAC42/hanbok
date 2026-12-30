@@ -8,7 +8,7 @@ const chunksService = () => {
         const generateResponse = require('../../llm/generateResponse');
         service = createSentenceChunks({
             getDb,
-            generate: (prompt) => generateResponse(prompt, 'gemini', { deadlineMs: 20000, attemptMs: 8000 }),
+            generate: (prompt) => generateResponse(prompt, 'gemini', { deadlineMs: 20000, attemptMs: 8000, feature: 'sentenceMap' }),
         });
     }
     return service;

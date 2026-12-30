@@ -1,6 +1,8 @@
 // Structured JSON calls for composition practice. The primary model is an
 // OpenAI reasoning model (strict JSON schema); if it fails or times out the
 // same schema goes to Gemini, so a grade almost always comes back.
+const { recordAiUsage } = require('../lib/aiUsage');
+
 const GRADE_MODEL = process.env.COMPOSE_GRADE_MODEL || 'gpt-5.5';
 const GRADE_EFFORT = process.env.COMPOSE_GRADE_EFFORT || 'low';
 const FALLBACK_MODEL = process.env.COMPOSE_FALLBACK_MODEL || 'gemini-3.8-flash';
@@ -13,7 +15,7 @@ const withTimeout = (ms) => {
     return { signal: ctrl.signal, done: () => clearTimeout(timer) };
 };
 
-const callOpenAI = async ({ model, effort, system, user, schema, name, timeoutMs = 30000 }) => {
+const callOpenAI = async ({ model, effort, system, user, schema, name, feature = 'other', timeoutMs = 30000 }) => {
     const t = withTimeout(timeoutMs);
     try {
         const r = await fetch('https://api.openai.com/v1/responses', {
@@ -31,6 +33,7 @@ const callOpenAI = async ({ model, effort, system, user, schema, name, timeoutMs
         });
         const out = await r.json();
         if (!r.ok) throw new Error(out?.error?.message || `OpenAI HTTP ${r.status}`);
+        recordAiUsage(feature, model, out.usage);
         const msg = (out.output || []).find((o) => o.type === 'message');
         const text = msg?.content?.find((c) => c.type === 'output_text')?.text;
         if (!text) throw new Error('OpenAI returned no text');
@@ -53,7 +56,7 @@ const toGeminiSchema = (s) => {
     return out;
 };
 
-const callGemini = async ({ model, system, user, schema, thinking = 'low', timeoutMs = 30000 }) => {
+const callGemini = async ({ model, system, user, schema, feature = 'other', thinking = 'low', timeoutMs = 30000 }) => {
     const t = withTimeout(timeoutMs);
     try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
@@ -72,6 +75,7 @@ const callGemini = async ({ model, system, user, schema, thinking = 'low', timeo
         });
         const out = await r.json();
         if (!r.ok) throw new Error(out?.error?.message || `Gemini HTTP ${r.status}`);
+        recordAiUsage(feature, model, out.usageMetadata);
         const text = (out.candidates?.[0]?.content?.parts || []).map((p) => p.text || '').join('');
         if (!text) throw new Error('Gemini returned no text');
         return JSON.parse(text);
@@ -83,8 +87,9 @@ const callGemini = async ({ model, system, user, schema, thinking = 'low', timeo
 
 // Same as callGemini, streamed: onText gets the raw JSON written so far after
 // each chunk, so callers can hand out finished pieces before the end.
-const streamGemini = async ({ model, system, user, schema, thinking = 'low', timeoutMs = 45000, onText }) => {
+const streamGemini = async ({ model, system, user, schema, feature = 'other', thinking = 'low', timeoutMs = 45000, onText }) => {
     const t = withTimeout(timeoutMs);
+    let usage = null;
     try {
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:streamGenerateContent?alt=sse`, {
             method: 'POST',
@@ -116,6 +121,7 @@ const streamGemini = async ({ model, system, user, schema, thinking = 'low', tim
                 if (!line.startsWith('data:')) continue;
                 let ev;
                 try { ev = JSON.parse(line.slice(5)); } catch { continue; }
+                usage = ev.usageMetadata || usage;
                 const piece = (ev.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join('');
                 if (!piece) continue;
                 raw += piece;
@@ -125,6 +131,7 @@ const streamGemini = async ({ model, system, user, schema, thinking = 'low', tim
         if (!raw) throw new Error('Gemini returned no text');
         return JSON.parse(raw);
     } finally {
+        recordAiUsage(feature, model, usage);
         t.done();
     }
 };

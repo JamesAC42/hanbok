@@ -1456,3 +1456,27 @@ button.event {
 .tutorScript li { display: flex; flex-direction: column; gap: .2rem; max-width: 92%; }
 .tutorText { white-space: pre-wrap; }
 .tutorReply { font-size: .88rem; line-height: 1.45; max-height: 22rem; overflow-y: auto; }
+
+// ---------- AI costs ----------
+
+.costFigures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.4rem;
+  > div { display: flex; flex-direction: column; gap: .2rem; }
+  strong { @include bp-title; font-size: 1.5rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  @media (max-width: 725px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.costTable {
+  margin-top: 1.2rem;
+  .table { min-width: 0; }
+  .num { text-align: right; }
+  @media (max-width: 560px) {
+    // Cost, price each and reuse fit a phone without scrolling sideways.
+    th:nth-child(3), td:nth-child(3) { display: none; }
+    th, td { padding-left: .3rem; padding-right: .3rem; }
+    th:first-child, td:first-child { padding-left: 0; }
+  }
+}

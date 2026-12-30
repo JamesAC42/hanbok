@@ -39,9 +39,9 @@ test('both flag files set the tutor model', () => {
 test('openaiRequest streams and adds reasoning_effort only when set', () => {
     const messages = [{ role: 'user', content: 'hi' }];
     assert.deepStrictEqual(openaiRequest({ model: 'gpt-6.2-sol', reasoning: 'low' }, messages),
-        { model: 'gpt-6.2-sol', messages, stream: true, reasoning_effort: 'low' });
+        { model: 'gpt-6.2-sol', messages, stream: true, stream_options: { include_usage: true }, reasoning_effort: 'low' });
     assert.deepStrictEqual(openaiRequest({ model: 'gpt-4.1', reasoning: null }, messages),
-        { model: 'gpt-4.1', messages, stream: true });
+        { model: 'gpt-4.1', messages, stream: true, stream_options: { include_usage: true } });
 });
 
 test('geminiRequest: system prompt apart, assistant turns become model, starts with the learner', () => {

@@ -1,10 +1,12 @@
 require('dotenv').config();
 const { GoogleGenerativeAI } = require("@google/generative-ai");
 const { getAnalysisSchema, restoreMaps, hasRepetitionLoop } = require('./analysisSchema');
+const { recordAiUsage } = require('../lib/aiUsage');
 
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
+const TEXT_MODEL = "gemini-flash-lite-latest";
 const gemini = genAI.getGenerativeModel({
-    model: "gemini-flash-lite-latest",
+    model: TEXT_MODEL,
     generationConfig: {
         // Force JSON candidates so sentence analysis does not return
         // markdown / unquoted strings that fail JSON.parse.
@@ -12,8 +14,9 @@ const gemini = genAI.getGenerativeModel({
     },
 });
 
-const prompt_gemini = async (text) => {
+const prompt_gemini = async (text, { feature = 'other' } = {}) => {
     const result = await gemini.generateContent(text);
+    recordAiUsage(feature, TEXT_MODEL, result.response.usageMetadata);
     return result.response.text();
 }
 
@@ -66,26 +69,36 @@ const buildAnalysisRequest = (text, thinking = ANALYSIS_THINKING) => {
 
 // onText (optional) gets the raw text generated so far, chunk by chunk, so
 // the analysis can be shown while it is still being written.
-const generateAnalysisText = async (request, onText, model = analysisModel) => {
+const generateAnalysisText = async (request, onText, model = analysisModel, note = () => {}) => {
     if (!onText) {
         const result = await model.generateContent(request, { timeout: ANALYSIS_TIMEOUT_MS });
+        note(result.response.usageMetadata);
         return result.response.text();
     }
     const result = await model.generateContentStream(request, { timeout: ANALYSIS_TIMEOUT_MS });
     let raw = '';
-    for await (const chunk of result.stream) {
-        let piece = '';
-        try { piece = chunk.text(); } catch { piece = ''; }
-        if (!piece) continue;
-        raw += piece;
-        try { onText(raw); } catch (error) { console.error('Analysis preview failed:', error.message); }
+    // Every chunk carries the running token count, so a stream that breaks
+    // off halfway is still counted.
+    let usage = null;
+    try {
+        for await (const chunk of result.stream) {
+            usage = chunk.usageMetadata || usage;
+            let piece = '';
+            try { piece = chunk.text(); } catch { piece = ''; }
+            if (!piece) continue;
+            raw += piece;
+            try { onText(raw); } catch (error) { console.error('Analysis preview failed:', error.message); }
+        }
+    } finally {
+        note(usage);
     }
     return raw;
 };
 
-const prompt_gemini_analysis = async (text, { onText, lyric = false } = {}) => {
+const prompt_gemini_analysis = async (text, { onText, lyric = false, feature = 'breakdown' } = {}) => {
     const { request, mapPaths } = buildAnalysisRequest(text, lyric ? LYRIC_ANALYSIS_THINKING : ANALYSIS_THINKING);
-    const raw = await generateAnalysisText(request, onText, lyric ? lyricAnalysisModel : analysisModel);
+    const raw = await generateAnalysisText(request, onText, lyric ? lyricAnalysisModel : analysisModel,
+        (usage) => recordAiUsage(feature, lyric ? LYRIC_ANALYSIS_MODEL : ANALYSIS_MODEL, usage));
 
     let parsed;
     try {
@@ -100,6 +113,6 @@ const prompt_gemini_analysis = async (text, { onText, lyric = false } = {}) => {
     return mapPaths.length === 0 ? raw : JSON.stringify(restoreMaps(parsed, mapPaths));
 }
 
-const prompt_gemini_lyric_analysis = (text) => prompt_gemini_analysis(text, { lyric: true });
+const prompt_gemini_lyric_analysis = (text) => prompt_gemini_analysis(text, { lyric: true, feature: 'lyrics' });
 
 module.exports = {gemini, prompt_gemini, prompt_gemini_analysis, prompt_gemini_lyric_analysis, buildAnalysisRequest, ANALYSIS_MODEL, LYRIC_ANALYSIS_MODEL, ANALYSIS_TIMEOUT_MS}

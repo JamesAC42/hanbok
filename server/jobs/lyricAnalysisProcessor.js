@@ -79,7 +79,8 @@ async function processLyricAnalysis(job) {
 
     let segments = await generateResponse(
       SEGMENT_LYRICS_PROMPT(SupportedLanguages[lyric.language]) + '\n' + lyricsInputForPrompt,
-      'geminiThinking'
+      'geminiThinking',
+      { feature: 'lyrics' }
     );
     
     if (!segments || !segments.groups) {

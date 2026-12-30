@@ -21,6 +21,7 @@ const hangupTimers = new Map();
 const NON_LATIN = new Set(['ko', 'ja', 'zh', 'zh-TW', 'ru', 'hi']);
 
 const { logSpeakEvent } = require('../lib/speakEvents');
+const { recordAiUsage } = require('../lib/aiUsage');
 const { sendTeamAlert } = require('../utils/emailService');
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const langOr = (code, fallback) => (SupportedLanguages[code] ? code : fallback);
@@ -330,6 +331,7 @@ const translate = async (req, res) => {
         });
         const out = await r.json();
         if (!r.ok) throw new Error(out?.error?.message || `HTTP ${r.status}`);
+        recordAiUsage('speakCaptions', TRANSLATE_MODEL, out.usage);
         let parsed = {};
         try { parsed = JSON.parse(out.choices?.[0]?.message?.content || '{}'); } catch { /* empty captions */ }
         res.json({ success: true, translation: str(parsed.translation, 800), romanization: str(parsed.romanization, 800) });
@@ -575,6 +577,7 @@ const lineNotesFor = async (db, s) => {
     });
     const out = await r.json();
     if (!r.ok) throw new Error(out?.error?.message || `HTTP ${r.status}`);
+    recordAiUsage('speakCaptions', TRANSLATE_MODEL, out.usage);
     const parsed = JSON.parse(out.choices?.[0]?.message?.content || '{}');
     const byN = new Map((parsed.lines || []).map((l) => [l.n, l]));
     const notes = transcript.map((_, i) => {

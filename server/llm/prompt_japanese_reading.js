@@ -14,7 +14,7 @@ const generateTextResponse = async (text, model = 'openai') => {
   }
 
   try {
-    const response = await models[model](text);
+    const response = await models[model](text, { feature: 'japaneseReading' });
     
     // Clean up the response - remove any markdown code blocks if present
     let cleanedResponse = response;
