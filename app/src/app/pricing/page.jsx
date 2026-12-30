@@ -2,11 +2,12 @@
 import pricingStyles from '@/styles/components/pricing.module.scss';
 import { useAuth } from '@/contexts/AuthContext';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { resources } from '@/translations';
 import { pricingTabTitle } from '@/lib/pricingTitle';
 import { track } from '@/lib/analytics';
+import { cameFrom } from '@/lib/cameFrom';
 import { PRICE_IDS, PLAN_BY_PRICE_ID, rememberCheckout } from '@/lib/checkout';
 import { loginHref, rememberNext } from '@/lib/anonSentences';
 import { PLAN_PRICES, BASIC_FOR_SALE, monthlyOfferPrice, dealYearlyPrice, formatPrice, dealAmountLabel, dealDurationLabel, dealEndsLabel, countdownLabel } from '@/lib/plans';
@@ -154,9 +155,22 @@ const Pricing = () => {
         document.title = pricingTabTitle(nativeLanguage, resources);
     }, [nativeLanguage]);
 
+    // `came`: the part of the site they were on just before.
+    const came = useRef(null);
     useEffect(() => {
-        track('pricing_view', { from: emailCampaign() });
+        came.current ??= cameFrom('/pricing');
+        track('pricing_view', { from: emailCampaign(), came: came.current });
     }, []);
+
+    // Who is looking, once we know. A separate event, so pricing_view still
+    // counts people who leave before that and compares with older numbers.
+    const counted = useRef(false);
+    useEffect(() => {
+        if (authLoading || counted.current) return;
+        counted.current = true;
+        const who = !user ? 'signedOut' : user.tier >= 2 ? 'plus' : user.tier === 1 ? 'basic' : user.plusCardTrialDays > 0 ? 'freeCanTrial' : 'free';
+        track('pricing_viewer', { who, came: came.current });
+    }, [authLoading, user]);
 
     useEffect(() => {
         if (authLoading) return;

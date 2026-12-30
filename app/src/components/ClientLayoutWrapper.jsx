@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 import { captureAttribution, trackEmailClick } from '@/lib/analytics';
+import { rememberPage } from '@/lib/cameFrom';
 import Interstitials from '@/components/interstitials/Interstitials';
 import TrialBanner from '@/components/TrialBanner';
 import PaymentFailedBanner from '@/components/PaymentFailedBanner';
@@ -54,6 +55,9 @@ function ClientLayoutWrapper({ children }) {
     captureAttribution();
     trackEmailClick();
   }, []);
+
+  // So the pricing page can count which part of the site sends people to it.
+  useEffect(() => { rememberPage(pathname); }, [pathname]);
 
   // Marks the page so globals.scss can hide every link to /pricing and every
   // [data-upsell] button inside the Play app, wherever they sit.
