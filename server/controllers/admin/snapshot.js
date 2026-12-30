@@ -534,7 +534,13 @@ const buildOnboarding = async (db, now = new Date()) => {
         }
         // End of the plan split (utils/onboarding ownLineFields): asked for their own
         // line first, or handed one of ours. ranOwn = broke down a sentence that isn't
-        // one of the plan's lines, on the day they made the plan.
+        // one of the plan's lines, on the day they made the plan. Coming back is
+        // counted from the plan too: some people make it days after signing up.
+        const planDay = (u) => utcDay(u.onboarding.at || u.dateCreated);
+        const cameBackAfterPlan = (group) => ({
+            users: group.length,
+            cameBack: group.filter((u) => [...(activeDays.get(u.userId) || [])].some((d) => d > planDay(u) && d <= planDay(u) + 7)).length,
+        });
         const byOwnLine = {};
         for (const half of ['on', 'off']) {
             const group = done.filter((u) => u.onboarding.ownLine === half);
@@ -543,8 +549,8 @@ const buildOnboarding = async (db, now = new Date()) => {
                 ranOwn: group.filter((u) => ranOwn.has(u.userId)).length,
                 cardTrials: group.filter((u) => u.hasUsedFreeTrial === true).length,
                 paying: group.filter(isPaying).length,
-                returned: count(group.filter((u) => old.includes(u))),
-                fullWeek: count(group.filter((u) => week.includes(u))),
+                returned: cameBackAfterPlan(group.filter((u) => planDay(u) < utcDay(now))),
+                fullWeek: cameBackAfterPlan(group.filter((u) => planDay(u) + 7 < utcDay(now))),
             };
         }
         return {

@@ -63,6 +63,7 @@ const createAnalysisStream = (res, { now = Date.now } = {}) => {
     // The final body: a "done" line if streaming started, else normal JSON.
     const send = (body, status = 200) => {
         if (!started) return res.status(status).json(body);
+        res.locals?.answered?.(status, body); // lib/repeatAnswers.js
         write({ type: 'done', status, ...body });
         return res.end();
     };
