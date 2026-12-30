@@ -751,7 +751,7 @@ const SentenceForm = ({
                         )}
                     </div>
                     {
-                        translationMode && (  
+                        translationMode && !imagePreview && (
                             <div className={styles.textInputContainer}>
                                 <TextInput
                                     language={nativeLanguage}
