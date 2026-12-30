@@ -8,7 +8,7 @@ import { usePopup } from '@/contexts/PopupContext';
 import { track, getAttribution } from '@/lib/analytics';
 import { rememberSentence } from '@/lib/pendingSentence';
 import { playFinishedSound } from '@/lib/finishedSound';
-import { readAnalysisResponse } from '@/lib/analysisStream';
+import { submitAnalysis } from '@/lib/submitAnalysis';
 import StreamingPreview from '@/components/analysis/StreamingPreview';
 
 import TextInput from '@/components/TextInput';
@@ -424,10 +424,9 @@ const SentenceForm = ({
             setIsProcessingImage(true);
         }
 
+        // Set once the request is out; an error report says how it went.
+        let sent = null;
         try {
-            const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 100000);
-
             // Send either the text or the image data
             const dataToSend = imagePreview ? imagePreview : text;
             const source = imagePreview ? 'image' : 'text';
@@ -443,34 +442,29 @@ const SentenceForm = ({
             playStartSound();
             const startedAt = performance.now();
             setStreamPreview(null);
-            const response = await fetch('/api/submit', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify({
-                    text: dataToSend,
-                    originalLanguage: language,
-                    translationLanguage: nativeLanguage,
-                    translate: translationMode,
-                    translationContext: textContext,
-                    ...(fromPage && { fromPage: true }),
-                    ...(autoSayIt && { autoSayIt: true }),
-                    // The server streams only when STREAM_ANALYSIS is on.
-                    stream: true
-                }),
-                signal: controller.signal
-            });
-
             let firstPartialAt = null;
-            const data = await readAnalysisResponse(response, (partial) => {
-                if (!firstPartialAt) {
-                    firstPartialAt = Date.now();
-                    track('analyze_stream_first', { language, ms: Math.round(performance.now() - startedAt) });
-                }
-                setStreamPreview(partial);
+            sent = { autoSayIt: autoSayIt ? 1 : 0, tries: 1 };
+            const data = await submitAnalysis({
+                text: dataToSend,
+                originalLanguage: language,
+                translationLanguage: nativeLanguage,
+                translate: translationMode,
+                translationContext: textContext,
+                ...(fromPage && { fromPage: true }),
+                ...(autoSayIt && { autoSayIt: true }),
+                // The server streams only when STREAM_ANALYSIS is on.
+                stream: true
+            }, {
+                onTry: (n) => { sent.tries = n; },
+                onPartial: (partial) => {
+                    if (!firstPartialAt) {
+                        firstPartialAt = Date.now();
+                        track('analyze_stream_first', { language, ms: Math.round(performance.now() - startedAt) });
+                    }
+                    setStreamPreview(partial);
+                },
             });
-            clearTimeout(timeoutId);
+            if (sent.tries > 1) track('analyze_reconnected', { language, tries: sent.tries });
 
             // If rate limit exceeded, show error
             if (data.message?.error?.type === 'rate_limit_exceeded') {
@@ -628,7 +622,7 @@ const SentenceForm = ({
             setIsProcessingImage(false);
         } catch (error) {
             console.error('Error:', error);
-            track('analyze_error', { reason: error.name === 'AbortError' ? 'timeout' : 'server' });
+            track('analyze_error', { reason: error.name === 'AbortError' ? 'timeout' : 'server', kind: error.name, ...sent });
             if (error.name === 'AbortError') {
                 setError({
                     type: 'timeout',

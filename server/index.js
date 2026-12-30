@@ -43,7 +43,8 @@ const redisStore = new RedisStore({
 const { connectToDatabase, getDb, initializeCounters } = require('./database');
 const { setRedisClient } = require('./utils/lyricsCache');
 
-const submitSentence = require('./controllers/auth/submitSentence');
+const { answerRepeats } = require('./lib/repeatAnswers');
+const submitSentence = answerRepeats(require('./controllers/auth/submitSentence'));
 const getQuota = require('./controllers/auth/getQuota');
 const getAudioURL = require('./controllers/auth/getAudioURL');
 const generateAudio = require('./controllers/auth/generateAudio');

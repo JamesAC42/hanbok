@@ -293,10 +293,13 @@ test('snapshot counts each half of the plan split, and who ran a line that is no
         { userId: 2, dateCreated: made(10), onboarding: p(10, 'on') },
         { userId: 3, dateCreated: made(3), onboarding: p(3, 'off') },
         { userId: 4, dateCreated: made(3), onboarding: plan({ at: made(3) }) },
+        // Signed up 12 days ago but made the plan yesterday: back since, no full week yet
+        { userId: 5, dateCreated: made(12), onboarding: p(1, 'off') },
     ];
     const rows = {
         users,
         sentences: [
+            { userId: 5, text: '계획 전이에요', originalLanguage: 'ko', dateCreated: made(9) }, // before the plan, so not a return
             { userId: 1, text: '내 문장이에요', originalLanguage: 'ko', dateCreated: made(10, 5 * min) }, // own, right after the plan
             { userId: 1, text: '또 왔어요', originalLanguage: 'ko', dateCreated: made(8) }, // came back
             { userId: 2, text: '가입 전 문장', originalLanguage: 'ko', dateCreated: made(10, -5 * min) }, // before the plan
@@ -313,7 +316,7 @@ test('snapshot counts each half of the plan split, and who ran a line that is no
         plans: 2, ranOwn: 1, cardTrials: 0, paying: 0, returned: { users: 2, cameBack: 1 }, fullWeek: { users: 2, cameBack: 1 },
     });
     assert.deepStrictEqual(out.off, {
-        plans: 1, ranOwn: 0, cardTrials: 0, paying: 0, returned: { users: 1, cameBack: 0 }, fullWeek: { users: 0, cameBack: 0 },
+        plans: 2, ranOwn: 0, cardTrials: 0, paying: 0, returned: { users: 2, cameBack: 0 }, fullWeek: { users: 0, cameBack: 0 },
     });
     assert.ok(!/문장|userId/.test(JSON.stringify(out)));
 });
