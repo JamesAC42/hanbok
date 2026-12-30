@@ -12,6 +12,7 @@ import StickyTry from '@/components/adlanding/StickyTry';
 import { Hero, FinalCta } from '@/components/adlanding/LandingParts';
 import { ProofReviews } from '@/components/adlanding/ProofReviews';
 import { KO_PRESETS, JA_PRESETS } from '@/content/adlanding/presets';
+import { heroPresets } from '@/components/learn/heroPresets';
 import ArticleToc from '@/components/learn/ArticleToc';
 import Mascot from '@/components/Mascot';
 import WorkbookCard from '@/components/workbook/WorkbookCard';
@@ -59,6 +60,8 @@ export default async function LearnArticle({ params }) {
     const more = [1, 2, 3].map((i) => articles[(at + i) % articles.length]).filter((a) => a.meta.slug !== meta.slug);
     const topic = TOPICS.find((t) => t.key === meta.topic);
     const ja = meta.language === 'ja';
+    // The lesson's own sentences; the shared samples only for a lesson without picks.
+    const presets = heroPresets(slug, Body) || (ja ? JA_PRESETS : KO_PRESETS);
 
     const structuredData = [
         learnArticleJsonLd(meta, url),
@@ -101,7 +104,7 @@ export default async function LearnArticle({ params }) {
                         </>
                     )}
                 >
-                    <LiveDemo presets={ja ? JA_PRESETS : KO_PRESETS} lang={meta.language} source="learn_article_top" />
+                    <LiveDemo presets={presets} lang={meta.language} source="learn_article_top" />
                 </Hero>
 
                 <div className={al.articleBody}>
