@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import styles from '@/styles/components/admin/dashboard.module.scss';
 import useAdminData from './useAdminData';
+import AiCostsCard from './AiCostsCard';
 import { BarList, ColumnChart, Delta, LineChart, StatTile } from './charts';
 import { PanelSkeleton, SectionError } from './OverviewPanel';
 import { fmt, fmtDate, fmtMoney, timeAgo, pct } from './format';
@@ -52,6 +53,7 @@ export default function MoneyPanel({ days, tz, refreshKey, onForbidden, onLoaded
                         <StatTile label="Free" accent="var(--bp-gray)" value={fmt(users.free)} />
                     </div>
                 )}
+                <AiCostsCard days={days} tz={tz} refreshKey={refreshKey} onForbidden={onForbidden} />
             </div>
         );
     }
@@ -111,6 +113,8 @@ export default function MoneyPanel({ days, tz, refreshKey, onForbidden, onLoaded
                     )}
                 </div>
             )}
+
+            <AiCostsCard days={days} tz={tz} refreshKey={refreshKey} onForbidden={onForbidden} />
 
             {daily.length > 0 && (
                 <div className={styles.twoCol}>

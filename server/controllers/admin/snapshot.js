@@ -11,6 +11,7 @@ const { buildPayers } = require('./payers');
 const { lifetimeNeedsAttention } = require('../../utils/lifetimeCheckout');
 const { buildCompose, snapshotFrom: composeFrom, planTable: composePlans } = require('./composeStats');
 const { summarizeAppInstalls } = require('./appInstallStats');
+const { buildAiCosts } = require('./aiCosts');
 const { PAYING_EXPR, PAYING_PROJECTION, isPaying } = require('../../utils/autoTrial');
 const { giftEndsAt } = require('../../utils/giftPlus');
 const { markCommon } = require('../../utils/commonText');
@@ -831,6 +832,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
     const onboarding = await section('onboarding', buildOnboarding(db, now));
     const firstDay = await section('firstDay', buildFirstDay(db, now));
     const invites = await section('invites', buildInvites(db, now));
+    const aiWeek = await section('aiCosts7d', buildAiCosts(db, { days: 7, tz: SCORECARD_TZ, now }));
+    const aiMonth = await section('aiCosts30d', buildAiCosts(db, { days: 30, tz: SCORECARD_TZ, now }));
     const appFrom = (days) => {
         const a = summarizeAppInstalls(appInstallRows, { now, days });
         return { installs: a.installs, card: a.card, appUse: a.appUse };
@@ -890,6 +893,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
             '7d': composeWeek ? composeFrom(composeWeek) : null,
             '30d': composeMonth ? composeFrom(composeMonth) : null,
         },
+        // Estimated cost of the site's own AI calls, by feature and day (lib/aiUsage.js).
+        aiCosts: { '7d': aiWeek, '30d': aiMonth },
         // Hanbok as an installed app: installs, the install card, and sessions opened from the app.
         app: appInstallRows ? { '7d': appFrom(7), '30d': appFrom(30) } : null,
         errors,

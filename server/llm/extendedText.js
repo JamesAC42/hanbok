@@ -2,6 +2,7 @@ require('dotenv').config();
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const { extractJsonText, isRetryableApiError } = require('./generateResponse');
 const { hasRepetitionLoop } = require('./analysisSchema');
+const { recordAiUsage } = require('../lib/aiUsage');
 const { READING_PROMPT } = require('./prompt_extended_reading');
 const { EXTENDED_TEXT_ANALYSIS_PROMPT } = require('./prompt_extended_text');
 
@@ -146,6 +147,7 @@ const callJson = async (prompt, schema, maxOutputTokens, validate, generate = nu
                         maxOutputTokens
                     }
                 }, { timeout: CALL_TIMEOUT_MS });
+                recordAiUsage('extendedText', MODEL, result.response.usageMetadata);
                 raw = result.response.text();
             }
             const parsed = JSON.parse(extractJsonText(raw));

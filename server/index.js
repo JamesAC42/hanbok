@@ -129,6 +129,7 @@ const adminPlayTesters = require('./controllers/admin/playTesters');
 const { trackExtensionUsage, reportInstalled } = require('./lib/extensionUsage');
 const { getRevenue } = require('./controllers/admin/revenue');
 const { getTraffic } = require('./controllers/admin/traffic');
+const { getAiCosts } = require('./controllers/admin/aiCosts');
 const { getSnapshot, getEventBreakdown, requireMetricsToken } = require('./controllers/admin/snapshot');
 const { setHeardFrom } = require('./controllers/auth/setHeardFrom');
 const lifecycleEmails = require('./services/lifecycleEmails');
@@ -666,6 +667,7 @@ app.get('/api/admin/stats/engagement', isAuthenticated, requireAdmin, adminStats
 app.get('/api/admin/stats/feed', isAuthenticated, requireAdmin, adminStats.getFeed);
 app.get('/api/admin/stats/revenue', isAuthenticated, requireAdmin, getRevenue);
 app.get('/api/admin/stats/traffic', isAuthenticated, requireAdmin, getTraffic);
+app.get('/api/admin/stats/ai-costs', isAuthenticated, requireAdmin, getAiCosts);
 app.get('/api/admin/stats/extension', isAuthenticated, requireAdmin, adminStats.getExtension);
 app.get('/api/admin/stats/users/:userId', isAuthenticated, requireAdmin, adminStats.getUserDetail);
 app.get('/api/admin/stats/speak', isAuthenticated, requireAdmin, adminSpeak.getSpeakStats);

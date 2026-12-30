@@ -68,13 +68,14 @@ const isRetryableApiError = (error) => {
 // options.deadlineMs: stop starting new attempts once this much time has
 // passed, so a request someone is waiting on fails instead of retrying past
 // the browser's timeout. options.attemptMs is the longest one attempt can take.
+// options.feature: what the call is for, in the AI cost record (lib/aiUsage.js).
 const generateResponse = async (text, model, options = {}) => {
     let attempts = 0;
     let maxAttempts = 5;
     let parsedResponse = null;
     let lastError = null;
     const startedAt = Date.now();
-    const { deadlineMs, attemptMs = 0, onText } = options;
+    const { deadlineMs, attemptMs = 0, onText, feature } = options;
     const outOfTime = () => deadlineMs !== undefined
         && Date.now() - startedAt + attemptMs > deadlineMs;
 
@@ -87,9 +88,10 @@ const generateResponse = async (text, model, options = {}) => {
             console.log(`Generating response with ${modelLabels[model] || model}...`);
             console.log(`Attempt ${attempts + 1} of ${maxAttempts}`);
             // Only the analysis model can stream its text as it goes.
-            let response = onText && model === 'geminiAnalysis'
-                ? await models[model](text, { onText })
-                : await models[model](text);
+            let response = await models[model](text, {
+                ...(feature ? { feature } : {}),
+                ...(onText && model === 'geminiAnalysis' ? { onText } : {}),
+            });
 
             const jsonText = extractJsonText(response);
             parsedResponse = JSON.parse(jsonText);

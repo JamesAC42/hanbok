@@ -36,7 +36,8 @@ const getWordRelations = async (req, res) => {
 
         let parsedResponse = await generateResponse(
             SYNONYMS_PROMPT(originalLanguage, translationLanguage) + word,
-            'gemini'
+            'gemini',
+            { feature: 'wordRelations' }
         );
 
         if (!parsedResponse.isValid) {

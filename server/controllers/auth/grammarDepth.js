@@ -8,7 +8,7 @@ const service = () => {
         const generateResponse = require('../../llm/generateResponse');
         depth = createGrammarDepth({
             getDb,
-            generate: (prompt) => generateResponse(prompt, 'gemini', { deadlineMs: 20000, attemptMs: 8000 }),
+            generate: (prompt) => generateResponse(prompt, 'gemini', { deadlineMs: 20000, attemptMs: 8000, feature: 'grammarDepth' }),
         });
     }
     return depth;

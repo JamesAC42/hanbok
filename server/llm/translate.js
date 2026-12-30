@@ -15,7 +15,7 @@ const translateText = async (text, originalLanguage, targetLanguage, context, pr
 Translation context: ${context || 'None provided. Translate with neutral formality.'}`;
 
         // Generate the response using the specified provider
-        const response = await generateResponse(fullPrompt, provider);
+        const response = await generateResponse(fullPrompt, provider, { feature: 'translate' });
         return response;
         
     } catch (error) {

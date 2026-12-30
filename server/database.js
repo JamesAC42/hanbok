@@ -183,6 +183,7 @@ async function connectToDatabase() {
     await safeCreateIndex('app_survey', { userId: 1 });
     await safeCreateIndex('app_survey', { visitorId: 1 });
     await safeCreateIndex('app_install_events', { at: -1 });
+    await safeCreateIndex('ai_usage_hours', { hour: 1 });
 
     // Hot lookups that had no index. On the managed database every one of these
     // was a full collection scan: the analysis cache check (submitSentence,

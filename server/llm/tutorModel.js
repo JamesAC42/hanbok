@@ -9,6 +9,7 @@
 // に marks with もらう/くれる). Same input price as gpt-4.1.
 const OpenAI = require('openai');
 const { GoogleGenerativeAI } = require('@google/generative-ai');
+const { recordAiUsage } = require('../lib/aiUsage');
 
 const DEFAULT_MODEL = 'gpt-6.2-sol';
 const DEFAULT_REASONING = 'low';
@@ -24,7 +25,7 @@ const tutorModelConfig = (env = process.env) => {
 };
 
 const openaiRequest = (config, messages) => {
-    const body = { model: config.model, messages, stream: true };
+    const body = { model: config.model, messages, stream: true, stream_options: { include_usage: true } };
     if (config.reasoning) body.reasoning_effort = config.reasoning;
     return body;
 };
@@ -61,6 +62,8 @@ const streamOpenAI = async (config, messages, onChunk) => {
     );
     let text = '';
     for await (const chunk of stream) {
+        // The last chunk has the token count and no text.
+        if (chunk.usage) recordAiUsage('tutor', config.model, chunk.usage);
         const piece = chunk.choices[0]?.delta?.content || '';
         if (!piece) continue;
         text += piece;
@@ -74,12 +77,18 @@ const streamGemini = async (config, messages, onChunk) => {
     const model = clients.gemini().getGenerativeModel({ model: config.model, systemInstruction });
     const result = await model.generateContentStream(request, { timeout: TIMEOUT_MS });
     let text = '';
-    for await (const chunk of result.stream) {
-        let piece = '';
-        try { piece = chunk.text(); } catch { piece = ''; }
-        if (!piece) continue;
-        text += piece;
-        if (onChunk) onChunk(piece);
+    let usage = null;
+    try {
+        for await (const chunk of result.stream) {
+            usage = chunk.usageMetadata || usage;
+            let piece = '';
+            try { piece = chunk.text(); } catch { piece = ''; }
+            if (!piece) continue;
+            text += piece;
+            if (onChunk) onChunk(piece);
+        }
+    } finally {
+        recordAiUsage('tutor', config.model, usage);
     }
     return text;
 };

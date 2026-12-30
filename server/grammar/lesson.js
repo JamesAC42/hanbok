@@ -104,7 +104,7 @@ const getLesson = async (db, entry, uiLanguage) => {
             // fall back to the everyday model rather than show no lesson.
             const write = async (model) => {
                 try {
-                    return validateLesson(await llm.callJson(prompt, LESSON_SCHEMA, { model, timeoutMs: 60000 }));
+                    return validateLesson(await llm.callJson(prompt, LESSON_SCHEMA, { model, timeoutMs: 60000, feature: 'grammarLesson' }));
                 } catch (error) {
                     console.error(`[grammar] lesson with ${model} failed:`, error.message);
                     return null;

@@ -112,7 +112,7 @@ const analyzeSentence = async (db, extendedText, index) => {
     const { originalLanguage, translationLanguage } = extendedText;
     const sentenceText = extendedText.reading[index].text;
     const prompt = buildPrompt(originalLanguage, translationLanguage, buildContext(extendedText.reading, index), sentenceText);
-    const response = await generateResponse(prompt, 'geminiAnalysis', { deadlineMs: 90000, attemptMs: ANALYSIS_TIMEOUT_MS });
+    const response = await generateResponse(prompt, 'geminiAnalysis', { deadlineMs: 90000, attemptMs: ANALYSIS_TIMEOUT_MS, feature: 'extendedText' });
     if (!response?.isValid || !response.analysis) {
         throw new Error(response?.error?.message || 'Failed to analyze this sentence. Please try again.');
     }

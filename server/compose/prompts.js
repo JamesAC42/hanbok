@@ -149,6 +149,7 @@ const fromLLM = async (db, { userId, language, nativeLanguage, level, source }, 
     const shuffledWords = [...words].sort(() => Math.random() - 0.5).slice(0, 15);
     const count = source === 'grammar' ? grammar.length : size;
     const args = {
+        feature: 'composeSentences',
         name: 'exercises',
         schema: SET_SCHEMA,
         system: setSystem({ language, nativeLanguage, level, source }),
