@@ -7,6 +7,7 @@ const { getDb } = require('../../database');
 const { createTtlCache } = require('../../lib/ttlCache');
 const { buildOverview, buildEngagement } = require('./stats');
 const { buildRevenue } = require('./revenue');
+const { buildCheckouts } = require('./checkouts');
 const { buildPayers } = require('./payers');
 const { lifetimeNeedsAttention } = require('../../utils/lifetimeCheckout');
 const { buildCompose, snapshotFrom: composeFrom, planTable: composePlans } = require('./composeStats');
@@ -832,6 +833,7 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
     const onboarding = await section('onboarding', buildOnboarding(db, now));
     const firstDay = await section('firstDay', buildFirstDay(db, now));
     const invites = await section('invites', buildInvites(db, now));
+    const checkouts = await section('checkouts', buildCheckouts(db, now));
     const aiWeek = await section('aiCosts7d', buildAiCosts(db, { days: 7, tz: SCORECARD_TZ, now }));
     const aiMonth = await section('aiCosts30d', buildAiCosts(db, { days: 30, tz: SCORECARD_TZ, now }));
     const appFrom = (days) => {
@@ -874,6 +876,8 @@ const buildSnapshot = async (db, { tz = 'UTC', now = new Date() } = {}) => {
         autoTrials,
         usageDepth,
         payers,
+        // Stripe Checkout pages opened and finished, by plan and button, and the unfinished-checkout email.
+        checkouts,
         // Lifetime Plus buyers, and any whose old subscription still needs stopping by hand.
         lifetime,
         // Printable K-Drama set on Gumroad (sent by Gumroad Ping): sales, refunds,

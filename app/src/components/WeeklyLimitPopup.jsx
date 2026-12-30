@@ -21,8 +21,9 @@ const resetLabel = (now = new Date()) => {
 
 // Free accounts that used all their breakdowns this week: the one moment
 // someone is already asking for more, and the only ask that has sold (Dec 2026).
-// Pick a plan (Basic or Plus) and billing (yearly by default), then one button
-// straight to Stripe Checkout. Accounts that can still trial get Plus
+// Pick a plan (Basic or Plus) and billing, then one button straight to Stripe
+// Checkout. Monthly comes first (Dec 30, 2026): none of the 5 yearly Plus trials
+// people opened that month were finished, against 7 of 8 monthly ones. Accounts that can still trial get Plus
 // preselected with "$0 today" (the server adds the trial to monthly and yearly
 // Plus). Yearly prices follow a running deal from /api/pricing/offer.
 const PLANS = {
@@ -52,7 +53,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
     const [deal, setDeal] = useState(null);
     const [busy, setBusy] = useState(false);
     const [plan, setPlan] = useState(firstPlan(trialDays));
-    const [billing, setBilling] = useState('yearly');
+    const [billing, setBilling] = useState('monthly');
     const [touched, setTouched] = useState(false);
     const [waiting, setWaiting] = useState(null);
     // Daily extra breakdown half (lib/dailyBonus): say there's one tomorrow,
@@ -139,7 +140,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
                 {bonusLine && <p className={styles.bonusLine}>Come back tomorrow for 1 more free breakdown.</p>}
 
                 <div className={styles.billing} role="radiogroup" aria-label="Billing">
-                    {['yearly', 'monthly'].map((b) => (
+                    {['monthly', 'yearly'].map((b) => (
                         <button
                             key={b}
                             type="button"
