@@ -448,7 +448,7 @@ const SentenceForm = ({
                 text: dataToSend,
                 originalLanguage: language,
                 translationLanguage: nativeLanguage,
-                translate: translationMode,
+                translate: translationMode && !imagePreview,
                 translationContext: textContext,
                 ...(fromPage && { fromPage: true }),
                 ...(autoSayIt && { autoSayIt: true }),
@@ -609,7 +609,7 @@ const SentenceForm = ({
                     reason,
                     script: imagePreview ? 'image' : inputScript(text),
                     length: lengthBucket(text),
-                    translate: translationMode ? 1 : 0,
+                    translate: translationMode && !imagePreview ? 1 : 0,
                     autoSayIt: autoSayIt ? 1 : 0,
                 });
                 setError({
@@ -756,7 +756,7 @@ const SentenceForm = ({
                                 <TextInput
                                     language={nativeLanguage}
                                     value={textContext}
-                                    maxLength={200}
+                                    maxLength={100}
                                     onChange={(e) => setTextContext(e.target.value)}
                                     placeholder={getContextPlaceholder()}
                                     variant="large"
