@@ -4,8 +4,10 @@
 // the end of the scene, and the caption under the last line.
 const { characterFor, nameOf } = require('./prompt');
 const { recordAiUsage } = require('../lib/aiUsage');
+const { FAST_MODEL, CAREFUL_MODEL, quickSettings } = require('../llm/openaiModels');
 
-const COACH_MODEL = process.env.SPEAK_COACH_MODEL || 'gpt-4.1';
+const COACH_MODEL = process.env.SPEAK_COACH_MODEL || FAST_MODEL;
+const RECAP_MODEL = process.env.SPEAK_RECAP_MODEL || CAREFUL_MODEL;
 const NON_LATIN = new Set(['ko', 'ja', 'zh', 'zh-TW', 'ru', 'hi']);
 
 const nullable = (schema) => ({ anyOf: [schema, { type: 'null' }] });
@@ -56,17 +58,18 @@ const coachPrompt = ({ scenario, assist, language, nativeLanguage }) => {
 const coachTurn = async ({ scenario, assist, language, nativeLanguage, transcript }) => {
     const ch = characterFor(scenario.character);
     const lines = transcript.slice(-16).map((m) => `${m.who === 'you' ? 'Learner' : ch.name}: ${m.text}`).join('\n');
+    // Given again on its own: smaller models otherwise caption an earlier line.
+    const last = transcript.findLast((m) => m.who !== 'you')?.text;
     const r = await fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
             model: COACH_MODEL,
-            temperature: 0,
-            max_tokens: 600,
+            ...quickSettings(COACH_MODEL, { temperature: 0, maxTokens: 600 }),
             response_format: { type: 'json_schema', json_schema: { name: 'screen', strict: true, schema: schemaFor(ch.moods) } },
             messages: [
                 { role: 'system', content: coachPrompt({ scenario, assist, language, nativeLanguage }) },
-                { role: 'user', content: lines || '(nothing yet)' },
+                { role: 'user', content: `${lines || '(nothing yet)'}${last ? `\n\n${ch.name}'s last line, the only line to translate and romanize:\n${last}` : ''}` },
             ],
         }),
     });
@@ -130,6 +133,12 @@ const recapPrompt = ({ scenario, language, nativeLanguage, level, goals, tips })
 
 const bare = (t) => String(t || '').replace(/[\s.,!?~'"…·]/g, '');
 
+// A grammar example must not teach the learner's own mistake back to them.
+const correctExample = (example, fixes) => {
+    const fix = example && fixes.find((f) => bare(f.said) === bare(example.original));
+    return fix ? { ...example, original: fix.better } : example;
+};
+
 const recapCall = async ({ scenario, language, nativeLanguage, level, transcript, goals, tips }) => {
     const ch = characterFor(scenario.character);
     const lines = transcript.slice(-60).map((m) => `${m.who === 'you' ? 'Learner' : ch.name}: ${m.text}`).join('\n');
@@ -137,9 +146,8 @@ const recapCall = async ({ scenario, language, nativeLanguage, level, transcript
         method: 'POST',
         headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            model: COACH_MODEL,
-            temperature: 0.2,
-            max_tokens: 1200,
+            model: RECAP_MODEL,
+            ...quickSettings(RECAP_MODEL, { temperature: 0.2, maxTokens: 1200 }),
             response_format: { type: 'json_schema', json_schema: { name: 'recap', strict: true, schema: recapSchema } },
             messages: [
                 { role: 'system', content: recapPrompt({ scenario, language, nativeLanguage, level, goals, tips }).replace(/\n\n+/g, '\n') },
@@ -149,12 +157,13 @@ const recapCall = async ({ scenario, language, nativeLanguage, level, transcript
     });
     const out = await r.json();
     if (!r.ok) throw new Error(out?.error?.message || `HTTP ${r.status}`);
-    recordAiUsage('speakCoach', COACH_MODEL, out.usage);
+    recordAiUsage('speakCoach', RECAP_MODEL, out.usage);
     const parsed = JSON.parse(out.choices?.[0]?.message?.content || '{}');
+    // A "fix" that only moves spaces or punctuation is a transcription artifact.
+    const fixes = (parsed.fixes || []).filter((f) => bare(f.said) !== bare(f.better)).slice(0, 2);
     return {
-        grammar: (parsed.grammar || []).slice(0, 3).map((g) => ({ ...g, level: Math.min(5, Math.max(1, g.level || 2)) })),
-        // A "fix" that only moves spaces or punctuation is a transcription artifact.
-        fixes: (parsed.fixes || []).filter((f) => bare(f.said) !== bare(f.better)).slice(0, 2),
+        grammar: (parsed.grammar || []).slice(0, 3).map((g) => ({ ...g, example: correctExample(g.example, fixes), level: Math.min(5, Math.max(1, g.level || 2)) })),
+        fixes,
         best: parsed.best || null,
         well: (parsed.well || []).slice(0, 3),
         improve: (parsed.improve || []).slice(0, 3),
@@ -162,4 +171,4 @@ const recapCall = async ({ scenario, language, nativeLanguage, level, transcript
     };
 };
 
-module.exports = { coachTurn, coachPrompt, recapCall, COACH_MODEL };
+module.exports = { coachTurn, coachPrompt, recapCall, COACH_MODEL, RECAP_MODEL };

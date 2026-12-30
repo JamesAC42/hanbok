@@ -11,12 +11,13 @@ const { SCENARIOS, LEVELS, findScenario, publicScenario } = require('../speak/sc
 const { buildInstructions, toolsFor, characterFor, ASSISTS, defaultAssist, assistSwitchNote, nameOf } = require('../speak/prompt');
 const { allowanceFor, planFor, planTable, MAX_SESSION_SECONDS, MIN_START_SECONDS, BETA } = require('../speak/limits');
 const { coachTurn, recapCall } = require('../speak/coach');
+const { FAST_MODEL, quickSettings } = require('../llm/openaiModels');
 
 const OPENAI_URL = 'https://api.openai.com/v1/realtime/calls';
 const LIVE_URL = 'https://api.openai.com/v1/live/sessions';
 const LIVE_MODEL = process.env.SPEAK_LIVE_MODEL || 'gpt-live-1';
 const engineNow = () => (process.env.SPEAK_ENGINE === 'realtime' ? 'realtime' : 'live');
-const TRANSLATE_MODEL = process.env.SPEAK_TRANSLATE_MODEL || 'gpt-4.1';
+const TRANSLATE_MODEL = process.env.SPEAK_TRANSLATE_MODEL || FAST_MODEL;
 const hangupTimers = new Map();
 const NON_LATIN = new Set(['ko', 'ja', 'zh', 'zh-TW', 'ru', 'hi']);
 
@@ -317,8 +318,7 @@ const translate = async (req, res) => {
             headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({
                 model: TRANSLATE_MODEL,
-                temperature: 0,
-                max_tokens: 500,
+                ...quickSettings(TRANSLATE_MODEL, { temperature: 0, maxTokens: 500 }),
                 response_format: { type: 'json_object' },
                 messages: [
                     {
@@ -557,8 +557,7 @@ const lineNotesFor = async (db, s) => {
         headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
             model: TRANSLATE_MODEL,
-            temperature: 0,
-            max_tokens: 6000,
+            ...quickSettings(TRANSLATE_MODEL, { temperature: 0, maxTokens: 6000 }),
             response_format: { type: 'json_schema', json_schema: { name: 'lines', strict: true, schema } },
             messages: [
                 {
