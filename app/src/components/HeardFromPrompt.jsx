@@ -23,6 +23,12 @@ const OPTIONS = [
 ];
 const ASK_WITHIN_DAYS = 14;
 const DELAY_MS = 4000;
+// A breakdown is what they came for, and on a phone this card covers half of
+// it: let them read first, and never open over a word's details where those
+// are a sheet (analysis.module.scss sidebarColumn, 1200px).
+const READING_DELAY_MS = 45000;
+const RETRY_MS = 10000;
+const reading = () => window.matchMedia('(max-width: 1200px)').matches && !!document.querySelector('[data-word-open]');
 const storageKey = (userId) => `heardFromAsked:${userId}`;
 
 const alreadyAsked = (userId) => {
@@ -54,7 +60,13 @@ const HeardFromPrompt = () => {
         // The first-run plan is on screen (components/onboarding): ask later.
         if (onboardingBusy()) return;
 
-        const timer = setTimeout(() => { if (!onboardingBusy()) setState('asking'); }, DELAY_MS);
+        let timer;
+        const ask = () => {
+            if (onboardingBusy()) return;
+            if (reading()) timer = setTimeout(ask, RETRY_MS);
+            else setState('asking');
+        };
+        timer = setTimeout(ask, (pathname || '').startsWith('/sentence') ? READING_DELAY_MS : DELAY_MS);
         return () => clearTimeout(timer);
     }, [loading, user?.userId, user?.heardFrom, pathname, state]);
 
