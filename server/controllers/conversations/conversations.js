@@ -3,7 +3,7 @@ const { generateTutorResponse } = require('../../llm/tutorResponse');
 const { generateTutorResponseStream } = require('../../llm/tutorResponseStream');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { logTutorEvent } = require('../../lib/tutorEvents');
-const { TIER_LIMITS } = require('../../lib/tutorLimits');
+const { TIER_LIMITS, messageProblem } = require('../../lib/tutorLimits');
 const { shouldAskRating } = require('./tutorFeedback');
 const { resolveTutorLanguage } = require('../../lib/tutorLanguage');
 // The server picks the tutor model (TUTOR_MODEL flag); clients can't choose.
@@ -270,6 +270,12 @@ async function createConversation(req, res) {
     const userId = req.session.user ? req.session.user.userId : null;
     const db = getDb();
 
+    // A chat can be made without a first message, but not with one that's too long.
+    const problem = initialMessage ? messageProblem(initialMessage) : null;
+    if (problem) {
+      return res.status(400).json({ success: false, message: problem });
+    }
+
     // Check conversation rate limits
     const rateLimitCheck = await checkConversationRateLimits(req, db, !!sentenceId);
     if (!rateLimitCheck.hasQuota) {
@@ -470,6 +476,11 @@ async function addMessage(req, res) {
     // Validate role
     if (!['user', 'assistant'].includes(role)) {
       return res.status(400).json({ success: false, message: 'Invalid message role' });
+    }
+
+    const problem = messageProblem(content);
+    if (problem) {
+      return res.status(400).json({ success: false, message: problem });
     }
 
     // Get conversation and verify ownership
@@ -867,6 +878,12 @@ async function addMessageStream(req, res) {
     const { role, content, targetLanguage = 'ko', responseLanguage = 'en', isFirstMessage = false, parts = false } = req.body;
     const userId = req.session.user.userId;
     const db = getDb();
+
+    // Checked before the stream opens, so the page gets a plain error.
+    const problem = messageProblem(content);
+    if (problem) {
+      return res.status(400).json({ success: false, message: problem });
+    }
 
     // Set up SSE headers
     res.setHeader('Content-Type', 'text/event-stream');
