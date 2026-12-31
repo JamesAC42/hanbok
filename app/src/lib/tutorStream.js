@@ -1,3 +1,12 @@
+// The longest message a chat takes. The server has the same limit
+// (MAX_MESSAGE in server/lib/tutorLimits.js) and has the last word.
+export const MAX_MESSAGE = 4000;
+
+// What to say about a message that is too long, or '' when it fits.
+export const tooLong = (text) => (text.length > MAX_MESSAGE
+    ? `That's ${text.length.toLocaleString('en-US')} characters, and Horang can read up to ${MAX_MESSAGE.toLocaleString('en-US')} at a time. Send a shorter part.`
+    : '');
+
 // Reads a Tutor reply as it is written, from the server-sent events of
 // POST /api/conversations/:id/messages/stream. onText gets the whole reply
 // so far after every chunk (the server sends only the new text each time). Resolves with the finished reply

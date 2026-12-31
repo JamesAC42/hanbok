@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { track } from '@/lib/analytics';
 import { tutorEvent } from '@/lib/tutorEvents';
 import { forgetTutorSentence, holdTutorSentence, peekTutorSentence, releaseTutorSentence } from '@/lib/tutorSentence';
-import { streamTutorReply } from '@/lib/tutorStream';
+import { streamTutorReply, tooLong } from '@/lib/tutorStream';
 import { claimTutorTry, hasTutorTry } from '@/lib/tutorTry';
 
 const getJson = async (url) => {
@@ -169,6 +169,11 @@ export default function useTutorChat({ user, t }) {
         if (block) {
             tutorEvent('limit_hit', { reason: block.reason }, current?.conversationId || null);
             setNotice(block.text);
+            return false;
+        }
+        const long = tooLong(content);
+        if (long) {
+            setNotice(long);
             return false;
         }
         const mine = view.current;
