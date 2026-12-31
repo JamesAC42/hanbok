@@ -46,6 +46,10 @@ const withUtm = (url, slug, medium = 'card', campaign = 'kdrama_wb') => {
         u.searchParams.set('utm_medium', medium);
         u.searchParams.set('utm_campaign', campaign);
         u.searchParams.set('utm_content', slug);
+        // Gumroad's sale ping leaves out utm_* tags; these plain ones say which
+        // sales came from this card (server/services/gumroadSales.js).
+        u.searchParams.set('hb_from', 'hanbok');
+        u.searchParams.set('hb_page', slug);
         return u.toString();
     } catch {
         return url;

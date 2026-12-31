@@ -71,6 +71,7 @@ test('the email names the price, the end date, the later price and links with ut
     assert.match(mail.text, /\$42/);
     assert.match(mail.text, /^Hi Mina,/);
     assert.ok(mail.text.includes(`${URL_SET}?utm_source=email&utm_medium=lifecycle&utm_campaign=workbookSale`));
+    assert.ok(mail.text.includes('&utm_campaign=workbookSale&hb_from=email'));
     assert.ok(mail.headers['List-Unsubscribe']);
     assert.doesNotMatch(mail.text, /\u2014/);
 });

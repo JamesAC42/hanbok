@@ -154,6 +154,47 @@ test('summary: test pings and $0 rows are not sales; sources, card pages and mon
     assert.equal(JSON.stringify(s).includes('buyer@example.com'), false);
 });
 
+// The first real sale (Dec 31): referred by the site, no url_params, and one $0
+// ping for each PDF in the set.
+const untagged = (o = {}) => {
+    const p = new URLSearchParams(body(o));
+    for (const k of [...p.keys()]) if (k.startsWith('url_params')) p.delete(k);
+    return p.toString();
+};
+
+test('a sale with no tags but referred by the site is a card sale; bundle rows are not sample downloads', () => {
+    const rec = (raw) => recordFromPing(parseForm(raw), NOW);
+    const link = (slug) => `https://hanbokmaster.gumroad.com/l/${slug}`;
+    const docs = [
+        rec(untagged({ sale_id: 's', price: '1080', product_permalink: link('kdrama-korean-set'), referrer: 'https://hanbokstudy.com/' })),
+        ...['kdrama-workbook', 'hangul-writing-pack', 'kdrama-flashcards', 'korean-wall-charts']
+            .map((slug) => rec(untagged({ sale_id: slug, price: '0', product_permalink: link(slug) }))),
+        rec(untagged({ sale_id: 'free', price: '0', product_permalink: link('kdrama-korean-sample') })),
+    ];
+    const s = summarize(docs, NOW);
+    assert.equal(s.sales.total, 1);
+    assert.equal(s.zeroPriceRows, 5);
+    assert.equal(s.sampleDownloads, 1);
+    assert.deepEqual(s.bySource30d, { hanbok: { sales: 1, grossCents: 1080 } });
+    assert.equal(s.cardSales.total, 1);
+    assert.deepEqual(docs[0].paramNames, []);
+});
+
+test('plain hb_ tags name the source and page, in any form Gumroad sends url_params', () => {
+    const tags = { hb_from: 'email', hb_page: 'oppa' };
+    const forms = [
+        new URLSearchParams({ 'url_params[hb_from]': 'email', 'url_params[hb_page]': 'oppa' }).toString(),
+        new URLSearchParams({ url_params: JSON.stringify(tags) }).toString(),
+        new URLSearchParams({ url_params: "{'hb_from' : 'email', 'hb_page' : 'oppa'}" }).toString(),
+    ];
+    for (const form of forms) {
+        const r = recordFromPing(parseForm(`${untagged({ referrer: '' })}&${form}`), NOW);
+        assert.deepEqual([r.source, r.content, r.paramNames], ['email', 'oppa', ['hb_from', 'hb_page']], form);
+        assert.equal(summarize([r], NOW).bySource30d.email.sales, 1);
+    }
+    assert.deepEqual(parseForm('url_params=garbage').urlParams, {});
+});
+
 test('summary before any ping says so', () => {
     const s = summarize([], NOW);
     assert.equal(s.sales.total, 0);
