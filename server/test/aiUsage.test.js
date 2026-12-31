@@ -153,3 +153,10 @@ test('every feature name the code records has a label', () => {
     assert.ok(used.has('breakdown') && used.has('speakCoach'));
     for (const name of used) assert.ok(FEATURES[name], `${name} needs a label in controllers/admin/aiCosts.js`);
 });
+
+test("breakdowns don't pay to be saved in Google's cache, and older models keep their request as it was", () => {
+    const { cacheSettings } = require('../llm/gemini');
+    assert.deepEqual(cacheSettings('gemini-4-helium'), { cacheControl: { mode: 'off' } });
+    assert.deepEqual(cacheSettings('gemini-helium'), { cacheControl: { mode: 'off' } });
+    for (const model of ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest']) assert.deepEqual(cacheSettings(model), {});
+});

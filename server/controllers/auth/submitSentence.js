@@ -255,6 +255,9 @@ const incrementRateLimitsAndCheckNotifications = async (identifier, identifierTy
 const submitSentence = async (req, res) => {
 
     let { text, originalLanguage = 'ko', translationLanguage = 'en', translate = false, translationContext = '' } = req.body;
+    // A photo added on the Translate tab is read as a photo, not sent to the
+    // translator as text: one cost 500,000 tokens that way, and failed.
+    if (isBase64Image(text)) translate = false;
 
     const userId = req.session.user ? req.session.user.userId : null;
     const db = getDb();
@@ -287,6 +290,19 @@ const submitSentence = async (req, res) => {
     }
 
     if (translate === true) {
+        // Checked before the translator is paid to read it
+        if (typeof text !== 'string' || text.length > 200) {
+            return res.json({
+                message: {
+                    isValid: false,
+                    error: {
+                        type: "validation",
+                        message: "Text must be between 1 and 200 characters"
+                    }
+                }
+            });
+        }
+
         // Validate translation context
         if (typeof translationContext !== 'string') {
             return res.json({
@@ -490,7 +506,7 @@ const submitSentence = async (req, res) => {
 
     } else {
 
-        if (!text || text.length > 200) {
+        if (!text || typeof text !== 'string' || text.length > 200) {
             return res.json({
                 message: {
                     isValid: false,

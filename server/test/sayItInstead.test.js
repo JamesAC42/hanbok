@@ -80,6 +80,20 @@ test('"How do I say" text that is already Korean is broken down as it is', async
     assert.deepEqual(prompts.map((p) => p.provider), ['geminiAnalysis']);
 });
 
+test('a photo added on the Translate tab is read as a photo, never sent to the translator', async () => {
+    const sent = await submit({ text: `data:image/jpeg;base64,${'A'.repeat(5000)}`, translate: true });
+    assert.equal(sent.message.error.message, 'Please log in to submit a sentence.');
+    assert.equal(prompts.length, 0);
+});
+
+test('text over 200 characters is refused before the translator is paid to read it', async () => {
+    for (const text of ['I miss you. '.repeat(20), ['I miss you', 'x'.repeat(9999)]]) {
+        const sent = await submit({ text, translate: true });
+        assert.equal(sent.message.error.type, 'validation');
+    }
+    assert.equal(prompts.length, 0);
+});
+
 test('a model failure never shows its raw error text', async () => {
     answers = [{ isValid: false, error: { type: 'processing_error', message: 'Error processing translation: [GoogleGenerativeAI Error]' } }];
     const sent = await submit({ text: 'I miss you', translate: true });

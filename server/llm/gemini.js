@@ -46,6 +46,12 @@ const LYRIC_ANALYSIS_THINKING = process.env.GEMINI_LYRIC_ANALYSIS_THINKING
 const analysisModel = genAI.getGenerativeModel({ model: ANALYSIS_MODEL });
 const lyricAnalysisModel = genAI.getGenerativeModel({ model: LYRIC_ANALYSIS_MODEL });
 
+// From 2027-01-12 Google charges Gemini 4 requests over 4,096 tokens 25% more
+// input for saving them to its cache. Ours are about 6,060 tokens but share only
+// the first ~3,000, too few to ever be read back (0 of the first 83 live
+// breakdowns were), so saving them is switched off.
+const cacheSettings = (model) => (/^gemini-(4|helium)/.test(model) ? { cacheControl: { mode: 'off' } } : {});
+
 const buildAnalysisRequest = (text, thinking = ANALYSIS_THINKING) => {
     const schemaInfo = getAnalysisSchema(text);
     const generationConfig = {
@@ -96,9 +102,10 @@ const generateAnalysisText = async (request, onText, model = analysisModel, note
 };
 
 const prompt_gemini_analysis = async (text, { onText, lyric = false, feature = 'breakdown' } = {}) => {
+    const model = lyric ? LYRIC_ANALYSIS_MODEL : ANALYSIS_MODEL;
     const { request, mapPaths } = buildAnalysisRequest(text, lyric ? LYRIC_ANALYSIS_THINKING : ANALYSIS_THINKING);
-    const raw = await generateAnalysisText(request, onText, lyric ? lyricAnalysisModel : analysisModel,
-        (usage) => recordAiUsage(feature, lyric ? LYRIC_ANALYSIS_MODEL : ANALYSIS_MODEL, usage));
+    const raw = await generateAnalysisText({ ...request, ...cacheSettings(model) }, onText, lyric ? lyricAnalysisModel : analysisModel,
+        (usage) => recordAiUsage(feature, model, usage));
 
     let parsed;
     try {
@@ -115,4 +122,4 @@ const prompt_gemini_analysis = async (text, { onText, lyric = false, feature = '
 
 const prompt_gemini_lyric_analysis = (text) => prompt_gemini_analysis(text, { lyric: true, feature: 'lyrics' });
 
-module.exports = {gemini, prompt_gemini, prompt_gemini_analysis, prompt_gemini_lyric_analysis, buildAnalysisRequest, ANALYSIS_MODEL, LYRIC_ANALYSIS_MODEL, ANALYSIS_TIMEOUT_MS}
+module.exports = {gemini, prompt_gemini, prompt_gemini_analysis, prompt_gemini_lyric_analysis, buildAnalysisRequest, cacheSettings, ANALYSIS_MODEL, LYRIC_ANALYSIS_MODEL, ANALYSIS_TIMEOUT_MS}
