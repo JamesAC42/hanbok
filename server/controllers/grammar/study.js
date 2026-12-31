@@ -138,6 +138,8 @@ const startPractice = async (req, res) => {
                 item: toClientItem(item),
             }));
         }
+        // Points are saved, so an empty page would wrongly say to go and save one.
+        if (!questions.length) throw new Error('no usable questions');
         res.json({ success: true, questions: questions.slice(0, count), allowance });
     } catch (error) {
         console.error('Error starting grammar practice:', error);
