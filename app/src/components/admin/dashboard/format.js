@@ -131,6 +131,7 @@ export const EVENTS = {
     review_done: 'Finished a review session',
     signup: 'Signed up',
     pricing_view: 'Opened pricing',
+    pricing_viewer: 'Opened pricing (by account)',
     checkout_start: 'Started checkout',
     purchase: 'Paid',
     feedback_sent: 'Sent feedback',
