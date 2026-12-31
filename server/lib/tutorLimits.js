@@ -10,4 +10,18 @@ const TIER_LIMITS = {
   2: { maxUserMessages: 50, maxConversationsPerSentence: Infinity, monthlyConversations: 200 } // Plus
 };
 
-module.exports = { TIER_LIMITS };
+// The longest message a chat takes. The last 10 messages are sent to the model
+// again with each question, so one huge paste would be paid for several times.
+// The page says the same limit: MAX_MESSAGE in app/src/lib/tutorStream.js.
+const MAX_MESSAGE = 4000;
+
+// Why a message can't be sent, or null when it's fine.
+function messageProblem(content) {
+  if (typeof content !== 'string' || !content.trim()) return 'Write a question first.';
+  if (content.length > MAX_MESSAGE) {
+    return `That's ${content.length.toLocaleString('en-US')} characters, and Horang can read up to ${MAX_MESSAGE.toLocaleString('en-US')} at a time. Send a shorter part.`;
+  }
+  return null;
+}
+
+module.exports = { TIER_LIMITS, MAX_MESSAGE, messageProblem };
