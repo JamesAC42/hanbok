@@ -1014,7 +1014,7 @@ const printablesFrom = (printables, trafficWeek, trafficMonth, { now = new Date(
         return {
             cardViews: views,
             cardClicks: clicks,
-            // Free sample link under the strip's button (downloads = zeroPriceRows).
+            // Free sample link under the strip's button (downloads = sampleDownloads).
             sampleClicks: totals ? totals.sampleClicks : eventCount(traffic, CARD_EVENTS.sampleClicks),
             cardSales,
             clickRate: views ? Math.round((clicks || 0) / views * 1000) / 10 : null,

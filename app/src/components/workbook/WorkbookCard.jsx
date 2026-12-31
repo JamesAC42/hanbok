@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { track } from '@/lib/analytics';
+import { viaSource } from '@/lib/viaSource';
 import styles from './WorkbookCard.module.scss';
 import { usePlayStoreApp } from '@/lib/pwa';
 
@@ -39,6 +40,10 @@ const left = (end, now) => {
 // Umami event data can't split by device, so the card says which it is.
 const device = () => (typeof window !== 'undefined' && window.matchMedia?.('(max-width: 767px)').matches ? 'phone' : 'desktop');
 
+// How this visitor reached the site (ad, google, social...), so a sale can be
+// traced back to an ad or a search.
+const via = () => viaSource(window.location.search, document.referrer, window.location.hostname);
+
 const withUtm = (url, slug, medium = 'card', campaign = 'kdrama_wb') => {
     try {
         const u = new URL(url);
@@ -46,6 +51,10 @@ const withUtm = (url, slug, medium = 'card', campaign = 'kdrama_wb') => {
         u.searchParams.set('utm_medium', medium);
         u.searchParams.set('utm_campaign', campaign);
         u.searchParams.set('utm_content', slug);
+        // Gumroad's sale ping leaves out utm_* tags; these plain ones say which
+        // sales came from this card (server/services/gumroadSales.js).
+        u.searchParams.set('hb_from', 'hanbok');
+        u.searchParams.set('hb_page', slug);
         return u.toString();
     } catch {
         return url;
@@ -85,7 +94,7 @@ export default function WorkbookCard({ page, slug }) {
         const io = new IntersectionObserver(([entry]) => {
             if (entry.isIntersecting && !seen.current) {
                 seen.current = true;
-                track('workbook_card_view', { page, slug, sale: onSale ? 1 : 0, device: device(), spot: 'body' });
+                track('workbook_card_view', { page, slug, sale: onSale ? 1 : 0, device: device(), spot: 'body', via: via() });
                 io.disconnect();
             }
         }, { threshold: 0.5 });
@@ -99,11 +108,11 @@ export default function WorkbookCard({ page, slug }) {
     const t = onSale ? left(end, now) : null;
     const href = withUtm(config.url, slug);
     const off = Math.round((1 - LAUNCH / SEPARATELY) * 100);
-    const click = () => track('workbook_card_click', { page, slug, sale: onSale ? 1 : 0, device: device(), spot: 'body' });
+    const click = () => track('workbook_card_click', { page, slug, sale: onSale ? 1 : 0, device: device(), spot: 'body', via: via() });
     // Free sample (WORKBOOK_SAMPLE_URL): a no-cost first step for visitors
     // not ready to pay. Its last page links to the set.
     const sampleHref = config.sampleUrl ? withUtm(config.sampleUrl, slug, 'site', 'wb_sample') : null;
-    const sampleClick = () => track('workbook_sample_click', { page, slug, device: device(), spot: 'body' });
+    const sampleClick = () => track('workbook_sample_click', { page, slug, device: device(), spot: 'body', via: via() });
 
     return (
         <aside ref={ref} className={styles.card} aria-label="Printable workbook">

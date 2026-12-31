@@ -196,6 +196,9 @@ const withUtm = (path, campaign) => {
     url.searchParams.set('utm_source', 'email');
     url.searchParams.set('utm_medium', 'lifecycle');
     url.searchParams.set('utm_campaign', campaign);
+    // Gumroad's sale ping leaves out utm_* tags; this plain one gets through
+    // (services/gumroadSales.js).
+    if (/(^|\.)gumroad\.com$/.test(url.hostname)) url.searchParams.set('hb_from', 'email');
     return url.toString();
 };
 

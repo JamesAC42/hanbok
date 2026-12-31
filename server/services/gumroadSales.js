@@ -4,8 +4,10 @@
 // nobody has to refresh the Gumroad dashboard.
 //
 // What we keep is deliberately small: sale id, product, price, Gumroad's fee,
-// country, whether it came through Gumroad Discover, and the utm_* tags from the
-// product link (the site's sale card adds utm_source=hanbok&utm_content=<page>).
+// country, whether it came through Gumroad Discover, and the tags from the
+// product link. Gumroad keeps utm_* tags for its own Links page and left them out
+// of the first real ping, so our links also carry plain ones: hb_from (hanbok =
+// the site's sale card, email = the workbook email) and hb_page (the word page).
 // Buyer names, emails, purchaser ids, card details and custom fields are
 // dropped before anything is written.
 //
@@ -86,6 +88,17 @@ const hostOf = (url) => {
     }
 };
 
+// url_params sent as one text value: JSON, or the {'a' : 'b'} form in Gumroad's docs.
+const parseParamText = (text) => {
+    for (const t of [text, text.replace(/'/g, '"').replace(/=>/g, ':')]) {
+        try {
+            const o = JSON.parse(t);
+            if (o && typeof o === 'object' && !Array.isArray(o)) return o;
+        } catch { /* not this form */ }
+    }
+    return {};
+};
+
 // Form fields -> plain object; url_params[utm_source]=x becomes urlParams.utm_source.
 const parseForm = (raw) => {
     const fields = {};
@@ -93,6 +106,7 @@ const parseForm = (raw) => {
     for (const [k, v] of new URLSearchParams(Buffer.isBuffer(raw) ? raw.toString('utf8') : String(raw || ''))) {
         const m = k.match(/^url_params\[(.+)\]$/);
         if (m) urlParams[m[1]] = v;
+        else if (k === 'url_params') Object.assign(urlParams, parseParamText(v));
         else fields[k] = v;
     }
     return { fields, urlParams };
@@ -106,7 +120,8 @@ const recordFromPing = ({ fields, urlParams = {} }, now = new Date()) => {
     const kind = fields.resource_name || 'sale';
     if (!saleId || !KINDS.includes(kind)) return null;
     const at = new Date(fields.sale_timestamp || now);
-    const utm = (k) => short(urlParams[`utm_${k}`], 60);
+    const param = (k) => short(urlParams[k], 60);
+    const utm = (k) => param(`utm_${k}`);
     return {
         _id: `${saleId}:${kind}`,
         saleId,
@@ -122,10 +137,12 @@ const recordFromPing = ({ fields, urlParams = {} }, now = new Date()) => {
         discover: bool(fields.discover_fee_charged),
         country: short(fields.ip_country, 60),
         offerCode: short(fields.offer_code, 40),
-        source: utm('source'),
+        source: param('hb_from') || utm('source'),
         medium: utm('medium'),
         campaign: utm('campaign'),
-        content: utm('content'),
+        content: param('hb_page') || utm('content'),
+        // Names only: shows which link tags Gumroad passes on.
+        paramNames: Object.keys(urlParams).slice(0, 12).map((k) => k.slice(0, 40)),
         referrerHost: hostOf(fields.referrer),
         receivedAt: now,
     };
@@ -148,11 +165,19 @@ const tally = (rows, keyOf) => {
     return out;
 };
 
+// The site only links to Gumroad from the sale card, so a sale referred by
+// hanbokstudy.com with no tag came from the card too.
+const SITE_HOST = 'hanbokstudy.com';
+const sourceOf = (d) => d.source || (d.discover ? 'gumroad_discover' : null)
+    || (d.referrerHost === SITE_HOST ? 'hanbok' : d.referrerHost);
+const isSample = (d) => /(^|\/)kdrama-korean-sample$/.test(d.product || '');
+
 const summarize = (docs, now = new Date()) => {
     const real = docs.filter((d) => !d.test);
     const refundIds = new Set(real.filter((d) => d.kind === 'refund').map((d) => d.saleId));
-    // A paid sale has a price. $0 rows (a 100% code, or an item inside a bundle
-    // if Gumroad pings those) are counted apart so they never inflate sales.
+    // A paid sale has a price (it includes any tip). $0 rows are counted apart so
+    // they never inflate sales: Gumroad pings each of the set's four PDFs as its
+    // own $0 row, and a free sample download is a $0 row for the sample.
     const all = real.filter((d) => d.kind === 'sale');
     const sales = all.filter((d) => (d.priceCents || 0) > 0);
     const within = (rows, days) => rows.filter((d) => now - new Date(d.at) < days * DAY);
@@ -160,21 +185,22 @@ const summarize = (docs, now = new Date()) => {
         grossCents: rows.reduce((s, r) => s + (r.priceCents || 0), 0),
         gumroadFeeCents: rows.reduce((s, r) => s + (r.feeCents || 0), 0),
     });
-    const fromCard = sales.filter((d) => d.source === 'hanbok');
+    const fromCard = sales.filter((d) => sourceOf(d) === 'hanbok');
     const last30 = within(sales, 30);
     const latest = (dates) => dates.reduce((m, d) => (d && (!m || new Date(d) > m) ? new Date(d) : m), null);
     return {
         sales: { total: sales.length, '1d': within(sales, 1).length, '7d': within(sales, 7).length, '30d': last30.length },
         zeroPriceRows: all.length - sales.length,
+        sampleDownloads: all.filter(isSample).length,
         refunds: { total: refundIds.size, refundedSales: sales.filter((d) => d.refunded || refundIds.has(d.saleId)).length },
         disputes: real.filter((d) => d.kind === 'dispute').length,
         money: { total: money(sales), '7d': money(within(sales, 7)), '30d': money(last30) },
         byProduct: tally(sales, (d) => d.product),
-        // Where buyers came from, last 30 days: utm_source on the Gumroad link
-        // (hanbok = our sale card; discord, x, reddit from posts), then Gumroad
-        // Discover, then the referring site.
-        bySource30d: tally(last30, (d) => d.source || (d.discover ? 'gumroad_discover' : d.referrerHost)),
-        // Sales from the site's sale card, and which page the click came from (utm_content).
+        // Where buyers came from, last 30 days: the link's hb_from or utm_source
+        // (hanbok = our sale card, email = the workbook email; discord, x, reddit
+        // from posts), then Gumroad Discover, then the referring site.
+        bySource30d: tally(last30, sourceOf),
+        // Sales from the site's sale card, and which page the click came from (hb_page).
         cardSales: { total: fromCard.length, '7d': within(fromCard, 7).length, '30d': within(fromCard, 30).length },
         cardPages30d: tally(within(fromCard, 30), (d) => d.content),
         byCountry30d: tally(last30, (d) => d.country),
