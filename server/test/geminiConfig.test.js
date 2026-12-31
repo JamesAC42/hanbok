@@ -40,9 +40,11 @@ const captureRequests = (t, replies = ['{"ok":true}']) => {
 
 const schema = { type: 'object', properties: { ok: { type: 'boolean' } }, required: ['ok'] };
 
-for (const [name, options, model] of [
-    ['grammar catalog and quizzes', {}, grammar.GRAMMAR_MODEL],
-    ['lessons', { model: grammar.LESSON_MODEL, timeoutMs: 60000 }, grammar.LESSON_MODEL]
+// Grammar questions must cap their thinking: Gemini 4 left to itself spends the
+// whole answer on it and writes no questions.
+for (const [name, options, model, thinkingSettings] of [
+    ['grammar catalog and quizzes', {}, grammar.GRAMMAR_MODEL, { thinkingConfig: { thinkingLevel: 'low' } }],
+    ['lessons', { model: grammar.LESSON_MODEL, timeoutMs: 60000 }, grammar.LESSON_MODEL, {}]
 ]) {
     test(`${name} omit deprecated settings and preserve structured output`, async (t) => {
         const calls = captureRequests(t);
@@ -52,7 +54,7 @@ for (const [name, options, model] of [
         assert.deepEqual(calls[0].body.contents, [{ role: 'user', parts: [{ text: 'test prompt' }] }]);
         assertCompatible(calls[0].body.generationConfig);
         assert.deepEqual(calls[0].body.generationConfig, {
-            responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 6000
+            responseMimeType: 'application/json', responseJsonSchema: schema, maxOutputTokens: 6000, ...thinkingSettings
         });
     });
 }

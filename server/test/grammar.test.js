@@ -74,3 +74,37 @@ test('free accounts get the small allowance, paid ones none', () => {
     assert.strictEqual(limitsFor(0).saves, 20);
     assert.strictEqual(limitsFor(1).quizQuestionsPerDay, Infinity);
 });
+
+test('a point whose questions keep failing is not paid for again until later, unless the learner is waiting', async (t) => {
+    const llm = require('../grammar/llm');
+    const { ensureBank } = require('../grammar/quiz');
+    const original = llm.callJson;
+    t.after(() => llm.setCaller(original));
+    t.mock.method(console, 'error', () => {});
+    let calls = 0;
+    let answer = () => { throw new Error('cut off'); };
+    llm.setCaller(async () => { calls += 1; return answer(); });
+    const stored = [];
+    const db = { collection: (name) => ({
+        countDocuments: async () => stored.length,
+        insertMany: async (rows) => { stored.push(...rows); },
+        find: () => ({ sort: () => ({ limit: () => ({ toArray: async () => (name === 'words' ? WORDS : []) }) }) }),
+    }) };
+    const saved = { userId: 7, grammarId: 3, language: 'ko', uiLanguage: 'en' };
+    const entry = { form: '-(으)니까', name: 'because' };
+    const settle = () => new Promise((resolve) => setImmediate(resolve));
+
+    await ensureBank(db, saved, entry, { wait: false });
+    await settle();
+    await ensureBank(db, saved, entry, { wait: false });
+    await settle();
+    assert.equal(calls, 1);
+
+    // Opening practice always tries, and a good batch clears the pause.
+    answer = () => ({ items: [{ type: 'build', sentence: '비가 오니까 집에 가요.', translation: "It's raining, so let's go home.", options: [], explanation: 'x', word_ids: [3] }] });
+    assert.equal(await ensureBank(db, saved, entry), 1);
+    assert.equal(calls, 2);
+    await ensureBank(db, saved, entry, { wait: false });
+    await settle();
+    assert.equal(calls, 3);
+});

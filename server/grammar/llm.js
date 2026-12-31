@@ -2,9 +2,14 @@ require('dotenv').config();
 const { GoogleGenerativeAI } = require('@google/generative-ai');
 const { recordAiUsage } = require('../lib/aiUsage');
 
-// Grammar practice runs on the same Flash-Lite model as sentence analysis:
-// fast and cheap, and every response is checked in code before it's stored.
+// Grammar practice runs on the same model as sentence analysis, and every
+// response is checked in code before it's stored.
 const GRAMMAR_MODEL = process.env.GEMINI_GRAMMAR_MODEL || process.env.GEMINI_ANALYSIS_MODEL || 'gemini-3.5-flash-lite';
+// Gemini 4 thinks for as long as it is let: with no level set it spent all of
+// MAX_OUTPUT_TOKENS thinking and wrote no questions (5 cents, twice). At "low"
+// it writes 8 good ones in about 5 s for 1 cent. Flash-Lite doesn't think.
+const GRAMMAR_THINKING = process.env.GEMINI_GRAMMAR_THINKING
+    || (GRAMMAR_MODEL.includes('lite') ? 'default' : 'low');
 const TIMEOUT_MS = 45000;
 const MAX_OUTPUT_TOKENS = 6000;
 
@@ -31,6 +36,8 @@ const callJson = async (prompt, schema, { attempts = 2, timeoutMs = TIMEOUT_MS, 
                     responseMimeType: 'application/json',
                     responseJsonSchema: schema,
                     maxOutputTokens: MAX_OUTPUT_TOKENS,
+                    ...(model === GRAMMAR_MODEL && GRAMMAR_THINKING !== 'default'
+                        && { thinkingConfig: { thinkingLevel: GRAMMAR_THINKING } }),
                 },
             }, { timeout: timeoutMs });
             recordAiUsage(feature, model, result.response.usageMetadata);
@@ -46,4 +53,4 @@ const callJson = async (prompt, schema, { attempts = 2, timeoutMs = TIMEOUT_MS, 
 // Tests swap the model call out.
 const setCaller = (fn) => { module.exports.callJson = fn; };
 
-module.exports = { callJson, setCaller, GRAMMAR_MODEL, LESSON_MODEL };
+module.exports = { callJson, setCaller, GRAMMAR_MODEL, GRAMMAR_THINKING, LESSON_MODEL };

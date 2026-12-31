@@ -194,6 +194,10 @@ const generateBatch = async (db, saved, entry) => {
 };
 
 const pending = new Map();
+// When a batch came back with nothing usable. Review and every answer ask for
+// a refill, so without a pause a point that keeps failing is paid for each time.
+const emptyAt = new Map();
+const RETRY_AFTER_MS = 60 * 60 * 1000;
 
 // Makes sure a point has unused questions. Returns once some exist when the
 // bank is empty; otherwise refills in the background.
@@ -203,11 +207,17 @@ const ensureBank = async (db, saved, entry, { wait = true } = {}) => {
     if (unused >= LOW_WATER) return unused;
 
     const key = `${saved.userId}:${saved.grammarId}`;
+    // A learner who opened practice is waiting, so they always get a try.
+    if (!wait && Date.now() - (emptyAt.get(key) || 0) < RETRY_AFTER_MS) return unused;
     if (!pending.has(key)) {
         pending.set(key, generateBatch(db, saved, entry)
             .catch((error) => {
                 console.error(`[grammar] question batch failed for ${key}:`, error.message);
                 return 0;
+            })
+            .then((made) => {
+                if (made) emptyAt.delete(key); else emptyAt.set(key, Date.now());
+                return made;
             })
             .finally(() => pending.delete(key)));
     }
