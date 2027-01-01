@@ -2,7 +2,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { speakEvent } from '@/lib/speakEvents';
 import { composeEvent } from '@/lib/composeEvents';
-import { useComposeNew } from '@/lib/composeNew';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/contexts/AuthContext';
@@ -587,7 +586,6 @@ const ComposeTry = ({ stats, language, top = false, daily = false, onHide }) => 
     const art = language === 'ja' ? 'ja' : 'ko';
     const starter = daily ? stats.next : stats.starter;
     const a = stats.allowance;
-    const isNew = useComposeNew();
     const [text, setText] = useState('');
     const [showWords, setShowWords] = useState(false);
     const [wrongLetters, setWrongLetters] = useState(false);
@@ -621,7 +619,7 @@ const ComposeTry = ({ stats, language, top = false, daily = false, onHide }) => 
                 {top && onHide && (
                     <button type="button" className={styles.tryHide} onClick={() => { composeEvent('try_hide', { where }); onHide(); }}>Not now</button>
                 )}
-                {daily ? <span className={styles.composePromoTag}>Today</span> : isNew && <span className={styles.composePromoTag}>New</span>}
+                {daily && <span className={styles.composePromoTag}>Today</span>}
                 <h2 id="compose-try-heading" className={styles.cardTitle}>{daily ? `Today's sentence to write in ${name}` : `Can you write this in ${name}?`}</h2>
                 <p className={styles.trySentence}>{starter.native}</p>
                 <div className={styles.tryRow}>
@@ -680,14 +678,12 @@ const ComposePromo = ({ stats, language }) => {
     const name = languageLabel(language);
     const art = language === 'ja' ? 'ja' : 'ko';
     const a = stats.allowance;
-    const isNew = useComposeNew();
     const seenRef = useSeen(() => composeEvent('promo_view', { where: 'home_promo' }));
     return (
         <section ref={seenRef} className={`${styles.card} ${styles.composePromo}`} aria-labelledby="compose-promo-heading">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={styles.composePromoArt} src={`/images/compose/${art}-phone.webp`} alt="" />
             <div className={styles.composePromoText}>
-                {isNew && <span className={styles.composePromoTag}>New</span>}
                 <h2 id="compose-promo-heading" className={styles.cardTitle}>Write {name} and get it graded</h2>
                 <p>
                     You get a sentence in your own language and write it in {name}. A few seconds later you see what was right, what to fix and why.

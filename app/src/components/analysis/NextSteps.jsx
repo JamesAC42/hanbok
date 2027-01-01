@@ -15,7 +15,6 @@ import { Fa6SolidParagraph } from '@/components/icons/Paragraph';
 import { markStage } from '@/lib/todayLoop';
 import { speakEvent } from '@/lib/speakEvents';
 import { composeEvent } from '@/lib/composeEvents';
-import { useComposeNew } from '@/lib/composeNew';
 import { MaterialSymbolsEditNoteRounded } from '@/components/icons/EditNote';
 import TrialCard from '@/components/analysis/TrialCard';
 import InviteCard from '@/components/analysis/InviteCard';
@@ -174,7 +173,6 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
     // Refetch after saving words, since new cards change today's count.
     const cardsToday = useCardsToday(!!user && !addingAll, savedCount);
     const [toast, setToast] = useState(null);
-    const composeNew = useComposeNew();
 
     useEffect(() => {
         if (!toast) return;
@@ -225,7 +223,7 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
             <Link href="/compose?from=analysis" className={`${styles.alt} ${styles.altCompose}`} onClick={() => composeEvent('promo_click', { where: 'analysis' })}>
                 <span className={`${styles.altIcon} ${styles.altIconCompose}`}><MaterialSymbolsEditNoteRounded /></span>
                 <span>
-                    <b>Now write one yourself{composeNew && <i className={styles.altNew}>New</i>}</b>
+                    <b>Now write one yourself</b>
                     <small>Compose gives you a sentence to translate, grades what you write and shows each fix.</small>
                 </span>
             </Link>

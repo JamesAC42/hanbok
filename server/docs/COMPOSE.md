@@ -42,7 +42,7 @@ The Compose tab on `/admin` reads `GET /api/admin/stats/compose` (`controllers/a
 
 On its first day the only link was the sidebar item, and one person opened the page. The entry points now, each logging `promo_click` with `meta.where` (and `promo_view` where it is not always on screen):
 
-- `sidebar` / `sidebar_new`: the sidebar item. The "New" tag there, on the link after a breakdown and on the home card ends on the date in `app/src/lib/composeNew.js`.
+- `sidebar`: the sidebar item. Until January 1, 2027 it carried a "New" tag, and clicks on it then were logged as `sidebar_new`.
 - `analysis`: a link in the next steps after every breakdown (`components/analysis/NextSteps.jsx`).
 - `home_promo`: a card with the Compose painting on Home for signed-in people who have never answered a sentence (`tried` in `GET /api/compose`). While it shows, Speak drops to its small card. On phones it sits under the analyze box.
 - `home_try`: the same Home card with a sentence to write on it, shown instead of `home_promo` when there is a starter sentence for the language (see below). `promo_click` here means an answer was sent. It also logs `try_focus` (first tap into the box) and `try_hint` ("Show me the words").
