@@ -12,12 +12,14 @@
 
 </div>
 
+<p align="center">
 <a href="https://hanbokstudy.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./docs/readme/breakdown-dark.webp">
     <img src="./docs/readme/breakdown-light.webp" alt="A Korean sentence in Hanbok, split into words with their meanings. The verb 봤어요 is open, showing how it is built from 보다.">
   </picture>
 </a>
+</p>
 
 Hanbok (hanbokstudy.com) is a language learning app that breaks down Korean, Japanese and Chinese sentences word by word, with grammar, translation, audio and flashcards.
 
@@ -178,12 +180,12 @@ Open [localhost:3000](http://localhost:3000) and sign up with any email address.
 ### Tests
 
 ```sh
-cd server && npm test
-cd app && npm test
+npm --prefix server test
+npm --prefix app test
 node --test extension/test/highlight.test.js
 ```
 
-The same server and app tests run on every pull request.
+Run these from the `hanbok` folder. The server and app tests also run on every pull request.
 
 ## Contributing
 
