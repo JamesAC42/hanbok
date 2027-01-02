@@ -106,7 +106,7 @@ export default async function AlternativesPage() {
 
                 <section className={al.section} aria-labelledby="table">
                     <h2 className={al.sectionTitle} id="table">Every tool in one table</h2>
-                    <p className={al.sectionDek}>Prices are what each tool lists on its own site in US dollars or euros, checked in {CHECKED_LABEL}.</p>
+                    <p className={al.sectionDek}>Prices are what each tool lists on its own site in US dollars or euros, checked in {CHECKED_LABEL} or later.</p>
                     <div className={s.tableWrap}>
                         <table className={`${s.table} ${s.hubTable}`}>
                             <thead>
@@ -177,7 +177,7 @@ export default async function AlternativesPage() {
                             exactly how it works, then keep the words as flashcards. It covers Korean, Japanese and Chinese in one account.
                         </p>
                         <p>
-                            It is not the right pick for everything. For a full course from zero, look at Talk To Me In Korean or LingoDeer.
+                            It is not the right pick for everything. For a full course from zero, look at <Link href="/vs/talk-to-me-in-korean">Talk To Me In Korean</Link> or LingoDeer.
                             For subtitles inside Netflix, use <Link href="/vs/language-reactor">Language Reactor</Link> or <Link href="/vs/migaku">Migaku</Link>.
                             For a free pop-up dictionary while reading Japanese on a computer, use <Link href="/vs/yomitan">Yomitan</Link>.
                         </p>
