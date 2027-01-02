@@ -1,38 +1,4 @@
-const net = require('node:net');
-
-// Requests reach Express through nginx and then the Next.js /api rewrite, so
-// req.ip (trust proxy 1) can be a local hop. Walk X-Forwarded-For from the
-// right and take the first public address: that is the one our own proxy
-// appended, and anything to its left could have been sent by the client.
-// Returns null when no public address is visible (local dev, or a proxy that
-// doesn't forward one), so callers never lump every visitor into one bucket.
-const isPrivate = (ip) => {
-    if (ip.startsWith('::ffff:')) ip = ip.slice(7);
-    if (net.isIPv4(ip)) {
-        const [a, b] = ip.split('.').map(Number);
-        return a === 10 || a === 127 || a === 0 ||
-            (a === 172 && b >= 16 && b <= 31) ||
-            (a === 192 && b === 168) ||
-            (a === 169 && b === 254) ||
-            (a === 100 && b >= 64 && b <= 127);
-    }
-    const lower = ip.toLowerCase();
-    return lower === '::1' || lower === '::' ||
-        lower.startsWith('fc') || lower.startsWith('fd') || lower.startsWith('fe80');
-};
-
-const clientIp = (req) => {
-    const header = req.headers['x-forwarded-for'];
-    const hops = (Array.isArray(header) ? header.join(',') : header || '')
-        .split(',')
-        .map(s => s.trim())
-        .filter(s => net.isIP(s.replace(/^::ffff:/, '')));
-    for (let i = hops.length - 1; i >= 0; i--) {
-        if (!isPrivate(hops[i])) return hops[i];
-    }
-    const remote = req.socket?.remoteAddress;
-    return remote && !isPrivate(remote) ? remote : null;
-};
+const { clientKey } = require('./clientIp');
 
 let warnedNoIp = false;
 
@@ -76,7 +42,7 @@ const createAuthRateLimit = (getRedisClient, options) => {
     return async (req, res, next) => {
         const redisClient = getRedisClient();
         try {
-            const ip = options.ip ? clientIp(req) : null;
+            const ip = options.ip ? clientKey(req) : null;
             if (ip) {
                 const { over, retryAfter } = await hit(redisClient,
                     `${prefix}:ip:${ip}`, options.ip.windowSeconds, options.ip.max);
@@ -114,4 +80,4 @@ const createAuthRateLimit = (getRedisClient, options) => {
     };
 };
 
-module.exports = { createAuthRateLimit, clientIp };
+module.exports = { createAuthRateLimit };

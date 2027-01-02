@@ -10,6 +10,7 @@ const { allowanceFor, planTable, SETS_PER_DAY } = require('../compose/limits');
 const { speakText } = require('../compose/audio');
 const { starterItem, starterOfDay, starterNotSeen } = require('../compose/seeds');
 const { logComposeEvent } = require('../lib/composeEvents');
+const { visitorIdentifier } = require('../utils/clientIp');
 
 const TRANSCRIBE_MODEL = process.env.COMPOSE_TRANSCRIBE_MODEL || 'gpt-4o-transcribe';
 const MAX_AUDIO_BYTES = 3 * 1024 * 1024;
@@ -409,7 +410,7 @@ const history = async (req, res) => {
 const eventCounts = new Map();
 const event = async (req, res) => {
     const user = req.session?.user;
-    const who = user?.userId || req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon';
+    const who = user?.userId || visitorIdentifier(req);
     const minute = Math.floor(Date.now() / 60000);
     const key = `${who}:${minute}`;
     const n = (eventCounts.get(key) || 0) + 1;

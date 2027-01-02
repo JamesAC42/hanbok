@@ -1,12 +1,13 @@
 const { getDb } = require('../../database');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { FREE_WEEKLY_SENTENCES, weeklySentenceQuota } = require('../../utils/sentenceQuota');
+const { visitorIdentifier } = require('../../utils/clientIp');
 
 const getQuota = async (req, res) => {
     try {
         const userId = req.session.user ? req.session.user.userId : null;
         const db = getDb();
-        const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+        const ipAddress = visitorIdentifier(req);
         const weekStartDate = getPreviousSunday();
         
         // Default response structure

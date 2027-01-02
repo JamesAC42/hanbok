@@ -1,7 +1,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { EventEmitter } = require('node:events');
-const { createAuthRateLimit, clientIp } = require('../utils/authRateLimit');
+const { createAuthRateLimit } = require('../utils/authRateLimit');
 
 // Minimal stand-in for the node-redis v4 calls the limiter makes.
 const makeRedis = () => {
@@ -40,15 +40,6 @@ const run = async (middleware, req, status = 200) => {
     }
     return { calledNext, res };
 };
-
-test('clientIp takes the rightmost public X-Forwarded-For entry', () => {
-    assert.equal(clientIp(makeReq({ xff: '203.0.113.9, 127.0.0.1' })), '203.0.113.9');
-    // A client-supplied spoofed entry on the left is ignored.
-    assert.equal(clientIp(makeReq({ xff: '1.2.3.4, 198.51.100.7, ::ffff:127.0.0.1' })), '198.51.100.7');
-    assert.equal(clientIp(makeReq({ xff: '2001:db8::1' })), '2001:db8::1');
-    assert.equal(clientIp(makeReq({ remote: '198.51.100.8' })), '198.51.100.8');
-    assert.equal(clientIp(makeReq({ remote: '10.0.0.5' })), null);
-});
 
 test('per-IP limit is skipped when no public IP is visible', async () => {
     const redis = makeRedis();
@@ -109,4 +100,16 @@ test('fails open when redis errors', async () => {
     } finally {
         console.error = original;
     }
+});
+
+test('behind Cloudflare, the per-IP limit counts visitors, not the Cloudflare server', async () => {
+    const redis = makeRedis();
+    const mw = createAuthRateLimit(() => redis, { name: 't', ip: { max: 1, windowSeconds: 60 } });
+    const edge = '172.68.10.20';
+    assert.equal((await run(mw, makeReq({ xff: `203.0.113.1, ${edge}` }))).calledNext, true);
+    assert.equal((await run(mw, makeReq({ xff: `203.0.113.2, ${edge}` }))).calledNext, true);
+    // The same visitor through a different Cloudflare server is still over the limit.
+    const again = await run(mw, makeReq({ xff: '203.0.113.1, 162.158.3.4' }));
+    assert.equal(again.calledNext, false);
+    assert.equal(again.res.statusCode, 429);
 });

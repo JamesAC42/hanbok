@@ -11,6 +11,7 @@ const { giftEndsAt } = require('../../utils/giftPlus');
 const { onboardingStatus } = require('../../utils/onboarding');
 const { findInviter, newAccountFields, recordInvite } = require('../../utils/invites');
 const { bonusLastDay } = require('../../utils/dailyBonus');
+const { visitorIdentifier } = require('../../utils/clientIp');
 
 const client = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
@@ -143,7 +144,7 @@ const login = async (req, res, redisClient) => {
             isNewUser = true;
             
             // Check if we have rate limit data for this IP and migrate it to the new user account
-            const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+            const ipAddress = visitorIdentifier(req);
             const existingIpRateLimit = await db.collection('rate_limits').findOne({ 
                 identifier: ipAddress,
                 identifierType: 'ipAddress'

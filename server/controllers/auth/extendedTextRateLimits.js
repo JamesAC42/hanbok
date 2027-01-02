@@ -1,4 +1,5 @@
 const getPreviousSunday = require('../../utils/getPreviousSunday');
+const { visitorIdentifier } = require('../../utils/clientIp');
 
 const FREE_TIER_WEEKLY_ANALYSIS_LIMIT = 2; // Free users can run 2 extended analyses per week
 
@@ -6,7 +7,7 @@ const FREE_TIER_WEEKLY_ANALYSIS_LIMIT = 2; // Free users can run 2 extended anal
 const checkExtendedTextRateLimits = async (req, db, options = {}) => {
     const requestedAnalyses = options.requestedAnalyses ?? 1;
     const userId = req.session.user ? req.session.user.userId : null;
-    const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    const ipAddress = visitorIdentifier(req);
     const weekStartDate = getPreviousSunday();
     const existingUser = options.user || null;
     let user = existingUser;
