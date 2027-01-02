@@ -13,6 +13,7 @@ import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
 import { jaWordLists, jaWordListHref } from '@/content/japanese-words';
 import { zhSayings, zhSayingHref } from '@/content/chinese-how-to-say';
 import { TOPIK_LEVELS, topikLevelHref, hasLevelPage } from '@/content/topik';
+import { STUDY_LEVELS, wordLevelHref, readingLevelHref } from '@/content/topik/levels';
 import { zhPhrases, zhPhraseHref } from '@/content/chinese-phrases';
 import { updates } from '@/content/updates';
 import { competitors, compareHref, CHECKED } from '@/content/compare';
@@ -42,6 +43,9 @@ const STATIC_PAGES = [
     { path: '/japanese/how-to-say', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/chinese/how-to-say', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/chinese/phrases', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/topik', changeFrequency: 'weekly', priority: 0.9 },
+    { path: '/topik-words', changeFrequency: 'weekly', priority: 0.8 },
+    { path: '/topik-reading', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/topik-grammar', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/japanese-words', changeFrequency: 'weekly', priority: 0.8 },
     { path: '/hangeul', changeFrequency: 'monthly', priority: 0.7 },
@@ -144,6 +148,12 @@ export default async function sitemap() {
         priority: 0.8,
     }));
 
+    const topikStudyPages = STUDY_LEVELS.flatMap((l) => [wordLevelHref(l.level), readingLevelHref(l.level)]).map((path) => ({
+        url: `${SITE_URL}${path}`,
+        changeFrequency: 'weekly',
+        priority: 0.8,
+    }));
+
     const zhPhrasePages = zhPhrases.map((p) => ({
         url: `${SITE_URL}${zhPhraseHref(p)}`,
         changeFrequency: 'monthly',
@@ -170,5 +180,5 @@ export default async function sitemap() {
         priority: 0.4,
     }));
 
-    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...jaSayingPages, ...jaWordListPages, ...zhSayingPages, ...zhPhrasePages, ...topikPages, ...comparePages, ...posts, ...songs];
+    return [...pages, ...artistHubSitemapEntries(SITE_URL), ...guides, ...phrasePages, ...sayingPages, ...wordListPages, ...grammarPages, ...jaGrammarPages, ...jaPhrasePages, ...jaSayingPages, ...jaWordListPages, ...zhSayingPages, ...zhPhrasePages, ...topikPages, ...topikStudyPages, ...comparePages, ...posts, ...songs];
 }

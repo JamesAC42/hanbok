@@ -1,0 +1,2682 @@
+[
+ {
+  "slug": "elevator-check",
+  "title": "Elevator Check",
+  "kind": "Notice",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "이번",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "week"
+      }
+     ],
+     [
+      {
+       "t": "목요일",
+       "g": "Thursday"
+      },
+      {
+       "t": "에",
+       "g": "on",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "엘리베이터",
+       "g": "elevator"
+      }
+     ],
+     [
+      {
+       "t": "점검",
+       "g": "inspection, check"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be, there is",
+       "base": "있다"
+      },
+      {
+       "t": "습니다",
+       "g": "formal polite ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "There will be an elevator check this Thursday."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "점검",
+       "g": "inspection, check"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "오전",
+       "g": "morning, a.m."
+      }
+     ],
+     [
+      {
+       "t": "10시",
+       "g": "10 o'clock"
+      },
+      {
+       "t": "부터",
+       "g": "from",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "오후",
+       "g": "afternoon, p.m."
+      }
+     ],
+     [
+      {
+       "t": "2시",
+       "g": "2 o'clock"
+      },
+      {
+       "t": "까지",
+       "g": "until",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "진행됩니다",
+       "g": "is carried out, formal polite",
+       "base": "진행되다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The check will run from 10 a.m. to 2 p.m."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "시간",
+       "g": "time"
+      },
+      {
+       "t": "에",
+       "g": "at, during",
+       "p": true
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "엘리베이터",
+       "g": "elevator"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이용할",
+       "g": "use (before 수 없다: cannot)",
+       "base": "이용하다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "없",
+       "g": "to not exist",
+       "base": "없다"
+      },
+      {
+       "t": "으니",
+       "g": "since, so",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "계단",
+       "g": "stairs"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이용해",
+       "g": "use (joined to the next verb)",
+       "base": "이용하다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "to do for someone",
+       "base": "주다"
+      },
+      {
+       "t": "시",
+       "g": "honorific",
+       "p": true
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "바랍니다",
+       "g": "hope, ask (formal request)",
+       "base": "바라다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "You cannot use the elevator during this time, so please take the stairs."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "무거운",
+       "g": "heavy",
+       "base": "무겁다"
+      }
+     ],
+     [
+      {
+       "t": "짐",
+       "g": "load, luggage"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "옮겨야",
+       "g": "must move (with 하다)",
+       "base": "옮기다"
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "must (after -어야)",
+       "base": "하다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "분",
+       "g": "person (polite)"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "수요일",
+       "g": "Wednesday"
+      },
+      {
+       "t": "까지",
+       "g": "by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "관리",
+       "g": "management"
+      }
+     ],
+     [
+      {
+       "t": "사무소",
+       "g": "office"
+      },
+      {
+       "t": "로",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "연락해",
+       "g": "contact (joined to the next verb)",
+       "base": "연락하다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "to do for someone",
+       "base": "주다"
+      },
+      {
+       "t": "십시오",
+       "g": "please do, formal request",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If you need to move something heavy, please contact the management office by Wednesday."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "직원",
+       "g": "staff member"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "짐",
+       "g": "load, luggage"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "옮기",
+       "g": "to move, carry",
+       "base": "옮기다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "것",
+       "g": "thing, act of"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "도와",
+       "g": "help (joined to the next verb)",
+       "base": "돕다"
+      }
+     ],
+     [
+      {
+       "t": "드리",
+       "g": "to do for someone (humble)",
+       "base": "드리다"
+      },
+      {
+       "t": "겠습니다",
+       "g": "will, formal polite",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "A staff member will help you carry it."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "점검",
+       "g": "inspection, check"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일찍",
+       "g": "early"
+      }
+     ],
+     [
+      {
+       "t": "끝나",
+       "g": "to end",
+       "base": "끝나다"
+      },
+      {
+       "t": "면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안내",
+       "g": "information, guidance"
+      }
+     ],
+     [
+      {
+       "t": "방송",
+       "g": "broadcast, announcement"
+      },
+      {
+       "t": "으로",
+       "g": "by, through",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "알려",
+       "g": "let know (joined to the next verb)",
+       "base": "알리다"
+      }
+     ],
+     [
+      {
+       "t": "드리",
+       "g": "to do for someone (humble)",
+       "base": "드리다"
+      },
+      {
+       "t": "겠습니다",
+       "g": "will, formal polite",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If the check ends early, we will let you know by announcement."
+   }
+  ],
+  "question": "이 글의 내용과 같은 것을 고르십시오.",
+  "questionEn": "Choose the statement that matches the text.",
+  "choices": [
+   "점검하는 동안 계단을 이용할 수 없다.",
+   "점검이 일찍 끝나면 문자로 알려 준다.",
+   "짐을 옮길 때 직원의 도움을 받을 수 있다.",
+   "짐이 무거운 사람은 목요일에 연락하면 된다."
+  ],
+  "choicesEn": [
+   "The stairs cannot be used during the check.",
+   "If the check ends early, they send a text message.",
+   "You can get help from staff when moving a load.",
+   "People with heavy loads can call on Thursday."
+  ],
+  "answer": 2,
+  "why": "The notice says 직원이 짐을 옮기는 것을 도와 드리겠습니다, so staff will help. The early finish is told by 안내 방송 (an announcement), not by text, and the deadline to call is 수요일까지 (by Wednesday)."
+ },
+ {
+  "slug": "travel-photos",
+  "title": "Travel Photos",
+  "kind": "Essay",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "여행",
+       "g": "trip"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가",
+       "g": "to go",
+       "base": "가다"
+      },
+      {
+       "t": "면",
+       "g": "when, if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사진",
+       "g": "photo"
+      },
+      {
+       "t": "부터",
+       "g": "first, starting with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "찍",
+       "g": "to take (a photo)",
+       "base": "찍다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많",
+       "g": "to be many",
+       "base": "많다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Many people take photos first when they go on a trip."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "사진",
+       "g": "photo"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "친구",
+       "g": "friend"
+      },
+      {
+       "t": "에게",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보여",
+       "g": "show (joined to the next verb)",
+       "base": "보이다"
+      }
+     ],
+     [
+      {
+       "t": "줄",
+       "g": "do for someone (before 수 있다: can)",
+       "base": "주다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "can (after -ㄹ 수)",
+       "base": "있다"
+      },
+      {
+       "t": "을",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뿐만",
+       "g": "only (뿐만 아니라: not only)"
+      }
+     ],
+     [
+      {
+       "t": "아니라",
+       "g": "not ... but (뿐만 아니라: not only)",
+       "base": "아니다"
+      }
+     ],
+     [
+      {
+       "t": "추억",
+       "g": "good memory"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "남기",
+       "g": "to leave, keep",
+       "base": "남기다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "데",
+       "g": "matter, act of"
+      },
+      {
+       "t": "에도",
+       "g": "for ... too",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "도움",
+       "g": "help"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "된다",
+       "g": "becomes (도움이 되다: be helpful)",
+       "base": "되다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Photos can be shown to friends, and they also help keep memories."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "그런데",
+       "g": "but, however"
+      }
+     ],
+     [
+      {
+       "t": "사진",
+       "g": "photo"
+      },
+      {
+       "t": "만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "찍",
+       "g": "to take (a photo)",
+       "base": "찍다"
+      },
+      {
+       "t": "다",
+       "g": "while doing (with 보면)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "to end up (after -다)",
+       "base": "보다"
+      },
+      {
+       "t": "면",
+       "g": "when, if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "눈앞",
+       "g": "before one's eyes"
+      },
+      {
+       "t": "의",
+       "g": "of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "풍경",
+       "g": "scenery"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "제대로",
+       "g": "properly"
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "to see",
+       "base": "보다"
+      },
+      {
+       "t": "지",
+       "g": "links to a negative verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "못할",
+       "g": "cannot (modifier)",
+       "base": "못하다"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time, when"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be, there is",
+       "base": "있다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "But if you only take photos, you sometimes fail to really see the view in front of you."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "바람",
+       "g": "wind"
+      }
+     ],
+     [
+      {
+       "t": "소리",
+       "g": "sound"
+      },
+      {
+       "t": "나",
+       "g": "or",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "음식",
+       "g": "food"
+      }
+     ],
+     [
+      {
+       "t": "냄새",
+       "g": "smell"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사진",
+       "g": "photo"
+      },
+      {
+       "t": "에",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "남",
+       "g": "to remain",
+       "base": "남다"
+      },
+      {
+       "t": "지",
+       "g": "links to a negative verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않",
+       "g": "to not do",
+       "base": "않다"
+      },
+      {
+       "t": "는다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The sound of the wind or the smell of food does not stay in a photo."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "가끔",
+       "g": "sometimes"
+      },
+      {
+       "t": "은",
+       "g": "topic marker, adds contrast",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "카메라",
+       "g": "camera"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내려놓",
+       "g": "to put down",
+       "base": "내려놓다"
+      },
+      {
+       "t": "고",
+       "g": "and then",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그곳",
+       "g": "that place"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "천천히",
+       "g": "slowly"
+      }
+     ],
+     [
+      {
+       "t": "느껴",
+       "g": "feel (joined to the next verb)",
+       "base": "느끼다"
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "to try doing",
+       "base": "보다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "것",
+       "g": "thing, act of"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "좋",
+       "g": "to be good",
+       "base": "좋다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Sometimes it is good to put the camera down and slowly feel the place."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "그래야",
+       "g": "only then"
+      }
+     ],
+     [
+      {
+       "t": "사진",
+       "g": "photo"
+      },
+      {
+       "t": "에",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "담을",
+       "g": "put in, capture (before 수 없다: cannot)",
+       "base": "담다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "없",
+       "g": "cannot (after -ㄹ 수)",
+       "base": "없다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "것",
+       "g": "thing"
+      },
+      {
+       "t": "까지",
+       "g": "even, as far as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "기억할",
+       "g": "remember (before 수 있다: can)",
+       "base": "기억하다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "can (after -ㄹ 수)",
+       "base": "있다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Only then can you remember even the things a photo cannot hold."
+   }
+  ],
+  "question": "이 글의 중심 생각으로 가장 알맞은 것을 고르십시오.",
+  "questionEn": "Choose the main idea of the text.",
+  "choices": [
+   "여행 사진은 많이 찍을수록 좋다.",
+   "여행할 때는 그곳을 직접 느끼는 시간도 필요하다.",
+   "여행을 갈 때는 카메라를 가져가지 말아야 한다.",
+   "좋은 사진을 찍으려면 풍경을 천천히 봐야 한다."
+  ],
+  "choicesEn": [
+   "The more travel photos you take, the better.",
+   "When you travel, you also need time to feel the place yourself.",
+   "You should not take a camera on a trip.",
+   "To take good photos, you have to look at the scenery slowly."
+  ],
+  "answer": 1,
+  "why": "The writer's advice is 카메라를 내려놓고 그곳을 천천히 느껴 보는 것이 좋다. It only says 가끔은 (sometimes), and it says photos are helpful too, so leaving the camera at home goes too far."
+ },
+ {
+  "slug": "first-presentation",
+  "title": "My First Presentation",
+  "kind": "Diary",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "회사",
+       "g": "company, work"
+      },
+      {
+       "t": "에서",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "처음",
+       "g": "first time"
+      },
+      {
+       "t": "으로",
+       "g": "for (처음으로: for the first time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "발표",
+       "g": "presentation"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "했다",
+       "g": "did, plain",
+       "base": "하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Today I gave a presentation at work for the first time."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "실수하",
+       "g": "to make a mistake",
+       "base": "실수하다"
+      },
+      {
+       "t": "지",
+       "g": "links to a negative verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않",
+       "g": "to not do",
+       "base": "않다"
+      },
+      {
+       "t": "도록",
+       "g": "so that",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일주일",
+       "g": "one week"
+      }
+     ],
+     [
+      {
+       "t": "동안",
+       "g": "for, during"
+      }
+     ],
+     [
+      {
+       "t": "매일",
+       "g": "every day"
+      }
+     ],
+     [
+      {
+       "t": "밤",
+       "g": "night"
+      }
+     ],
+     [
+      {
+       "t": "연습했다",
+       "g": "practiced, plain",
+       "base": "연습하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I practiced every night for a week so that I would not make mistakes."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "그런데",
+       "g": "but, however"
+      }
+     ],
+     [
+      {
+       "t": "발표",
+       "g": "presentation"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시작하",
+       "g": "to start",
+       "base": "시작하다"
+      },
+      {
+       "t": "자마자",
+       "g": "as soon as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "컴퓨터",
+       "g": "computer"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "갑자기",
+       "g": "suddenly"
+      }
+     ],
+     [
+      {
+       "t": "꺼졌다",
+       "g": "turned off, went dead, plain",
+       "base": "꺼지다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "But as soon as I started, the computer suddenly shut down."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "처음",
+       "g": "beginning"
+      },
+      {
+       "t": "에",
+       "g": "at",
+       "p": true
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "너무",
+       "g": "too, so"
+      }
+     ],
+     [
+      {
+       "t": "당황했",
+       "g": "to be flustered (past)",
+       "base": "당황하다"
+      },
+      {
+       "t": "지만",
+       "g": "but",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "연습",
+       "g": "practice"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "해서",
+       "g": "did, so",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "( ㉠ )",
+       "g": "the blank",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말할",
+       "g": "speak (before 수 있다: can)",
+       "base": "말하다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "can (after -ㄹ 수)",
+       "base": "있다"
+      },
+      {
+       "t": "었다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "At first I was very flustered, but I had practiced a lot, so I was able to speak ( ㉠ )."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "발표",
+       "g": "presentation"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "끝나",
+       "g": "to end",
+       "base": "끝나다"
+      },
+      {
+       "t": "자",
+       "g": "when, right after",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "동료",
+       "g": "coworker"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "정말",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "잘했",
+       "g": "to do well (past)",
+       "base": "잘하다"
+      },
+      {
+       "t": "다고",
+       "g": "that (reported speech)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말해",
+       "g": "say (joined to the next verb)",
+       "base": "말하다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "to do for someone",
+       "base": "주다"
+      },
+      {
+       "t": "었다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "When it was over, my coworkers told me I had done really well."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "컴퓨터",
+       "g": "computer"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "끝",
+       "g": "end"
+      },
+      {
+       "t": "까지",
+       "g": "until",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "켜지",
+       "g": "to come on",
+       "base": "켜지다"
+      },
+      {
+       "t": "지",
+       "g": "links to a negative verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않",
+       "g": "to not do",
+       "base": "않다"
+      },
+      {
+       "t": "았",
+       "g": "past",
+       "p": true
+      },
+      {
+       "t": "지만",
+       "g": "but",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "자신감",
+       "g": "confidence"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "더",
+       "g": "more"
+      }
+     ],
+     [
+      {
+       "t": "커졌다",
+       "g": "grew, got bigger, plain",
+       "base": "커지다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The computer never came back on, but my confidence grew."
+   }
+  ],
+  "question": "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "questionEn": "Choose what best fits in the blank ( ㉠ ).",
+  "choices": [
+   "컴퓨터를 다시 켜고",
+   "발표를 다음 날로 미루고",
+   "동료의 자료를 빌려서",
+   "화면을 보지 않고도"
+  ],
+  "choicesEn": [
+   "after turning the computer back on",
+   "after moving the presentation to the next day",
+   "by borrowing a coworker's materials",
+   "even without looking at the screen"
+  ],
+  "answer": 3,
+  "why": "The computer was off, and the writer could still speak because 연습을 많이 해서 (they practiced a lot), so they did it without the screen. Turning it back on is ruled out by 컴퓨터는 끝까지 켜지지 않았지만."
+ },
+ {
+  "slug": "dinner-alone",
+  "title": "Dinner for One",
+  "kind": "Survey",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "혼자",
+       "g": "alone"
+      }
+     ],
+     [
+      {
+       "t": "사",
+       "g": "to live",
+       "base": "살다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      }
+     ],
+     [
+      {
+       "t": "200명",
+       "g": "200 people"
+      },
+      {
+       "t": "에게",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "저녁",
+       "g": "dinner"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어떻게",
+       "g": "how"
+      }
+     ],
+     [
+      {
+       "t": "먹",
+       "g": "to eat",
+       "base": "먹다"
+      },
+      {
+       "t": "는지",
+       "g": "whether, how (indirect question)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "물었다",
+       "g": "asked, plain",
+       "base": "묻다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "We asked 200 people who live alone how they eat dinner."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "집",
+       "g": "home"
+      },
+      {
+       "t": "에서",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "직접",
+       "g": "oneself, in person"
+      }
+     ],
+     [
+      {
+       "t": "요리한다",
+       "g": "cook, plain",
+       "base": "요리하다"
+      },
+      {
+       "t": "는",
+       "g": "that (reported speech modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "90명",
+       "g": "90 people"
+      },
+      {
+       "t": "으로",
+       "g": "as, at (a number)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가장",
+       "g": "most"
+      }
+     ],
+     [
+      {
+       "t": "많",
+       "g": "to be many",
+       "base": "많다"
+      },
+      {
+       "t": "았다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The largest group, 90 people, said they cook at home themselves."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "그다음",
+       "g": "next, after that"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "배달",
+       "g": "delivery"
+      }
+     ],
+     [
+      {
+       "t": "음식",
+       "g": "food"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시킨다",
+       "g": "order, plain",
+       "base": "시키다"
+      },
+      {
+       "t": "는",
+       "g": "that (reported speech modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "으로",
+       "g": "as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "60명",
+       "g": "60 people"
+      },
+      {
+       "t": "이었다",
+       "g": "was, plain",
+       "p": true,
+       "base": "이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Next came people who order delivery food, at 60."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "직접",
+       "g": "oneself, in person"
+      }
+     ],
+     [
+      {
+       "t": "요리하",
+       "g": "to cook",
+       "base": "요리하다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이유",
+       "g": "reason"
+      },
+      {
+       "t": "로는",
+       "g": "as, for (with topic marker)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "'",
+       "g": "",
+       "p": true
+      },
+      {
+       "t": "돈",
+       "g": "money"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아낄",
+       "g": "save (before 수 있다: can)",
+       "base": "아끼다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "can (after -ㄹ 수)",
+       "base": "있다"
+      },
+      {
+       "t": "어서",
+       "g": "because",
+       "p": true
+      },
+      {
+       "t": "'",
+       "g": "",
+       "p": true
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "'",
+       "g": "",
+       "p": true
+      },
+      {
+       "t": "건강",
+       "g": "health"
+      },
+      {
+       "t": "에",
+       "g": "for",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "좋",
+       "g": "to be good",
+       "base": "좋다"
+      },
+      {
+       "t": "아서",
+       "g": "because",
+       "p": true
+      },
+      {
+       "t": "'",
+       "g": "",
+       "p": true
+      },
+      {
+       "t": "보다",
+       "g": "than",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많",
+       "g": "to be many",
+       "base": "많다"
+      },
+      {
+       "t": "았다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "As a reason for cooking, \"it saves money\" was more common than \"it is good for my health.\""
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "배달",
+       "g": "delivery"
+      }
+     ],
+     [
+      {
+       "t": "음식",
+       "g": "food"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시키",
+       "g": "to order",
+       "base": "시키다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "요리할",
+       "g": "cook (modifier, time to cook)",
+       "base": "요리하다"
+      }
+     ],
+     [
+      {
+       "t": "시간",
+       "g": "time"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "부족하",
+       "g": "to be lacking",
+       "base": "부족하다"
+      },
+      {
+       "t": "다고",
+       "g": "that (reported speech)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대답했다",
+       "g": "answered, plain",
+       "base": "대답하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The people who order delivery answered that they do not have enough time to cook."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "또",
+       "g": "also"
+      }
+     ],
+     [
+      {
+       "t": "혼자",
+       "g": "alone"
+      }
+     ],
+     [
+      {
+       "t": "먹을",
+       "g": "eat (modifier)",
+       "base": "먹다"
+      }
+     ],
+     [
+      {
+       "t": "만큼",
+       "g": "as much as"
+      },
+      {
+       "t": "만",
+       "g": "only",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "재료",
+       "g": "ingredient"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사",
+       "g": "to buy",
+       "base": "사다"
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어렵",
+       "g": "to be difficult",
+       "base": "어렵다"
+      },
+      {
+       "t": "다고",
+       "g": "that (reported speech)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말한",
+       "g": "said (modifier)",
+       "base": "말하다"
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be, there is",
+       "base": "있다"
+      },
+      {
+       "t": "었다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Some also said it is hard to buy only enough ingredients for one person."
+   }
+  ],
+  "question": "이 글의 내용과 같은 것을 고르십시오.",
+  "questionEn": "Choose the statement that matches the text.",
+  "choices": [
+   "돈을 아끼려고 요리하는 사람이 건강 때문에 요리하는 사람보다 많다.",
+   "배달 음식을 시키는 사람이 조사한 사람의 절반이 넘는다.",
+   "배달 음식을 시키는 사람들은 요리하는 것을 싫어한다고 대답했다.",
+   "직접 요리하는 사람과 배달 음식을 시키는 사람의 수가 같다."
+  ],
+  "choicesEn": [
+   "More people cook to save money than cook for their health.",
+   "More than half of the people asked order delivery food.",
+   "People who order delivery said they dislike cooking.",
+   "The number who cook equals the number who order delivery."
+  ],
+  "answer": 0,
+  "why": "The text says '돈을 아낄 수 있어서'가 '건강에 좋아서'보다 많았다. People who order delivery said 요리할 시간이 부족하다 (not enough time to cook). They did not say they dislike it."
+ },
+ {
+  "slug": "cooking-class-email",
+  "title": "An Email to Class",
+  "kind": "Email",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "안녕하",
+       "g": "to be well (greeting)",
+       "base": "안녕하다"
+      },
+      {
+       "t": "세요",
+       "g": "polite honorific ending",
+       "p": true
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "토요일",
+       "g": "Saturday"
+      }
+     ],
+     [
+      {
+       "t": "요리",
+       "g": "cooking"
+      }
+     ],
+     [
+      {
+       "t": "수업",
+       "g": "class"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "듣",
+       "g": "to take (a class)",
+       "base": "듣다"
+      },
+      {
+       "t": "고",
+       "g": "doing (with 있다)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be (doing)",
+       "base": "있다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "학생",
+       "g": "student"
+      },
+      {
+       "t": "입니다",
+       "g": "am, formal polite",
+       "p": true,
+       "base": "이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Hello, I am a student in the Saturday cooking class."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "다음",
+       "g": "next"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "week"
+      }
+     ],
+     [
+      {
+       "t": "수업",
+       "g": "class"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "갈",
+       "g": "go (before 수 없다: cannot)",
+       "base": "가다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "없",
+       "g": "cannot (after -ㄹ 수)",
+       "base": "없다"
+      },
+      {
+       "t": "게",
+       "g": "so that (게 되다: come to be)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "되어",
+       "g": "came to be, so",
+       "base": "되다"
+      }
+     ],
+     [
+      {
+       "t": "메일",
+       "g": "email"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "드립니다",
+       "g": "give, send (humble), formal polite",
+       "base": "드리다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I am writing because it turns out I cannot come to class next week."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "그날",
+       "g": "that day"
+      }
+     ],
+     [
+      {
+       "t": "언니",
+       "g": "older sister (of a woman)"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "결혼해서",
+       "g": "gets married, so",
+       "base": "결혼하다"
+      }
+     ],
+     [
+      {
+       "t": "고향",
+       "g": "hometown"
+      },
+      {
+       "t": "에",
+       "g": "to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내려가야",
+       "g": "must go down (with 하다)",
+       "base": "내려가다"
+      }
+     ],
+     [
+      {
+       "t": "합니다",
+       "g": "must (after -어야), formal polite",
+       "base": "하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "My older sister is getting married that day, so I have to go to my hometown."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "친구",
+       "g": "friend"
+      },
+      {
+       "t": "에게",
+       "g": "from",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "들",
+       "g": "to hear",
+       "base": "듣다"
+      },
+      {
+       "t": "으니",
+       "g": "when, as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일요일",
+       "g": "Sunday"
+      }
+     ],
+     [
+      {
+       "t": "반",
+       "g": "class, group"
+      },
+      {
+       "t": "에서도",
+       "g": "in ... too",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "같",
+       "g": "to be the same",
+       "base": "같다"
+      },
+      {
+       "t": "은",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "음식",
+       "g": "food, dish"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "배운다",
+       "g": "learn, plain",
+       "base": "배우다"
+      },
+      {
+       "t": "고",
+       "g": "that (reported speech)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "합니다",
+       "g": "say (reported speech), formal polite",
+       "base": "하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "A friend told me the Sunday class learns the same dish."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "혹시",
+       "g": "by any chance"
+      }
+     ],
+     [
+      {
+       "t": "다음",
+       "g": "next"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "week"
+      },
+      {
+       "t": "에만",
+       "g": "only in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일요일",
+       "g": "Sunday"
+      }
+     ],
+     [
+      {
+       "t": "수업",
+       "g": "class"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "들을",
+       "g": "take (before 수 있다: can)",
+       "base": "듣다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "can (after -ㄹ 수)",
+       "base": "있다"
+      },
+      {
+       "t": "을까요",
+       "g": "could I? polite question",
+       "p": true
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Could I take the Sunday class, just for next week?"
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "가능한지",
+       "g": "whether it is possible",
+       "base": "가능하다"
+      }
+     ],
+     [
+      {
+       "t": "알려",
+       "g": "let know (joined to the next verb)",
+       "base": "알리다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "to do for someone",
+       "base": "주다"
+      },
+      {
+       "t": "시",
+       "g": "honorific",
+       "p": true
+      },
+      {
+       "t": "면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "감사하",
+       "g": "to be thankful",
+       "base": "감사하다"
+      },
+      {
+       "t": "겠습니다",
+       "g": "would, formal polite",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I would be grateful if you could let me know whether it is possible."
+   }
+  ],
+  "question": "이 글을 쓴 이유로 가장 알맞은 것을 고르십시오.",
+  "questionEn": "Choose why the writer wrote this.",
+  "choices": [
+   "요리 수업을 그만두려고",
+   "수업을 한 번 다른 요일에 들을 수 있는지 물어보려고",
+   "언니의 결혼식에 선생님을 초대하려고",
+   "일요일 반에서 무슨 음식을 배우는지 알아보려고"
+  ],
+  "choicesEn": [
+   "To quit the cooking class",
+   "To ask if they can take one class on a different day",
+   "To invite the teacher to their sister's wedding",
+   "To find out what dish the Sunday class learns"
+  ],
+  "answer": 1,
+  "why": "The request is 다음 주에만 일요일 수업을 들을 수 있을까요? The wedding is only the reason for missing class, and the writer already knows the Sunday class learns 같은 음식 (the same dish)."
+ }
+]

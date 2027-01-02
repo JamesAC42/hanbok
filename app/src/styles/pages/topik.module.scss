@@ -1,0 +1,287 @@
+@import '../variables.module.scss';
+
+// TOPIK prep pages: /topik, /topik-words, /topik-reading.
+$wide: 760px;
+
+.column {
+    max-width: 60rem;
+    margin: 0 auto 2.5rem;
+    min-width: 0;
+}
+
+// Plain links inside running text.
+.column p a { color: var(--bp-read); font-weight: 700; }
+
+.topic { scroll-margin-top: 5rem; }
+
+.words {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .75rem;
+
+    @media (min-width: $wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.card {
+    @include bp-card;
+    border-radius: 16px;
+    padding: .9rem 1.1rem;
+    font-family: var(--font-display);
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+
+    p { margin: 0; }
+}
+
+.head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .1rem 1rem;
+}
+
+.ko {
+    font-family: var(--font-kr-sans);
+    font-size: 1.4rem;
+    font-weight: 800;
+    word-break: keep-all;
+}
+
+.en { font-weight: 800; }
+
+.ex {
+    font-family: var(--font-kr-sans);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.5;
+    word-break: keep-all;
+}
+
+.exEn {
+    color: var(--bp-ink2);
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.break {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: .35rem 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    font-size: .9rem;
+    font-weight: 800;
+    color: var(--bp-read);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.saveBar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .6rem 1rem;
+    margin: 0 0 2.5rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--bp-ink2);
+
+    p { margin: 0; flex: 1 1 14rem; }
+    a { font-weight: 800; color: var(--bp-read); }
+}
+
+.saveButton {
+    @include bp-press(var(--bp-keep), var(--bp-keep-d), var(--bp-keep-ink), 3px);
+    font-size: .9rem;
+    padding: .7rem 1.2rem;
+}
+
+// Reading practice
+.passage {
+    @include bp-card;
+    max-width: 46rem;
+    margin: 0 auto 2rem;
+    padding: 1.4rem 1.5rem;
+    font-family: var(--font-display);
+    scroll-margin-top: 5rem;
+
+    @media (max-width: 725px) { padding: 1.1rem 1rem; }
+}
+
+.passageTitle {
+    font-size: 1.45rem;
+    margin: .1rem 0 1rem;
+}
+
+.text { font-family: var(--font-kr-sans); }
+
+.sentence { margin-bottom: .35rem; }
+
+.word {
+    border: 0;
+    background: none;
+    color: var(--foreground);
+    font: inherit;
+    font-size: 1.22rem;
+    font-weight: 600;
+    line-height: 1.35;
+    padding: .2rem .16rem;
+    margin-right: .16rem;
+    border-radius: 6px;
+    border-bottom: 2px dotted var(--bp-line);
+    cursor: pointer;
+
+    &:hover { background: var(--bp-read-soft); }
+}
+
+.wordOpen {
+    background: var(--bp-read-soft);
+    border-bottom: 2px solid var(--bp-read);
+}
+
+.detail { margin: .5rem 0 1rem; }
+
+.sentenceLink {
+    @extend .break;
+    font-family: var(--font-display);
+}
+
+.question {
+    margin: 1.25rem 0 .1rem;
+    font-family: var(--font-kr-sans);
+    font-size: 1.15rem;
+    font-weight: 800;
+    word-break: keep-all;
+}
+
+.questionEn {
+    margin: 0 0 .8rem;
+    font-weight: 600;
+    color: var(--bp-ink2);
+}
+
+.choices {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: .6rem;
+}
+
+.choice.choice {
+    width: 100%;
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.45;
+    padding: .65rem 1rem;
+    text-align: left;
+    word-break: keep-all;
+
+    small {
+        display: block;
+        margin-top: .15rem;
+        font-family: var(--font-display);
+        font-size: .9rem;
+        color: var(--bp-ink2);
+    }
+}
+
+.translation {
+    margin-top: 1rem;
+    font-weight: 600;
+
+    summary {
+        cursor: pointer;
+        font-weight: 800;
+        color: var(--bp-read);
+        padding: .3rem 0;
+    }
+
+    p {
+        margin: .35rem 0;
+        line-height: 1.5;
+        color: var(--bp-ink2);
+    }
+}
+
+// Hub
+.levels {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .9rem;
+
+    @media (min-width: $wide) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.level {
+    @include bp-card;
+    padding: 1.1rem 1.2rem;
+    font-family: var(--font-display);
+
+    h3 { margin: 0; font-size: 1.25rem; }
+    p { margin: .35rem 0 .8rem; color: var(--bp-ink2); font-weight: 600; line-height: 1.45; }
+}
+
+.levelLinks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+
+    a {
+        @include bp-press-ghost(var(--bp-read), 3px);
+        font-size: .82rem;
+        padding: .5rem .85rem;
+        text-decoration: none;
+    }
+}
+
+.dates {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0;
+    display: grid;
+    gap: .6rem;
+}
+
+.date {
+    @include bp-card;
+    border-radius: 16px;
+    padding: .8rem 1.1rem;
+    font-family: var(--font-display);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .1rem 1rem;
+
+    b { font-size: 1.1rem; }
+    span { font-weight: 600; color: var(--bp-ink2); }
+
+    @media (min-width: $wide) { grid-template-columns: 1.3fr 1.1fr 1.5fr; align-items: baseline; }
+}
+
+.body p, .body li {
+    line-height: 1.6;
+    font-weight: 500;
+}
+
+.tableWrap { overflow-x: auto; }
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--font-display);
+    font-weight: 600;
+
+    th, td { text-align: left; padding: .6rem .7rem; border-bottom: 2px solid var(--bp-line); vertical-align: top; }
+}
+
+.paste { max-width: 40rem; }

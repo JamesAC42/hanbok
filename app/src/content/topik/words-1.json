@@ -1,0 +1,1505 @@
+{
+ "level": 1,
+ "topics": [
+  {
+   "title": "People and family",
+   "words": [
+    {
+     "ko": "가족",
+     "en": "family",
+     "ex": "우리 가족은 모두 네 명이에요.",
+     "exEn": "There are four people in my family."
+    },
+    {
+     "ko": "부모님",
+     "en": "parents",
+     "ex": "부모님은 부산에 사세요.",
+     "exEn": "My parents live in Busan."
+    },
+    {
+     "ko": "아버지",
+     "en": "father",
+     "ex": "아버지는 아침마다 신문을 읽으세요.",
+     "exEn": "My father reads the newspaper every morning."
+    },
+    {
+     "ko": "어머니",
+     "en": "mother",
+     "ex": "어제 어머니하고 시장에 갔어요.",
+     "exEn": "I went to the market with my mother yesterday."
+    },
+    {
+     "ko": "할머니",
+     "en": "grandmother",
+     "ex": "할머니, 안녕히 주무세요.",
+     "exEn": "Good night, Grandma."
+    },
+    {
+     "ko": "할아버지",
+     "en": "grandfather",
+     "ex": "할아버지가 저에게 시계를 주셨어요.",
+     "exEn": "My grandfather gave me a watch."
+    },
+    {
+     "ko": "언니",
+     "en": "older sister (of a woman)",
+     "ex": "저는 언니하고 방을 같이 써요.",
+     "exEn": "I share a room with my older sister."
+    },
+    {
+     "ko": "오빠",
+     "en": "older brother (of a woman)",
+     "ex": "오빠는 지금 군대에 있어요.",
+     "exEn": "My older brother is in the military now."
+    },
+    {
+     "ko": "형",
+     "en": "older brother (of a man)",
+     "ex": "형은 저보다 키가 커요.",
+     "exEn": "My older brother is taller than me."
+    },
+    {
+     "ko": "누나",
+     "en": "older sister (of a man)",
+     "ex": "누나가 대학교를 졸업했어요.",
+     "exEn": "My older sister graduated from college."
+    },
+    {
+     "ko": "동생",
+     "en": "younger brother or sister",
+     "ex": "동생이 제 빵을 먹었어요.",
+     "exEn": "My younger sibling ate my bread."
+    },
+    {
+     "ko": "남편",
+     "en": "husband",
+     "ex": "남편은 요리를 아주 잘해요.",
+     "exEn": "My husband cooks really well."
+    },
+    {
+     "ko": "아내",
+     "en": "wife",
+     "ex": "아내에게 꽃을 선물할 거예요.",
+     "exEn": "I'm going to give my wife flowers."
+    },
+    {
+     "ko": "아이",
+     "en": "child, kid",
+     "ex": "아이가 방에서 자고 있어요.",
+     "exEn": "The child is sleeping in the room."
+    },
+    {
+     "ko": "친구",
+     "en": "friend",
+     "ex": "주말에 친구 집에서 놀았어요.",
+     "exEn": "I hung out at a friend's house on the weekend."
+    },
+    {
+     "ko": "이름",
+     "en": "name",
+     "ex": "여기에 이름을 쓰세요.",
+     "exEn": "Please write your name here."
+    },
+    {
+     "ko": "사랑하다",
+     "en": "to love",
+     "ex": "저는 우리 가족을 정말 사랑해요.",
+     "exEn": "I really love my family."
+    },
+    {
+     "ko": "만나다",
+     "en": "to meet",
+     "ex": "우리 내일 어디에서 만날까요?",
+     "exEn": "Where should we meet tomorrow?"
+    },
+    {
+     "ko": "결혼하다",
+     "en": "to marry, to get married",
+     "ex": "우리는 작년 가을에 결혼했어요.",
+     "exEn": "We got married last fall."
+    },
+    {
+     "ko": "소개하다",
+     "en": "to introduce",
+     "ex": "제 친구를 소개할게요.",
+     "exEn": "Let me introduce my friend."
+    }
+   ]
+  },
+  {
+   "title": "Time and dates",
+   "words": [
+    {
+     "ko": "오늘",
+     "en": "today",
+     "ex": "오늘은 학교에 안 가요.",
+     "exEn": "I'm not going to school today."
+    },
+    {
+     "ko": "내일",
+     "en": "tomorrow",
+     "ex": "내일 몇 시에 올 거예요?",
+     "exEn": "What time will you come tomorrow?"
+    },
+    {
+     "ko": "어제",
+     "en": "yesterday",
+     "ex": "어제는 집에서 쉬었어요.",
+     "exEn": "I rested at home yesterday."
+    },
+    {
+     "ko": "지금",
+     "en": "now",
+     "ex": "지금 뭐 하고 있어요?",
+     "exEn": "What are you doing now?"
+    },
+    {
+     "ko": "아침",
+     "en": "morning, breakfast",
+     "ex": "오늘 아침에 눈이 왔어요.",
+     "exEn": "It snowed this morning."
+    },
+    {
+     "ko": "저녁",
+     "en": "evening, dinner",
+     "ex": "저녁에 전화해 주세요.",
+     "exEn": "Please call me in the evening."
+    },
+    {
+     "ko": "밤",
+     "en": "night",
+     "ex": "밤에는 길이 조용해요.",
+     "exEn": "The streets are quiet at night."
+    },
+    {
+     "ko": "오전",
+     "en": "morning, a.m.",
+     "ex": "은행은 오전 아홉 시에 열어요.",
+     "exEn": "The bank opens at 9 a.m."
+    },
+    {
+     "ko": "오후",
+     "en": "afternoon, p.m.",
+     "ex": "오후에 비가 올 거예요.",
+     "exEn": "It's going to rain in the afternoon."
+    },
+    {
+     "ko": "주말",
+     "en": "weekend",
+     "ex": "주말에 보통 뭐 해요?",
+     "exEn": "What do you usually do on weekends?"
+    },
+    {
+     "ko": "월요일",
+     "en": "Monday",
+     "ex": "다음 주 월요일에 시험을 봐요.",
+     "exEn": "I have a test next Monday."
+    },
+    {
+     "ko": "생일",
+     "en": "birthday",
+     "ex": "친구 생일에 케이크를 만들었어요.",
+     "exEn": "I made a cake for my friend's birthday."
+    },
+    {
+     "ko": "시간",
+     "en": "time, hour",
+     "ex": "오늘은 시간이 없어요.",
+     "exEn": "I don't have time today."
+    },
+    {
+     "ko": "매일",
+     "en": "every day",
+     "ex": "저는 매일 한국어를 공부해요.",
+     "exEn": "I study Korean every day."
+    },
+    {
+     "ko": "작년",
+     "en": "last year",
+     "ex": "작년에 한국에 처음 왔어요.",
+     "exEn": "I came to Korea for the first time last year."
+    },
+    {
+     "ko": "시작하다",
+     "en": "to start, to begin",
+     "ex": "영화가 일곱 시에 시작해요.",
+     "exEn": "The movie starts at seven."
+    },
+    {
+     "ko": "끝나다",
+     "en": "to end, to be over",
+     "ex": "회의가 조금 전에 끝났어요.",
+     "exEn": "The meeting ended a little while ago."
+    },
+    {
+     "ko": "늦다",
+     "en": "to be late",
+     "ex": "늦어서 정말 미안해요.",
+     "exEn": "I'm really sorry I'm late."
+    },
+    {
+     "ko": "기다리다",
+     "en": "to wait",
+     "ex": "여기에서 잠깐만 기다리세요.",
+     "exEn": "Please wait here for a moment."
+    },
+    {
+     "ko": "일어나다",
+     "en": "to get up, to wake up",
+     "ex": "저는 보통 여섯 시에 일어나요.",
+     "exEn": "I usually get up at six."
+    }
+   ]
+  },
+  {
+   "title": "Numbers and amounts",
+   "words": [
+    {
+     "ko": "하나",
+     "en": "one",
+     "ex": "질문이 하나 있어요.",
+     "exEn": "I have one question."
+    },
+    {
+     "ko": "몇",
+     "en": "how many, what (number)",
+     "ex": "교실에 학생이 몇 명 있어요?",
+     "exEn": "How many students are in the classroom?"
+    },
+    {
+     "ko": "명",
+     "en": "counter for people",
+     "ex": "친구 세 명을 초대했어요.",
+     "exEn": "I invited three friends."
+    },
+    {
+     "ko": "개",
+     "en": "counter for things",
+     "ex": "사과를 다섯 개 샀어요.",
+     "exEn": "I bought five apples."
+    },
+    {
+     "ko": "마리",
+     "en": "counter for animals",
+     "ex": "우리 집에는 개가 두 마리 있어요.",
+     "exEn": "We have two dogs at home."
+    },
+    {
+     "ko": "권",
+     "en": "counter for books",
+     "ex": "한 달에 책을 두 권 읽어요.",
+     "exEn": "I read two books a month."
+    },
+    {
+     "ko": "살",
+     "en": "years old (counter for age)",
+     "ex": "이 아이는 세 살이에요.",
+     "exEn": "This child is three years old."
+    },
+    {
+     "ko": "병",
+     "en": "bottle",
+     "ex": "물 한 병 주세요.",
+     "exEn": "A bottle of water, please."
+    },
+    {
+     "ko": "잔",
+     "en": "cup, glass",
+     "ex": "아침마다 커피를 한 잔 마셔요.",
+     "exEn": "I drink a cup of coffee every morning."
+    },
+    {
+     "ko": "원",
+     "en": "won (Korean money)",
+     "ex": "이 우산은 만 원이에요.",
+     "exEn": "This umbrella is 10,000 won."
+    },
+    {
+     "ko": "나이",
+     "en": "age",
+     "ex": "나이가 어떻게 되세요?",
+     "exEn": "May I ask how old you are?"
+    },
+    {
+     "ko": "전화번호",
+     "en": "phone number",
+     "ex": "친구 전화번호를 잊어버렸어요.",
+     "exEn": "I forgot my friend's phone number."
+    },
+    {
+     "ko": "사람",
+     "en": "person, people",
+     "ex": "토요일에는 공원에 사람이 많아요.",
+     "exEn": "There are a lot of people in the park on Saturdays."
+    },
+    {
+     "ko": "조금",
+     "en": "a little, a bit",
+     "ex": "저는 한국어를 조금 할 수 있어요.",
+     "exEn": "I can speak a little Korean."
+    },
+    {
+     "ko": "더",
+     "en": "more",
+     "ex": "밥을 더 드릴까요?",
+     "exEn": "Would you like some more rice?"
+    },
+    {
+     "ko": "모두",
+     "en": "all, in total",
+     "ex": "학생들이 모두 일찍 왔어요.",
+     "exEn": "All the students came early."
+    },
+    {
+     "ko": "많이",
+     "en": "a lot, much",
+     "ex": "제주도에서 사진을 많이 찍었어요.",
+     "exEn": "I took a lot of photos on Jeju Island."
+    },
+    {
+     "ko": "많다",
+     "en": "to be many, to be a lot",
+     "ex": "오늘은 숙제가 너무 많아요.",
+     "exEn": "I have too much homework today."
+    },
+    {
+     "ko": "적다",
+     "en": "to be few, to be little",
+     "ex": "이 식당은 손님이 적어요.",
+     "exEn": "This restaurant has few customers."
+    },
+    {
+     "ko": "같다",
+     "en": "to be the same",
+     "ex": "우리는 생일이 같아요.",
+     "exEn": "We have the same birthday."
+    }
+   ]
+  },
+  {
+   "title": "Home and things",
+   "words": [
+    {
+     "ko": "집",
+     "en": "house, home",
+     "ex": "우리 집은 역에서 가까워요.",
+     "exEn": "My house is close to the station."
+    },
+    {
+     "ko": "방",
+     "en": "room",
+     "ex": "제 방은 작지만 깨끗해요.",
+     "exEn": "My room is small but clean."
+    },
+    {
+     "ko": "문",
+     "en": "door",
+     "ex": "누가 문 앞에 있어요?",
+     "exEn": "Who is at the door?"
+    },
+    {
+     "ko": "창문",
+     "en": "window",
+     "ex": "더워서 창문을 열었어요.",
+     "exEn": "I opened the window because it was hot."
+    },
+    {
+     "ko": "침대",
+     "en": "bed",
+     "ex": "고양이가 침대 위에서 자요.",
+     "exEn": "The cat is sleeping on the bed."
+    },
+    {
+     "ko": "책상",
+     "en": "desk",
+     "ex": "책상 위에 안경이 있어요.",
+     "exEn": "There are glasses on the desk."
+    },
+    {
+     "ko": "의자",
+     "en": "chair",
+     "ex": "이 의자에 앉으세요.",
+     "exEn": "Please sit in this chair."
+    },
+    {
+     "ko": "화장실",
+     "en": "restroom, bathroom",
+     "ex": "화장실이 어디에 있어요?",
+     "exEn": "Where is the restroom?"
+    },
+    {
+     "ko": "부엌",
+     "en": "kitchen",
+     "ex": "아버지가 부엌에서 요리하세요.",
+     "exEn": "My father is cooking in the kitchen."
+    },
+    {
+     "ko": "냉장고",
+     "en": "refrigerator",
+     "ex": "우유를 냉장고에 넣었어요.",
+     "exEn": "I put the milk in the refrigerator."
+    },
+    {
+     "ko": "텔레비전",
+     "en": "television, TV",
+     "ex": "저녁을 먹고 텔레비전을 봐요.",
+     "exEn": "I watch TV after dinner."
+    },
+    {
+     "ko": "시계",
+     "en": "clock, watch",
+     "ex": "방에 시계가 없어요.",
+     "exEn": "There's no clock in the room."
+    },
+    {
+     "ko": "휴대전화",
+     "en": "cell phone",
+     "ex": "휴대전화를 집에 놓고 왔어요.",
+     "exEn": "I left my cell phone at home."
+    },
+    {
+     "ko": "불",
+     "en": "light, fire",
+     "ex": "교실 불을 안 껐어요.",
+     "exEn": "I didn't turn off the classroom light."
+    },
+    {
+     "ko": "거울",
+     "en": "mirror",
+     "ex": "나가기 전에 거울을 봤어요.",
+     "exEn": "I looked in the mirror before going out."
+    },
+    {
+     "ko": "있다",
+     "en": "to be (somewhere), to have",
+     "ex": "열쇠는 가방 안에 있어요.",
+     "exEn": "The key is in the bag."
+    },
+    {
+     "ko": "없다",
+     "en": "to not be there, to not have",
+     "ex": "냉장고에 계란이 없어요.",
+     "exEn": "There are no eggs in the refrigerator."
+    },
+    {
+     "ko": "청소하다",
+     "en": "to clean",
+     "ex": "일요일마다 집을 청소해요.",
+     "exEn": "I clean the house every Sunday."
+    },
+    {
+     "ko": "열다",
+     "en": "to open",
+     "ex": "문 좀 열어 주세요.",
+     "exEn": "Please open the door."
+    },
+    {
+     "ko": "닫다",
+     "en": "to close",
+     "ex": "추워요. 창문을 닫을까요?",
+     "exEn": "It's cold. Shall I close the window?"
+    }
+   ]
+  },
+  {
+   "title": "Food and drink",
+   "words": [
+    {
+     "ko": "밥",
+     "en": "rice, meal",
+     "ex": "아침에 밥을 안 먹었어요.",
+     "exEn": "I didn't eat this morning."
+    },
+    {
+     "ko": "물",
+     "en": "water",
+     "ex": "운동하고 물을 많이 마셨어요.",
+     "exEn": "I drank a lot of water after working out."
+    },
+    {
+     "ko": "김치",
+     "en": "kimchi",
+     "ex": "할머니 김치가 제일 맛있어요.",
+     "exEn": "My grandmother's kimchi is the best."
+    },
+    {
+     "ko": "고기",
+     "en": "meat",
+     "ex": "저는 고기를 안 먹어요.",
+     "exEn": "I don't eat meat."
+    },
+    {
+     "ko": "과일",
+     "en": "fruit",
+     "ex": "무슨 과일을 좋아해요?",
+     "exEn": "What fruit do you like?"
+    },
+    {
+     "ko": "사과",
+     "en": "apple",
+     "ex": "이 사과는 아주 달아요.",
+     "exEn": "This apple is very sweet."
+    },
+    {
+     "ko": "우유",
+     "en": "milk",
+     "ex": "아이가 우유를 다 마셨어요.",
+     "exEn": "The child drank all the milk."
+    },
+    {
+     "ko": "빵",
+     "en": "bread",
+     "ex": "아침에는 보통 빵을 먹어요.",
+     "exEn": "I usually eat bread in the morning."
+    },
+    {
+     "ko": "커피",
+     "en": "coffee",
+     "ex": "커피 한 잔 할까요?",
+     "exEn": "Shall we get a coffee?"
+    },
+    {
+     "ko": "차",
+     "en": "tea",
+     "ex": "따뜻한 차를 마시고 싶어요.",
+     "exEn": "I want to drink some hot tea."
+    },
+    {
+     "ko": "음식",
+     "en": "food",
+     "ex": "한국 음식을 만들 수 있어요?",
+     "exEn": "Can you make Korean food?"
+    },
+    {
+     "ko": "점심",
+     "en": "lunch",
+     "ex": "점심은 제가 살게요.",
+     "exEn": "Lunch is on me."
+    },
+    {
+     "ko": "식당",
+     "en": "restaurant, cafeteria",
+     "ex": "회사 근처에 좋은 식당이 있어요.",
+     "exEn": "There's a good restaurant near the office."
+    },
+    {
+     "ko": "비빔밥",
+     "en": "bibimbap, rice mixed with vegetables",
+     "ex": "저는 비빔밥을 먹을 거예요.",
+     "exEn": "I'm going to have bibimbap."
+    },
+    {
+     "ko": "먹다",
+     "en": "to eat",
+     "ex": "어제 친구하고 냉면을 먹었어요.",
+     "exEn": "I ate cold noodles with a friend yesterday."
+    },
+    {
+     "ko": "마시다",
+     "en": "to drink",
+     "ex": "뭐 마시고 싶어요?",
+     "exEn": "What do you want to drink?"
+    },
+    {
+     "ko": "맛있다",
+     "en": "to be delicious, to taste good",
+     "ex": "이 집 불고기가 정말 맛있어요.",
+     "exEn": "The bulgogi here is really delicious."
+    },
+    {
+     "ko": "맛없다",
+     "en": "to taste bad",
+     "ex": "그 식당은 비싸고 맛없어요.",
+     "exEn": "That restaurant is expensive and the food is bad."
+    },
+    {
+     "ko": "맵다",
+     "en": "to be spicy",
+     "ex": "떡볶이가 너무 매워요.",
+     "exEn": "The tteokbokki is too spicy."
+    },
+    {
+     "ko": "배고프다",
+     "en": "to be hungry",
+     "ex": "배고파요. 빨리 밥 먹어요.",
+     "exEn": "I'm hungry. Let's eat soon."
+    }
+   ]
+  },
+  {
+   "title": "Places in town",
+   "words": [
+    {
+     "ko": "은행",
+     "en": "bank",
+     "ex": "은행에서 돈을 찾았어요.",
+     "exEn": "I took out some money at the bank."
+    },
+    {
+     "ko": "병원",
+     "en": "hospital, doctor's office",
+     "ex": "배가 아파서 병원에 갔어요.",
+     "exEn": "I went to the doctor because my stomach hurt."
+    },
+    {
+     "ko": "시장",
+     "en": "market",
+     "ex": "시장은 과일이 싸요.",
+     "exEn": "Fruit is cheap at the market."
+    },
+    {
+     "ko": "우체국",
+     "en": "post office",
+     "ex": "우체국에 편지를 보내러 가요.",
+     "exEn": "I'm going to the post office to send a letter."
+    },
+    {
+     "ko": "공원",
+     "en": "park",
+     "ex": "공원에서 자전거를 탔어요.",
+     "exEn": "I rode a bike in the park."
+    },
+    {
+     "ko": "영화관",
+     "en": "movie theater",
+     "ex": "토요일에 영화관에 갈까요?",
+     "exEn": "Shall we go to the movie theater on Saturday?"
+    },
+    {
+     "ko": "회사",
+     "en": "company, office",
+     "ex": "저는 회사에 지하철로 가요.",
+     "exEn": "I take the subway to the office."
+    },
+    {
+     "ko": "약국",
+     "en": "pharmacy",
+     "ex": "약국은 병원 일 층에 있어요.",
+     "exEn": "The pharmacy is on the first floor of the hospital."
+    },
+    {
+     "ko": "편의점",
+     "en": "convenience store",
+     "ex": "편의점에서 라면을 샀어요.",
+     "exEn": "I bought ramyeon at the convenience store."
+    },
+    {
+     "ko": "서점",
+     "en": "bookstore",
+     "ex": "서점에서 한국어 책을 사고 싶어요.",
+     "exEn": "I want to buy a Korean book at the bookstore."
+    },
+    {
+     "ko": "앞",
+     "en": "front, in front of",
+     "ex": "극장 앞에서 만나요.",
+     "exEn": "Let's meet in front of the theater."
+    },
+    {
+     "ko": "뒤",
+     "en": "back, behind",
+     "ex": "학교 뒤에 작은 산이 있어요.",
+     "exEn": "There's a small mountain behind the school."
+    },
+    {
+     "ko": "옆",
+     "en": "side, next to",
+     "ex": "제 옆에 앉으세요.",
+     "exEn": "Please sit next to me."
+    },
+    {
+     "ko": "위",
+     "en": "top, above, on",
+     "ex": "책을 책상 위에 놓으세요.",
+     "exEn": "Please put the book on the desk."
+    },
+    {
+     "ko": "근처",
+     "en": "nearby, near",
+     "ex": "이 근처에 은행이 있어요?",
+     "exEn": "Is there a bank near here?"
+    },
+    {
+     "ko": "여기",
+     "en": "here, this place",
+     "ex": "여기에서 사진을 찍지 마세요.",
+     "exEn": "Please don't take photos here."
+    },
+    {
+     "ko": "가깝다",
+     "en": "to be close, to be near",
+     "ex": "집이 회사에서 가까워서 좋아요.",
+     "exEn": "It's nice that my home is close to the office."
+    },
+    {
+     "ko": "멀다",
+     "en": "to be far",
+     "ex": "공항은 여기에서 아주 멀어요.",
+     "exEn": "The airport is very far from here."
+    },
+    {
+     "ko": "일하다",
+     "en": "to work",
+     "ex": "형은 병원에서 일해요.",
+     "exEn": "My older brother works at a hospital."
+    },
+    {
+     "ko": "산책하다",
+     "en": "to take a walk",
+     "ex": "저녁마다 강아지하고 산책해요.",
+     "exEn": "I take a walk with my dog every evening."
+    }
+   ]
+  },
+  {
+   "title": "Getting around",
+   "words": [
+    {
+     "ko": "버스",
+     "en": "bus",
+     "ex": "버스가 아직 안 왔어요.",
+     "exEn": "The bus hasn't come yet."
+    },
+    {
+     "ko": "지하철",
+     "en": "subway",
+     "ex": "지하철에 사람이 정말 많았어요.",
+     "exEn": "The subway was really crowded."
+    },
+    {
+     "ko": "택시",
+     "en": "taxi",
+     "ex": "늦어서 택시를 탔어요.",
+     "exEn": "I was late, so I took a taxi."
+    },
+    {
+     "ko": "비행기",
+     "en": "airplane",
+     "ex": "비행기가 두 시에 출발해요.",
+     "exEn": "The plane leaves at two."
+    },
+    {
+     "ko": "기차",
+     "en": "train",
+     "ex": "부산까지 기차로 갈 거예요.",
+     "exEn": "I'm going to Busan by train."
+    },
+    {
+     "ko": "자전거",
+     "en": "bicycle",
+     "ex": "저는 자전거를 못 타요.",
+     "exEn": "I can't ride a bicycle."
+    },
+    {
+     "ko": "자동차",
+     "en": "car",
+     "ex": "아버지가 새 자동차를 사셨어요.",
+     "exEn": "My father bought a new car."
+    },
+    {
+     "ko": "역",
+     "en": "station",
+     "ex": "다음 역에서 내리세요.",
+     "exEn": "Get off at the next station."
+    },
+    {
+     "ko": "정류장",
+     "en": "(bus) stop",
+     "ex": "버스 정류장이 어디에 있어요?",
+     "exEn": "Where is the bus stop?"
+    },
+    {
+     "ko": "길",
+     "en": "road, way",
+     "ex": "길을 몰라서 경찰에게 물어봤어요.",
+     "exEn": "I didn't know the way, so I asked a police officer."
+    },
+    {
+     "ko": "공항",
+     "en": "airport",
+     "ex": "친구를 만나러 공항에 가요.",
+     "exEn": "I'm going to the airport to meet a friend."
+    },
+    {
+     "ko": "표",
+     "en": "ticket",
+     "ex": "표가 없어서 기차를 못 탔어요.",
+     "exEn": "I didn't have a ticket, so I couldn't take the train."
+    },
+    {
+     "ko": "왼쪽",
+     "en": "left, left side",
+     "ex": "은행 앞에서 왼쪽으로 가세요.",
+     "exEn": "Go left in front of the bank."
+    },
+    {
+     "ko": "오른쪽",
+     "en": "right, right side",
+     "ex": "화장실은 오른쪽에 있어요.",
+     "exEn": "The restroom is on the right."
+    },
+    {
+     "ko": "여행",
+     "en": "trip, travel",
+     "ex": "여름에 제주도로 여행을 갔어요.",
+     "exEn": "I went on a trip to Jeju Island in the summer."
+    },
+    {
+     "ko": "가다",
+     "en": "to go",
+     "ex": "저 먼저 갈게요.",
+     "exEn": "I'll get going first."
+    },
+    {
+     "ko": "오다",
+     "en": "to come",
+     "ex": "언제 한국에 왔어요?",
+     "exEn": "When did you come to Korea?"
+    },
+    {
+     "ko": "타다",
+     "en": "to ride, to get on",
+     "ex": "시청까지 몇 번 버스를 타요?",
+     "exEn": "Which bus do I take to City Hall?"
+    },
+    {
+     "ko": "내리다",
+     "en": "to get off",
+     "ex": "우리 여기에서 내려요.",
+     "exEn": "We get off here."
+    },
+    {
+     "ko": "걷다",
+     "en": "to walk",
+     "ex": "날씨가 좋아서 조금 걸었어요.",
+     "exEn": "The weather was nice, so I walked a little."
+    }
+   ]
+  },
+  {
+   "title": "Shopping and clothes",
+   "words": [
+    {
+     "ko": "옷",
+     "en": "clothes",
+     "ex": "어제 백화점에서 옷을 샀어요.",
+     "exEn": "I bought clothes at the department store yesterday."
+    },
+    {
+     "ko": "바지",
+     "en": "pants",
+     "ex": "이 바지는 저한테 너무 길어요.",
+     "exEn": "These pants are too long for me."
+    },
+    {
+     "ko": "치마",
+     "en": "skirt",
+     "ex": "언니는 치마를 자주 입어요.",
+     "exEn": "My older sister often wears skirts."
+    },
+    {
+     "ko": "신발",
+     "en": "shoes",
+     "ex": "신발을 벗고 들어오세요.",
+     "exEn": "Please take off your shoes and come in."
+    },
+    {
+     "ko": "모자",
+     "en": "hat, cap",
+     "ex": "더우니까 모자를 쓰세요.",
+     "exEn": "It's hot, so wear a hat."
+    },
+    {
+     "ko": "양말",
+     "en": "socks",
+     "ex": "양말 세 켤레에 오천 원이에요.",
+     "exEn": "Three pairs of socks are 5,000 won."
+    },
+    {
+     "ko": "안경",
+     "en": "glasses",
+     "ex": "저는 책을 읽을 때 안경을 써요.",
+     "exEn": "I wear glasses when I read."
+    },
+    {
+     "ko": "가방",
+     "en": "bag",
+     "ex": "가방 안에 뭐가 있어요?",
+     "exEn": "What's in the bag?"
+    },
+    {
+     "ko": "지갑",
+     "en": "wallet",
+     "ex": "지하철에서 지갑을 잃어버렸어요.",
+     "exEn": "I lost my wallet on the subway."
+    },
+    {
+     "ko": "돈",
+     "en": "money",
+     "ex": "돈이 없어서 못 샀어요.",
+     "exEn": "I didn't have any money, so I couldn't buy it."
+    },
+    {
+     "ko": "선물",
+     "en": "gift, present",
+     "ex": "친구 생일 선물을 골랐어요.",
+     "exEn": "I picked out a birthday present for my friend."
+    },
+    {
+     "ko": "색",
+     "en": "color",
+     "ex": "다른 색도 있어요?",
+     "exEn": "Do you have other colors too?"
+    },
+    {
+     "ko": "티셔츠",
+     "en": "T-shirt",
+     "ex": "하얀 티셔츠를 두 장 샀어요.",
+     "exEn": "I bought two white T-shirts."
+    },
+    {
+     "ko": "얼마",
+     "en": "how much",
+     "ex": "이 빨간 모자는 얼마예요?",
+     "exEn": "How much is this red hat?"
+    },
+    {
+     "ko": "사다",
+     "en": "to buy",
+     "ex": "시장에서 과일하고 생선을 샀어요.",
+     "exEn": "I bought fruit and fish at the market."
+    },
+    {
+     "ko": "팔다",
+     "en": "to sell",
+     "ex": "그 가게에서는 우산도 팔아요.",
+     "exEn": "That store sells umbrellas too."
+    },
+    {
+     "ko": "입다",
+     "en": "to wear, to put on",
+     "ex": "내일은 한복을 입을 거예요.",
+     "exEn": "I'm going to wear a hanbok tomorrow."
+    },
+    {
+     "ko": "신다",
+     "en": "to wear, to put on (shoes, socks)",
+     "ex": "오늘은 운동화를 신었어요.",
+     "exEn": "I'm wearing sneakers today."
+    },
+    {
+     "ko": "벗다",
+     "en": "to take off",
+     "ex": "방이 더워서 코트를 벗었어요.",
+     "exEn": "The room was hot, so I took off my coat."
+    },
+    {
+     "ko": "비싸다",
+     "en": "to be expensive",
+     "ex": "조금 비싸요. 깎아 주세요.",
+     "exEn": "It's a bit expensive. Please give me a discount."
+    }
+   ]
+  },
+  {
+   "title": "School and study",
+   "words": [
+    {
+     "ko": "학교",
+     "en": "school",
+     "ex": "누나는 걸어서 학교에 가요.",
+     "exEn": "My older sister walks to school."
+    },
+    {
+     "ko": "학생",
+     "en": "student",
+     "ex": "우리 반 학생은 모두 열 명이에요.",
+     "exEn": "There are ten students in our class."
+    },
+    {
+     "ko": "선생님",
+     "en": "teacher",
+     "ex": "선생님, 다시 한번 말해 주세요.",
+     "exEn": "Teacher, please say that one more time."
+    },
+    {
+     "ko": "교실",
+     "en": "classroom",
+     "ex": "교실에서는 한국어로 이야기해요.",
+     "exEn": "We speak Korean in the classroom."
+    },
+    {
+     "ko": "책",
+     "en": "book",
+     "ex": "이 책은 쉽고 재미있어요.",
+     "exEn": "This book is easy and fun."
+    },
+    {
+     "ko": "공책",
+     "en": "notebook",
+     "ex": "단어를 공책에 썼어요.",
+     "exEn": "I wrote the words in my notebook."
+    },
+    {
+     "ko": "연필",
+     "en": "pencil",
+     "ex": "연필 좀 빌려주세요.",
+     "exEn": "Please lend me a pencil."
+    },
+    {
+     "ko": "사전",
+     "en": "dictionary",
+     "ex": "모르는 단어는 사전에서 찾아요.",
+     "exEn": "I look up words I don't know in the dictionary."
+    },
+    {
+     "ko": "시험",
+     "en": "test, exam",
+     "ex": "시험이 어려웠지만 잘 봤어요.",
+     "exEn": "The test was hard, but I did well."
+    },
+    {
+     "ko": "숙제",
+     "en": "homework",
+     "ex": "숙제를 다 하고 놀 거예요.",
+     "exEn": "I'm going to finish my homework and then have fun."
+    },
+    {
+     "ko": "질문",
+     "en": "question",
+     "ex": "질문이 있으면 손을 드세요.",
+     "exEn": "If you have a question, raise your hand."
+    },
+    {
+     "ko": "한국어",
+     "en": "Korean (language)",
+     "ex": "왜 한국어를 공부해요?",
+     "exEn": "Why do you study Korean?"
+    },
+    {
+     "ko": "방학",
+     "en": "school vacation",
+     "ex": "방학에 고향에 갈 거예요.",
+     "exEn": "I'm going to my hometown over the vacation."
+    },
+    {
+     "ko": "도서관",
+     "en": "library",
+     "ex": "시험 때문에 도서관에서 공부했어요.",
+     "exEn": "I studied at the library because of a test."
+    },
+    {
+     "ko": "수업",
+     "en": "class, lesson",
+     "ex": "수업은 아홉 시부터 한 시까지예요.",
+     "exEn": "Class is from nine to one."
+    },
+    {
+     "ko": "공부하다",
+     "en": "to study",
+     "ex": "밤늦게까지 공부해서 피곤해요.",
+     "exEn": "I'm tired because I studied until late at night."
+    },
+    {
+     "ko": "배우다",
+     "en": "to learn",
+     "ex": "요즘 태권도를 배우고 있어요.",
+     "exEn": "I'm learning taekwondo these days."
+    },
+    {
+     "ko": "가르치다",
+     "en": "to teach",
+     "ex": "어머니는 학교에서 수학을 가르치세요.",
+     "exEn": "My mother teaches math at a school."
+    },
+    {
+     "ko": "읽다",
+     "en": "to read",
+     "ex": "이 문장을 크게 읽으세요.",
+     "exEn": "Read this sentence out loud."
+    },
+    {
+     "ko": "쓰다",
+     "en": "to write, to use",
+     "ex": "친구에게 생일 카드를 썼어요.",
+     "exEn": "I wrote my friend a birthday card."
+    }
+   ]
+  },
+  {
+   "title": "Weather and nature",
+   "words": [
+    {
+     "ko": "날씨",
+     "en": "weather",
+     "ex": "오늘 날씨가 어때요?",
+     "exEn": "How's the weather today?"
+    },
+    {
+     "ko": "비",
+     "en": "rain",
+     "ex": "비가 와서 집에 있었어요.",
+     "exEn": "It was raining, so I stayed home."
+    },
+    {
+     "ko": "눈",
+     "en": "snow, eye",
+     "ex": "어젯밤에 눈이 많이 왔어요.",
+     "exEn": "It snowed a lot last night."
+    },
+    {
+     "ko": "바람",
+     "en": "wind",
+     "ex": "오늘은 바람이 아주 차가워요.",
+     "exEn": "The wind is very cold today."
+    },
+    {
+     "ko": "봄",
+     "en": "spring",
+     "ex": "봄에는 꽃이 많이 피어요.",
+     "exEn": "Lots of flowers bloom in spring."
+    },
+    {
+     "ko": "여름",
+     "en": "summer",
+     "ex": "여름에는 보통 바다에 가요.",
+     "exEn": "In summer I usually go to the sea."
+    },
+    {
+     "ko": "가을",
+     "en": "fall, autumn",
+     "ex": "가을에 단풍을 보러 갈까요?",
+     "exEn": "Shall we go see the fall leaves in autumn?"
+    },
+    {
+     "ko": "겨울",
+     "en": "winter",
+     "ex": "겨울마다 스키를 타러 가요.",
+     "exEn": "I go skiing every winter."
+    },
+    {
+     "ko": "하늘",
+     "en": "sky",
+     "ex": "하늘이 정말 파래요.",
+     "exEn": "The sky is really blue."
+    },
+    {
+     "ko": "산",
+     "en": "mountain",
+     "ex": "아버지는 주말마다 산에 가세요.",
+     "exEn": "My father goes to the mountains every weekend."
+    },
+    {
+     "ko": "바다",
+     "en": "sea, ocean",
+     "ex": "바다에서 수영하고 싶어요.",
+     "exEn": "I want to swim in the sea."
+    },
+    {
+     "ko": "꽃",
+     "en": "flower",
+     "ex": "누가 이 꽃을 보냈어요?",
+     "exEn": "Who sent these flowers?"
+    },
+    {
+     "ko": "나무",
+     "en": "tree, wood",
+     "ex": "우리는 나무 아래에서 쉬었어요.",
+     "exEn": "We rested under a tree."
+    },
+    {
+     "ko": "우산",
+     "en": "umbrella",
+     "ex": "비가 오니까 우산을 가져가세요.",
+     "exEn": "It's raining, so take an umbrella."
+    },
+    {
+     "ko": "고양이",
+     "en": "cat",
+     "ex": "고양이가 창문 밖을 보고 있어요.",
+     "exEn": "The cat is looking out the window."
+    },
+    {
+     "ko": "춥다",
+     "en": "to be cold (weather)",
+     "ex": "밖이 추우니까 안으로 들어오세요.",
+     "exEn": "It's cold outside, so come in."
+    },
+    {
+     "ko": "덥다",
+     "en": "to be hot (weather)",
+     "ex": "올해 여름은 작년보다 더워요.",
+     "exEn": "This summer is hotter than last year."
+    },
+    {
+     "ko": "따뜻하다",
+     "en": "to be warm",
+     "ex": "봄이 와서 날씨가 따뜻해요.",
+     "exEn": "Spring is here, so the weather is warm."
+    },
+    {
+     "ko": "시원하다",
+     "en": "to be cool, to be refreshing",
+     "ex": "산 위는 아주 시원했어요.",
+     "exEn": "It was very cool on top of the mountain."
+    },
+    {
+     "ko": "맑다",
+     "en": "to be clear, to be sunny",
+     "ex": "내일은 맑고 따뜻할 거예요.",
+     "exEn": "It will be sunny and warm tomorrow."
+    }
+   ]
+  },
+  {
+   "title": "Everyday verbs",
+   "words": [
+    {
+     "ko": "영화",
+     "en": "movie",
+     "ex": "어제 본 영화가 슬펐어요.",
+     "exEn": "The movie I saw yesterday was sad."
+    },
+    {
+     "ko": "노래",
+     "en": "song, singing",
+     "ex": "제 친구는 노래를 잘해요.",
+     "exEn": "My friend sings well."
+    },
+    {
+     "ko": "사진",
+     "en": "photo, picture",
+     "ex": "사진 좀 찍어 주세요.",
+     "exEn": "Could you take a picture, please?"
+    },
+    {
+     "ko": "음악",
+     "en": "music",
+     "ex": "저는 음악을 들으면서 공부해요.",
+     "exEn": "I study while listening to music."
+    },
+    {
+     "ko": "편지",
+     "en": "letter",
+     "ex": "부모님께 긴 편지를 썼어요.",
+     "exEn": "I wrote my parents a long letter."
+    },
+    {
+     "ko": "춤",
+     "en": "dance, dancing",
+     "ex": "저 사람은 춤을 정말 잘 춰요.",
+     "exEn": "That person dances really well."
+    },
+    {
+     "ko": "보다",
+     "en": "to see, to watch",
+     "ex": "저는 한국 드라마를 자주 봐요.",
+     "exEn": "I often watch Korean dramas."
+    },
+    {
+     "ko": "말하다",
+     "en": "to speak, to say",
+     "ex": "조금 천천히 말해 주세요.",
+     "exEn": "Please speak a little more slowly."
+    },
+    {
+     "ko": "전화하다",
+     "en": "to call, to phone",
+     "ex": "이따가 다시 전화할게요.",
+     "exEn": "I'll call again later."
+    },
+    {
+     "ko": "씻다",
+     "en": "to wash",
+     "ex": "밥 먹기 전에 손을 씻으세요.",
+     "exEn": "Wash your hands before you eat."
+    },
+    {
+     "ko": "자다",
+     "en": "to sleep",
+     "ex": "어제는 밤 열두 시에 잤어요.",
+     "exEn": "I went to sleep at midnight last night."
+    },
+    {
+     "ko": "쉬다",
+     "en": "to rest, to take a break",
+     "ex": "피곤하면 집에서 쉬세요.",
+     "exEn": "If you're tired, rest at home."
+    },
+    {
+     "ko": "앉다",
+     "en": "to sit",
+     "ex": "우리 저기 앉을까요?",
+     "exEn": "Shall we sit over there?"
+    },
+    {
+     "ko": "만들다",
+     "en": "to make",
+     "ex": "아이하고 같이 쿠키를 만들었어요.",
+     "exEn": "I made cookies with my child."
+    },
+    {
+     "ko": "주다",
+     "en": "to give",
+     "ex": "친구가 저에게 영화표를 줬어요.",
+     "exEn": "My friend gave me a movie ticket."
+    },
+    {
+     "ko": "받다",
+     "en": "to receive, to get",
+     "ex": "생일에 무슨 선물을 받았어요?",
+     "exEn": "What present did you get for your birthday?"
+    },
+    {
+     "ko": "놀다",
+     "en": "to play, to hang out",
+     "ex": "아이들이 밖에서 놀고 있어요.",
+     "exEn": "The children are playing outside."
+    },
+    {
+     "ko": "알다",
+     "en": "to know",
+     "ex": "저 사람을 알아요?",
+     "exEn": "Do you know that person?"
+    },
+    {
+     "ko": "모르다",
+     "en": "to not know",
+     "ex": "모르는 단어가 너무 많아요.",
+     "exEn": "There are too many words I don't know."
+    },
+    {
+     "ko": "좋아하다",
+     "en": "to like",
+     "ex": "우리 가족은 모두 여행을 좋아해요.",
+     "exEn": "Everyone in my family likes traveling."
+    }
+   ]
+  },
+  {
+   "title": "Describing things",
+   "words": [
+    {
+     "ko": "머리",
+     "en": "hair, head",
+     "ex": "머리가 길어서 미용실에 갔어요.",
+     "exEn": "My hair was long, so I went to the salon."
+    },
+    {
+     "ko": "키",
+     "en": "height (of a person)",
+     "ex": "작년보다 키가 많이 컸어요.",
+     "exEn": "You've grown a lot taller since last year."
+    },
+    {
+     "ko": "얼굴",
+     "en": "face",
+     "ex": "아이 얼굴이 빨개요.",
+     "exEn": "The child's face is red."
+    },
+    {
+     "ko": "손",
+     "en": "hand",
+     "ex": "손이 너무 차가워요.",
+     "exEn": "Your hands are so cold."
+    },
+    {
+     "ko": "아주",
+     "en": "very",
+     "ex": "이 영화는 아주 재미있었어요.",
+     "exEn": "This movie was a lot of fun."
+    },
+    {
+     "ko": "너무",
+     "en": "too, so",
+     "ex": "음악 소리가 너무 커요.",
+     "exEn": "The music is too loud."
+    },
+    {
+     "ko": "정말",
+     "en": "really",
+     "ex": "오늘은 정말 피곤해요.",
+     "exEn": "I'm really tired today."
+    },
+    {
+     "ko": "천천히",
+     "en": "slowly",
+     "ex": "시간이 많으니까 천천히 드세요.",
+     "exEn": "We have plenty of time, so eat slowly."
+    },
+    {
+     "ko": "좋다",
+     "en": "to be good, to be nice",
+     "ex": "이 방은 창문이 커서 좋아요.",
+     "exEn": "This room is nice because it has a big window."
+    },
+    {
+     "ko": "나쁘다",
+     "en": "to be bad",
+     "ex": "저는 눈이 나빠서 안경을 써요.",
+     "exEn": "I have bad eyesight, so I wear glasses."
+    },
+    {
+     "ko": "크다",
+     "en": "to be big, to be tall",
+     "ex": "신발이 커요. 작은 것 있어요?",
+     "exEn": "These shoes are big. Do you have smaller ones?"
+    },
+    {
+     "ko": "작다",
+     "en": "to be small",
+     "ex": "글씨가 작아서 잘 안 보여요.",
+     "exEn": "The writing is small, so I can't see it well."
+    },
+    {
+     "ko": "길다",
+     "en": "to be long",
+     "ex": "오늘 회의는 정말 길었어요.",
+     "exEn": "Today's meeting was really long."
+    },
+    {
+     "ko": "짧다",
+     "en": "to be short",
+     "ex": "이번 방학은 너무 짧아요.",
+     "exEn": "This vacation is too short."
+    },
+    {
+     "ko": "높다",
+     "en": "to be high, to be tall",
+     "ex": "저 건물이 서울에서 제일 높아요.",
+     "exEn": "That building is the tallest in Seoul."
+    },
+    {
+     "ko": "빠르다",
+     "en": "to be fast",
+     "ex": "지하철은 빠르고 편해요.",
+     "exEn": "The subway is fast and convenient."
+    },
+    {
+     "ko": "어렵다",
+     "en": "to be difficult",
+     "ex": "한국어 발음은 조금 어려워요.",
+     "exEn": "Korean pronunciation is a little difficult."
+    },
+    {
+     "ko": "쉽다",
+     "en": "to be easy",
+     "ex": "이번 시험은 쉬웠어요.",
+     "exEn": "This test was easy."
+    },
+    {
+     "ko": "재미있다",
+     "en": "to be fun, to be interesting",
+     "ex": "한국어 수업은 정말 재미있어요.",
+     "exEn": "Korean class is really fun."
+    },
+    {
+     "ko": "친절하다",
+     "en": "to be kind",
+     "ex": "그 식당 직원들은 아주 친절해요.",
+     "exEn": "The staff at that restaurant are very kind."
+    }
+   ]
+  }
+ ]
+}

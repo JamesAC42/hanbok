@@ -55,7 +55,8 @@ export default function KoreanWordsIndex() {
                     <p className={styles.dek}>
                         {wordLists.length} lists, from numbers and colors to the swear words you hear in dramas. Want one
                         phrase instead? Try <Link href="/how-to-say">how to say it in Korean</Link> or{' '}
-                        <Link href="/phrases">Korean phrases</Link>.
+                        <Link href="/phrases">Korean phrases</Link>. Studying for the
+                        test? See the <Link href="/topik-words">TOPIK vocabulary lists</Link>.
                     </p>
                 </div>
             </header>

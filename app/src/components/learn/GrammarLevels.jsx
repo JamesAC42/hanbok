@@ -16,7 +16,7 @@ export default function GrammarLevels() {
             <h2 className={styles.title} id="grammar-by-level">Korean grammar by level</h2>
             <p className={styles.dek}>
                 {total} grammar points sorted by TOPIK level, each with examples you can tap. {pastBasics} of them are
-                intermediate and advanced (levels 3 to 6).
+                intermediate and advanced (levels 3 to 6). Taking the test? See <Link href="/topik">TOPIK practice</Link>.
             </p>
             <ul className={styles.grid}>
                 {TOPIK_LEVELS.map(({ level, exam, dek }) => {
