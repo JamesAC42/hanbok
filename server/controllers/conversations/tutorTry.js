@@ -24,7 +24,7 @@
 //   TUTOR_TRY_PER_ACCOUNT   free questions per free account in that window (default 1)
 const crypto = require('crypto');
 const { getDb } = require('../../database');
-const { clientIp } = require('../../utils/authRateLimit');
+const { clientKey } = require('../../utils/clientIp');
 const { logTutorEvent } = require('../../lib/tutorEvents');
 const SupportedLanguages = require('../../supported_languages');
 const { tutorModelConfig } = require('../../llm/tutorModel');
@@ -119,7 +119,7 @@ async function tryStatus(req, res) {
         const db = getDb();
         const account = await accountOf(db, req);
         if (!canUseTry(account)) return res.json({ canAsk: false, reason: 'signedIn' });
-        const reason = await blockReason(db, account ? null : clientIp(req), new Date(), account?.userId);
+        const reason = await blockReason(db, account ? null : clientKey(req), new Date(), account?.userId);
         const refusals = account ? ACCOUNT_REFUSALS : REFUSALS;
         res.json({ canAsk: !reason, reason: reason || null, message: reason ? refusals[reason] : null, account: account ? 'free' : null });
     } catch (error) {
@@ -140,7 +140,7 @@ async function askTry(req, res) {
     if (!question) return res.status(400).json({ success: false, message: `Ask a question of up to ${MAX_QUESTION} characters.` });
 
     const db = getDb();
-    const ip = clientIp(req);
+    const ip = clientKey(req);
     let account;
     let reason;
     try {

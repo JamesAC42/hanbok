@@ -7,6 +7,7 @@ const { autoTrialFields } = require('../../utils/autoTrial');
 const { findInviter, newAccountFields, recordInvite } = require('../../utils/invites');
 const { carriedWeekSentences } = require('../../utils/sentenceQuota');
 const nameFromEmail = require('../../utils/nameFromEmail');
+const { visitorIdentifier } = require('../../utils/clientIp');
 
 const EMAIL = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
@@ -72,7 +73,7 @@ const startEmail = async (req, res, redisClient) => {
         await recordInvite(db, user);
 
         // This week's signed-out tries carry over, capped like login.js does.
-        const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+        const ipAddress = visitorIdentifier(req);
         const ipRecord = await db.collection('rate_limits').findOne({ identifier: ipAddress, identifierType: 'ipAddress' });
         if (ipRecord) {
             await db.collection('rate_limits').insertOne({

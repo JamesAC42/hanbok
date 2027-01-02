@@ -7,6 +7,7 @@
 // versions also send X-Hanbok-Client: extension/<version>.
 const crypto = require('crypto');
 const { getDb } = require('../database');
+const { visitorIdentifier } = require('../utils/clientIp');
 
 const ACTIONS = [
     { method: 'POST', path: /^\/api\/submit$/, action: 'analyze' },
@@ -44,8 +45,7 @@ const actionFor = (req) => {
 
 // Signed-out users are counted by a salted hash of their IP, never the IP itself.
 const visitorKey = (req) => {
-    const ip = (header(req, 'x-forwarded-for').split(',')[0] || req.socket?.remoteAddress || '').trim();
-    return crypto.createHash('sha256').update(`hanbok-extension:${ip}`).digest('hex').slice(0, 16);
+    return crypto.createHash('sha256').update(`hanbok-extension:${visitorIdentifier(req)}`).digest('hex').slice(0, 16);
 };
 
 const record = async (db, { userId, visitor, action, version, at = new Date() }) => {

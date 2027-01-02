@@ -3,6 +3,7 @@ const { generateSpeech } = require('../../elevenlabs/generateSpeech');
 const getPreviousSunday = require('../../utils/getPreviousSunday');
 const { buildAudioLengthError, isLongSentenceAudioRestricted } = require('../../utils/audioAccess');
 const { getSentenceTextToRead, hasAudioForVariant, resolveSentenceAudio } = require('../../utils/sentenceAudio');
+const { visitorIdentifier } = require('../../utils/clientIp');
 
 const AUDIO_WEEKLY_QUOTA = 5;
 
@@ -72,7 +73,7 @@ const buildQuotaError = (remaining = 0) => ({
 const generateAudio = async (req, res) => {
     const { sentenceId } = req.params;
     const userId = req.session?.user?.userId || null;
-    const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    const ipAddress = visitorIdentifier(req);
     const weekStartDate = getPreviousSunday();
 
     try {

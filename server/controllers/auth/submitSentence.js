@@ -24,6 +24,7 @@ const { startTrialAtFirstBreakdown } = require('../../utils/autoTrial');
 
 const { extractTextFromImage } = require('../../llm/analyzeImage');
 const { createAnalysisStream } = require('../../lib/analysisStream');
+const { visitorIdentifier } = require('../../utils/clientIp');
 
 // Server-Timing header so the browser's network tab shows where a slow
 // analysis spent its time (db, cache, llm, save).
@@ -50,7 +51,7 @@ const isBase64Image = (str) => {
 // Check if user has exceeded their rate limit quota
 const checkRateLimits = async (req, db, { fromPage = false } = {}) => {
     const userId = req.session.user ? req.session.user.userId : null;
-    const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    const ipAddress = visitorIdentifier(req);
     const weekStartDate = getPreviousSunday();
     
     let user = null;
@@ -703,7 +704,7 @@ const submitSentence = async (req, res) => {
         
         // Increment rate limit counter for non-premium users only
         if ((!user || user.tier === 0) && !freeDailySentence) {
-            const identifier = userId !== null ? userId.toString() : (req.headers['x-forwarded-for'] || req.socket.remoteAddress);
+            const identifier = userId !== null ? userId.toString() : visitorIdentifier(req);
             const identifierType = userId !== null ? 'userId' : 'ipAddress';
             // Today's extra breakdown is used now that it went through (utils/dailyBonus)
             if (rateLimitCheck.usedDailyBonus) await useDailyBonus(db, userId);
@@ -724,7 +725,7 @@ const submitSentence = async (req, res) => {
         // For non-premium users, get the current rate limit information to return
         let weeklyQuotaInfo = {};
         if (!user || user.tier === 0) {
-            const identifier = userId !== null ? userId.toString() : (req.headers['x-forwarded-for'] || req.socket.remoteAddress);
+            const identifier = userId !== null ? userId.toString() : visitorIdentifier(req);
             const identifierType = userId !== null ? 'userId' : 'ipAddress';
             const currentRecord = await db.collection('rate_limits').findOne({ identifier, identifierType });
             

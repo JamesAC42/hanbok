@@ -9,6 +9,7 @@ const { resolveTutorLanguage } = require('../../lib/tutorLanguage');
 // The server picks the tutor model (TUTOR_MODEL flag); clients can't choose.
 const { tutorModelConfig } = require('../../llm/tutorModel');
 const { wantsParts } = require('../../lib/tutorParts');
+const { visitorIdentifier } = require('../../utils/clientIp');
 
 // Helper function to get next sequence value
 async function getNextSequence(name) {
@@ -92,7 +93,7 @@ function getFirstDayOfMonth() {
 // Check conversation rate limits 
 const checkConversationRateLimits = async (req, db, requireSentence = false) => {
   const userId = req.session.user ? req.session.user.userId : null;
-  const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+  const ipAddress = visitorIdentifier(req);
   const monthStartDate = getFirstDayOfMonth();
   
   // Skip rate limiting for paid users (Plus tier)
@@ -362,7 +363,7 @@ async function createConversation(req, res) {
     await db.collection('conversation_messages').insertOne(userMessage);
 
     // Increment conversation rate limits
-    const identifier = userId !== null ? userId.toString() : (req.headers['x-forwarded-for'] || req.socket.remoteAddress);
+    const identifier = userId !== null ? userId.toString() : visitorIdentifier(req);
     const identifierType = userId !== null ? 'userId' : 'ipAddress';
     await incrementConversationRateLimits(identifier, identifierType, db);
     if (userId) {
@@ -803,7 +804,7 @@ async function updateConversationTitle(req, res) {
 async function getConversationLimits(req, res) {
   try {
     const userId = req.session.user ? req.session.user.userId : null;
-    const ipAddress = req.headers['x-forwarded-for'] || req.socket.remoteAddress;
+    const ipAddress = visitorIdentifier(req);
     const monthStartDate = getFirstDayOfMonth();
     const db = getDb();
 

@@ -24,6 +24,7 @@ const NON_LATIN = new Set(['ko', 'ja', 'zh', 'zh-TW', 'ru', 'hi']);
 const { logSpeakEvent } = require('../lib/speakEvents');
 const { recordAiUsage } = require('../lib/aiUsage');
 const { sendTeamAlert } = require('../utils/emailService');
+const { visitorIdentifier } = require('../utils/clientIp');
 const str = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const langOr = (code, fallback) => (SupportedLanguages[code] ? code : fallback);
 
@@ -606,7 +607,7 @@ const lines = async (req, res) => {
 const eventCounts = new Map();
 const event = async (req, res) => {
     const user = req.session?.user;
-    const who = user?.userId || req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'anon';
+    const who = user?.userId || visitorIdentifier(req);
     const minute = Math.floor(Date.now() / 60000);
     const key = `${who}:${minute}`;
     const n = (eventCounts.get(key) || 0) + 1;
