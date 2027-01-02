@@ -91,6 +91,8 @@ const Analysis = ({
         addingAll: savedWordsState.addingAll,
         saveAll: savedWordsState.saveAll,
         showParagraphLink: !inParagraph,
+        askNext: !isLyric && !inParagraph,
+        language: originalLanguage,
         hideAnonKeep: phraseKeep,
         pastLimit,
     };

@@ -438,11 +438,20 @@ const buildReviewEmails = async (db, now = new Date()) => {
 // sources / returned.doneBySource: where the questions opened (onboarding.source).
 const tally = (values) => values.reduce((acc, v) => { if (v != null) acc[v] = (acc[v] || 0) + 1; return acc; }, {});
 const utcDay = (d) => Math.floor(new Date(d).getTime() / DAY);
+// Sentences marked common (ours) or not (the learner's own), without their text
+const withCommon = async (db, sentences) => {
+    const texts = [...new Set(sentences.map((s) => s.text).filter(Boolean))];
+    const counts = texts.length === 0 ? [] : await db.collection('sentences').aggregate([
+        { $match: { text: { $in: texts } } }, // index sentence_cache_lookup
+        { $group: { _id: { text: '$text', userId: '$userId' }, n: { $sum: 1 } } },
+    ]).toArray();
+    return markCommon(sentences, counts);
+};
 const buildOnboarding = async (db, now = new Date()) => {
     const since30 = new Date(now.getTime() - 30 * DAY);
     const users = await db.collection('users').find(
         { dateCreated: { $gte: since30 } },
-        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1, signupSheet: 1, dailyBonus: 1, dailyBonusUsed: 1, hasUsedFreeTrial: 1, ...PAYING_PROJECTION } },
+        { projection: { userId: 1, dateCreated: 1, onboarding: 1, morningEmail: 1, signupSheet: 1, dailyBonus: 1, dailyBonusUsed: 1, nextLine: 1, hasUsedFreeTrial: 1, ...PAYING_PROJECTION } },
     ).toArray();
     const ids = users.map((u) => u.userId);
     const [sentences, words, reviews] = ids.length === 0 ? [[], [], []] : await Promise.all([
@@ -477,6 +486,14 @@ const buildOnboarding = async (db, now = new Date()) => {
         if (!at || new Date(s.dateCreated) < new Date(at) || utcDay(s.dateCreated) !== utcDay(at)) continue;
         if (!isStarterLine(u, s.text, s.originalLanguage)) ranOwn.add(s.userId);
     }
+    // Split on the box under a breakdown (utils/nextLine): who broke down a
+    // sentence of their own in the 24 hours after signing up
+    const firstDaySentences = sentences.filter((s) => {
+        const u = byId.get(s.userId);
+        const age = u?.nextLine ? new Date(s.dateCreated) - new Date(u.dateCreated) : -1;
+        return age >= 0 && age < DAY;
+    });
+    const ranOwnDay1 = new Set((await withCommon(db, firstDaySentences)).filter((s) => !s.common).map((s) => s.userId));
     const forDays = (days) => {
         const list = users.filter((u) => new Date(u.dateCreated) >= new Date(now.getTime() - days * DAY));
         const done = list.filter((u) => stateOf(u) === 'done');
@@ -554,6 +571,20 @@ const buildOnboarding = async (db, now = new Date()) => {
                 fullWeek: cameBackAfterPlan(group.filter((u) => planDay(u) + 7 < utcDay(now))),
             };
         }
+        // Box for the next sentence under a breakdown (utils/nextLine): ranOwn =
+        // broke down a sentence of their own within a day of signing up.
+        const byNextLine = {};
+        for (const half of ['on', 'off']) {
+            const group = list.filter((u) => u.nextLine === half);
+            byNextLine[half] = {
+                signups: group.length,
+                ranOwn: group.filter((u) => ranOwnDay1.has(u.userId)).length,
+                cardTrials: group.filter((u) => u.hasUsedFreeTrial === true).length,
+                paying: group.filter(isPaying).length,
+                returned: count(group.filter((u) => old.includes(u))),
+                fullWeek: count(group.filter((u) => week.includes(u))),
+            };
+        }
         return {
             signups: list.length,
             states: tally(list.map(stateOf)),
@@ -567,6 +598,7 @@ const buildOnboarding = async (db, now = new Date()) => {
             bySheet,
             byBonus,
             byOwnLine,
+            byNextLine,
         };
     };
     const morningSince = (ms) => users.filter((u) => u.morningEmail?.sentAt && new Date(u.morningEmail.sentAt) >= new Date(now.getTime() - ms)).length;
@@ -740,12 +772,7 @@ const buildFirstDay = async (db, now = new Date()) => {
         db.collection('speak_sessions').find({ ...mine, startedAt: { $gte: before } }, { projection: { userId: 1, startedAt: 1 } }).toArray(),
         db.collection('conversations').find({ ...mine, dateCreated: { $gte: before } }, { projection: { userId: 1, dateCreated: 1 } }).toArray(),
     ]);
-    const texts = [...new Set(sentences.map((s) => s.text).filter(Boolean))];
-    const counts = texts.length === 0 ? [] : await db.collection('sentences').aggregate([
-        { $match: { text: { $in: texts } } }, // index sentence_cache_lookup
-        { $group: { _id: { text: '$text', userId: '$userId' }, n: { $sum: 1 } } },
-    ]).toArray();
-    return firstDayFrom({ users, sentences: markCommon(sentences, counts), words, reviews, compose, speak, tutor, now });
+    return firstDayFrom({ users, sentences: await withCommon(db, sentences), words, reviews, compose, speak, tutor, now });
 };
 
 // Refer a friend (utils/invites): links made, the card under a breakdown, the

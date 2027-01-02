@@ -279,6 +279,7 @@ const login = async (req, res, redisClient) => {
                 signupSheet: user.signupSheet || null,
                 dailyBonus: user.dailyBonus || null,
                 dailyBonusLastDay: bonusLastDay(user),
+                nextLine: user.nextLine || null,
                 weekSentencesUsed,
                 weekSentencesTotal,
                 weekSentencesRemaining,

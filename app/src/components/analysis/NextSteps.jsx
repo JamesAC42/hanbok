@@ -12,10 +12,12 @@ import { queuePendingSave } from '@/lib/pendingSaves';
 import { track } from '@/lib/analytics';
 import Tiger from '@/components/Tiger';
 import { Fa6SolidParagraph } from '@/components/icons/Paragraph';
+import { showNextLine } from '@/lib/nextLine';
 import { markStage } from '@/lib/todayLoop';
 import { speakEvent } from '@/lib/speakEvents';
 import { composeEvent } from '@/lib/composeEvents';
 import { MaterialSymbolsEditNoteRounded } from '@/components/icons/EditNote';
+import NextLine from '@/components/analysis/NextLine';
 import TrialCard from '@/components/analysis/TrialCard';
 import InviteCard from '@/components/analysis/InviteCard';
 import PastLimitNote from '@/components/analysis/PastLimitNote';
@@ -167,12 +169,14 @@ const KeepBox = ({ user, words, unsavedWords, savedLoading, addingAll, saveAll, 
     );
 };
 
-const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, saveAll, className = '', compact = false, showParagraphLink = true, hideAnonKeep = false, pastLimit = false }) => {
+const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, saveAll, className = '', compact = false, showParagraphLink = true, askNext = false, language, hideAnonKeep = false, pastLimit = false }) => {
     const { user, loading } = useAuth();
     const savedCount = words.length - unsavedWords.length;
     // Refetch after saving words, since new cards change today's count.
     const cardsToday = useCardsToday(!!user && !addingAll, savedCount);
     const [toast, setToast] = useState(null);
+    // Split test: one box for the next sentence, in place of the three practice links
+    const nextLine = askNext && !loading && showNextLine(user);
 
     useEffect(() => {
         if (!toast) return;
@@ -203,6 +207,8 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                 onKept={(count) => count && setToast(`${plural(count, 'word')} added to your flashcards!`)}
             />}
 
+            {nextLine && <NextLine language={language} where={compact ? 'inline' : 'sidebar'} />}
+
             <InviteCard
                 sentence={sentenceId}
                 language={words[0]?.originalLanguage}
@@ -220,28 +226,32 @@ const NextSteps = ({ sentenceId, words, unsavedWords, savedLoading, addingAll, s
                     </span>
                 </Link>
             )}
-            <Link href="/compose?from=analysis" className={`${styles.alt} ${styles.altCompose}`} onClick={() => composeEvent('promo_click', { where: 'analysis' })}>
-                <span className={`${styles.altIcon} ${styles.altIconCompose}`}><MaterialSymbolsEditNoteRounded /></span>
-                <span>
-                    <b>Now write one yourself</b>
-                    <small>Compose gives you a sentence to translate, grades what you write and shows each fix.</small>
-                </span>
-            </Link>
-            <Link href="/speak?from=analysis" className={`${styles.alt} ${styles.altSpeak}`} onClick={() => speakEvent('promo_click', { where: 'analysis' })}>
-                <span className={styles.altFace} aria-hidden="true"><img src="/images/speak/sora/happy.webp" alt="" /></span>
-                <span>
-                    <b>Say it out loud with Sora and Horang</b>
-                    <small>Practice real conversations by voice, like ordering coffee. Free to try.</small>
-                </span>
-            </Link>
-            {showParagraphLink && (
-                <Link href="/extended-text" className={styles.alt}>
-                    <span className={styles.altIcon}><Fa6SolidParagraph /></span>
-                    <span>
-                        <b>Read a whole paragraph</b>
-                        <small>Paste the text around this sentence to read it in context.</small>
-                    </span>
-                </Link>
+            {!nextLine && (
+                <>
+                    <Link href="/compose?from=analysis" className={`${styles.alt} ${styles.altCompose}`} onClick={() => composeEvent('promo_click', { where: 'analysis' })}>
+                        <span className={`${styles.altIcon} ${styles.altIconCompose}`}><MaterialSymbolsEditNoteRounded /></span>
+                        <span>
+                            <b>Now write one yourself</b>
+                            <small>Compose gives you a sentence to translate, grades what you write and shows each fix.</small>
+                        </span>
+                    </Link>
+                    <Link href="/speak?from=analysis" className={`${styles.alt} ${styles.altSpeak}`} onClick={() => speakEvent('promo_click', { where: 'analysis' })}>
+                        <span className={styles.altFace} aria-hidden="true"><img src="/images/speak/sora/happy.webp" alt="" /></span>
+                        <span>
+                            <b>Say it out loud with Sora and Horang</b>
+                            <small>Practice real conversations by voice, like ordering coffee. Free to try.</small>
+                        </span>
+                    </Link>
+                    {showParagraphLink && (
+                        <Link href="/extended-text" className={styles.alt}>
+                            <span className={styles.altIcon}><Fa6SolidParagraph /></span>
+                            <span>
+                                <b>Read a whole paragraph</b>
+                                <small>Paste the text around this sentence to read it in context.</small>
+                            </span>
+                        </Link>
+                    )}
+                </>
             )}
 
             {toast && <div className={styles.toast} role="status">{toast}</div>}
