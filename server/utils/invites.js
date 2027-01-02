@@ -14,6 +14,7 @@
 const { newInviteCode, cleanInviteCode } = require('../lib/inviteCodes');
 const { signupSheetFields } = require('./signupSheet');
 const { dailyBonusFields } = require('./dailyBonus');
+const { nextLineFields } = require('./nextLine');
 const { isPaying } = require('./autoTrial');
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -69,12 +70,12 @@ const findInviter = async (db, attribution, env = process.env) => {
 };
 
 // Fields for a brand-new account that depend on whether it was invited. Invited
-// accounts stay out of both sign-up split tests: their trial is longer, so
+// accounts stay out of the sign-up split tests: their trial is longer, so
 // they would skew either half. signupSheet 'invited' still shows the trial sheet
 // but counts in neither half (snapshot bySheet reads only 'on' and 'off').
 const newAccountFields = (inviter, now = new Date()) => (inviter
     ? { signupSheet: 'invited', referredBy: { userId: inviter.userId, code: inviter.code, at: now } }
-    : { ...signupSheetFields(), ...dailyBonusFields() });
+    : { ...signupSheetFields(), ...dailyBonusFields(), ...nextLineFields() });
 
 // The invite row for a new account that was just saved. Never throws.
 const recordInvite = async (db, user) => {

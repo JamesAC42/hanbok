@@ -93,14 +93,18 @@ export const GOALS = [
 // Same as the analyzer's box
 export const OWN_LINE_MAX = 200;
 
-// The half that is asked for their own line (user.onboarding.ownLine 'on').
-// Their own line uses a free breakdown and ours don't, so anyone with none left
-// this week keeps the old last step instead of running into the limit.
-export const showOwnLine = (user) => {
-    if (user?.onboarding?.ownLine !== 'on') return false;
+// A sentence of their own would go through: a paid plan, breakdowns bought
+// earlier, or some left this week
+export const canBreakDown = (user) => {
+    if (!user) return false;
     if ((user.tier || 0) > 0 || (user.remainingSentenceAnalyses || 0) > 0) return true;
     return user.weekSentencesRemaining === undefined || user.weekSentencesRemaining > 0;
 };
+
+// The half that is asked for their own line (user.onboarding.ownLine 'on').
+// Their own line uses a free breakdown and ours don't, so anyone with none left
+// this week keeps the old last step instead of running into the limit.
+export const showOwnLine = (user) => user?.onboarding?.ownLine === 'on' && canBreakDown(user);
 
 const OWN_IDEAS = {
     shows: 'a line from a show',
