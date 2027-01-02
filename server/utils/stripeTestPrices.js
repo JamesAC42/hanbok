@@ -9,6 +9,7 @@ const TEST_STAND_INS = {
     price_1QtBf2Dv6kE7Gatasq6pq1Tc: { name: 'Hanbok Plus', amount: 1000, interval: 'month' },
     price_1RjhBODv6kE7GatajkAfu5cB: { name: 'Hanbok Plus (yearly)', amount: 9900, interval: 'year' },
     price_1R5e8hDv6kE7Gata5CKPAu0Z: { name: '100 extra breakdowns', amount: 100 },
+    price_1UiMdCDv6kE7Gata0tHqutOu: { name: 'Hanbok Lifetime Plus', amount: 19900 },
 };
 
 const isTestMode = (key = process.env.STRIPE_SECRET_KEY) => typeof key === 'string' && key.startsWith('sk_test_');

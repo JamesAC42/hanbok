@@ -6,7 +6,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { isPlayStoreApp } from '@/lib/pwa';
 import { track } from '@/lib/analytics';
 import { PRICE_IDS, startCheckout } from '@/lib/checkout';
-import { PLAN_PRICES, BASIC_FOR_SALE, dealYearlyPrice, formatPrice, dealAmountLabel, dealEndsLabel } from '@/lib/plans';
+import { PLAN_PRICES, BASIC_FOR_SALE, dealYearlyPrice, formatPrice, dealAmountLabel, dealEndsLabel, lifetimeNowPrice } from '@/lib/plans';
 import styles from '@/styles/components/limitreachedpopup.module.scss';
 import { FREE_WEEKLY } from '@/lib/freePlan';
 import { readWaitingSentence } from '@/lib/waitingSentence';
@@ -40,6 +40,10 @@ const PLANS = {
         price: { yearly: PRICE_IDS.PLUS_SUBSCRIPTION_YEARLY, monthly: PRICE_IDS.PLUS_SUBSCRIPTION },
     },
 };
+// Lifetime Plus beside Plus, once the server's offer says so
+// (LIFETIME_IN_LIMIT_POPUP_FROM). For people who don't want one more
+// subscription. Never preselected: Plus stays the first choice.
+const LIFETIME_LINES = ['Everything in Plus, for good', 'New features included', 'Nothing to renew or cancel'];
 // Plans on offer: Plus only since Basic stopped selling (BASIC_FOR_SALE).
 const SHOWN = BASIC_FOR_SALE ? ['basic', 'plus'] : ['plus'];
 const firstPlan = (trialDays) => (trialDays || !BASIC_FOR_SALE ? 'plus' : 'basic');
@@ -51,6 +55,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
     const { user } = useAuth();
     const trialDays = (typeof window !== 'undefined' && isPlayStoreApp()) ? 0 : (user?.plusCardTrialDays || 0);
     const [deal, setDeal] = useState(null);
+    const [lifetime, setLifetime] = useState(null);
     const [busy, setBusy] = useState(false);
     const [plan, setPlan] = useState(firstPlan(trialDays));
     const [billing, setBilling] = useState('monthly');
@@ -73,7 +78,15 @@ const WeeklyLimitPopup = ({ onClose }) => {
         let cancelled = false;
         fetch('/api/pricing/offer', { credentials: 'include' })
             .then((res) => (res.ok ? res.json() : null))
-            .then((data) => { if (!cancelled && data?.deal?.eligible) setDeal(data.deal); })
+            .then((data) => {
+                if (cancelled) return;
+                if (data?.deal?.eligible) setDeal(data.deal);
+                const life = data?.lifetime;
+                if (life?.inLimitPopup && life.priceId && !life.owned && !isPlayStoreApp()) {
+                    setLifetime(life);
+                    track('limit_lifetime_view', { price: lifetimeNowPrice(life), trialOffered: trialDays ? 1 : 0 });
+                }
+            })
             .catch(() => {});
         return () => { cancelled = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -98,17 +111,23 @@ const WeeklyLimitPopup = ({ onClose }) => {
         if (!ok) window.location.href = '/pricing';
     };
 
-    const go = () => buy(`${plan}_${billing}${trial ? '_trial' : ''}`, PLANS[plan].price[billing], {
-        offer: trial ? 'limitTrial' : 'weeklyLimit',
-        where: `${plan}_${billing}`,
-    });
+    const once = plan === 'lifetime';
+    const go = () => (once
+        ? buy('lifetime', lifetime.priceId, { plan: 'LIFETIME', offer: 'weeklyLimit', where: 'lifetime' })
+        : buy(`${plan}_${billing}${trial ? '_trial' : ''}`, PLANS[plan].price[billing], {
+            offer: trial ? 'limitTrial' : 'weeklyLimit',
+            where: `${plan}_${billing}`,
+        }));
 
-    const amount = billing === 'yearly' ? yearly(plan) : PLAN_PRICES[plan].monthly;
+    const amount = once ? lifetimeNowPrice(lifetime) : billing === 'yearly' ? yearly(plan) : PLAN_PRICES[plan].monthly;
     const period = billing === 'yearly' ? 'a year' : 'a month';
     const cta = busy && busy !== 'more_sentences'
         ? 'Opening checkout…'
+        : once ? `Get Lifetime Plus for ${formatPrice(amount)}`
         : trial ? `Start ${trialDays} days free` : `Get ${PLANS[plan].name} for ${formatPrice(amount)} ${period}`;
-    const ctaNote = trial
+    const ctaNote = once
+        ? 'One payment, not a subscription. 30-day money-back guarantee.'
+        : trial
         ? `$0 today. Then ${formatPrice(amount)} ${period} from ${chargeDate(trialDays)}, unless you cancel. We email you 3 days before.`
         : 'Cancel anytime. 30-day money-back guarantee.';
 
@@ -145,9 +164,9 @@ const WeeklyLimitPopup = ({ onClose }) => {
                             key={b}
                             type="button"
                             role="radio"
-                            aria-checked={billing === b}
-                            className={billing === b ? styles.billingOn : undefined}
-                            onClick={() => pick(plan, b)}
+                            aria-checked={!once && billing === b}
+                            className={!once && billing === b ? styles.billingOn : undefined}
+                            onClick={() => pick(once ? 'plus' : plan, b)}
                         >
                             {b === 'yearly' ? 'Yearly' : 'Monthly'}
                             {b === 'yearly' && <span className={styles.save}>Save {SHOWN.length > 1 ? 'up to ' : ''}{Math.max(...SHOWN.map(saving))}%</span>}
@@ -155,7 +174,7 @@ const WeeklyLimitPopup = ({ onClose }) => {
                     ))}
                 </div>
 
-                <div className={`${styles.plans} ${SHOWN.length === 1 ? styles.plansOne : ''}`} role="radiogroup" aria-label="Plan">
+                <div className={`${styles.plans} ${SHOWN.length === 1 && !lifetime ? styles.plansOne : ''}`} role="radiogroup" aria-label="Plan">
                     {SHOWN.map((key) => {
                         const p = PLANS[key];
                         const y = yearly(key);
@@ -189,6 +208,26 @@ const WeeklyLimitPopup = ({ onClose }) => {
                             </button>
                         );
                     })}
+                    {lifetime && (
+                        <button
+                            type="button"
+                            role="radio"
+                            aria-checked={once}
+                            className={`${styles.plan} ${once ? styles.planOn : ''}`}
+                            onClick={() => pick('lifetime')}
+                        >
+                            <span className={styles.planTop}><b>Lifetime Plus</b></span>
+                            <span className={styles.planPrice}>
+                                {formatPrice(lifetimeNowPrice(lifetime))}<small>once</small>
+                            </span>
+                            <span className={styles.planBilled}>
+                                {lifetime.sale && <><s>{formatPrice(lifetime.amount)}</s>{' '}</>}not another subscription
+                            </span>
+                            <ul>
+                                {LIFETIME_LINES.map((l) => <li key={l}>{l}</li>)}
+                            </ul>
+                        </button>
+                    )}
                 </div>
 
                 <button type="button" data-upsell className={styles.buyButton} onClick={go} disabled={!!busy}>

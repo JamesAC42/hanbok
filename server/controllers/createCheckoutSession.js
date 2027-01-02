@@ -99,7 +99,7 @@ const createCheckoutSession = async (req, res) => {
             sessionConfig.payment_intent_data = { metadata: { lifetime: 'true' } };
             sessionConfig.customer_creation = 'always';
             const offer = await getLifetimeOffer({
-                retrievePrice: (id) => stripe.prices.retrieve(id),
+                retrievePrice: async (id) => stripe.prices.retrieve(await resolvePrice(stripe, id)),
                 retrieveCoupon: (id) => stripe.coupons.retrieve(id),
             });
             if (offer?.sale) {

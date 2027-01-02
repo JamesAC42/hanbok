@@ -58,6 +58,8 @@ const checkoutsFrom = (sessions, users, { now = Date.now(), days }) => {
     return {
         ...tally(rows),
         byPlan: tallyBy(rows, 'plan'),
+        // Lifetime by button, e.g. weeklyLimit = the weekly limit popup
+        lifetimeByButton: tallyBy(rows.filter((r) => r.plan === 'lifetime'), 'button'),
         // Subscriptions only
         subscriptions: { ...tally(plans), byButton: tallyBy(plans, 'button'), byTrial: tallyBy(plans, 'trial'), byAccount: tallyBy(plans, 'account') },
     };

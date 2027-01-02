@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const {
     isLifetimePrice, hasLifetime, amountFromPrice, salePrice, getLifetimeOffer,
     resetLifetimeCache, lifetimeUpdate, subscriptionAfterLifetime,
-    scheduledSale, saleCouponId, saleName,
+    scheduledSale, saleCouponId, saleName, lifetimeInLimitPopup,
 } = require('../utils/lifetime');
 const { resetDealCache } = require('../utils/yearlyDeal');
 const { trialEndsAt, isPaying } = require('../utils/autoTrial');
@@ -130,4 +130,13 @@ test('the staging preview is never in the production flags', () => {
     const path = require('node:path');
     const prod = fs.readFileSync(path.join(__dirname, '../config/flags.production.env'), 'utf8');
     assert.doesNotMatch(prod, /^LIFETIME_PREVIEW=/m);
+});
+
+test('Lifetime in the weekly limit popup: off without a date, on from it', () => {
+    const at = (iso) => Date.parse(iso);
+    assert.strictEqual(lifetimeInLimitPopup({}, at('2027-01-10T00:00:00Z')), false);
+    assert.strictEqual(lifetimeInLimitPopup({ LIFETIME_IN_LIMIT_POPUP_FROM: 'soon' }, at('2027-01-10T00:00:00Z')), false);
+    const e = { LIFETIME_IN_LIMIT_POPUP_FROM: '2027-01-13T05:00:00Z' };
+    assert.strictEqual(lifetimeInLimitPopup(e, at('2027-01-13T04:59:00Z')), false);
+    assert.strictEqual(lifetimeInLimitPopup(e, at('2027-01-13T05:00:00Z')), true);
 });

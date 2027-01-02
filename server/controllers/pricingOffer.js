@@ -4,12 +4,13 @@ const { plusTrialDays, trialDaysFor, isTrialEligible } = require('../utils/plusT
 const { getYearlyDeal, isDealEligible } = require('../utils/yearlyDeal');
 const { getTrialEndOffer, getTrialEndMonthlyOffer } = require('../utils/trialEndOffer');
 const { carryOverTrialEnd } = require('../utils/autoTrial');
-const { getLifetimeOffer, previewLifetimeOffer, hasLifetime, lifetimePriceId } = require('../utils/lifetime');
+const { getLifetimeOffer, previewLifetimeOffer, hasLifetime, lifetimePriceId, lifetimeInLimitPopup } = require('../utils/lifetime');
+const { resolvePrice } = require('../utils/stripeTestPrices');
 const { stagingToolsOn } = require('./stagingTools');
 
 const stripe = require('stripe')(process.env.STRIPE_SECRET_KEY);
 const retrieveCoupon = (id) => stripe.coupons.retrieve(id);
-const retrievePrice = (id) => stripe.prices.retrieve(id);
+const retrievePrice = async (id) => stripe.prices.retrieve(await resolvePrice(stripe, id));
 
 // What the pricing page should say about the student price for this visitor.
 const getPricingOffer = async (req, res) => {
@@ -23,7 +24,7 @@ const getPricingOffer = async (req, res) => {
         deal: null,
         // Cheap first month of Plus right after the no-card trial (TRIAL_END_MONTHLY_COUPON_ID)
         monthly: null,
-        // Lifetime Plus while LIFETIME_PRICE_ID is set: { amount, currency, sale, owned }
+        // Lifetime Plus while LIFETIME_PRICE_ID is set: { amount, currency, sale, owned, inLimitPopup }
         lifetime: null
     };
     // Staging only: a fake sale so the sale strip can be checked (utils/lifetime).
@@ -31,7 +32,7 @@ const getPricingOffer = async (req, res) => {
     const lifetime = preview || await getLifetimeOffer({ retrievePrice, retrieveCoupon });
     if (lifetime) {
         const { sale, ...rest } = lifetime;
-        offer.lifetime = { ...rest, priceId: lifetimePriceId(), sale: sale ? (({ couponId, ...shown }) => shown)(sale) : null, owned: false };
+        offer.lifetime = { ...rest, priceId: lifetimePriceId(), sale: sale ? (({ couponId, ...shown }) => shown)(sale) : null, owned: false, inLimitPopup: lifetimeInLimitPopup() };
     }
     const deal = await getYearlyDeal(retrieveCoupon);
     if (deal) {
