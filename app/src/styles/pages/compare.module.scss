@@ -299,7 +299,7 @@ $wide: 900px;
     grid-template-columns: 1fr 1fr;
 
     @media (min-width: 48rem) {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
         padding: 1.25rem;
     }
 }
@@ -331,6 +331,7 @@ $wide: 900px;
 }
 
 .job_analyzer { --tone: var(--bp-read); --tone-soft: var(--bp-read-soft); }
+.job_course { --tone: var(--bp-pink-d); --tone-soft: var(--bp-pink-soft); }
 .job_translator { --tone: var(--bp-und-d); --tone-soft: var(--bp-und-soft); }
 .job_dictionary { --tone: var(--bp-keep-d); --tone-soft: var(--bp-keep-soft); }
 .job_immersion { --tone: var(--bp-purple-d); --tone-soft: var(--bp-purple-soft); }
