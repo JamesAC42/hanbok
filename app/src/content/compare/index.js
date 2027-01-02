@@ -12,7 +12,7 @@ const PLUS_PM = formatPrice(perMonthPrice(PLAN_PRICES.plus.yearly));
 //
 // Rules for this file (see README.md):
 // - Every fact about another tool comes from its own site or store listing, checked
-//   on CHECKED. Put the pages you used in `sources`. Re-check before editing prices.
+//   on CHECKED, or on the entry's own `checked` month. Put the pages you used in `sources`. Re-check before editing prices.
 // - Say where the other tool wins. Never write a list with Hanbok first and no flaws.
 // - Hanbok facts live in HANBOK below, so one change updates every page.
 
@@ -685,6 +685,70 @@ export const competitors = [
             { label: 'ichi.moe FAQ', url: 'https://ichi.moe/faq.html' },
         ],
     },
+    {
+        slug: 'talk-to-me-in-korean',
+        summary: 'Step-by-step Korean lessons from beginner to advanced, with separate apps for stories and speaking. Korean only.',
+        name: 'Talk To Me In Korean',
+        site: 'https://talktomeinkorean.com',
+        lang: 'ko',
+        kind: 'course',
+        checked: 'January 2027',
+        bestFor: 'Korean lessons in order, from zero to advanced',
+        languagesShort: 'Korean',
+        freeShort: '7-day trial, no free plan for Courses',
+        priceShort: '$16.99/mo or $122/yr',
+        seo: {
+            title: 'Hanbok vs Talk To Me In Korean: Which to Use?',
+            description: 'Talk To Me In Korean teaches you step by step with lessons. Hanbok explains the real Korean you read and hear. Prices, features and who should pick which.',
+        },
+        h1: 'Hanbok vs Talk To Me In Korean: which one do you need?',
+        lead: 'They do different jobs. Talk To Me In Korean (TTMIK) is a course: lessons in order, from the alphabet up. Hanbok starts from a sentence you found yourself and explains every word and ending in it. Pick TTMIK if you want to be told what to learn next. Pick Hanbok if you already read books, lyrics, webtoons or messages and keep getting stuck.',
+        pickThem: [
+            'You are starting from zero and want someone to set the order',
+            'You learn best by listening to or watching a teacher',
+            'You want lessons with quizzes and review at every level',
+            'You like printed textbooks, which TTMIK also sells',
+        ],
+        pickUs: [
+            'You know the basics and want to read real Korean now',
+            'You have a sentence in front of you and need to know why it means that',
+            'You want the words you look up to come back as flashcards',
+            'You also study Japanese or Chinese',
+        ],
+        theyWin: [
+            'A real course: more than 1,700 lessons across 10 levels. Hanbok has short guides and grammar practice, not a full course.',
+            'Lessons planned and recorded by a teaching team. Hanbok\'s breakdowns are written by AI and can be wrong, mostly with slang, names and very long sentences.',
+            'TTMIK Stories, a separate app with more than 1,500 stories read by voice actors.',
+            'Seyo, a separate speaking app with pronunciation feedback.',
+        ],
+        weWin: [
+            'It works on any sentence you bring: a novel, a webtoon, a lyric, a text from a friend.',
+            'Every word, particle and ending is explained where it stands, so you don\'t have to hunt for the lesson that covers it.',
+            'Words you save keep the sentence you found them in and come back as flashcards.',
+            `Plus is ${PLUS_M} a month or ${PLUS_Y} a year. TTMIK Courses is $16.99 a month or $122 a year at full price, before tax, and is often discounted.`,
+        ],
+        together: 'They work well side by side. Take a lesson in TTMIK, then find the same ending in something you enjoy reading and paste the line into Hanbok to see it at work.',
+        rows: {
+            what: 'A Korean course with audio and video lessons',
+            languages: 'Korean only, taught in English',
+            breakdown: 'No. Lessons explain the sentences the teachers chose',
+            grammar: 'Yes, lesson by lesson, across 10 levels',
+            audio: 'Yes, lessons are audio and video',
+            course: 'Yes. More than 1,700 lessons from beginner to advanced, with quizzes',
+            platforms: 'Web and a phone app. Stories and Seyo are separate apps',
+            free: 'No free plan for Courses. 7-day trial on the monthly plan, and a free sample lesson',
+            price: 'Courses $16.99 a month or $122 a year at full price, before tax. Stories and Seyo cost extra',
+        },
+        faq: [
+            { q: 'Can Hanbok replace Talk To Me In Korean?', a: 'Not if you are a beginner who wants lessons in order. If you already know the basics and mostly want to read and understand real Korean, Hanbok may be all you need. Many people start with a course and move to a sentence tool once they can read on their own.' },
+            { q: 'Is Talk To Me In Korean free?', a: 'TTMIK Courses is paid: $16.99 a month, or $122 a year before discounts, with a 7-day free trial on the monthly plan. It offers a free sample lesson. Stories and Seyo are separate apps with their own price.' },
+            { q: 'Which is better for an intermediate learner?', a: `It depends on what stops you. If you don't know what to study next, a course like TTMIK helps. If you know what you want to read but sentences fall apart halfway, paste them into Hanbok. The free plan gives ${FREE_WEEKLY} breakdowns a week, so you can test it on your own book first.` },
+        ],
+        sources: [
+            { label: 'TTMIK Courses plans', url: 'https://courses.talktomeinkorean.com/pricing' },
+            { label: 'TTMIK home and yearly offers', url: 'https://courses.talktomeinkorean.com/' },
+        ],
+    },
 ];
 
 const bySlug = new Map(competitors.map((c) => [c.slug, c]));
@@ -699,6 +763,7 @@ export const tableRows = (c) => ROWS.filter((r) => c.rows[r.key]).map((r) => ({ 
 
 // Groups on /alternatives, by the job each kind of tool does.
 export const KINDS = [
+    { key: 'course', title: 'Take a course', text: 'Lessons in order, from the alphabet up. They choose the sentences.' },
     { key: 'analyzer', title: 'Explain a sentence', text: 'Paste a sentence and get its words, particles, endings and grammar.' },
     { key: 'translator', title: 'Translate it', text: 'Get the meaning fast. They don\'t explain the grammar.' },
     { key: 'dictionary', title: 'Look up a word', text: 'Dictionaries and pop-up dictionaries for one word at a time.' },

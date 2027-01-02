@@ -96,7 +96,7 @@ export default async function ComparePage({ params }) {
                             <ul>{c.pickUs.map((t) => <li key={t}>{t}</li>)}</ul>
                         </div>
                         <p className={s.checked}>
-                            Checked against {c.name}&apos;s own site in {CHECKED_LABEL}. <a href="#sources">Sources</a>
+                            Checked against {c.name}&apos;s own site in {c.checked || CHECKED_LABEL}. <a href="#sources">Sources</a>
                         </p>
                     </div>
                 </Hero>
@@ -171,7 +171,7 @@ export default async function ComparePage({ params }) {
 
                 <section className={al.section} id="sources" aria-label="Sources">
                     <div className={s.sources}>
-                        Facts about {c.name} were checked in {CHECKED_LABEL} on these pages. Prices and features change, so check
+                        Facts about {c.name} were checked in {c.checked || CHECKED_LABEL} on these pages. Prices and features change, so check
                         {' '}{c.name}&apos;s site before you buy. If something here is out of date, tell us on the{' '}
                         <Link href="/feedback">feedback page</Link>.
                         <ul>
