@@ -1,0 +1,3592 @@
+[
+ {
+  "slug": "empty-houses",
+  "title": "Empty Houses",
+  "kind": "Article",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "인구",
+       "g": "population"
+      }
+     ],
+     [
+      {
+       "t": "감소",
+       "g": "decrease"
+      },
+      {
+       "t": "로",
+       "g": "by, due to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "인해",
+       "g": "because of (로 인해)",
+       "base": "인하다"
+      }
+     ],
+     [
+      {
+       "t": "빈집",
+       "g": "empty house"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늘",
+       "g": "to increase",
+       "base": "늘다"
+      },
+      {
+       "t": "고",
+       "g": "doing (with 있다)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be (doing)",
+       "base": "있다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시골",
+       "g": "countryside"
+      }
+     ],
+     [
+      {
+       "t": "마을",
+       "g": "village"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많",
+       "g": "to be many",
+       "base": "많다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Because of a falling population, many country villages have more and more empty houses."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "살",
+       "g": "to live",
+       "base": "살다"
+      },
+      {
+       "t": "지",
+       "g": "links to a negative verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않",
+       "g": "to not do",
+       "base": "않다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "house"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "금방",
+       "g": "quickly, soon"
+      }
+     ],
+     [
+      {
+       "t": "낡",
+       "g": "to get old, worn",
+       "base": "낡다"
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마련이",
+       "g": "to be bound to (after -기)",
+       "base": "마련이다"
+      },
+      {
+       "t": "어서",
+       "g": "because",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마을",
+       "g": "village"
+      }
+     ],
+     [
+      {
+       "t": "전체",
+       "g": "whole"
+      },
+      {
+       "t": "의",
+       "g": "of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "분위기",
+       "g": "mood, atmosphere"
+      },
+      {
+       "t": "까지",
+       "g": "even",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어둡",
+       "g": "to be dark, gloomy",
+       "base": "어둡다"
+      },
+      {
+       "t": "게",
+       "g": "so that it is, -ly",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만든다",
+       "g": "makes, plain",
+       "base": "만들다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "A house with no one in it is bound to wear out quickly, and this makes the mood of the whole village gloomy."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "이",
+       "g": "this"
+      },
+      {
+       "t": "에",
+       "g": "in response to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one, a certain"
+      }
+     ],
+     [
+      {
+       "t": "마을",
+       "g": "village"
+      },
+      {
+       "t": "에서는",
+       "g": "in (with topic marker)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "주민",
+       "g": "resident"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "힘",
+       "g": "strength"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "모아",
+       "g": "gather, and so",
+       "base": "모으다"
+      }
+     ],
+     [
+      {
+       "t": "빈집",
+       "g": "empty house"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "고치",
+       "g": "to fix",
+       "base": "고치다"
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시작했다",
+       "g": "started, plain",
+       "base": "시작하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "In response, the residents of one village joined forces and began to repair the empty houses."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "고친",
+       "g": "repaired (modifier)",
+       "base": "고치다"
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "house"
+      }
+     ],
+     [
+      {
+       "t": "가운데",
+       "g": "among"
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "곳",
+       "g": "place"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "작",
+       "g": "to be small",
+       "base": "작다"
+      },
+      {
+       "t": "은",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "책방",
+       "g": "bookshop"
+      },
+      {
+       "t": "이",
+       "g": "marks what it becomes",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "되",
+       "g": "to become",
+       "base": "되다"
+      },
+      {
+       "t": "었",
+       "g": "past",
+       "p": true
+      },
+      {
+       "t": "고",
+       "g": "and",
+       "p": true
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "다른",
+       "g": "other, different"
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one"
+      }
+     ],
+     [
+      {
+       "t": "곳",
+       "g": "place"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "여행객",
+       "g": "traveler"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "위한",
+       "g": "for (를 위한)",
+       "base": "위하다"
+      }
+     ],
+     [
+      {
+       "t": "숙소",
+       "g": "place to stay"
+      },
+      {
+       "t": "가",
+       "g": "marks what it becomes",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "되",
+       "g": "to become",
+       "base": "되다"
+      },
+      {
+       "t": "었다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "One of the repaired houses became a small bookshop, and another became a place for travelers to stay."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "마을",
+       "g": "village"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "찾",
+       "g": "to visit, seek",
+       "base": "찾다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많아질수록",
+       "g": "the more they increase",
+       "base": "많아지다"
+      }
+     ],
+     [
+      {
+       "t": "조용하",
+       "g": "to be quiet",
+       "base": "조용하다"
+      },
+      {
+       "t": "던",
+       "g": "used to be (modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "골목",
+       "g": "alley"
+      },
+      {
+       "t": "에도",
+       "g": "in ... too",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "웃음소리",
+       "g": "sound of laughter"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늘",
+       "g": "to increase",
+       "base": "늘다"
+      },
+      {
+       "t": "어",
+       "g": "and so (joined to the next verb)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "갔다",
+       "g": "kept on, went on, plain",
+       "base": "가다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The more people visited, the more laughter was heard in the once quiet alleys."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "처음",
+       "g": "beginning"
+      },
+      {
+       "t": "에는",
+       "g": "at (with topic marker)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "반대하",
+       "g": "to oppose",
+       "base": "반대하다"
+      },
+      {
+       "t": "던",
+       "g": "used to (modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "주민",
+       "g": "resident"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이제",
+       "g": "now"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "남",
+       "g": "to remain",
+       "base": "남다"
+      },
+      {
+       "t": "은",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "빈집",
+       "g": "empty house"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어떻게",
+       "g": "how"
+      }
+     ],
+     [
+      {
+       "t": "쓸지",
+       "g": "whether, how to use",
+       "base": "쓰다"
+      }
+     ],
+     [
+      {
+       "t": "함께",
+       "g": "together"
+      }
+     ],
+     [
+      {
+       "t": "의논하",
+       "g": "to discuss",
+       "base": "의논하다"
+      },
+      {
+       "t": "고",
+       "g": "doing (with 있다)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be (doing)",
+       "base": "있다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Even residents who were against it at first are now discussing together how to use the remaining houses."
+   }
+  ],
+  "question": "무엇에 대한 글인지 고르십시오.",
+  "questionEn": "Choose what the text is about.",
+  "choices": [
+   "시골의 인구가 줄어드는 원인",
+   "여행객에게 인기 있는 숙소의 특징",
+   "시골에서 책방을 운영하는 방법",
+   "빈집을 고쳐 활기를 되찾은 마을"
+  ],
+  "choicesEn": [
+   "Why the country population is falling",
+   "What popular places to stay have in common",
+   "How to run a bookshop in the country",
+   "A village that got its energy back by repairing empty houses"
+  ],
+  "answer": 3,
+  "why": "The text follows one village where residents 빈집을 고치기 시작했다 and laughter returned. The bookshop and the place to stay are only examples, and 인구 감소 is just the background: the text never explains its cause."
+ },
+ {
+  "slug": "bored-children",
+  "title": "Let Them Be Bored",
+  "kind": "Essay",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "요즘",
+       "g": "these days"
+      }
+     ],
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "의",
+       "g": "of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하루",
+       "g": "day"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "학원",
+       "g": "private academy"
+      },
+      {
+       "t": "과",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "숙제",
+       "g": "homework"
+      },
+      {
+       "t": "로",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "빈틈없이",
+       "g": "without a gap"
+      }
+     ],
+     [
+      {
+       "t": "채워져",
+       "g": "be filled (with 있다: state)",
+       "base": "채워지다"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be (in a state)",
+       "base": "있다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Children's days are now filled without a gap with academies and homework."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "심심해하",
+       "g": "to feel bored",
+       "base": "심심해하다"
+      },
+      {
+       "t": "면",
+       "g": "when, if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시간",
+       "g": "time"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "낭비한다",
+       "g": "waste, plain",
+       "base": "낭비하다"
+      },
+      {
+       "t": "고",
+       "g": "that (quoting a thought)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "여겨",
+       "g": "regard, and so",
+       "base": "여기다"
+      }
+     ],
+     [
+      {
+       "t": "곧바로",
+       "g": "right away"
+      }
+     ],
+     [
+      {
+       "t": "새로운",
+       "g": "new",
+       "base": "새롭다"
+      }
+     ],
+     [
+      {
+       "t": "활동",
+       "g": "activity"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "찾아",
+       "g": "find (joined to the next verb)",
+       "base": "찾다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "to do for someone",
+       "base": "주다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "부모",
+       "g": "parent"
+      },
+      {
+       "t": "도",
+       "g": "also, even",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많",
+       "g": "to be many",
+       "base": "많다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Many parents think a bored child is wasting time and find them a new activity right away."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "그러나",
+       "g": "however"
+      }
+     ],
+     [
+      {
+       "t": "할",
+       "g": "to do (modifier)",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "thing to do, work"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "정해져",
+       "g": "be decided (with 있다: state)",
+       "base": "정해지다"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be (in a state)",
+       "base": "있다"
+      },
+      {
+       "t": "지",
+       "g": "links to a negative verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않",
+       "g": "to not be",
+       "base": "않다"
+      },
+      {
+       "t": "을",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time, when"
+      }
+     ],
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "스스로",
+       "g": "by oneself"
+      }
+     ],
+     [
+      {
+       "t": "놀이",
+       "g": "play, game"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만들",
+       "g": "to make",
+       "base": "만들다"
+      },
+      {
+       "t": "어",
+       "g": "joined to the next verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "내",
+       "g": "to come up with, produce",
+       "base": "내다"
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마련이",
+       "g": "to be bound to (after -기)",
+       "base": "마련이다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "However, when nothing is planned, children are bound to come up with games by themselves."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "상자",
+       "g": "box"
+      }
+     ],
+     [
+      {
+       "t": "하나",
+       "g": "one"
+      },
+      {
+       "t": "로",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "집",
+       "g": "house"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "짓",
+       "g": "to build",
+       "base": "짓다"
+      },
+      {
+       "t": "기도",
+       "g": "sometimes (기도 하다)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "to do (after -기도)",
+       "base": "하다"
+      },
+      {
+       "t": "고",
+       "g": "and",
+       "p": true
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "구름",
+       "g": "cloud"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보",
+       "g": "to look at",
+       "base": "보다"
+      },
+      {
+       "t": "며",
+       "g": "while",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이야기",
+       "g": "story"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "지어내",
+       "g": "to make up",
+       "base": "지어내다"
+      },
+      {
+       "t": "기도",
+       "g": "sometimes (기도 하다)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한다",
+       "g": "do (after -기도), plain",
+       "base": "하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "They may build a house out of a single box, or make up a story while looking at the clouds."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "이러한",
+       "g": "such, this kind of",
+       "base": "이러하다"
+      }
+     ],
+     [
+      {
+       "t": "경험",
+       "g": "experience"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "쌓일수록",
+       "g": "the more it builds up",
+       "base": "쌓이다"
+      }
+     ],
+     [
+      {
+       "t": "스스로",
+       "g": "by oneself"
+      }
+     ],
+     [
+      {
+       "t": "생각하",
+       "g": "to think",
+       "base": "생각하다"
+      },
+      {
+       "t": "고",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "결정하",
+       "g": "to decide",
+       "base": "결정하다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "힘",
+       "g": "power, ability"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "자란다",
+       "g": "grows, plain",
+       "base": "자라다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The more such experiences build up, the more the ability to think and decide for oneself grows."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "따라서",
+       "g": "therefore"
+      }
+     ],
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "심심하",
+       "g": "to be bored",
+       "base": "심심하다"
+      },
+      {
+       "t": "다고",
+       "g": "that (reported speech)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "말할",
+       "g": "say (modifier)",
+       "base": "말하다"
+      }
+     ],
+     [
+      {
+       "t": "때",
+       "g": "time, when"
+      }
+     ],
+     [
+      {
+       "t": "서둘러",
+       "g": "in a hurry",
+       "base": "서두르다"
+      }
+     ],
+     [
+      {
+       "t": "할",
+       "g": "to do (modifier)",
+       "base": "하다"
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "thing to do, work"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "정해",
+       "g": "decide (joined to the next verb)",
+       "base": "정하다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "to do for someone",
+       "base": "주다"
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      },
+      {
+       "t": "보다는",
+       "g": "rather than",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "잠시",
+       "g": "for a moment"
+      }
+     ],
+     [
+      {
+       "t": "기다려",
+       "g": "wait (joined to the next verb)",
+       "base": "기다리다"
+      }
+     ],
+     [
+      {
+       "t": "줄",
+       "g": "do for someone (modifier)",
+       "base": "주다"
+      }
+     ],
+     [
+      {
+       "t": "필요",
+       "g": "need"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to be, there is",
+       "base": "있다"
+      },
+      {
+       "t": "다",
+       "g": "plain written ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "So when a child says they are bored, parents need to wait a while instead of rushing to decide what they should do."
+   }
+  ],
+  "question": "이 글의 중심 생각으로 가장 알맞은 것을 고르십시오.",
+  "questionEn": "Choose the main idea of the text.",
+  "choices": [
+   "아이가 다양한 활동을 배울 수 있도록 도와야 한다.",
+   "아이가 스스로 시간을 채울 수 있도록 기다려 주어야 한다.",
+   "부모는 아이와 함께 노는 시간을 늘려야 한다.",
+   "아이가 시간을 낭비하지 않도록 계획을 세워 주어야 한다."
+  ],
+  "choicesEn": [
+   "Children should be helped to learn a range of activities.",
+   "Children should be given time to fill their time by themselves.",
+   "Parents should spend more time playing with their children.",
+   "Parents should make plans so children do not waste time."
+  ],
+  "answer": 1,
+  "why": "The conclusion after 따라서 is 잠시 기다려 줄 필요가 있다, because children 스스로 놀이를 만들어 낸다. Finding activities or making plans for them is what the writer argues against."
+ },
+ {
+  "slug": "working-from-home",
+  "title": "Working From Home",
+  "kind": "Survey",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "재택근무",
+       "g": "working from home"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "하",
+       "g": "to do",
+       "base": "하다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "직장인",
+       "g": "office worker"
+      }
+     ],
+     [
+      {
+       "t": "500명",
+       "g": "500 people"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대상",
+       "g": "target, subject"
+      },
+      {
+       "t": "으로",
+       "g": "as (대상으로: of, among)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만족도",
+       "g": "level of satisfaction"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "조사하",
+       "g": "to survey",
+       "base": "조사하다"
+      },
+      {
+       "t": "였다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "We surveyed 500 office workers who work from home about how satisfied they are."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "응답자",
+       "g": "respondent"
+      },
+      {
+       "t": "의",
+       "g": "of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "62%",
+       "g": "62 percent"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만족한다",
+       "g": "be satisfied, plain",
+       "base": "만족하다"
+      },
+      {
+       "t": "고",
+       "g": "that (reported speech)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "답한",
+       "g": "answered (modifier)",
+       "base": "답하다"
+      }
+     ],
+     [
+      {
+       "t": "반면",
+       "g": "while, on the other hand"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만족하",
+       "g": "to be satisfied",
+       "base": "만족하다"
+      },
+      {
+       "t": "지",
+       "g": "links to a negative verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않",
+       "g": "to not be",
+       "base": "않다"
+      },
+      {
+       "t": "는다는",
+       "g": "that (reported speech modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "응답",
+       "g": "response"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "21%",
+       "g": "21 percent"
+      },
+      {
+       "t": "에",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그쳤다",
+       "g": "stopped at, was only, plain",
+       "base": "그치다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "While 62 percent said they were satisfied, only 21 percent said they were not."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "만족하",
+       "g": "to be satisfied",
+       "base": "만족하다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이유",
+       "g": "reason"
+      },
+      {
+       "t": "로는",
+       "g": "as, for (with topic marker)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "출퇴근",
+       "g": "commuting"
+      }
+     ],
+     [
+      {
+       "t": "시간",
+       "g": "time"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아낄",
+       "g": "save (before 수 있다: can)",
+       "base": "아끼다"
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "can (after -ㄹ 수)",
+       "base": "있다"
+      },
+      {
+       "t": "다는",
+       "g": "that (reported speech modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "점",
+       "g": "point"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가장",
+       "g": "most"
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot, often"
+      }
+     ],
+     [
+      {
+       "t": "꼽혔다",
+       "g": "was picked, was named, plain",
+       "base": "꼽히다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The reason given most often for being satisfied was saving commuting time."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "만족하",
+       "g": "to be satisfied",
+       "base": "만족하다"
+      },
+      {
+       "t": "지",
+       "g": "links to a negative verb",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "않",
+       "g": "to not be",
+       "base": "않다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "동료",
+       "g": "coworker"
+      },
+      {
+       "t": "와",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "의견",
+       "g": "opinion"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "나누",
+       "g": "to share",
+       "base": "나누다"
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어렵",
+       "g": "to be difficult",
+       "base": "어렵다"
+      },
+      {
+       "t": "다는",
+       "g": "that (reported speech modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "점",
+       "g": "point"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "가장",
+       "g": "most"
+      }
+     ],
+     [
+      {
+       "t": "큰",
+       "g": "big (가장 큰: biggest)",
+       "base": "크다"
+      }
+     ],
+     [
+      {
+       "t": "문제",
+       "g": "problem"
+      },
+      {
+       "t": "로",
+       "g": "as",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "들",
+       "g": "to give, name (as an example)",
+       "base": "들다"
+      },
+      {
+       "t": "었다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Those who were not satisfied named the difficulty of sharing opinions with coworkers as the biggest problem."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "또한",
+       "g": "also, in addition"
+      }
+     ],
+     [
+      {
+       "t": "나이",
+       "g": "age"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "어릴수록",
+       "g": "the younger",
+       "base": "어리다"
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "work"
+      },
+      {
+       "t": "과",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "휴식",
+       "g": "rest"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "구분하",
+       "g": "to separate, tell apart",
+       "base": "구분하다"
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "힘들",
+       "g": "to be hard",
+       "base": "힘들다"
+      },
+      {
+       "t": "다고",
+       "g": "that (reported speech)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "답한",
+       "g": "answered (modifier)",
+       "base": "답하다"
+      }
+     ],
+     [
+      {
+       "t": "비율",
+       "g": "rate, share"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "높",
+       "g": "to be high",
+       "base": "높다"
+      },
+      {
+       "t": "았다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Also, the younger people were, the more likely they were to say it is hard to separate work and rest."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "한편",
+       "g": "meanwhile"
+      }
+     ],
+     [
+      {
+       "t": "앞",
+       "g": "front, future"
+      },
+      {
+       "t": "으로도",
+       "g": "in ... too (앞으로도: in the future too)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "재택근무",
+       "g": "working from home"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "계속하",
+       "g": "to continue",
+       "base": "계속하다"
+      },
+      {
+       "t": "고",
+       "g": "part of 고 싶다 (want to)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싶",
+       "g": "to want",
+       "base": "싶다"
+      },
+      {
+       "t": "다는",
+       "g": "that (reported speech modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "응답",
+       "g": "response"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "70%",
+       "g": "70 percent"
+      },
+      {
+       "t": "로",
+       "g": "at (a number)",
+       "p": true
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만족한다",
+       "g": "be satisfied, plain",
+       "base": "만족하다"
+      },
+      {
+       "t": "는",
+       "g": "that (reported speech modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "응답",
+       "g": "response"
+      },
+      {
+       "t": "보다",
+       "g": "than",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많",
+       "g": "to be many",
+       "base": "많다"
+      },
+      {
+       "t": "았다",
+       "g": "past, plain",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Meanwhile, 70 percent said they want to keep working from home, which was more than the share who said they were satisfied."
+   }
+  ],
+  "question": "이 글의 내용과 같은 것을 고르십시오.",
+  "questionEn": "Choose the statement that matches the text.",
+  "choices": [
+   "재택근무를 계속하고 싶은 사람이 만족하는 사람보다 많다.",
+   "나이가 많을수록 일과 휴식을 구분하기 힘들어한다.",
+   "출퇴근 시간은 재택근무에 만족하지 않는 가장 큰 이유이다.",
+   "재택근무에 만족하지 않는 사람이 절반을 넘는다."
+  ],
+  "choicesEn": [
+   "More people want to keep working from home than are satisfied with it.",
+   "The older people are, the harder they find it to separate work and rest.",
+   "Commuting time is the biggest reason for not being satisfied.",
+   "More than half are not satisfied with working from home."
+  ],
+  "answer": 0,
+  "why": "70% want to continue and 62% are satisfied, and the text says 만족한다는 응답보다 많았다. The age choice is reversed: the text says 나이가 어릴수록 (the younger), not the older."
+ },
+ {
+  "slug": "repair-class",
+  "title": "Weekend Repair Class",
+  "kind": "Ad",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "작",
+       "g": "to be small",
+       "base": "작다"
+      },
+      {
+       "t": "은",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "고장",
+       "g": "breakdown, fault"
+      }
+     ],
+     [
+      {
+       "t": "때문에",
+       "g": "because of"
+      }
+     ],
+     [
+      {
+       "t": "아끼",
+       "g": "to treasure",
+       "base": "아끼다"
+      },
+      {
+       "t": "던",
+       "g": "used to (modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "물건",
+       "g": "thing, item"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "버린",
+       "g": "threw away (modifier)",
+       "base": "버리다"
+      }
+     ],
+     [
+      {
+       "t": "적",
+       "g": "experience, time"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to have, there is",
+       "base": "있다"
+      },
+      {
+       "t": "으십니까",
+       "g": "honorific formal question",
+       "p": true
+      },
+      {
+       "t": "?",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Have you ever thrown away something you loved because of a small fault?"
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "주말",
+       "g": "weekend"
+      }
+     ],
+     [
+      {
+       "t": "수리",
+       "g": "repair"
+      }
+     ],
+     [
+      {
+       "t": "교실",
+       "g": "classroom, class"
+      },
+      {
+       "t": "에서는",
+       "g": "at (with topic marker)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "선풍기",
+       "g": "electric fan"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "우산",
+       "g": "umbrella"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "의자",
+       "g": "chair"
+      }
+     ],
+     [
+      {
+       "t": "등",
+       "g": "and so on"
+      }
+     ],
+     [
+      {
+       "t": "생활용품",
+       "g": "household item"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "고치",
+       "g": "to fix",
+       "base": "고치다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "방법",
+       "g": "way, method"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "배우",
+       "g": "to learn",
+       "base": "배우다"
+      },
+      {
+       "t": "실",
+       "g": "honorific modifier (before 수)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "수",
+       "g": "way, ability"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "can (after -ㄹ 수)",
+       "base": "있다"
+      },
+      {
+       "t": "습니다",
+       "g": "formal polite ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "At the Weekend Repair Class, you can learn how to fix household items such as fans, umbrellas and chairs."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "이곳",
+       "g": "this place"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "전문가",
+       "g": "expert"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "대신",
+       "g": "instead, in someone's place"
+      }
+     ],
+     [
+      {
+       "t": "고쳐",
+       "g": "fix (joined to the next verb)",
+       "base": "고치다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "to do for someone",
+       "base": "주다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "곳",
+       "g": "place"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아니라",
+       "g": "not ... but",
+       "base": "아니다"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "참가자",
+       "g": "participant"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "( ㉠ )",
+       "g": "the blank",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "돕",
+       "g": "to help",
+       "base": "돕다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "곳",
+       "g": "place"
+      },
+      {
+       "t": "입니다",
+       "g": "is, formal polite",
+       "p": true,
+       "base": "이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "This is not a place where experts fix things for you, but a place that helps participants ( ㉠ )."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "공구",
+       "g": "tool"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "무료",
+       "g": "free of charge"
+      },
+      {
+       "t": "로",
+       "g": "as, for",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "빌려드리",
+       "g": "to lend (humble)",
+       "base": "빌려드리다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "반면",
+       "g": "while, on the other hand"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "교체할",
+       "g": "replace (modifier)",
+       "base": "교체하다"
+      }
+     ],
+     [
+      {
+       "t": "부품",
+       "g": "part, component"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "직접",
+       "g": "oneself, in person"
+      }
+     ],
+     [
+      {
+       "t": "준비해",
+       "g": "prepare (joined to the next verb)",
+       "base": "준비하다"
+      }
+     ],
+     [
+      {
+       "t": "오",
+       "g": "to come",
+       "base": "오다"
+      },
+      {
+       "t": "셔야",
+       "g": "must (honorific, with 하다)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "합니다",
+       "g": "must (after -어야), formal polite",
+       "base": "하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Tools are lent for free, but you need to bring any replacement parts yourself."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "처음",
+       "g": "beginning"
+      },
+      {
+       "t": "에는",
+       "g": "at (with topic marker)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "누구나",
+       "g": "anyone, everyone"
+      }
+     ],
+     [
+      {
+       "t": "서툴",
+       "g": "to be clumsy, unskilled",
+       "base": "서툴다"
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "마련이",
+       "g": "to be bound to (after -기)",
+       "base": "마련이다"
+      },
+      {
+       "t": "지만",
+       "g": "but",
+       "p": true
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "고쳐",
+       "g": "fix (joined to the next verb)",
+       "base": "고치다"
+      }
+     ],
+     [
+      {
+       "t": "본",
+       "g": "tried (modifier)",
+       "base": "보다"
+      }
+     ],
+     [
+      {
+       "t": "물건",
+       "g": "thing, item"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늘어날수록",
+       "g": "the more they increase",
+       "base": "늘어나다"
+      }
+     ],
+     [
+      {
+       "t": "자신감",
+       "g": "confidence"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "커집니다",
+       "g": "grows, formal polite",
+       "base": "커지다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Everyone is bound to be clumsy at first, but the more things you have fixed, the more your confidence grows."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "수업",
+       "g": "class"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "매주",
+       "g": "every week"
+      }
+     ],
+     [
+      {
+       "t": "토요일",
+       "g": "Saturday"
+      }
+     ],
+     [
+      {
+       "t": "오후",
+       "g": "afternoon"
+      },
+      {
+       "t": "에",
+       "g": "in",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "열리",
+       "g": "to be held",
+       "base": "열리다"
+      },
+      {
+       "t": "며",
+       "g": "and",
+       "p": true
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "전날",
+       "g": "the day before"
+      },
+      {
+       "t": "까지",
+       "g": "by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "전화",
+       "g": "phone"
+      },
+      {
+       "t": "로",
+       "g": "by",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "신청하",
+       "g": "to sign up, apply",
+       "base": "신청하다"
+      },
+      {
+       "t": "시",
+       "g": "honorific",
+       "p": true
+      },
+      {
+       "t": "면",
+       "g": "if",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "됩니다",
+       "g": "is fine, works, formal polite",
+       "base": "되다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Classes are held every Saturday afternoon, and you can sign up by phone until the day before."
+   }
+  ],
+  "question": "( ㉠ )에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "questionEn": "Choose what best fits in the blank ( ㉠ ).",
+  "choices": [
+   "새 물건을 싸게 살 수 있도록",
+   "부품을 무료로 받을 수 있도록",
+   "물건을 스스로 고칠 수 있도록",
+   "전문가에게 물건을 맡길 수 있도록"
+  ],
+  "choicesEn": [
+   "to buy new things cheaply",
+   "to get parts for free",
+   "to fix things by themselves",
+   "to leave things with an expert"
+  ],
+  "answer": 2,
+  "why": "The pattern 전문가가 대신 고쳐 주는 곳이 아니라 sets up the opposite: participants fix things themselves. Free parts is wrong because only the tools are 무료, and parts must be brought by participants."
+ },
+ {
+  "slug": "short-green-light",
+  "title": "A Short Green Light",
+  "kind": "Email",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "안녕하",
+       "g": "to be well (greeting)",
+       "base": "안녕하다"
+      },
+      {
+       "t": "십니까",
+       "g": "formal question ending",
+       "p": true
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "시장",
+       "g": "market"
+      }
+     ],
+     [
+      {
+       "t": "근처",
+       "g": "near, vicinity"
+      },
+      {
+       "t": "에",
+       "g": "in, at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사",
+       "g": "to live",
+       "base": "살다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "주민",
+       "g": "resident"
+      },
+      {
+       "t": "입니다",
+       "g": "am, formal polite",
+       "p": true,
+       "base": "이다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Hello, I am a resident who lives near the market."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "시장",
+       "g": "market"
+      }
+     ],
+     [
+      {
+       "t": "앞",
+       "g": "front"
+      }
+     ],
+     [
+      {
+       "t": "횡단보도",
+       "g": "crosswalk"
+      },
+      {
+       "t": "의",
+       "g": "of",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "보행자",
+       "g": "pedestrian"
+      }
+     ],
+     [
+      {
+       "t": "신호",
+       "g": "signal, light"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "너무",
+       "g": "too"
+      }
+     ],
+     [
+      {
+       "t": "짧아",
+       "g": "is short, so",
+       "base": "짧다"
+      }
+     ],
+     [
+      {
+       "t": "불편해하",
+       "g": "to find inconvenient",
+       "base": "불편해하다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많",
+       "g": "to be many",
+       "base": "많다"
+      },
+      {
+       "t": "습니다",
+       "g": "formal polite ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The walk signal at the crosswalk in front of the market is so short that many people have trouble with it."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "젊",
+       "g": "to be young",
+       "base": "젊다"
+      },
+      {
+       "t": "은",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "여유",
+       "g": "room, spare time"
+      }
+     ],
+     [
+      {
+       "t": "있",
+       "g": "to have, there is",
+       "base": "있다"
+      },
+      {
+       "t": "게",
+       "g": "so that it is, -ly",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "건너",
+       "g": "to cross",
+       "base": "건너다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "반면",
+       "g": "while, on the other hand"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "걸음",
+       "g": "step, walk"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "느린",
+       "g": "slow",
+       "base": "느리다"
+      }
+     ],
+     [
+      {
+       "t": "어르신",
+       "g": "elderly person (respectful)"
+      },
+      {
+       "t": "들",
+       "g": "plural",
+       "p": true
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "다",
+       "g": "all, completely"
+      }
+     ],
+     [
+      {
+       "t": "건너",
+       "g": "to cross",
+       "base": "건너다"
+      },
+      {
+       "t": "기도",
+       "g": "even (기도 전에: even before)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "전",
+       "g": "before"
+      },
+      {
+       "t": "에",
+       "g": "at",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "신호",
+       "g": "signal, light"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "바뀌",
+       "g": "to change",
+       "base": "바뀌다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "event, case"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "자주",
+       "g": "often"
+      }
+     ],
+     [
+      {
+       "t": "겪",
+       "g": "to experience",
+       "base": "겪다"
+      },
+      {
+       "t": "습니다",
+       "g": "formal polite ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Young people cross with time to spare, while older people who walk slowly often find that the light changes before they are all the way across."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "지난주",
+       "g": "last week"
+      },
+      {
+       "t": "에도",
+       "g": "on, in ... too",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "급하",
+       "g": "to be rushed",
+       "base": "급하다"
+      },
+      {
+       "t": "게",
+       "g": "-ly",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "뛰",
+       "g": "to run",
+       "base": "뛰다"
+      },
+      {
+       "t": "던",
+       "g": "was doing (modifier)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "한",
+       "g": "one, a certain"
+      }
+     ],
+     [
+      {
+       "t": "어르신",
+       "g": "elderly person (respectful)"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "넘어져",
+       "g": "fell over, and so",
+       "base": "넘어지다"
+      }
+     ],
+     [
+      {
+       "t": "크게",
+       "g": "badly, greatly",
+       "base": "크다"
+      }
+     ],
+     [
+      {
+       "t": "다칠",
+       "g": "get hurt (modifier)",
+       "base": "다치다"
+      }
+     ],
+     [
+      {
+       "t": "뻔했습니다",
+       "g": "almost did, formal polite",
+       "base": "뻔하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Just last week, an older person who was rushing across fell and almost got badly hurt."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "특히",
+       "g": "especially"
+      }
+     ],
+     [
+      {
+       "t": "장",
+       "g": "market, market day"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "서",
+       "g": "to be held (of a market)",
+       "base": "서다"
+      },
+      {
+       "t": "는",
+       "g": "modifier ending",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "날",
+       "g": "day"
+      },
+      {
+       "t": "에는",
+       "g": "on (with topic marker)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "사람",
+       "g": "person"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몰려",
+       "g": "crowd in, so",
+       "base": "몰리다"
+      }
+     ],
+     [
+      {
+       "t": "더욱",
+       "g": "even more"
+      }
+     ],
+     [
+      {
+       "t": "위험합니다",
+       "g": "is dangerous, formal polite",
+       "base": "위험하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It is even more dangerous on market days, when crowds gather."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "신호",
+       "g": "signal, light"
+      }
+     ],
+     [
+      {
+       "t": "시간",
+       "g": "time"
+      },
+      {
+       "t": "이",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "몇",
+       "g": "a few"
+      }
+     ],
+     [
+      {
+       "t": "초",
+       "g": "second"
+      },
+      {
+       "t": "만",
+       "g": "only, just",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "길어져도",
+       "g": "even if it gets longer",
+       "base": "길어지다"
+      }
+     ],
+     [
+      {
+       "t": "이러한",
+       "g": "such, this kind of",
+       "base": "이러하다"
+      }
+     ],
+     [
+      {
+       "t": "위험",
+       "g": "danger"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "크게",
+       "g": "greatly",
+       "base": "크다"
+      }
+     ],
+     [
+      {
+       "t": "줄어들",
+       "g": "decrease (before 것이다: will)",
+       "base": "줄어들다"
+      }
+     ],
+     [
+      {
+       "t": "것",
+       "g": "will (after -ㄹ), likely"
+      },
+      {
+       "t": "입니다",
+       "g": "formal polite ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "If the signal were just a few seconds longer, this danger would drop greatly."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "현장",
+       "g": "the site, the spot"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "확인하",
+       "g": "to check",
+       "base": "확인하다"
+      },
+      {
+       "t": "신",
+       "g": "honorific modifier, past",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "후",
+       "g": "after"
+      }
+     ],
+     [
+      {
+       "t": "신호",
+       "g": "signal, light"
+      }
+     ],
+     [
+      {
+       "t": "시간",
+       "g": "time"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "조정해",
+       "g": "adjust (joined to the next verb)",
+       "base": "조정하다"
+      }
+     ],
+     [
+      {
+       "t": "주",
+       "g": "to do for someone",
+       "base": "주다"
+      },
+      {
+       "t": "시",
+       "g": "honorific",
+       "p": true
+      },
+      {
+       "t": "기",
+       "g": "turns the verb into a noun",
+       "p": true
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "부탁드립니다",
+       "g": "ask, request (humble), formal polite",
+       "base": "부탁드리다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Please check the site and adjust the signal time."
+   }
+  ],
+  "question": "이 글을 쓴 이유로 가장 알맞은 것을 고르십시오.",
+  "questionEn": "Choose why the writer wrote this.",
+  "choices": [
+   "횡단보도의 신호를 늘려 달라고 요청하려고",
+   "시장 앞에 횡단보도를 만들어 달라고 부탁하려고",
+   "어르신들에게 길을 천천히 건너라고 알리려고",
+   "장이 서는 날에 생긴 사고를 신고하려고"
+  ],
+  "choicesEn": [
+   "To ask for a longer crosswalk signal",
+   "To ask for a crosswalk to be made in front of the market",
+   "To tell older people to cross the road slowly",
+   "To report an accident that happened on a market day"
+  ],
+  "answer": 0,
+  "why": "The last line asks them to 신호 시간을 조정해, and the line before says a few more seconds would cut the danger. The crosswalk already exists (시장 앞 횡단보도), and the fall is only an example of the problem."
+ }
+]

@@ -4,6 +4,7 @@ export const GUIDE_LINKS = [
     { href: '/how-to-say', label: 'How to say' },
     { href: '/grammar', label: 'Korean grammar' },
     { href: '/korean-words', label: 'Word lists' },
+    { href: '/topik', label: 'TOPIK practice' },
     { href: '/japanese/grammar', label: 'Japanese grammar' },
     { href: '/japanese/phrases', label: 'Japanese phrases' },
 ];

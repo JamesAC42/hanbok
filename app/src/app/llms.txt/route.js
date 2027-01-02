@@ -12,6 +12,7 @@ import { jaSayings, jaSayingHref } from '@/content/japanese-how-to-say';
 import { zhSayings, zhSayingHref } from '@/content/chinese-how-to-say';
 import { zhPhrases, zhPhraseHref } from '@/content/chinese-phrases';
 import { TOPIK_LEVELS, itemsAtLevel, topikLevelHref, hasLevelPage } from '@/content/topik';
+import { STUDY_LEVELS, wordLevelHref, readingLevelHref } from '@/content/topik/levels';
 import { jaWordLists, jaWordListHref } from '@/content/japanese-words';
 import { competitors, compareHref, ONE_LINER } from '@/content/compare';
 
@@ -94,6 +95,12 @@ export function GET() {
         'Everyday things to say in Mandarin Chinese, each with the casual and polite versions and examples with pinyin.',
         link('All "How to say it in Chinese" pages', '/chinese/how-to-say'),
         ...zhSayings.map((s) => link(`How to say "${s.english}" in Chinese: ${s.answer.zh} (${s.answer.pinyin})`, zhSayingHref(s))),
+        '',
+        '## TOPIK preparation',
+        'Test dates, scores by level, vocabulary lists with a sentence for every word, and original reading practice for TOPIK I and II.',
+        link('TOPIK 2027: test dates, levels and practice', '/topik'),
+        ...STUDY_LEVELS.map((l) => link(`TOPIK level ${l.level} vocabulary with sentences (${l.exam})`, wordLevelHref(l.level))),
+        ...STUDY_LEVELS.map((l) => link(`TOPIK level ${l.level} reading practice (${l.exam})`, readingLevelHref(l.level))),
         '',
         '## TOPIK grammar by level',
         'Korean grammar sorted by TOPIK level, from TOPIK I (levels 1-2) to TOPIK II (levels 3-6), each pattern with rules, look-alikes and examples.',

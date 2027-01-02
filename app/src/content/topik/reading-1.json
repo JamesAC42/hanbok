@@ -1,0 +1,964 @@
+[
+ {
+  "slug": "bakery-hours",
+  "title": "Bakery Hours",
+  "kind": "Notice",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "저희",
+       "g": "our, we (humble)"
+      }
+     ],
+     [
+      {
+       "t": "빵집",
+       "g": "bakery"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "월요일",
+       "g": "Monday"
+      },
+      {
+       "t": "에",
+       "g": "on, at (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "쉽니다",
+       "g": "rests, is closed, formal",
+       "base": "쉬다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Our bakery is closed on Mondays."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "다른",
+       "g": "other"
+      }
+     ],
+     [
+      {
+       "t": "날",
+       "g": "day"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아침",
+       "g": "morning"
+      }
+     ],
+     [
+      {
+       "t": "여덟",
+       "g": "eight"
+      }
+     ],
+     [
+      {
+       "t": "시",
+       "g": "o'clock"
+      },
+      {
+       "t": "에",
+       "g": "at (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "문",
+       "g": "door"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "엽니다",
+       "g": "opens, formal",
+       "base": "열다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "On other days we open at eight in the morning."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "저녁",
+       "g": "evening"
+      },
+      {
+       "t": "에",
+       "g": "in, at (time)",
+       "p": true
+      },
+      {
+       "t": "는",
+       "g": "topic marker, contrast",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "빵",
+       "g": "bread"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싸게",
+       "g": "cheaply",
+       "base": "싸다"
+      }
+     ],
+     [
+      {
+       "t": "팝니다",
+       "g": "sells, formal",
+       "base": "팔다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "In the evening we sell bread at a low price."
+   }
+  ],
+  "question": "이 글의 내용과 같은 것을 고르십시오.",
+  "questionEn": "Choose the statement that matches the text.",
+  "choices": [
+   "빵집은 매일 문을 엽니다.",
+   "빵집은 아침에 문을 닫습니다.",
+   "저녁에는 빵값이 쌉니다.",
+   "월요일에 빵을 살 수 있습니다."
+  ],
+  "choicesEn": [
+   "The bakery opens every day.",
+   "The bakery closes in the morning.",
+   "Bread is cheap in the evening.",
+   "You can buy bread there on Mondays."
+  ],
+  "answer": 2,
+  "why": "저녁에는 빵을 싸게 팝니다 means bread is cheap in the evening. The bakery does not open every day, because 월요일에 쉽니다 says it is closed on Mondays."
+ },
+ {
+  "slug": "running-late",
+  "title": "Running Late",
+  "kind": "Text message",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "민지",
+       "g": "Minji (name)"
+      }
+     ],
+     [
+      {
+       "t": "씨",
+       "g": "polite title after a name"
+      },
+      {
+       "t": ",",
+       "g": "",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "미안해요",
+       "g": "am sorry, polite",
+       "base": "미안하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Minji, I'm sorry."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "버스",
+       "g": "bus"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "아직",
+       "g": "still, yet"
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "와요",
+       "g": "comes, polite",
+       "base": "오다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The bus still hasn't come."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "이십",
+       "g": "twenty"
+      }
+     ],
+     [
+      {
+       "t": "분",
+       "g": "minute"
+      },
+      {
+       "t": "쯤",
+       "g": "about, around",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "늦",
+       "g": "late",
+       "base": "늦다"
+      },
+      {
+       "t": "을",
+       "g": "future ending (with 거예요)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "거예요",
+       "g": "will, polite (with -을)"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I'll be about twenty minutes late."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "카페",
+       "g": "cafe"
+      },
+      {
+       "t": "에서",
+       "g": "at, in (place of action)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "조금",
+       "g": "a little"
+      },
+      {
+       "t": "만",
+       "g": "only, just",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "기다려",
+       "g": "wait",
+       "base": "기다리다"
+      }
+     ],
+     [
+      {
+       "t": "주세요",
+       "g": "please do (after a verb)",
+       "base": "주다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Please wait just a little at the cafe."
+   }
+  ],
+  "question": "이 사람은 왜 이 글을 썼습니까?",
+  "questionEn": "Why did this person write this?",
+  "choices": [
+   "약속에 늦어서",
+   "버스를 잘못 타서",
+   "카페를 못 찾아서",
+   "약속을 취소하고 싶어서"
+  ],
+  "choicesEn": [
+   "Because they are late to meet someone",
+   "Because they took the wrong bus",
+   "Because they can't find the cafe",
+   "Because they want to cancel the plan"
+  ],
+  "answer": 0,
+  "why": "이십 분쯤 늦을 거예요 tells Minji they will be late. They say sorry, but 기다려 주세요 (please wait) shows they still want to meet, so they are not canceling."
+ },
+ {
+  "slug": "sudden-rain",
+  "title": "Sudden Rain",
+  "kind": "Diary",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "오늘",
+       "g": "today"
+      }
+     ],
+     [
+      {
+       "t": "아침",
+       "g": "morning"
+      },
+      {
+       "t": "에",
+       "g": "in, at (time)",
+       "p": true
+      },
+      {
+       "t": "는",
+       "g": "topic marker, contrast",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "날씨",
+       "g": "weather"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "좋",
+       "g": "good",
+       "base": "좋다"
+      },
+      {
+       "t": "았어요",
+       "g": "past, polite",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "This morning the weather was good."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "그래서",
+       "g": "so"
+      }
+     ],
+     [
+      {
+       "t": "우산",
+       "g": "umbrella"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "안",
+       "g": "not"
+      }
+     ],
+     [
+      {
+       "t": "가져갔어요",
+       "g": "took along, polite",
+       "base": "가져가다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "So I didn't take an umbrella."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "그런데",
+       "g": "but, however"
+      }
+     ],
+     [
+      {
+       "t": "오후",
+       "g": "afternoon"
+      },
+      {
+       "t": "에",
+       "g": "in, at (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "비",
+       "g": "rain"
+      },
+      {
+       "t": "가",
+       "g": "subject marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "많이",
+       "g": "a lot"
+      }
+     ],
+     [
+      {
+       "t": "왔어요",
+       "g": "came, fell (rain), polite",
+       "base": "오다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "But in the afternoon it rained a lot."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "저",
+       "g": "I (humble)"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "편의점",
+       "g": "convenience store"
+      },
+      {
+       "t": "에서",
+       "g": "at, in (place of action)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "우산",
+       "g": "umbrella"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "( ㉠ )",
+       "g": "the blank",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I ( ㉠ ) an umbrella at a convenience store."
+   }
+  ],
+  "question": "㉠에 들어갈 말로 가장 알맞은 것을 고르십시오.",
+  "questionEn": "Choose the best words for the blank.",
+  "choices": [
+   "팔았어요",
+   "샀어요",
+   "잃어버렸어요",
+   "놓고 왔어요"
+  ],
+  "choicesEn": [
+   "sold",
+   "bought",
+   "lost",
+   "left behind"
+  ],
+  "answer": 1,
+  "why": "The writer had no umbrella (우산을 안 가져갔어요) and then it rained, so they bought one. You can't lose, leave behind or sell an umbrella you don't have."
+ },
+ {
+  "slug": "working-with-children",
+  "title": "Working With Children",
+  "kind": "Essay",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "저",
+       "g": "I (humble)"
+      },
+      {
+       "t": "는",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "유치원",
+       "g": "kindergarten"
+      },
+      {
+       "t": "에서",
+       "g": "at, in (place of action)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "일해요",
+       "g": "work, polite",
+       "base": "일하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I work at a kindergarten."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "아이",
+       "g": "child"
+      },
+      {
+       "t": "들",
+       "g": "plural marker",
+       "p": true
+      },
+      {
+       "t": "하고",
+       "g": "with",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "노래하",
+       "g": "sing",
+       "base": "노래하다"
+      },
+      {
+       "t": "고",
+       "g": "and",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그림",
+       "g": "picture, drawing"
+      },
+      {
+       "t": "도",
+       "g": "also",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "그려요",
+       "g": "draw, polite",
+       "base": "그리다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I sing with the children and draw pictures too."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "조금",
+       "g": "a little"
+      }
+     ],
+     [
+      {
+       "t": "힘들",
+       "g": "hard, tiring",
+       "base": "힘들다"
+      },
+      {
+       "t": "지만",
+       "g": "but",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "이",
+       "g": "this"
+      }
+     ],
+     [
+      {
+       "t": "일",
+       "g": "work, job"
+      },
+      {
+       "t": "을",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "정말",
+       "g": "really"
+      }
+     ],
+     [
+      {
+       "t": "좋아해요",
+       "g": "like, polite",
+       "base": "좋아하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "It's a little hard, but I really like this work."
+   }
+  ],
+  "question": "무엇에 대한 글입니까?",
+  "questionEn": "What is this text about?",
+  "choices": [
+   "취미",
+   "가족",
+   "음악",
+   "직업"
+  ],
+  "choicesEn": [
+   "Hobby",
+   "Family",
+   "Music",
+   "Job"
+  ],
+  "answer": 3,
+  "why": "유치원에서 일해요 and 이 일 show the writer is talking about their job. Singing and drawing are not hobbies here, they are things the writer does at work."
+ },
+ {
+  "slug": "bicycle-for-sale",
+  "title": "Bicycle for Sale",
+  "kind": "Ad",
+  "sentences": [
+   {
+    "chips": [
+     [
+      {
+       "t": "자전거",
+       "g": "bicycle"
+      },
+      {
+       "t": "를",
+       "g": "object marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "팔",
+       "g": "sell",
+       "base": "팔다"
+      },
+      {
+       "t": "고",
+       "g": "with 싶다: want to",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "싶",
+       "g": "want",
+       "base": "싶다"
+      },
+      {
+       "t": "어요",
+       "g": "polite ending",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I want to sell a bicycle."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "작년",
+       "g": "last year"
+      },
+      {
+       "t": "에",
+       "g": "in, at (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "샀지만",
+       "g": "bought, but",
+       "base": "사다"
+      }
+     ],
+     [
+      {
+       "t": "아주",
+       "g": "very"
+      }
+     ],
+     [
+      {
+       "t": "깨끗해요",
+       "g": "is clean, polite",
+       "base": "깨끗하다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "I bought it last year, but it's very clean."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "값",
+       "g": "price"
+      },
+      {
+       "t": "은",
+       "g": "topic marker",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "오만",
+       "g": "fifty thousand"
+      }
+     ],
+     [
+      {
+       "t": "원",
+       "g": "won (Korean money)"
+      },
+      {
+       "t": "이에요",
+       "g": "is, polite",
+       "p": true
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "The price is 50,000 won."
+   },
+   {
+    "chips": [
+     [
+      {
+       "t": "토요일",
+       "g": "Saturday"
+      },
+      {
+       "t": "에",
+       "g": "on, at (time)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "학교",
+       "g": "school"
+      }
+     ],
+     [
+      {
+       "t": "앞",
+       "g": "front"
+      },
+      {
+       "t": "에서",
+       "g": "at, in (place of action)",
+       "p": true
+      }
+     ],
+     [
+      {
+       "t": "만나요",
+       "g": "let's meet, polite",
+       "base": "만나다"
+      },
+      {
+       "t": ".",
+       "g": "",
+       "p": true
+      }
+     ]
+    ],
+    "en": "Let's meet in front of the school on Saturday."
+   }
+  ],
+  "question": "이 글의 내용과 같은 것을 고르십시오.",
+  "questionEn": "Choose the statement that matches the text.",
+  "choices": [
+   "이 사람은 자전거를 사고 싶어 합니다.",
+   "이 자전거는 조금 더럽습니다.",
+   "이 사람은 자전거를 오만 원에 팝니다.",
+   "이 사람은 이번 달에 자전거를 샀습니다."
+  ],
+  "choicesEn": [
+   "This person wants to buy a bicycle.",
+   "This bicycle is a little dirty.",
+   "This person is selling a bicycle for 50,000 won.",
+   "This person bought the bicycle this month."
+  ],
+  "answer": 2,
+  "why": "팔고 싶어요 and 값은 오만 원이에요 mean they are selling it for 50,000 won. They are not buying one, and they got theirs 작년에 (last year), not this month."
+ }
+]

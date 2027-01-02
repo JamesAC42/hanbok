@@ -1,0 +1,1505 @@
+{
+ "level": 4,
+ "topics": [
+  {
+   "title": "Society and change",
+   "words": [
+    {
+     "ko": "고령화",
+     "en": "aging of the population",
+     "ex": "고령화가 빨라지면서 노인을 위한 시설이 부족해졌다.",
+     "exEn": "As the population ages faster, there are no longer enough facilities for older people."
+    },
+    {
+     "ko": "저출산",
+     "en": "low birth rate",
+     "ex": "저출산 때문에 문을 닫는 초등학교가 늘고 있다.",
+     "exEn": "More elementary schools are closing because of the low birth rate."
+    },
+    {
+     "ko": "세대",
+     "en": "generation",
+     "ex": "이 드라마는 모든 세대에게 사랑을 받았습니다.",
+     "exEn": "This drama was loved by every generation."
+    },
+    {
+     "ko": "인구",
+     "en": "population",
+     "ex": "우리 군의 인구가 십 년 만에 조금 늘었다.",
+     "exEn": "The population of our county has grown slightly for the first time in ten years."
+    },
+    {
+     "ko": "계층",
+     "en": "class, social group",
+     "ex": "정부는 저소득 계층에게 난방비를 지원하기로 했다.",
+     "exEn": "The government has decided to help low-income groups with heating costs."
+    },
+    {
+     "ko": "격차",
+     "en": "gap, disparity",
+     "ex": "도시와 농촌의 교육 격차가 쉽게 줄지 않는다.",
+     "exEn": "The education gap between cities and rural areas isn't closing easily."
+    },
+    {
+     "ko": "공동체",
+     "en": "community",
+     "ex": "마을 텃밭을 가꾸면서 이웃들 사이에 공동체 의식이 생겼어요.",
+     "exEn": "Tending the village garden together gave the neighbors a sense of community."
+    },
+    {
+     "ko": "구성원",
+     "en": "member",
+     "ex": "가족 구성원 모두가 집안일을 나누어 해야 합니다.",
+     "exEn": "Every member of the family should share the housework."
+    },
+    {
+     "ko": "시민",
+     "en": "citizen, resident",
+     "ex": "새 공원의 이름은 시민들이 직접 투표로 정했다.",
+     "exEn": "Residents chose the name of the new park themselves by vote."
+    },
+    {
+     "ko": "가치관",
+     "en": "values, outlook",
+     "ex": "가치관이 비슷한 사람과 일하면 마음이 편해요.",
+     "exEn": "I feel at ease working with people who have similar values."
+    },
+    {
+     "ko": "인식",
+     "en": "perception, awareness",
+     "ex": "중고 물건에 대한 인식이 예전보다 많이 좋아졌다.",
+     "exEn": "People see secondhand goods much more positively than they used to."
+    },
+    {
+     "ko": "고정관념",
+     "en": "stereotype, fixed idea",
+     "ex": "요리는 여자가 해야 한다는 고정관념은 버려야 해요.",
+     "exEn": "We need to let go of the stereotype that women should do the cooking."
+    },
+    {
+     "ko": "차별",
+     "en": "discrimination",
+     "ex": "나이를 이유로 차별을 받아서는 안 됩니다.",
+     "exEn": "No one should face discrimination because of their age."
+    },
+    {
+     "ko": "복지",
+     "en": "welfare",
+     "ex": "그 회사는 직원 복지가 좋기로 유명하다.",
+     "exEn": "That company is known for its good employee benefits."
+    },
+    {
+     "ko": "개인주의",
+     "en": "individualism",
+     "ex": "개인주의와 이기주의는 분명히 다른 말이다.",
+     "exEn": "Individualism and selfishness are clearly different things."
+    },
+    {
+     "ko": "정착하다",
+     "en": "to settle, to take root",
+     "ex": "제주도에 정착한 지 벌써 오 년이 됐어요.",
+     "exEn": "It's already been five years since I settled on Jeju Island."
+    },
+    {
+     "ko": "확산되다",
+     "en": "to spread",
+     "ex": "재택근무가 확산되면서 출근 시간의 풍경도 달라졌다.",
+     "exEn": "As working from home has spread, the morning rush has changed too."
+    },
+    {
+     "ko": "소외되다",
+     "en": "to be left out, to be excluded",
+     "ex": "명절에 소외되는 이웃이 없도록 함께 음식을 나눕니다.",
+     "exEn": "We share food so that no neighbor is left out over the holidays."
+    },
+    {
+     "ko": "존중하다",
+     "en": "to respect",
+     "ex": "회의에서는 서로의 의견을 존중하는 태도가 필요하다.",
+     "exEn": "In meetings, people need to respect one another's opinions."
+    },
+    {
+     "ko": "평등하다",
+     "en": "to be equal",
+     "ex": "모든 사람은 법 앞에서 평등하다는 말이 있다.",
+     "exEn": "There is a saying that everyone is equal before the law."
+    }
+   ]
+  },
+  {
+   "title": "Economy and business",
+   "words": [
+    {
+     "ko": "물가",
+     "en": "prices, cost of living",
+     "ex": "물가가 너무 올라서 장을 보기가 무서워요.",
+     "exEn": "Prices have gone up so much that I dread going grocery shopping."
+    },
+    {
+     "ko": "소비자",
+     "en": "consumer",
+     "ex": "소비자는 가격보다 품질을 먼저 살펴보는 경향이 있다.",
+     "exEn": "Consumers tend to look at quality before price."
+    },
+    {
+     "ko": "수출",
+     "en": "export",
+     "ex": "올해는 반도체보다 식품 수출이 더 빠르게 늘었습니다.",
+     "exEn": "This year, food exports grew faster than semiconductor exports."
+    },
+    {
+     "ko": "수입",
+     "en": "income, import",
+     "ex": "프리랜서라서 매달 수입이 일정하지 않아요.",
+     "exEn": "I'm a freelancer, so my income isn't the same every month."
+    },
+    {
+     "ko": "투자하다",
+     "en": "to invest",
+     "ex": "그 회사는 신제품 개발에 큰돈을 투자했다.",
+     "exEn": "The company invested a lot of money in developing new products."
+    },
+    {
+     "ko": "이익",
+     "en": "profit, benefit",
+     "ex": "가게를 연 지 일 년 만에 이익이 나기 시작했어요.",
+     "exEn": "The shop started making a profit a year after it opened."
+    },
+    {
+     "ko": "손해",
+     "en": "loss, damage",
+     "ex": "급하게 집을 파는 바람에 손해를 많이 봤다.",
+     "exEn": "I lost a lot of money because I sold the house in a hurry."
+    },
+    {
+     "ko": "기업",
+     "en": "company, corporation",
+     "ex": "지역 기업들이 청년을 위한 일자리를 마련했습니다.",
+     "exEn": "Local companies have created jobs for young people."
+    },
+    {
+     "ko": "경영하다",
+     "en": "to run, to manage",
+     "ex": "부모님은 시골에서 작은 호텔을 경영하신다.",
+     "exEn": "My parents run a small hotel in the countryside."
+    },
+    {
+     "ko": "경쟁력",
+     "en": "competitiveness",
+     "ex": "작은 가게도 개성이 있으면 충분히 경쟁력이 있어요.",
+     "exEn": "Even a small shop can be competitive if it has character."
+    },
+    {
+     "ko": "창업하다",
+     "en": "to start a business",
+     "ex": "동생은 대학 친구들과 함께 창업할 계획이다.",
+     "exEn": "My younger sibling plans to start a business with friends from college."
+    },
+    {
+     "ko": "매출",
+     "en": "sales, revenue",
+     "ex": "비가 자주 온 탓에 지난달 매출이 크게 떨어졌다.",
+     "exEn": "Sales dropped sharply last month because it rained so often."
+    },
+    {
+     "ko": "유통",
+     "en": "distribution",
+     "ex": "산지에서 바로 보내면 유통 비용을 크게 줄일 수 있다.",
+     "exEn": "Shipping straight from the farm can cut distribution costs a great deal."
+    },
+    {
+     "ko": "공급",
+     "en": "supply",
+     "ex": "배추 공급이 부족해 김치 가격까지 올랐습니다.",
+     "exEn": "A short supply of cabbage has pushed up even the price of kimchi."
+    },
+    {
+     "ko": "수요",
+     "en": "demand",
+     "ex": "날씨가 더워지면서 선풍기 수요가 갑자기 늘었어요.",
+     "exEn": "Demand for electric fans shot up as the weather got hotter."
+    },
+    {
+     "ko": "불황",
+     "en": "recession, slump",
+     "ex": "긴 불황 속에서도 이 빵집은 손님이 끊이지 않는다.",
+     "exEn": "Even in the long slump, this bakery has a steady stream of customers."
+    },
+    {
+     "ko": "생산하다",
+     "en": "to produce",
+     "ex": "이 공장에서는 하루에 자전거를 백 대씩 생산해요.",
+     "exEn": "This factory produces a hundred bicycles a day."
+    },
+    {
+     "ko": "거래",
+     "en": "deal, transaction",
+     "ex": "온라인 거래를 할 때는 판매자 정보를 꼭 확인하십시오.",
+     "exEn": "When buying or selling online, always check the seller's information."
+    },
+    {
+     "ko": "자본",
+     "en": "capital, funds",
+     "ex": "좋은 아이디어가 있어도 자본이 없으면 시작하기 어렵다.",
+     "exEn": "Even with a good idea, it's hard to get started without capital."
+    },
+    {
+     "ko": "부담하다",
+     "en": "to bear, to cover (a cost)",
+     "ex": "배송비는 모두 저희 회사에서 부담하겠습니다.",
+     "exEn": "Our company will cover all shipping costs."
+    }
+   ]
+  },
+  {
+   "title": "Research and surveys",
+   "words": [
+    {
+     "ko": "설문 조사",
+     "en": "survey, questionnaire",
+     "ex": "학교 식당에 대한 설문 조사에 참여해 주세요.",
+     "exEn": "Please take part in our survey about the school cafeteria."
+    },
+    {
+     "ko": "응답자",
+     "en": "respondent",
+     "ex": "응답자의 절반이 아침을 거의 먹지 않는다고 답했다.",
+     "exEn": "Half of the respondents said they hardly ever eat breakfast."
+    },
+    {
+     "ko": "통계",
+     "en": "statistics",
+     "ex": "통계를 보면 여름보다 겨울에 화재가 더 많이 발생한다.",
+     "exEn": "Statistics show that fires happen more often in winter than in summer."
+    },
+    {
+     "ko": "비율",
+     "en": "ratio, proportion",
+     "ex": "이 학과는 여학생 비율이 꽤 높은 편이에요.",
+     "exEn": "This department has a fairly high proportion of female students."
+    },
+    {
+     "ko": "평균",
+     "en": "average",
+     "ex": "한국 직장인의 평균 점심시간은 한 시간 정도입니다.",
+     "exEn": "The average lunch break for Korean office workers is about an hour."
+    },
+    {
+     "ko": "분석하다",
+     "en": "to analyze",
+     "ex": "연구팀은 십 년 동안 모은 자료를 분석했다.",
+     "exEn": "The research team analyzed data collected over ten years."
+    },
+    {
+     "ko": "실험",
+     "en": "experiment",
+     "ex": "실험이 세 번이나 실패했지만 포기하지 않았어요.",
+     "exEn": "The experiment failed three times, but we didn't give up."
+    },
+    {
+     "ko": "연구진",
+     "en": "research team, researchers",
+     "ex": "국내 연구진이 통증을 줄이는 새로운 방법을 찾아냈습니다.",
+     "exEn": "Korean researchers have found a new way to reduce pain."
+    },
+    {
+     "ko": "대상",
+     "en": "subject, target",
+     "ex": "이번 조사는 고등학생 천 명을 대상으로 실시되었다.",
+     "exEn": "The survey was carried out with one thousand high school students."
+    },
+    {
+     "ko": "항목",
+     "en": "item, category",
+     "ex": "마지막 항목까지 빠짐없이 답해 주시기 바랍니다.",
+     "exEn": "Please answer every item, right down to the last one."
+    },
+    {
+     "ko": "표본",
+     "en": "sample",
+     "ex": "표본이 너무 적으면 결과를 그대로 믿기 어렵다.",
+     "exEn": "If the sample is too small, it's hard to take the results at face value."
+    },
+    {
+     "ko": "가설",
+     "en": "hypothesis",
+     "ex": "우리가 세운 가설은 결국 틀린 것으로 밝혀졌다.",
+     "exEn": "The hypothesis we had formed turned out to be wrong in the end."
+    },
+    {
+     "ko": "차지하다",
+     "en": "to account for, to take up",
+     "ex": "일 인 가구가 전체의 삼분의 일을 차지한다.",
+     "exEn": "One-person households account for a third of the total."
+    },
+    {
+     "ko": "나타나다",
+     "en": "to appear, to be shown",
+     "ex": "조사 결과 운동 시간이 부족한 것으로 나타났다.",
+     "exEn": "The survey showed that people don't get enough exercise."
+    },
+    {
+     "ko": "실시하다",
+     "en": "to carry out, to conduct",
+     "ex": "구청은 다음 달에 주민 만족도 조사를 실시합니다.",
+     "exEn": "The district office will conduct a resident satisfaction survey next month."
+    },
+    {
+     "ko": "밝히다",
+     "en": "to reveal, to state",
+     "ex": "의사들은 그 병의 원인을 아직 밝히지 못했어요.",
+     "exEn": "Doctors haven't been able to find out the cause of the disease yet."
+    },
+    {
+     "ko": "추정하다",
+     "en": "to estimate, to presume",
+     "ex": "전문가들은 이 그릇을 천 년 전 것으로 추정한다.",
+     "exEn": "Experts estimate that this bowl is a thousand years old."
+    },
+    {
+     "ko": "도출하다",
+     "en": "to draw (a conclusion), to derive",
+     "ex": "충분한 자료 없이 결론을 도출하는 것은 위험하다.",
+     "exEn": "It is risky to draw a conclusion without enough data."
+    },
+    {
+     "ko": "입증하다",
+     "en": "to prove, to verify",
+     "ex": "그 약의 효과를 입증하는 데 오랜 시간이 걸렸다.",
+     "exEn": "It took a long time to prove that the medicine works."
+    },
+    {
+     "ko": "객관적",
+     "en": "objective",
+     "ex": "감정을 빼고 객관적으로 판단하려고 노력했어요.",
+     "exEn": "I tried to put my feelings aside and judge objectively."
+    }
+   ]
+  },
+  {
+   "title": "Science and technology",
+   "words": [
+    {
+     "ko": "인공지능",
+     "en": "artificial intelligence",
+     "ex": "인공지능이 환자의 검사 사진을 보고 병을 찾아내기도 한다.",
+     "exEn": "Artificial intelligence can even detect illness from patients' scans."
+    },
+    {
+     "ko": "첨단",
+     "en": "cutting edge, high-tech",
+     "ex": "이 병원은 첨단 장비를 갖추고 있어서 믿음이 가요.",
+     "exEn": "I trust this hospital because it has cutting-edge equipment."
+    },
+    {
+     "ko": "발명하다",
+     "en": "to invent",
+     "ex": "바퀴를 발명한 사람이 누구인지는 아무도 모른다.",
+     "exEn": "Nobody knows who invented the wheel."
+    },
+    {
+     "ko": "개발하다",
+     "en": "to develop",
+     "ex": "학생들이 시각장애인을 위한 앱을 개발했습니다.",
+     "exEn": "Students have developed an app for people who are blind."
+    },
+    {
+     "ko": "기술력",
+     "en": "technological capability",
+     "ex": "그 중소기업은 뛰어난 기술력으로 세계 시장에서 인정받았다.",
+     "exEn": "That smaller company won recognition worldwide for its outstanding technology."
+    },
+    {
+     "ko": "기능",
+     "en": "function, feature",
+     "ex": "새 세탁기는 기능이 많아서 오히려 쓰기 어려워요.",
+     "exEn": "The new washing machine has so many features that it's actually harder to use."
+    },
+    {
+     "ko": "장치",
+     "en": "device, equipment",
+     "ex": "문이 열리면 자동으로 불이 켜지는 장치를 달았다.",
+     "exEn": "We installed a device that turns the light on when the door opens."
+    },
+    {
+     "ko": "자동화",
+     "en": "automation",
+     "ex": "공장 자동화로 작업 시간이 절반으로 줄었다.",
+     "exEn": "Factory automation has cut working time in half."
+    },
+    {
+     "ko": "우주",
+     "en": "space, universe",
+     "ex": "언젠가 평범한 사람도 우주로 여행을 떠날 수 있겠지요?",
+     "exEn": "Ordinary people will be able to travel to space someday, won't they?"
+    },
+    {
+     "ko": "세포",
+     "en": "cell",
+     "ex": "우리 몸의 세포는 끊임없이 새로 만들어진다.",
+     "exEn": "The cells in our bodies are constantly being renewed."
+    },
+    {
+     "ko": "유전자",
+     "en": "gene",
+     "ex": "키는 유전자뿐만 아니라 생활 습관의 영향도 받습니다.",
+     "exEn": "Height is influenced not only by genes but also by lifestyle."
+    },
+    {
+     "ko": "물질",
+     "en": "substance, matter",
+     "ex": "이 식물에는 피부에 좋은 물질이 들어 있다.",
+     "exEn": "This plant contains a substance that is good for the skin."
+    },
+    {
+     "ko": "원리",
+     "en": "principle, how something works",
+     "ex": "아이들은 장난감을 만들면서 과학의 원리를 배웠어요.",
+     "exEn": "The children learned scientific principles by making toys."
+    },
+    {
+     "ko": "효율적",
+     "en": "efficient",
+     "ex": "회의를 줄였더니 훨씬 효율적으로 일할 수 있게 됐다.",
+     "exEn": "Once we cut back on meetings, we could work far more efficiently."
+    },
+    {
+     "ko": "혁신",
+     "en": "innovation",
+     "ex": "작은 불편을 놓치지 않는 것이 혁신의 시작이다.",
+     "exEn": "Innovation begins with noticing small inconveniences."
+    },
+    {
+     "ko": "상용화되다",
+     "en": "to be commercialized",
+     "ex": "하늘을 나는 택시가 상용화되려면 시간이 더 필요하다.",
+     "exEn": "It will take more time for flying taxis to become commercially available."
+    },
+    {
+     "ko": "보급되다",
+     "en": "to become widespread, to be supplied",
+     "ex": "스마트폰이 보급되기 전에는 종이 지도를 들고 다녔어요.",
+     "exEn": "Before smartphones became widespread, people carried paper maps."
+    },
+    {
+     "ko": "작동하다",
+     "en": "to work, to operate",
+     "ex": "엘리베이터가 작동하지 않을 때는 이 번호로 연락하십시오.",
+     "exEn": "If the elevator is not working, please call this number."
+    },
+    {
+     "ko": "대체하다",
+     "en": "to replace",
+     "ex": "로봇이 사람의 일을 모두 대체할 수는 없다.",
+     "exEn": "Robots can't replace all the work people do."
+    },
+    {
+     "ko": "정교하다",
+     "en": "to be elaborate, to be precise",
+     "ex": "로봇의 손이 너무 정교해서 진짜 손처럼 보였다.",
+     "exEn": "The robot's hand was so finely made that it looked like a real one."
+    }
+   ]
+  },
+  {
+   "title": "Nature and climate",
+   "words": [
+    {
+     "ko": "기후",
+     "en": "climate",
+     "ex": "이 지역은 기후가 따뜻해서 귤이 잘 자란다.",
+     "exEn": "Tangerines grow well in this region because the climate is warm."
+    },
+    {
+     "ko": "온난화",
+     "en": "(global) warming",
+     "ex": "온난화로 사과를 키우는 지역이 점점 북쪽으로 올라가고 있다.",
+     "exEn": "Because of warming, apple-growing areas are gradually moving north."
+    },
+    {
+     "ko": "생태계",
+     "en": "ecosystem",
+     "ex": "외국에서 들어온 물고기가 강의 생태계를 바꿔 놓았다.",
+     "exEn": "Fish brought in from abroad have changed the river's ecosystem."
+    },
+    {
+     "ko": "멸종",
+     "en": "extinction",
+     "ex": "멸종 위기에 놓인 새가 이 섬에서 발견되었습니다.",
+     "exEn": "A bird in danger of extinction has been found on this island."
+    },
+    {
+     "ko": "가뭄",
+     "en": "drought",
+     "ex": "오랜 가뭄 끝에 드디어 반가운 비가 내렸어요.",
+     "exEn": "After a long drought, welcome rain finally fell."
+    },
+    {
+     "ko": "홍수",
+     "en": "flood",
+     "ex": "홍수에 대비해 강 주변의 둑을 높이 쌓았다.",
+     "exEn": "They built up the riverbanks to prepare for floods."
+    },
+    {
+     "ko": "폭염",
+     "en": "heat wave",
+     "ex": "폭염이 계속되는 동안에는 낮에 외출을 피하십시오.",
+     "exEn": "Avoid going out during the day while the heat wave lasts."
+    },
+    {
+     "ko": "폭우",
+     "en": "heavy rain, downpour",
+     "ex": "갑작스러운 폭우로 지하철 운행이 잠시 멈췄다.",
+     "exEn": "Subway service stopped for a while because of a sudden downpour."
+    },
+    {
+     "ko": "지진",
+     "en": "earthquake",
+     "ex": "지진이 나면 먼저 책상 아래로 몸을 숨기세요.",
+     "exEn": "If there's an earthquake, get under a desk first."
+    },
+    {
+     "ko": "재해",
+     "en": "disaster",
+     "ex": "자연재해는 막을 수 없어도 피해는 줄일 수 있다.",
+     "exEn": "We can't stop natural disasters, but we can reduce the damage."
+    },
+    {
+     "ko": "빙하",
+     "en": "glacier",
+     "ex": "빙하가 녹으면서 바닷물의 높이가 조금씩 올라가고 있습니다.",
+     "exEn": "Sea levels are slowly rising as glaciers melt."
+    },
+    {
+     "ko": "대기",
+     "en": "atmosphere, air",
+     "ex": "비가 온 뒤라서 대기가 아주 깨끗해졌어요.",
+     "exEn": "The air is much cleaner now that it has rained."
+    },
+    {
+     "ko": "서식하다",
+     "en": "to live in, to inhabit",
+     "ex": "이 습지에는 백 종이 넘는 새가 서식한다.",
+     "exEn": "More than a hundred species of birds live in this wetland."
+    },
+    {
+     "ko": "번식하다",
+     "en": "to breed, to multiply",
+     "ex": "습하고 더운 곳에서는 세균이 빠르게 번식해요.",
+     "exEn": "Bacteria multiply quickly in hot, humid places."
+    },
+    {
+     "ko": "파괴하다",
+     "en": "to destroy",
+     "ex": "지나친 개발은 동물들이 사는 숲을 파괴한다.",
+     "exEn": "Excessive development destroys the forests where animals live."
+    },
+    {
+     "ko": "보존하다",
+     "en": "to preserve",
+     "ex": "주민들은 오래된 나무를 보존하기 위해 도로 계획을 바꿨다.",
+     "exEn": "Residents changed the road plan to preserve an old tree."
+    },
+    {
+     "ko": "적응하다",
+     "en": "to adapt, to adjust",
+     "ex": "낙타의 몸은 사막 생활에 잘 적응했다.",
+     "exEn": "The camel's body is well adapted to life in the desert."
+    },
+    {
+     "ko": "풍부하다",
+     "en": "to be abundant, to be rich",
+     "ex": "이 강은 물이 풍부해서 예부터 농사가 잘됐습니다.",
+     "exEn": "The river has plenty of water, so farming has always gone well here."
+    },
+    {
+     "ko": "온화하다",
+     "en": "to be mild, to be gentle",
+     "ex": "남쪽 바닷가 마을은 겨울에도 날씨가 온화한 편이에요.",
+     "exEn": "The weather in the southern seaside villages is fairly mild even in winter."
+    },
+    {
+     "ko": "극심하다",
+     "en": "to be extreme, to be severe",
+     "ex": "올여름에는 극심한 더위 때문에 채소 값이 크게 올랐다.",
+     "exEn": "Vegetable prices rose sharply this summer because of the extreme heat."
+    }
+   ]
+  },
+  {
+   "title": "Law and public policy",
+   "words": [
+    {
+     "ko": "정책",
+     "en": "policy",
+     "ex": "새로운 주택 정책이 다음 달부터 시행됩니다.",
+     "exEn": "A new housing policy takes effect next month."
+    },
+    {
+     "ko": "제도",
+     "en": "system, institution",
+     "ex": "아버지도 육아 휴직 제도를 이용할 수 있어요.",
+     "exEn": "Fathers can use the parental leave system too."
+    },
+    {
+     "ko": "법률",
+     "en": "law",
+     "ex": "이사하기 전에 무료 법률 상담을 받아 보았다.",
+     "exEn": "I got free legal advice before I moved."
+    },
+    {
+     "ko": "규제",
+     "en": "regulation, restriction",
+     "ex": "드론 규제가 풀리면서 촬영이 훨씬 쉬워졌다.",
+     "exEn": "Filming has become much easier since drone restrictions were lifted."
+    },
+    {
+     "ko": "의무",
+     "en": "duty, obligation",
+     "ex": "안전 교육은 모든 직원이 받아야 하는 의무이다.",
+     "exEn": "Safety training is an obligation for all employees."
+    },
+    {
+     "ko": "권리",
+     "en": "right",
+     "ex": "누구나 깨끗한 환경에서 살 권리가 있습니다.",
+     "exEn": "Everyone has the right to live in a clean environment."
+    },
+    {
+     "ko": "세금",
+     "en": "tax",
+     "ex": "세금을 늦게 내면 돈을 더 내야 해요.",
+     "exEn": "If you pay your taxes late, you have to pay extra."
+    },
+    {
+     "ko": "예산",
+     "en": "budget",
+     "ex": "예산이 부족해서 도서관 공사가 내년으로 미뤄졌다.",
+     "exEn": "The library construction was put off until next year because the budget fell short."
+    },
+    {
+     "ko": "정부",
+     "en": "government",
+     "ex": "정부는 이번 주에 새 교통 대책을 발표할 예정이다.",
+     "exEn": "The government plans to announce new transportation measures this week."
+    },
+    {
+     "ko": "국회",
+     "en": "National Assembly, parliament",
+     "ex": "동물 보호에 관한 법안이 어제 국회를 통과했습니다.",
+     "exEn": "A bill on animal protection passed the National Assembly yesterday."
+    },
+    {
+     "ko": "재판",
+     "en": "trial",
+     "ex": "재판은 일반인에게도 공개되니까 직접 볼 수 있어요.",
+     "exEn": "Trials are open to the public, so you can go and watch one yourself."
+    },
+    {
+     "ko": "시행하다",
+     "en": "to put into effect, to implement",
+     "ex": "시는 주말마다 차 없는 거리 제도를 시행하고 있다.",
+     "exEn": "The city runs a car-free street program every weekend."
+    },
+    {
+     "ko": "금지하다",
+     "en": "to ban, to prohibit",
+     "ex": "공원 안에서 낚시하는 것을 금지합니다.",
+     "exEn": "Fishing in the park is prohibited."
+    },
+    {
+     "ko": "허용하다",
+     "en": "to allow, to permit",
+     "ex": "그 식당은 반려동물과 함께 들어오는 것을 허용한다.",
+     "exEn": "That restaurant allows customers to come in with their pets."
+    },
+    {
+     "ko": "위반하다",
+     "en": "to violate, to break (a rule)",
+     "ex": "주차 규정을 위반하면 벌금을 내야 합니다.",
+     "exEn": "If you break the parking rules, you have to pay a fine."
+    },
+    {
+     "ko": "폐지하다",
+     "en": "to abolish",
+     "ex": "회사는 직원들의 요구에 따라 복장 규정을 폐지했다.",
+     "exEn": "The company abolished its dress code at the employees' request."
+    },
+    {
+     "ko": "개정하다",
+     "en": "to revise, to amend",
+     "ex": "현실에 맞지 않는 법은 빨리 개정해야 한다.",
+     "exEn": "Laws that don't fit reality should be revised quickly."
+    },
+    {
+     "ko": "처벌",
+     "en": "punishment, penalty",
+     "ex": "음주 운전에 대한 처벌이 예전보다 훨씬 무거워졌다.",
+     "exEn": "Penalties for drunk driving are much heavier than before."
+    },
+    {
+     "ko": "공공",
+     "en": "public",
+     "ex": "공공 시설에서는 다른 이용자를 배려해 주세요.",
+     "exEn": "Please be considerate of other users in public facilities."
+    },
+    {
+     "ko": "엄격하다",
+     "en": "to be strict",
+     "ex": "이 나라는 쓰레기 버리는 규칙이 아주 엄격해요.",
+     "exEn": "This country has very strict rules about throwing away trash."
+    }
+   ]
+  },
+  {
+   "title": "Art and tradition",
+   "words": [
+    {
+     "ko": "작품",
+     "en": "work (of art)",
+     "ex": "이 작품은 가까이에서 볼 때와 멀리서 볼 때가 달라요.",
+     "exEn": "This piece looks different up close than it does from a distance."
+    },
+    {
+     "ko": "예술가",
+     "en": "artist",
+     "ex": "빈집이 많던 골목에 젊은 예술가들이 모여들었다.",
+     "exEn": "Young artists gathered in an alley that had once been full of empty houses."
+    },
+    {
+     "ko": "문화재",
+     "en": "cultural property, heritage",
+     "ex": "공사를 하던 중에 중요한 문화재가 나왔다.",
+     "exEn": "An important cultural relic turned up during construction."
+    },
+    {
+     "ko": "유산",
+     "en": "heritage, legacy",
+     "ex": "이 성은 세계 유산으로 지정된 후 관광객이 늘었습니다.",
+     "exEn": "Tourist numbers have grown since this fortress was named a World Heritage site."
+    },
+    {
+     "ko": "조상",
+     "en": "ancestor",
+     "ex": "조상들은 김치를 땅에 묻어 겨우내 보관했다.",
+     "exEn": "Our ancestors buried kimchi in the ground to keep it all winter."
+    },
+    {
+     "ko": "공예",
+     "en": "craft, handicraft",
+     "ex": "주말마다 한지 공예를 배우러 다니고 있어요.",
+     "exEn": "I've been taking a class in hanji paper crafts every weekend."
+    },
+    {
+     "ko": "장인",
+     "en": "master craftsperson",
+     "ex": "장인은 그릇 하나를 만드는 데 한 달을 쓴다.",
+     "exEn": "The master craftsperson spends a month making a single bowl."
+    },
+    {
+     "ko": "도자기",
+     "en": "pottery, ceramics",
+     "ex": "이천은 예로부터 도자기로 유명한 고장이다.",
+     "exEn": "Icheon has long been known for its pottery."
+    },
+    {
+     "ko": "판소리",
+     "en": "traditional Korean narrative singing",
+     "ex": "판소리 공연은 길게는 몇 시간씩 이어지기도 한다.",
+     "exEn": "A pansori performance can go on for hours."
+    },
+    {
+     "ko": "한옥",
+     "en": "traditional Korean house",
+     "ex": "한옥은 여름에는 시원하고 겨울에는 따뜻하게 지어졌다.",
+     "exEn": "Traditional Korean houses were built to be cool in summer and warm in winter."
+    },
+    {
+     "ko": "조각",
+     "en": "sculpture, piece",
+     "ex": "미술관 마당에 돌로 만든 조각이 놓여 있었다.",
+     "exEn": "There was a stone sculpture in the museum yard."
+    },
+    {
+     "ko": "창작",
+     "en": "creation, creative work",
+     "ex": "산책은 그 작가에게 창작의 힘이 됩니다.",
+     "exEn": "Walks give that writer the energy to create."
+    },
+    {
+     "ko": "계승하다",
+     "en": "to carry on, to inherit",
+     "ex": "딸이 아버지의 기술을 계승해 전통 활을 만든다.",
+     "exEn": "The daughter carries on her father's craft, making traditional bows."
+    },
+    {
+     "ko": "전승되다",
+     "en": "to be handed down",
+     "ex": "이 노래는 바닷가 마을에서 입으로 전승되었다.",
+     "exEn": "This song was handed down by word of mouth in seaside villages."
+    },
+    {
+     "ko": "표현하다",
+     "en": "to express",
+     "ex": "화가는 그리운 마음을 푸른색으로 표현했다.",
+     "exEn": "The painter expressed a feeling of longing in blue."
+    },
+    {
+     "ko": "복원하다",
+     "en": "to restore",
+     "ex": "불에 탄 건물을 원래 모습으로 복원하는 중이에요.",
+     "exEn": "They're restoring the burned building to its original form."
+    },
+    {
+     "ko": "독창적",
+     "en": "original, creative",
+     "ex": "심사 위원들은 독창적인 디자인에 높은 점수를 주었다.",
+     "exEn": "The judges gave high marks to the original design."
+    },
+    {
+     "ko": "섬세하다",
+     "en": "to be delicate, to be fine",
+     "ex": "나비의 날개까지 섬세하게 그린 그림이 눈길을 끌었다.",
+     "exEn": "A painting that showed even the butterfly's wings in fine detail caught people's eye."
+    },
+    {
+     "ko": "고유하다",
+     "en": "to be unique, to be native",
+     "ex": "지역마다 고유한 음식과 말투가 있습니다.",
+     "exEn": "Each region has its own unique food and way of speaking."
+    },
+    {
+     "ko": "풍습",
+     "en": "custom",
+     "ex": "설날에 떡국을 먹는 풍습은 지금도 남아 있어요.",
+     "exEn": "The custom of eating rice cake soup at Lunar New Year is still alive today."
+    }
+   ]
+  },
+  {
+   "title": "Psychology and behavior",
+   "words": [
+    {
+     "ko": "심리",
+     "en": "psychology, state of mind",
+     "ex": "할인 행사는 지금 사야 한다는 심리를 이용한다.",
+     "exEn": "Sales play on the feeling that you have to buy right now."
+    },
+    {
+     "ko": "무의식",
+     "en": "the unconscious",
+     "ex": "꿈에는 그 사람의 무의식이 드러난다고 한다.",
+     "exEn": "They say that dreams reveal a person's unconscious."
+    },
+    {
+     "ko": "본능",
+     "en": "instinct",
+     "ex": "아기를 보호하려는 것은 부모의 본능이에요.",
+     "exEn": "Wanting to protect a baby is a parent's instinct."
+    },
+    {
+     "ko": "욕구",
+     "en": "desire, need",
+     "ex": "인정받고 싶은 욕구는 누구에게나 있다.",
+     "exEn": "Everyone has a desire to be recognized."
+    },
+    {
+     "ko": "충동",
+     "en": "impulse, urge",
+     "ex": "배가 고플 때 장을 보면 충동구매를 하기 쉽습니다.",
+     "exEn": "It's easy to buy on impulse if you shop for groceries when you're hungry."
+    },
+    {
+     "ko": "자존감",
+     "en": "self-esteem",
+     "ex": "작은 성공이 쌓이면 자존감도 함께 높아져요.",
+     "exEn": "As small successes add up, your self-esteem rises too."
+    },
+    {
+     "ko": "동기",
+     "en": "motivation, motive",
+     "ex": "상보다는 재미가 더 강한 동기가 될 수 있다.",
+     "exEn": "Enjoyment can be a stronger motivation than a prize."
+    },
+    {
+     "ko": "성향",
+     "en": "tendency, disposition",
+     "ex": "두 사람은 성향이 달라서 여행 계획을 짤 때 자주 부딪친다.",
+     "exEn": "The two have different personalities, so they often clash when planning trips."
+    },
+    {
+     "ko": "기억력",
+     "en": "memory (ability to remember)",
+     "ex": "잠을 충분히 자야 기억력이 좋아집니다.",
+     "exEn": "You need enough sleep for your memory to improve."
+    },
+    {
+     "ko": "집중력",
+     "en": "concentration, focus",
+     "ex": "음악을 틀어 놓으면 오히려 집중력이 떨어져요.",
+     "exEn": "Having music on actually makes it harder for me to concentrate."
+    },
+    {
+     "ko": "우울증",
+     "en": "depression",
+     "ex": "햇볕을 자주 쬐는 것은 우울증 예방에 도움이 된다.",
+     "exEn": "Getting sunlight often helps prevent depression."
+    },
+    {
+     "ko": "행동",
+     "en": "behavior, action",
+     "ex": "아이의 행동에는 모두 나름의 이유가 있습니다.",
+     "exEn": "There is a reason behind everything a child does."
+    },
+    {
+     "ko": "자극하다",
+     "en": "to stimulate, to provoke",
+     "ex": "빵 굽는 냄새가 지나가는 사람들의 식욕을 자극했다.",
+     "exEn": "The smell of baking bread stimulated the appetites of passersby."
+    },
+    {
+     "ko": "억제하다",
+     "en": "to hold back, to suppress",
+     "ex": "감정을 무조건 억제하면 몸까지 아플 수 있다.",
+     "exEn": "If you always hold your feelings in, it can even make you physically ill."
+    },
+    {
+     "ko": "회피하다",
+     "en": "to avoid, to evade",
+     "ex": "문제를 회피하지 말고 솔직하게 이야기해 봅시다.",
+     "exEn": "Let's not avoid the problem; let's talk about it honestly."
+    },
+    {
+     "ko": "의식하다",
+     "en": "to be conscious of, to be aware of",
+     "ex": "남의 시선을 너무 의식하면 금방 지쳐요.",
+     "exEn": "You wear out quickly if you worry too much about what others think."
+    },
+    {
+     "ko": "몰두하다",
+     "en": "to be absorbed in",
+     "ex": "언니는 소설 쓰기에 몰두해서 밥도 잊었다.",
+     "exEn": "My older sister was so absorbed in writing her novel that she forgot to eat."
+    },
+    {
+     "ko": "공감하다",
+     "en": "to empathize, to relate to",
+     "ex": "많은 직장인이 그 만화의 내용에 공감했다.",
+     "exEn": "Many office workers could relate to the comic."
+    },
+    {
+     "ko": "착각하다",
+     "en": "to be mistaken, to mix up",
+     "ex": "쌍둥이라서 선생님도 가끔 두 학생을 착각하십니다.",
+     "exEn": "They're twins, so even the teacher sometimes mixes the two students up."
+    },
+    {
+     "ko": "예민하다",
+     "en": "to be sensitive, to be on edge",
+     "ex": "저는 소리에 예민해서 작은 소음에도 잠을 깨요.",
+     "exEn": "I'm sensitive to sound, so even a small noise wakes me up."
+    }
+   ]
+  },
+  {
+   "title": "Opinions and arguments",
+   "words": [
+    {
+     "ko": "주장하다",
+     "en": "to claim, to argue",
+     "ex": "일부 학자는 숙제를 없애야 한다고 주장한다.",
+     "exEn": "Some scholars argue that homework should be done away with."
+    },
+    {
+     "ko": "근거",
+     "en": "basis, grounds",
+     "ex": "주장을 할 때는 분명한 근거를 들어야 합니다.",
+     "exEn": "When you make an argument, you have to give clear grounds for it."
+    },
+    {
+     "ko": "논쟁",
+     "en": "debate, dispute",
+     "ex": "탕수육 먹는 방법을 두고 친구들과 논쟁을 벌였어요.",
+     "exEn": "I got into a debate with my friends over the right way to eat sweet and sour pork."
+    },
+    {
+     "ko": "쟁점",
+     "en": "point at issue, key issue",
+     "ex": "이번 토론의 가장 큰 쟁점은 비용 문제였다.",
+     "exEn": "The biggest issue in this debate was cost."
+    },
+    {
+     "ko": "견해",
+     "en": "view, opinion",
+     "ex": "이 문제에 대해서는 전문가들의 견해가 서로 다릅니다.",
+     "exEn": "Experts have differing views on this matter."
+    },
+    {
+     "ko": "관점",
+     "en": "point of view, perspective",
+     "ex": "외국인의 관점에서 본 서울 이야기가 흥미로웠어요.",
+     "exEn": "The story of Seoul from a foreigner's point of view was interesting."
+    },
+    {
+     "ko": "입장",
+     "en": "position, stance",
+     "ex": "상대방의 입장에서 한 번 더 생각해 보세요.",
+     "exEn": "Think about it once more from the other person's position."
+    },
+    {
+     "ko": "논리적",
+     "en": "logical",
+     "ex": "감정에 기대기보다 논리적으로 설명하는 편이 낫다.",
+     "exEn": "It's better to explain things logically than to lean on emotion."
+    },
+    {
+     "ko": "찬반",
+     "en": "pros and cons, for and against",
+     "ex": "공항 건설을 두고 주민들의 찬반이 팽팽히 맞섰다.",
+     "exEn": "Residents were evenly split for and against building the airport."
+    },
+    {
+     "ko": "여론",
+     "en": "public opinion",
+     "ex": "여론이 나빠지자 회사는 요금 인상 계획을 취소했다.",
+     "exEn": "The company canceled its plan to raise fees when public opinion turned against it."
+    },
+    {
+     "ko": "비판하다",
+     "en": "to criticize",
+     "ex": "사람이 아니라 생각을 비판해야 좋은 토론이 된다.",
+     "exEn": "A debate goes well when you criticize ideas, not people."
+    },
+    {
+     "ko": "반박하다",
+     "en": "to refute, to argue back",
+     "ex": "상대 팀의 질문이 날카로워서 반박하기 어려웠어요.",
+     "exEn": "The other team's questions were so sharp that it was hard to argue back."
+    },
+    {
+     "ko": "제기하다",
+     "en": "to raise (an issue)",
+     "ex": "한 주민이 공사 소음 문제를 제기했습니다.",
+     "exEn": "One resident raised the issue of construction noise."
+    },
+    {
+     "ko": "지적하다",
+     "en": "to point out",
+     "ex": "선생님은 내 글의 부족한 부분을 정확히 지적해 주셨다.",
+     "exEn": "My teacher pointed out exactly where my writing fell short."
+    },
+    {
+     "ko": "강조하다",
+     "en": "to emphasize, to stress",
+     "ex": "의사는 꾸준한 운동이 중요하다고 강조했다.",
+     "exEn": "The doctor stressed that regular exercise is important."
+    },
+    {
+     "ko": "동의하다",
+     "en": "to agree",
+     "ex": "저도 그 의견에 전적으로 동의합니다.",
+     "exEn": "I completely agree with that opinion too."
+    },
+    {
+     "ko": "설득하다",
+     "en": "to persuade, to convince",
+     "ex": "유학을 반대하시던 부모님을 설득하는 데 일 년이 걸렸다.",
+     "exEn": "It took me a year to convince my parents, who were against my studying abroad."
+    },
+    {
+     "ko": "제안하다",
+     "en": "to suggest, to propose",
+     "ex": "누나가 이번 휴가에는 산에 가자고 제안했어요.",
+     "exEn": "My older sister suggested going to the mountains this vacation."
+    },
+    {
+     "ko": "옹호하다",
+     "en": "to defend, to stand up for",
+     "ex": "그 기자는 늘 약한 사람들의 권익을 옹호해 왔다.",
+     "exEn": "That reporter has always defended the rights of vulnerable people."
+    },
+    {
+     "ko": "타당하다",
+     "en": "to be valid, to be reasonable",
+     "ex": "듣고 보니 그 지적도 충분히 타당하네요.",
+     "exEn": "Now that I hear it, that criticism is perfectly valid too."
+    }
+   ]
+  },
+  {
+   "title": "Cause and effect",
+   "words": [
+    {
+     "ko": "요인",
+     "en": "factor",
+     "ex": "이 영화의 성공 요인은 탄탄한 이야기에 있다.",
+     "exEn": "The key factor in this movie's success is its solid story."
+    },
+    {
+     "ko": "영향력",
+     "en": "influence",
+     "ex": "유명인의 말 한마디는 생각보다 영향력이 커요.",
+     "exEn": "A single remark from a celebrity has more influence than you'd think."
+    },
+    {
+     "ko": "결과적으로",
+     "en": "as a result, in the end",
+     "ex": "길을 잃었지만 결과적으로 더 멋진 곳을 발견했다.",
+     "exEn": "We got lost, but as a result we found an even nicer place."
+    },
+    {
+     "ko": "계기",
+     "en": "turning point, trigger",
+     "ex": "한국어를 배우게 된 계기가 무엇입니까?",
+     "exEn": "What led you to start learning Korean?"
+    },
+    {
+     "ko": "여파",
+     "en": "aftereffect, aftermath",
+     "ex": "태풍의 여파로 오늘도 배가 뜨지 못했다.",
+     "exEn": "Boats couldn't sail again today in the aftermath of the typhoon."
+    },
+    {
+     "ko": "악순환",
+     "en": "vicious circle",
+     "ex": "늦게 자고 커피로 버티는 악순환에서 벗어나고 싶어요.",
+     "exEn": "I want to break out of the vicious circle of staying up late and relying on coffee."
+    },
+    {
+     "ko": "대가",
+     "en": "price, cost (of an action)",
+     "ex": "과로의 대가로 건강을 잃는 사람이 적지 않다.",
+     "exEn": "Quite a few people lose their health as the price of overwork."
+    },
+    {
+     "ko": "배경",
+     "en": "background",
+     "ex": "두 회사가 손을 잡은 배경이 궁금하다.",
+     "exEn": "I'm curious about the background to the two companies joining forces."
+    },
+    {
+     "ko": "초래하다",
+     "en": "to bring about, to cause",
+     "ex": "작은 실수가 큰 사고를 초래할 수 있습니다.",
+     "exEn": "A small mistake can lead to a major accident."
+    },
+    {
+     "ko": "유발하다",
+     "en": "to cause, to trigger",
+     "ex": "지나치게 밝은 조명은 두통을 유발하기도 한다.",
+     "exEn": "Overly bright lighting can trigger headaches."
+    },
+    {
+     "ko": "비롯되다",
+     "en": "to originate from, to stem from",
+     "ex": "두 사람의 다툼은 사소한 오해에서 비롯되었다.",
+     "exEn": "The quarrel between the two stemmed from a minor misunderstanding."
+    },
+    {
+     "ko": "기인하다",
+     "en": "to be due to, to be caused by",
+     "ex": "이번 정전은 낡은 전선에 기인한 것으로 보인다.",
+     "exEn": "The power outage appears to have been caused by old wiring."
+    },
+    {
+     "ko": "좌우하다",
+     "en": "to determine, to decide",
+     "ex": "첫인상이 면접 결과를 좌우하는 경우도 있어요.",
+     "exEn": "Sometimes the first impression decides how an interview turns out."
+    },
+    {
+     "ko": "기여하다",
+     "en": "to contribute",
+     "ex": "자원봉사자들이 축제의 성공에 크게 기여했습니다.",
+     "exEn": "Volunteers contributed a great deal to the festival's success."
+    },
+    {
+     "ko": "이어지다",
+     "en": "to lead to, to continue",
+     "ex": "작은 관심이 오랜 우정으로 이어졌다.",
+     "exEn": "A little kindness led to a long friendship."
+    },
+    {
+     "ko": "미치다",
+     "en": "to have (an effect on), to reach",
+     "ex": "수면 부족은 학교 성적에도 영향을 미친다.",
+     "exEn": "Lack of sleep also affects grades at school."
+    },
+    {
+     "ko": "불가피하다",
+     "en": "to be unavoidable",
+     "ex": "공사 때문에 도로 통제가 불가피하니 양해해 주십시오.",
+     "exEn": "Road closures are unavoidable because of construction, so we ask for your understanding."
+    },
+    {
+     "ko": "직접적",
+     "en": "direct",
+     "ex": "두 사건 사이에 직접적인 관계는 없었다.",
+     "exEn": "There was no direct link between the two incidents."
+    },
+    {
+     "ko": "따라서",
+     "en": "therefore, accordingly",
+     "ex": "신청자가 너무 적습니다. 따라서 이번 강좌는 취소합니다.",
+     "exEn": "There are too few applicants. Therefore, this course is canceled."
+    },
+    {
+     "ko": "인하다",
+     "en": "to be due to, to be caused by",
+     "ex": "짙은 안개로 인해 비행기 출발이 늦어지고 있습니다.",
+     "exEn": "Flights are being delayed due to thick fog."
+    }
+   ]
+  },
+  {
+   "title": "Increase, decrease and trends",
+   "words": [
+    {
+     "ko": "증가하다",
+     "en": "to increase",
+     "ex": "혼자 밥을 먹는 사람이 꾸준히 증가하고 있다.",
+     "exEn": "The number of people who eat alone is steadily increasing."
+    },
+    {
+     "ko": "감소하다",
+     "en": "to decrease",
+     "ex": "담배를 피우는 청소년의 수가 크게 감소했다.",
+     "exEn": "The number of teenagers who smoke has dropped considerably."
+    },
+    {
+     "ko": "급증하다",
+     "en": "to surge, to rise sharply",
+     "ex": "휴가철을 앞두고 해외여행 예약이 급증했습니다.",
+     "exEn": "Overseas travel bookings have surged ahead of the vacation season."
+    },
+    {
+     "ko": "급감하다",
+     "en": "to plummet, to drop sharply",
+     "ex": "비가 온 주말에는 시장을 찾는 손님이 급감했다.",
+     "exEn": "The number of shoppers at the market plummeted over the rainy weekend."
+    },
+    {
+     "ko": "상승하다",
+     "en": "to rise, to go up",
+     "ex": "내일은 낮 기온이 삼십 도까지 상승하겠습니다.",
+     "exEn": "Tomorrow's daytime temperature will rise to thirty degrees."
+    },
+    {
+     "ko": "하락하다",
+     "en": "to fall, to drop",
+     "ex": "딸기 가격이 지난주보다 조금 하락했어요.",
+     "exEn": "The price of strawberries has fallen a little since last week."
+    },
+    {
+     "ko": "추세",
+     "en": "trend, tendency",
+     "ex": "요즘은 결혼식을 작게 하는 추세예요.",
+     "exEn": "The trend these days is to keep weddings small."
+    },
+    {
+     "ko": "전망",
+     "en": "outlook, forecast",
+     "ex": "내년에는 취업 상황이 나아질 것이라는 전망이 나왔다.",
+     "exEn": "Forecasts say the job situation will improve next year."
+    },
+    {
+     "ko": "규모",
+     "en": "scale, size",
+     "ex": "올해 축제는 규모가 작년의 두 배나 된다.",
+     "exEn": "This year's festival is twice the size of last year's."
+    },
+    {
+     "ko": "폭",
+     "en": "range, extent",
+     "ex": "이번 달에는 기름값의 상승 폭이 크지 않았다.",
+     "exEn": "Gas prices didn't rise by much this month."
+    },
+    {
+     "ko": "수치",
+     "en": "figure, number",
+     "ex": "작년과 비교하면 수치가 거의 달라지지 않았습니다.",
+     "exEn": "Compared with last year, the figures have hardly changed."
+    },
+    {
+     "ko": "확대하다",
+     "en": "to expand, to enlarge",
+     "ex": "도서관은 시민들의 요청으로 야간 운영을 확대했다.",
+     "exEn": "The library expanded its evening hours at the request of local residents."
+    },
+    {
+     "ko": "축소하다",
+     "en": "to scale down, to reduce",
+     "ex": "비용 문제로 행사를 축소해서 열기로 했어요.",
+     "exEn": "We decided to hold a scaled-down event because of the cost."
+    },
+    {
+     "ko": "유지하다",
+     "en": "to maintain, to keep",
+     "ex": "살을 빼는 것보다 몸무게를 유지하는 것이 더 어렵다.",
+     "exEn": "Keeping your weight steady is harder than losing weight."
+    },
+    {
+     "ko": "달하다",
+     "en": "to reach, to amount to",
+     "ex": "하루 방문객이 만 명에 달할 때도 있습니다.",
+     "exEn": "Some days the number of visitors reaches ten thousand."
+    },
+    {
+     "ko": "넘어서다",
+     "en": "to exceed, to go beyond",
+     "ex": "전기차 판매량이 처음으로 목표를 넘어섰다.",
+     "exEn": "Electric car sales exceeded the target for the first time."
+    },
+    {
+     "ko": "둔화되다",
+     "en": "to slow down",
+     "ex": "빠르게 늘던 회원 수의 증가 속도가 둔화되었다.",
+     "exEn": "Membership had been growing fast, but the pace has slowed."
+    },
+    {
+     "ko": "회복되다",
+     "en": "to recover",
+     "ex": "관광객이 돌아오면서 지역 경제가 서서히 회복되고 있다.",
+     "exEn": "The local economy is slowly recovering as tourists return."
+    },
+    {
+     "ko": "지속적",
+     "en": "continuous, sustained",
+     "ex": "지속적인 관리 덕분에 호수의 물이 맑아졌다.",
+     "exEn": "The lake's water has become clear thanks to continuous care."
+    },
+    {
+     "ko": "점차",
+     "en": "gradually",
+     "ex": "서울은 오후부터 비가 점차 그치겠습니다.",
+     "exEn": "In Seoul, the rain will gradually let up from the afternoon."
+    }
+   ]
+  },
+  {
+   "title": "Written and formal words",
+   "words": [
+    {
+     "ko": "및",
+     "en": "and, as well as",
+     "ex": "접수 기간 및 방법은 홈페이지를 참고하시기 바랍니다.",
+     "exEn": "Please see the website for the application period and method."
+    },
+    {
+     "ko": "즉",
+     "en": "that is, in other words",
+     "ex": "한글날은 시월 구일, 즉 다음 주 토요일이다.",
+     "exEn": "Hangeul Day is October 9, that is, next Saturday."
+    },
+    {
+     "ko": "한편",
+     "en": "meanwhile, on the other hand",
+     "ex": "공연은 내일 시작된다. 한편 입장권은 이미 모두 팔렸다.",
+     "exEn": "The show opens tomorrow. Meanwhile, the tickets have already sold out."
+    },
+    {
+     "ko": "반면",
+     "en": "whereas, on the other hand",
+     "ex": "형은 말이 많은 반면 동생은 조용한 편이다.",
+     "exEn": "The older brother is talkative, whereas the younger one is rather quiet."
+    },
+    {
+     "ko": "이른바",
+     "en": "so-called, what is called",
+     "ex": "이곳은 이른바 맛집 골목으로 불리는 거리이다.",
+     "exEn": "This street is what people call a foodie alley."
+    },
+    {
+     "ko": "비로소",
+     "en": "only then, for the first time",
+     "ex": "혼자 살아 보니 비로소 부모님의 마음을 알겠어요.",
+     "exEn": "Only now that I live on my own do I understand how my parents felt."
+    },
+    {
+     "ko": "더욱이",
+     "en": "moreover, what is more",
+     "ex": "길이 좁고 더욱이 어둡기까지 해서 위험합니다.",
+     "exEn": "The road is narrow and, what is more, it is dark, so it's dangerous."
+    },
+    {
+     "ko": "불과",
+     "en": "only, no more than",
+     "ex": "집에서 회사까지 불과 십 분밖에 안 걸린다.",
+     "exEn": "It takes only ten minutes to get from home to work."
+    },
+    {
+     "ko": "각종",
+     "en": "various, all kinds of",
+     "ex": "시장에는 봄에 나는 각종 나물이 가득했다.",
+     "exEn": "The market was full of all kinds of spring greens."
+    },
+    {
+     "ko": "해당하다",
+     "en": "to correspond to, to fall under",
+     "ex": "아래 조건에 해당하는 분만 신청할 수 있습니다.",
+     "exEn": "Only those who meet the conditions below may apply."
+    },
+    {
+     "ko": "의하다",
+     "en": "to be based on, to be according to",
+     "ex": "일기 예보에 의하면 주말 내내 눈이 온다고 한다.",
+     "exEn": "According to the weather forecast, it will snow all weekend."
+    },
+    {
+     "ko": "관하다",
+     "en": "to be about, to concern",
+     "ex": "한국의 차 문화에 관한 강연을 들었습니다.",
+     "exEn": "I attended a lecture on Korean tea culture."
+    },
+    {
+     "ko": "위하다",
+     "en": "to be for, to do for the sake of",
+     "ex": "이 공간은 아이와 부모를 위해 만들어졌다.",
+     "exEn": "This space was made for children and parents."
+    },
+    {
+     "ko": "제공하다",
+     "en": "to provide, to offer",
+     "ex": "참가자 전원에게 점심과 음료를 제공합니다.",
+     "exEn": "Lunch and drinks are provided for all participants."
+    },
+    {
+     "ko": "지니다",
+     "en": "to have, to possess",
+     "ex": "이 마을은 오랜 역사를 지닌 곳이에요.",
+     "exEn": "This village is a place with a long history."
+    },
+    {
+     "ko": "이루어지다",
+     "en": "to be made up of, to take place",
+     "ex": "이 시험은 듣기, 쓰기, 읽기로 이루어져 있다.",
+     "exEn": "This test is made up of listening, writing and reading."
+    },
+    {
+     "ko": "여기다",
+     "en": "to consider, to regard as",
+     "ex": "우리는 그 개를 가족처럼 여기고 있어요.",
+     "exEn": "We think of that dog as one of the family."
+    },
+    {
+     "ko": "일컫다",
+     "en": "to call, to refer to as",
+     "ex": "사람들은 이 산을 어머니의 산이라고 일컫는다.",
+     "exEn": "People call this mountain the mother's mountain."
+    },
+    {
+     "ko": "요구되다",
+     "en": "to be required",
+     "ex": "이 일에는 꼼꼼함과 책임감이 요구됩니다.",
+     "exEn": "This job requires attention to detail and a sense of responsibility."
+    },
+    {
+     "ko": "상당히",
+     "en": "considerably, quite",
+     "ex": "생각했던 것보다 시험이 상당히 어려웠다.",
+     "exEn": "The test was considerably harder than I had expected."
+    }
+   ]
+  }
+ ]
+}

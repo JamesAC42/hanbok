@@ -58,6 +58,8 @@ export default function TopikGrammarIndex() {
                         {topikItems.length} grammar points for TOPIK I (levels 1 and 2) and TOPIK II (levels 3 to 6). Each one
                         explains how to attach it, when to use it, which look-alike it gets confused with, and gives example
                         sentences you can tap. Want every pattern by topic instead? See the <Link href="/grammar">Korean grammar list</Link>.
+                        Studying for the test? There are <Link href="/topik-words">word lists</Link>,{' '}
+                        <Link href="/topik-reading">reading texts</Link> and <Link href="/topik">test dates</Link> too.
                     </p>
                 </div>
             </header>

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import LearnShell from '@/components/learn/LearnShell';
 import Tiger from '@/components/Tiger';
 import { TOPIK_LEVELS, itemsAtLevel, topikLevelHref, getTopikLevel, hasLevelPage } from '@/content/topik';
+import { STUDY_LEVELS, wordLevelHref, readingLevelHref } from '@/content/topik/levels';
 import { JsonLd, SITE_URL, SITE_NAME } from '@/lib/seo';
 import { buildItemList } from '@/lib/structuredData';
 import styles from '@/styles/pages/learn.module.scss';
@@ -80,6 +81,12 @@ export default async function TopikLevelPage({ params }) {
                 </ul>
             </section>
             <nav className={`${styles.chipRow} ${own.jumpNav}`} aria-label="Other TOPIK levels">
+                {STUDY_LEVELS.some((s) => s.level === l.level) && (
+                    <>
+                        <Link href={wordLevelHref(l.level)} className={`${styles.filterChip} ${own.jump}`}>Level {l.level} words</Link>
+                        <Link href={readingLevelHref(l.level)} className={`${styles.filterChip} ${own.jump}`}>Level {l.level} reading</Link>
+                    </>
+                )}
                 {others.map((o) => (
                     <Link key={o.level} href={topikLevelHref(o.level)} className={`${styles.filterChip} ${own.jump}`}>Level {o.level} grammar</Link>
                 ))}
