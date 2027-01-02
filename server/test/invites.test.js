@@ -33,7 +33,7 @@ const { cardTrialDays } = require('../utils/autoTrial');
 
 const FLAGS = {
     INVITES_ENABLED: 'true', INVITE_TRIAL_DAYS: '14', INVITE_CARD_FOR: 'payers',
-    SIGNUP_SHEET_TEST: 'true', DAILY_BONUS_TEST: 'true', AUTO_TRIAL_ENABLED: 'false',
+    SIGNUP_SHEET_TEST: 'true', DAILY_BONUS_TEST: 'true', NEXT_LINE_TEST: 'true', AUTO_TRIAL_ENABLED: 'false',
 };
 test.beforeEach(() => { Object.assign(process.env, FLAGS); db = memoryDb(); checkout = null; });
 
@@ -91,6 +91,7 @@ for (const [path, run] of Object.entries(signUp)) {
         const user = newAccount();
         assert.strictEqual(user.signupSheet, 'invited');
         assert.strictEqual('dailyBonus' in user, false);
+        assert.strictEqual('nextLine' in user, false);
         assert.strictEqual(user.referredBy.userId, 1);
         assert.strictEqual(cardTrialDays(user), 14);
         assert.deepStrictEqual(db.data.invites.map(({ friendId, inviterId, status }) => ({ friendId, inviterId, status })),
@@ -105,6 +106,7 @@ for (const [path, run] of Object.entries(signUp)) {
             const user = newAccount();
             assert.ok(['on', 'off'].includes(user.signupSheet));
             assert.ok(['on', 'off'].includes(user.dailyBonus));
+            assert.ok(['on', 'off'].includes(user.nextLine));
             assert.strictEqual(user.referredBy, undefined);
             assert.strictEqual(cardTrialDays(user), 7);
             assert.strictEqual(db.data.invites, undefined);

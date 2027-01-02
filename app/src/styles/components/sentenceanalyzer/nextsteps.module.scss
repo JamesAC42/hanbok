@@ -34,6 +34,7 @@
 
         > .keep,
         > .trial,
+        > .nextLine,
         > .invite {
             margin: 0 var(--gut, 1rem) 1rem;
         }
@@ -274,6 +275,55 @@ li:last-child .check {
 @keyframes toast-in {
     from { opacity: 0; transform: translate(-50%, 24px); }
     to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+// A box for the learner's next sentence (components/analysis/NextLine).
+.nextLine {
+    @include bp-card;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem 1.1rem 1.1rem;
+    border-color: var(--bp-read-line);
+    color: var(--foreground);
+}
+
+.nextLineTitle {
+    @include bp-title;
+    margin: 0;
+    font-size: 1.35rem;
+    color: var(--bp-read);
+}
+
+.nextLineIdea {
+    margin: .3rem 0 .7rem;
+    font-size: .88rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--bp-ink2);
+}
+
+.nextLineInput {
+    @include bp-input;
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: .7rem;
+    font-family: var(--font-display), var(--font-kr-sans);
+    font-size: 1.1rem;
+    line-height: 1.4;
+    resize: none;
+}
+
+.nextLineButton {
+    @include bp-press(var(--bp-read), var(--bp-read-d));
+    width: 100%;
+}
+
+.nextLineLeft {
+    margin: .6rem 0 0;
+    font-size: .8rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--bp-ink2);
 }
 
 // Trial offer beside the breakdown (components/analysis/TrialCard).
