@@ -1,17 +1,29 @@
 @import "../variables.module.scss";
 
+// Opening and closing never lays the menu out again. Everything inside keeps
+// the width it has when open, and the panel's edge slides over it, so text
+// can't wrap and no icon moves. Only these change with .collapsed: the panel's
+// width, each row's width (its highlight), the two header pieces, and what
+// fades in or out.
+$open:15.5rem;
+$pad:.85rem;                 // panel edge to row
+$row-pad:.55rem;             // row edge to icon
+$row-gap:.7rem;              // icon to text
+$icon:30px;
+$row-closed:calc(#{$icon} + #{$row-pad * 2} + 4px);
+$closed:calc(#{$icon} + #{($row-pad + $pad) * 2} + 6px);
+$text:calc(#{$open - ($pad + $row-pad) * 2 - $row-gap} - #{$icon} - 6px);
+
 .sidebar {
     box-sizing:border-box;
-    width:15.5rem;
-    min-width:15.5rem;
-    max-width:15.5rem;
+    width:$open;
+    flex-shrink:0;
     height:calc(100dvh - var(--promo-h, 0px));
-    overflow-y:auto;
-    overflow-x:hidden;
+    overflow:hidden;
+    overflow:clip; // not even focus can scroll it sideways
     background:var(--background);
     border-right:2px solid var(--bp-line);
     font-family:var(--font-display);
-    transition:width .18s ease, min-width .18s ease, max-width .18s ease;
 
     @media (max-width: 1000px) {
         position:fixed;
@@ -31,19 +43,32 @@
 }
 
 .sidebarInner {
-    min-height:100%;
+    width:calc(#{$open} - 2px);
+    height:100%;
     box-sizing:border-box;
-    padding:1.1rem .85rem 1rem;
+    padding:1.1rem $pad 1rem;
     display:flex;
     flex-direction:column;
     gap:.35rem;
+    overflow-x:hidden;
+    overflow-y:auto;
+    scrollbar-width:thin;
+
+    // A set width, so the scrollbar sits in the right padding and takes no
+    // room from the rows. It is out of sight while the panel is closed.
+    > * {
+        box-sizing:border-box;
+        width:calc(#{$open - $pad * 2} - 2px);
+        flex-shrink:0;
+    }
 }
 
 .sidebarHeader {
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:.1rem .35rem .9rem .5rem;
+    // The mascot lines up with the icons below it.
+    padding:.1rem .35rem .9rem calc(#{$row-pad} + 2px);
 }
 
 .wordmark {
@@ -86,8 +111,23 @@
 
 .sidebarSectionHeader {
     @include bp-label;
+    position:relative;
     font-size:.68rem;
     padding:.95rem .75rem .3rem;
+    white-space:nowrap;
+
+    // Closed, a short line stands in for the words.
+    &::after {
+        content:"";
+        position:absolute;
+        left:calc(#{$row-pad} + 2px);
+        bottom:.6rem;
+        width:$icon;
+        height:2px;
+        border-radius:2px;
+        background:var(--bp-line);
+        opacity:0;
+    }
 }
 
 .sidebarSectionItems {
@@ -98,11 +138,13 @@
 
 .sidebarSectionItem {
     --item-color: var(--bp-read);
-    position:relative;
+    box-sizing:border-box;
+    width:100%;
+    overflow:hidden;
     display:flex;
     align-items:center;
-    gap:.7rem;
-    padding:.42rem .55rem;
+    gap:$row-gap;
+    padding:.42rem $row-pad;
     border-radius:14px;
     border:2px solid transparent;
     color:var(--bp-ink2);
@@ -128,9 +170,10 @@
 }
 
 .sidebarSectionItemIcon {
-    width:30px;
-    height:30px;
-    flex:0 0 30px;
+    position:relative;
+    width:$icon;
+    height:$icon;
+    flex:0 0 $icon;
     border-radius:10px;
     display:grid;
     place-items:center;
@@ -146,13 +189,23 @@
 }
 
 .sidebarSectionItemText {
-    flex:1;
+    flex:0 0 $text;
     min-width:0;
     font-size:.8rem;
     font-weight:800;
     letter-spacing:.045em;
     text-transform:uppercase;
     white-space:nowrap;
+}
+
+// The label, with the "New" tag or the card count at the end of its line.
+.sidebarSectionItemLabel {
+    display:flex;
+    align-items:center;
+    gap:.4rem;
+}
+.sidebarSectionItemName {
+    min-width:0;
     overflow:hidden;
     text-overflow:ellipsis;
 }
@@ -167,36 +220,51 @@
     text-transform:none;
     line-height:1.3;
     color:var(--bp-ink2);
-    // Wraps under a "New" tag instead of being cut off.
-    white-space:normal;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+// Closed, a dot on the icon stands in for the tag or the count.
+.sidebarDot {
+    position:absolute;
+    top:-.3rem;
+    right:-.3rem;
+    box-sizing:border-box;
+    width:.8rem;
+    height:.8rem;
+    border-radius:50%;
+    border:2px solid var(--background);
+    background:var(--bp-purple);
+    opacity:0;
+
+    &.count { background:var(--bp-rev); }
+}
+
+.sidebarBadge, .sidebarNew {
+    // Sits a touch high, clear of the line below.
+    margin:-.3rem 0 0 auto;
+    flex-shrink:0;
+    border-radius:99px;
+    color:#fff;
+    font-weight:800;
+    line-height:1.1rem;
+    text-align:center;
 }
 
 .sidebarBadge {
-    margin-left:auto;
-    min-width:1.5rem;
-    height:1.35rem;
-    padding:0 .45rem;
-    border-radius:99px;
+    min-width:1.3rem;
+    box-sizing:border-box;
+    padding:0 .4rem;
     background:var(--bp-rev);
-    color:#fff;
-    font-size:.74rem;
-    font-weight:800;
-    line-height:1.35rem;
-    text-align:center;
-    flex-shrink:0;
+    font-size:.72rem;
+    letter-spacing:0;
 }
 
 .sidebarNew {
-    margin-left:auto;
-    padding:.12rem .5rem;
-    border-radius:99px;
+    padding:0 .45rem;
     background:var(--bp-purple);
-    color:#fff;
-    font-size:.66rem;
-    font-weight:800;
+    font-size:.64rem;
     letter-spacing:.06em;
-    text-transform:uppercase;
-    flex-shrink:0;
     animation:sidebar-new-pulse 2.4s ease-in-out infinite;
 }
 @keyframes sidebar-new-pulse { 0%, 100% { box-shadow:0 0 0 0 color-mix(in srgb, var(--bp-purple) 45%, transparent); } 50% { box-shadow:0 0 0 5px transparent; } }
@@ -230,52 +298,45 @@
     }
 }
 
-// Collapsed: only the colored tiles stay.
-.sidebar.collapsed {
-    @media (min-width: 1001px) {
-        width:4.9rem;
-        min-width:4.9rem;
-        max-width:4.9rem;
+// Collapsed: only the colored tiles stay, each exactly where it was.
+@media (min-width: 1001px) {
+    .sidebar.collapsed {
+        width:$closed;
 
-        .sidebarHeader {
-            flex-direction:column;
-            gap:.6rem;
-            padding:.1rem 0 .6rem;
-        }
-        .wordmark .wordmarkFull { display:none; }
+        .sidebarSectionItem { width:$row-closed; }
 
-        .sidebarSectionHeader {
-            visibility:hidden;
-            height:.6rem;
-            padding:0;
-        }
+        // The button tucks in under the mascot, in the header's own height.
+        .wordmark { transform:translateY(-.95rem); }
+        .collapseButton { transform:translate(calc(#{$pad * 2 + $row-pad + 1.4rem - $open} + 19px), 1.25rem); }
 
-        .sidebarSectionItem {
-            justify-content:center;
-            padding:.42rem 0;
-        }
-        .sidebarSectionItemText { display:none; }
+        .wordmarkFull,
+        .sidebarSectionItemText,
+        .sidebarQuota,
+        .sidebarPlansLink { opacity:0; }
+        .sidebarQuota, .sidebarPlansLink { visibility:hidden; }
+        .sidebarSectionHeader { color:transparent; }
 
-        .sidebarNew {
-            position:absolute;
-            top:-.1rem;
-            right:.2rem;
-            width:.7rem;
-            height:.7rem;
-            padding:0;
-            font-size:0;
-            border:2px solid var(--background);
-        }
+        .sidebarDot,
+        .sidebarSectionHeader::after { opacity:1; }
+    }
 
-        .sidebarBadge {
-            position:absolute;
-            top:-.15rem;
-            right:.3rem;
-            min-width:.75rem;
-            height:.75rem;
-            padding:0;
-            font-size:0;
-            border:2px solid var(--background);
+    // Only when someone presses the button, not when a page loads closed.
+    @media (prefers-reduced-motion: no-preference) {
+        .sidebar.animated {
+            --slide:.2s cubic-bezier(.3, 0, .2, 1);
+            // Opening: words appear once there is room for them.
+            --fade:.14s ease .07s;
+            &.collapsed { --fade:.08s ease; }
+
+            transition:width var(--slide);
+            .sidebarSectionItem { transition:width var(--slide), background .12s ease, color .12s ease; }
+            .wordmark, .collapseButton { transition:transform var(--slide); }
+            .wordmarkFull,
+            .sidebarSectionItemText,
+            .sidebarDot,
+            .sidebarSectionHeader::after { transition:opacity var(--fade); }
+            .sidebarQuota, .sidebarPlansLink { transition:opacity var(--fade), visibility var(--fade); }
+            .sidebarSectionHeader { transition:color var(--fade); }
         }
     }
 }

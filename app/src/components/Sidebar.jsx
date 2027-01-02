@@ -3,11 +3,10 @@
 import styles from "@/styles/components/sidebar.module.scss";
 import Mascot from '@/components/Mascot';
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useLayoutEffect } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import { speakEvent } from "@/lib/speakEvents";
 import { composeEvent } from "@/lib/composeEvents";
-import { useComposeNew } from "@/lib/composeNew";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useAdmin } from "@/contexts/AdminContext";
@@ -67,14 +66,16 @@ function Sidebar() {
     // small screens and open on large ones until then.
     const [collapsed, setCollapsed] = useState(null);
 
-    const [expanding, setExpanding] = useState(false);
-    const [collapsing, setCollapsing] = useState(false);
+    // True once the button has been pressed on this page. Until then the menu
+    // takes its saved size without playing the animation.
+    const [toggled, setToggled] = useState(false);
     const [isMobile, setIsMobile] = useState(false);
 
     const router = useRouter();
     const pathname = usePathname();
 
-    useEffect(() => {
+    // Before paint, so moving between pages with the menu closed doesn't flash it open.
+    useLayoutEffect(() => {
         
         if (typeof window !== 'undefined') {
             let saved = localStorage.getItem('sidebarCollapsed');
@@ -134,24 +135,11 @@ function Sidebar() {
     }
 
     function toggleCollapse() {
-        if (collapsed) {
-            setExpanding(true);
-            setTimeout(() => {
-                setCollapsed(false);
-                if (!isMobile) {
-                    localStorage.setItem('sidebarCollapsed', 'false');
-                }
-                setExpanding(false);
-            }, 100);
-        } else {
-            setCollapsing(true);
-            setTimeout(() => {
-                setCollapsed(true);
-                if (!isMobile) {
-                    localStorage.setItem('sidebarCollapsed', 'true');
-                }
-                setCollapsing(false);
-            }, 100);
+        const next = !collapsed;
+        setToggled(true);
+        setCollapsed(next);
+        if (!isMobile) {
+            localStorage.setItem('sidebarCollapsed', JSON.stringify(next));
         }
     }
 
@@ -172,9 +160,6 @@ function Sidebar() {
             else setSpeakNew(!localStorage.getItem('speakVisited'));
         } catch { /* private mode */ }
     }, [pathname]);
-
-    // "New" on Compose while it is new; it drops off by itself (lib/composeNew).
-    const composeNew = useComposeNew();
 
     // "Get the app" is pointless inside the installed app.
     const [inApp, setInApp] = useState(false);
@@ -214,7 +199,7 @@ function Sidebar() {
             items: [
                 { path: "/learn", match: ["/learn"], label: label('sidebar.learn', 'Learn'), color: 'var(--bp-read)', icon: <MaterialSymbolsMenuBook /> },
                 { path: "/topik-grammar", match: ["/topik-grammar", "/grammar"], label: label('sidebar.grammarByLevel', 'Grammar by level'), color: 'var(--bp-und)', icon: <RiBrain2Fill /> },
-                { path: "/compose", match: ["/compose"], label: label('sidebar.compose', 'Compose'), color: 'var(--bp-pink)', icon: <MaterialSymbolsEditNoteRounded />, tag: composeNew ? 'New' : null },
+                { path: "/compose", match: ["/compose"], label: label('sidebar.compose', 'Compose'), color: 'var(--bp-pink)', icon: <MaterialSymbolsEditNoteRounded /> },
                 { path: "/speak", match: ["/speak"], label: label('sidebar.speak', 'Speak'), color: 'var(--bp-purple)', icon: <MaterialSymbolsMicRounded />, tag: speakNew ? 'New' : null },
                 { path: "/tutor", match: ["/tutor"], label: t('sidebar.tutor'), color: 'var(--bp-flame)', icon: <IcSharpSchool /> },
                 { path: "/typing", match: ["/typing"], label: t('sidebar.koreanTyping'), color: 'var(--bp-purple)', icon: <MaterialSymbolsKeyboard /> },
@@ -250,7 +235,7 @@ function Sidebar() {
                 onClick={handleBackdropClick}
             />
             
-            <div className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""} ${collapsed === null ? styles.sizePending : ""} ${expanding ? styles.expanding : ""} ${collapsing ? styles.animateCollapse : ""}`}>
+            <div className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""} ${collapsed === null ? styles.sizePending : ""} ${toggled ? styles.animated : ""}`}>
                 <div className={styles.sidebarInner}>
                     <div className={styles.sidebarHeader}>
                         <Link
@@ -288,7 +273,7 @@ function Sidebar() {
                                             href={item.path}
                                             onClick={() => {
                                                 if (item.tag && item.path === '/speak') speakEvent('promo_click', { where: 'sidebar' });
-                                                if (item.path === '/compose') composeEvent('promo_click', { where: item.tag ? 'sidebar_new' : 'sidebar' });
+                                                if (item.path === '/compose') composeEvent('promo_click', { where: 'sidebar' });
                                                 if (isMobile && !collapsed) toggleCollapse();
                                             }}
                                             className={`${styles.sidebarSectionItem} ${active}`}
@@ -297,17 +282,20 @@ function Sidebar() {
                                             title={collapsed ? item.label : undefined}>
                                             <span className={styles.sidebarSectionItemIcon}>
                                                 {item.icon}
+                                                {item.tag || item.badge ? <span className={`${styles.sidebarDot} ${item.tag ? '' : styles.count}`} aria-hidden="true" /> : null}
                                             </span>
                                             <span className={styles.sidebarSectionItemText}>
-                                                {item.label}
+                                                <span className={styles.sidebarSectionItemLabel}>
+                                                    <span className={styles.sidebarSectionItemName}>{item.label}</span>
+                                                    {item.tag ? <span className={styles.sidebarNew}>{item.tag}</span> : null}
+                                                    {item.badge ? (
+                                                        <span className={styles.sidebarBadge} aria-label={`${item.badge} cards to study today`}>
+                                                            {item.badge > 99 ? '99+' : item.badge}
+                                                        </span>
+                                                    ) : null}
+                                                </span>
                                                 {describe(item.path) ? <span className={styles.sidebarSectionItemDesc}>{describe(item.path)}</span> : null}
                                             </span>
-                                            {item.tag ? <span className={styles.sidebarNew}>{item.tag}</span> : null}
-                                            {item.badge ? (
-                                                <span className={styles.sidebarBadge} aria-label={`${item.badge} cards to study today`}>
-                                                    {item.badge > 99 ? '99+' : item.badge}
-                                                </span>
-                                            ) : null}
                                         </Link>
                                     );
                                 })}
@@ -316,12 +304,13 @@ function Sidebar() {
                     ))}
 
                     <div className={`${styles.sidebarSection} ${styles.sidebarFooter}`}>
-                        {!collapsed && isAuthenticated && (
+                        {/* Stays while the menu closes, so the footer fades instead of dropping out. */}
+                        {(!collapsed || toggled) && isAuthenticated && (
                             <div className={styles.sidebarQuota}>
                                 <QuotaDisplay compact />
                             </div>
                         )}
-                        {!collapsed && !isAuthenticated && !playApp && (
+                        {!isAuthenticated && !playApp && (
                             <Link href="/pricing" className={styles.sidebarPlansLink}>
                                 <MynauiSparklesSolid /> {t('sidebar.viewPlans')}
                             </Link>
@@ -335,7 +324,11 @@ function Sidebar() {
                                 <IcBaselinePerson />
                             </span>
                             <span className={styles.sidebarSectionItemText}>
-                                {isAuthenticated ? (user?.name || t('sidebar.myAccount')) : t('sidebar.signIn')}
+                                <span className={styles.sidebarSectionItemLabel}>
+                                    <span className={styles.sidebarSectionItemName}>
+                                        {isAuthenticated ? (user?.name || t('sidebar.myAccount')) : t('sidebar.signIn')}
+                                    </span>
+                                </span>
                             </span>
                         </Link>
                     </div>
