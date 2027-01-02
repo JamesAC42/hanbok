@@ -29,6 +29,7 @@ test('counts pages and people, by plan and button, without admin accounts', () =
     assert.deepEqual([out.opened, out.finished, out.people, out.peopleFinished], [3, 2, 2, 2]);
     assert.deepEqual(out.byPlan.plusYearly, { opened: 1, finished: 0, people: 1, peopleFinished: 0 });
     assert.equal(out.byPlan.lifetime.finished, 1);
+    assert.equal(out.lifetimeByButton.pricing.finished, 1);
     assert.deepEqual([out.subscriptions.opened, out.subscriptions.people, out.subscriptions.peopleFinished], [2, 1, 1]);
     assert.equal(out.subscriptions.byButton.limitTrial.finished, 0);
     assert.equal(out.subscriptions.byAccount.firstDay.opened, 2);

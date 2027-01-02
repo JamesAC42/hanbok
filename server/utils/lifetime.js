@@ -36,6 +36,13 @@ const isLifetimePrice = (priceId, env = process.env) => !!priceId && priceId ===
 
 const hasLifetime = (user) => !!user?.lifetime?.purchasedAt;
 
+// Lifetime beside Plus on the weekly limit popup: off while
+// LIFETIME_IN_LIMIT_POPUP_FROM is empty, on from the date it names.
+const lifetimeInLimitPopup = (env = process.env, now = Date.now()) => {
+    const from = Date.parse((env.LIFETIME_IN_LIMIT_POPUP_FROM || '').trim());
+    return Number.isFinite(from) && now >= from;
+};
+
 // { amount, currency } from a Stripe price, or null when it can't be sold.
 const amountFromPrice = (price) => {
     if (!price || price.deleted || price.active === false) return null;
@@ -123,6 +130,6 @@ const subscriptionAfterLifetime = (subscription) => {
 
 module.exports = {
     lifetimePriceId, parseSales, scheduledSale, saleCouponId, saleName, isLifetimePrice, hasLifetime,
-    amountFromPrice, salePrice, getLifetimeOffer, previewLifetimeOffer, resetLifetimeCache,
+    lifetimeInLimitPopup, amountFromPrice, salePrice, getLifetimeOffer, previewLifetimeOffer, resetLifetimeCache,
     lifetimeUpdate, subscriptionAfterLifetime,
 };
