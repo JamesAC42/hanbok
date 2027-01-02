@@ -14,7 +14,8 @@ Files in `deploy/`:
 | `docker-compose.yml` | The two services, hardened: non-root, read-only filesystem, no capabilities, memory limits, log rotation |
 | `compose-entry.sh` | What the GitHub Actions key may run: `deploy <sha>`, `rollback` or `tidy` |
 | `disk-guard.sh` | Hourly Docker cleanup, run by root on both servers (see "Disk space") |
-| `install-scripts.sh` | Installs or updates a server's copies of the two scripts above |
+| `cloudflare-real-ip.sh` | Writes nginx's list of Cloudflare addresses so the API sees visitors' own IPs (see "Behind Cloudflare") |
+| `install-scripts.sh` | Installs or updates a server's copies of the three scripts above |
 | `nginx-hanbok.conf` | nginx site: `/api/` to the API, everything else to the app |
 
 ## Set up a new server
@@ -148,7 +149,7 @@ keep it clear:
    `compose-entry.sh` or `disk-guard.sh` differ from main. It closes the issue
    once both are fine.
 
-### After changing compose-entry.sh, sites-entry.sh or disk-guard.sh
+### After changing compose-entry.sh, sites-entry.sh, disk-guard.sh or cloudflare-real-ip.sh
 
 The deploy key is pinned to the server's own copy of the deploy script, so a
 merged change does nothing until that copy is updated. On each server, a few
@@ -159,7 +160,8 @@ curl -fsSL https://raw.githubusercontent.com/JamesAC42/hanbok/main/deploy/instal
 ```
 
 It works out which server it's on, installs the deploy script and the hourly
-cleanup, caps the journal, runs the cleanup once and prints `df -h /`.
+cleanup, caps the journal, writes the Cloudflare address list, runs the
+cleanup once and prints `df -h /`.
 
 ### By hand
 
@@ -170,6 +172,30 @@ sudo /usr/local/sbin/hanbok-disk-guard          # the hourly cleanup, now
 sudo docker image prune -af                     # every image no container uses
 sudo du -xh -d 2 /var/lib /srv | sort -h | tail -15   # what else is big
 ```
+
+## Behind Cloudflare
+
+When hanbokstudy.com is proxied by Cloudflare (orange cloud), every request
+reaches nginx from a Cloudflare address. The API keys login limits, sign-up
+limits and the signed-out free allowance on the visitor's IP, so nginx has to
+swap in the real one from Cloudflare's `CF-Connecting-IP` header, or strangers
+on the same Cloudflare server would share one limit.
+
+`cloudflare-real-ip.sh` (installed by `install-scripts.sh` as
+`/usr/local/sbin/hanbok-cloudflare-ips`, weekly from
+`/etc/cron.d/hanbok-cloudflare-ips`) downloads Cloudflare's published ranges
+and writes `/etc/nginx/conf.d/cloudflare-real-ip.conf`: one
+`set_real_ip_from` per range and `real_ip_header CF-Connecting-IP`. It sits at
+http level, so it covers prod, staging and every other site on the server. The
+header is believed only from Cloudflare addresses, so it is safe to install
+before the switch. If the download fails or `nginx -t` rejects the file, the
+old file stays. Log: `journalctl -t hanbok-cloudflare-ips`.
+
+Check it after the switch: `sudo tail -3 /var/log/nginx/access.log` shows
+visitors' own addresses, not 172.64.x.x / 104.x.x.x / 162.158.x.x ones.
+
+The step-by-step switch (DNS records, SSL mode, cache rule, certificate
+renewal, undo) is in the Cloudflare guide linked from the PR that added this.
 
 ## Adding a second server later
 
